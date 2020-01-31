@@ -1,15 +1,14 @@
-        { path: '/int/isugdp', name: 'isugdp', icon: 'unordered-list', authority: ['superduper_admin', ],
-          routes: [
-          { name: 'catalogs', path: '/int/isugdp/catalogs', component: './isugdp/catalogs', },
-          { name: 'delivery-remove-statement', path: '/int/isugdp/del-rem-stmt', component: './isugdp/deliveryRemoveStatement', },
-          { name: 'calculation-control', path: '/int/isugdp/calc-control', component: './isugdp/calculationControlCard', },
-          { name: 'invoice-calculation', path: '/int/isugdp/invoice-calc', component: './isugdp/catalogs', },
-          { name: 'cumulative-list', path: '/int/isugdp/cumulative-list', component: './isugdp/catalogs', },
-          ],
-        },
-        { path: '/int/deltrans', name: 'deltrans', icon: 'unordered-list', authority: ['superduper_admin', ],
-          routes: [
-          { name: 'orderlist', path: '/int/deltrans/orderlist', component: './deltrans/dtsOrdersList', },
-          ],
-        },
-
+    { path: '/int/isugdp', name: 'isugdp', icon: 'unordered-list', authority: ['superduper_admin', ],
+      routes: [
+      { name: 'catalogs', path: '/int/isugdp/catalogs', component: './brt-portal/isugdp/catalogs', },
+      { name: 'delivery-remove-statement', path: '/int/isugdp/del-rem-stmt', component: './brt-portal/isugdp/deliveryRemoveStatement', },
+      { name: 'calculation-control', path: '/int/isugdp/calc-control', component: './brt-portal/isugdp/calculationControlCard', },
+      { name: 'invoice-calculation', path: '/int/isugdp/invoice-calc', component: './brt-portal/isugdp/catalogs', },
+      { name: 'cumulative-list', path: '/int/isugdp/cumulative-list', component: './brt-portal/isugdp/catalogs', },
+      ],
+    },
+    { path: '/int/deltrans', name: 'deltrans', icon: 'unordered-list', authority: ['superduper_admin', ],
+      routes: [
+      { name: 'orderlist', path: '/int/deltrans/orderlist', component: './brt-portal/deltrans/dtsOrdersList', },
+      ],
+    },
