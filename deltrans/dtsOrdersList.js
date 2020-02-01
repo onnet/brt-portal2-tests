@@ -2,35 +2,27 @@ import React, { useEffect, useState } from 'react';
 import { connect } from 'dva';
 import { formatMessage } from 'umi-plugin-react/locale';
 import {
-  Icon,
   Table,
 } from 'antd';
 import { PageHeaderWrapper } from '@ant-design/pro-layout';
-import ReactJson from 'react-json-view'
-import Moment from 'react-moment';
-import moment from 'moment';
-import { listOrders } from '@/pages/portal-core/services/deltrans';
-import { info_details_fun } from '@/pages/portal-core/components/info_details';
+import { listOrders } from './services/deltrans';
 
 const dtsOrdersList = props => {
-
-  const { dispatch,
-    settings,
-    kazoo_login,
-    kazoo_account,
-  } = props;
 
   const [dataSource, setDataSource] = useState([]);
   const [dataSourceLoading, setDataSourceLoading] = useState(true);
 
+  const { kazoo_account, } = props;
+
   useEffect(() => {
     if (kazoo_account.data) {
       listOrders({ account_id: kazoo_account.data.id }).then(resp => {
-        console.log('Deltrans orders list resp');
-        console.log(resp);
-//        console.log(resp.data);
-//        console.log(resp.data.data);
-//        setDataSource(resp.data);
+        console.log('Deltrans orders list resp', resp);
+        if (resp) {
+          if (resp.data) {
+             setDataSource(resp.data.data);
+          }
+        }
         setDataSourceLoading(false);
       });
     }
@@ -85,9 +77,7 @@ const dtsOrdersList = props => {
     );
 }
 
-export default connect(({ settings, kazoo_login, kazoo_account }) => ({
-  settings,
-  kazoo_login,
+export default connect(({ kazoo_account }) => ({
   kazoo_account,
 }))(dtsOrdersList);
 

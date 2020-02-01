@@ -2,21 +2,14 @@ import React, { useEffect, useState } from 'react';
 import { connect } from 'dva';
 import { formatMessage } from 'umi-plugin-react/locale';
 import {
-  Icon,
   Table,
 } from 'antd';
 import { PageHeaderWrapper } from '@ant-design/pro-layout';
-import ReactJson from 'react-json-view'
-import Moment from 'react-moment';
-import moment from 'moment';
-import { isugdpCalculationControlCardList } from '@/pages/portal-core/services/brt';
-import { info_details_fun } from '@/pages/portal-core/components/info_details';
+import { isugdpCalculationControlCardList } from './services/brt';
 
 const DeliveryRemoveStatement = props => {
 
-  const { dispatch,
-    settings,
-    kazoo_login,
+  const {
     kazoo_account,
   } = props;
 
@@ -28,10 +21,11 @@ const DeliveryRemoveStatement = props => {
       isugdpCalculationControlCardList({ data: [] }).then(respCCCL => {
         console.log('respCCCL');
         console.log(respCCCL);
-        respCCCL ?
-          (respCCCL.data ?
-             setDataSource(respCCCL.data.data) : null
-          ) : null
+        if (respCCCL) {
+          if (respCCCL.data) {
+             setDataSource(respCCCL.data.data);
+	  }
+        }
         setDataSourceLoading(false);
       });
     }
@@ -76,9 +70,7 @@ const DeliveryRemoveStatement = props => {
     );
 }
 
-export default connect(({ settings, kazoo_login, kazoo_account }) => ({
-  settings,
-  kazoo_login,
+export default connect(({ kazoo_account }) => ({
   kazoo_account,
 }))(DeliveryRemoveStatement);
 

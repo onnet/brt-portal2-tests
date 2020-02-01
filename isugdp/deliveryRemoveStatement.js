@@ -6,17 +6,15 @@ import {
   Table,
 } from 'antd';
 import { PageHeaderWrapper } from '@ant-design/pro-layout';
-import ReactJson from 'react-json-view'
 import Moment from 'react-moment';
 import moment from 'moment';
-import { isugdpDeliveryRemoveStatementList } from '@/pages/portal-core/services/brt';
-import { info_details_fun } from '@/pages/portal-core/components/info_details';
+import { isugdpDeliveryRemoveStatementList } from './services/brt';
+import { info_details_fun } from '@/pages/onnet-portal/core/components/info_details';
 
 const DeliveryRemoveStatement = props => {
 
-  const { dispatch,
+  const {
     settings,
-    kazoo_login,
     kazoo_account,
   } = props;
 
@@ -28,10 +26,11 @@ const DeliveryRemoveStatement = props => {
       isugdpDeliveryRemoveStatementList({ data: [] }).then(respDRSL => {
         console.log('respDRSL');
         console.log(respDRSL);
-        respDRSL ?
-          (respDRSL.data ?
-             setDataSource(respDRSL.data.data) : null
-	  ) : null
+        if (respDRSL) {
+          if (respDRSL.data) {
+             setDataSource(respDRSL.data.data);
+	  }
+	}
         setDataSourceLoading(false);
       });
     }
@@ -73,35 +72,31 @@ const DeliveryRemoveStatement = props => {
         dataIndex: 'finishDate',
         key: 'finishDate',
         align: 'center',
-        render: (text, record) => {
-          return <Moment
+        render: text => 
+          <Moment
             format="LL"
             style={moment().isBefore(text) ? { color: settings.primaryColor } : { color: 'yellow' }}
           >
             {text}
-          </Moment>;
-        },
+          </Moment>,
       },
       {
   //      title: 'Details',
         dataIndex: 'id',
         key: 'id',
         align: 'center',
-        render: (text, record) => {
-          return <Icon
+        render: (text, record) => 
+          <Icon
             type="info-circle"
             style={{ color: settings.primaryColor }}
-            onClick={(event) => {
+            onClick={() => {
               const result = dataSource.find(
-                ({ id }) => {
-                  return (id == record.id);
-                }
+                ({ id }) => (id === record.id)
               );
               info_details_fun(result);
             }
             }
-          />;
-        }
+          />,
       },
     ];
 
@@ -122,9 +117,8 @@ const DeliveryRemoveStatement = props => {
     );
 }
 
-export default connect(({ settings, kazoo_login, kazoo_account }) => ({
+export default connect(({ settings, kazoo_account }) => ({
   settings,
-  kazoo_login,
   kazoo_account,
 }))(DeliveryRemoveStatement);
 

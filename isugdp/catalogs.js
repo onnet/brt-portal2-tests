@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { connect } from 'dva';
 import {
   Select,
@@ -6,23 +6,20 @@ import {
   Table,
 } from 'antd';
 import { PageHeaderWrapper } from '@ant-design/pro-layout';
-import ReactJson from 'react-json-view'
 import Moment from 'react-moment';
 import moment from 'moment';
 import {
   isugdpNsi,
   isugdpNsiMeta,
-} from '@/pages/portal-core/services/brt';
-import info_details_fun from '@/pages/portal-core/components/info_details';
+} from './services/brt';
+import info_details_fun from '@/pages/onnet-portal/core/components/info_details';
 
 const { Option } = Select;
 
 const ISUGDPCatalog = props => {
 
   const {
-    dispatch,
     settings,
-    kazoo_login,
     kazoo_account,
   } = props;
 
@@ -35,14 +32,18 @@ const ISUGDPCatalog = props => {
       isugdpNsiMeta().then(respMeta => {
         console.log('respMeta');
         console.log(respMeta);
-	respMeta ? (respMeta.data ? setCatalogs(respMeta.data) : null) : null
+	if (respMeta) {
+          if (respMeta.data) {
+            setCatalogs(respMeta.data)
+          }
+        }
       });
     }
   }, [kazoo_account,]);
 
-  const loadCatalog = (catalogId) => {
+  const loadCatalog = catalogId => {
     setDataSourceLoading(true);
-    let reqPayload = kazoo_account.data ? { data: { account_id: kazoo_account.data.id, id: catalogId, skip: 0, count: 100000, filter: [] } } : {};
+    const reqPayload = kazoo_account.data ? { data: { account_id: kazoo_account.data.id, id: catalogId, skip: 0, count: 100000, filter: [] } } : {};
     isugdpNsi(reqPayload).then(respCurCalls => {
       if (respCurCalls.data) {
         console.log('respCurCalls.data.data');
@@ -69,40 +70,34 @@ const ISUGDPCatalog = props => {
         dataIndex: 'expirationDate',
         key: 'expirationDate',
         align: 'center',
-        render: (text, record) => {
-          return <Moment
+        render: text =>
+          <Moment
             format="LL"
             style={moment().isBefore(text) ? { color: settings.primaryColor } : { color: 'yellow' }}
           >
             {text}
-          </Moment>;
-        },
+          </Moment>,
       },
       {
         dataIndex: 'id',
         key: 'id',
         align: 'center',
-        render: (text, record) => {
-          return <Icon
+        render: (text, record) => 
+          <Icon
             type="info-circle"
             style={{ color: settings.primaryColor }}
-            onClick={(event) => {
-              const result = dataSource.find(
-                ({ id }) => {
-                  return (id == record.id);
-                }
-              );
+            onClick={() => {
+              const result = dataSource.find( ({ id }) => (id === record.id));
               info_details_fun(result);
             }
             }
-          />;
-        }
+          />,
       },
     ];
 
     return (
       <PageHeaderWrapper
-        title={"Справочники ИС УЖДП"}
+        title='Справочники ИС УЖДП'
         extra={[
           <Select
             key='isugdpselect'
@@ -110,7 +105,7 @@ const ISUGDPCatalog = props => {
             style={{ width: '35em' }}
             placeholder="Select catalog"
             optionFilterProp="children"
-            onChange={(event) => { console.log(`onCahnge ${event}`); loadCatalog(event); }}
+            onChange={event => { console.log(`onCahnge ${event}`); loadCatalog(event); }}
           >
             {catalogs.map(catalog => <Option key={catalog.id} value={catalog.id} >{catalog.id}. {catalog.description}</Option>)}
           </Select>,
@@ -137,9 +132,8 @@ const ISUGDPCatalog = props => {
     );
 }
 
-export default connect(({ settings, kazoo_login, kazoo_account }) => ({
+export default connect(({ settings, kazoo_account }) => ({
   settings,
-  kazoo_login,
   kazoo_account,
 }))(ISUGDPCatalog);
 
