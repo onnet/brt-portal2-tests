@@ -6,5 +6,4 @@ export default {
   'deltrans.containerWeight': 'Вес груза с учётом контейнера',
   'deltrans.containerType': 'Тип контейнера',
   'deltrans.shippingDate': 'Дата и время доставки',
-
 };

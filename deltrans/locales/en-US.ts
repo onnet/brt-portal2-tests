@@ -6,5 +6,4 @@ export default {
   'deltrans.containerWeight': 'Container weight',
   'deltrans.containerType': 'Container type',
   'deltrans.shippingDate': 'Shipping date',
-
 };

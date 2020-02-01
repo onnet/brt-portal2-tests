@@ -21,13 +21,12 @@ export function createOrder(params: FormDataTyp): Promise<any> {
 export function listOrders(params: FormDataTyp): Promise<any> {
   let url;
   if (params.id) {
-  url = `${ordersUrl(params)}?id=${params.id}`;
+    url = `${ordersUrl(params)}?id=${params.id}`;
   } else {
-  url = `${ordersUrl(params)}?id=all`;
+    url = `${ordersUrl(params)}?id=all`;
   }
   return request(url, {
     method: 'GET',
     headers: JSON_HEADERS(),
   });
 }
-
