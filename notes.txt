@@ -3,7 +3,8 @@
           name: 'isugdp',
           icon: 'unordered-list',
           //authority: ['superduper_admin', 'reseller'],
-          authority: ['superduper_admin'],
+          //authority: ['superduper_admin'],
+          authority: ['354c50fb268bf2da40e317dee90f7de3'],
           routes: [
             {
               name: 'catalogs',
@@ -37,7 +38,8 @@
           name: 'deltrans',
           icon: 'unordered-list',
           //authority: ['superduper_admin', 'reseller'],
-               authority: ['superduper_admin'],
+          //authority: ['superduper_admin'],
+          authority: ['354c50fb268bf2da40e317dee90f7de3'],
           routes: [
             {
               name: 'orderlist',
@@ -46,4 +48,3 @@
             },
           ],
         },
-
