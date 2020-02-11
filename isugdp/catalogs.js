@@ -18,7 +18,7 @@ const ISUGDPCatalog = props => {
 
   useEffect(() => {
     if (kazoo_account.data) {
-      isugdpNsiMeta().then(respMeta => {
+      isugdpNsiMeta({account_id: kazoo_account.data.id}).then(respMeta => {
         console.log('respMeta');
         console.log(respMeta);
         if (respMeta) {
@@ -34,6 +34,7 @@ const ISUGDPCatalog = props => {
     setDataSourceLoading(true);
     const reqPayload = kazoo_account.data
       ? {
+	  account_id: kazoo_account.data.id,
           data: {
             account_id: kazoo_account.data.id,
             id: catalogId,

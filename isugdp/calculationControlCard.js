@@ -13,7 +13,7 @@ const DeliveryRemoveStatement = props => {
 
   useEffect(() => {
     if (kazoo_account.data) {
-      isugdpCalculationControlCardList({ data: [] }).then(respCCCL => {
+      isugdpCalculationControlCardList({ account_id: kazoo_account.data.id, data: [] }).then(respCCCL => {
         console.log('respCCCL');
         console.log(respCCCL);
         if (respCCCL) {

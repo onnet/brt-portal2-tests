@@ -16,7 +16,7 @@ const DeliveryRemoveStatement = props => {
 
   useEffect(() => {
     if (kazoo_account.data) {
-      isugdpDeliveryRemoveStatementList({ data: [] }).then(respDRSL => {
+      isugdpDeliveryRemoveStatementList({ account_id: kazoo_account.data.id, data: [] }).then(respDRSL => {
         console.log('respDRSL');
         console.log(respDRSL);
         if (respDRSL) {
