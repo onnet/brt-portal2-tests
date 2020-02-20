@@ -52,6 +52,10 @@ class ResellerChildSearch extends Component {
       type: 'rs_child_account/refresh',
       payload: { account_id: value },
     });
+    window.g_app._store.dispatch({
+      type: 'brt_child_account/refresh',
+      payload: { account_id: value },
+    });
     this.setState({ data: [], value: undefined, loading: false });
   };
 

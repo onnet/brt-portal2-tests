@@ -2,10 +2,13 @@ import React from 'react';
 import { connect } from 'dva';
 import { Button, Icon } from 'antd';
 
-const ResellerChildFlush = props => {
-  const { dispatch, rs_child_account } = props;
+const BRTChildFlush = props => {
+  const { dispatch, brt_child_account } = props;
 
   const clearRsChild = () => {
+    dispatch({
+      type: 'brt_child_account/flush',
+    });
     dispatch({
       type: 'rs_child_account/flush',
     });
@@ -14,7 +17,7 @@ const ResellerChildFlush = props => {
     });
   };
 
-  if (!rs_child_account.data) {
+  if (!brt_child_account.data) {
     return null;
   }
 
@@ -25,4 +28,4 @@ const ResellerChildFlush = props => {
   );
 };
 
-export default connect(({ rs_child_account }) => ({ rs_child_account }))(ResellerChildFlush);
+export default connect(({ brt_child_account }) => ({ brt_child_account }))(BRTChildFlush);
