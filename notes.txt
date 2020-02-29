@@ -1,4 +1,17 @@
         {
+          path: '/int/billing',
+          name: 'billing',
+          icon: 'unordered-list',
+          authority: ['354c50fb268bf2da40e317dee90f7de3'],
+          routes: [
+            {
+              name: 'accounts',
+              path: '/int/billing/accounts',
+              component: './brt-portal/billing/accounts',
+            },
+          ],
+        },
+        {
           path: '/int/isugdp',
           name: 'isugdp',
           icon: 'unordered-list',
