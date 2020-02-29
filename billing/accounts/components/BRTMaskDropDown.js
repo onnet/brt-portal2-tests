@@ -1,14 +1,11 @@
 import React from 'react';
 import { connect } from 'dva';
-import { Menu, Dropdown, Button, Icon } from 'antd';
+import router from 'umi/router';
+import { Menu, Dropdown, Button, Icon, message } from 'antd';
 import { formatMessage } from 'umi-plugin-react/locale';
 
 const BRTMaskDropDown = props => {
-  const { dispatch,
-	  brt_child_account,
-	  rs_child_account,
-	  rs_child_users
-  } = props;
+  const { dispatch, brt_child_account, rs_child_account, rs_child_users } = props;
 
   const menu = (
     <Menu onClick={handleMenuClick}>
@@ -39,7 +36,7 @@ const BRTMaskDropDown = props => {
     </Menu>
   );
 
-	  function handleMenuClick(e) {
+  function handleMenuClick(e) {
     message.info(`Masking as ${e.item.props.user_username} @ ${e.item.props.account_name}.`);
     console.log('click', e.item.props);
     dispatch({
@@ -86,10 +83,7 @@ const BRTMaskDropDown = props => {
 
   return (
     <Dropdown key="dropdownkey1" overlay={menu}>
-      <Button
-        key="buttonkey2"
-        type="primary"
-      >
+      <Button key="buttonkey2" type="primary">
         {formatMessage({
           id: 'reseller_portal.mask_account',
           defaultMessage: 'Mask Account',
@@ -100,4 +94,8 @@ const BRTMaskDropDown = props => {
   );
 };
 
-export default connect(({ brt_child_account, rs_child_account, rs_child_users }) => ({ brt_child_account, rs_child_account, rs_child_users }))(BRTMaskDropDown);
+export default connect(({ brt_child_account, rs_child_account, rs_child_users }) => ({
+  brt_child_account,
+  rs_child_account,
+  rs_child_users,
+}))(BRTMaskDropDown);

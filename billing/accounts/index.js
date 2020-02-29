@@ -1,28 +1,18 @@
 import React, { useEffect, Fragment } from 'react';
 import { connect } from 'dva';
-import router from 'umi/router';
 import { formatMessage } from 'umi-plugin-react/locale';
-import { Button, Icon, Menu, Dropdown, Modal, message, Avatar, List } from 'antd';
+import { List } from 'antd';
 
 import { PageHeaderWrapper } from '@ant-design/pro-layout';
 import BRTChildFlush from './components/BRTChildFlush';
 import BRTChildSearch from './components/BRTChildSearch';
 import BRTChildrenTable from './components/BRTChildrenTable';
 import BRTMaskDropDown from './components/BRTMaskDropDown';
-import { kzAccount } from '@/pages/onnet-portal/core/services/kazoo';
 
 import AccountDetails from './AccountDetails';
 
-const { confirm } = Modal;
-
 const BRTPortal = props => {
-  const { dispatch,
-	  kazoo_account,
-	  rs_child_account,
-	  rs_child_users,
-	  brt_children,
-	  brt_child_account
-  } = props;
+  const { dispatch, kazoo_account, brt_child_account } = props;
 
   useEffect(() => {
     if (kazoo_account.data) {
@@ -37,10 +27,11 @@ const BRTPortal = props => {
 
   return (
     <PageHeaderWrapper
-      title= {brt_child_account.data ?
-                brt_child_account.data.mdm_stakeholder.name 
-	      : formatMessage({ id: 'menu.billing.accounts', defaultMessage: 'Accounts' })
-             }
+      title={
+        brt_child_account.data
+          ? brt_child_account.data.mdm_stakeholder.name
+          : formatMessage({ id: 'menu.billing.accounts', defaultMessage: 'Accounts' })
+      }
       key="pagewrapper"
       extra={[
         <BRTChildFlush key="extraFlush" />,
@@ -63,14 +54,9 @@ const BRTPortal = props => {
   );
 };
 
-export default connect(
-  ({ kazoo_login, kazoo_account, rs_children, rs_child_account, rs_child_users, brt_children, brt_child_account }) => ({
-    kazoo_login,
-    kazoo_account,
-    rs_children,
-    rs_child_account,
-    rs_child_users,
-    brt_children,
-    brt_child_account,
-  }),
-)(BRTPortal);
+export default connect(({ kazoo_login, kazoo_account, rs_children, brt_child_account }) => ({
+  kazoo_login,
+  kazoo_account,
+  rs_children,
+  brt_child_account,
+}))(BRTPortal);

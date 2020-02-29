@@ -49,7 +49,6 @@ const Model: ModelType = {
       return { ...payload };
     },
   },
-
 };
 
 export default Model;

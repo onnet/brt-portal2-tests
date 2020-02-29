@@ -13,16 +13,18 @@ const DeliveryRemoveStatement = props => {
 
   useEffect(() => {
     if (kazoo_account.data) {
-      isugdpCalculationControlCardList({ account_id: kazoo_account.data.id, data: [] }).then(respCCCL => {
-        console.log('respCCCL');
-        console.log(respCCCL);
-        if (respCCCL) {
-          if (respCCCL.data) {
-            setDataSource(respCCCL.data.data);
+      isugdpCalculationControlCardList({ account_id: kazoo_account.data.id, data: [] }).then(
+        respCCCL => {
+          console.log('respCCCL');
+          console.log(respCCCL);
+          if (respCCCL) {
+            if (respCCCL.data) {
+              setDataSource(respCCCL.data.data);
+            }
           }
-        }
-        setDataSourceLoading(false);
-      });
+          setDataSourceLoading(false);
+        },
+      );
     }
   }, [kazoo_account]);
 

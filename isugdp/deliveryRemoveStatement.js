@@ -16,16 +16,18 @@ const DeliveryRemoveStatement = props => {
 
   useEffect(() => {
     if (kazoo_account.data) {
-      isugdpDeliveryRemoveStatementList({ account_id: kazoo_account.data.id, data: [] }).then(respDRSL => {
-        console.log('respDRSL');
-        console.log(respDRSL);
-        if (respDRSL) {
-          if (respDRSL.data) {
-            setDataSource(respDRSL.data.data);
+      isugdpDeliveryRemoveStatementList({ account_id: kazoo_account.data.id, data: [] }).then(
+        respDRSL => {
+          console.log('respDRSL');
+          console.log(respDRSL);
+          if (respDRSL) {
+            if (respDRSL.data) {
+              setDataSource(respDRSL.data.data);
+            }
           }
-        }
-        setDataSourceLoading(false);
-      });
+          setDataSourceLoading(false);
+        },
+      );
     }
   }, [kazoo_account]);
 
