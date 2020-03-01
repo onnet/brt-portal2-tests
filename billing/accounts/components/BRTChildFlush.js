@@ -1,6 +1,7 @@
 import React from 'react';
 import { connect } from 'dva';
-import { Button, Icon } from 'antd';
+import { UserDeleteOutlined } from '@ant-design/icons';
+import { Button } from 'antd';
 
 const BRTChildFlush = props => {
   const { dispatch, brt_child_account } = props;
@@ -23,7 +24,7 @@ const BRTChildFlush = props => {
 
   return (
     <Button key="ResellerChildFlushKey" type="link" onClick={clearRsChild}>
-      <Icon type="user-delete" />
+      <UserDeleteOutlined />
     </Button>
   );
 };

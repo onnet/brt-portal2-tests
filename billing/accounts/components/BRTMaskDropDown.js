@@ -1,7 +1,8 @@
 import React from 'react';
 import { connect } from 'dva';
 import router from 'umi/router';
-import { Menu, Dropdown, Button, Icon, message } from 'antd';
+import { DownOutlined, UserOutlined } from '@ant-design/icons';
+import { Menu, Dropdown, Button, message } from 'antd';
 import { formatMessage } from 'umi-plugin-react/locale';
 
 const BRTMaskDropDown = props => {
@@ -28,7 +29,7 @@ const BRTMaskDropDown = props => {
                 user_username={u.username}
                 user_id={u.id}
               >
-                <Icon type="user" />
+                <UserOutlined />
                 {u.first_name} {u.last_name} ({u.username})
               </Menu.Item>
             ))
@@ -88,7 +89,7 @@ const BRTMaskDropDown = props => {
           id: 'reseller_portal.mask_account',
           defaultMessage: 'Mask Account',
         })}
-        <Icon type="down" />
+        <DownOutlined />
       </Button>
     </Dropdown>
   );

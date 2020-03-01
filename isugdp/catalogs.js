@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { connect } from 'dva';
-import { Select, Icon, Table } from 'antd';
+import { InfoCircleOutlined } from '@ant-design/icons';
+import { Select, Table } from 'antd';
 import { PageHeaderWrapper } from '@ant-design/pro-layout';
 import Moment from 'react-moment';
 import moment from 'moment';
@@ -90,14 +91,12 @@ const ISUGDPCatalog = props => {
       key: 'id',
       align: 'center',
       render: (text, record) => (
-        <Icon
-          type="info-circle"
+        <InfoCircleOutlined
           style={{ color: settings.primaryColor }}
           onClick={() => {
             const result = dataSource.find(({ id }) => id === record.id);
             info_details_fun(result);
-          }}
-        />
+          }} />
       ),
     },
   ];

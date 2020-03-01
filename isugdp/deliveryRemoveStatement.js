@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { connect } from 'dva';
 import { formatMessage } from 'umi-plugin-react/locale';
-import { Icon, Table } from 'antd';
+import { InfoCircleOutlined } from '@ant-design/icons';
+import { Table } from 'antd';
 import { PageHeaderWrapper } from '@ant-design/pro-layout';
 import Moment from 'react-moment';
 import moment from 'moment';
@@ -82,14 +83,12 @@ const DeliveryRemoveStatement = props => {
       key: 'id',
       align: 'center',
       render: (text, record) => (
-        <Icon
-          type="info-circle"
+        <InfoCircleOutlined
           style={{ color: settings.primaryColor }}
           onClick={() => {
             const result = dataSource.find(({ id }) => id === record.id);
             info_details_fun(result);
-          }}
-        />
+          }} />
       ),
     },
   ];
