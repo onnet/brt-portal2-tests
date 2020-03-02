@@ -96,7 +96,8 @@ const ISUGDPCatalog = props => {
           onClick={() => {
             const result = dataSource.find(({ id }) => id === record.id);
             info_details_fun(result);
-          }} />
+          }}
+        />
       ),
     },
   ];
