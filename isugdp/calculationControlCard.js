@@ -6,14 +6,14 @@ import { PageHeaderWrapper } from '@ant-design/pro-layout';
 import { isugdpCalculationControlCardList } from './services/brt';
 
 const DeliveryRemoveStatement = props => {
-  const { kazoo_account } = props;
+  const { kz_account } = props;
 
   const [dataSource, setDataSource] = useState([]);
   const [dataSourceLoading, setDataSourceLoading] = useState(true);
 
   useEffect(() => {
-    if (kazoo_account.data) {
-      isugdpCalculationControlCardList({ account_id: kazoo_account.data.id, data: [] }).then(
+    if (kz_account.data) {
+      isugdpCalculationControlCardList({ account_id: kz_account.data.id, data: [] }).then(
         respCCCL => {
           console.log('respCCCL');
           console.log(respCCCL);
@@ -26,7 +26,7 @@ const DeliveryRemoveStatement = props => {
         },
       );
     }
-  }, [kazoo_account]);
+  }, [kz_account]);
 
   const columns = [
     {
@@ -74,6 +74,6 @@ const DeliveryRemoveStatement = props => {
   );
 };
 
-export default connect(({ kazoo_account }) => ({
-  kazoo_account,
+export default connect(({ kz_account }) => ({
+  kz_account,
 }))(DeliveryRemoveStatement);

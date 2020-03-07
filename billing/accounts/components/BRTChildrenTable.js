@@ -27,7 +27,7 @@ const ResellerChildrenTable = props => {
           type="link"
           onClick={() => {
             window.g_app._store.dispatch({
-              type: 'rs_child_account/refresh',
+              type: 'child_account/refresh',
               payload: { account_id: record.id },
             });
             window.g_app._store.dispatch({

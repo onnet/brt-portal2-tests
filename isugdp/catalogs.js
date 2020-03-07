@@ -11,15 +11,15 @@ import info_details_fun from '@/pages/onnet-portal/core/components/info_details'
 const { Option } = Select;
 
 const ISUGDPCatalog = props => {
-  const { settings, kazoo_account } = props;
+  const { settings, kz_account } = props;
 
   const [catalogs, setCatalogs] = useState([]);
   const [dataSource, setDataSource] = useState([]);
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
 
   useEffect(() => {
-    if (kazoo_account.data) {
-      isugdpNsiMeta({ account_id: kazoo_account.data.id }).then(respMeta => {
+    if (kz_account.data) {
+      isugdpNsiMeta({ account_id: kz_account.data.id }).then(respMeta => {
         console.log('respMeta');
         console.log(respMeta);
         if (respMeta) {
@@ -29,15 +29,15 @@ const ISUGDPCatalog = props => {
         }
       });
     }
-  }, [kazoo_account]);
+  }, [kz_account]);
 
   const loadCatalog = catalogId => {
     setDataSourceLoading(true);
-    const reqPayload = kazoo_account.data
+    const reqPayload = kz_account.data
       ? {
-          account_id: kazoo_account.data.id,
+          account_id: kz_account.data.id,
           data: {
-            account_id: kazoo_account.data.id,
+            account_id: kz_account.data.id,
             id: catalogId,
             skip: 0,
             count: 100000,
@@ -146,7 +146,7 @@ const ISUGDPCatalog = props => {
   );
 };
 
-export default connect(({ settings, kazoo_account }) => ({
+export default connect(({ settings, kz_account }) => ({
   settings,
-  kazoo_account,
+  kz_account,
 }))(ISUGDPCatalog);

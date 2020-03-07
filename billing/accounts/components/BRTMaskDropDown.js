@@ -6,11 +6,11 @@ import { Menu, Dropdown, Button, message } from 'antd';
 import { formatMessage } from 'umi-plugin-react/locale';
 
 const BRTMaskDropDown = props => {
-  const { dispatch, brt_child_account, rs_child_account, rs_child_users } = props;
+  const { dispatch, brt_child_account, child_account, child_brief_users } = props;
 
   const menu = (
     <Menu onClick={handleMenuClick}>
-      {rs_child_account.data && rs_child_users.data
+      {child_account.data && child_brief_users.data
         ? [
             {
               id: 'no_user_defined',
@@ -20,12 +20,12 @@ const BRTMaskDropDown = props => {
               priv_level: 'user',
             },
           ]
-            .concat(rs_child_users.data)
+            .concat(child_brief_users.data)
             .map(u => (
               <Menu.Item
                 key={u.id}
-                account_id={rs_child_account.data.id}
-                account_name={rs_child_account.data.name}
+                account_id={child_account.data.id}
+                account_name={child_account.data.name}
                 user_username={u.username}
                 user_id={u.id}
               >
@@ -41,15 +41,15 @@ const BRTMaskDropDown = props => {
     message.info(`Masking as ${e.item.props.user_username} @ ${e.item.props.account_name}.`);
     console.log('click', e.item.props);
     dispatch({
-      type: 'kazoo_account/refresh',
+      type: 'kz_account/refresh',
       payload: { account_id: e.item.props.account_id },
     });
     dispatch({
-      type: 'kazoo_user/refresh',
+      type: 'kz_user/refresh',
       payload: { account_id: e.item.props.account_id, owner_id: e.item.props.user_id },
     });
     dispatch({
-      type: 'rs_mask_history/mask',
+      type: 'mask_history/mask',
       payload: { account_id: e.item.props.account_id, owner_id: e.item.props.user_id },
     });
     dispatch({
@@ -57,13 +57,13 @@ const BRTMaskDropDown = props => {
       payload: { account_id: e.item.props.account_id },
     });
     dispatch({
-      type: 'rs_child_account/flush',
+      type: 'child_account/flush',
     });
     dispatch({
-      type: 'rs_child_users/flush',
+      type: 'child_brief_users/flush',
     });
     dispatch({
-      type: 'rs_children/flush',
+      type: 'kz_children/flush',
     });
     dispatch({
       type: 'brt_child_account/flush',
@@ -71,7 +71,7 @@ const BRTMaskDropDown = props => {
     dispatch({
       type: 'brt_children/flush',
     });
-    if (rs_child_account.data.is_reseller) {
+    if (child_account.data.is_reseller) {
       router.push('/int/reseller_portal/accounts');
     } else {
       router.push('/int/dashboard');
@@ -95,8 +95,8 @@ const BRTMaskDropDown = props => {
   );
 };
 
-export default connect(({ brt_child_account, rs_child_account, rs_child_users }) => ({
+export default connect(({ brt_child_account, child_account, child_brief_users }) => ({
   brt_child_account,
-  rs_child_account,
-  rs_child_users,
+  child_account,
+  child_brief_users,
 }))(BRTMaskDropDown);

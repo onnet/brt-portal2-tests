@@ -11,10 +11,10 @@ const BRTChildFlush = props => {
       type: 'brt_child_account/flush',
     });
     dispatch({
-      type: 'rs_child_account/flush',
+      type: 'child_account/flush',
     });
     dispatch({
-      type: 'rs_child_users/flush',
+      type: 'child_brief_users/flush',
     });
   };
 

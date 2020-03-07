@@ -9,11 +9,11 @@ const DtsOrdersList = props => {
   const [dataSource, setDataSource] = useState([]);
   const [dataSourceLoading, setDataSourceLoading] = useState(true);
 
-  const { kazoo_account } = props;
+  const { kz_account } = props;
 
   useEffect(() => {
-    if (kazoo_account.data) {
-      listOrders({ account_id: kazoo_account.data.id }).then(resp => {
+    if (kz_account.data) {
+      listOrders({ account_id: kz_account.data.id }).then(resp => {
         console.log('Deltrans orders list resp', resp);
         if (resp) {
           if (resp.data) {
@@ -23,7 +23,7 @@ const DtsOrdersList = props => {
         setDataSourceLoading(false);
       });
     }
-  }, [kazoo_account]);
+  }, [kz_account]);
 
   const columns = [
     {
@@ -72,6 +72,6 @@ const DtsOrdersList = props => {
   );
 };
 
-export default connect(({ kazoo_account }) => ({
-  kazoo_account,
+export default connect(({ kz_account }) => ({
+  kz_account,
 }))(DtsOrdersList);

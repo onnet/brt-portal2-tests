@@ -32,7 +32,7 @@ const Model: ModelType = {
         payload: response,
       });
       window.g_app._store.dispatch({
-        type: 'rs_child_users/refresh',
+        type: 'child_brief_users/refresh',
         payload,
       });
     },

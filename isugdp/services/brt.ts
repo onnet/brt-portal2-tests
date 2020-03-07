@@ -4,7 +4,7 @@ import { JSON_HEADERS } from '@/pages/onnet-portal/core/services/kazoo';
 export function isugdpNsi(params: FormDataTyp): Promise<any> {
   const redux_state = window.g_app._store.getState();
   const API_URL_V2 = redux_state.settings.crossbarUrlV2;
-  const url = redux_state.kazoo_account.data.superduper_admin
+  const url = redux_state.kz_account.data.superduper_admin
     ? `${API_URL_V2}/isugdp/nsi`
     : `${API_URL_V2}/accounts/${params.account_id}/isugdp/nsi`;
   return request(url, {
@@ -17,7 +17,7 @@ export function isugdpNsi(params: FormDataTyp): Promise<any> {
 export function isugdpNsiMeta(params): Promise<any> {
   const redux_state = window.g_app._store.getState();
   const API_URL_V2 = redux_state.settings.crossbarUrlV2;
-  const url = redux_state.kazoo_account.data.superduper_admin
+  const url = redux_state.kz_account.data.superduper_admin
     ? `${API_URL_V2}/isugdp/nsi_meta`
     : `${API_URL_V2}/accounts/${params.account_id}/isugdp/nsi_meta`;
   return request(url, {
@@ -29,7 +29,7 @@ export function isugdpNsiMeta(params): Promise<any> {
 export function isugdpCalculationControlCardList(params): Promise<any> {
   const redux_state = window.g_app._store.getState();
   const API_URL_V2 = redux_state.settings.crossbarUrlV2;
-  const url = redux_state.kazoo_account.data.superduper_admin
+  const url = redux_state.kz_account.data.superduper_admin
     ? `${API_URL_V2}/isugdp/calc_control_card_list`
     : `${API_URL_V2}/accounts/${params.account_id}/isugdp/calc_control_card_list`;
   return request(url, {
@@ -41,7 +41,7 @@ export function isugdpCalculationControlCardList(params): Promise<any> {
 export function isugdpDeliveryRemoveStatementList(params: FormDataTyp): Promise<any> {
   const redux_state = window.g_app._store.getState();
   const API_URL_V2 = redux_state.settings.crossbarUrlV2;
-  const url = redux_state.kazoo_account.data.superduper_admin
+  const url = redux_state.kz_account.data.superduper_admin
     ? `${API_URL_V2}/isugdp/delivery_remove_statement_list`
     : `${API_URL_V2}/accounts/${params.account_id}/isugdp/delivery_remove_statement_list`;
   return request(url, {

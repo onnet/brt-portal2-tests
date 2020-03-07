@@ -12,16 +12,16 @@ import BRTMaskDropDown from './components/BRTMaskDropDown';
 import AccountDetails from './AccountDetails';
 
 const BRTPortal = props => {
-  const { dispatch, kazoo_account, brt_child_account } = props;
+  const { dispatch, kz_account, brt_child_account } = props;
 
   useEffect(() => {
-    if (kazoo_account.data) {
+    if (kz_account.data) {
       dispatch({
         type: 'brt_children/refresh',
-        payload: { account_id: kazoo_account.data.id, method: 'GET' },
+        payload: { account_id: kz_account.data.id, method: 'GET' },
       });
     }
-  }, [kazoo_account]);
+  }, [kz_account]);
 
   const data = [<AccountDetails key="AccountDetails1" />, <AccountDetails key="AccountDetails2" />];
 
@@ -54,9 +54,9 @@ const BRTPortal = props => {
   );
 };
 
-export default connect(({ kazoo_login, kazoo_account, rs_children, brt_child_account }) => ({
-  kazoo_login,
-  kazoo_account,
-  rs_children,
+export default connect(({ kz_login, kz_account, kz_children, brt_child_account }) => ({
+  kz_login,
+  kz_account,
+  kz_children,
   brt_child_account,
 }))(BRTPortal);

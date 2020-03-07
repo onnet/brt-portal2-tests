@@ -10,14 +10,14 @@ import { isugdpDeliveryRemoveStatementList } from './services/brt';
 import { info_details_fun } from '@/pages/onnet-portal/core/components/info_details';
 
 const DeliveryRemoveStatement = props => {
-  const { settings, kazoo_account } = props;
+  const { settings, kz_account } = props;
 
   const [dataSource, setDataSource] = useState([]);
   const [dataSourceLoading, setDataSourceLoading] = useState(true);
 
   useEffect(() => {
-    if (kazoo_account.data) {
-      isugdpDeliveryRemoveStatementList({ account_id: kazoo_account.data.id, data: [] }).then(
+    if (kz_account.data) {
+      isugdpDeliveryRemoveStatementList({ account_id: kz_account.data.id, data: [] }).then(
         respDRSL => {
           console.log('respDRSL');
           console.log(respDRSL);
@@ -30,7 +30,7 @@ const DeliveryRemoveStatement = props => {
         },
       );
     }
-  }, [kazoo_account]);
+  }, [kz_account]);
 
   const columns = [
     {
@@ -109,7 +109,7 @@ const DeliveryRemoveStatement = props => {
   );
 };
 
-export default connect(({ settings, kazoo_account }) => ({
+export default connect(({ settings, kz_account }) => ({
   settings,
-  kazoo_account,
+  kz_account,
 }))(DeliveryRemoveStatement);
