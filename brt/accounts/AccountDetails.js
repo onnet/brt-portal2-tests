@@ -10,6 +10,7 @@ import styles from './style.less';
 import { resellerStatus } from '@/pages/onnet-portal/core/services/kazoo';
 import { runAndDispatch } from '@/pages/onnet-portal/core/utils/subroutine';
 import { cardProps } from '@/pages/onnet-portal/core/utils/props';
+import { zbrtContainers } from '@/pages/brt-portal/services/zbrt';
 
 const { Text } = Typography;
 
@@ -24,6 +25,16 @@ const AccountDetails = props => {
       });
     }
   }, [kz_account]);
+
+  if (_.get(child_account, 'data')) {
+    zbrtContainers({
+      account_id: kz_account.data.id,
+      forwarder_id: child_account.data.id,
+      method: 'GET'
+    })
+    .then(resp => console.log(`zbrtContainers child_account.data.id: ${child_account.data.id} resp: `, resp))
+      .catch(() => console.log('Oops errors!'));
+  }
 
   function switchResellerStatus(checked) {
     if (checked) {
