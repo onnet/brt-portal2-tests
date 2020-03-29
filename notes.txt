@@ -1,13 +1,19 @@
         {
-          path: '/int/billing',
-          name: 'billing',
+          path: '/int/brt',
+          name: 'accounts',
           icon: 'unordered-list',
           authority: ['354c50fb268bf2da40e317dee90f7de3'],
           routes: [
             {
-              name: 'accounts',
-              path: '/int/billing/accounts',
-              component: './brt-portal/billing/accounts',
+              name: 'general_info',
+              path: '/int/brt/general_info',
+              component: './brt-portal/brt/accounts',
+            },
+            {
+              name: 'payments',
+              path: '/int/brt/payments',
+              component: './brt-portal/brt/accounts',
+              authority: ['brt_child_selected'],
             },
           ],
         },
