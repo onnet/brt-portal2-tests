@@ -4,10 +4,10 @@ import { formatMessage } from 'umi-plugin-react/locale';
 import { List } from 'antd';
 
 import { PageHeaderWrapper } from '@ant-design/pro-layout';
-import BRTChildFlush from './components/BRTChildFlush';
-import BRTChildSearch from './components/BRTChildSearch';
-import BRTChildrenTable from './components/BRTChildrenTable';
-import BRTMaskDropDown from './components/BRTMaskDropDown';
+import BRTChildFlush from '../components/BRTChildFlush';
+import BRTChildSearch from '../components/BRTChildSearch';
+import BRTChildrenTable from '../components/BRTChildrenTable';
+import BRTMaskDropDown from '../components/BRTMaskDropDown';
 
 import AccountDetails from './AccountDetails';
 
