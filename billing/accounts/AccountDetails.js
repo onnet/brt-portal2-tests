@@ -14,7 +14,7 @@ import { cardProps } from '@/pages/onnet-portal/core/utils/props';
 const { Text } = Typography;
 
 const AccountDetails = props => {
-  const { dispatch, kz_account, child_account } = props;
+  const { dispatch, kz_account, child_account, brt_child_account } = props;
 
   useEffect(() => {
     if (kz_account.data) {
@@ -46,27 +46,22 @@ const AccountDetails = props => {
     {
       key: '2',
       name: formatMessage({
-        id: 'reseller_portal.reseller_status',
-        defaultMessage: 'Reseller status',
+        id: 'brt.Full_name',
+        defaultMessage: 'Full name',
       }),
-      value: (
-        <Switch
-          size="small"
-          checked={_.get(child_account, 'data.is_reseller', false)}
-          onChange={switchResellerStatus}
-        />
-      ),
+      value: _.get(brt_child_account, 'data.mdm_stakeholder.fullname', null),
     },
     {
       key: '3',
-      name: 'Account status',
-      value: _.get(child_account, 'data.enabled', false) ? (
-        child_account.data.enabled ? (
-          <Text type="primary">Active</Text>
-        ) : (
-          <Text type="danger">Blocked</Text>
-        )
-      ) : null,
+      name: `${formatMessage({
+                id: 'brt.INN',
+                defaultMessage: 'INN',
+              })} /
+	     ${formatMessage({
+                id: 'brt.KPP',
+                defaultMessage: 'KPP',
+              })}`,
+      value: `${_.get(brt_child_account, 'data.mdm_stakeholder.accounting_code', null)} / ${_.get(brt_child_account, 'data.mdm_stakeholder.kpp', null)}`,
     },
   ];
 
@@ -113,9 +108,10 @@ const AccountDetails = props => {
   );
 };
 
-export default connect(({ kz_login, kz_account, kz_children, child_account }) => ({
+export default connect(({ kz_login, kz_account, kz_children, child_account, brt_child_account }) => ({
   kz_login,
   kz_account,
   kz_children,
   child_account,
+  brt_child_account,
 }))(AccountDetails);
