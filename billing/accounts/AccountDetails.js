@@ -52,7 +52,7 @@ const AccountDetails = props => {
       value: (
         <Switch
           size="small"
-          checked={child_account.data ? child_account.data.is_reseller : false}
+          checked={_.get(child_account, 'data.is_reseller', false)}
           onChange={switchResellerStatus}
         />
       ),
@@ -60,7 +60,7 @@ const AccountDetails = props => {
     {
       key: '3',
       name: 'Account status',
-      value: child_account.data ? (
+      value: _.get(child_account, 'data.enabled', false) ? (
         child_account.data.enabled ? (
           <Text type="primary">Active</Text>
         ) : (

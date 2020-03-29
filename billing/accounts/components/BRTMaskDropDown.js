@@ -1,6 +1,7 @@
 import React from 'react';
 import { connect } from 'dva';
 import router from 'umi/router';
+import * as _ from 'lodash';
 import { DownOutlined, UserOutlined } from '@ant-design/icons';
 import { Menu, Dropdown, Button, message } from 'antd';
 import { formatMessage } from 'umi-plugin-react/locale';
@@ -10,7 +11,7 @@ const BRTMaskDropDown = props => {
 
   const menu = (
     <Menu onClick={handleMenuClick}>
-      {child_account.data && child_brief_users.data
+      {(_.get(child_account, 'data', []).length > 0) && (_.get(child_brief_users, 'data', []).length > 0)
         ? [
             {
               id: 'no_user_defined',
