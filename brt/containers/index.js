@@ -31,14 +31,15 @@ const BRTContainers = props => {
   const [dataCnts, setDataCnts] = useState([]);
   const [isCntDrawerVisible, setIsCntDrawerVisible] = useState(false);
   const [selectedContainer, setSelectedContainer] = useState(false);
-
+  const [dataSourceLoading, setDataSourceLoading] = useState(false);
+	
   const { dispatch, settings, kz_account, child_account, brt_child_account } = props;
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
 
   useEffect(() => {
     if (kz_account.data) {
-      if (dataCnts.length == 0) setContainersState();
+      if (child_account.data && brt_child_account.data) setContainersState();
       dispatch({
         type: 'kz_children/refresh',
         payload: { account_id: kz_account.data.id, method: 'GET' },
@@ -48,14 +49,18 @@ const BRTContainers = props => {
         payload: { account_id: kz_account.data.id, method: 'GET' },
       });
     }
-  }, [kz_account]);
+  }, [kz_account, brt_child_account, child_account]);
 
   function setContainersState() {
+    setDataSourceLoading(true);
+    setDataCnts([]);
+    setDataSource([]);
     zbrtContainers({account_id: kz_account.data.id, forwarder_id: child_account.data.id, method: 'GET'})
       .then(resp => {
 	console.log('zbrtContainers resp: ', resp);
         setDataCnts(resp.data);
         setDataSource(resp.data);
+        setDataSourceLoading(false);
       })
       .catch(() => console.log('Oops errors!'));
   }
@@ -188,6 +193,7 @@ const BRTContainers = props => {
               dataSource={dataSource}
               columns={columns}
               pagination={isPaginated}
+              loading={dataSourceLoading}
               size="small"
               rowKey={record => record.id}
             />
