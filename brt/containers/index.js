@@ -3,8 +3,9 @@ import { connect } from 'dva';
 import { formatMessage } from 'umi-plugin-react/locale';
 import { List, Card, Switch, Table } from 'antd';
 import { useMediaQuery } from 'react-responsive';
+import Moment from 'react-moment';
 import * as _ from 'lodash';
-import * as subr from '@/pages/onnet-portal/core/utils/subroutine';
+import { gregorianToDate } from '@/pages/onnet-portal/core/utils/subroutine';
 
 import {
   DeleteOutlined,
@@ -22,11 +23,14 @@ import { cardProps } from '@/pages/onnet-portal/core/utils/props';
 import styles from '@/pages/onnet-portal/core/style.less'
 import HeaderSearch from '@/pages/onnet-portal/core/components/HeaderSearch';
 import gh_styles from '@/pages/onnet-portal/core/components/HeaderSearch/globhead.less';
+import ContainerDrawer from '../components/ContainerDrawer';
 
-const BRTPortal = props => {
+const BRTContainers = props => {
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
   const [dataSource, setDataSource] = useState([]);
   const [dataCnts, setDataCnts] = useState([]);
+  const [isCntDrawerVisible, setIsCntDrawerVisible] = useState(false);
+  const [selectedContainer, setSelectedContainer] = useState(false);
 
   const { dispatch, settings, kz_account, child_account, brt_child_account } = props;
 
@@ -34,7 +38,7 @@ const BRTPortal = props => {
 
   useEffect(() => {
     if (kz_account.data) {
-      if (dataCnts === []) setContainersState();
+      if (dataCnts.length == 0) setContainersState();
       dispatch({
         type: 'kz_children/refresh',
         payload: { account_id: kz_account.data.id, method: 'GET' },
@@ -47,7 +51,7 @@ const BRTPortal = props => {
   }, [kz_account]);
 
   function setContainersState() {
-    zbrtContainers({account_id: kz_account.data.id, method: 'GET'})
+    zbrtContainers({account_id: kz_account.data.id, forwarder_id: child_account.data.id, method: 'GET'})
       .then(resp => {
 	console.log('zbrtContainers resp: ', resp);
         setDataCnts(resp.data);
@@ -78,11 +82,6 @@ const BRTPortal = props => {
 
   const columns = [
     {
-      title: formatMessage({ id: 'core.ContainerId', defaultMessage: 'Container ID' }),
-      dataIndex: 'id',
-      key: 'id',
-    },
-    {
       title: formatMessage({ id: 'core.Container', defaultMessage: 'Container' }),
       dataIndex: 'cnt_name',
       key: 'cnt_name',
@@ -92,7 +91,9 @@ const BRTPortal = props => {
       dataIndex: 'created',
       key: 'created',
       render: (text, record) => (
-	    text ? gregorianToDate(text) : null
+        <Moment format="YYYY-MM-DD HH:mm">
+          {gregorianToDate(text)}
+        </Moment>
       ),
     },
     {
@@ -100,7 +101,9 @@ const BRTPortal = props => {
       dataIndex: 'modified',
       key: 'modified',
       render: (text, record) => (
-	    text ? gregorianToDate(text) : null
+        <Moment format="YYYY-MM-DD HH:mm">
+          {gregorianToDate(text)}
+        </Moment>
       ),
     },
     {
@@ -108,7 +111,27 @@ const BRTPortal = props => {
       dataIndex: 'cnt_type',
       key: 'cnt_type',
     },
+    {
+      dataIndex: 'id',
+      key: 'show_container_history',
+      align: 'center',
+      render: (text, record) => (
+        <EditOutlined
+          style={{ color: settings.primaryColor }}
+          onClick={() => {
+            console.log('onClick record: ', record);
+            setSelectedContainer(record);
+            setIsCntDrawerVisible(true);
+          }}
+        />
+      ),
+    },
   ];
+
+  const onDrawerClose = () => {
+    setIsCntDrawerVisible(false);
+    setSelectedContainer(false);
+  };
 
   return (
     <PageHeaderWrapper
@@ -125,7 +148,7 @@ const BRTPortal = props => {
       ]}
     >
       {brt_child_account.data ? (
-
+      <Fragment>
       <Card hoverable className={styles.card} {...cardProps}>
         <Card.Meta
           title={
@@ -171,8 +194,12 @@ const BRTPortal = props => {
           }
         />
       </Card>
-
-
+      <ContainerDrawer
+        selectedContainer={selectedContainer}
+        onDrawerClose={onDrawerClose}
+        isCntDrawerVisible={isCntDrawerVisible}
+      />
+      </Fragment>
       ) : (
         <BRTChildrenTable />
       )}
@@ -187,4 +214,4 @@ export default connect(({ settings, kz_login, kz_account, kz_children, child_acc
   kz_children,
   child_account,
   brt_child_account,
-}))(BRTPortal);
+}))(BRTContainers);
