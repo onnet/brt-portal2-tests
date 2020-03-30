@@ -11,29 +11,25 @@ import { gregorianToDate } from '@/pages/onnet-portal/core/utils/subroutine';
 import styles from '@/pages/onnet-portal/core/style.less';
 
 const ContainerDrawer = props => {
-
-  const {
-    settings,
-    selectedContainer,
-    onDrawerClose,
-    isCntDrawerVisible,
-  } = props;
+  const { settings, selectedContainer, onDrawerClose, isCntDrawerVisible } = props;
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
 
-  const items = _.keys(selectedContainer.events_history).sort().map(key => (
-    <Timeline.Item key={key}
-      label=<Moment format="YYYY-MM-DD HH:mm:ss">{gregorianToDate(key)}</Moment>
-    >
-      <>
-       {
-         formatMessage({ id: `brt.${selectedContainer.events_history[key].event_name}`,
-	                 defaultMessage: selectedContainer.events_history[key].event_name
-                      })
-       }
-      </>
-    </Timeline.Item>
-  ));
+  const items = _.keys(selectedContainer.events_history)
+    .sort()
+    .map(key => (
+      <Timeline.Item
+        key={key}
+        label=<Moment format="YYYY-MM-DD HH:mm:ss">{gregorianToDate(key)}</Moment>
+      >
+        <>
+          {formatMessage({
+            id: `brt.${selectedContainer.events_history[key].event_name}`,
+            defaultMessage: selectedContainer.events_history[key].event_name,
+          })}
+        </>
+      </Timeline.Item>
+    ));
 
   return (
     <Drawer
@@ -42,7 +38,7 @@ const ContainerDrawer = props => {
           <>
             <b style={{ color: settings.primaryColor }}>
               {`${formatMessage({ id: 'core.Container', defaultMessage: 'Container' })}: `}
-	      {`${selectedContainer.cnt_name} (${selectedContainer.id})`}
+              {`${selectedContainer.cnt_name} (${selectedContainer.id})`}
             </b>
           </>
         ) : null
@@ -52,13 +48,11 @@ const ContainerDrawer = props => {
       onClose={onDrawerClose}
       visible={isCntDrawerVisible}
     >
-      <Timeline mode="left">
-        {items}
-      </Timeline>
+      <Timeline mode="left">{items}</Timeline>
     </Drawer>
   );
 };
 
-export default connect(({ settings, }) => ({
+export default connect(({ settings }) => ({
   settings,
 }))(ContainerDrawer);

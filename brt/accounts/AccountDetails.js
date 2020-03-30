@@ -4,15 +4,13 @@ import * as _ from 'lodash';
 import { formatMessage } from 'umi-plugin-react/locale';
 import funReactJson from '@/pages/onnet-portal/core/components/info_details';
 import { InfoCircleOutlined } from '@ant-design/icons';
-import { Table, Button, Card, Switch, Typography } from 'antd';
+import { Table, Button, Card } from 'antd';
 
 import styles from './style.less';
 import { resellerStatus } from '@/pages/onnet-portal/core/services/kazoo';
 import { runAndDispatch } from '@/pages/onnet-portal/core/utils/subroutine';
 import { cardProps } from '@/pages/onnet-portal/core/utils/props';
 import { zbrtContainers } from '@/pages/brt-portal/services/zbrt';
-
-const { Text } = Typography;
 
 const AccountDetails = props => {
   const { dispatch, kz_account, child_account, brt_child_account } = props;
@@ -30,27 +28,12 @@ const AccountDetails = props => {
     zbrtContainers({
       account_id: kz_account.data.id,
       forwarder_id: child_account.data.id,
-      method: 'GET'
+      method: 'GET',
     })
-    .then(resp => console.log(`zbrtContainers child_account.data.id: ${child_account.data.id} resp: `, resp))
+      .then(resp =>
+        console.log(`zbrtContainers child_account.data.id: ${child_account.data.id} resp: `, resp),
+      )
       .catch(() => console.log('Oops errors!'));
-  }
-
-  function switchResellerStatus(checked) {
-    if (checked) {
-      console.log(`${child_account.data.id} to on switchResellerStatus to ${checked}`);
-      runAndDispatch(resellerStatus, 'child_account/update', {
-        method: 'PUT',
-        account_id: child_account.data.id,
-        data: {},
-      });
-    } else {
-      console.log(`${child_account.data.id} to off switchResellerStatus to ${checked}`);
-      runAndDispatch(resellerStatus, 'child_account/update', {
-        method: 'DELETE',
-        account_id: child_account.data.id,
-      });
-    }
   }
 
   const tableData = [
@@ -65,14 +48,18 @@ const AccountDetails = props => {
     {
       key: '3',
       name: `${formatMessage({
-                id: 'brt.INN',
-                defaultMessage: 'INN',
-              })} /
+        id: 'brt.INN',
+        defaultMessage: 'INN',
+      })} /
 	     ${formatMessage({
-                id: 'brt.KPP',
-                defaultMessage: 'KPP',
-              })}`,
-      value: `${_.get(brt_child_account, 'data.mdm_stakeholder.accounting_code', null)} / ${_.get(brt_child_account, 'data.mdm_stakeholder.kpp', null)}`,
+         id: 'brt.KPP',
+         defaultMessage: 'KPP',
+       })}`,
+      value: `${_.get(brt_child_account, 'data.mdm_stakeholder.accounting_code', null)} / ${_.get(
+        brt_child_account,
+        'data.mdm_stakeholder.kpp',
+        null,
+      )}`,
     },
   ];
 
@@ -119,10 +106,12 @@ const AccountDetails = props => {
   );
 };
 
-export default connect(({ kz_login, kz_account, kz_children, child_account, brt_child_account }) => ({
-  kz_login,
-  kz_account,
-  kz_children,
-  child_account,
-  brt_child_account,
-}))(AccountDetails);
+export default connect(
+  ({ kz_login, kz_account, kz_children, child_account, brt_child_account }) => ({
+    kz_login,
+    kz_account,
+    kz_children,
+    child_account,
+    brt_child_account,
+  }),
+)(AccountDetails);

@@ -11,7 +11,8 @@ const BRTMaskDropDown = props => {
 
   const menu = (
     <Menu onClick={handleMenuClick}>
-      {(_.get(child_account, 'data', []).length > 0) && (_.get(child_brief_users, 'data', []).length > 0)
+      {_.get(child_account, 'data', []).length > 0 &&
+      _.get(child_brief_users, 'data', []).length > 0
         ? [
             {
               id: 'no_user_defined',

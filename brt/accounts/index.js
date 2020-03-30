@@ -16,10 +16,9 @@ const BRTPortal = props => {
 
   useEffect(() => {
     if (kz_account.data) {
-
-  zbrtContainers({account_id: kz_account.data.id, method: 'GET'})
-    .then(resp => console.log('zbrtContainers: ', resp))
-      .catch(() => console.log('Oops errors!'));
+      zbrtContainers({ account_id: kz_account.data.id, method: 'GET' })
+        .then(resp => console.log('zbrtContainers: ', resp))
+        .catch(() => console.log('Oops errors!'));
 
       dispatch({
         type: 'kz_children/refresh',
@@ -63,10 +62,12 @@ const BRTPortal = props => {
   );
 };
 
-export default connect(({ kz_login, kz_account, kz_children, child_account, brt_child_account }) => ({
-  kz_login,
-  kz_account,
-  kz_children,
-  child_account,
-  brt_child_account,
-}))(BRTPortal);
+export default connect(
+  ({ kz_login, kz_account, kz_children, child_account, brt_child_account }) => ({
+    kz_login,
+    kz_account,
+    kz_children,
+    child_account,
+    brt_child_account,
+  }),
+)(BRTPortal);
