@@ -7,4 +7,10 @@ export default {
   'brt.Full_name': 'Полное название организации',
   'brt.INN': 'ИНН',
   'brt.KPP': 'КПП',
+  'menu.accounts.containers': 'Контейнеры',
+  'core.ContainerId': 'ID контейнера',
+  'core.ContainerType': 'Тип контейнера',
+  'core.Container': 'Контейнер',
+  'core.ArrivalDate': 'Дата прибытия',
+  'core.LastOperation': 'Последняя операция',
 };
