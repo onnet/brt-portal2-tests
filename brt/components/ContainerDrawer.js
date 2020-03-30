@@ -7,6 +7,7 @@ import { formatMessage } from 'umi-plugin-react/locale';
 import { Drawer, Timeline } from 'antd';
 import { DeleteOutlined } from '@ant-design/icons';
 import { gregorianToDate } from '@/pages/onnet-portal/core/utils/subroutine';
+import ContainerActionDrawer from './ContainerActionDrawer';
 
 import styles from '@/pages/onnet-portal/core/style.less';
 
@@ -20,9 +21,10 @@ const ContainerDrawer = props => {
     .map(key => (
       <Timeline.Item
         key={key}
-        label=<Moment format="YYYY-MM-DD HH:mm:ss">{gregorianToDate(key)}</Moment>
       >
         <>
+          <Moment format="YYYY-MM-DD HH:mm:ss">{gregorianToDate(key)}</Moment>
+	  {' '}
           {formatMessage({
             id: `brt.${selectedContainer.events_history[key].event_name}`,
             defaultMessage: selectedContainer.events_history[key].event_name,
@@ -32,6 +34,7 @@ const ContainerDrawer = props => {
     ));
 
   return (
+    <>
     <Drawer
       title={
         selectedContainer ? (
@@ -48,8 +51,14 @@ const ContainerDrawer = props => {
       onClose={onDrawerClose}
       visible={isCntDrawerVisible}
     >
-      <Timeline mode="left">{items}</Timeline>
+      <Timeline>{items}</Timeline>
     </Drawer>
+    <ContainerActionDrawer
+            selectedActionKey={selectedActionKey}
+            onActionDrawerClose={onActionDrawerClose}
+            isActionDrawerVisible={isActionDrawerVisible}
+    />
+    </>
   );
 };
 
