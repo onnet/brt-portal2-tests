@@ -12,11 +12,18 @@
             {
               name: 'payments',
               path: '/int/brt/payments',
-              component: './brt-portal/brt/accounts',
+              component: './brt-portal/brt/payments',
+              authority: ['brt_child_selected'],
+            },
+            {
+              name: 'containers',
+              path: '/int/brt/cnts',
+              component: './brt-portal/brt/containers',
               authority: ['brt_child_selected'],
             },
           ],
         },
+
         {
           path: '/int/isugdp',
           name: 'isugdp',

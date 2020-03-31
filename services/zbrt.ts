@@ -8,6 +8,18 @@ export function zbrtChildren(params: FormDataTyp): Promise<any> {
   return kzRequest(`${accountsUrl(params)}/zbrt_variables/children`, params);
 }
 
+export function bp1cSales(params: FormDataTyp): Promise<any> {
+  return kzRequest(`${accountsUrl(params)}/zbrt_bp1c/sales`, params);
+}
+
+export function bp1cPayments(params: FormDataTyp): Promise<any> {
+  return kzRequest(`${accountsUrl(params)}/zbrt_bp1c/payments`, params);
+}
+
+export function bp1cReconciliation(params: FormDataTyp): Promise<any> {
+  return kzRequest(`${accountsUrl(params)}/zbrt_bp1c/reconciliation`, params);
+}
+
 export function zbrtContainers(params: FormDataTyp): Promise<any> {
   if (params.forwarder_id) {
     return kzRequest(`${accountsUrl(params)}/zbrt_containers/${params.forwarder_id}`, params);
