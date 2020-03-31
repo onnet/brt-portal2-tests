@@ -16,6 +16,12 @@
               authority: ['brt_child_selected'],
             },
             {
+              name: 'services_provided',
+              path: '/int/brt/services_provided',
+              component: './brt-portal/brt/services_provided',
+              authority: ['brt_child_selected'],
+            },
+            {
               name: 'containers',
               path: '/int/brt/cnts',
               component: './brt-portal/brt/containers',
