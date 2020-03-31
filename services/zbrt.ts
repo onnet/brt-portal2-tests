@@ -15,6 +15,9 @@ export function zbrtContainers(params: FormDataTyp): Promise<any> {
   return kzRequest(`${accountsUrl(params)}/zbrt_containers`, params);
 }
 
-export function AccountCallflow(params: FormDataTyp): Promise<any> {
-  return kzRequest(`${accountsUrl(params)}/callflows/${params.callflow_id}`, params);
+export function zbrts(params: FormDataTyp): Promise<any> {
+  if (params.doc_id) {
+    return kzRequest(`${accountsUrl(params)}/zbrts/${params.doc_id}`, params);
+  }
+  return kzRequest(`${accountsUrl(params)}/zbrts`, params);
 }
