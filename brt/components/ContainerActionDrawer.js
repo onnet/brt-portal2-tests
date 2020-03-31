@@ -11,35 +11,20 @@ import { gregorianToDate } from '@/pages/onnet-portal/core/utils/subroutine';
 import styles from '@/pages/onnet-portal/core/style.less';
 
 const ContainerActionDrawer = props => {
-  const { settings, selectedActionKey, onActionDrawerClose, isActionDrawerVisible } = props;
+  const { settings, selectedAction, onActionDrawerClose, isActionDrawerVisible } = props;
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
-
-  const items = _.keys(selectedContainer.events_history)
-    .sort()
-    .map(key => (
-      <Timeline.Item
-        key={key}
-      >
-        <>
-          <Moment format="YYYY-MM-DD HH:mm:ss">{gregorianToDate(key)}</Moment>
-	  {' '}
-          {formatMessage({
-            id: `brt.${selectedContainer.events_history[key].event_name}`,
-            defaultMessage: selectedContainer.events_history[key].event_name,
-          })}
-        </>
-      </Timeline.Item>
-    ));
 
   return (
     <Drawer
       title={
-        selectedContainer ? (
+        selectedAction ? (
           <>
             <b style={{ color: settings.primaryColor }}>
-              {`${formatMessage({ id: 'core.Container', defaultMessage: 'Container' })}: `}
-              {`${selectedContainer.cnt_name} (${selectedContainer.id})`}
+              {formatMessage({
+                id: `brt.${selectedAction.event_name}`,
+                defaultMessage: selectedAction.event_name,
+              })}
             </b>
           </>
         ) : null
@@ -49,7 +34,7 @@ const ContainerActionDrawer = props => {
       onClose={onActionDrawerClose}
       visible={isActionDrawerVisible}
     >
-      <Timeline>{items}</Timeline>
+      Hello
     </Drawer>
   );
 };
