@@ -113,7 +113,7 @@ const BRTContainers = props => {
       title: formatMessage({ id: 'core.Agreed', defaultMessage: 'Agreed' }),
       dataIndex: 'reconciliation_agreed',
       key: 'reconciliation_agreed',
-      render: (text, record) => (record.reconciliation_agreed ? <CheckCircleOutlined /> : null),
+      render: (text, record) => (JSON.parse(record.reconciliation_agreed) ? <CheckCircleOutlined /> : null),
       align: 'center',
     },
     {

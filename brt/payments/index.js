@@ -1,7 +1,7 @@
 import React, { useState, useEffect, Fragment } from 'react';
 import { connect } from 'dva';
 import { formatMessage } from 'umi-plugin-react/locale';
-import { Card, Switch, Table } from 'antd';
+import { Card, Switch, Table, Dropdown, Badge } from 'antd';
 import { useMediaQuery } from 'react-responsive';
 import Moment from 'react-moment';
 import * as _ from 'lodash';
@@ -91,15 +91,70 @@ const BRTContainers = props => {
       render: (text, record) => <Moment format="YYYY-MM-DD">{text}</Moment>,
     },
     {
-      title: formatMessage({ id: 'core.DocId', defaultMessage: 'Doc Id' }),
-      dataIndex: 'id',
-      key: 'id',
+      title: formatMessage({ id: 'core.Number', defaultMessage: 'Number' }),
+      dataIndex: 'number',
+      key: 'number',
+      align: 'center',
+    },
+    {
+      title: formatMessage({ id: 'core.Payment_order', defaultMessage: 'Payment order' }),
+      dataIndex: 'payment_order',
+      key: 'payment_order',
+      render: (text, record) =>
+	<Fragment>
+	<b>№ </b>
+	<b>{record.inputdoc_number} </b>
+	<b>от </b>
+	<b><Moment format="YYYY-MM-DD">{record.inputdoc_date}</Moment></b>
+	</Fragment>,
+    },
+    {
+      title: formatMessage({ id: 'core.Amount', defaultMessage: 'Amount' }),
+      dataIndex: 'doc_amount',
+      key: 'doc_amount',
+      align: 'center',
+      render: (text) => <b>{text}</b>
+    },
+    {
+      title: formatMessage({ id: 'core.Payment_purpose', defaultMessage: 'Payment purpose' }),
+      dataIndex: 'payment_purpose',
+      key: 'payment_purpose',
+      align: 'left',
     },
   ];
 
   const onDrawerClose = () => {
     setIsCntDrawerVisible(false);
     setSelectedContainer(false);
+  };
+
+
+  const expandedRowRender = (record) => {
+	  console.log('expandedRowTable record: ', record.payment_description);
+    const columns = [
+      { title: formatMessage({ id: 'core.Reason', defaultMessage: 'Reason' }),
+	dataIndex: 'invoice', 
+	key: 'invoice',
+        align: 'center',
+      },
+      { title: formatMessage({ id: 'core.Amount', defaultMessage: 'Amount' }),
+	dataIndex: 'invoice', 
+	dataIndex: 'settlement_payment',
+	key: 'settlement_payment'
+      },
+      { title: formatMessage({ id: 'core.VAT', defaultMessage: 'VAT' }),
+	dataIndex: 'tax_amount',
+	key: 'tax_amount'
+      },
+    ];
+    return <Table
+	     columns={columns}
+	     dataSource={record.payment_description}
+	     pagination={false}
+	     footer={() => <p/>}
+	     bordered
+	     style={{margin: '2em'}}
+           />;
   };
 
   return (
@@ -124,8 +179,8 @@ const BRTContainers = props => {
                 <Fragment>
                   {!isSmallDevice
                     ? formatMessage({
-                        id: 'reseller_portal.accounts_devices',
-                        defaultMessage: "Account's Devices",
+                        id: 'core.Payments',
+                        defaultMessage: "Payments",
                       })
                     : null}
                   <HeaderSearch
@@ -160,6 +215,7 @@ const BRTContainers = props => {
                   loading={dataSourceLoading}
                   size="small"
                   rowKey={record => record.id}
+		  expandable={{ expandedRowRender }}
                 />
               }
             />

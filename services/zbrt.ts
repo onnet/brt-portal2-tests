@@ -1,4 +1,4 @@
-import { kzRequest, accountsUrl } from '@/pages/onnet-portal/core/services/kazoo';
+import { kzRequest, accountsUrl, timeRange } from '@/pages/onnet-portal/core/services/kazoo';
 
 export function zbrtVariables(params: FormDataTyp): Promise<any> {
   return kzRequest(`${accountsUrl(params)}/zbrt_variables`, params);
@@ -9,15 +9,15 @@ export function zbrtChildren(params: FormDataTyp): Promise<any> {
 }
 
 export function bp1cSales(params: FormDataTyp): Promise<any> {
-  return kzRequest(`${accountsUrl(params)}/zbrt_bp1c/sales`, params);
+  return kzRequest(`${accountsUrl(params)}/zbrt_bp1c/sales${timeRange(params)}`, params);
 }
 
 export function bp1cPayments(params: FormDataTyp): Promise<any> {
-  return kzRequest(`${accountsUrl(params)}/zbrt_bp1c/payments`, params);
+  return kzRequest(`${accountsUrl(params)}/zbrt_bp1c/payments${timeRange(params)}`, params);
 }
 
 export function bp1cReconciliation(params: FormDataTyp): Promise<any> {
-  return kzRequest(`${accountsUrl(params)}/zbrt_bp1c/reconciliation`, params);
+  return kzRequest(`${accountsUrl(params)}/zbrt_bp1c/reconciliation${timeRange(params)}`, params);
 }
 
 export function zbrtContainers(params: FormDataTyp): Promise<any> {
