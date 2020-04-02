@@ -18,13 +18,11 @@ import { cardProps } from '@/pages/onnet-portal/core/utils/props';
 import styles from '@/pages/onnet-portal/core/style.less';
 import HeaderSearch from '@/pages/onnet-portal/core/components/HeaderSearch';
 import gh_styles from '@/pages/onnet-portal/core/components/HeaderSearch/globhead.less';
-import ContainerDrawer from '../components/ContainerDrawer';
 
 const BRTContainers = props => {
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
   const [dataSource, setDataSource] = useState([]);
   const [dataPayments, setDataPayments] = useState([]);
-  const [isCntDrawerVisible, setIsCntDrawerVisible] = useState(false);
   const [selectedContainer, setSelectedContainer] = useState(false);
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
 
@@ -88,6 +86,7 @@ const BRTContainers = props => {
       title: formatMessage({ id: 'core.Date', defaultMessage: 'Date' }),
       dataIndex: 'date',
       key: 'date',
+      width: '7em',
       render: (text, record) => <Moment format="YYYY-MM-DD">{text}</Moment>,
     },
     {
@@ -95,11 +94,14 @@ const BRTContainers = props => {
       dataIndex: 'number',
       key: 'number',
       align: 'center',
+      width: '8em',
     },
     {
       title: formatMessage({ id: 'core.Payment_order', defaultMessage: 'Payment order' }),
       dataIndex: 'payment_order',
       key: 'payment_order',
+      align: 'center',
+      width: '15em',
       render: (text, record) =>
 	<Fragment>
 	<b>№ </b>
@@ -113,42 +115,39 @@ const BRTContainers = props => {
       dataIndex: 'doc_amount',
       key: 'doc_amount',
       align: 'center',
-      render: (text) => <b>{text}</b>
+      width: '9em',
+      render: (text) => <b>{text}</b>,
     },
     {
       title: formatMessage({ id: 'core.Payment_purpose', defaultMessage: 'Payment purpose' }),
       dataIndex: 'payment_purpose',
       key: 'payment_purpose',
-      align: 'left',
+      align: 'center',
+      ellipsis: true,
     },
   ];
 
-  const onDrawerClose = () => {
-    setIsCntDrawerVisible(false);
-    setSelectedContainer(false);
-  };
-
-
   const expandedRowRender = (record) => {
 	  console.log('expandedRowTable record: ', record.payment_description);
-    const columns = [
+    const cols = [
       { title: formatMessage({ id: 'core.Reason', defaultMessage: 'Reason' }),
 	dataIndex: 'invoice', 
 	key: 'invoice',
         align: 'center',
       },
       { title: formatMessage({ id: 'core.Amount', defaultMessage: 'Amount' }),
-	dataIndex: 'invoice', 
 	dataIndex: 'settlement_payment',
-	key: 'settlement_payment'
+	key: 'settlement_payment',
+        align: 'center',
       },
       { title: formatMessage({ id: 'core.VAT', defaultMessage: 'VAT' }),
 	dataIndex: 'tax_amount',
-	key: 'tax_amount'
+	key: 'tax_amount',
+        align: 'center',
       },
     ];
     return <Table
-	     columns={columns}
+	     columns={cols}
 	     dataSource={record.payment_description}
 	     pagination={false}
 	     footer={() => <p/>}
@@ -220,11 +219,6 @@ const BRTContainers = props => {
               }
             />
           </Card>
-          <ContainerDrawer
-            selectedContainer={selectedContainer}
-            onDrawerClose={onDrawerClose}
-            isCntDrawerVisible={isCntDrawerVisible}
-          />
         </Fragment>
       ) : (
         <BRTChildrenTable />

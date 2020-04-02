@@ -13,19 +13,16 @@ import BRTChildFlush from '../components/BRTChildFlush';
 import BRTChildSearch from '../components/BRTChildSearch';
 import BRTChildrenTable from '../components/BRTChildrenTable';
 import BRTMaskDropDown from '../components/BRTMaskDropDown';
-import { bp1cSales } from '@/pages/brt-portal/services/zbrt';
+import { bp1cServicesProvided } from '@/pages/brt-portal/services/zbrt';
 import { cardProps } from '@/pages/onnet-portal/core/utils/props';
 import styles from '@/pages/onnet-portal/core/style.less';
 import HeaderSearch from '@/pages/onnet-portal/core/components/HeaderSearch';
 import gh_styles from '@/pages/onnet-portal/core/components/HeaderSearch/globhead.less';
-import ContainerDrawer from '../components/ContainerDrawer';
 
-const BRTContainers = props => {
+const ServicesProvided = props => {
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
   const [dataSource, setDataSource] = useState([]);
   const [dataSales, setDataSales] = useState([]);
-  const [isCntDrawerVisible, setIsCntDrawerVisible] = useState(false);
-  const [selectedContainer, setSelectedContainer] = useState(false);
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
 
   const { dispatch, settings, kz_account, child_account, brt_child_account } = props;
@@ -50,17 +47,17 @@ const BRTContainers = props => {
     setDataSourceLoading(true);
     setDataSales([]);
     setDataSource([]);
-    bp1cSales({
+    bp1cServicesProvided({
       account_id: child_account.data.id,
       method: 'GET',
     })
       .then(resp => {
-        console.log('bp1cSales resp: ', resp);
+        console.log('bp1cServicesProvided resp: ', resp);
         setDataSales(resp.data);
         setDataSource(resp.data);
         setDataSourceLoading(false);
       })
-      .catch(() => console.log('Oops bp1cSales errors!'));
+      .catch(() => console.log('Oops bp1cServicesProvided errors!'));
   }
 
   const onSearchChange = value => {
@@ -91,16 +88,58 @@ const BRTContainers = props => {
       render: (text, record) => <Moment format="YYYY-MM-DD">{text}</Moment>,
     },
     {
-      title: formatMessage({ id: 'core.DocId', defaultMessage: 'Doc Id' }),
-      dataIndex: 'id',
-      key: 'id',
+      title: formatMessage({ id: 'core.Number', defaultMessage: 'Number' }),
+      dataIndex: 'number',
+      key: 'number',
+      align: 'center',
+    },
+    {
+      title: formatMessage({ id: 'core.Document_status', defaultMessage: 'Document status' }),
+      dataIndex: 'doc_status',
+      key: 'doc_status',
+      align: 'center',
     },
   ];
 
-  const onDrawerClose = () => {
-    setIsCntDrawerVisible(false);
-    setSelectedContainer(false);
+  const expandedRowRender = (record) => {
+    console.log('expandedRowTable record: ', record.services_description);
+    const cols = [
+      { title: formatMessage({ id: 'core.Reason', defaultMessage: 'Reason' }),
+        dataIndex: 'nomenclature',
+        key: 'nomenclature',
+        align: 'left',
+      },
+      { title: formatMessage({ id: 'core.Price', defaultMessage: 'Price' }),
+        dataIndex: 'price',
+        key: 'price',
+        align: 'center',
+      },
+      { title: formatMessage({ id: 'core.Quantity', defaultMessage: 'Quantity' }),
+        dataIndex: 'quantity',
+        key: 'quantity',
+        align: 'center',
+      },
+      { title: formatMessage({ id: 'core.Amount', defaultMessage: 'Amount' }),
+        dataIndex: 'amount',
+        key: 'amount',
+        align: 'center',
+      },
+      { title: formatMessage({ id: 'core.VAT', defaultMessage: 'VAT' }),
+        dataIndex: 'tax_amount',
+        key: 'tax_amount',
+        align: 'center',
+      },
+    ];
+    return <Table
+             columns={cols}
+             dataSource={record.services_description}
+             pagination={false}
+             footer={() => <p/>}
+             bordered
+             style={{margin: '2em'}}
+           />;
   };
+
 
   return (
     <PageHeaderWrapper
@@ -160,15 +199,11 @@ const BRTContainers = props => {
                   loading={dataSourceLoading}
                   size="small"
                   rowKey={record => record.id}
+                  expandable={{ expandedRowRender }}
                 />
               }
             />
           </Card>
-          <ContainerDrawer
-            selectedContainer={selectedContainer}
-            onDrawerClose={onDrawerClose}
-            isCntDrawerVisible={isCntDrawerVisible}
-          />
         </Fragment>
       ) : (
         <BRTChildrenTable />
@@ -186,4 +221,4 @@ export default connect(
     child_account,
     brt_child_account,
   }),
-)(BRTContainers);
+)(ServicesProvided);
