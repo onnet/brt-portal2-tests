@@ -10,6 +10,7 @@ import BRTChildrenTable from '../components/BRTChildrenTable';
 import BRTMaskDropDown from '../components/BRTMaskDropDown';
 import { zbrtContainers } from '@/pages/brt-portal/services/zbrt';
 import AccountDetails from './AccountDetails';
+import AccountContracts from './AccountContracts';
 
 const BRTPortal = props => {
   const { dispatch, kz_account, child_account, brt_child_account } = props;
@@ -31,7 +32,7 @@ const BRTPortal = props => {
     }
   }, [kz_account]);
 
-  const data = [<AccountDetails key="AccountDetails1" />, <AccountDetails key="AccountDetails2" />];
+  const data = [<AccountDetails key="AccountDetails" />, <AccountContracts key="AccountContracts" />, ];
 
   return (
     <PageHeaderWrapper
