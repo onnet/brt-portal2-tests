@@ -1,7 +1,8 @@
-import React, { useEffect, Fragment } from 'react';
+import React, { useState, useEffect, Fragment } from 'react';
 import { connect } from 'dva';
 import * as _ from 'lodash';
 import { formatMessage } from 'umi-plugin-react/locale';
+import Moment from 'react-moment';
 import funReactJson from '@/pages/onnet-portal/core/components/info_details';
 import { InfoCircleOutlined } from '@ant-design/icons';
 import { Table, Button, Card } from 'antd';
@@ -13,67 +14,56 @@ import { cardProps } from '@/pages/onnet-portal/core/utils/props';
 import { zbrtContracts } from '@/pages/brt-portal/services/zbrt';
 
 const AccountContracts = props => {
+  const [dataSource, setDataSource] = useState([]);
+
   const { dispatch, kz_account, child_account, brt_child_account } = props;
 
   useEffect(() => {
-    if (kz_account.data) {
-      dispatch({
-        type: 'kz_children/refresh',
-        payload: { account_id: kz_account.data.id },
-      });
+    if (_.get(child_account, 'data')) {
+      zbrtContracts({
+        account_id: child_account.data.id,
+        method: 'GET',
+      })
+        .then(resp => {
+            setDataSource(resp);
+            console.log(`zbrtContracts child_account.data.id: ${child_account.data.id} resp: `, resp);
+          }
+        )
+        .catch(() => console.log('Oops errors!'));
     }
-  }, [kz_account]);
+  }, [child_account]);
 
-  if (_.get(child_account, 'data')) {
-    zbrtContracts({
-      account_id: child_account.data.id,
-      method: 'GET',
-    })
-      .then(resp =>
-        console.log(`zbrtContracts child_account.data.id: ${child_account.data.id} resp: `, resp),
-      )
-      .catch(() => console.log('Oops errors!'));
-  }
-
-  const tableData = [
-    {
-      key: '2',
-      name: formatMessage({
-        id: 'brt.Full_name',
-        defaultMessage: 'Full name',
-      }),
-      value: _.get(brt_child_account, 'data.mdm_stakeholder.fullname', null),
-    },
-    {
-      key: '3',
-      name: `${formatMessage({
-        id: 'brt.INN',
-        defaultMessage: 'INN',
-      })} /
-	     ${formatMessage({
-         id: 'brt.KPP',
-         defaultMessage: 'KPP',
-       })}`,
-      value: `${_.get(brt_child_account, 'data.mdm_stakeholder.accounting_code', null)} / ${_.get(
-        brt_child_account,
-        'data.mdm_stakeholder.kpp',
-        null,
-      )}`,
-    },
-  ];
 
   const columns = [
     {
-      title: 'Name',
+      title: formatMessage({id: 'core.Number', defaultMessage: 'Number'}),
       dataIndex: 'name',
       key: 'name',
-      width: '50%',
     },
     {
-      title: 'Value',
-      dataIndex: 'value',
-      key: 'value',
-      //    align: 'center',
+      title: formatMessage({id: 'core.Contract_period', defaultMessage: 'Contract period'}),
+      dataIndex: 'contract_period',
+      key: 'contract_period',
+      render: (text, record) => (
+        <Fragment>
+          <Moment format="YYYY-MM-DD">{record.date_begin}</Moment>
+          {' - '}
+          <Moment format="YYYY-MM-DD">{record.date_end}</Moment>
+        </Fragment>
+      ),
+      align: 'center',
+    },
+    {
+      title: formatMessage({id: 'core.Type', defaultMessage: 'Type'}),
+      dataIndex: 'type',
+      key: 'type',
+      align: 'center',
+    },
+    {
+      title: formatMessage({id: 'core.Status', defaultMessage: 'Status'}),
+      dataIndex: 'status',
+      key: 'status',
+      align: 'center',
     },
   ];
 
@@ -81,22 +71,17 @@ const AccountContracts = props => {
     <Card hoverable className={styles.card} {...cardProps}>
       <Card.Meta
         title={
-          <Fragment>
-            {formatMessage({
-              id: 'reseller_portal.account_details',
-              defaultMessage: 'Account details',
-            })}
-            <Button type="link" onClick={() => funReactJson(_.omit(brt_child_account, 'auth_token'))}>
-              <InfoCircleOutlined />
-            </Button>
-          </Fragment>
+            formatMessage({
+              id: 'core.Contracts',
+              defaultMessage: 'Contracts',
+            })
         }
         description={
           <Table
-            dataSource={tableData}
+            dataSource={dataSource.data}
             columns={columns}
             pagination={false}
-            showHeader={false}
+            showHeader
             size="small"
           />
         }

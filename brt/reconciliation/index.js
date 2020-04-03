@@ -7,7 +7,7 @@ import Moment from 'react-moment';
 import * as _ from 'lodash';
 import { gregorianToDate } from '@/pages/onnet-portal/core/utils/subroutine';
 
-import { CheckCircleOutlined, EditOutlined } from '@ant-design/icons';
+import { CloseOutlined, CheckOutlined, EditOutlined } from '@ant-design/icons';
 import { PageHeaderWrapper } from '@ant-design/pro-layout';
 import BRTChildFlush from '../components/BRTChildFlush';
 import BRTChildSearch from '../components/BRTChildSearch';
@@ -113,7 +113,7 @@ const BRTContainers = props => {
       title: formatMessage({ id: 'core.Agreed', defaultMessage: 'Agreed' }),
       dataIndex: 'reconciliation_agreed',
       key: 'reconciliation_agreed',
-      render: (text, record) => (JSON.parse(record.reconciliation_agreed) ? <CheckCircleOutlined /> : null),
+      render: (text, record) => (JSON.parse(record.reconciliation_agreed) ? <CheckOutlined /> : <CloseOutlined />),
       align: 'center',
     },
     {

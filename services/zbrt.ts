@@ -24,6 +24,10 @@ export function zbrtContracts(params: FormDataTyp): Promise<any> {
   return kzRequest(`${accountsUrl(params)}/zbrt_contracts`, params);
 }
 
+export function zbrtContacts(params: FormDataTyp): Promise<any> {
+  return kzRequest(`${accountsUrl(params)}/zbrt_contacts`, params);
+}
+
 export function zbrtContainers(params: FormDataTyp): Promise<any> {
   if (params.forwarder_id) {
     return kzRequest(`${accountsUrl(params)}/zbrt_containers/${params.forwarder_id}`, params);
