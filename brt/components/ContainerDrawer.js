@@ -1,15 +1,12 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { connect } from 'dva';
 import * as _ from 'lodash';
 import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
 import { formatMessage } from 'umi-plugin-react/locale';
 import { Drawer, Timeline } from 'antd';
-import { DeleteOutlined } from '@ant-design/icons';
 import { gregorianToDate } from '@/pages/onnet-portal/core/utils/subroutine';
 import ContainerActionDrawer from './ContainerActionDrawer';
-
-import styles from '@/pages/onnet-portal/core/style.less';
 
 const ContainerDrawer = props => {
   const [isActionDrawerVisible, setIsActionDrawerVisible] = useState(false);

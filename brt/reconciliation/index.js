@@ -5,9 +5,8 @@ import { Card, Switch, Table } from 'antd';
 import { useMediaQuery } from 'react-responsive';
 import Moment from 'react-moment';
 import * as _ from 'lodash';
-import { gregorianToDate } from '@/pages/onnet-portal/core/utils/subroutine';
 
-import { CloseOutlined, CheckOutlined, EditOutlined } from '@ant-design/icons';
+import { CloseOutlined, CheckOutlined } from '@ant-design/icons';
 import { PageHeaderWrapper } from '@ant-design/pro-layout';
 import BRTChildFlush from '../components/BRTChildFlush';
 import BRTChildSearch from '../components/BRTChildSearch';
@@ -28,7 +27,7 @@ const BRTContainers = props => {
   const [selectedContainer, setSelectedContainer] = useState(false);
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
 
-  const { dispatch, settings, kz_account, child_account, brt_child_account } = props;
+  const { dispatch, kz_account, child_account, brt_child_account } = props;
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
 
@@ -93,7 +92,7 @@ const BRTContainers = props => {
       title: formatMessage({ id: 'core.Date', defaultMessage: 'Date' }),
       dataIndex: 'date',
       key: 'date',
-      render: (text, record) => <Moment format="YYYY-MM-DD">{text}</Moment>,
+      render: text => <Moment format="YYYY-MM-DD">{text}</Moment>,
       align: 'center',
     },
     {
@@ -113,7 +112,8 @@ const BRTContainers = props => {
       title: formatMessage({ id: 'core.Agreed', defaultMessage: 'Agreed' }),
       dataIndex: 'reconciliation_agreed',
       key: 'reconciliation_agreed',
-      render: (text, record) => (JSON.parse(record.reconciliation_agreed) ? <CheckOutlined /> : <CloseOutlined />),
+      render: (text, record) =>
+        JSON.parse(record.reconciliation_agreed) ? <CheckOutlined /> : <CloseOutlined />,
       align: 'center',
     },
     {
@@ -211,8 +211,7 @@ const BRTContainers = props => {
 };
 
 export default connect(
-  ({ settings, kz_login, kz_account, kz_children, child_account, brt_child_account }) => ({
-    settings,
+  ({ kz_login, kz_account, kz_children, child_account, brt_child_account }) => ({
     kz_login,
     kz_account,
     kz_children,

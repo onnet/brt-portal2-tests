@@ -7,12 +7,10 @@ import { InfoCircleOutlined } from '@ant-design/icons';
 import { Table, Button, Card } from 'antd';
 
 import styles from './style.less';
-import { resellerStatus } from '@/pages/onnet-portal/core/services/kazoo';
-import { runAndDispatch } from '@/pages/onnet-portal/core/utils/subroutine';
 import { cardProps } from '@/pages/onnet-portal/core/utils/props';
 
 const AccountDetails = props => {
-  const { dispatch, kz_account, child_account, brt_child_account } = props;
+  const { dispatch, kz_account, brt_child_account } = props;
 
   useEffect(() => {
     if (kz_account.data) {
@@ -37,11 +35,10 @@ const AccountDetails = props => {
       name: `${formatMessage({
         id: 'brt.INN',
         defaultMessage: 'INN',
-      })} /
-	     ${formatMessage({
-         id: 'brt.KPP',
-         defaultMessage: 'KPP',
-       })}`,
+      })} / ${formatMessage({
+        id: 'brt.KPP',
+        defaultMessage: 'KPP',
+      })}`,
       value: `${_.get(brt_child_account, 'data.mdm_stakeholder.accounting_code', null)} / ${_.get(
         brt_child_account,
         'data.mdm_stakeholder.kpp',
@@ -74,7 +71,10 @@ const AccountDetails = props => {
               id: 'reseller_portal.account_details',
               defaultMessage: 'Account details',
             })}
-            <Button type="link" onClick={() => funReactJson(_.omit(brt_child_account, 'auth_token'))}>
+            <Button
+              type="link"
+              onClick={() => funReactJson(_.omit(brt_child_account, 'auth_token'))}
+            >
               <InfoCircleOutlined />
             </Button>
           </Fragment>
@@ -93,12 +93,9 @@ const AccountDetails = props => {
   );
 };
 
-export default connect(
-  ({ kz_login, kz_account, kz_children, child_account, brt_child_account }) => ({
-    kz_login,
-    kz_account,
-    kz_children,
-    child_account,
-    brt_child_account,
-  }),
-)(AccountDetails);
+export default connect(({ kz_login, kz_account, kz_children, brt_child_account }) => ({
+  kz_login,
+  kz_account,
+  kz_children,
+  brt_child_account,
+}))(AccountDetails);

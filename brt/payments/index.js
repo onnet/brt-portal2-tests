@@ -1,13 +1,11 @@
 import React, { useState, useEffect, Fragment } from 'react';
 import { connect } from 'dva';
 import { formatMessage } from 'umi-plugin-react/locale';
-import { Card, Switch, Table, Dropdown, Badge } from 'antd';
+import { Card, Switch, Table } from 'antd';
 import { useMediaQuery } from 'react-responsive';
 import Moment from 'react-moment';
 import * as _ from 'lodash';
-import { gregorianToDate } from '@/pages/onnet-portal/core/utils/subroutine';
 
-import { EditOutlined } from '@ant-design/icons';
 import { PageHeaderWrapper } from '@ant-design/pro-layout';
 import BRTChildFlush from '../components/BRTChildFlush';
 import BRTChildSearch from '../components/BRTChildSearch';
@@ -23,10 +21,9 @@ const BRTContainers = props => {
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
   const [dataSource, setDataSource] = useState([]);
   const [dataPayments, setDataPayments] = useState([]);
-  const [selectedContainer, setSelectedContainer] = useState(false);
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
 
-  const { dispatch, settings, kz_account, child_account, brt_child_account } = props;
+  const { dispatch, kz_account, child_account, brt_child_account } = props;
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
 
@@ -87,7 +84,7 @@ const BRTContainers = props => {
       dataIndex: 'date',
       key: 'date',
       width: '7em',
-      render: (text, record) => <Moment format="YYYY-MM-DD">{text}</Moment>,
+      render: text => <Moment format="YYYY-MM-DD">{text}</Moment>,
     },
     {
       title: formatMessage({ id: 'core.Number', defaultMessage: 'Number' }),
@@ -102,13 +99,16 @@ const BRTContainers = props => {
       key: 'payment_order',
       align: 'center',
       width: '15em',
-      render: (text, record) =>
-	<Fragment>
-	<b>№ </b>
-	<b>{record.inputdoc_number} </b>
-	<b>от </b>
-	<b><Moment format="YYYY-MM-DD">{record.inputdoc_date}</Moment></b>
-	</Fragment>,
+      render: (text, record) => (
+        <Fragment>
+          <b>№ </b>
+          <b>{record.inputdoc_number} </b>
+          <b>от </b>
+          <b>
+            <Moment format="YYYY-MM-DD">{record.inputdoc_date}</Moment>
+          </b>
+        </Fragment>
+      ),
     },
     {
       title: formatMessage({ id: 'core.Amount', defaultMessage: 'Amount' }),
@@ -116,7 +116,7 @@ const BRTContainers = props => {
       key: 'doc_amount',
       align: 'center',
       width: '9em',
-      render: (text) => <b>{text}</b>,
+      render: text => <b>{text}</b>,
     },
     {
       title: formatMessage({ id: 'core.Payment_purpose', defaultMessage: 'Payment purpose' }),
@@ -127,33 +127,38 @@ const BRTContainers = props => {
     },
   ];
 
-  const expandedRowRender = (record) => {
-	  console.log('expandedRowTable record: ', record.payment_description);
+  const expandedRowRender = record => {
+    console.log('expandedRowTable record: ', record.payment_description);
     const cols = [
-      { title: formatMessage({ id: 'core.Reason', defaultMessage: 'Reason' }),
-	dataIndex: 'invoice', 
-	key: 'invoice',
+      {
+        title: formatMessage({ id: 'core.Reason', defaultMessage: 'Reason' }),
+        dataIndex: 'invoice',
+        key: 'invoice',
         align: 'center',
       },
-      { title: formatMessage({ id: 'core.Amount', defaultMessage: 'Amount' }),
-	dataIndex: 'settlement_payment',
-	key: 'settlement_payment',
+      {
+        title: formatMessage({ id: 'core.Amount', defaultMessage: 'Amount' }),
+        dataIndex: 'settlement_payment',
+        key: 'settlement_payment',
         align: 'center',
       },
-      { title: formatMessage({ id: 'core.VAT', defaultMessage: 'VAT' }),
-	dataIndex: 'tax_amount',
-	key: 'tax_amount',
+      {
+        title: formatMessage({ id: 'core.VAT', defaultMessage: 'VAT' }),
+        dataIndex: 'tax_amount',
+        key: 'tax_amount',
         align: 'center',
       },
     ];
-    return <Table
-	     columns={cols}
-	     dataSource={record.payment_description}
-	     pagination={false}
-	     footer={() => <p/>}
-	     bordered
-	     style={{margin: '2em'}}
-           />;
+    return (
+      <Table
+        columns={cols}
+        dataSource={record.payment_description}
+        pagination={false}
+        footer={() => <p />}
+        bordered
+        style={{ margin: '2em' }}
+      />
+    );
   };
 
   return (
@@ -179,7 +184,7 @@ const BRTContainers = props => {
                   {!isSmallDevice
                     ? formatMessage({
                         id: 'core.Payments',
-                        defaultMessage: "Payments",
+                        defaultMessage: 'Payments',
                       })
                     : null}
                   <HeaderSearch
@@ -214,7 +219,7 @@ const BRTContainers = props => {
                   loading={dataSourceLoading}
                   size="small"
                   rowKey={record => record.id}
-		  expandable={{ expandedRowRender }}
+                  expandable={{ expandedRowRender }}
                 />
               }
             />
@@ -228,8 +233,7 @@ const BRTContainers = props => {
 };
 
 export default connect(
-  ({ settings, kz_login, kz_account, kz_children, child_account, brt_child_account }) => ({
-    settings,
+  ({ kz_login, kz_account, kz_children, child_account, brt_child_account }) => ({
     kz_login,
     kz_account,
     kz_children,

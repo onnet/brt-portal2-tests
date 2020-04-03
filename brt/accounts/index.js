@@ -1,7 +1,6 @@
-import React, { useEffect, Fragment } from 'react';
+import React, { useEffect } from 'react';
 import { connect } from 'dva';
 import { formatMessage } from 'umi-plugin-react/locale';
-import { List } from 'antd';
 import Masonry from 'react-masonry-css';
 import { PageHeaderWrapper } from '@ant-design/pro-layout';
 import BRTChildFlush from '../components/BRTChildFlush';
@@ -15,7 +14,7 @@ import AccountContacts from './AccountContacts';
 import { masonryBreakpointCols } from '@/pages/onnet-portal/core/utils/props';
 
 const BRTPortal = props => {
-  const { dispatch, kz_account, child_account, brt_child_account } = props;
+  const { dispatch, kz_account, brt_child_account } = props;
 
   useEffect(() => {
     if (kz_account.data) {
@@ -65,12 +64,9 @@ const BRTPortal = props => {
   );
 };
 
-export default connect(
-  ({ kz_login, kz_account, kz_children, child_account, brt_child_account }) => ({
-    kz_login,
-    kz_account,
-    kz_children,
-    child_account,
-    brt_child_account,
-  }),
-)(BRTPortal);
+export default connect(({ kz_login, kz_account, kz_children, brt_child_account }) => ({
+  kz_login,
+  kz_account,
+  kz_children,
+  brt_child_account,
+}))(BRTPortal);

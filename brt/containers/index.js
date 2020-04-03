@@ -94,13 +94,13 @@ const BRTContainers = props => {
       title: formatMessage({ id: 'core.ArrivalDate', defaultMessage: 'Arrival date' }),
       dataIndex: 'created',
       key: 'created',
-      render: (text, record) => <Moment format="YYYY-MM-DD HH:mm">{gregorianToDate(text)}</Moment>,
+      render: text => <Moment format="YYYY-MM-DD HH:mm">{gregorianToDate(text)}</Moment>,
     },
     {
       title: formatMessage({ id: 'core.LastOperation', defaultMessage: 'Last operation' }),
       dataIndex: 'modified',
       key: 'modified',
-      render: (text, record) => <Moment format="YYYY-MM-DD HH:mm">{gregorianToDate(text)}</Moment>,
+      render: text => <Moment format="YYYY-MM-DD HH:mm">{gregorianToDate(text)}</Moment>,
     },
     {
       title: formatMessage({ id: 'core.ContainerType', defaultMessage: 'Container type' }),

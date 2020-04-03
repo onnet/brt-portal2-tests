@@ -9,7 +9,10 @@ export function zbrtChildren(params: FormDataTyp): Promise<any> {
 }
 
 export function bp1cServicesProvided(params: FormDataTyp): Promise<any> {
-  return kzRequest(`${accountsUrl(params)}/zbrt_bp1c/services_provided${timeRange(params)}`, params);
+  return kzRequest(
+    `${accountsUrl(params)}/zbrt_bp1c/services_provided${timeRange(params)}`,
+    params,
+  );
 }
 
 export function bp1cPayments(params: FormDataTyp): Promise<any> {

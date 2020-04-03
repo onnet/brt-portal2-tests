@@ -1,20 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { connect } from 'dva';
 import ReactJson from 'react-json-view';
-import * as _ from 'lodash';
-import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
 import { formatMessage } from 'umi-plugin-react/locale';
-import { Drawer, Timeline } from 'antd';
-import { DeleteOutlined } from '@ant-design/icons';
-import { gregorianToDate } from '@/pages/onnet-portal/core/utils/subroutine';
+import { Drawer } from 'antd';
 import { zbrts } from '@/pages/brt-portal/services/zbrt';
-import styles from '@/pages/onnet-portal/core/style.less';
 import { reactJsonProps } from '@/pages/onnet-portal/core/utils/props';
 
 const ContainerActionDrawer = props => {
   const [actionData, setActionData] = useState({});
-  const [dataSourceLoading, setDataSourceLoading] = useState(false);
 
   const {
     settings,
@@ -35,7 +29,6 @@ const ContainerActionDrawer = props => {
   }, [kz_account, brt_child_account, child_account, selectedAction]);
 
   function setActionState() {
-    setDataSourceLoading(true);
     setActionData({});
     zbrts({
       account_id: child_account.data.id,
@@ -45,7 +38,6 @@ const ContainerActionDrawer = props => {
       .then(resp => {
         console.log('zbrts resp: ', resp);
         setActionData(resp.data);
-        setDataSourceLoading(false);
       })
       .catch(() => console.log('Oops errors!'));
   }

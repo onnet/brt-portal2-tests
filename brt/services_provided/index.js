@@ -5,9 +5,7 @@ import { Card, Switch, Table } from 'antd';
 import { useMediaQuery } from 'react-responsive';
 import Moment from 'react-moment';
 import * as _ from 'lodash';
-import { gregorianToDate } from '@/pages/onnet-portal/core/utils/subroutine';
 
-import { EditOutlined } from '@ant-design/icons';
 import { PageHeaderWrapper } from '@ant-design/pro-layout';
 import BRTChildFlush from '../components/BRTChildFlush';
 import BRTChildSearch from '../components/BRTChildSearch';
@@ -25,7 +23,7 @@ const ServicesProvided = props => {
   const [dataSales, setDataSales] = useState([]);
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
 
-  const { dispatch, settings, kz_account, child_account, brt_child_account } = props;
+  const { dispatch, kz_account, child_account, brt_child_account } = props;
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
 
@@ -85,7 +83,7 @@ const ServicesProvided = props => {
       title: formatMessage({ id: 'core.Date', defaultMessage: 'Date' }),
       dataIndex: 'date',
       key: 'date',
-      render: (text, record) => <Moment format="YYYY-MM-DD">{text}</Moment>,
+      render: text => <Moment format="YYYY-MM-DD">{text}</Moment>,
     },
     {
       title: formatMessage({ id: 'core.Number', defaultMessage: 'Number' }),
@@ -101,45 +99,51 @@ const ServicesProvided = props => {
     },
   ];
 
-  const expandedRowRender = (record) => {
+  const expandedRowRender = record => {
     console.log('expandedRowTable record: ', record.services_description);
     const cols = [
-      { title: formatMessage({ id: 'core.Reason', defaultMessage: 'Reason' }),
+      {
+        title: formatMessage({ id: 'core.Reason', defaultMessage: 'Reason' }),
         dataIndex: 'nomenclature',
         key: 'nomenclature',
         align: 'left',
       },
-      { title: formatMessage({ id: 'core.Price', defaultMessage: 'Price' }),
+      {
+        title: formatMessage({ id: 'core.Price', defaultMessage: 'Price' }),
         dataIndex: 'price',
         key: 'price',
         align: 'center',
       },
-      { title: formatMessage({ id: 'core.Quantity', defaultMessage: 'Quantity' }),
+      {
+        title: formatMessage({ id: 'core.Quantity', defaultMessage: 'Quantity' }),
         dataIndex: 'quantity',
         key: 'quantity',
         align: 'center',
       },
-      { title: formatMessage({ id: 'core.Amount', defaultMessage: 'Amount' }),
+      {
+        title: formatMessage({ id: 'core.Amount', defaultMessage: 'Amount' }),
         dataIndex: 'amount',
         key: 'amount',
         align: 'center',
       },
-      { title: formatMessage({ id: 'core.VAT', defaultMessage: 'VAT' }),
+      {
+        title: formatMessage({ id: 'core.VAT', defaultMessage: 'VAT' }),
         dataIndex: 'tax_amount',
         key: 'tax_amount',
         align: 'center',
       },
     ];
-    return <Table
-             columns={cols}
-             dataSource={record.services_description}
-             pagination={false}
-             footer={() => <p/>}
-             bordered
-             style={{margin: '2em'}}
-           />;
+    return (
+      <Table
+        columns={cols}
+        dataSource={record.services_description}
+        pagination={false}
+        footer={() => <p />}
+        bordered
+        style={{ margin: '2em' }}
+      />
+    );
   };
-
 
   return (
     <PageHeaderWrapper
@@ -213,8 +217,7 @@ const ServicesProvided = props => {
 };
 
 export default connect(
-  ({ settings, kz_login, kz_account, kz_children, child_account, brt_child_account }) => ({
-    settings,
+  ({ kz_login, kz_account, kz_children, child_account, brt_child_account }) => ({
     kz_login,
     kz_account,
     kz_children,
