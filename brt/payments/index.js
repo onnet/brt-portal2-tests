@@ -101,12 +101,7 @@ const BRTContainers = props => {
       width: '15em',
       render: (text, record) => (
         <Fragment>
-          <b>№ </b>
-          <b>{record.inputdoc_number} </b>
-          <b>от </b>
-          <b>
-            <Moment format="YYYY-MM-DD">{record.inputdoc_date}</Moment>
-          </b>
+          № {record.inputdoc_number} от <Moment format="YYYY-MM-DD">{record.inputdoc_date}</Moment>
         </Fragment>
       ),
     },
@@ -116,7 +111,7 @@ const BRTContainers = props => {
       key: 'doc_amount',
       align: 'center',
       width: '9em',
-      render: text => <b>{text}</b>,
+      render: text => text,
     },
     {
       title: formatMessage({ id: 'core.Payment_purpose', defaultMessage: 'Payment purpose' }),
