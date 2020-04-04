@@ -1,17 +1,17 @@
 @font-face {
-    font-family: Europe;
-    src: url("../fonts/europe-normal.ttf");
-    font-weight: normal;
+  font-family: Europe;
+  src: url('../fonts/europe-normal.ttf');
+  font-weight: normal;
 }
 
 @font-face {
-    font-family: Europe;
-    src: url("../fonts/europe-bold.ttf");
-    font-weight: bold;
+  font-family: Europe;
+  src: url('../fonts/europe-bold.ttf');
+  font-weight: bold;
 }
 
 @font-face {
-    font-family: Europe;
-    src: url("../fonts/europe-italic.ttf");
-    font-style: italic;
+  font-family: Europe;
+  src: url('../fonts/europe-italic.ttf');
+  font-style: italic;
 }

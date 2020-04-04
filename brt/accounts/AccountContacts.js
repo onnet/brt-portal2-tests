@@ -24,12 +24,15 @@ const AccountContacts = props => {
         .then(resp => {
           if (isSubscribed) {
             setDataSource(resp);
-            console.log(`zbrtContacts child_account.data.id: ${child_account.data.id} resp: `, resp);
+            console.log(
+              `zbrtContacts child_account.data.id: ${child_account.data.id} resp: `,
+              resp,
+            );
           }
         })
         .catch(() => console.log('Oops errors!'));
     }
-    return () => isSubscribed = false;
+    return () => (isSubscribed = false);
   }, [child_account]);
 
   const columns = [

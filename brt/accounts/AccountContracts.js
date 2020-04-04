@@ -15,7 +15,7 @@ const AccountContracts = props => {
   const { child_account } = props;
 
   useEffect(() => {
-    let isSubscribed = true
+    let isSubscribed = true;
     if (_.get(child_account, 'data')) {
       zbrtContracts({
         account_id: child_account.data.id,
@@ -24,12 +24,15 @@ const AccountContracts = props => {
         .then(resp => {
           if (isSubscribed) {
             setDataSource(resp);
-            console.log(`zbrtContracts child_account.data.id: ${child_account.data.id} resp: `, resp);
+            console.log(
+              `zbrtContracts child_account.data.id: ${child_account.data.id} resp: `,
+              resp,
+            );
           }
         })
         .catch(() => console.log('Oops errors!'));
     }
-    return () => isSubscribed = false;
+    return () => (isSubscribed = false);
   }, [child_account]);
 
   const columns = [
