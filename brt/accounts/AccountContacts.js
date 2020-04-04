@@ -15,17 +15,21 @@ const AccountContacts = props => {
   const { settings, child_account } = props;
 
   useEffect(() => {
+    let isSubscribed = true;
     if (_.get(child_account, 'data')) {
       zbrtContacts({
         account_id: child_account.data.id,
         method: 'GET',
       })
         .then(resp => {
-          setDataSource(resp);
-          console.log(`zbrtContacts child_account.data.id: ${child_account.data.id} resp: `, resp);
+          if (isSubscribed) {
+            setDataSource(resp);
+            console.log(`zbrtContacts child_account.data.id: ${child_account.data.id} resp: `, resp);
+          }
         })
         .catch(() => console.log('Oops errors!'));
     }
+    return () => isSubscribed = false;
   }, [child_account]);
 
   const columns = [
@@ -78,12 +82,14 @@ const AccountContacts = props => {
   return (
     <Card hoverable className={styles.card} {...cardProps}>
       <Card.Meta
+        key="accountcontactscardmeta"
         title={formatMessage({
           id: 'core.Contacts',
           defaultMessage: 'Contacts',
         })}
         description={
           <Table
+            key="accountcontactstable"
             dataSource={dataSource.data}
             columns={columns}
             pagination={false}

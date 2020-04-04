@@ -15,24 +15,28 @@ const AccountContracts = props => {
   const { child_account } = props;
 
   useEffect(() => {
+    let isSubscribed = true
     if (_.get(child_account, 'data')) {
       zbrtContracts({
         account_id: child_account.data.id,
         method: 'GET',
       })
         .then(resp => {
-          setDataSource(resp);
-          console.log(`zbrtContracts child_account.data.id: ${child_account.data.id} resp: `, resp);
+          if (isSubscribed) {
+            setDataSource(resp);
+            console.log(`zbrtContracts child_account.data.id: ${child_account.data.id} resp: `, resp);
+          }
         })
         .catch(() => console.log('Oops errors!'));
     }
+    return () => isSubscribed = false;
   }, [child_account]);
 
   const columns = [
     {
       title: formatMessage({ id: 'core.Number', defaultMessage: 'Number' }),
       dataIndex: 'name',
-      key: 'name',
+      key: 'contract_name',
     },
     {
       title: formatMessage({ id: 'core.Contract_period', defaultMessage: 'Contract period' }),
@@ -50,13 +54,13 @@ const AccountContracts = props => {
     {
       title: formatMessage({ id: 'core.Type', defaultMessage: 'Type' }),
       dataIndex: 'type',
-      key: 'type',
+      key: 'contract_type',
       align: 'center',
     },
     {
       title: formatMessage({ id: 'core.Status', defaultMessage: 'Status' }),
       dataIndex: 'status',
-      key: 'status',
+      key: 'contract_status',
       align: 'center',
     },
   ];
@@ -64,16 +68,18 @@ const AccountContracts = props => {
   return (
     <Card hoverable className={styles.card} {...cardProps}>
       <Card.Meta
+        key="contractcardmeta1"
         title={formatMessage({
           id: 'core.Contracts',
           defaultMessage: 'Contracts',
         })}
         description={
           <Table
+            key="contracttable1"
             dataSource={dataSource.data}
             columns={columns}
             pagination={false}
-            showHeader
+            showHeader={false}
             size="small"
           />
         }
