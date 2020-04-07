@@ -16,8 +16,10 @@ import { cardProps } from '@/pages/onnet-portal/core/utils/props';
 import styles from '@/pages/onnet-portal/core/style.less';
 import HeaderSearch from '@/pages/onnet-portal/core/components/HeaderSearch';
 import gh_styles from '@/pages/onnet-portal/core/components/HeaderSearch/globhead.less';
+import Payments from './Payments';
+import Refunds from './Refunds';
 
-const BRTContainers = props => {
+const BRTPaymentsRefunds = props => {
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
   const [dataSource, setDataSource] = useState([]);
   const [dataPayments, setDataPayments] = useState([]);
@@ -174,53 +176,8 @@ const BRTContainers = props => {
     >
       {brt_child_account.data ? (
         <Fragment>
-          <Card hoverable className={styles.card} {...cardProps}>
-            <Card.Meta
-              title={
-                <Fragment>
-                  {!isSmallDevice
-                    ? formatMessage({
-                        id: 'core.Payments',
-                        defaultMessage: 'Payments',
-                      })
-                    : null}
-                  <HeaderSearch
-                    className={`${gh_styles.action} ${gh_styles.search}`}
-                    style={{ marginLeft: '1em', display: 'inline-flex' }}
-                    onSearch={value => {
-                      console.log('input', value);
-                    }}
-                    onChange={onSearchChange}
-                  />
-                  <p style={{ float: 'right', display: 'inline-flex' }}>
-                    {!isSmallDevice
-                      ? `${formatMessage({
-                          id: 'core.pagination',
-                          defaultMessage: 'pagination',
-                        })}: `
-                      : null}
-                    <Switch
-                      style={{ marginLeft: '1em', marginTop: '0.4em' }}
-                      checked={!!isPaginated}
-                      onChange={handlePagination}
-                      size="small"
-                    />
-                  </p>
-                </Fragment>
-              }
-              description={
-                <Table
-                  dataSource={dataSource}
-                  columns={columns}
-                  pagination={isPaginated}
-                  loading={dataSourceLoading}
-                  size="small"
-                  rowKey={record => record.id}
-                  expandable={{ expandedRowRender }}
-                />
-              }
-            />
-          </Card>
+	  <Payments />
+	  <Refunds />
         </Fragment>
       ) : (
         <BRTChildrenTable />
@@ -237,4 +194,4 @@ export default connect(
     child_account,
     brt_child_account,
   }),
-)(BRTContainers);
+)(BRTPaymentsRefunds);

@@ -19,6 +19,10 @@ export function bp1cPayments(params: FormDataTyp): Promise<any> {
   return kzRequest(`${accountsUrl(params)}/zbrt_bp1c/payments${timeRange(params)}`, params);
 }
 
+export function bp1cRefunds(params: FormDataTyp): Promise<any> {
+  return kzRequest(`${accountsUrl(params)}/zbrt_bp1c/refunds${timeRange(params)}`, params);
+}
+
 export function bp1cReconciliation(params: FormDataTyp): Promise<any> {
   return kzRequest(`${accountsUrl(params)}/zbrt_bp1c/reconciliation${timeRange(params)}`, params);
 }
