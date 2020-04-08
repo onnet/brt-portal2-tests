@@ -18,6 +18,7 @@ import styles from '@/pages/onnet-portal/core/style.less';
 import HeaderSearch from '@/pages/onnet-portal/core/components/HeaderSearch';
 import gh_styles from '@/pages/onnet-portal/core/components/HeaderSearch/globhead.less';
 import ContainerDrawer from '../components/ContainerDrawer';
+import DownloadBP1CDoc from '../components/DownloadBP1CDoc';
 
 const BRTContainers = props => {
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
@@ -127,6 +128,19 @@ const BRTContainers = props => {
       dataIndex: 'discrepancy',
       key: 'discrepancy',
       align: 'center',
+    },
+    {
+      title: '',
+      dataIndex: '',
+      key: 'x',
+      render: record =>
+	        record.attachment_exists ?
+	          <DownloadBP1CDoc
+	            account_id={child_account.data.id}
+	            doc_id={record.id}
+	            filename='reconciliation_file.pdf'
+	          />
+	          : null,
     },
   ];
 

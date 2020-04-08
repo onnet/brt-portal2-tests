@@ -1,4 +1,5 @@
-import { kzRequest, accountsUrl, timeRange } from '@/pages/onnet-portal/core/services/kazoo';
+import request from '@/pages/onnet-portal/core/utils/request_kazoo';
+import { kzRequest, accountsUrl, timeRange, PDF_HEADERS } from '@/pages/onnet-portal/core/services/kazoo';
 
 export function zbrtVariables(params: FormDataTyp): Promise<any> {
   return kzRequest(`${accountsUrl(params)}/zbrt_variables`, params);
@@ -13,6 +14,19 @@ export function bp1cServicesProvided(params: FormDataTyp): Promise<any> {
     `${accountsUrl(params)}/zbrt_bp1c/services_provided${timeRange(params)}`,
     params,
   );
+}
+
+export function bp1cDocument(params: FormDataTyp): Promise<any> {
+  return kzRequest(`${accountsUrl(params)}/zbrt_bp1c/${params.doc_id}`, params);
+}
+
+export function bp1cAttachment(params) {
+  const url = `${accountsUrl(params)}/zbrt_bp1c/${params.doc_id}?accept=pdf&filename=${params.filename }`;
+  return request(url, {
+    method: 'GET',
+    headers: PDF_HEADERS(),
+    responseType: 'blob',
+  });
 }
 
 export function bp1cPayments(params: FormDataTyp): Promise<any> {
