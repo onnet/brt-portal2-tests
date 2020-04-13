@@ -1,11 +1,5 @@
-import { AnyAction, Reducer } from 'redux';
-import { EffectsCommandMap } from 'dva';
+import { Effect, Reducer, getDvaApp } from 'umi';
 import { zbrtVariables } from '@/pages/brt-portal/services/zbrt';
-
-export type Effect = (
-  action: AnyAction,
-  effects: EffectsCommandMap & { select: <T>(func: (state: {}) => T) => T },
-) => void;
 
 export interface ModelType {
   namespace: string;
@@ -31,18 +25,18 @@ const Model: ModelType = {
         type: 'update',
         payload: response,
       });
-      window.g_app._store.dispatch({
+      getDvaApp()._store.dispatch({
         type: 'child_brief_users/refresh',
         payload,
       });
-      window.g_app._store.dispatch({ type: 'authority/refresh', payload: {} });
+      getDvaApp()._store.dispatch({ type: 'authority/refresh', payload: {} });
     },
     *flush(_, { put }) {
       yield put({
         type: 'update',
         payload: {},
       });
-      window.g_app._store.dispatch({ type: 'authority/refresh', payload: {} });
+      getDvaApp()._store.dispatch({ type: 'authority/refresh', payload: {} });
     },
   },
 

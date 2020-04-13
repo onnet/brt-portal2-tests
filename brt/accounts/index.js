@@ -1,6 +1,5 @@
 import React, { useEffect } from 'react';
-import { connect } from 'dva';
-import { formatMessage } from 'umi-plugin-react/locale';
+import { formatMessage, connect } from 'umi';
 import Masonry from 'react-masonry-css';
 import { PageHeaderWrapper } from '@ant-design/pro-layout';
 import BRTChildFlush from '../components/BRTChildFlush';

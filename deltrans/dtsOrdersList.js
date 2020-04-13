@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { connect } from 'dva';
-import { formatMessage } from 'umi-plugin-react/locale';
+import { formatMessage, connect } from 'umi';
 import { Table } from 'antd';
 import { PageHeaderWrapper } from '@ant-design/pro-layout';
 import { listOrders } from './services/deltrans';

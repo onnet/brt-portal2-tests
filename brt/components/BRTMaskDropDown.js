@@ -1,10 +1,8 @@
 import React from 'react';
-import { connect } from 'dva';
-import router from 'umi/router';
 import * as _ from 'lodash';
 import { DownOutlined, UserOutlined } from '@ant-design/icons';
 import { Menu, Dropdown, Button, message } from 'antd';
-import { formatMessage } from 'umi-plugin-react/locale';
+import { formatMessage, connect, history } from 'umi';
 
 const BRTMaskDropDown = props => {
   const { dispatch, brt_child_account, child_account, child_brief_users } = props;
@@ -74,9 +72,9 @@ const BRTMaskDropDown = props => {
       type: 'brt_children/flush',
     });
     if (child_account.data.is_reseller) {
-      router.push('/int/reseller_portal/accounts');
+      history.push('/int/reseller_portal/accounts');
     } else {
-      router.push('/int/dashboard');
+      history.push('/int/dashboard');
     }
   }
 

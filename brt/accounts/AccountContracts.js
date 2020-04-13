@@ -1,7 +1,6 @@
 import React, { useState, useEffect, Fragment } from 'react';
-import { connect } from 'dva';
 import * as _ from 'lodash';
-import { formatMessage } from 'umi-plugin-react/locale';
+import { formatMessage, connect } from 'umi';
 import Moment from 'react-moment';
 import { Table, Card } from 'antd';
 

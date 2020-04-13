@@ -1,13 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import { connect } from 'dva';
-import { formatMessage } from 'umi-plugin-react/locale';
+import { formatMessage, connect } from 'umi';
 import { InfoCircleOutlined } from '@ant-design/icons';
 import { Table } from 'antd';
 import { PageHeaderWrapper } from '@ant-design/pro-layout';
 import Moment from 'react-moment';
 import moment from 'moment';
 import { isugdpDeliveryRemoveStatementList } from './services/brt';
-import { info_details_fun } from '@/pages/onnet-portal/core/components/info_details';
+import info_details_fun from '@/pages/onnet-portal/core/components/info_details';
 
 const DeliveryRemoveStatement = props => {
   const { settings, kz_account } = props;

@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { connect } from 'dva';
 import * as _ from 'lodash';
-import { formatMessage } from 'umi-plugin-react/locale';
+import { formatMessage, connect } from 'umi';
 import { findPhoneNumbersInText } from 'libphonenumber-js';
 import { Table, Card, Tag } from 'antd';
 

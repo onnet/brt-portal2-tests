@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { connect } from 'dva';
 import ReactJson from 'react-json-view';
 import { useMediaQuery } from 'react-responsive';
-import { formatMessage } from 'umi-plugin-react/locale';
+import { formatMessage, connect } from 'umi';
 import { Drawer } from 'antd';
 import { zbrts } from '@/pages/brt-portal/services/zbrt';
 import { reactJsonProps } from '@/pages/onnet-portal/core/utils/props';

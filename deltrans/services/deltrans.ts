@@ -2,7 +2,7 @@ import request from '@/pages/onnet-portal/core/utils/request_kazoo';
 import { JSON_HEADERS } from '@/pages/onnet-portal/core/services/kazoo';
 
 function ordersUrl(params) {
-  const redux_state = window.g_app._store.getState();
+  const redux_state = getDvaApp()._store.getState();
   const API_URL_V2 = redux_state.settings.crossbarUrlV2;
   const url = `${API_URL_V2}/accounts/${params.account_id}/deltransmsk/orders`;
   console.log(url);
