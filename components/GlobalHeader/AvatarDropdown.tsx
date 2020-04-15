@@ -22,8 +22,7 @@ const AvatarDropdown = props => {
         dispatch({
           type: 'kz_login/logout',
         });
-        history.push('/');
-        window.location.reload();
+        history.push('/ext/brtlogin');
       }
     } else if (key === 'user_profile') {
       setIsDrawerVisible(true);
