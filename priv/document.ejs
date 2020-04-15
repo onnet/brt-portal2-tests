@@ -30,6 +30,17 @@
       }
     </style>
     <% if (context.route.path == '/ext/brtlogin') { %>
+    <style>
+      #root {
+        display: flex;
+        min-height: 100vh;
+        flex-direction: column;
+      }
+
+      .maybe-short-page {
+        flex: 1;
+      }
+    </style>
       <script src="/brtp/js/main.js"></script>
       <link rel="stylesheet" type="text/css" href="/brtp/css/fonts.css" />
       <link rel="stylesheet" type="text/css" href="/brtp/css/base.css?3" />
