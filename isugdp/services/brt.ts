@@ -1,6 +1,6 @@
 import { getDvaApp } from 'umi';
-import request from '@/pages/onnet-portal/core/utils/request_kazoo';
-import { JSON_HEADERS } from '@/pages/onnet-portal/core/services/kazoo';
+import request from 'onnet-portal/core/utils/request_kazoo';
+import { JSON_HEADERS } from 'onnet-portal/core/services/kazoo';
 
 export function isugdpNsi(params: FormDataTyp): Promise<any> {
   const redux_state = getDvaApp()._store.getState();

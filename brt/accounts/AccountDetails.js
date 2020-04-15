@@ -1,12 +1,12 @@
 import React, { useEffect, Fragment } from 'react';
 import * as _ from 'lodash';
 import { formatMessage, connect } from 'umi';
-import funReactJson from '@/pages/onnet-portal/core/components/info_details';
+import funReactJson from 'onnet-portal/core/components/info_details';
 import { InfoCircleOutlined } from '@ant-design/icons';
 import { Table, Button, Card } from 'antd';
 
 import styles from './style.less';
-import { cardProps } from '@/pages/onnet-portal/core/utils/props';
+import { cardProps } from 'onnet-portal/core/utils/props';
 
 const AccountDetails = props => {
   const { dispatch, kz_account, brt_child_account } = props;

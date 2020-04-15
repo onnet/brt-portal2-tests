@@ -5,7 +5,7 @@ import Moment from 'react-moment';
 import { Table, Card } from 'antd';
 
 import styles from './style.less';
-import { cardProps } from '@/pages/onnet-portal/core/utils/props';
+import { cardProps } from 'onnet-portal/core/utils/props';
 import { zbrtContracts } from '@/pages/brt-portal/services/zbrt';
 
 const AccountContracts = props => {
@@ -81,7 +81,7 @@ const AccountContracts = props => {
             dataSource={dataSource.data}
             columns={columns}
             pagination={false}
-            showHeader={false}
+            showHeader={true}
             size="small"
           />
         }

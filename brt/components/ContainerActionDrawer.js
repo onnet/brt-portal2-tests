@@ -4,7 +4,7 @@ import { useMediaQuery } from 'react-responsive';
 import { formatMessage, connect } from 'umi';
 import { Drawer } from 'antd';
 import { zbrts } from '@/pages/brt-portal/services/zbrt';
-import { reactJsonProps } from '@/pages/onnet-portal/core/utils/props';
+import { reactJsonProps } from 'onnet-portal/core/utils/props';
 
 const ContainerActionDrawer = props => {
   const [actionData, setActionData] = useState({});

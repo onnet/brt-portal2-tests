@@ -12,10 +12,10 @@ import BRTChildSearch from '../components/BRTChildSearch';
 import BRTChildrenTable from '../components/BRTChildrenTable';
 import BRTMaskDropDown from '../components/BRTMaskDropDown';
 import { bp1cReconciliation } from '@/pages/brt-portal/services/zbrt';
-import { cardProps } from '@/pages/onnet-portal/core/utils/props';
-import styles from '@/pages/onnet-portal/core/style.less';
-import HeaderSearch from '@/pages/onnet-portal/core/components/HeaderSearch';
-import gh_styles from '@/pages/onnet-portal/core/components/HeaderSearch/globhead.less';
+import { cardProps } from 'onnet-portal/core/utils/props';
+import styles from 'onnet-portal/core/style.less';
+import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
+import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
 import ContainerDrawer from '../components/ContainerDrawer';
 import DownloadBP1CDoc from '../components/DownloadBP1CDoc';
 

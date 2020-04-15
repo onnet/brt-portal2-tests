@@ -6,7 +6,7 @@ import { PageHeaderWrapper } from '@ant-design/pro-layout';
 import Moment from 'react-moment';
 import moment from 'moment';
 import { isugdpNsi, isugdpNsiMeta } from './services/brt';
-import info_details_fun from '@/pages/onnet-portal/core/components/info_details';
+import info_details_fun from 'onnet-portal/core/components/info_details';
 
 const { Option } = Select;
 

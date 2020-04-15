@@ -1,5 +1,5 @@
-import request from '@/pages/onnet-portal/core/utils/request_kazoo';
-import { kzRequest, accountsUrl, timeRange, PDF_HEADERS } from '@/pages/onnet-portal/core/services/kazoo';
+import request from 'onnet-portal/core/utils/request_kazoo';
+import { kzRequest, accountsUrl, timeRange, PDF_HEADERS } from 'onnet-portal/core/services/kazoo';
 
 export function zbrtVariables(params: FormDataTyp): Promise<any> {
   return kzRequest(`${accountsUrl(params)}/zbrt_variables`, params);

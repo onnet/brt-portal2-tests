@@ -3,7 +3,7 @@ import { LogoutOutlined, UserOutlined } from '@ant-design/icons';
 import { Avatar, Menu } from 'antd';
 import { ClickParam } from 'antd/es/menu';
 import { history, connect, FormattedMessage } from 'umi';
-import EditUserDrawer from '@/pages/onnet-portal/core/components/UsersList/EditUserDrawer';
+import EditUserDrawer from 'onnet-portal/core/components/UsersList/EditUserDrawer';
 
 import HeaderDropdown from '../HeaderDropdown';
 import styles from './index.less';
@@ -22,6 +22,8 @@ const AvatarDropdown = props => {
         dispatch({
           type: 'kz_login/logout',
         });
+        history.push('/');
+        window.location.reload();
       }
     } else if (key === 'user_profile') {
       setIsDrawerVisible(true);

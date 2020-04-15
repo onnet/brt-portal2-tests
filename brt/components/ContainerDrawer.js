@@ -4,7 +4,7 @@ import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
 import { formatMessage, connect } from 'umi';
 import { Drawer, Timeline } from 'antd';
-import { gregorianToDate } from '@/pages/onnet-portal/core/utils/subroutine';
+import { gregorianToDate } from 'onnet-portal/core/utils/subroutine';
 import ContainerActionDrawer from './ContainerActionDrawer';
 
 const ContainerDrawer = props => {

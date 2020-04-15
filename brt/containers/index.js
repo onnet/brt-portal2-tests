@@ -4,7 +4,7 @@ import { Card, Switch, Table } from 'antd';
 import { useMediaQuery } from 'react-responsive';
 import Moment from 'react-moment';
 import * as _ from 'lodash';
-import { gregorianToDate } from '@/pages/onnet-portal/core/utils/subroutine';
+import { gregorianToDate } from 'onnet-portal/core/utils/subroutine';
 
 import { EditOutlined } from '@ant-design/icons';
 import { PageHeaderWrapper } from '@ant-design/pro-layout';
@@ -13,10 +13,10 @@ import BRTChildSearch from '../components/BRTChildSearch';
 import BRTChildrenTable from '../components/BRTChildrenTable';
 import BRTMaskDropDown from '../components/BRTMaskDropDown';
 import { zbrtContainers } from '@/pages/brt-portal/services/zbrt';
-import { cardProps } from '@/pages/onnet-portal/core/utils/props';
-import styles from '@/pages/onnet-portal/core/style.less';
-import HeaderSearch from '@/pages/onnet-portal/core/components/HeaderSearch';
-import gh_styles from '@/pages/onnet-portal/core/components/HeaderSearch/globhead.less';
+import { cardProps } from 'onnet-portal/core/utils/props';
+import styles from 'onnet-portal/core/style.less';
+import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
+import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
 import ContainerDrawer from '../components/ContainerDrawer';
 
 const BRTContainers = props => {

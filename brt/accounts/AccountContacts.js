@@ -5,7 +5,7 @@ import { findPhoneNumbersInText } from 'libphonenumber-js';
 import { Table, Card, Tag } from 'antd';
 
 import styles from './style.less';
-import { cardProps } from '@/pages/onnet-portal/core/utils/props';
+import { cardProps } from 'onnet-portal/core/utils/props';
 import { zbrtContacts } from '@/pages/brt-portal/services/zbrt';
 
 const AccountContacts = props => {

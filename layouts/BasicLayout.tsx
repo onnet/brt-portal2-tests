@@ -1,6 +1,5 @@
 import ProLayout, {
   MenuDataItem,
-  BasicLayoutProps as ProLayoutProps,
   Settings,
   SettingDrawer,
 } from '@ant-design/pro-layout';
@@ -11,18 +10,7 @@ import RightContent from '../components/GlobalHeader/RightContent';
 
 import logo from '../assets/logo.svg';
 
-export interface BasicLayoutProps extends ProLayoutProps {
-  breadcrumbNameMap: {
-    [path: string]: MenuDataItem;
-  };
-  route: ProLayoutProps['route'] & {
-    authority: string[];
-  };
-  settings: Settings;
-  dispatch: Dispatch;
-}
-
-export type BasicLayoutContext = { [K in 'location']: BasicLayoutProps[K] } & {
+export type BasicLayoutContext = { [K in 'location'] } & {
   breadcrumbNameMap: {
     [path: string]: MenuDataItem;
   };

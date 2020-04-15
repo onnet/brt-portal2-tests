@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { formatMessage, connect, getDvaApp } from 'umi';
 import { InfoCircleOutlined } from '@ant-design/icons';
 import { Button, Table } from 'antd';
-import info_details_fun from '@/pages/onnet-portal/core/components/info_details';
+import info_details_fun from 'onnet-portal/core/components/info_details';
 
 const ResellerChildrenTable = props => {
   const { settings, brt_children } = props;
