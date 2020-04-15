@@ -28,7 +28,7 @@ export default defineConfig({
   exportStatic: {},
   routes: [
 
-    { path: '/', redirect: '/login' },
+    { path: '/', redirect: '/ext/brtlogin' },
     {
       path: '/ext',
       component: '../pages/ext/BRTRULayout',
@@ -41,126 +41,13 @@ export default defineConfig({
         },
       ],
     },
-    {
-      path: '/login',
-      component: '../pages/onnet-portal/core/layouts/LoginLayout',
-      routes: [{ path: '/login', name: 'login', component: './onnet-portal/core/pages/login' }],
-    },
-    { path: '/dashboard', redirect: '/int/dashboard' },
+    { path: '/dashboard', redirect: '/int/brt/general_info' },
     {
       path: '/int',
-      component: './onnet-portal/core/layouts/BasicLayout',
-      Routes: ['src/pages/onnet-portal/core/layouts/Authorized'],
-      document: './src/pages/onnet-portal/document.ejs',
+      component: '@/pages/brt-portal/layouts/BasicLayout',
+      Routes: ['@/pages/brt-portal/layouts/Authorized'],
       authority: ['admin', 'user', 'reseller'],
       routes: [
-        {
-          name: 'dashboard',
-          path: '/int/dashboard',
-          component: './onnet-portal/core/pages/dashboard',
-          document: './src/pages/onnet-portal/document.ejs',
-          icon: 'dashboard',
-        },
-        { path: '/int/zone', component: './onnet-portal/core/pages/dashboard/zone_info' },
-        {
-          name: 'reseller_portal',
-          path: '/int/reseller_portal',
-          icon: 'account-book',
-          authority: ['superduper_admin', 'reseller', '!354c50fb268bf2da40e317dee90f7de3', '!acff8fd6047d4c81dfeb0d4719342484'],
-          routes: [
-            {
-              name: 'accounts',
-              path: '/int/reseller_portal/accounts',
-              component: './onnet-portal/reseller/portal',
-            },
-
-            {
-              name: 'settings',
-              path: '/int/reseller_portal/settings',
-              component: './onnet-portal/reseller/settings',
-            },
-            {
-              name: 'monitor',
-              path: '/int/reseller_portal/monitor', // icon: 'user',
-              routes: [
-                {
-                  name: 'current_calls',
-                  path: '/int/reseller_portal/monitor/calls',
-                  component: './onnet-portal/reseller/monitor/current_calls',
-                },
-                {
-                  name: 'amqp_messages',
-                  path: '/int/reseller_portal/monitor/amqp',
-                  component: './onnet-portal/reseller/monitor/amqp_messages',
-                },
-                {
-                  name: 'current_sip_registrations',
-                  path: '/int/reseller_portal/monitor/sip_registrations',
-                  component: './onnet-portal/reseller/monitor/current_registrations',
-                },
-              ],
-            },
-          ],
-        },
-        {
-          path: '/int/accounting',
-          name: 'accounting',
-          icon: 'money-collect',
-          authority: ['lanbilling'],
-          routes: [
-            {
-              name: 'payments',
-              path: '/int/accounting/finance_details',
-              component: './onnet-portal/lb/finance_details',
-              authority: ['lanbilling'],
-            },
-            {
-              name: 'documents',
-              path: '/int/accounting/documents',
-              component: './onnet-portal/lb/documents',
-              authority: ['lanbilling'],
-            },
-
-            {
-              name: 'statistics',
-              path: '/int/accounting/statistics',
-              component: './onnet-portal/lb/statistics',
-            },
-          ],
-        },
-        {
-          path: '/int/telephony',
-          name: 'telephony',
-          icon: 'phone',
-          authority: ['telephony','!acff8fd6047d4c81dfeb0d4719342484','!354c50fb268bf2da40e317dee90f7de3'],
-          routes: [
-            {
-              name: 'general_settings',
-              path: '/int/telephony/admin-settings',
-              component: './onnet-portal/telephony/pages/admin-settings',
-              authority: ['superduper_admin', 'telephony'],
-            },
-            {
-              name: 'users',
-              path: '/int/telephony/users',
-              component: './onnet-portal/telephony/pages/users',
-              authority: ['superduper_admin', 'telephony'],
-            },
-            {
-              name: 'devices',
-              path: '/int/telephony/devices',
-              component: './onnet-portal/telephony/pages/devices',
-              authority: ['superduper_admin', 'telephony'],
-            },
-            {
-              name: 'callflow-builder',
-              path: '/int/telephony/callflow-builder',
-              component: './onnet-portal/telephony/pages/callflow-builder',
-              authority: ['superduper_admin', 'telephony'],
-            },
-          ],
-        },
-
         {
           path: '/int/brt',
           name: 'accounts',
@@ -253,9 +140,8 @@ export default defineConfig({
       ],
     },
     {
-      component: './onnet-portal/404',
+      component: './brt-portal/404',
     },
-
 
   ],
   // Theme for antd: https://ant.design/docs/react/customize-theme-cn
