@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { formatMessage, connect } from 'umi';
+import { useIntl, connect } from 'umi';
 import { Table } from 'antd';
 import { PageHeaderWrapper } from '@ant-design/pro-layout';
 import { listOrders } from './services/deltrans';
@@ -9,6 +9,7 @@ const DtsOrdersList = props => {
   const [dataSourceLoading, setDataSourceLoading] = useState(true);
 
   const { kz_account } = props;
+  const { formatMessage } = useIntl();
 
   useEffect(() => {
     if (kz_account.data) {

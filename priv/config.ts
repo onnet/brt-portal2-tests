@@ -1,4 +1,3 @@
-// https://umijs.org/config/
 import { defineConfig } from 'umi';
 import defaultSettings from './defaultSettings';
 import proxy from './proxy';
@@ -12,9 +11,7 @@ export default defineConfig({
     hmr: true,
   },
   locale: {
-    // default zh-CN
-    default: 'en-EN',
-    // default true, when it is true, will use `navigator.language` overwrite default
+    default: 'ru-Ru',
     antd: true,
     baseNavigator: true,
   },
@@ -24,20 +21,16 @@ export default defineConfig({
   targets: {
     ie: 11,
   },
-  // umi routes: https://umijs.org/docs/routing
   exportStatic: {},
   routes: [
-
-    { path: '/', redirect: '/ext/brtlogin' },
+    { path: '/', redirect: '/ext/login' },
     {
       path: '/ext',
-      component: '../pages/ext/BRTRULayout',
-      document: './src/pages/ext/document-brtru.ejs',
+      component: '../pages/ext/layouts/BRTRULayout',
       routes: [
         {
-          path: '/ext/brtlogin',
-          component: './ext/brtlogin',
-          document: './src/pages/ext/document-brtru.ejs',
+          path: '/ext/login',
+          component: './ext/login',
         },
       ],
     },

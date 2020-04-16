@@ -55,7 +55,7 @@ export default {
   menu: {
     locale: true,
   },
-  title: 'Ant Design Pro',
+  title: 'BR Terminal',
   pwa: false,
   iconfontUrl: '',
   //  crossbarUrlV2: 'https://kz533.onnet.su:8443/v2',
