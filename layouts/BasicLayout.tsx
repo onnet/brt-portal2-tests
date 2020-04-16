@@ -4,11 +4,12 @@ import ProLayout, {
   SettingDrawer,
 } from '@ant-design/pro-layout';
 import React, { useEffect } from 'react';
-import { formatMessage, Link, connect } from 'umi';
+import { history, formatMessage, Link, connect } from 'umi';
 import Authorized from '../utils/Authorized';
 import RightContent from '../components/GlobalHeader/RightContent';
 
-import logo from '../assets/logo.svg';
+import logo from '../assets/logo_w2.png';
+import logo_collapsed from '../assets/logo_collapsed.png';
 
 export type BasicLayoutContext = { [K in 'location'] } & {
   breadcrumbNameMap: {
@@ -45,6 +46,7 @@ const BasicLayout: React.FC = props => {
   const {
     dispatch,
     children,
+    collapsed,
     settings,
     kz_login,
     kz_account,
@@ -113,7 +115,18 @@ const BasicLayout: React.FC = props => {
   return (
     <>
       <ProLayout
-        logo={logo}
+        logo={collapsed ? logo_collapsed : logo}
+        menuHeaderRender={(logo, title) => (
+          <div
+          style={{marginTop: '1.2em', width: '100%', textAlign: 'center'}}
+          Id="customize_menu_header"
+          onClick={() => {
+            history.push('/');
+          }}
+      >
+        {logo}
+      </div>
+    )}
         onCollapse={handleMenuCollapse}
         menuItemRender={(menuItemProps, defaultDom) => {
           if (menuItemProps.isUrl) {

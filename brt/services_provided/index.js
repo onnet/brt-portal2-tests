@@ -155,7 +155,6 @@ const ServicesProvided = props => {
       extra={[
         <BRTChildFlush key="extraFlush" />,
         <BRTChildSearch key="extraSearch" />,
-        <BRTMaskDropDown key="extraMask" />,
       ]}
     >
       {brt_child_account.data ? (
