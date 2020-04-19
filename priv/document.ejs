@@ -4,6 +4,20 @@
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta
+      name="keywords"
+      content="antd,umi,umijs,ant design,脚手架,布局, Ant Design,项目,Pro,admin,控制台,主页,开箱即用,中后台,解决方案,组件库"
+    />
+    <meta
+      name="description"
+      content="
+    An out-of-box UI solution for enterprise applications as a React boilerplate."
+    />
+    <meta
+      name="description"
+      content="
+      开箱即用的中台前端/设计解决方案。"
+    />
+    <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"
     />
@@ -40,23 +54,32 @@
         flex: 1;
       }
     </style>
-      <script src="/brtp/js/main.js"></script>
       <link rel="stylesheet" type="text/css" href="/brtp/css/fonts.css" />
       <link rel="stylesheet" type="text/css" href="/brtp/css/base.css?3" />
       <link rel="stylesheet" type="text/css" href="/brtp/css/adaptive.css" />
   </head>
-
   <body>
     <noscript>Out-of-the-box mid-stage front/design solution!</noscript>
     <div id="root">
       <style>
+        html,
+        body,
+        #root {
+          height: 100%;
+          margin: 0;
+          padding: 0;
+        }
+        #root {
+          background-image: url('/brtp/img/bg/bg1.jpg');
+          background-repeat: no-repeat;
+          background-size: 100% auto;
+        }
         .page-loading-warp {
-          padding: 120px;
+          padding: 98px;
           display: flex;
           justify-content: center;
           align-items: center;
         }
-
         .ant-spin {
           -webkit-box-sizing: border-box;
           box-sizing: border-box;
@@ -192,12 +215,24 @@
           }
         }
       </style>
-      <div class="page-loading-warp">
-        <div class="ant-spin ant-spin-lg ant-spin-spinning">
-          <span class="ant-spin-dot ant-spin-dot-spin"
-            ><i class="ant-spin-dot-item"></i><i class="ant-spin-dot-item"></i
-            ><i class="ant-spin-dot-item"></i><i class="ant-spin-dot-item"></i
-          ></span>
+      <div
+        style="
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          flex-direction: column;
+          min-height: 420px;
+          height: 100%;
+        "
+      >
+        <img src="/brtp/img/logo_wb.png" alt="logo" width="25%" />
+        <div class="page-loading-warp">
+          <div class="ant-spin ant-spin-lg ant-spin-spinning">
+            <span class="ant-spin-dot ant-spin-dot-spin"
+              ><i class="ant-spin-dot-item"></i><i class="ant-spin-dot-item"></i
+              ><i class="ant-spin-dot-item"></i><i class="ant-spin-dot-item"></i
+            ></span>
+          </div>
         </div>
       </div>
     </div>
