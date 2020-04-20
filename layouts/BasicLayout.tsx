@@ -4,12 +4,14 @@ import ProLayout, {
   SettingDrawer,
 } from '@ant-design/pro-layout';
 import React, { useEffect } from 'react';
+import { useMediaQuery } from 'react-responsive';
 import { history, formatMessage, Link, connect } from 'umi';
 import Authorized from '../utils/Authorized';
 import RightContent from '../components/GlobalHeader/RightContent';
 
 import logo from '../assets/logo_w2.png';
 import logo_collapsed from '../assets/logo_collapsed.png';
+import logo_collapsed_b from '../assets/logo_collapsed_b.png';
 
 export type BasicLayoutContext = { [K in 'location'] } & {
   breadcrumbNameMap: {
@@ -112,14 +114,32 @@ const BasicLayout: React.FC = props => {
       payload,
     });
 
+  const isPhone = useMediaQuery({ maxWidth: 640 });
+
+  let logoToShow, styleToApply;
+
+    if ( isPhone && collapsed ) {
+       logoToShow = logo_collapsed_b;
+       styleToApply = {textAlign: 'center'}
+    } else if( isPhone && !collapsed ) {
+       logoToShow = logo;
+       styleToApply = {marginTop: '1.2em', textAlign: 'center'}
+    } else if( collapsed ) {
+       logoToShow = logo_collapsed;
+       styleToApply = {marginTop: '1.2em', textAlign: 'center'}
+    } else {
+       logoToShow = logo;
+       styleToApply = {marginTop: '1.2em', textAlign: 'center'}
+    }
+
   return (
-    <>
       <ProLayout
-        logo={collapsed ? logo_collapsed : logo}
+        logo={logoToShow}
+        title={false}
         menuHeaderRender={(logo, title) => (
           <div
-          style={{marginTop: '1.2em', width: '100%', textAlign: 'center'}}
-          Id="customize_menu_header"
+          style={styleToApply}
+          id="customize_menu_header"
           onClick={() => {
             history.push('/');
           }}
@@ -153,16 +173,6 @@ const BasicLayout: React.FC = props => {
       >
         {children}
       </ProLayout>
-      <SettingDrawer
-        settings={settings}
-        onSettingChange={config =>
-          dispatch({
-            type: 'settings/changeSetting',
-            payload: config,
-          })
-        }
-      />
-    </>
   );
 };
 
