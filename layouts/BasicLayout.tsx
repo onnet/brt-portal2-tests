@@ -5,7 +5,7 @@ import ProLayout, {
 } from '@ant-design/pro-layout';
 import React, { useEffect } from 'react';
 import { useMediaQuery } from 'react-responsive';
-import { history, formatMessage, Link, connect } from 'umi';
+import { history, Link, connect, useIntl } from 'umi';
 import Authorized from '../utils/Authorized';
 import RightContent from '../components/GlobalHeader/RightContent';
 
@@ -31,6 +31,7 @@ const menuDataRender = (menuList: MenuDataItem[]): MenuDataItem[] =>
 const footerRender = () => <span />;
 
 const breadcrumbRender = (routers = []) => {
+  const { formatMessage } = useIntl();
   const pathList = [
     {
       path: '//dashboard',
@@ -56,6 +57,7 @@ const BasicLayout: React.FC = props => {
     kz_registrations_count,
     authority,
   } = props;
+  const { formatMessage } = useIntl();
 
   useEffect(() => {
     if (kz_login.data) {

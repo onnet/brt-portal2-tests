@@ -235,6 +235,7 @@ export default {
   'menu.isugdp.isugdptest': 'Test',
   'menu.isugdp.catalogs': 'Catalogs',
   'menu.isugdp.calculation-control': 'Calculation control',
+  'core.calculation-control': 'Calculation control',
   'menu.isugdp.invoice-calculation': 'Invoice',
   'menu.isugdp.cumulative-list': 'Cumulative list',
   'menu.isugdp.delivery-remove-statement': 'Delivery Remove statement',

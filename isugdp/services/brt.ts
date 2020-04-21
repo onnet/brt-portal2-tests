@@ -44,7 +44,7 @@ export function isugdpCalculationControlCard(params): Promise<any> {
   const API_URL_V2 = redux_state.settings.crossbarUrlV2;
   const url = redux_state.kz_account.data.superduper_admin
     ? `${API_URL_V2}/isugdp/calc_control_card_list`
-    : `${API_URL_V2}/accounts/${params.account_id}/isugdp/${params.card_id}`;
+    : `${API_URL_V2}/accounts/${params.account_id}/isugdp/calc_control_card/${params.card_id}`;
   return request(url, {
     method: 'GET',
     headers: JSON_HEADERS(),

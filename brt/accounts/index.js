@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { formatMessage, connect } from 'umi';
+import { useIntl, connect } from 'umi';
 import Masonry from 'react-masonry-css';
 import { PageHeaderWrapper } from '@ant-design/pro-layout';
 import BRTChildFlush from '../components/BRTChildFlush';
@@ -14,6 +14,7 @@ import { masonryBreakpointCols } from 'onnet-portal/core/utils/props';
 
 const BRTPortal = props => {
   const { dispatch, kz_account, brt_child_account } = props;
+  const { formatMessage } = useIntl();
 
   useEffect(() => {
     if (kz_account.data) {

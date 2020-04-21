@@ -11,7 +11,7 @@ export default defineConfig({
     hmr: true,
   },
   locale: {
-    default: 'ru-Ru',
+    default: 'en-US',
     antd: true,
     baseNavigator: true,
   },
@@ -23,7 +23,7 @@ export default defineConfig({
   },
   exportStatic: {},
   routes: [
-    { path: '/', redirect: '/ext/login' },
+    { path: '/', redirect: '/ext/main' },
     {
       path: '/ext',
       component: '../pages/ext/layouts/BRTRULayout',
@@ -31,6 +31,26 @@ export default defineConfig({
         {
           path: '/ext/login',
           component: './ext/login',
+        },
+        {
+          path: '/ext/main',
+          component: './ext/main',
+        },
+        {
+          path: '/ext/services',
+          component: './ext/services',
+        },
+        {
+          path: '/ext/info',
+          component: './ext/info',
+        },
+        {
+          path: '/ext/contacts',
+          component: './ext/contacts',
+        },
+        {
+          path: '/ext/request',
+          component: './ext/request',
         },
       ],
     },
@@ -83,8 +103,6 @@ export default defineConfig({
           path: '/int/isugdp',
           name: 'isugdp',
           icon: 'unordered-list',
-          //authority: ['superduper_admin', 'reseller'],
-          //authority: ['superduper_admin'],
           authority: ['354c50fb268bf2da40e317dee90f7de3', 'acff8fd6047d4c81dfeb0d4719342484'],
           routes: [
             {
@@ -112,6 +130,11 @@ export default defineConfig({
               path: '/int/isugdp/cumulative-list',
               component: './brt-portal/isugdp/catalogs',
             },
+    //            {
+    //              name: 'isugdptest',
+    //              path: '/int/isugdp/isugdtest',
+    //              component: './brt-portal/isugdp/isugdptest',
+    //            },
           ],
         },
 
@@ -135,7 +158,6 @@ export default defineConfig({
     {
       component: './brt-portal/404',
     },
-
   ],
   // Theme for antd: https://ant.design/docs/react/customize-theme-cn
   theme: {

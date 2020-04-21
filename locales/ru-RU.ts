@@ -183,6 +183,7 @@ export default {
   'menu.isugdp.isugdptest': 'Test',
   'menu.isugdp.catalogs': 'Справочники',
   'menu.isugdp.calculation-control': 'Контроль расчетов',
+  'core.calculation-control': 'Контроль расчетов',
   'menu.isugdp.invoice-calculation': 'Провозная плата',
   'menu.isugdp.cumulative-list': 'Накопительная ведомость',
   'menu.isugdp.delivery-remove-statement': 'Ведомость подачи уборки',

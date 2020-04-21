@@ -1,5 +1,5 @@
 import React, { useEffect, useState, Fragment } from 'react';
-import { formatMessage, connect } from 'umi';
+import { useIntl, connect } from 'umi';
 import { useMediaQuery } from 'react-responsive';
 import { InfoCircleOutlined } from '@ant-design/icons';
 import { Table, Card, Switch, Button } from 'antd';
@@ -40,6 +40,7 @@ const calculationControlCardList = props => {
   }, [kz_account]);
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
+  const { formatMessage } = useIntl();
 
   const columns = [
     {
@@ -50,7 +51,7 @@ const calculationControlCardList = props => {
       dataIndex: 'etranRequestDate',
       key: 'etranRequestDate',
       render: (text, record) =>
-	<Button type="link" onClick={() => {setSelectedCard(record.id); setIsDrawerVisible(true);}}>
+	<Button type="link" onClick={() => {setSelectedCard(record); setIsDrawerVisible(true);}}>
 	  <Moment format="YYYY-MM-DD HH:mm:ss">{text}</Moment>
 	</Button>,
       width: '13em',
@@ -105,7 +106,7 @@ const calculationControlCardList = props => {
 
     <PageHeaderWrapper
       title={
-          formatMessage({ id: 'core.Reconciliation', defaultMessage: 'Reconciliation' })
+          formatMessage({ id: 'core.calculation-control', defaultMessage: 'Calculation control' })
       }
       key="pagewrapper88"
       extra={[

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import ReactJson from 'react-json-view';
+import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
 import { formatMessage, connect } from 'umi';
 import { Drawer } from 'antd';
@@ -20,10 +21,10 @@ const ControlCardDrawer = props => {
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
 
   useEffect(() => {
-    if (kz_account.data) {
+    if (kz_account.data && selectedCard) {
       isugdpCalculationControlCard(
 	{ account_id: kz_account.data.id,
-          card_id: selectedCard,
+          card_id: selectedCard.id,
 	}
       ).then(
         respCCC => {
@@ -36,9 +37,9 @@ const ControlCardDrawer = props => {
   return (
     <Drawer
       title={
-        data ? (
-            <b style={{ color: settings.primaryColor }}>
-		Card
+        selectedCard ? (
+            <b style={{ color: '#2a2f49' }}>
+		<Moment format="YYYY-MM-DD HH:mm:ss">{selectedCard.etranRequestDate}</Moment>
             </b>
         ) : null
       }
@@ -47,7 +48,7 @@ const ControlCardDrawer = props => {
       onClose={onDrawerClose}
       visible={isDrawerVisible}
     >
-      <ReactJson src={data} {...reactJsonProps} />
+      <ReactJson src={data ? data : {}} {...reactJsonProps} />
     </Drawer>
   );
 };
