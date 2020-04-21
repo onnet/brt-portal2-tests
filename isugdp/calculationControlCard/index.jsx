@@ -2,7 +2,7 @@ import React, { useEffect, useState, Fragment } from 'react';
 import { formatMessage, connect } from 'umi';
 import { useMediaQuery } from 'react-responsive';
 import { InfoCircleOutlined } from '@ant-design/icons';
-import { Table, Card, Switch } from 'antd';
+import { Table, Card, Switch, Button } from 'antd';
 import { PageHeaderWrapper } from '@ant-design/pro-layout';
 import Moment from 'react-moment';
 import moment from 'moment';
@@ -12,6 +12,7 @@ import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from 'onnet-portal/core/style.less';
 import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
 import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
+import ControlCardDrawer from './ControlCardDrawer';
 
 import info_details_fun from 'onnet-portal/core/components/info_details';
 
@@ -22,11 +23,13 @@ const calculationControlCardList = props => {
   const [dataSource, setDataSource] = useState([]);
   const [dataOrig, setDataOrig] = useState([]);
   const [dataSourceLoading, setDataSourceLoading] = useState(true);
+  const [isDrawerVisible, setIsDrawerVisible] = useState(false);
+  const [selectedCard, setSelectedCard] = useState(false);
 
   useEffect(() => {
     if (kz_account.data) {
       setDataSourceLoading(true);
-      isugdpCalculationControlCardList({ account_id: kz_account.data.id, data: [] }).then(
+      isugdpCalculationControlCardList({ account_id: kz_account.data.id, }).then(
         respCCCL => {
           setDataOrig(_.get(respCCCL, 'data', []));
           setDataSource(_.get(respCCCL, 'data', []));
@@ -46,7 +49,10 @@ const calculationControlCardList = props => {
       }),
       dataIndex: 'etranRequestDate',
       key: 'etranRequestDate',
-      render: text => <Moment format="YYYY-MM-DD HH:mm:ss">{text}</Moment>,
+      render: (text, record) =>
+	<Button type="link" onClick={() => {setSelectedCard(record.id); setIsDrawerVisible(true);}}>
+	  <Moment format="YYYY-MM-DD HH:mm:ss">{text}</Moment>
+	</Button>,
       width: '13em',
     },
     {
@@ -90,6 +96,11 @@ const calculationControlCardList = props => {
     }
   };
 
+  const onDrawerClose = () => {
+    setIsDrawerVisible(false);
+    setSelectedCard(false);
+  };
+
   return (
 
     <PageHeaderWrapper
@@ -100,6 +111,7 @@ const calculationControlCardList = props => {
       extra={[
       ]}
     >
+      <Fragment>
           <Card hoverable className={styles.card} {...cardProps}>
             <Card.Meta
               title={
@@ -142,6 +154,12 @@ const calculationControlCardList = props => {
               }
             />
           </Card>
+          <ControlCardDrawer
+            selectedCard={selectedCard}
+            onDrawerClose={onDrawerClose}
+            isDrawerVisible={isDrawerVisible}
+          />
+      </Fragment>
     </PageHeaderWrapper>
   );
 };
