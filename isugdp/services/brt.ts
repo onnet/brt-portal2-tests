@@ -39,6 +39,18 @@ export function isugdpCalculationControlCardList(params): Promise<any> {
   });
 }
 
+export function isugdpCalculationControlCard(params): Promise<any> {
+  const redux_state = getDvaApp()._store.getState();
+  const API_URL_V2 = redux_state.settings.crossbarUrlV2;
+  const url = redux_state.kz_account.data.superduper_admin
+    ? `${API_URL_V2}/isugdp/calc_control_card_list`
+    : `${API_URL_V2}/accounts/${params.account_id}/isugdp/${params.card_id}`;
+  return request(url, {
+    method: 'GET',
+    headers: JSON_HEADERS(),
+  });
+}
+
 export function isugdpDeliveryRemoveStatementList(params: FormDataTyp): Promise<any> {
   const redux_state = getDvaApp()._store.getState();
   const API_URL_V2 = redux_state.settings.crossbarUrlV2;
