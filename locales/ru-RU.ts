@@ -180,6 +180,7 @@ export default {
   'user-login.login.login': 'Войти',
   'menu.reseller_portal.monitor.amqp_messages': 'AMQP монитор',
   'menu.isugdp': 'ИС УЖДП',
+  'menu.isugdp.isugdptest': 'Test',
   'menu.isugdp.catalogs': 'Справочники',
   'menu.isugdp.calculation-control': 'Контроль расчетов',
   'menu.isugdp.invoice-calculation': 'Провозная плата',

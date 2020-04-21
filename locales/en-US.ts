@@ -232,6 +232,7 @@ export default {
   'menu.cards-list': 'Cards List',
   'menu.reseller_portal.monitor.amqp_messages': 'AMQP messages',
   'menu.isugdp': 'IS UGDP',
+  'menu.isugdp.isugdptest': 'Test',
   'menu.isugdp.catalogs': 'Catalogs',
   'menu.isugdp.calculation-control': 'Calculation control',
   'menu.isugdp.invoice-calculation': 'Invoice',

@@ -1,26 +1,27 @@
 import React, { useEffect, useState } from 'react';
-import { formatMessage, conect } from 'umi';
+import { formatMessage, connect } from 'umi';
+import { InfoCircleOutlined } from '@ant-design/icons';
 import { Table } from 'antd';
 import { PageHeaderWrapper } from '@ant-design/pro-layout';
+import Moment from 'react-moment';
+import moment from 'moment';
+import { isugdpDeliveryRemoveStatementList } from './services/brt';
 import { isugdpCalculationControlCardList } from './services/brt';
 
-const DeliveryRemoveStatement = props => {
-  const { kz_account } = props;
+import info_details_fun from 'onnet-portal/core/components/info_details';
+
+const calculationControlCardList = props => {
+  const { settings, kz_account } = props;
 
   const [dataSource, setDataSource] = useState([]);
   const [dataSourceLoading, setDataSourceLoading] = useState(true);
 
   useEffect(() => {
     if (kz_account.data) {
+      setDataSourceLoading(true);
       isugdpCalculationControlCardList({ account_id: kz_account.data.id, data: [] }).then(
         respCCCL => {
-          console.log('respCCCL');
-          console.log(respCCCL);
-          if (respCCCL) {
-            if (respCCCL.data) {
-              setDataSource(respCCCL.data.data);
-            }
-          }
+          setDataSource(_.get(respCCCL, 'data', []));
           setDataSourceLoading(false);
         },
       );
@@ -73,6 +74,7 @@ const DeliveryRemoveStatement = props => {
   );
 };
 
-export default connect(({ kz_account }) => ({
+export default connect(({ settings, kz_account }) => ({
+  settings,
   kz_account,
-}))(DeliveryRemoveStatement);
+}))(calculationControlCardList);
