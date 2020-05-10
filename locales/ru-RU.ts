@@ -6,6 +6,7 @@ export default {
   'menu.accounts': 'Клиенты',
   'menu.accounts.services_provided': 'Оказанные услуги',
   'menu.accounts.reconciliation': 'Сверки',
+  'core.Services_provided': 'Оказанные услуги',
   'brt.Full_name': 'Полное название организации',
   'brt.INN': 'ИНН',
   'brt.KPP': 'КПП',

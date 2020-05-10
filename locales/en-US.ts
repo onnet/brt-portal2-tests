@@ -6,6 +6,7 @@ export default {
   'menu.accounts': 'Accounts',
   'menu.accounts.services_provided': 'Services provided',
   'menu.accounts.reconciliation': 'Reconciliation',
+  'core.Services_provided': 'Services provided',
   'brt.Full_name': 'Full company name',
   'brt.INN': 'INN',
   'brt.KPP': 'KPP',
