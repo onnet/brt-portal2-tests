@@ -50,8 +50,8 @@ export function zbrtContacts(params: FormDataTyp): Promise<any> {
 }
 
 export function zbrtContainers(params: FormDataTyp): Promise<any> {
-  if (params.forwarder_id) {
-    return kzRequest(`${accountsUrl(params)}/zbrt_containers/${params.forwarder_id}`, params);
+  if (params.cnt_lookup_key) {
+    return kzRequest(`${accountsUrl(params)}/zbrt_containers/${params.cnt_lookup_key}?page_size=1000`, params);
   }
   return kzRequest(`${accountsUrl(params)}/zbrt_containers`, params);
 }

@@ -49,7 +49,7 @@ const ContainerDrawer = props => {
             <>
               <b style={{ color: settings.primaryColor }}>
                 {`${formatMessage({ id: 'core.Container', defaultMessage: 'Container' })}: `}
-                {`${selectedContainer.cnt_name} (${selectedContainer.id})`}
+                {`${selectedContainer.container.cnt_name} (${selectedContainer.container.iso_code})`}
               </b>
             </>
           ) : null

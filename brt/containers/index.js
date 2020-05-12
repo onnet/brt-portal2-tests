@@ -50,8 +50,8 @@ const BRTContainers = props => {
     setDataCnts([]);
     setDataSource([]);
     zbrtContainers({
-      account_id: kz_account.data.id,
-      forwarder_id: child_account.data.id,
+      account_id: child_account.data.id,
+      cnt_lookup_key: "at_terminal",
       method: 'GET',
     })
       .then(resp => {
@@ -88,6 +88,16 @@ const BRTContainers = props => {
       title: formatMessage({ id: 'core.Container', defaultMessage: 'Container' }),
       dataIndex: 'cnt_name',
       key: 'cnt_name',
+      render: (text, record) => (
+        <div
+          style={{ color: settings.primaryColor }}
+          onClick={() => {
+            console.log('onClick record: ', record);
+            setSelectedContainer(record);
+            setIsCntDrawerVisible(true);
+          }}
+        >{record.container.cnt_name}</div>
+      ),
     },
     {
       title: formatMessage({ id: 'core.ArrivalDate', defaultMessage: 'Arrival date' }),
@@ -105,21 +115,26 @@ const BRTContainers = props => {
       title: formatMessage({ id: 'core.ContainerType', defaultMessage: 'Container type' }),
       dataIndex: 'cnt_type',
       key: 'cnt_type',
+      align: 'center',
+      render: (text, record) => (record.container.cnt_type),
     },
     {
-      dataIndex: 'id',
-      key: 'show_container_history',
+      title: formatMessage({ id: 'core.ISOcode',
+	                     defaultMessage: 'ISO code'
+                           }),
+      dataIndex: 'cnt_iso_code',
+      key: 'cnt_iso_code',
       align: 'center',
-      render: (text, record) => (
-        <EditOutlined
-          style={{ color: settings.primaryColor }}
-          onClick={() => {
-            console.log('onClick record: ', record);
-            setSelectedContainer(record);
-            setIsCntDrawerVisible(true);
-          }}
-        />
-      ),
+      render: (text, record) => (record.container.iso_code),
+    },
+    {
+      title: formatMessage({ id: 'core.netto_weight',
+	                     defaultMessage: 'Net weight'
+                           }),
+      dataIndex: 'cnt_netto_weight',
+      key: 'cnt_netto_weight',
+      align: 'center',
+      render: (text, record) => (record.container.netto_weight),
     },
   ];
 
@@ -149,8 +164,8 @@ const BRTContainers = props => {
                 <Fragment>
                   {!isSmallDevice
                     ? formatMessage({
-                        id: 'reseller_portal.accounts_devices',
-                        defaultMessage: "Account's Devices",
+                        id: 'brt.Containers_at_terminal',
+                        defaultMessage: "Containers at terminal",
                       })
                     : null}
                   <HeaderSearch

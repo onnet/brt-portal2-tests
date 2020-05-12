@@ -47,6 +47,7 @@ const ContainerActionDrawer = props => {
         selectedAction ? (
           <>
             <b style={{ color: settings.primaryColor }}>
+              {`${_.get(actionData, 'container.cnt_name')}: `}
               {formatMessage({
                 id: `brt.${selectedAction.event_name}`,
                 defaultMessage: selectedAction.event_name,
