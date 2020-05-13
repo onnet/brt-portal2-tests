@@ -23,6 +23,7 @@ const BRTContainers = props => {
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
   const [dataSource, setDataSource] = useState([]);
   const [dataCnts, setDataCnts] = useState([]);
+  const [dataCntsQty, setDataCntsQty] = useState(0);
   const [isCntDrawerVisible, setIsCntDrawerVisible] = useState(false);
   const [selectedContainer, setSelectedContainer] = useState(false);
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
@@ -48,6 +49,7 @@ const BRTContainers = props => {
   function setContainersState() {
     setDataSourceLoading(true);
     setDataCnts([]);
+    setDataCntsQty(0);
     setDataSource([]);
     zbrtContainers({
       account_id: child_account.data.id,
@@ -57,6 +59,7 @@ const BRTContainers = props => {
       .then(resp => {
         console.log('zbrtContainers resp: ', resp);
         setDataCnts(resp.data);
+        setDataCntsQty(resp.page_size);
         setDataSource(resp.data);
         setDataSourceLoading(false);
       })
@@ -64,10 +67,9 @@ const BRTContainers = props => {
   }
 
   const onSearchChange = value => {
-    console.log('Value: ', value);
     if (value.length > 1) {
       const searchRes = _.filter(dataCnts, o =>
-        _.includes(_.toString(Object.values(o)).toLowerCase(), value.toLowerCase()),
+        _.includes(_.toString(Object.values(o.container)).toLowerCase(), value.toLowerCase()),
       );
       setDataSource(searchRes);
     } else {
@@ -150,11 +152,26 @@ const BRTContainers = props => {
           ? brt_child_account.data.mdm_stakeholder.name
           : formatMessage({ id: 'menu.billing.accounts', defaultMessage: 'Accounts' })
       }
+      subTitle={
+        brt_child_account.data
+          ? <>{formatMessage({
+                        id: 'brt.Containers_at_terminal',
+                        defaultMessage: "Containers at terminal",
+              })}
+              {' '}
+              ({dataCntsQty})
+            </>
+          : null
+      }
       key="pagewrapper"
-      extra={[
-        <BRTChildFlush key="extraFlush" />,
-        <BRTChildSearch key="extraSearch" />,
-      ]}
+      extra=
+        {!isSmallDevice ?
+	     [ <BRTChildFlush key="extraFlush" />,
+               <BRTChildSearch key="extraSearch" />,
+             ] :
+	     [ <BRTChildFlush key="extraFlush" />, ] 
+
+        }
     >
       {brt_child_account.data ? (
         <Fragment>
@@ -162,15 +179,9 @@ const BRTContainers = props => {
             <Card.Meta
               title={
                 <Fragment>
-                  {!isSmallDevice
-                    ? formatMessage({
-                        id: 'brt.Containers_at_terminal',
-                        defaultMessage: "Containers at terminal",
-                      })
-                    : null}
                   <HeaderSearch
                     className={`${gh_styles.action} ${gh_styles.search}`}
-                    style={{ marginLeft: '1em', display: 'inline-flex' }}
+                    style={{ marginLeft: '0.5em', display: 'inline-flex' }}
                     onSearch={value => {
                       console.log('input', value);
                     }}

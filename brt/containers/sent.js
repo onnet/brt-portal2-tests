@@ -69,10 +69,9 @@ const BRTContainers = props => {
   }
 
   const onSearchChange = value => {
-    console.log('Value: ', value);
     if (value.length > 1) {
       const searchRes = _.filter(dataCnts, o =>
-        _.includes(_.toString(Object.values(o)).toLowerCase(), value.toLowerCase()),
+        _.includes(_.toString(Object.values(o.container)).toLowerCase(), value.toLowerCase()),
       );
       setDataSource(searchRes);
     } else {
@@ -148,6 +147,15 @@ const BRTContainers = props => {
     setSelectedContainer(false);
   };
 
+function onChange(value, dateString) {
+  console.log('Selected Time: ', value);
+  console.log('Formatted Selected Time: ', dateString);
+}
+
+function onOk(value) {
+  console.log('onOk: ', value);
+}
+
   return (
     <PageHeaderWrapper
       title={
@@ -167,10 +175,14 @@ const BRTContainers = props => {
           : null
       }
       key="pagewrapper"
-      extra={[
-        <BRTChildFlush key="extraFlush" />,
-        <BRTChildSearch key="extraSearch" />,
-      ]}
+      extra=
+        {!isSmallDevice ?
+             [ <BRTChildFlush key="extraFlush" />,
+               <BRTChildSearch key="extraSearch" />,
+             ] :
+             [ <BRTChildFlush key="extraFlush" />, ]
+
+        }
     >
       {brt_child_account.data ? (
         <Fragment>
@@ -179,9 +191,9 @@ const BRTContainers = props => {
               title={
                 <Fragment>
                   {!isSmallDevice
-                    ?
-                  <RangePicker />
-                    : null}
+                    ? <RangePicker onChange={onChange} />
+                    : null
+		  }
                   <HeaderSearch
                     className={`${gh_styles.action} ${gh_styles.search}`}
                     style={{ marginLeft: '1em', display: 'inline-flex' }}
