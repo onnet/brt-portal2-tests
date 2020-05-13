@@ -1,6 +1,6 @@
 import React, { useState, useEffect, Fragment } from 'react';
 import { formatMessage, connect } from 'umi';
-import { Card, Switch, Table } from 'antd';
+import { Card, Switch, Table, DatePicker } from 'antd';
 import { useMediaQuery } from 'react-responsive';
 import Moment from 'react-moment';
 import * as _ from 'lodash';
@@ -19,10 +19,13 @@ import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
 import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
 import ContainerDrawer from '../components/ContainerDrawer';
 
+const { RangePicker } = DatePicker;
+
 const BRTContainers = props => {
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
   const [dataSource, setDataSource] = useState([]);
   const [dataCnts, setDataCnts] = useState([]);
+  const [dataCntsQty, setDataCntsQty] = useState(0);
   const [isCntDrawerVisible, setIsCntDrawerVisible] = useState(false);
   const [selectedContainer, setSelectedContainer] = useState(false);
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
@@ -48,6 +51,7 @@ const BRTContainers = props => {
   function setContainersState() {
     setDataSourceLoading(true);
     setDataCnts([]);
+    setDataCntsQty(0);
     setDataSource([]);
     zbrtContainers({
       account_id: child_account.data.id,
@@ -57,6 +61,7 @@ const BRTContainers = props => {
       .then(resp => {
         console.log('zbrtContainers resp: ', resp);
         setDataCnts(resp.data);
+        setDataCntsQty(resp.page_size);
         setDataSource(resp.data);
         setDataSourceLoading(false);
       })
@@ -150,6 +155,17 @@ const BRTContainers = props => {
           ? brt_child_account.data.mdm_stakeholder.name
           : formatMessage({ id: 'menu.billing.accounts', defaultMessage: 'Accounts' })
       }
+      subTitle={
+        brt_child_account.data
+          ? <>{formatMessage({
+                        id: 'brt.Sent_containers',
+                        defaultMessage: "Sent containers",
+              })}
+	      {' '}
+	      ({dataCntsQty})
+	    </>
+          : null
+      }
       key="pagewrapper"
       extra={[
         <BRTChildFlush key="extraFlush" />,
@@ -163,10 +179,8 @@ const BRTContainers = props => {
               title={
                 <Fragment>
                   {!isSmallDevice
-                    ? formatMessage({
-                        id: 'brt.Sent_containers',
-                        defaultMessage: "Sent containers",
-                      })
+                    ?
+                  <RangePicker />
                     : null}
                   <HeaderSearch
                     className={`${gh_styles.action} ${gh_styles.search}`}
