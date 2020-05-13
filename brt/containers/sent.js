@@ -3,8 +3,9 @@ import { formatMessage, connect } from 'umi';
 import { Card, Switch, Table, DatePicker } from 'antd';
 import { useMediaQuery } from 'react-responsive';
 import Moment from 'react-moment';
+import moment from 'moment';
 import * as _ from 'lodash';
-import { gregorianToDate } from 'onnet-portal/core/utils/subroutine';
+import { gregorianToDate, dateToGregorian } from 'onnet-portal/core/utils/subroutine';
 
 import { EditOutlined } from '@ant-design/icons';
 import { PageHeaderWrapper } from '@ant-design/pro-layout';
@@ -26,6 +27,8 @@ const BRTContainers = props => {
   const [dataSource, setDataSource] = useState([]);
   const [dataCnts, setDataCnts] = useState([]);
   const [dataCntsQty, setDataCntsQty] = useState(0);
+  const [createdFrom, setCreatedFrom] = useState(moment().subtract(1, 'months').startOf('day'));
+  const [createdTo, setCreatedTo] = useState(moment().endOf('day'));
   const [isCntDrawerVisible, setIsCntDrawerVisible] = useState(false);
   const [selectedContainer, setSelectedContainer] = useState(false);
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
@@ -46,7 +49,7 @@ const BRTContainers = props => {
         payload: { account_id: kz_account.data.id, method: 'GET' },
       });
     }
-  }, [kz_account, brt_child_account, child_account]);
+  }, [kz_account, brt_child_account, child_account, createdTo, createdFrom]);
 
   function setContainersState() {
     setDataSourceLoading(true);
@@ -56,6 +59,8 @@ const BRTContainers = props => {
     zbrtContainers({
       account_id: child_account.data.id,
       cnt_lookup_key: "modb",
+      created_to: dateToGregorian(createdTo.toDate()),
+      created_from: dateToGregorian(createdFrom.toDate()),
       method: 'GET',
     })
       .then(resp => {
@@ -71,7 +76,9 @@ const BRTContainers = props => {
   const onSearchChange = value => {
     if (value.length > 1) {
       const searchRes = _.filter(dataCnts, o =>
-        _.includes(_.toString(Object.values(o.container)).toLowerCase(), value.toLowerCase()),
+        _.includes(_.toString(Object.values(o.container)).toLowerCase(),
+		   value.toLowerCase()
+	          ),
       );
       setDataSource(searchRes);
     } else {
@@ -110,7 +117,7 @@ const BRTContainers = props => {
       render: text => <Moment format="YYYY-MM-DD HH:mm">{gregorianToDate(text)}</Moment>,
     },
     {
-      title: formatMessage({ id: 'core.LastOperation', defaultMessage: 'Last operation' }),
+      title: formatMessage({ id: 'core.DepartureDate', defaultMessage: 'Departure date' }),
       dataIndex: 'modified',
       key: 'modified',
       render: text => <Moment format="YYYY-MM-DD HH:mm">{gregorianToDate(text)}</Moment>,
@@ -147,14 +154,10 @@ const BRTContainers = props => {
     setSelectedContainer(false);
   };
 
-function onChange(value, dateString) {
-  console.log('Selected Time: ', value);
-  console.log('Formatted Selected Time: ', dateString);
-}
-
-function onOk(value) {
-  console.log('onOk: ', value);
-}
+  function onRangeChange(value, dateString) {
+    value ? setCreatedFrom(value[0]) : null;
+    value ? setCreatedTo(value[1]) : null;
+  }
 
   return (
     <PageHeaderWrapper
@@ -191,7 +194,10 @@ function onOk(value) {
               title={
                 <Fragment>
                   {!isSmallDevice
-                    ? <RangePicker onChange={onChange} />
+                    ? <RangePicker
+                        onChange={onRangeChange}
+                        defaultValue={[createdFrom, createdTo]}
+                      />
                     : null
 		  }
                   <HeaderSearch

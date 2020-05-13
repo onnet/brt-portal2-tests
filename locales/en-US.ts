@@ -20,6 +20,7 @@ export default {
   'core.Container': 'Container',
   'core.Reconciliation': 'Reconciliation',
   'core.ArrivalDate': 'Arrival date',
+  'core.DepartureDate': 'Departure date',
   'core.LastOperation': 'Last operation',
   'brt.truck_vizit_discharge_container': 'ВЫГРУЗКА КОНТЕЙНЕРА С АВТОТРАНСПОРТА',
   'brt.waggon_discharge_container': 'ВЫГРУЗКА КОНТЕЙНЕРА С ЖД ПЛАТФОРМЫ',
