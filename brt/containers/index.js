@@ -91,15 +91,7 @@ const BRTContainers = props => {
       dataIndex: 'cnt_name',
       key: 'cnt_name',
       render: (text, record) => (
-        <div
-          style={{ color: settings.primaryColor }}
-          onClick={() => {
-            console.log('onClick record: ', record);
-            setSelectedContainer(record);
-            setIsCntDrawerVisible(true);
-          }}
-        >{record.container.cnt_name}</div>
-      ),
+        <div style={{ color: settings.primaryColor }} >{record.container.cnt_name}</div>),
     },
     {
       title: formatMessage({ id: 'core.ArrivalDate', defaultMessage: 'Arrival date' }),
@@ -144,6 +136,8 @@ const BRTContainers = props => {
     setIsCntDrawerVisible(false);
     setSelectedContainer(false);
   };
+
+  if (!brt_child_account) return null;
 
   return (
     <PageHeaderWrapper
@@ -211,6 +205,14 @@ const BRTContainers = props => {
                   loading={dataSourceLoading}
                   size="small"
                   rowKey={record => record.id}
+                  onRow={(record, rowIndex) => {
+                      return {
+                              onClick: event => {
+                                      setSelectedContainer(record);
+                                      setIsCntDrawerVisible(true);
+                              },
+                      };
+                  }}
                 />
               }
             />

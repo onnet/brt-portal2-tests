@@ -144,6 +144,8 @@ const ServicesProvided = props => {
     );
   };
 
+  if (!brt_child_account) return null;
+
   return (
     <PageHeaderWrapper
       title={

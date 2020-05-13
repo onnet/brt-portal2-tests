@@ -100,14 +100,7 @@ const BRTContainers = props => {
       dataIndex: 'cnt_name',
       key: 'cnt_name',
       render: (text, record) => (
-        <div
-          style={{ color: settings.primaryColor }}
-          onClick={() => {
-            console.log('onClick record: ', record);
-            setSelectedContainer(record);
-            setIsCntDrawerVisible(true);
-          }}
-        >{record.container.cnt_name}</div>
+        <div style={{ color: settings.primaryColor }} >{record.container.cnt_name}</div>
       ),
     },
     {
@@ -159,6 +152,8 @@ const BRTContainers = props => {
     value ? setCreatedTo(value[1]) : null;
   }
 
+  if (!brt_child_account) return null;
+
   return (
     <PageHeaderWrapper
       title={
@@ -194,10 +189,15 @@ const BRTContainers = props => {
               title={
                 <Fragment>
                   {!isSmallDevice
-                    ? <RangePicker
-                        onChange={onRangeChange}
-                        defaultValue={[createdFrom, createdTo]}
-                      />
+                    ? <>
+			{formatMessage({ id: 'core.DepartureDate', defaultMessage: 'Departure Date' })}
+                        {' '}
+                        <RangePicker
+                          style={{ marginLeft: '1em', display: 'inline-flex' }}
+                          onChange={onRangeChange}
+                          defaultValue={[createdFrom, createdTo]}
+                        />
+                      </>
                     : null
 		  }
                   <HeaderSearch
@@ -232,6 +232,14 @@ const BRTContainers = props => {
                   loading={dataSourceLoading}
                   size="small"
                   rowKey={record => record.id}
+                  onRow={(record, rowIndex) => {
+                      return {
+			      onClick: event => {
+                                      setSelectedContainer(record);
+                                      setIsCntDrawerVisible(true);
+			      },
+                      };
+                  }}
                 />
               }
             />

@@ -33,6 +33,8 @@ const BRTPortal = props => {
     }
   }, [kz_account]);
 
+  if (!brt_child_account) return null;
+
   return (
     <PageHeaderWrapper
       title={

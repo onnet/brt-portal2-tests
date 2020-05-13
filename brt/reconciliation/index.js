@@ -148,6 +148,8 @@ const BRTContainers = props => {
     setSelectedContainer(false);
   };
 
+  if (!brt_child_account) return null;
+
   return (
     <PageHeaderWrapper
       title={

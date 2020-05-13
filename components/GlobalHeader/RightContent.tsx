@@ -7,10 +7,10 @@ import SelectLang from '../SelectLang';
 import styles from './index.less';
 
 const GlobalHeaderRight = props => {
-  const { theme, layout, kz_account = {}, kz_login = {} } = props;
+  const { settings, kz_account = {}, kz_login = {} } = props;
   let className = styles.right;
 
-  if (theme === 'dark' && layout === 'topmenu') {
+  if (settings.navTheme === 'dark' && settings.layout === 'topmenu') {
     className = `${styles.right}  ${styles.dark}`;
   }
 
@@ -28,8 +28,7 @@ const GlobalHeaderRight = props => {
 };
 
 export default connect(({ settings, kz_account, kz_login }) => ({
-  theme: settings.navTheme,
-  layout: settings.layout,
+  settings,
   kz_account,
   kz_login,
 }))(GlobalHeaderRight);
