@@ -82,7 +82,12 @@ const ContainerDrawer = props => {
       dataIndex: 'name',
       key: 'name',
       width: '50%',
-      render: (text, record) => (record.metadata.rate_path.join(' --> ')),
+      render: (text, record) => (
+        _.get(record,
+              'metadata.rate_jobj.name',
+	      record.metadata.rate_path.join(' --> ')
+             )
+      ),
     },
     {
       title: formatMessage({ id: 'core.Rate', defaultMessage: 'Rate' }),
