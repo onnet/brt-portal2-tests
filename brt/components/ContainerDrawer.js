@@ -1,19 +1,54 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, Fragment } from 'react';
 import * as _ from 'lodash';
 import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
 import { formatMessage, connect } from 'umi';
-import { Drawer, Timeline } from 'antd';
+import { Drawer, Timeline, Collapse, Card, Table } from 'antd';
 import { gregorianToDate } from 'onnet-portal/core/utils/subroutine';
 import ContainerActionDrawer from './ContainerActionDrawer';
+import { zbrtLedgersByCnt } from '@/pages/brt-portal/services/zbrt';
+import { cardProps } from 'onnet-portal/core/utils/props';
+import styles from 'onnet-portal/core/style.less';
+
+const { Panel } = Collapse;
 
 const ContainerDrawer = props => {
   const [isActionDrawerVisible, setIsActionDrawerVisible] = useState(false);
   const [selectedAction, setSelectedAction] = useState(false);
+  const [cntLedgers, setCntLedgers] = useState([]);
 
-  const { settings, selectedContainer, onDrawerClose, isCntDrawerVisible } = props;
+  const { settings,
+	  kz_account,
+          child_account,
+          brt_child_account,
+	  selectedContainer,
+	  onDrawerClose,
+	  isCntDrawerVisible
+        } = props;
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
+
+  useEffect(() => {
+	  console.log('Inside useEffect selectedContainer', selectedContainer);
+    if (kz_account.data) {
+	  console.log('Inside useEffect 2');
+      if (child_account.data && selectedContainer.id) setLedgersState();
+    }
+  }, [kz_account, brt_child_account, child_account, selectedContainer]);
+
+  function setLedgersState() {
+    setCntLedgers([]);
+    zbrtLedgersByCnt({
+      account_id: child_account.data.id,
+      cnt_id: selectedContainer.id,
+      method: 'GET',
+    })
+      .then(resp => {
+        console.log('zbrtLedgersByCnt resp: ', resp);
+        setCntLedgers(resp.data);
+      })
+      .catch(() => console.log('Oops errors!'));
+  }
 
   const items = _.keys(selectedContainer.events_history)
     .sort()
@@ -41,6 +76,37 @@ const ContainerDrawer = props => {
     setSelectedAction(false);
   };
 
+  const columns = [
+    {
+      title: formatMessage({ id: 'core.Service_name', defaultMessage: 'Service' }),
+      dataIndex: 'name',
+      key: 'name',
+      width: '50%',
+      render: (text, record) => (record.metadata.rate_path.join(' --> ')),
+    },
+    {
+      title: formatMessage({ id: 'core.Rate', defaultMessage: 'Rate' }),
+      dataIndex: 'rate',
+      key: 'rate',
+      align: 'center',
+      render: (text, record) => (record.metadata.rate_jobj.rate),
+    },
+    {
+      title: formatMessage({ id: 'core.Quantity', defaultMessage: 'Quantity' }),
+      dataIndex: 'quantity',
+      key: 'quantity',
+      align: 'center',
+      render: (text, record) => (record.usage.quantity),
+    },
+    {
+      title: formatMessage({ id: 'core.Amount', defaultMessage: 'Amount' }),
+      dataIndex: 'amount',
+      key: 'amount',
+      align: 'center',
+      render: (text, record) => Math.abs(record.amount),
+    },
+  ];
+
   return (
     <>
       <Drawer
@@ -59,17 +125,59 @@ const ContainerDrawer = props => {
         onClose={onDrawerClose}
         visible={isCntDrawerVisible}
       >
-        <Timeline>{items}</Timeline>
+
+    <Collapse defaultActiveKey={['1']}  accordion>
+      <Panel
+        header={formatMessage({ id: 'core.Container_operations',
+		                defaultMessage: 'Container operations'
+	                     })}
+        key="1"
+      >
+
+
+      <Card hoverable className={styles.card} {...cardProps} key="cntoperations">
+        <Card.Meta
+          description={
+        <Fragment>
+        <Timeline style={{marginTop: '1em'}}>{items}</Timeline>
         <ContainerActionDrawer
           selectedAction={selectedAction}
           onActionDrawerClose={onActionDrawerClose}
           isActionDrawerVisible={isActionDrawerVisible}
         />
+        </Fragment>
+          }
+        />
+      </Card>
+      </Panel>
+      <Panel
+	header={formatMessage({ id: 'core.Container_services',
+	                             defaultMessage: 'Container services' })}
+        key="2"
+      >
+      <Card hoverable className={styles.card} {...cardProps} key="cntservices">
+        <Card.Meta
+          description={
+            <Table
+              dataSource={cntLedgers}
+              columns={columns}
+              pagination={false}
+              showHeader={true}
+              size="small"
+            />
+          }
+        />
+      </Card>
+      </Panel>
+      </Collapse>
       </Drawer>
     </>
   );
 };
 
-export default connect(({ settings }) => ({
+export default connect(({ settings, kz_account, child_account, brt_child_account }) => ({
   settings,
+  kz_account,
+  child_account,
+  brt_child_account,
 }))(ContainerDrawer);
