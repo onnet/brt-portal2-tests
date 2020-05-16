@@ -55,7 +55,7 @@ const AccountContacts = props => {
           return (
             <Tag
               key={`${index}tagkey${phone.replace(/[^A-Za-z0-9]/g, '')}`}
-              color={settings.primaryColor}
+              color1={settings.primaryColor}
               style={{ marginRight: '0.5em' }}
             >
               {phoneNumber.length > 0 ? phoneNumber[0].number.format('NATIONAL') : phone}
@@ -72,10 +72,12 @@ const AccountContacts = props => {
         record.contact.email.map(email => (
           <Tag
             key={`${index}tagkey${email.replace(/[^A-Za-z0-9]/g, '')}`}
-            color={settings.primaryColor}
+            color1={settings.primaryColor}
             style={{ marginRight: '0.5em' }}
           >
-            {email}
+            <a href={`mailto:${email}`}>
+              {email}
+            </a>
           </Tag>
         )),
     },

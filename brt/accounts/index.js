@@ -55,8 +55,8 @@ const BRTPortal = props => {
           columnClassName="my-masonry-grid_column"
         >
           <AccountDetails key="AccountDetails" />
-          <AccountContracts key="AccountContracts" />
           <AccountContacts key="AccountContacts" />
+          <AccountContracts key="AccountContracts" />
         </Masonry>
       ) : (
         <BRTChildrenTable />

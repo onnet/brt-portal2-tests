@@ -204,6 +204,7 @@ const BRTContainers = props => {
                   pagination={isPaginated}
                   loading={dataSourceLoading}
                   size="small"
+                  rowClassName={() => styles.cursorpointer}
                   rowKey={record => record.id}
                   onRow={(record, rowIndex) => {
                       return {
