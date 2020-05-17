@@ -22,30 +22,20 @@ const ServicesProvided = props => {
   const [dataSales, setDataSales] = useState([]);
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
 
-  const { dispatch, kz_account, child_account, brt_child_account } = props;
+  const { dispatch, kz_account, brt_account } = props;
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
 
   useEffect(() => {
-    if (kz_account.data) {
-      if (child_account.data && brt_child_account.data) setSalesState();
-      dispatch({
-        type: 'kz_children/refresh',
-        payload: { account_id: kz_account.data.id, method: 'GET' },
-      });
-      dispatch({
-        type: 'brt_children/refresh',
-        payload: { account_id: kz_account.data.id, method: 'GET' },
-      });
-    }
-  }, [kz_account, brt_child_account, child_account]);
+      if (kz_account.data && brt_account.data) setSalesState();
+  }, [kz_account, brt_account]);
 
   function setSalesState() {
     setDataSourceLoading(true);
     setDataSales([]);
     setDataSource([]);
     bp1cServicesProvided({
-      account_id: child_account.data.id,
+      account_id: kz_account.data.id,
       method: 'GET',
     })
       .then(resp => {
@@ -144,13 +134,13 @@ const ServicesProvided = props => {
     );
   };
 
-  if (!brt_child_account) return null;
+  if (!brt_account) return null;
 
   return (
     <PageHeaderWrapper
       title={
-        brt_child_account.data
-          ? brt_child_account.data.mdm_stakeholder.name
+        brt_account.data
+          ? brt_account.data.mdm_stakeholder.name
           : formatMessage({ id: 'core.Services_provided', defaultMessage: 'Services provided' })
       }
       key="pagewrapper"
@@ -159,7 +149,7 @@ const ServicesProvided = props => {
         <BRTChildSearch key="extraSearch" />,
       ]}
     >
-      {brt_child_account.data ? (
+      {brt_account.data ? (
         <Fragment>
           <Card hoverable className={styles.card} {...cardProps}>
             <Card.Meta
@@ -209,19 +199,16 @@ const ServicesProvided = props => {
             />
           </Card>
         </Fragment>
-      ) : (
-        <BRTChildrenTable />
-      )}
+      ) : null
+      }
     </PageHeaderWrapper>
   );
 };
 
 export default connect(
-  ({ kz_login, kz_account, kz_children, child_account, brt_child_account }) => ({
+  ({ kz_login, kz_account, brt_account }) => ({
     kz_login,
     kz_account,
-    kz_children,
-    child_account,
-    brt_child_account,
+    brt_account,
   }),
 )(ServicesProvided);

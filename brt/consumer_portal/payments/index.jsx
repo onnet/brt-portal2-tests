@@ -169,9 +169,8 @@ const BRTPaymentsRefunds = props => {
 	  <Payments />
 	  <Refunds />
         </Fragment>
-      ) : (
-        <BRTChildrenTable />
-      )}
+      ) : null
+      }
     </PageHeaderWrapper>
   );
 };

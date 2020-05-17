@@ -27,30 +27,20 @@ const BRTContainers = props => {
   const [selectedContainer, setSelectedContainer] = useState(false);
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
 
-  const { dispatch, kz_account, child_account, brt_child_account } = props;
+  const { dispatch, kz_account, brt_account } = props;
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
 
   useEffect(() => {
-    if (kz_account.data) {
-      if (child_account.data && brt_child_account.data) setReconcileState();
-      dispatch({
-        type: 'kz_children/refresh',
-        payload: { account_id: kz_account.data.id, method: 'GET' },
-      });
-      dispatch({
-        type: 'brt_children/refresh',
-        payload: { account_id: kz_account.data.id, method: 'GET' },
-      });
-    }
-  }, [kz_account, brt_child_account, child_account]);
+    if (kz_account.data && brt_account.data) setReconcileState();
+  }, [kz_account, brt_account]);
 
   function setReconcileState() {
     setDataSourceLoading(true);
     setDataSales([]);
     setDataSource([]);
     bp1cReconciliation({
-      account_id: child_account.data.id,
+      account_id: kz_account.data.id,
       method: 'GET',
     })
       .then(resp => {
@@ -135,7 +125,7 @@ const BRTContainers = props => {
       render: record =>
 	        record.attachment_exists ?
 	          <DownloadBP1CDoc
-	            account_id={child_account.data.id}
+	            account_id={kz_account.data.id}
 	            doc_id={record.id}
 	            filename='reconciliation_file.pdf'
 	          />
@@ -148,13 +138,13 @@ const BRTContainers = props => {
     setSelectedContainer(false);
   };
 
-  if (!brt_child_account) return null;
+  if (!brt_account) return null;
 
   return (
     <PageHeaderWrapper
       title={
-        brt_child_account.data
-          ? brt_child_account.data.mdm_stakeholder.name
+        brt_account.data
+          ? brt_account.data.mdm_stakeholder.name
           : formatMessage({ id: 'core.Reconciliation', defaultMessage: 'Reconciliation' })
       }
       key="pagewrapper"
@@ -163,7 +153,7 @@ const BRTContainers = props => {
         <BRTChildSearch key="extraSearch" />,
       ]}
     >
-      {brt_child_account.data ? (
+      {brt_account.data ? (
         <Fragment>
           <Card hoverable className={styles.card} {...cardProps}>
             <Card.Meta
@@ -217,19 +207,16 @@ const BRTContainers = props => {
             isCntDrawerVisible={isCntDrawerVisible}
           />
         </Fragment>
-      ) : (
-        <BRTChildrenTable />
-      )}
+      ) : null
+      }
     </PageHeaderWrapper>
   );
 };
 
 export default connect(
-  ({ kz_login, kz_account, kz_children, child_account, brt_child_account }) => ({
+  ({ kz_login, kz_account, brt_account }) => ({
     kz_login,
     kz_account,
-    kz_children,
-    child_account,
-    brt_child_account,
+    brt_account,
   }),
 )(BRTContainers);

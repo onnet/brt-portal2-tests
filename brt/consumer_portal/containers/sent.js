@@ -241,9 +241,8 @@ const BRTContainers = props => {
             isCntDrawerVisible={isCntDrawerVisible}
           />
         </Fragment>
-      ) : (
-        <BRTChildrenTable />
-      )}
+      ) : null
+      }
     </PageHeaderWrapper>
   );
 };
