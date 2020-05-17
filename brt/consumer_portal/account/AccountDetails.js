@@ -9,16 +9,7 @@ import styles from './style.less';
 import { cardProps } from 'onnet-portal/core/utils/props';
 
 const AccountDetails = props => {
-  const { dispatch, kz_account, brt_child_account } = props;
-
-  useEffect(() => {
-    if (kz_account.data) {
-      dispatch({
-        type: 'kz_children/refresh',
-        payload: { account_id: kz_account.data.id },
-      });
-    }
-  }, [kz_account]);
+  const { dispatch, kz_account, brt_account } = props;
 
   const tableData = [
     {
@@ -27,7 +18,7 @@ const AccountDetails = props => {
         id: 'brt.Full_name',
         defaultMessage: 'Full name',
       }),
-      value: _.get(brt_child_account, 'data.mdm_stakeholder.fullname', null),
+      value: _.get(brt_account, 'data.mdm_stakeholder.fullname', null),
     },
     {
       key: '3',
@@ -38,8 +29,8 @@ const AccountDetails = props => {
         id: 'brt.KPP',
         defaultMessage: 'KPP',
       })}`,
-      value: `${_.get(brt_child_account, 'data.mdm_stakeholder.accounting_code', null)} / ${_.get(
-        brt_child_account,
+      value: `${_.get(brt_account, 'data.mdm_stakeholder.accounting_code', null)} / ${_.get(
+        brt_account,
         'data.mdm_stakeholder.kpp',
         null,
       )}`,
@@ -72,7 +63,7 @@ const AccountDetails = props => {
             })}
             <Button
               type="link"
-              onClick={() => funReactJson(_.omit(brt_child_account, 'auth_token'))}
+              onClick={() => funReactJson(_.omit(brt_account, 'auth_token'))}
             >
               <InfoCircleOutlined />
             </Button>
@@ -92,9 +83,8 @@ const AccountDetails = props => {
   );
 };
 
-export default connect(({ kz_login, kz_account, kz_children, brt_child_account }) => ({
+export default connect(({ kz_login, kz_account, brt_account }) => ({
   kz_login,
   kz_account,
-  kz_children,
-  brt_child_account,
+  brt_account,
 }))(AccountDetails);

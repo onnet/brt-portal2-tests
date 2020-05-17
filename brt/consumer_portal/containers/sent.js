@@ -9,16 +9,12 @@ import { gregorianToDate, dateToGregorian } from 'onnet-portal/core/utils/subrou
 
 import { EditOutlined } from '@ant-design/icons';
 import { PageHeaderWrapper } from '@ant-design/pro-layout';
-import BRTChildFlush from '../../components/BRTChildFlush';
-import BRTChildSearch from '../../components/BRTChildSearch';
-import BRTChildrenTable from '../../components/BRTChildrenTable';
-import BRTMaskDropDown from '../../components/BRTMaskDropDown';
 import { zbrtContainers } from '@/pages/brt-portal/services/zbrt';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from 'onnet-portal/core/style.less';
 import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
 import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
-import ContainerDrawer from '../../components/ContainerDrawer';
+import ContainerDrawer from './ContainerDrawer';
 
 const { RangePicker } = DatePicker;
 
@@ -163,14 +159,6 @@ const BRTContainers = props => {
           : null
       }
       key="pagewrapper"
-      extra=
-        {!isSmallDevice ?
-             [ <BRTChildFlush key="extraFlush" />,
-               <BRTChildSearch key="extraSearch" />,
-             ] :
-             [ <BRTChildFlush key="extraFlush" />, ]
-
-        }
     >
       {brt_account.data ? (
         <Fragment>

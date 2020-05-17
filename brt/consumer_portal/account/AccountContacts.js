@@ -11,20 +11,20 @@ import { zbrtContacts } from '@/pages/brt-portal/services/zbrt';
 const AccountContacts = props => {
   const [dataSource, setDataSource] = useState([]);
 
-  const { settings, child_account } = props;
+  const { settings, kz_account, brt_account } = props;
 
   useEffect(() => {
     let isSubscribed = true;
-    if (_.get(child_account, 'data')) {
+    if (_.get(kz_account, 'data')) {
       zbrtContacts({
-        account_id: child_account.data.id,
+        account_id: kz_account.data.id,
         method: 'GET',
       })
         .then(resp => {
           if (isSubscribed) {
             setDataSource(resp);
             console.log(
-              `zbrtContacts child_account.data.id: ${child_account.data.id} resp: `,
+              `zbrtContacts child_account.data.id: ${kz_account.data.id} resp: `,
               resp,
             );
           }
@@ -32,7 +32,7 @@ const AccountContacts = props => {
         .catch(() => console.log('Oops errors!'));
     }
     return () => (isSubscribed = false);
-  }, [child_account]);
+  }, [kz_account]);
 
   const columns = [
     {
@@ -106,9 +106,9 @@ const AccountContacts = props => {
   );
 };
 
-export default connect(({ settings, kz_login, kz_children, child_account }) => ({
+export default connect(({ settings, kz_login, kz_account, brt_account }) => ({
   settings,
   kz_login,
-  kz_children,
-  child_account,
+  kz_account,
+  brt_account,
 }))(AccountContacts);

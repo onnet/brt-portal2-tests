@@ -11,20 +11,20 @@ import { zbrtContracts } from '@/pages/brt-portal/services/zbrt';
 const AccountContracts = props => {
   const [dataSource, setDataSource] = useState([]);
 
-  const { child_account } = props;
+  const { kz_account } = props;
 
   useEffect(() => {
     let isSubscribed = true;
-    if (_.get(child_account, 'data')) {
+    if (_.get(kz_account, 'data')) {
       zbrtContracts({
-        account_id: child_account.data.id,
+        account_id: kz_account.data.id,
         method: 'GET',
       })
         .then(resp => {
           if (isSubscribed) {
             setDataSource(resp);
             console.log(
-              `zbrtContracts child_account.data.id: ${child_account.data.id} resp: `,
+              `zbrtContracts kz_account.data.id: ${kz_account.data.id} resp: `,
               resp,
             );
           }
@@ -32,7 +32,7 @@ const AccountContracts = props => {
         .catch(() => console.log('Oops errors!'));
     }
     return () => (isSubscribed = false);
-  }, [child_account]);
+  }, [kz_account]);
 
   const columns = [
     {
@@ -47,8 +47,7 @@ const AccountContracts = props => {
       render: (text, record) => (
         <Fragment>
           <Moment format="YYYY-MM-DD">{record.date_begin}</Moment>
-          {' - '}
-          <Moment format="YYYY-MM-DD">{record.date_end}</Moment>
+          { (record.date_end.length == 10) ? <>{' - '} <Moment format="YYYY-MM-DD">{record.date_end}</Moment></> : null}
         </Fragment>
       ),
       align: 'center',
@@ -90,8 +89,7 @@ const AccountContracts = props => {
   );
 };
 
-export default connect(({ kz_login, kz_children, child_account }) => ({
+export default connect(({ kz_login, kz_account }) => ({
   kz_login,
-  kz_children,
-  child_account,
+  kz_account,
 }))(AccountContracts);

@@ -108,7 +108,7 @@ const ContainerDrawer = props => {
       dataIndex: 'amount',
       key: 'amount',
       align: 'center',
-      render: (text, record) => Math.abs(record.amount),
+      render: (text, record) => Math.abs(record.amount / 10000),
     },
   ];
 
