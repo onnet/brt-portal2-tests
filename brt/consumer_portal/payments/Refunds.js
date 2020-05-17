@@ -6,10 +6,10 @@ import Moment from 'react-moment';
 import * as _ from 'lodash';
 
 import { PageHeaderWrapper } from '@ant-design/pro-layout';
-import BRTChildFlush from '../components/BRTChildFlush';
-import BRTChildSearch from '../components/BRTChildSearch';
-import BRTChildrenTable from '../components/BRTChildrenTable';
-import BRTMaskDropDown from '../components/BRTMaskDropDown';
+import BRTChildFlush from '../../components/BRTChildFlush';
+import BRTChildSearch from '../../components/BRTChildSearch';
+import BRTChildrenTable from '../../components/BRTChildrenTable';
+import BRTMaskDropDown from '../../components/BRTMaskDropDown';
 import { bp1cRefunds } from '@/pages/brt-portal/services/zbrt';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from 'onnet-portal/core/style.less';
@@ -22,30 +22,20 @@ const Refunds = props => {
   const [dataRefunds, setDataRefunds] = useState([]);
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
 
-  const { dispatch, kz_account, child_account, brt_child_account } = props;
+  const { dispatch, kz_account, brt_account } = props;
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
 
   useEffect(() => {
-    if (kz_account.data) {
-      if (child_account.data && brt_child_account.data) setRefundsState();
-      dispatch({
-        type: 'kz_children/refresh',
-        payload: { account_id: kz_account.data.id, method: 'GET' },
-      });
-      dispatch({
-        type: 'brt_children/refresh',
-        payload: { account_id: kz_account.data.id, method: 'GET' },
-      });
-    }
-  }, [kz_account, brt_child_account, child_account]);
+    if (kz_account.data && brt_account.data) setRefundsState();
+  }, [kz_account, brt_account]);
 
   function setRefundsState() {
     setDataSourceLoading(true);
     setDataRefunds([]);
     setDataSource([]);
     bp1cRefunds({
-      account_id: child_account.data.id,
+      account_id: kz_account.data.id,
       method: 'GET',
     })
       .then(resp => {
@@ -209,11 +199,9 @@ const Refunds = props => {
 };
 
 export default connect(
-  ({ kz_login, kz_account, kz_children, child_account, brt_child_account }) => ({
+  ({ kz_login, kz_account, brt_account }) => ({
     kz_login,
     kz_account,
-    kz_children,
-    child_account,
-    brt_child_account,
+    brt_account,
   }),
 )(Refunds);

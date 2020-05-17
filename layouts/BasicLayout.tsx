@@ -67,6 +67,10 @@ const BasicLayout: React.FC = props => {
             type: 'kz_account/refresh',
             payload: { account_id: kz_login.data.account_id },
           });
+          dispatch({
+            type: 'brt_account/refresh',
+            payload: { account_id: kz_login.data.account_id },
+          });
         }
         if (!kz_user.data) {
           dispatch({
@@ -75,18 +79,6 @@ const BasicLayout: React.FC = props => {
               account_id: kz_login.data.account_id,
               owner_id: kz_login.data.owner_id,
             },
-          });
-        }
-        if (!kz_registrations_count.data) {
-          dispatch({
-            type: 'kz_registrations_count/refresh',
-            payload: { account_id: kz_login.data.account_id },
-          });
-        }
-        if (kz_account.data) {
-          dispatch({
-            type: 'lb_account/refresh',
-            payload: { account_id: kz_account.data.id },
           });
         }
       }
