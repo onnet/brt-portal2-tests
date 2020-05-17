@@ -130,50 +130,54 @@ export default defineConfig({
           ],
         },
 
-        {
-          path: '/int/account_portal',
-          name: 'account_portal',
-          icon: 'unordered-list',
-          authority: ['consumer'],
-          routes: [
             {
               name: 'general_info',
-              path: '/int/account_portal/general_info',
+              path: '/int/general_info',
               component: './brt-portal/brt/accounts',
+              authority: ['consumer'],
             },
             {
+              name: 'accounting',
+              path: '/int/fins',
+              authority: ['consumer'],
+              routes: [
+            {
               name: 'payments',
-              path: '/int/account_portal/payments',
-              component: './brt-portal/brt/payments',
+              path: '/int/fins/payments',
+              component: './brt-portal/brt/consumer_portal/payments',
+              authority: ['consumer'],
             },
             {
               name: 'services_provided',
-              path: '/int/account_portal/services_provided',
-              component: './brt-portal/brt/services_provided',
+              path: '/int/fins/services_provided',
+              component: './brt-portal/brt/consumer_portal/services_provided',
+              authority: ['consumer'],
             },
             {
               name: 'reconciliation',
-              path: '/int/account_portal/reconcile',
-              component: './brt-portal/brt/reconciliation',
+              path: '/int/fins/reconcile',
+              component: './brt-portal/brt/consumer_portal/reconciliation',
+              authority: ['consumer'],
+            },
+              ],
             },
             {
               name: 'containers',
-              path: '/int/account_portal/cnts',
+              path: '/int/cnts',
+              authority: ['consumer'],
               routes: [
                 {
                   name: 'at_terminal',
-                  path: '/int/account_portal/cnts/at_terminal',
-                  component: './brt-portal/brt/containers',
+                  path: '/int/cnts/at_terminal',
+                  component: './brt-portal/brt/consumer_portal/containers',
                 },
                 {
                   name: 'sent',
-                  path: '/int/account_portal/cnts/sent',
-                  component: './brt-portal/brt/containers/sent',
+                  path: '/int/cnts/sent',
+                  component: './brt-portal/brt/consumer_portal/containers/sent',
                 },
               ],
             },
-          ],
-        },
 
         {
           path: '/int/isugdp',
