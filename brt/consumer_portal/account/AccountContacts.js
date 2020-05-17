@@ -1,0 +1,114 @@
+import React, { useState, useEffect } from 'react';
+import * as _ from 'lodash';
+import { formatMessage, connect } from 'umi';
+import { findPhoneNumbersInText } from 'libphonenumber-js';
+import { Table, Card, Tag } from 'antd';
+
+import styles from './style.less';
+import { cardProps } from 'onnet-portal/core/utils/props';
+import { zbrtContacts } from '@/pages/brt-portal/services/zbrt';
+
+const AccountContacts = props => {
+  const [dataSource, setDataSource] = useState([]);
+
+  const { settings, child_account } = props;
+
+  useEffect(() => {
+    let isSubscribed = true;
+    if (_.get(child_account, 'data')) {
+      zbrtContacts({
+        account_id: child_account.data.id,
+        method: 'GET',
+      })
+        .then(resp => {
+          if (isSubscribed) {
+            setDataSource(resp);
+            console.log(
+              `zbrtContacts child_account.data.id: ${child_account.data.id} resp: `,
+              resp,
+            );
+          }
+        })
+        .catch(() => console.log('Oops errors!'));
+    }
+    return () => (isSubscribed = false);
+  }, [child_account]);
+
+  const columns = [
+    {
+      title: formatMessage({ id: 'core.Full_name', defaultMessage: 'Full name' }),
+      key: 'name',
+      render: (text, record) => <span>{record.contact.name}</span>,
+    },
+    {
+      title: formatMessage({ id: 'core.Position', defaultMessage: 'Position' }),
+      key: 'position',
+      render: (text, record) => <span>{record.contact.position}</span>,
+      align: 'center',
+    },
+    {
+      title: formatMessage({ id: 'core.Phone', defaultMessage: 'Phone' }),
+      key: 'phone',
+      render: (text, record, index) =>
+        record.contact.phone.concat(record.contact.work_phone).map(phone => {
+          const phoneNumber = findPhoneNumbersInText(phone, 'RU');
+          return (
+            <Tag
+              key={`${index}tagkey${phone.replace(/[^A-Za-z0-9]/g, '')}`}
+              color1={settings.primaryColor}
+              style={{ marginRight: '0.5em' }}
+            >
+              {phoneNumber.length > 0 ? phoneNumber[0].number.format('NATIONAL') : phone}
+            </Tag>
+          );
+        }),
+      align: 'center',
+    },
+    {
+      title: formatMessage({ id: 'core.Email', defaultMessage: 'Email' }),
+      key: 'email',
+      align: 'center',
+      render: (text, record, index) =>
+        record.contact.email.map(email => (
+          <Tag
+            key={`${index}tagkey${email.replace(/[^A-Za-z0-9]/g, '')}`}
+            color1={settings.primaryColor}
+            style={{ marginRight: '0.5em' }}
+          >
+            <a href={`mailto:${email}`}>
+              {email}
+            </a>
+          </Tag>
+        )),
+    },
+  ];
+
+  return (
+    <Card hoverable className={styles.card} {...cardProps}>
+      <Card.Meta
+        key="accountcontactscardmeta"
+        title={formatMessage({
+          id: 'core.Contacts',
+          defaultMessage: 'Contacts',
+        })}
+        description={
+          <Table
+            key="accountcontactstable"
+            dataSource={dataSource.data}
+            columns={columns}
+            pagination={false}
+            showHeader
+            size="small"
+          />
+        }
+      />
+    </Card>
+  );
+};
+
+export default connect(({ settings, kz_login, kz_children, child_account }) => ({
+  settings,
+  kz_login,
+  kz_children,
+  child_account,
+}))(AccountContacts);

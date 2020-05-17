@@ -7,10 +7,6 @@ import * as _ from 'lodash';
 
 import { CloseOutlined, CheckOutlined } from '@ant-design/icons';
 import { PageHeaderWrapper } from '@ant-design/pro-layout';
-import BRTChildFlush from '../../components/BRTChildFlush';
-import BRTChildSearch from '../../components/BRTChildSearch';
-import BRTChildrenTable from '../../components/BRTChildrenTable';
-import BRTMaskDropDown from '../../components/BRTMaskDropDown';
 import { bp1cReconciliation } from '@/pages/brt-portal/services/zbrt';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from 'onnet-portal/core/style.less';
@@ -148,10 +144,6 @@ const BRTContainers = props => {
           : formatMessage({ id: 'core.Reconciliation', defaultMessage: 'Reconciliation' })
       }
       key="pagewrapper"
-      extra={[
-        <BRTChildFlush key="extraFlush" />,
-        <BRTChildSearch key="extraSearch" />,
-      ]}
     >
       {brt_account.data ? (
         <Fragment>
