@@ -93,8 +93,19 @@ export default defineConfig({
             {
               name: 'containers',
               path: '/int/brt/cnts',
-              component: './brt-portal/brt/containers',
               authority: ['brt_child_selected'],
+              routes: [
+                {
+                  name: 'at_terminal',
+                  path: '/int/brt/cnts/at_terminal',
+                  component: './brt-portal/brt/containers',
+                },
+                {
+                  name: 'sent',
+                  path: '/int/brt/cnts/sent',
+                  component: './brt-portal/brt/containers/sent',
+                },
+              ],
             },
           ],
         },
