@@ -67,8 +67,6 @@ export default defineConfig({
           name: 'reseller_portal',
           icon: 'unordered-list',
           authority: ['show_reseller_portal'],
-          //authority: ['superduper_admin'],
-          //authority: ['354c50fb268bf2da40e317dee90f7de3', 'acff8fd6047d4c81dfeb0d4719342484'],
           routes: [
             {
               path: '/int/reseller_portal/accounts',
@@ -125,6 +123,51 @@ export default defineConfig({
                 {
                   name: 'sent',
                   path: '/int/brt/cnts/sent',
+                  component: './brt-portal/brt/containers/sent',
+                },
+              ],
+            },
+          ],
+        },
+
+        {
+          path: '/int/account_portal',
+          name: 'account_portal',
+          icon: 'unordered-list',
+          authority: ['consumer'],
+          routes: [
+            {
+              name: 'general_info',
+              path: '/int/account_portal/general_info',
+              component: './brt-portal/brt/accounts',
+            },
+            {
+              name: 'payments',
+              path: '/int/account_portal/payments',
+              component: './brt-portal/brt/payments',
+            },
+            {
+              name: 'services_provided',
+              path: '/int/account_portal/services_provided',
+              component: './brt-portal/brt/services_provided',
+            },
+            {
+              name: 'reconciliation',
+              path: '/int/account_portal/reconcile',
+              component: './brt-portal/brt/reconciliation',
+            },
+            {
+              name: 'containers',
+              path: '/int/account_portal/cnts',
+              routes: [
+                {
+                  name: 'at_terminal',
+                  path: '/int/account_portal/cnts/at_terminal',
+                  component: './brt-portal/brt/containers',
+                },
+                {
+                  name: 'sent',
+                  path: '/int/account_portal/cnts/sent',
                   component: './brt-portal/brt/containers/sent',
                 },
               ],
