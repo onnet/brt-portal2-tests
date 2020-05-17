@@ -61,6 +61,28 @@ export default defineConfig({
       Routes: ['@/pages/brt-portal/layouts/Authorized'],
       authority: ['admin', 'user', 'reseller'],
       routes: [
+
+        {
+          path: '/int/reseller_portal',
+          name: 'reseller_portal',
+          icon: 'unordered-list',
+          authority: ['show_reseller_portal'],
+          //authority: ['superduper_admin'],
+          //authority: ['354c50fb268bf2da40e317dee90f7de3', 'acff8fd6047d4c81dfeb0d4719342484'],
+          routes: [
+            {
+              path: '/int/reseller_portal/accounts',
+              name: 'accounts',
+              component: './onnet-portal/reseller/portal',
+            },
+            {
+              path: '/int/reseller_portal/settings',
+              name: 'settings',
+              component: './onnet-portal/reseller/settings',
+            },
+          ],
+        },
+
         {
           path: '/int/brt',
           name: 'accounts',
@@ -149,21 +171,21 @@ export default defineConfig({
           ],
         },
 
-        {
-          path: '/int/deltrans',
-          name: 'deltrans',
-          icon: 'unordered-list',
-          //authority: ['superduper_admin', 'reseller'],
-          //authority: ['superduper_admin'],
-          authority: ['354c50fb268bf2da40e317dee90f7de3', 'acff8fd6047d4c81dfeb0d4719342484'],
-          routes: [
-            {
-              name: 'orderlist',
-              path: '/int/deltrans/orderlist',
-              component: './brt-portal/deltrans/dtsOrdersList',
-            },
-          ],
-        },
+    //    {
+    //      path: '/int/deltrans',
+    //      name: 'deltrans',
+    //      icon: 'unordered-list',
+    //      //authority: ['superduper_admin', 'reseller'],
+    //      //authority: ['superduper_admin'],
+    //      authority: ['354c50fb268bf2da40e317dee90f7de3', 'acff8fd6047d4c81dfeb0d4719342484'],
+    //      routes: [
+    //        {
+    //          name: 'orderlist',
+    //          path: '/int/deltrans/orderlist',
+    //          component: './brt-portal/deltrans/dtsOrdersList',
+    //        },
+    //      ],
+    //    },
       ],
     },
     {

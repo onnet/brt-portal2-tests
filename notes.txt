@@ -1,82 +1,17 @@
-        {
-          path: '/int/brt',
-          name: 'accounts',
-          icon: 'unordered-list',
-          authority: ['354c50fb268bf2da40e317dee90f7de3'],
-          routes: [
-            {
-              name: 'general_info',
-              path: '/int/brt/general_info',
-              component: './brt-portal/brt/accounts',
-            },
-            {
-              name: 'payments',
-              path: '/int/brt/payments',
-              component: './brt-portal/brt/payments',
-              authority: ['brt_child_selected'],
-            },
-            {
-              name: 'services_provided',
-              path: '/int/brt/services_provided',
-              component: './brt-portal/brt/services_provided',
-              authority: ['brt_child_selected'],
-            },
-            {
-              name: 'containers',
-              path: '/int/brt/cnts',
-              component: './brt-portal/brt/containers',
-              authority: ['brt_child_selected'],
-            },
-          ],
-        },
 
-        {
-          path: '/int/isugdp',
-          name: 'isugdp',
-          icon: 'unordered-list',
-          //authority: ['superduper_admin', 'reseller'],
-          //authority: ['superduper_admin'],
-          authority: ['354c50fb268bf2da40e317dee90f7de3'],
-          routes: [
-            {
-              name: 'catalogs',
-              path: '/int/isugdp/catalogs',
-              component: './brt-portal/isugdp/catalogs',
-            },
-            {
-              name: 'delivery-remove-statement',
-              path: '/int/isugdp/del-rem-stmt',
-              component: './brt-portal/isugdp/deliveryRemoveStatement',
-            },
-            {
-              name: 'calculation-control',
-              path: '/int/isugdp/calc-control',
-              component: './brt-portal/isugdp/calculationControlCard',
-            },
-            {
-              name: 'invoice-calculation',
-              path: '/int/isugdp/invoice-calc',
-              component: './brt-portal/isugdp/catalogs',
-            },
-            {
-              name: 'cumulative-list',
-              path: '/int/isugdp/cumulative-list',
-              component: './brt-portal/isugdp/catalogs',
-            },
-          ],
-        },
-        {
-          path: '/int/deltrans',
-          name: 'deltrans',
-          icon: 'unordered-list',
-          //authority: ['superduper_admin', 'reseller'],
-          //authority: ['superduper_admin'],
-          authority: ['354c50fb268bf2da40e317dee90f7de3'],
-          routes: [
-            {
-              name: 'orderlist',
-              path: '/int/deltrans/orderlist',
-              component: './brt-portal/deltrans/dtsOrdersList',
-            },
-          ],
-        },
+cd ~/Development/brtru/src/models 
+ln -s /home/iam/Development/brtru/node_modules/onnet-portal/core/core_models kazoo_models
+ln -s /home/iam/Development/iam01pro/node_modules/onnet-portal/reseller/portal/models reseller_models
+
+
+cd ~/Development/brtru/src/pages 
+ln -s /home/iam/Development/brtru/node_modules/onnet-portal onnet-portal
+ln -s /home/iam/Development/brtru/node_modules/onnet-portal/core/locales locales
+
+vi node_modules/antd/es/style/themes/default.less
+
+// Layout
+@layout-header-background: #e30613;
+
+// dark theme
+@menu-dark-submenu-bg: #2a2f49;
