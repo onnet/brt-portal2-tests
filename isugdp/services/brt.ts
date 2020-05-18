@@ -63,3 +63,16 @@ export function isugdpDeliveryRemoveStatementList(params: FormDataTyp): Promise<
     data: params,
   });
 }
+
+export function isugdpInvoiceList(params): Promise<any> {
+  const redux_state = getDvaApp()._store.getState();
+  const API_URL_V2 = redux_state.settings.crossbarUrlV2;
+  const url = redux_state.kz_account.data.superduper_admin
+    ? `${API_URL_V2}/isugdp/invoice_list`
+    : `${API_URL_V2}/accounts/${params.account_id}/isugdp/invoice_list`;
+  return request(url, {
+    method: 'POST',
+    headers: JSON_HEADERS(),
+    data: params,
+  });
+}

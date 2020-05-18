@@ -2,7 +2,7 @@ import React from 'react';
 import { connect } from 'umi';
 
 import Avatar from './AvatarDropdown';
-import RsDemaskBtn from 'onnet-portal/reseller/portal/components/RsDemaskBtn';
+import RsDemaskBtn from '../../brt/components/RsDemaskBtn.jsx';
 import SelectLang from '../SelectLang';
 import styles from './index.less';
 

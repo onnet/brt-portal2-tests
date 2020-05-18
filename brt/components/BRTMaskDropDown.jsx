@@ -9,8 +9,7 @@ const BRTMaskDropDown = props => {
 
   const menu = (
     <Menu onClick={handleMenuClick}>
-      {_.get(child_account, 'data', []).length > 0 &&
-      _.get(child_brief_users, 'data', []).length > 0
+      {_.get(child_account, 'data') && _.get(child_brief_users, 'data', []).length > 0
         ? [
             {
               id: 'no_user_defined',
@@ -72,9 +71,9 @@ const BRTMaskDropDown = props => {
       type: 'brt_children/flush',
     });
     if (child_account.data.is_reseller) {
-      history.push('/int/reseller_portal/accounts');
+      history.push('/int/brt/general_info');
     } else {
-      history.push('/int/dashboard');
+      history.push('/int/general_info');
     }
   }
 

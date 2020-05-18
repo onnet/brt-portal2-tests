@@ -45,6 +45,7 @@ const BRTPortal = props => {
       key="pagewrapper"
       extra={[
         <BRTChildFlush key="extraFlush" />,
+        <BRTMaskDropDown key="extraMask" />,
         <BRTChildSearch key="extraSearch" />,
       ]}
     >

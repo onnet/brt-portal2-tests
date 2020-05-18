@@ -59,6 +59,12 @@ class ResellerChildSearch extends Component {
   };
 
   render() {
+
+    const rdx_state = getDvaApp()._store.getState();
+    if (rdx_state.brt_child_account.data) {
+      return null;
+    }
+
     const options = this.state.data.map(d => <Option key={d.id}>{d.name}</Option>);
     return (
       <Select
@@ -85,8 +91,9 @@ class ResellerChildSearch extends Component {
   }
 }
 
-export default connect(({ kz_login, kz_account, kz_children }) => ({
+export default connect(({ kz_login, kz_account, kz_children, brt_child_account }) => ({
   kz_login,
   kz_account,
   kz_children,
+  brt_child_account,
 }))(ResellerChildSearch);
