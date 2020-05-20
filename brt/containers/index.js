@@ -18,6 +18,7 @@ import styles from 'onnet-portal/core/style.less';
 import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
 import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
 import ContainerDrawer from '../components/ContainerDrawer';
+import { state_cnt_tab_columns } from './cnt_tab_colunms';
 
 const { Column, ColumnGroup } = Table;
 
@@ -151,6 +152,7 @@ const BRTContainers = props => {
                   pagination={isPaginated}
                   loading={dataSourceLoading}
                   size="small"
+                  columns={state_cnt_tab_columns}
 		  bordered
                   rowClassName={() => styles.cursorpointer}
                   rowKey={record => record.id}
@@ -162,125 +164,7 @@ const BRTContainers = props => {
                               },
                       };
                   }}
-                >
-                  <Column
-                    title={formatMessage({ id: 'core.Container', defaultMessage: 'Container' })}
-                    key="cnt_name"
-                    render={(text, record) => (
-                      <div style={{ color: settings.primaryColor }}>{record.container.cnt_name}</div>
-                    )}
-                  />
-                  <Column
-                    title={formatMessage({ id: 'core.ContainerSize', defaultMessage: 'Container size' })}
-                    key="cnt_size"
-                    align="center"
-                    render={(text, record) => (`${record.container.cnt_length}"\n
-                                               ${record.container.cnt_type} /\n
-                                               ${record.container.iso_code}`
-              		      )}
-                  />
-                  <Column
-                    title={formatMessage({ id: 'core.AdmissionDate', defaultMessage: 'Admission date' })}
-                    key="created"
-                    dataIndex="created"
-                    align="center"
-                    render={text => (
-                      <Moment format="YYYY-MM-DD HH:mm">{gregorianToDate(text)}</Moment>
-                    )}
-                  />
-
-
-                  <ColumnGroup
-                    title={formatMessage({ id: 'core.Weight', defaultMessage: 'Weight' })}
-                  >
-                    <Column
-		      title={formatMessage({ id: 'core.ContainerWeight', defaultMessage: 'Container' })}
-		      key="tare_weight"
-                      align="center"
-                      render={(text, record) => (
-                        record.container.tare_weight
-                      )}
-		    />
-                    <Column
-		      title={formatMessage({ id: 'core.NetWeight', defaultMessage: 'Net' })}
-		      key="net_weight"
-                      align="center"
-                      render={(text, record) => (
-                        record.container.netto_weight
-                      )}
-		    />
-                    <Column
-		      title={formatMessage({ id: 'core.GrossWeight', defaultMessage: 'Gross' })}
-		      key="gross_weight"
-                      align="center"
-                      render={(text, record) => (
-                        record.container.brutto_weight
-                      )}
-		    />
-                  </ColumnGroup>
-                  <Column
-                    title={formatMessage({ id: 'core.WaggonNumber', defaultMessage: 'Car #' })}
-                    key="car_number"
-                    align="center"
-                      render={(text, record) => ( record.container.waggon_number
-                    )}
-                  />
-                  <Column
-                    title={formatMessage({ id: 'core.TruckNumber', defaultMessage: 'Truck #' })}
-                    key="truck_number"
-                    align="center"
-                      render={(text, record) => ( record.container.car_number
-                    )}
-                  />
-                  <Column
-                    title={formatMessage({ id: 'core.Driver', defaultMessage: 'Driver' })}
-                    key="dirver"
-                    align="center"
-                      render={(text, record) => ( record.container.truck_driver
-                    )}
-                  />
-                  <Column
-                    title={formatMessage({ id: 'core.CargoName', defaultMessage: 'Cargo name' })}
-                    key="cargo_name"
-                    align="center"
-                      render={(text, record) => ( record.container.cargo_name
-                    )}
-                  />
-                  <ColumnGroup
-                    title={formatMessage({ id: 'core.Seals', defaultMessage: 'Seals' })}
-                  >
-                    <Column
-		      title={formatMessage({ id: 'core.CustomerSeal', defaultMessage: 'Customer' })}
-		      key="customer_seal"
-                      align="center"
-                      render={(text, record) => (
-                        record.container.seal_list ? record.container.seal_list.seal : null
-                      )}
-		    />
-                    <Column
-		      title={formatMessage({ id: 'core.TerminalSeal', defaultMessage: 'Terminal' })}
-		      key="terminal_seal"
-                      align="center"
-                      render={(text, record) => record.container.seal_list}
-		    />
-                  </ColumnGroup>
-                  <Column
-		    title={formatMessage({ id: 'core.EmptyLoaded', defaultMessage: 'Empty/Loaded' })}
-		    key="empty_loaded"
-                    align="center"
-                    render={(text, record) => (
-                      (record.container.cnt_cargo_type == "E") ?
-                         formatMessage({ id: 'core.Empty', defaultMessage: 'Empty' })
-                       : formatMessage({ id: 'core.Loaded', defaultMessage: 'Loaded' })
-                    )}
-		  />
-                  <Column
-                    title={formatMessage({ id: 'core.Destination', defaultMessage: 'Destination' })}
-                    key="destination"
-                    align="center"
-                      render={(text, record) => record.container.destination}
-                  />
-                </Table>
+                />
               }
             />
           </Card>
