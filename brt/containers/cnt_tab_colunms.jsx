@@ -6,7 +6,7 @@ import { gregorianToDate } from 'onnet-portal/core/utils/subroutine';
 const redux_state = getDvaApp()._store.getState();
 
 function mk_seals(record, index) {
-  if (record.container.seal_list.seal) {
+  if (_.get(record, 'container.seal_list.seal')) {
     let seals = _.get(record, 'container.seal_list.seal');
     return _.isArray(seals) ?
       seals.map(seal => (
