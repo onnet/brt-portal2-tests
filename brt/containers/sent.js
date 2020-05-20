@@ -104,6 +104,15 @@ const BRTContainers = props => {
       ),
     },
     {
+      title: formatMessage({ id: 'core.ContainerSize', defaultMessage: 'Container size' }),
+      dataIndex: 'cnt_size',
+      key: 'cnt_size',
+      align: 'center',
+      render: (text, record) => `${record.container.cnt_length}"\n
+	                         ${record.container.cnt_type} /\n
+	                         ${record.container.iso_code}`,
+    },
+    {
       title: formatMessage({ id: 'core.ArrivalDate', defaultMessage: 'Arrival date' }),
       dataIndex: 'created',
       key: 'created',
@@ -173,14 +182,7 @@ const BRTContainers = props => {
           : null
       }
       key="pagewrapper"
-      extra=
-        {!isSmallDevice ?
-             [ <BRTChildFlush key="extraFlush" />,
-               <BRTChildSearch key="extraSearch" />,
-             ] :
-             [ <BRTChildFlush key="extraFlush" />, ]
-
-        }
+      extra={[<BRTChildFlush key="extraFlush" />,]}
     >
       {brt_child_account.data ? (
         <Fragment>
