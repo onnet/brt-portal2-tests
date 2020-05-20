@@ -73,7 +73,7 @@ export const state_cnt_tab_columns = [
                            }),
       key: 'car_number',
       align: 'center',
-      render: (text, record) => (record.container.waggon_number),
+      render: (text, record) => (record.waggon_number),
     },
     {
       title: formatMessage({ id: 'core.TruckNumber',
@@ -89,7 +89,7 @@ export const state_cnt_tab_columns = [
                            }),
       key: 'truck_driver',
       align: 'center',
-      render: (text, record) => (record.container.car_driver),
+      render: (text, record) => (record.driver_name),
     },
     {
       title: formatMessage({ id: 'core.Seals', defaultMessage: 'Seals' }),
