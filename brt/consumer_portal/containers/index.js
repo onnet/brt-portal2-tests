@@ -116,8 +116,11 @@ const BRTContainers = props => {
                                }),
           key: 'net_weight',
           align: 'center',
-          render: (text, record) => (record.container.netto_weight),
-          sorter: (a, b) => a.container.netto_weight - b.container.netto_weight,
+          render: (text, record) => (record.container.brutto_weight - record.container.tare_weight),
+          sorter: (a, b) =>
+            (a.container.brutto_weight - a.container.tare_weight)
+            -
+            (b.container.brutto_weight - b.container.tare_weight),
         },
         {
           title: formatMessage({ id: 'core.GrossWeight',
