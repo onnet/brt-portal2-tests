@@ -19,6 +19,7 @@ import styles from 'onnet-portal/core/style.less';
 import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
 import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
 import ContainerDrawer from '../components/ContainerDrawer';
+import { state_cnt_tab_columns } from './cnt_tab_colunms';
 
 const { RangePicker } = DatePicker;
 
@@ -229,7 +230,7 @@ const BRTContainers = props => {
               description={
                 <Table
                   dataSource={dataSource}
-                  columns={columns}
+                  columns={state_cnt_tab_columns}
                   pagination={isPaginated}
                   loading={dataSourceLoading}
                   size="small"

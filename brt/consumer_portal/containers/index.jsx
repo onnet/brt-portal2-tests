@@ -14,7 +14,7 @@ import styles from 'onnet-portal/core/style.less';
 import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
 import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
 import ContainerDrawer from './ContainerDrawer';
-import { state_cnt_tab_columns } from './cnt_tab_colunms';
+import { state_cnt_tab_columns } from '../../containers/cnt_tab_colunms';
 
 const BRTContainers = props => {
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });

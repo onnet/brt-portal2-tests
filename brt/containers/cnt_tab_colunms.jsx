@@ -1,8 +1,37 @@
 import { formatMessage, getDvaApp } from 'umi';
+import { Tag, Space } from 'antd';
 import Moment from 'react-moment';
 import { gregorianToDate } from 'onnet-portal/core/utils/subroutine';
 
 const redux_state = getDvaApp()._store.getState();
+
+function mk_seals(record, index) {
+  if (record.container.seal_list.seal) {
+    let seals = _.get(record, 'container.seal_list.seal');
+    return _.isArray(seals) ?
+      seals.map(seal => (
+        <Space>
+          <Tag
+            key={`${index}tagkey${seal.replace(/[^A-Za-z0-9]/g, '')}`}
+            color1={redux_state.settings.primaryColor}
+            style={{ marginRight: '0.5em' }}
+          >
+            {seal}
+          </Tag>
+        </Space>
+     ))
+    :
+        <Space>
+          <Tag
+            key={`${index}tagkey${seals.replace(/[^A-Za-z0-9]/g, '')}`}
+            color1={redux_state.settings.primaryColor}
+            style={{ marginRight: '0.5em' }}
+          >
+            {seals}
+          </Tag>
+        </Space>;
+  }
+}
 
 export const state_cnt_tab_columns = [
     {
@@ -101,7 +130,8 @@ export const state_cnt_tab_columns = [
                                }),
           key: 'customer_seal',
           align: 'center',
-          render: (text, record) => record.container.seal_list ? record.container.seal_list.seal : null,
+          render: (text, record, index) => mk_seals(record, index),
+          
         },
         {
           title: formatMessage({ id: 'core.TerminalSeal',
@@ -109,7 +139,9 @@ export const state_cnt_tab_columns = [
                                }),
           key: 'terminal_seal',
           align: 'center',
-          render: (text, record) => record.container.seal_list ? record.container.seal_list.terminal_seal : null,
+          render: (text, record) =>
+            record.container.seal_list ?
+              record.container.seal_list.terminal_seal : null,
         },
       ],
     },
