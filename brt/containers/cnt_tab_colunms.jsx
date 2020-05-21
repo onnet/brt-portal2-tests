@@ -103,6 +103,10 @@ export const state_cnt_tab_columns = [
       key: 'car_number',
       align: 'center',
       render: (text, record) => (record.waggon_number),
+      sorter: (a, b) =>
+        (a.waggon_number ? a.waggon_number : 0)
+          -
+        (b.waggon_number ? b.waggon_number : 0),
     },
     {
       title: formatMessage({ id: 'core.TruckNumber',
@@ -110,7 +114,8 @@ export const state_cnt_tab_columns = [
                            }),
       key: 'truck_number',
       align: 'center',
-      render: (text, record) => (record.container.car_number),
+      render: (text, record) =>
+        record.car_number ? record.car_number : record.container.car_number,
     },
     {
       title: formatMessage({ id: 'core.Driver',
