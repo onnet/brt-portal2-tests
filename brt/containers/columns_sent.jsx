@@ -33,7 +33,7 @@ function mk_seals(record, index) {
   }
 }
 
-export const columns_imp = [
+export const columns = [
     {
       title: formatMessage({ id: 'core.Container', defaultMessage: 'Container' }),
       dataIndex: 'cnt_name',

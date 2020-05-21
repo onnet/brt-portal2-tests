@@ -18,7 +18,7 @@ import styles from 'onnet-portal/core/style.less';
 import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
 import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
 import ContainerDrawer from '../components/ContainerDrawer';
-import { columns } from './colunms_at_terminal';
+import { columns } from './columns_at_terminal';
 
 const { Column, ColumnGroup } = Table;
 

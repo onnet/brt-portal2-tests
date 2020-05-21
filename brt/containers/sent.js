@@ -19,7 +19,7 @@ import styles from 'onnet-portal/core/style.less';
 import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
 import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
 import ContainerDrawer from '../components/ContainerDrawer';
-import { columns_imp } from './colunms_sent';
+import { columns } from './columns_sent';
 
 const { RangePicker } = DatePicker;
 
@@ -94,63 +94,6 @@ const BRTContainers = props => {
       setIsPaginated(false);
     }
   };
-
-  const columns = [
-    {
-      title: formatMessage({ id: 'core.Container', defaultMessage: 'Container' }),
-      dataIndex: 'cnt_name',
-      key: 'cnt_name',
-      render: (text, record) => (
-        <div style={{ color: settings.primaryColor }} >{record.container.cnt_name}</div>
-      ),
-    },
-    {
-      title: formatMessage({ id: 'core.ContainerSize', defaultMessage: 'Container size' }),
-      dataIndex: 'cnt_size',
-      key: 'cnt_size',
-      align: 'center',
-      render: (text, record) => `${record.container.cnt_length}"\n
-	                         ${record.container.cnt_type} /\n
-	                         ${record.container.iso_code}`,
-    },
-    {
-      title: formatMessage({ id: 'core.ArrivalDate', defaultMessage: 'Arrival date' }),
-      dataIndex: 'created',
-      key: 'created',
-      render: text => <Moment format="YYYY-MM-DD HH:mm">{gregorianToDate(text)}</Moment>,
-    },
-    {
-      title: formatMessage({ id: 'core.DepartureDate', defaultMessage: 'Departure date' }),
-      dataIndex: 'modified',
-      key: 'modified',
-      render: text => <Moment format="YYYY-MM-DD HH:mm">{gregorianToDate(text)}</Moment>,
-    },
-    {
-      title: formatMessage({ id: 'core.ContainerType', defaultMessage: 'Container type' }),
-      dataIndex: 'cnt_type',
-      key: 'cnt_type',
-      align: 'center',
-      render: (text, record) => (record.container.cnt_type),
-    },
-    {
-      title: formatMessage({ id: 'core.ISOcode',
-	                     defaultMessage: 'ISO code'
-                           }),
-      dataIndex: 'cnt_iso_code',
-      key: 'cnt_iso_code',
-      align: 'center',
-      render: (text, record) => (record.container.iso_code),
-    },
-    {
-      title: formatMessage({ id: 'core.netto_weight',
-	                     defaultMessage: 'Net weight'
-                           }),
-      dataIndex: 'cnt_netto_weight',
-      key: 'cnt_netto_weight',
-      align: 'center',
-      render: (text, record) => (record.container.netto_weight),
-    },
-  ];
 
   const onDrawerClose = () => {
     setIsCntDrawerVisible(false);
@@ -231,7 +174,7 @@ const BRTContainers = props => {
               description={
                 <Table
                   dataSource={dataSource}
-                  columns={columns_imp}
+                  columns={columns}
                   pagination={isPaginated}
                   loading={dataSourceLoading}
                   size="small"
