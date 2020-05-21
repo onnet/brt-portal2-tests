@@ -108,7 +108,7 @@ export const columns_imp = [
       title: formatMessage({ id: 'core.WaggonNumber',
 	                     defaultMessage: 'Car #'
                            }),
-      key: 'car_number',
+      key: 'aggon_number',
       align: 'center',
       render: (text, record) => (record.waggon_number),
       sorter: (a, b) =>
@@ -123,7 +123,7 @@ export const columns_imp = [
       key: 'truck_number',
       align: 'center',
       render: (text, record) =>
-        record.car_number ? record.car_number : record.container.car_number,
+        record.car_number || record.container.car_number,
     },
     {
       title: formatMessage({ id: 'core.Driver',

@@ -56,7 +56,7 @@ export const columns = [
       dataIndex: 'created',
       key: 'created',
       align: 'center',
-      render: text => <Moment format="DD.MM.YYYY HH:mm">{gregorianToDate(text)}</Moment>,
+      render: text => <Moment format="DD.MM.YYYY">{gregorianToDate(text)}</Moment>,
       sorter: (a, b) => a.created - b.created,
     },
     {
@@ -100,14 +100,13 @@ export const columns = [
       title: formatMessage({ id: 'core.WaggonNumber',
 	                     defaultMessage: 'Car #'
                            }),
-      key: 'car_number',
+      key: 'waggon_number',
       align: 'center',
-      render: (text, record) => (record.waggon_number),
+      render: (text, record) => record.waggon_number,
       sorter: (a, b) =>
-        Math.abs( (a.waggon_number || 0)
-                   -
-                  (b.waggon_number || 0)
-	        ),
+        (a.waggon_number || 0)
+          -
+        (b.waggon_number || 0),
     },
     {
       title: formatMessage({ id: 'core.TruckNumber',
@@ -116,7 +115,7 @@ export const columns = [
       key: 'truck_number',
       align: 'center',
       render: (text, record) =>
-        record.car_number ? record.car_number : record.container.car_number,
+        record.car_number || record.container.car_number,
     },
     {
       title: formatMessage({ id: 'core.Driver',
@@ -124,7 +123,7 @@ export const columns = [
                            }),
       key: 'truck_driver',
       align: 'center',
-      render: (text, record) => (record.driver_name),
+      render: (text, record) => record.driver_name,
     },
     {
       title: formatMessage({ id: 'core.Seals', defaultMessage: 'Seals' }),
