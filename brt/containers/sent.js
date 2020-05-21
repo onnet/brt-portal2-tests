@@ -19,7 +19,7 @@ import styles from 'onnet-portal/core/style.less';
 import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
 import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
 import ContainerDrawer from '../components/ContainerDrawer';
-import { state_cnt_tab_columns } from './cnt_tab_colunms';
+import { columns_imp } from './colunms_sent';
 
 const { RangePicker } = DatePicker;
 
@@ -196,6 +196,7 @@ const BRTContainers = props => {
 			{formatMessage({ id: 'core.DepartureDate', defaultMessage: 'Departure Date' })}
                         {' '}
                         <RangePicker
+			  format='DD.MM.YYYY'
                           style={{ marginLeft: '1em', display: 'inline-flex' }}
                           onChange={onRangeChange}
                           defaultValue={[createdFrom, createdTo]}
@@ -230,7 +231,7 @@ const BRTContainers = props => {
               description={
                 <Table
                   dataSource={dataSource}
-                  columns={state_cnt_tab_columns}
+                  columns={columns_imp}
                   pagination={isPaginated}
                   loading={dataSourceLoading}
                   size="small"
