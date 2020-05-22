@@ -93,6 +93,11 @@ const BRTContainers = props => {
     setSelectedContainer(false);
   };
 
+  const myOnChange = (pagination, filters, sorter, currentDataSource) => {
+	  console.log('pagination :', pagination);
+	  console.log('currentDataSource :', currentDataSource);
+  };
+
   if (!brt_child_account) return null;
 
   return (
@@ -154,6 +159,7 @@ const BRTContainers = props => {
                   size="small"
                   columns={columns}
 		  bordered
+		  onChange={myOnChange} 
                   rowClassName={() => styles.cursorpointer}
                   rowKey={record => record.id}
                   onRow={(record, rowIndex) => {
