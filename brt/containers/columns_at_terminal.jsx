@@ -5,11 +5,12 @@ import { gregorianToDate } from 'onnet-portal/core/utils/subroutine';
 
 const redux_state = getDvaApp()._store.getState();
 
-function mk_seals(record, index) {
-  if (record.container.seal_list?.seal) {
-    let seals = record.container.seal_list?.seal;
+function mk_seals(record, index, RRegEx) {
+  if (_.get(record, 'container.seal_list.seal')) {
+    let seals = _.get(record, 'container.seal_list.seal');
     return _.isArray(seals) ?
       seals.map(seal => (
+        RegExp(RRegEx).test(seal) ? 
         <Space>
           <Tag
             key={`${index}tagkey${seal.replace(/[^A-Za-z0-9]/g, '')}`}
@@ -18,9 +19,10 @@ function mk_seals(record, index) {
           >
             {seal}
           </Tag>
-        </Space>
+        </Space> : null
      ))
     :
+        RegExp(RRegEx).test(seals) ?       
         <Space>
           <Tag
             key={`${index}tagkey${seals.replace(/[^A-Za-z0-9]/g, '')}`}
@@ -29,7 +31,7 @@ function mk_seals(record, index) {
           >
             {seals}
           </Tag>
-        </Space>;
+        </Space> : null;
   }
 }
 
@@ -135,8 +137,7 @@ export const columns = [
                                }),
           key: 'customer_seal',
           align: 'center',
-          render: (text, record, index) => mk_seals(record, index),
-          
+          render: (text, record, index) => mk_seals(record, index, '^(?!.*(R))'),
         },
         {
           title: formatMessage({ id: 'core.TerminalSeal',
@@ -144,9 +145,7 @@ export const columns = [
                                }),
           key: 'terminal_seal',
           align: 'center',
-          render: (text, record) =>
-            record.container.seal_list ?
-              record.container.seal_list.terminal_seal : null,
+          render: (text, record, index) => mk_seals(record, index, '^(.*(R))'),
         },
       ],
     },
