@@ -41,7 +41,10 @@ export const columns = [
       dataIndex: 'cnt_name',
       key: 'cnt_name',
       render: (text, record) => (
-        <div style={{ color: redux_state.settings.primaryColor }} >{record.container.cnt_name}</div>),
+        <div style={{ color: redux_state.settings.primaryColor }}
+	>
+          {record.container.cnt_name}
+        </div>),
     },
     {
       title: formatMessage({ id: 'core.ContainerSize', defaultMessage: 'Container Size' }),
