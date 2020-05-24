@@ -1,6 +1,6 @@
 import React, { useEffect, Fragment } from 'react';
 import * as _ from 'lodash';
-import { formatMessage, connect } from 'umi';
+import { useIntl, connect } from 'umi';
 import funReactJson from 'onnet-portal/core/components/info_details';
 import { InfoCircleOutlined } from '@ant-design/icons';
 import { Table, Button, Card } from 'antd';
@@ -10,6 +10,7 @@ import { cardProps } from 'onnet-portal/core/utils/props';
 
 const AccountDetails = props => {
   const { dispatch, kz_account, brt_child_account } = props;
+  const { formatMessage } = useIntl();
 
   useEffect(() => {
     if (kz_account.data) {

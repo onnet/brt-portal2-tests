@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import * as _ from 'lodash';
-import { formatMessage, connect } from 'umi';
+import { useIntl, connect } from 'umi';
 import { findPhoneNumbersInText } from 'libphonenumber-js';
 import { Table, Card, Tag } from 'antd';
 
@@ -10,6 +10,7 @@ import { zbrtContacts } from '@/pages/brt-portal/services/zbrt';
 
 const AccountContacts = props => {
   const [dataSource, setDataSource] = useState([]);
+  const { formatMessage } = useIntl();
 
   const { settings, child_account } = props;
 

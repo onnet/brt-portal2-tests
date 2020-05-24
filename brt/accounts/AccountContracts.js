@@ -1,6 +1,6 @@
 import React, { useState, useEffect, Fragment } from 'react';
 import * as _ from 'lodash';
-import { formatMessage, connect } from 'umi';
+import { useIntl, connect } from 'umi';
 import Moment from 'react-moment';
 import { Table, Card } from 'antd';
 
@@ -10,6 +10,7 @@ import { zbrtContracts } from '@/pages/brt-portal/services/zbrt';
 
 const AccountContracts = props => {
   const [dataSource, setDataSource] = useState([]);
+  const { formatMessage } = useIntl();
 
   const { child_account } = props;
 

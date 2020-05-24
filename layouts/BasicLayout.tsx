@@ -65,19 +65,19 @@ const BasicLayout: React.FC = props => {
         if (!kz_account.data) {
           dispatch({
             type: 'kz_account/refresh',
-            payload: { account_id: kz_login.data.account_id },
+            payload: { account_id: kz_login.data?.account_id },
           });
           dispatch({
             type: 'brt_account/refresh',
-            payload: { account_id: kz_login.data.account_id },
+            payload: { account_id: kz_login.data?.account_id },
           });
         }
         if (!kz_user.data) {
           dispatch({
             type: 'kz_user/refresh',
             payload: {
-              account_id: kz_login.data.account_id,
-              owner_id: kz_login.data.owner_id,
+              account_id: kz_login.data?.account_id,
+              owner_id: kz_login.data?.owner_id,
             },
           });
         }
