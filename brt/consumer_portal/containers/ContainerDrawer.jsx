@@ -164,6 +164,7 @@ const ContainerDrawer = props => {
               dataSource={cntLedgers}
               columns={columns}
               pagination={false}
+              rowKey={record => record.source.id}
               showHeader={true}
               size="small"
             />

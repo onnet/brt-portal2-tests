@@ -84,7 +84,12 @@ const AccountContacts = props => {
   ];
 
   return (
-    <Card hoverable className={styles.card} {...cardProps}>
+    <Card
+      key="accountcontactscard"
+      hoverable
+      className={styles.card}
+      {...cardProps}
+    >
       <Card.Meta
         key="accountcontactscardmeta"
         title={formatMessage({
@@ -94,6 +99,7 @@ const AccountContacts = props => {
         description={
           <Table
             key="accountcontactstable"
+            rowKey={record => `contact_$(record.id}`}
             dataSource={dataSource.data}
             columns={columns}
             pagination={false}

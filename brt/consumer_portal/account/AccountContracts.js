@@ -67,9 +67,14 @@ const AccountContracts = props => {
   ];
 
   return (
-    <Card hoverable className={styles.card} {...cardProps}>
+    <Card 
+      key="acctcontractscard"
+      hoverable 
+      className={styles.card} 
+      {...cardProps}
+    >
       <Card.Meta
-        key="contractcardmeta1"
+        key="acccontractcardmeta1"
         title={formatMessage({
           id: 'core.Contracts',
           defaultMessage: 'Contracts',
@@ -77,6 +82,7 @@ const AccountContracts = props => {
         description={
           <Table
             key="contracttable1"
+            rowKey={record => `agrm_$(record.id}`}
             dataSource={dataSource.data}
             columns={columns}
             pagination={false}

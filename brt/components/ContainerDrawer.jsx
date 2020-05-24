@@ -164,6 +164,7 @@ const ContainerDrawer = props => {
         <Card.Meta
           description={
             <Table
+              rowKey={record => record.source.id}
               dataSource={cntLedgers}
               columns={columns}
               pagination={false}

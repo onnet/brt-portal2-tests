@@ -39,13 +39,26 @@ function mk_seals(record, index, RRegEx) {
   }
 }
 
-export const columns = [
+export const columns = onDrawerOpen => [
     {
       title: formatMessage({ id: 'core.Container', defaultMessage: 'Container' }),
       dataIndex: 'cnt_name',
       key: 'cnt_name',
       render: (text, record) => (
-        <div style={{ color: redux_state.settings.primaryColor }} >{record.container.cnt_name}</div>),
+        <div
+          style={{ color: redux_state.settings.primaryColor,
+                   cursor: 'pointer' }}
+        >
+          {record.container.cnt_name}
+        </div>),
+      onCell: (record, rowIndex) => {
+          return {
+                  onClick: event => {
+                      onDrawerOpen(record);
+                  },
+          };
+      },
+
     },
     {
       title: formatMessage({ id: 'core.ContainerSize', defaultMessage: 'Container Size' }),

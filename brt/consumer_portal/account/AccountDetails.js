@@ -53,8 +53,14 @@ const AccountDetails = props => {
   ];
 
   return (
-    <Card hoverable className={styles.card} {...cardProps}>
+    <Card 
+      key="accountdetailscard"
+      hoverable 
+      className={styles.card} 
+      {...cardProps}
+    >
       <Card.Meta
+        key="accountdetailscardmeta"
         title={
           <Fragment>
             {formatMessage({
@@ -71,6 +77,8 @@ const AccountDetails = props => {
         }
         description={
           <Table
+            key="accountdetailsstable"
+            rowKey={record => `details_$(record.id}`}
             dataSource={tableData}
             columns={columns}
             pagination={false}
