@@ -16,7 +16,7 @@ const BRTPortal = props => {
     if (kz_account.data) {
           dispatch({
             type: 'brt_account/refresh',
-            payload: { account_id: kz_account.data.id },
+            payload: { account_id: kz_account.data?.id },
           });
     }
   }, [kz_account]);
@@ -25,7 +25,7 @@ const BRTPortal = props => {
 
   return (
     <PageHeaderWrapper
-      title={ brt_account.data ? brt_account.data.mdm_stakeholder.name : null }
+      title={ brt_account.data?.mdm_stakeholder?.name || null }
       key="pagewrapper"
       extra={[
       ]}

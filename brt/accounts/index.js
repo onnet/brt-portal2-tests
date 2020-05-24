@@ -18,17 +18,17 @@ const BRTPortal = props => {
 
   useEffect(() => {
     if (kz_account.data) {
-      zbrtContainers({ account_id: kz_account.data.id, method: 'GET' })
+      zbrtContainers({ account_id: kz_account.data?.id, method: 'GET' })
         .then(resp => console.log('zbrtContainers: ', resp))
         .catch(() => console.log('Oops errors!'));
 
       dispatch({
         type: 'kz_children/refresh',
-        payload: { account_id: kz_account.data.id, method: 'GET' },
+        payload: { account_id: kz_account.data?.id, method: 'GET' },
       });
       dispatch({
         type: 'brt_children/refresh',
-        payload: { account_id: kz_account.data.id, method: 'GET' },
+        payload: { account_id: kz_account.data?.id, method: 'GET' },
       });
     }
   }, [kz_account]);

@@ -16,11 +16,7 @@ const GlobalHeaderRight = props => {
 
   return (
     <div className={className}>
-      {kz_account.data ? (
-        kz_account.data.id !== kz_login.data.account_id ? (
-          <RsDemaskBtn />
-        ) : null
-      ) : null}
+      {kz_account?.data?.id !== kz_login?.data?.account_id ?  <RsDemaskBtn /> : null}
       <Avatar />
       <SelectLang className={styles.action} />
     </div>
