@@ -1,6 +1,13 @@
 export default {
   'menu.billing': 'Billing',
   'menu.billing.accounts': 'Accounts',
+  'menu.general_info': 'General info',
+  'menu.accounting.payments': 'Payments',
+  'menu.accounting.services_provided': 'Services provided',
+  'menu.accounting.reconciliation': 'Reconciliation',
+  'menu.containers.at_terminal': 'At terminal',
+  'menu.containers.sent': 'Sent',
+  'menu.containers': 'Containers',
   'menu.accounts': 'Accounts',
   'menu.accounts.general_info': 'General info',
   'menu.accounts.payments': 'Payments',
