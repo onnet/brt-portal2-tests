@@ -1,3 +1,9 @@
+config.js:
+  extraBabelPlugins: [
+    'transform-remove-console',
+  ],
+  exportStatic: {},
+
 
 cd ~/Development/brtru/src/models 
 ln -s /home/iam/Development/brtru/node_modules/onnet-portal/core/core_models kazoo_models

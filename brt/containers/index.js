@@ -88,6 +88,11 @@ const BRTContainers = props => {
     }
   };
 
+  const onDrawerOpen = (record) => {
+    setSelectedContainer(record);
+    setIsCntDrawerVisible(true);
+  };
+
   const onDrawerClose = () => {
     setIsCntDrawerVisible(false);
     setSelectedContainer(false);
@@ -157,19 +162,19 @@ const BRTContainers = props => {
                   pagination={isPaginated}
                   loading={dataSourceLoading}
                   size="small"
-                  columns={columns}
+                  columns={columns(onDrawerOpen)}
 		  bordered
 		  onChange={myOnChange} 
-                  rowClassName={() => styles.cursorpointer}
+         //         rowClassName={() => styles.cursorpointer}
                   rowKey={record => record.id}
-                  onRow={(record, rowIndex) => {
-                      return {
-                              onClick: event => {
-                                      setSelectedContainer(record);
-                                      setIsCntDrawerVisible(true);
-                              },
-                      };
-                  }}
+         //         onRow={(record, rowIndex) => {
+         //             return {
+         //                     onClick: event => {
+         //                             setSelectedContainer(record);
+         //                             setIsCntDrawerVisible(true);
+         //                     },
+         //             };
+         //         }}
                 />
               }
             />

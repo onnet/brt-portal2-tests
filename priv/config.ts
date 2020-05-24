@@ -21,6 +21,9 @@ export default defineConfig({
   targets: {
     ie: 11,
   },
+  extraBabelPlugins: [
+    'transform-remove-console',
+  ],
   exportStatic: {},
   routes: [
     { path: '/', redirect: '/ext/main' },
@@ -133,7 +136,7 @@ export default defineConfig({
             {
               name: 'general_info',
               path: '/int/general_info',
-              component: './brt-portal/brt/accounts',
+              component: './brt-portal/brt/consumer_portal/account',
               authority: ['consumer'],
             },
             {
@@ -203,7 +206,7 @@ export default defineConfig({
             {
               name: 'invoice-calculation',
               path: '/int/isugdp/invoice-calc',
-              component: './brt-portal/isugdp/catalogs',
+              component: './brt-portal/isugdp/invoices',
             },
             {
               name: 'cumulative-list',

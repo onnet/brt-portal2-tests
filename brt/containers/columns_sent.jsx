@@ -11,7 +11,9 @@ function mk_seals(record, index, RRegEx) {
     return _.isArray(seals) ?
       seals.map(seal => (
         RegExp(RRegEx).test(seal) ? 
-        <Space>
+        <Space
+          key={`${index}spacekey${seal.replace(/[^A-Za-z0-9]/g, '')}`}
+        >
           <Tag
             key={`${index}tagkey${seal.replace(/[^A-Za-z0-9]/g, '')}`}
             color1={redux_state.settings.primaryColor}
@@ -23,7 +25,9 @@ function mk_seals(record, index, RRegEx) {
      ))
     :
 	RegExp(RRegEx).test(seals) ? 
-        <Space>
+        <Space
+          key={`${index}spacekey${seals.replace(/[^A-Za-z0-9]/g, '')}`}
+        >
           <Tag
             key={`${index}tagkey${seals.replace(/[^A-Za-z0-9]/g, '')}`}
             color1={redux_state.settings.primaryColor}

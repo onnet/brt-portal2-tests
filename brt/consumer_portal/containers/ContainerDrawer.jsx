@@ -28,9 +28,7 @@ const ContainerDrawer = props => {
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
 
   useEffect(() => {
-	  console.log('Inside useEffect selectedContainer', selectedContainer);
     if (kz_account.data) {
-	  console.log('Inside useEffect 2');
       if (kz_account.data && selectedContainer.id) setLedgersState();
     }
   }, [kz_account, brt_account, selectedContainer]);
