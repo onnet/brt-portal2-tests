@@ -2,7 +2,7 @@ import React, { useState, useEffect, Fragment } from 'react';
 import * as _ from 'lodash';
 import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
-import { formatMessage, connect } from 'umi';
+import { useIntl, connect } from 'umi';
 import { Drawer, Timeline, Collapse, Card, Table } from 'antd';
 import { gregorianToDate } from 'onnet-portal/core/utils/subroutine';
 import ContainerActionDrawer from './ContainerActionDrawer';
@@ -27,6 +27,7 @@ const ContainerDrawer = props => {
         } = props;
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
+  const { formatMessage } = useIntl();
 
   useEffect(() => {
 	  console.log('Inside useEffect selectedContainer', selectedContainer);

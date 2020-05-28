@@ -1,5 +1,5 @@
 import React, { useState, useEffect, Fragment } from 'react';
-import { formatMessage, connect } from 'umi';
+import { useIntl, connect } from 'umi';
 import { Card, Switch, Table } from 'antd';
 import { useMediaQuery } from 'react-responsive';
 import Moment from 'react-moment';
@@ -25,6 +25,7 @@ const Refunds = props => {
   const { dispatch, kz_account, brt_account } = props;
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
+  const { formatMessage } = useIntl();
 
   useEffect(() => {
     if (kz_account.data && brt_account.data) setRefundsState();

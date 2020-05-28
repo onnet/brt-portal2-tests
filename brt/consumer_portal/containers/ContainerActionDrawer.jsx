@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import ReactJson from 'react-json-view';
 import { useMediaQuery } from 'react-responsive';
-import { formatMessage, connect } from 'umi';
+import { useIntl, connect } from 'umi';
 import { Drawer } from 'antd';
 import { zbrts } from '@/pages/brt-portal/services/zbrt';
 import { reactJsonProps } from 'onnet-portal/core/utils/props';
@@ -19,6 +19,7 @@ const ContainerActionDrawer = props => {
   } = props;
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
+  const { formatMessage } = useIntl();
 
   useEffect(() => {
     if (kz_account.data && selectedAction.event_doc_id) setActionState();

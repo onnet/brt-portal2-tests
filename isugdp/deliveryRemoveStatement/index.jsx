@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { formatMessage, connect } from 'umi';
+import { useIntl, connect } from 'umi';
 import { InfoCircleOutlined } from '@ant-design/icons';
 import { Table } from 'antd';
 import { PageHeaderWrapper } from '@ant-design/pro-layout';
@@ -10,6 +10,7 @@ import info_details_fun from 'onnet-portal/core/components/info_details';
 
 const DeliveryRemoveStatement = props => {
   const { settings, kz_account } = props;
+  const { formatMessage } = useIntl();
 
   const [dataSource, setDataSource] = useState([]);
   const [dataSourceLoading, setDataSourceLoading] = useState(true);

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import * as _ from 'lodash';
-import { formatMessage, connect } from 'umi';
+import { useIntl, connect } from 'umi';
 import { findPhoneNumbersInText } from 'libphonenumber-js';
 import { Table, Card, Tag } from 'antd';
 
@@ -12,6 +12,7 @@ const AccountContacts = props => {
   const [dataSource, setDataSource] = useState([]);
 
   const { settings, kz_account, brt_account } = props;
+  const { formatMessage } = useIntl();
 
   useEffect(() => {
     let isSubscribed = true;

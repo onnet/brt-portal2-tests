@@ -2,13 +2,14 @@ import React, { useState, useEffect } from 'react';
 import ReactJson from 'react-json-view';
 import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
-import { formatMessage, connect } from 'umi';
+import { useIntl, connect } from 'umi';
 import { Drawer } from 'antd';
 import { isugdpCalculationControlCard } from '../services/brt';
 import { reactJsonProps } from 'onnet-portal/core/utils/props';
 
 const ControlCardDrawer = props => {
   const [data, setData] = useState(false);
+  const { formatMessage } = useIntl();
 
   const {
     settings,

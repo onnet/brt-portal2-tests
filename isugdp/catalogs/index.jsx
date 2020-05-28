@@ -1,5 +1,5 @@
 import React, { useEffect, useState, Fragment } from 'react';
-import { formatMessage, connect } from 'umi';
+import { useIntl, connect } from 'umi';
 import { InfoCircleOutlined } from '@ant-design/icons';
 import { Card, Switch, Select, Table } from 'antd';
 import { PageHeaderWrapper } from '@ant-design/pro-layout';
@@ -17,6 +17,7 @@ const { Option } = Select;
 
 const ISUGDPCatalog = props => {
   const { settings, kz_account } = props;
+  const { formatMessage } = useIntl();
 
   const [catalogs, setCatalogs] = useState([]);
   const [dataSource, setDataSource] = useState([]);

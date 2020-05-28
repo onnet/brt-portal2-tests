@@ -2,10 +2,11 @@ import React from 'react';
 import * as _ from 'lodash';
 import { DownOutlined, UserOutlined } from '@ant-design/icons';
 import { Menu, Dropdown, Button, message } from 'antd';
-import { formatMessage, connect, history } from 'umi';
+import { useIntl, connect, history } from 'umi';
 
 const BRTMaskDropDown = props => {
   const { dispatch, brt_child_account, child_account, child_brief_users } = props;
+  const { formatMessage } = useIntl();
 
   const menu = (
     <Menu onClick={handleMenuClick}>
