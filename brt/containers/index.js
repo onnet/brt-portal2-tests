@@ -6,7 +6,7 @@ import Moment from 'react-moment';
 import * as _ from 'lodash';
 import { gregorianToDate } from 'onnet-portal/core/utils/subroutine';
 
-import { EditOutlined } from '@ant-design/icons';
+import { EditOutlined, FilePdfOutlined } from '@ant-design/icons';
 import { PageHeaderWrapper } from '@ant-design/pro-layout';
 import BRTChildFlush from '../components/BRTChildFlush';
 import BRTChildSearch from '../components/BRTChildSearch';
@@ -133,6 +133,9 @@ const BRTContainers = props => {
             <Card.Meta
               title={
                 <Fragment>
+                  <FilePdfOutlined
+                    style={{ marginLeft: '0.5em', cursor: 'pointer' }}
+		  />
                   <HeaderSearch
                     className={`${gh_styles.action} ${gh_styles.search}`}
                     style={{ marginLeft: '0.5em', display: 'inline-flex' }}
