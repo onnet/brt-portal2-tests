@@ -1,12 +1,13 @@
-import React, { Component } from 'react';
+import { getDvaApp, useIntl, connect } from 'umi';
+import React, { useState } from 'react';
 import { Select } from 'antd';
-import { formatMessage, connect, getDvaApp } from 'umi';
 
 const { Option } = Select;
 
 let timeout;
 
 function fetch(value, callback) {
+
   if (timeout) {
     clearTimeout(timeout);
     timeout = null;
@@ -15,8 +16,8 @@ function fetch(value, callback) {
   function fake() {
     const redux_state = getDvaApp()._store.getState();
     const data = [];
-    redux_state.kz_children.data.forEach(d => {
-      if (d.name.toLowerCase().includes(value.toLowerCase())) {
+    redux_state.brt_children.data.forEach(d => {
+      if (_.toString(Object.values(d)).toLowerCase().includes(value.toLowerCase())) {
         data.push(d);
       }
     });
@@ -26,52 +27,54 @@ function fetch(value, callback) {
   timeout = setTimeout(fake, 300);
 }
 
-class ResellerChildSearch extends Component {
-  state = {
-    data: [],
-    value: undefined,
-    loading: false,
-  };
+const BRTChildSearch = props => {
 
-  handleSearch = value => {
-    this.setState({ loading: true });
+  const [data, setData] = useState([]);
+  const [value, setValue] = useState(undefined);
+  const [loading, setLoading] = useState(false);
+
+  const { dispatch } = props;
+
+  const { formatMessage } = useIntl();
+
+  const handleSearch = value => {
+    setLoading(true);
     if (value) {
-      fetch(value, data => this.setState({ data, loading: false }));
+      fetch(value, data => {
+	      setData(data);
+	      setLoading(false)
+      });
     } else {
-      this.setState({ data: [], loading: false });
+      setData([]);
+      setLoading(false);
     }
   };
 
-  handleChange = value => {
-    this.setState({ value });
+  const handleChange = value => {
+    setValue(value);
   };
 
-  handleSelect = value => {
-    getDvaApp()._store.dispatch({
+  const handleSelect = value => {
+    dispatch({
       type: 'child_account/refresh',
       payload: { account_id: value },
     });
-    getDvaApp()._store.dispatch({
+    dispatch({
       type: 'brt_child_account/refresh',
       payload: { account_id: value },
     });
-    this.setState({ data: [], value: undefined, loading: false });
+    setData([]);
+    setLoading(false);
+    setValue(undefined);
   };
 
-  render() {
-
-    const rdx_state = getDvaApp()._store.getState();
-    if (rdx_state.brt_child_account.data) {
-      return null;
-    }
-
-    const options = this.state.data.map(d => <Option key={d.id}>{d.name}</Option>);
+    const options = data.map(d => <Option key={d.id}>{d.name}</Option>);
     return (
       <Select
         key="ResellerChildSearchKey"
         showSearch
-        loading={this.state.loading}
-        value={this.state.value}
+        loading={loading}
+        value={false}
         placeholder={formatMessage({
           id: 'reseller_portal.account_lookup',
           defaultMessage: 'Account Lookup',
@@ -80,20 +83,18 @@ class ResellerChildSearch extends Component {
         defaultActiveFirstOption={false}
         showArrow={false}
         filterOption={false}
-        onSearch={this.handleSearch}
-        onChange={this.handleChange}
-        onSelect={this.handleSelect}
+        onSearch={handleSearch}
+        onChange={handleChange}
+        onSelect={handleSelect}
         notFoundContent={null}
       >
         {options}
       </Select>
     );
-  }
 }
 
-export default connect(({ kz_login, kz_account, kz_children, brt_child_account }) => ({
-  kz_login,
-  kz_account,
+export default connect(({ kz_children, brt_children, brt_child_account, }) => ({
   kz_children,
+  brt_children,
   brt_child_account,
-}))(ResellerChildSearch);
+}))(BRTChildSearch);
