@@ -56,6 +56,15 @@ export function zbrtContainers(params: FormDataTyp): Promise<any> {
   return kzRequest(`${accountsUrl(params)}/zbrt_containers`, params);
 }
 
+export function zbrtContainersPdf(params) {
+  const url = `${accountsUrl(params)}/zbrt_containers/${params.cnt_lookup_key}${timeRange(params)}&accept=pdf&filename=${params.filename }`;
+  return request(url, {
+    method: 'GET',
+    headers: PDF_HEADERS(),
+    responseType: 'blob',
+  });
+}
+
 export function zbrts(params: FormDataTyp): Promise<any> {
   if (params.doc_id) {
     return kzRequest(`${accountsUrl(params)}/zbrts/${params.doc_id}`, params);

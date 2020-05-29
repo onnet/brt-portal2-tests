@@ -6,19 +6,20 @@ import Moment from 'react-moment';
 import * as _ from 'lodash';
 import { gregorianToDate } from 'onnet-portal/core/utils/subroutine';
 
-import { EditOutlined, FilePdfOutlined } from '@ant-design/icons';
+import { EditOutlined } from '@ant-design/icons';
 import { PageHeaderWrapper } from '@ant-design/pro-layout';
 import BRTChildFlush from '../components/BRTChildFlush';
 import BRTChildSearch from '../components/BRTChildSearch';
 import BRTChildrenTable from '../components/BRTChildrenTable';
 import BRTMaskDropDown from '../components/BRTMaskDropDown';
-import { zbrtContainers } from '@/pages/brt-portal/services/zbrt';
+import { zbrtContainers, zbrtContainersPdf } from '@/pages/brt-portal/services/zbrt';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from 'onnet-portal/core/style.less';
 import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
 import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
 import ContainerDrawer from '../components/ContainerDrawer';
 import { columns } from './columns_at_terminal';
+import DownloadCntListPDF from '../components/DownloadCntListPDF';
 
 const { Column, ColumnGroup } = Table;
 
@@ -133,8 +134,11 @@ const BRTContainers = props => {
             <Card.Meta
               title={
                 <Fragment>
-                  <FilePdfOutlined
+                  <DownloadCntListPDF
                     style={{ marginLeft: '0.5em', cursor: 'pointer' }}
+	            account_id={child_account?.data?.id}
+                    cnt_lookup_key="at_terminal"
+                    filename="at_terminal.pdf" 
 		  />
                   <HeaderSearch
                     className={`${gh_styles.action} ${gh_styles.search}`}

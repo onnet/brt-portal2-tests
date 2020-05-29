@@ -1,0 +1,42 @@
+import React, { useState } from 'react';
+import { zbrtContainersPdf } from '../../services/zbrt';
+import download from 'downloadjs';
+import { FilePdfOutlined } from '@ant-design/icons';
+import { Button } from 'antd';
+
+const DownloadCntListPDF = props => {
+  const [isLoading, setIsLoading] = useState(false);
+
+  const { account_id, cnt_lookup_key, created_from, created_to, filename } = props;
+
+  const downloadDoc = () => {
+    setIsLoading(true);
+    zbrtContainersPdf({
+      account_id,
+      cnt_lookup_key,
+      created_from,
+      created_to,
+      filename,
+    })
+      .then(response => {
+        download(response, filename, 'application/pdf');
+        setIsLoading(false);
+      })
+      .catch(error => {
+        console.log(error);
+        setIsLoading(false);
+      });
+  };
+
+  return (
+    <Button
+      type="link"
+      shape="circle"
+      icon={<FilePdfOutlined />}
+      loading={isLoading}
+      onClick={() => downloadDoc()}
+    />
+  );
+};
+
+export default DownloadCntListPDF;
