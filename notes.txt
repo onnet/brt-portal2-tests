@@ -8,7 +8,7 @@ config.js:
 cd ~/Development/brtru/src/models 
 ln -s /home/iam/Development/brtru/node_modules/onnet-portal/core/core_models kazoo_models
 ln -s /home/iam/Development/brtru/node_modules/onnet-portal/reseller/portal/models reseller_models
-
+ln -s /home/iam/Development/brtru2/src/pages/brt-portal/brt_models brt_models
 
 cd ~/Development/brtru/src/pages 
 ln -s /home/iam/Development/brtru/node_modules/onnet-portal onnet-portal
