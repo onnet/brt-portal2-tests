@@ -1,4 +1,4 @@
-import { useIntl, getDvaApp } from 'umi';
+import { getDvaApp } from 'umi';
 import { Tag, Space } from 'antd';
 import Moment from 'react-moment';
 import { gregorianToDate } from 'onnet-portal/core/utils/subroutine';
@@ -39,9 +39,9 @@ function mk_seals(record, index, RRegEx) {
   }
 }
 
-export const columns = onDrawerOpen => [
+export const columns = (onDrawerOpen, formatMessage) => [
     {
-      title: useIntl().formatMessage({ id: 'core.Container', defaultMessage: 'Container' }),
+      title: formatMessage({ id: 'core.Container', defaultMessage: 'Container' }),
       dataIndex: 'cnt_name',
       key: 'cnt_name',
       render: (text, record) => (
@@ -61,7 +61,7 @@ export const columns = onDrawerOpen => [
 
     },
     {
-      title: useIntl().formatMessage({ id: 'core.ContainerSize', defaultMessage: 'Container Size' }),
+      title: formatMessage({ id: 'core.ContainerSize', defaultMessage: 'Container Size' }),
       key: 'cnt_size',
       align: 'center',
       render: (text, record) => 
@@ -71,7 +71,7 @@ export const columns = onDrawerOpen => [
       sorter: (a, b) => a.container.cnt_length - b.container.cnt_length,
     },
     {
-      title: useIntl().formatMessage({ id: 'core.AdmissionDate', defaultMessage: 'Admission date' }),
+      title: formatMessage({ id: 'core.AdmissionDate', defaultMessage: 'Admission date' }),
       dataIndex: 'created',
       key: 'created',
       align: 'center',
@@ -79,18 +79,18 @@ export const columns = onDrawerOpen => [
       sorter: (a, b) => a.created - b.created,
     },
     {
-      title: useIntl().formatMessage({ id: 'core.DepartureDate', defaultMessage: 'Departure date' }),
+      title: formatMessage({ id: 'core.DepartureDate', defaultMessage: 'Departure date' }),
       dataIndex: 'modified',
       key: 'modified',
       render: text => <Moment format="DD.MM.YYYY">{gregorianToDate(text)}</Moment>,
       sorter: (a, b) => a.modified - b.modified,
     },
     {
-      title: useIntl().formatMessage({ id: 'core.Weight', defaultMessage: 'Weight' }),
+      title: formatMessage({ id: 'core.Weight', defaultMessage: 'Weight' }),
       align: 'center',
       children: [
         {
-          title: useIntl().formatMessage({ id: 'core.ContainerWeight',
+          title: formatMessage({ id: 'core.ContainerWeight',
                                  defaultMessage: 'Container'
                                }),
           key: 'tare_weight',
@@ -99,7 +99,7 @@ export const columns = onDrawerOpen => [
           sorter: (a, b) => a.container.tare_weight - b.container.tare_weight,
         },
         {
-          title: useIntl().formatMessage({ id: 'core.NetWeight',
+          title: formatMessage({ id: 'core.NetWeight',
                                  defaultMessage: 'Net'
                                }),
           key: 'net_weight',
@@ -112,7 +112,7 @@ export const columns = onDrawerOpen => [
             (b.container.brutto_weight - b.container.tare_weight),
         },
         {
-          title: useIntl().formatMessage({ id: 'core.GrossWeight',
+          title: formatMessage({ id: 'core.GrossWeight',
                                  defaultMessage: 'Gross'
                                }),
           key: 'gross_weight',
@@ -124,7 +124,7 @@ export const columns = onDrawerOpen => [
       ],
     },
     {
-      title: useIntl().formatMessage({ id: 'core.WaggonNumber',
+      title: formatMessage({ id: 'core.WaggonNumber',
 	                     defaultMessage: 'Car #'
                            }),
       key: 'aggon_number',
@@ -136,7 +136,7 @@ export const columns = onDrawerOpen => [
         (b.waggon_number || 0),
     },
     {
-      title: useIntl().formatMessage({ id: 'core.TruckNumber',
+      title: formatMessage({ id: 'core.TruckNumber',
 	                     defaultMessage: 'Truck #'
                            }),
       key: 'truck_number',
@@ -145,7 +145,7 @@ export const columns = onDrawerOpen => [
         record.car_number || record.container.car_number,
     },
     {
-      title: useIntl().formatMessage({ id: 'core.Driver',
+      title: formatMessage({ id: 'core.Driver',
 	                     defaultMessage: 'Driver'
                            }),
       key: 'truck_driver',
@@ -153,11 +153,11 @@ export const columns = onDrawerOpen => [
       render: (text, record) => (record.driver_name),
     },
     {
-      title: useIntl().formatMessage({ id: 'core.Seals', defaultMessage: 'Seals' }),
+      title: formatMessage({ id: 'core.Seals', defaultMessage: 'Seals' }),
       align: 'center',
       children: [
         {
-          title: useIntl().formatMessage({ id: 'core.CustomerSeal',
+          title: formatMessage({ id: 'core.CustomerSeal',
                                  defaultMessage: 'Customer'
                                }),
           key: 'customer_seal',
@@ -165,7 +165,7 @@ export const columns = onDrawerOpen => [
           render: (text, record, index) => mk_seals(record, index, '^(?!.*(R))'),
         },
         {
-          title: useIntl().formatMessage({ id: 'core.TerminalSeal',
+          title: formatMessage({ id: 'core.TerminalSeal',
                                  defaultMessage: 'Terminal'
                                }),
           key: 'terminal_seal',
@@ -175,29 +175,29 @@ export const columns = onDrawerOpen => [
       ],
     },
     {
-      title: useIntl().formatMessage({ id: 'core.EmptyLoaded',
+      title: formatMessage({ id: 'core.EmptyLoaded',
 	                     defaultMessage: 'Empty/Loaded'
                            }),
       key: 'empty_loaded',
       align: 'center',
       render: (text, record) => 
 	    (record.container.cnt_cargo_type == "E") ?
-              useIntl().formatMessage({ id: 'core.Empty', defaultMessage: 'Empty' })
-            : useIntl().formatMessage({ id: 'core.Loaded', defaultMessage: 'Loaded' }),
+              formatMessage({ id: 'core.Empty', defaultMessage: 'Empty' })
+            : formatMessage({ id: 'core.Loaded', defaultMessage: 'Loaded' }),
       filters: [
         {
-          text: useIntl().formatMessage({ id: 'core.Loaded', defaultMessage: 'Loaded' }),
+          text: formatMessage({ id: 'core.Loaded', defaultMessage: 'Loaded' }),
           value: 'F',
         },
         {
-          text: useIntl().formatMessage({ id: 'core.Empty', defaultMessage: 'Empty' }),
+          text: formatMessage({ id: 'core.Empty', defaultMessage: 'Empty' }),
           value: 'E',
         },
       ],
       onFilter: (value, record) => record.container.cnt_cargo_type.indexOf(value) === 0,
     },
     {
-      title: useIntl().formatMessage({ id: 'core.Destination',
+      title: formatMessage({ id: 'core.Destination',
 	                     defaultMessage: 'Destination'
                            }),
       key: 'destination',

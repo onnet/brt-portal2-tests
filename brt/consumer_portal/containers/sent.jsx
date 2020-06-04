@@ -164,7 +164,7 @@ const BRTContainers = props => {
               description={
                 <Table
                   dataSource={dataSource}
-                  columns={columns(onDrawerOpen)}
+                  columns={columns(onDrawerOpen, formatMessage)}
                   pagination={isPaginated}
                   loading={dataSourceLoading}
                   size="small"

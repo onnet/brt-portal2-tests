@@ -24,6 +24,9 @@ import { columns } from './columns_sent';
 const { RangePicker } = DatePicker;
 
 const BRTContainers = props => {
+  const { dispatch, settings, kz_account, child_account, brt_child_account } = props;
+  const { formatMessage } = useIntl();
+
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
   const [dataSource, setDataSource] = useState([]);
   const [dataCnts, setDataCnts] = useState([]);
@@ -34,10 +37,7 @@ const BRTContainers = props => {
   const [selectedContainer, setSelectedContainer] = useState(false);
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
 
-  const { dispatch, settings, kz_account, child_account, brt_child_account } = props;
-
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
-  const { formatMessage } = useIntl();
 
   useEffect(() => {
     if (kz_account.data) {
@@ -180,7 +180,7 @@ const BRTContainers = props => {
               description={
                 <Table
                   dataSource={dataSource}
-                  columns={columns(onDrawerOpen)}
+                  columns={columns(onDrawerOpen, formatMessage)}
                   pagination={isPaginated}
                   loading={dataSourceLoading}
                   size="small"
