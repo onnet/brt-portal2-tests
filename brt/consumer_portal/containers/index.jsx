@@ -15,6 +15,7 @@ import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
 import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
 import ContainerDrawer from './ContainerDrawer';
 import { columns } from '../../containers/columns_at_terminal';
+import DownloadCntListPDF from '../../components/DownloadCntListPDF';
 
 const BRTContainers = props => {
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
@@ -111,6 +112,12 @@ const BRTContainers = props => {
             <Card.Meta
               title={
                 <Fragment>
+                  <DownloadCntListPDF
+                    style={{ marginLeft: '0.5em', cursor: 'pointer' }}
+                    account_id={kz_account?.data?.id}
+                    cnt_lookup_key="at_terminal"
+                    filename="at_terminal.pdf"
+                  />
                   <HeaderSearch
                     className={`${gh_styles.action} ${gh_styles.search}`}
                     style={{ marginLeft: '0.5em', display: 'inline-flex' }}

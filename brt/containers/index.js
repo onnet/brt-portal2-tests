@@ -138,7 +138,7 @@ const BRTContainers = props => {
                     style={{ marginLeft: '0.5em', cursor: 'pointer' }}
 	            account_id={child_account?.data?.id}
                     cnt_lookup_key="at_terminal"
-                    filename="at_2terminal.pdf" 
+                    filename="at_terminal.pdf" 
 		  />
                   <HeaderSearch
                     className={`${gh_styles.action} ${gh_styles.search}`}
