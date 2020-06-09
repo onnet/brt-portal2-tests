@@ -21,6 +21,7 @@ import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
 import ContainerDrawer from '../components/ContainerDrawer';
 import { columns } from './columns_sent';
 import DownloadCntListPDF from '../components/DownloadCntListPDF';
+import DownloadCntListCSV from '../components/DownloadCntListCSV';
 
 const { RangePicker } = DatePicker;
 
@@ -141,8 +142,16 @@ const BRTContainers = props => {
             <Card.Meta
               title={
                 <Fragment>
+                  <DownloadCntListCSV
+                    style={{ cursor: 'pointer' }}
+                    account_id={child_account?.data?.id}
+                    cnt_lookup_key="sent"
+                    created_to={dateToGregorian(createdTo.toDate())}
+                    created_from={dateToGregorian(createdFrom.toDate())}
+                    filename="sent.csv"
+                  />
                   <DownloadCntListPDF
-                    style={{ marginLeft: '0.5em', cursor: 'pointer' }}
+                    style={{ cursor: 'pointer' }}
                     account_id={child_account?.data?.id}
                     cnt_lookup_key="sent"
                     created_to={dateToGregorian(createdTo.toDate())}
@@ -151,7 +160,9 @@ const BRTContainers = props => {
                   />
                   {!isSmallDevice
                     ? <>
-			{formatMessage({ id: 'core.DepartureDate', defaultMessage: 'Departure Date' })}
+			<span style={{ marginLeft: '0.5em', display: 'inline-flex' }}>
+			  {formatMessage({ id: 'core.DepartureDate', defaultMessage: 'Departure Date' })}
+			</span>
                         {' '}
                         <RangePicker
 			  format='DD.MM.YYYY'

@@ -16,6 +16,7 @@ import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
 import ContainerDrawer from './ContainerDrawer';
 import { columns } from '../../containers/columns_at_terminal';
 import DownloadCntListPDF from '../../components/DownloadCntListPDF';
+import DownloadCntListCSV from '../../components/DownloadCntListCSV';
 
 const BRTContainers = props => {
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
@@ -112,8 +113,14 @@ const BRTContainers = props => {
             <Card.Meta
               title={
                 <Fragment>
+                  <DownloadCntListCSV
+                    style={{ cursor: 'pointer' }}
+                    account_id={kz_account?.data?.id}
+                    cnt_lookup_key="at_terminal"
+                    filename="at_terminal.csv"
+                  />
                   <DownloadCntListPDF
-                    style={{ marginLeft: '0.5em', cursor: 'pointer' }}
+                    style={{ cursor: 'pointer' }}
                     account_id={kz_account?.data?.id}
                     cnt_lookup_key="at_terminal"
                     filename="at_terminal.pdf"

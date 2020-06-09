@@ -1,5 +1,5 @@
 import request from 'onnet-portal/core/utils/request_kazoo';
-import { kzRequest, accountsUrl, timeRange, PDF_HEADERS } from 'onnet-portal/core/services/kazoo';
+import { kzRequest, accountsUrl, timeRange, PDF_HEADERS, CSV_HEADERS } from 'onnet-portal/core/services/kazoo';
 
 export function zbrtVariables(params: FormDataTyp): Promise<any> {
   return kzRequest(`${accountsUrl(params)}/zbrt_variables`, params);
@@ -62,6 +62,14 @@ export function zbrtContainersPdf(params) {
     method: 'GET',
     headers: PDF_HEADERS(),
     responseType: 'blob',
+  });
+}
+
+export function zbrtContainersCsv(params) {
+  const url = `${accountsUrl(params)}/zbrt_containers/${params.cnt_lookup_key}${timeRange(params)}&accept=csv&filename=${params.filename }&page_size=100000`;
+  return request(url, {
+    method: 'GET',
+    headers: CSV_HEADERS(),
   });
 }
 
