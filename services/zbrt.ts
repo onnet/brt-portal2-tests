@@ -51,13 +51,13 @@ export function zbrtContacts(params: FormDataTyp): Promise<any> {
 
 export function zbrtContainers(params: FormDataTyp): Promise<any> {
   if (params.cnt_lookup_key) {
-    return kzRequest(`${accountsUrl(params)}/zbrt_containers/${params.cnt_lookup_key}${timeRange(params)}&page_size=10000`, params);
+    return kzRequest(`${accountsUrl(params)}/zbrt_containers/${params.cnt_lookup_key}${timeRange(params)}&page_size=100000`, params);
   }
   return kzRequest(`${accountsUrl(params)}/zbrt_containers`, params);
 }
 
 export function zbrtContainersPdf(params) {
-  const url = `${accountsUrl(params)}/zbrt_containers/${params.cnt_lookup_key}${timeRange(params)}&accept=pdf&filename=${params.filename }`;
+  const url = `${accountsUrl(params)}/zbrt_containers/${params.cnt_lookup_key}${timeRange(params)}&accept=pdf&filename=${params.filename }&page_size=100000`;
   return request(url, {
     method: 'GET',
     headers: PDF_HEADERS(),

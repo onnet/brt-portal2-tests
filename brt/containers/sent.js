@@ -20,6 +20,7 @@ import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
 import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
 import ContainerDrawer from '../components/ContainerDrawer';
 import { columns } from './columns_sent';
+import DownloadCntListPDF from '../components/DownloadCntListPDF';
 
 const { RangePicker } = DatePicker;
 
@@ -140,6 +141,14 @@ const BRTContainers = props => {
             <Card.Meta
               title={
                 <Fragment>
+                  <DownloadCntListPDF
+                    style={{ marginLeft: '0.5em', cursor: 'pointer' }}
+                    account_id={child_account?.data?.id}
+                    cnt_lookup_key="sent"
+                    created_to={dateToGregorian(createdTo.toDate())}
+                    created_from={dateToGregorian(createdFrom.toDate())}
+                    filename="sent.pdf"
+                  />
                   {!isSmallDevice
                     ? <>
 			{formatMessage({ id: 'core.DepartureDate', defaultMessage: 'Departure Date' })}
