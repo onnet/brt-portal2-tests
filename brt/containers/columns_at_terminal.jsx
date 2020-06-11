@@ -186,7 +186,8 @@ export const columns = (onDrawerOpen, formatMessage) => [
           value: 'E',
         },
       ],
-      onFilter: (value, record) => record.container.cnt_cargo_type.indexOf(value) === 0,
+      onFilter: (value, record) =>
+        record.container?.cnt_cargo_type ? record.container?.cnt_cargo_type?.indexOf(value) === 0 : false,
     },
     {
       title: formatMessage({ id: 'core.Destination',
