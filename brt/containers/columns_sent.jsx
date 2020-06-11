@@ -75,14 +75,14 @@ export const columns = (onDrawerOpen, formatMessage) => [
       dataIndex: 'created',
       key: 'created',
       align: 'center',
-      render: text => <Moment format="DD.MM.YYYY">{gregorianToDate(text)}</Moment>,
+      render: text => <Moment format="DD.MM.YYYY HH:mm">{gregorianToDate(text)}</Moment>,
       sorter: (a, b) => a.created - b.created,
     },
     {
       title: formatMessage({ id: 'core.DepartureDate', defaultMessage: 'Departure date' }),
       dataIndex: 'modified',
       key: 'modified',
-      render: text => <Moment format="DD.MM.YYYY">{gregorianToDate(text)}</Moment>,
+      render: text => <Moment format="DD.MM.YYYY HH:mm">{gregorianToDate(text)}</Moment>,
       sorter: (a, b) => a.modified - b.modified,
     },
     {
