@@ -305,6 +305,7 @@ export default {
   'reseller_portal.Local_calls': 'Местные вызовы',
   'reseller_portal.Long_distance_calls': 'Мoбильные и мг/мн вызовы',
   'reseller_portal.accounts_devices': 'Устройства',
+  'menu.TOS': 'ТОС',
   'menu.accounting': 'Расчеты',
   'menu.accounting.payments': 'Оплата услуг',
   'menu.accounting.documents': 'Документы',

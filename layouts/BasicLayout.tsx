@@ -22,9 +22,25 @@ export type BasicLayoutContext = { [K in 'location'] } & {
  * use Authorized check all menu item
  */
 
+let tosMenu = {
+  path: "https://www.solvo.ru",
+  target: "_blank",
+  name: "ТОС2",
+  exact: true,
+  locale: "menu.TOS2",
+  key: "https://www.solvo2.ru",
+  routes: null,
+  pro_layout_parentKeys: [],
+};
+
 const menuDataRender = (menuList: MenuDataItem[]): MenuDataItem[] =>
   menuList.map(item => {
+  if (item.path.includes('tosweb.brterminal.ru')) {
+    console.log('IAM menu item.path: ', item.path);
+    item.path += 'hello_token';
+  }
     const localItem = { ...item, children: item.children ? menuDataRender(item.children) : [] };
+console.log('IAM menu item: ', item);
     return Authorized.check(item.authority, localItem, null) as MenuDataItem;
   });
 

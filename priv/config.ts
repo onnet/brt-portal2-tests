@@ -87,7 +87,7 @@ export default defineConfig({
         {
           path: '/int/brt',
           name: 'accounts',
-          icon: 'unordered-list',
+          icon: 'usergroup-add',
           authority: ['354c50fb268bf2da40e317dee90f7de3', 'acff8fd6047d4c81dfeb0d4719342484'],
           routes: [
             {
@@ -133,17 +133,19 @@ export default defineConfig({
           ],
         },
 
-            {
-              name: 'general_info',
-              path: '/int/general_info',
-              component: './brt-portal/brt/consumer_portal/account',
-              authority: ['consumer'],
-            },
-            {
-              name: 'accounting',
-              path: '/int/fins',
-              authority: ['consumer'],
-              routes: [
+        {
+          name: 'general_info',
+          icon: 'user',
+          path: '/int/general_info',
+          component: './brt-portal/brt/consumer_portal/account',
+          authority: ['consumer'],
+        },
+        {
+          name: 'accounting',
+          icon: 'account-book',
+          path: '/int/fins',
+          authority: ['consumer'],
+          routes: [
             {
               name: 'payments',
               path: '/int/fins/payments',
@@ -162,30 +164,31 @@ export default defineConfig({
               component: './brt-portal/brt/consumer_portal/reconciliation',
               authority: ['consumer'],
             },
-              ],
+          ],
+        },
+        {
+          name: 'containers',
+          icon: 'appstore',
+          path: '/int/cnts',
+          authority: ['consumer'],
+          routes: [
+            {
+              name: 'at_terminal',
+              path: '/int/cnts/at_terminal',
+              component: './brt-portal/brt/consumer_portal/containers',
             },
             {
-              name: 'containers',
-              path: '/int/cnts',
-              authority: ['consumer'],
-              routes: [
-                {
-                  name: 'at_terminal',
-                  path: '/int/cnts/at_terminal',
-                  component: './brt-portal/brt/consumer_portal/containers',
-                },
-                {
-                  name: 'sent',
-                  path: '/int/cnts/sent',
-                  component: './brt-portal/brt/consumer_portal/containers/sent',
-                },
-              ],
+              name: 'sent',
+              path: '/int/cnts/sent',
+              component: './brt-portal/brt/consumer_portal/containers/sent',
             },
+          ],
+        },
 
         {
           path: '/int/isugdp',
           name: 'isugdp',
-          icon: 'unordered-list',
+          icon: 'global',
           authority: ['354c50fb268bf2da40e317dee90f7de3', 'acff8fd6047d4c81dfeb0d4719342484'],
           routes: [
             {
@@ -219,6 +222,12 @@ export default defineConfig({
     //              component: './brt-portal/isugdp/isugdptest',
     //            },
           ],
+        },
+        { 
+            path : 'https://www.solvo.ru', 
+            target : '_blank', 
+            name : "TOS", 
+            icon: 'dashboard',
         },
 
     //    {
