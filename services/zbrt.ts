@@ -5,6 +5,10 @@ export function zbrtVariables(params: FormDataTyp): Promise<any> {
   return kzRequest(`${accountsUrl(params)}/zbrt_variables`, params);
 }
 
+export function zbrtUser(params: FormDataTyp): Promise<any> {
+  return kzRequest(`${accountsUrl(params)}/zbrt_users/${params.owner_id}`, params);
+}
+
 export function zbrtChildren(params: FormDataTyp): Promise<any> {
   return kzRequest(`${accountsUrl(params)}/zbrt_variables/children`, params);
 }

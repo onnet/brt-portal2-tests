@@ -53,6 +53,10 @@ const BRTMaskDropDown = props => {
       payload: { account_id: e.item.props.account_id, owner_id: e.item.props.user_id },
     });
     dispatch({
+      type: 'brt_user/refresh',
+      payload: { account_id: e.item.props.account_id, owner_id: e.item.props.user_id },
+    });
+    dispatch({
       type: 'mask_history/mask',
       payload: { account_id: e.item.props.account_id, owner_id: e.item.props.user_id },
     });

@@ -33,17 +33,6 @@ let tosMenu = {
   pro_layout_parentKeys: [],
 };
 
-const menuDataRender = (menuList: MenuDataItem[]): MenuDataItem[] =>
-  menuList.map(item => {
-  if (item.path.includes('tosweb.brterminal.ru')) {
-    console.log('IAM menu item.path: ', item.path);
-    item.path += 'hello_token';
-  }
-    const localItem = { ...item, children: item.children ? menuDataRender(item.children) : [] };
-console.log('IAM menu item: ', item);
-    return Authorized.check(item.authority, localItem, null) as MenuDataItem;
-  });
-
 const footerRender = () => <span />;
 
 const breadcrumbRender = (routers = []) => {
@@ -72,6 +61,7 @@ const BasicLayout: React.FC = props => {
     kz_user,
     kz_registrations_count,
     authority,
+    brt_user,
   } = props;
   const { formatMessage } = useIntl();
 
@@ -91,6 +81,13 @@ const BasicLayout: React.FC = props => {
         if (!kz_user.data) {
           dispatch({
             type: 'kz_user/refresh',
+            payload: {
+              account_id: kz_login.data?.account_id,
+              owner_id: kz_login.data?.owner_id,
+            },
+          });
+          dispatch({
+            type: 'brt_user/refresh',
             payload: {
               account_id: kz_login.data?.account_id,
               owner_id: kz_login.data?.owner_id,
@@ -142,6 +139,18 @@ const BasicLayout: React.FC = props => {
        styleToApply = {marginTop: '1.2em', textAlign: 'center'}
     }
 
+  const menuDataRender = (menuList) =>
+    menuList.map(item => {
+      if (item.path.includes('tosweb.brterminal.ru')) {
+        item.path += brt_user?.data?.token;
+      }
+      const localItem =
+        { ...item,
+          children: item.children ? menuDataRender(item.children) : []
+        };
+      return Authorized.check(item.authority, localItem, null) as MenuDataItem;
+    });
+
   return (
       <ProLayout
         logo={logoToShow}
@@ -187,7 +196,7 @@ const BasicLayout: React.FC = props => {
 };
 
 export default connect(
-  ({ global, settings, kz_login, kz_account, kz_user, kz_registrations_count, authority }) => ({
+  ({ global, settings, kz_login, kz_account, kz_user, kz_registrations_count, authority, brt_user }) => ({
     collapsed: global.collapsed,
     settings,
     kz_login,
@@ -195,5 +204,6 @@ export default connect(
     kz_user,
     kz_registrations_count,
     authority,
+    brt_user,
   }),
 )(BasicLayout);
