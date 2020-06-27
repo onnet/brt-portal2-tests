@@ -142,7 +142,11 @@ const BasicLayout: React.FC = props => {
   const menuDataRender = (menuList) =>
     menuList.map(item => {
       if (item.path.includes('tosweb.brterminal.ru')) {
-        item.path += brt_user?.data?.token;
+        if (brt_user?.data?.token != undefined) {
+          item.path += brt_user?.data?.token;
+        } else {
+          item.name = null;
+        }
       }
       const localItem =
         { ...item,
