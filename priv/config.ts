@@ -224,7 +224,7 @@ export default defineConfig({
           ],
         },
         { 
-            path : 'https://www.solvo.ru', 
+            path : 'https://tosweb.brterminal.ru:8443/brt/sso.aspx?token=', 
             target : '_blank', 
             name : "TOS", 
             icon: 'dashboard',
