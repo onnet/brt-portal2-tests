@@ -10,7 +10,7 @@ import BRTChildFlush from '../components/BRTChildFlush';
 import BRTChildSearch from '../components/BRTChildSearch';
 import BRTChildrenTable from '../components/BRTChildrenTable';
 import BRTMaskDropDown from '../components/BRTMaskDropDown';
-import { bp1cServicesProvided } from '@/pages/brt-portal/services/zbrt';
+import { zbrtsDailyFee } from '@/pages/brt-portal/services/zbrt';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from 'onnet-portal/core/style.less';
 import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
@@ -45,17 +45,17 @@ const ServicesProvided = props => {
     setDataSourceLoading(true);
     setDataSales([]);
     setDataSource([]);
-    bp1cServicesProvided({
+    zbrtsDailyFee({
       account_id: child_account.data.id,
       method: 'GET',
     })
       .then(resp => {
-        console.log('bp1cServicesProvided resp: ', resp);
+        console.log('zbrtsDailyFee resp: ', resp);
         setDataSales(resp.data);
         setDataSource(resp.data);
         setDataSourceLoading(false);
       })
-      .catch(() => console.log('Oops bp1cServicesProvided errors!'));
+      .catch(() => console.log('Oops zbrtsDailyFee errors!'));
   }
 
   const onSearchChange = value => {
