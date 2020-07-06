@@ -87,3 +87,7 @@ export function zbrts(params: FormDataTyp): Promise<any> {
 export function zbrtLedgersByCnt(params: FormDataTyp): Promise<any> {
   return kzRequest(`${accountsUrl(params)}/zbrt_ledgers/${params.cnt_id}`, params);
 }
+
+export function zbrtsDailyFee(params: FormDataTyp): Promise<any> {
+  return kzRequest(`${accountsUrl(params)}/zbrts/daily_fee{timeRange(params)}`, params);
+}

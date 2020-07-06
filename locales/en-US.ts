@@ -313,6 +313,7 @@ export default {
   'core.Period': 'Period',
   'core.Daily_services': 'Daily services',
   'core.DocId': 'Document ID',
+  'core.Date': 'Date',
   'reseller_portal.account_details': 'Account details',
   'reseller_portal.account_name': 'Account name',
   'reseller_portal.Account_status': 'Account status',
