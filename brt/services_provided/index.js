@@ -4,6 +4,7 @@ import { Card, Switch, Table } from 'antd';
 import { useMediaQuery } from 'react-responsive';
 import Moment from 'react-moment';
 import * as _ from 'lodash';
+import numeral from 'numeral';
 
 import { PageHeaderWrapper } from '@ant-design/pro-layout';
 import BRTChildFlush from '../components/BRTChildFlush';
@@ -92,6 +93,7 @@ const ServicesProvided = props => {
       dataIndex: 'summ_money',
       key: 'summ_money',
       align: 'center',
+      render: text => numeral(text).format('0,0.00').replace(/,/g,' '),
     },
     {
       title: formatMessage({ id: 'core.ProformaInvoice', defaultMessage: 'Proforma invoice' }),
@@ -154,19 +156,20 @@ const ServicesProvided = props => {
   ];
 
   const expandedRowRender = record => {
-    console.log('expandedRowTable record: ', record.services_description);
+    console.log('expandedRowTable record: ', record.fees);
     const cols = [
       {
         title: formatMessage({ id: 'core.Reason', defaultMessage: 'Reason' }),
-        dataIndex: 'nomenclature',
-        key: 'nomenclature',
+        dataIndex: 'name',
+        key: 'name',
         align: 'left',
       },
       {
         title: formatMessage({ id: 'core.Price', defaultMessage: 'Price' }),
-        dataIndex: 'price',
-        key: 'price',
+        dataIndex: 'rate_money',
+        key: 'rate_money',
         align: 'center',
+        render: text => numeral(text).format('0,0.00').replace(/,/g,' '),
       },
       {
         title: formatMessage({ id: 'core.Quantity', defaultMessage: 'Quantity' }),
@@ -176,21 +179,16 @@ const ServicesProvided = props => {
       },
       {
         title: formatMessage({ id: 'core.Amount', defaultMessage: 'Amount' }),
-        dataIndex: 'amount',
-        key: 'amount',
+        dataIndex: 'cost_money',
+        key: 'cost_money',
         align: 'center',
-      },
-      {
-        title: formatMessage({ id: 'core.VAT', defaultMessage: 'VAT' }),
-        dataIndex: 'tax_amount',
-        key: 'tax_amount',
-        align: 'center',
+        render: text => numeral(text).format('0,0.00').replace(/,/g,' '),
       },
     ];
     return (
       <Table
         columns={cols}
-        dataSource={record.services_description}
+        dataSource={record.fees}
         pagination={false}
         footer={() => <p />}
         bordered
