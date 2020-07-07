@@ -15,6 +15,8 @@ import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from 'onnet-portal/core/style.less';
 import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
 import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
+import { gregorianToDate } from 'onnet-portal/core/utils/subroutine';
+import DownloadDailyFeeDoc from '../components/DownloadDailyFeeDoc';
 
 const ServicesProvided = props => {
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
@@ -83,19 +85,56 @@ const ServicesProvided = props => {
       title: formatMessage({ id: 'core.Date', defaultMessage: 'Date' }),
       dataIndex: 'date',
       key: 'date',
-      render: text => <Moment format="YYYY-MM-DD">{text}</Moment>,
+      render: text => <Moment format="YYYY-MM-DD">{gregorianToDate(text)}</Moment>,
     },
     {
-      title: formatMessage({ id: 'core.Number', defaultMessage: 'Number' }),
-      dataIndex: 'number',
-      key: 'number',
+      title: formatMessage({ id: 'core.Amount', defaultMessage: 'Amount' }),
+      dataIndex: 'summ_money',
+      key: 'summ_money',
       align: 'center',
     },
     {
-      title: formatMessage({ id: 'core.Document_status', defaultMessage: 'Document status' }),
-      dataIndex: 'doc_status',
-      key: 'doc_status',
+      title: formatMessage({ id: 'core.ProformaInvoice', defaultMessage: 'Proforma invoice' }),
+      dataIndex: 'proforma_invoice',
+      key: 'proforma_invoice',
       align: 'center',
+      render: (text, record) =>
+	    record.docs_attached?.proforma_invoice ?
+	          <DownloadDailyFeeDoc
+                    account_id={child_account.data.id}
+                    doc_id={record.docs_attached?.proforma_invoice.doc_id}
+                    filename={record.docs_attached?.proforma_invoice.doc_id}
+                  />
+                  : null,
+    },
+    {
+      title: formatMessage({ id: 'core.DepartureRegistry', defaultMessage: 'Departure registry' }),
+      dataIndex: 'departure_registry',
+      key: 'departure_registry',
+      align: 'center',
+      render: (text, record) =>
+	    record.docs_attached?.cnts_departure_registry ?
+	          <DownloadDailyFeeDoc
+                    account_id={child_account.data.id}
+                    doc_id={record.docs_attached?.cnts_departure_registry.doc_id}
+                    filename={record.docs_attached?.cnts_departure_registry.doc_id}
+                  />
+                  : null,
+    },
+    {
+      title: formatMessage({ id: 'core.ArrivalRegistry', defaultMessage: 'Arrival registry' }),
+      dataIndex: 'arrival_registry',
+      key: 'arrival_registry',
+      align: 'center',
+      render: (text, record) =>
+	    record.docs_attached?.cnts_arrival_registry ?
+	          <DownloadDailyFeeDoc
+                    account_id={child_account.data.id}
+                    doc_id={record.docs_attached?.cnts_arrival_registry.doc_id}
+                    filename={record.docs_attached?.cnts_arrival_registry.doc_id}
+                  />
+                  : null,
+
     },
   ];
 
