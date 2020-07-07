@@ -91,3 +91,13 @@ export function zbrtLedgersByCnt(params: FormDataTyp): Promise<any> {
 export function zbrtsDailyFee(params: FormDataTyp): Promise<any> {
   return kzRequest(`${accountsUrl(params)}/zbrts/daily_fee${timeRange(params)}`, params);
 }
+
+export function zbrtsDailyFeeDoc(params) {
+  const url = `${accountsUrl(params)}/zbrts/daily_fee/${params.doc_id}?accept=pdf&filename=${params.filename}`;
+  return request(url, {
+    method: 'GET',
+    headers: PDF_HEADERS(),
+    responseType: 'blob',
+  });
+}
+

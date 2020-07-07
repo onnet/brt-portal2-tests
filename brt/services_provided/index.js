@@ -136,6 +136,21 @@ const ServicesProvided = props => {
                   : null,
 
     },
+    {
+      title: formatMessage({ id: 'core.StorageRegistry', defaultMessage: 'Storage registry' }),
+      dataIndex: 'storage_registry',
+      key: 'storage_registry',
+      align: 'center',
+      render: (text, record) =>
+	    record.docs_attached?.cnts_storage_registry ?
+	          <DownloadDailyFeeDoc
+                    account_id={child_account.data.id}
+                    doc_id={record.docs_attached?.cnts_storage_registry.doc_id}
+                    filename={record.docs_attached?.cnts_storage_registry.doc_id}
+                  />
+                  : null,
+
+    },
   ];
 
   const expandedRowRender = record => {

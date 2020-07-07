@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { bp1cAttachment } from '../../services/zbrt';
+import { zbrtsDailyFeeDoc } from '../../services/zbrt';
 import download from 'downloadjs';
 import { DownloadOutlined } from '@ant-design/icons';
 import { Button } from 'antd';
@@ -11,7 +11,7 @@ const DownloadDoc = props => {
 
   const downloadDoc = rec => {
     setIsLoading(true);
-    bp1cAttachment({
+    zbrtsDailyFeeDoc({
       account_id,
       doc_id,
       filename,

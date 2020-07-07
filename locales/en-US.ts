@@ -317,6 +317,7 @@ export default {
   'core.ProformaInvoice': 'Proforma invoice',
   'core.DepartureRegistry': 'Departure registry',
   'core.ArrivalRegistry': 'Arrival registry',
+  'core.StorageRegistry': 'Storage registry',
   'reseller_portal.account_details': 'Account details',
   'reseller_portal.account_name': 'Account name',
   'reseller_portal.Account_status': 'Account status',

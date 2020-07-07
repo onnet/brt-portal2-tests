@@ -168,6 +168,7 @@ export default {
   'core.ProformaInvoice': 'Счёт',
   'core.DepartureRegistry': 'Реестр по отправлению',
   'core.ArrivalRegistry': 'Реестр по прибытию',
+  'core.StorageRegistry': 'Реестр по хранению',
   'core.Date': 'Дата',
   'core.Amount': 'Сумма',
   'core.Rate': 'Стоимость',
