@@ -10,7 +10,7 @@ export function zbrtUser(params: FormDataTyp): Promise<any> {
 }
 
 export function zbrtChildren(params: FormDataTyp): Promise<any> {
-  return kzRequest(`${accountsUrl(params)}/zbrt_variables/children`, params);
+  return kzRequest(`${accountsUrl(params)}/zbrt_variables/children?page_size=100000`, params);
 }
 
 export function bp1cServicesProvided(params: FormDataTyp): Promise<any> {
