@@ -26,6 +26,7 @@ const Model: ModelType = {
         payload: response,
       });
       getDvaApp()._store.dispatch({ type: 'authority/refresh', payload: {} });
+      getDvaApp()._store.dispatch({ type: 'brt_user/refresh', payload: {} });
     },
     *flush(_, { put }) {
       yield put({

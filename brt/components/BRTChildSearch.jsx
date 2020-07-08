@@ -16,6 +16,7 @@ function fetch(value, callback) {
   function fake() {
     const redux_state = getDvaApp()._store.getState();
     const data = [];
+    if (!redux_state.brt_children.data) return callback(data);
     redux_state.brt_children.data.forEach(d => {
       if (_.toString(Object.values(d)).toLowerCase().includes(value.toLowerCase())) {
         data.push(d);

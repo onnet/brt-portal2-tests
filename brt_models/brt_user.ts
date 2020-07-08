@@ -1,4 +1,5 @@
 import { Effect, Reducer, getDvaApp } from 'umi';
+import { saga } from 'dva';
 import { zbrtUser } from '@/pages/brt-portal/services/zbrt';
 
 export interface BRTUserModelType {
@@ -20,6 +21,7 @@ const BRTUserModel: BRTUserModelType = {
 
   effects: {
     *refresh({ payload }, { call, put }) {
+      if (!payload.owner_id) return;
       const response = yield call(zbrtUser, payload);
       if (response.status === 'success') {
         yield put({
@@ -34,11 +36,13 @@ const BRTUserModel: BRTUserModelType = {
       }
       getDvaApp()._store.dispatch({ type: 'authority/refresh', payload: {} });
     },
-    *flush(_, { put }) {
+    *flush({ timeout }, { call, put }) {
+      yield call(saga.delay, timeout || 0);
       yield put({
         type: 'update',
         payload: {},
       });
+      getDvaApp()._store.dispatch({ type: 'authority/refresh', payload: {} });
     },
   },
 

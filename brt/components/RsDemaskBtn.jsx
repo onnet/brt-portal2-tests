@@ -11,6 +11,8 @@ const RsDemaskBtn = props => {
       onClick={() => {
         console.log('dispatchDemask onClick');
         dispatch({ type: 'mask_history/demask' });
+        console.log('dispatch brt_user/flush onClick');
+        dispatch({ type: 'brt_user/flush', timeout: 1000, });
         history.push('/int/brt/general_info');
       }}
     >

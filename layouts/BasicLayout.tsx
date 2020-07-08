@@ -86,6 +86,8 @@ const BasicLayout: React.FC = props => {
               owner_id: kz_login.data?.owner_id,
             },
           });
+        }
+        if (!brt_user.data && !brt_user.error) {
           dispatch({
             type: 'brt_user/refresh',
             payload: {
@@ -112,7 +114,7 @@ const BasicLayout: React.FC = props => {
     return () => {
       console.log('kz_login.data yet...');
     };
-  }, [kz_account, kz_user, authority]);
+  }, [kz_account, kz_user, brt_user, authority]);
 
   const handleMenuCollapse = (payload: boolean): void =>
     dispatch &&
