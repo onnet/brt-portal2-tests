@@ -5,8 +5,8 @@ import { Table } from 'antd';
 import { PageHeaderWrapper } from '@ant-design/pro-layout';
 import Moment from 'react-moment';
 import moment from 'moment';
-import { isugdpDeliveryRemoveStatementList } from '../services/brt';
 import info_details_fun from 'onnet-portal/core/components/info_details';
+import { isugdpDeliveryRemoveStatementList } from '../services/brt';
 
 const DeliveryRemoveStatement = props => {
   const { settings, kz_account } = props;

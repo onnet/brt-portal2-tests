@@ -8,15 +8,15 @@ import numeral from 'numeral';
 
 import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
 import { PageHeaderWrapper } from '@ant-design/pro-layout';
-import BRTChildFlush from '../components/BRTChildFlush';
-import BRTChildSearch from '../components/BRTChildSearch';
-import BRTChildrenTable from '../components/BRTChildrenTable';
 import { zbrtsDailyFee } from '@/pages/brt-portal/services/zbrt';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from 'onnet-portal/core/style.less';
 import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
 import { gregorianToDate } from 'onnet-portal/core/utils/subroutine';
 import DownloadDailyFeeDoc from '../components/DownloadDailyFeeDoc';
+import BRTChildFlush from '../components/BRTChildFlush';
+import BRTChildSearch from '../components/BRTChildSearch';
+import BRTChildrenTable from '../components/BRTChildrenTable';
 
 const ServicesProvided = props => {
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });

@@ -2,15 +2,14 @@ import React, { useEffect, useState, Fragment } from 'react';
 import { useIntl, connect } from 'umi';
 import * as _ from 'lodash';
 import { useMediaQuery } from 'react-responsive';
-import { InfoCircleOutlined } from '@ant-design/icons';
 import { Table, Card, Switch, Button } from 'antd';
 import { PageHeaderWrapper } from '@ant-design/pro-layout';
 import Moment from 'react-moment';
 import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
-import { isugdpInvoiceList } from '../services/brt';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from 'onnet-portal/core/style.less';
 import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
+import { isugdpInvoiceList } from '../services/brt';
 import InvoiceDrawer from './InvoiceDrawer';
 
 

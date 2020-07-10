@@ -1,7 +1,6 @@
 import React, { useState, useEffect, Fragment } from 'react';
 import { useIntl, connect } from 'umi';
 import { Table } from 'antd';
-import { useMediaQuery } from 'react-responsive';
 import Moment from 'react-moment';
 import * as _ from 'lodash';
 
@@ -16,9 +15,8 @@ const BRTPaymentsRefunds = props => {
   const [dataPayments, setDataPayments] = useState([]);
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
 
-  const { dispatch, kz_account, brt_account } = props;
+  const { kz_account, brt_account } = props;
 
-  const isSmallDevice = useMediaQuery({ maxWidth: 991 });
   const { formatMessage } = useIntl();
 
   useEffect(() => {

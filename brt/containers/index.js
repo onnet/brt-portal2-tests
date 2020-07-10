@@ -1,12 +1,10 @@
 import React, { useState, useEffect, Fragment } from 'react';
 import { useIntl, connect } from 'umi';
-import { Card, Switch, Table, Space } from 'antd';
+import { Card, Switch, Table } from 'antd';
 import { useMediaQuery } from 'react-responsive';
 import * as _ from 'lodash';
 
 import { PageHeaderWrapper } from '@ant-design/pro-layout';
-import BRTChildFlush from '../components/BRTChildFlush';
-import BRTChildrenTable from '../components/BRTChildrenTable';
 import { zbrtContainers } from '@/pages/brt-portal/services/zbrt';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from 'onnet-portal/core/style.less';
@@ -14,6 +12,8 @@ import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
 import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
 import ContainerDrawer from '../components/ContainerDrawer';
 import { columns } from './columns_at_terminal';
+import BRTChildFlush from '../components/BRTChildFlush';
+import BRTChildrenTable from '../components/BRTChildrenTable';
 import DownloadCntListPDF from '../components/DownloadCntListPDF';
 import DownloadCntListCSV from '../components/DownloadCntListCSV';
 
