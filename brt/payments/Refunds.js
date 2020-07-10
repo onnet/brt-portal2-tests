@@ -131,8 +131,8 @@ const Refunds = props => {
         dataIndex: 'settlement_payment',
         key: 'settlement_payment',
         align: 'center',
-        render: (text, record) =>
-          record.settlement_payment ? record.settlement_payment : record.payment_amount,
+        render: (text, rec) =>
+          rec.settlement_payment ? rec.settlement_payment : rec.payment_amount,
       },
       {
         title: formatMessage({ id: 'core.VAT', defaultMessage: 'VAT' }),

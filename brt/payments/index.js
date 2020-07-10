@@ -1,17 +1,16 @@
 import React, { useState, useEffect, Fragment } from 'react';
 import { useIntl, connect } from 'umi';
 import { Table } from 'antd';
-import { useMediaQuery } from 'react-responsive';
 import Moment from 'react-moment';
 import * as _ from 'lodash';
 
 import { PageHeaderWrapper } from '@ant-design/pro-layout';
-import BRTChildFlush from '../components/BRTChildFlush';
-import BRTChildSearch from '../components/BRTChildSearch';
-import BRTChildrenTable from '../components/BRTChildrenTable';
 import { bp1cPayments } from '@/pages/brt-portal/services/zbrt';
 import Payments from './Payments';
 import Refunds from './Refunds';
+import BRTChildFlush from '../components/BRTChildFlush';
+import BRTChildSearch from '../components/BRTChildSearch';
+import BRTChildrenTable from '../components/BRTChildrenTable';
 
 const BRTPaymentsRefunds = props => {
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
@@ -21,7 +20,6 @@ const BRTPaymentsRefunds = props => {
 
   const { dispatch, kz_account, child_account, brt_child_account } = props;
 
-  const isSmallDevice = useMediaQuery({ maxWidth: 991 });
   const { formatMessage } = useIntl();
 
   useEffect(() => {

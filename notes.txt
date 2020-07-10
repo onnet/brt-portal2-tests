@@ -25,3 +25,17 @@ vi node_modules/antd/es/style/themes/default.less
 
 // dark theme
 @menu-dark-submenu-bg: #2a2f49;
+
+.eslintrc.js
+
+  rules: {
+        "no-console": "off",
+        "no-nested-ternary": "off",
+        "no-underscore-dangle": "off",
+        'import/no-extraneous-dependencies': 'off',
+        "@typescript-eslint/camelcase": "off",
+        "@typescript-eslint/consistent-type-assertions": "off",
+        "import/no-unresolved": "off",
+  },
+  ignorePatterns: [ "**/priv/**", ]
+
