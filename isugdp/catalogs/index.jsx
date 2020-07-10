@@ -187,9 +187,9 @@ const ISUGDPCatalog = props => {
         pagination={isPaginated}
         bordered
         loading={dataSourceLoading}
-        onRow={(record, rowIndex) => {
+        onRow={(record) => {
             return {
-                    onClick: event => {
+                    onClick: () => {
                       const result = dataSource.find(({ id }) => id === record.id);
                       setSelectedCatalog(result);
                       setIsDrawerVisible(true);

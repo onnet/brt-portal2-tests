@@ -24,14 +24,14 @@ const AccountContracts = props => {
           if (isSubscribed) {
             setDataSource(resp);
             console.log(
-              `zbrtContracts kz_account.data.id: ${kz_account.data.id} resp: `,
+              `zbrtContracts child_account.data.id: ${kz_account.data.id} resp: `,
               resp,
             );
           }
         })
         .catch(() => console.log('Oops errors!'));
     }
-    return () => (isSubscribed = false);
+    return () => {isSubscribed = false};
   }, [kz_account]);
 
   const columns = [
@@ -47,7 +47,7 @@ const AccountContracts = props => {
       render: (text, record) => (
         <Fragment>
           <Moment format="YYYY-MM-DD">{record.date_begin}</Moment>
-          { (record.date_end.length == 10) ? <>{' - '} <Moment format="YYYY-MM-DD">{record.date_end}</Moment></> : null}
+          { (record.date_end.length === 10) ? <>{' - '} <Moment format="YYYY-MM-DD">{record.date_end}</Moment></> : null}
         </Fragment>
       ),
       align: 'center',
@@ -82,11 +82,11 @@ const AccountContracts = props => {
         description={
           <Table
             key="contracttable1"
-            rowKey={record => `agrm_$(record.id}`}
+            rowKey={() => `agrm_$(record.id}`}
             dataSource={dataSource.data}
             columns={columns}
             pagination={false}
-            showHeader={true}
+            showHeader
             size="small"
           />
         }

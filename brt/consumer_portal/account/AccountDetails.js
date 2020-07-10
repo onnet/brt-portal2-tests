@@ -78,7 +78,7 @@ const AccountDetails = props => {
         description={
           <Table
             key="accountdetailsstable"
-            rowKey={record => `details_$(record.id}`}
+            rowKey={() => `details_$(record.id}`}
             dataSource={tableData}
             columns={columns}
             pagination={false}

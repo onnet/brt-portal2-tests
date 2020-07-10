@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import * as _ from 'lodash';
 import { useIntl, connect } from 'umi';
 import { findPhoneNumbersInText } from 'libphonenumber-js';
 import { Table, Card, Tag } from 'antd';
@@ -15,7 +14,7 @@ const AccountContacts = props => {
 
   useEffect(() => {
     let isSubscribed = true;
-    if (_.get(kz_account, 'data')) {
+    if (kz_account?.data?.id) {
       zbrtContacts({
         account_id: kz_account.data.id,
         method: 'GET',
@@ -24,14 +23,14 @@ const AccountContacts = props => {
           if (isSubscribed) {
             setDataSource(resp);
             console.log(
-              `zbrtContacts child_account.data.id: ${kz_account.data.id} resp: `,
+              `zbrtContracts child_account.data.id: ${kz_account.data.id} resp: `,
               resp,
             );
           }
         })
         .catch(() => console.log('Oops errors!'));
     }
-    return () => (isSubscribed = false);
+    return () => {isSubscribed = false};
   }, [kz_account]);
 
   const columns = [
@@ -99,7 +98,7 @@ const AccountContacts = props => {
         description={
           <Table
             key="accountcontactstable"
-            rowKey={record => `contact_$(record.id}`}
+            rowKey={() => `contact_$(record.id}`}
             dataSource={dataSource.data}
             columns={columns}
             pagination={false}

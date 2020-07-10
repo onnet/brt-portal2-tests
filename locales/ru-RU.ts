@@ -10,7 +10,6 @@ export default {
   'menu.accounts.containers.sent': 'Отправленные',
   'menu.accounts.containers': 'Контейнеры',
   'menu.general_info': 'Общая информация',
-  'menu.accounting.payments': 'Платежи',
   'menu.accounting.services_provided': 'Оказанные услуги',
   'menu.accounting.reconciliation': 'Сверки',
   'menu.containers.at_terminal': 'На терминале',

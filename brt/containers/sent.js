@@ -104,9 +104,11 @@ const BRTContainers = props => {
     setSelectedContainer(false);
   };
 
-  function onRangeChange(value, dateString) {
-    value ? setCreatedFrom(value[0]) : null;
-    value ? setCreatedTo(value[1]) : null;
+  function onRangeChange(value) {
+    if (value) {
+      setCreatedFrom(value[0]);
+      setCreatedTo(value[1]);
+    }
   }
 
   if (!brt_child_account) return null;

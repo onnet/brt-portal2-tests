@@ -190,7 +190,6 @@ const InvoiceList = props => {
                   pagination={isPaginated}
                   loading={dataSourceLoading}
                   size="small"
-                  rowKey={record => record.id}
                 />
               }
             />

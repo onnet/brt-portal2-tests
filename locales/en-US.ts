@@ -382,7 +382,6 @@ export default {
   'reseller_portal.accounts_devices': 'Devices',
   'menu.TOS': 'TOS',
   'menu.accounting': 'Accounting',
-  'menu.accounting.payments': 'Payments',
   'menu.accounting.documents': 'Documents',
   'menu.accounting.statistics': 'Statistics',
   'core.change_to': 'Change to',

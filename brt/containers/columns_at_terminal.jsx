@@ -1,45 +1,10 @@
 import React from 'react';
-import * as _ from 'lodash';
 import { getDvaApp } from 'umi';
-import { Tag, Space } from 'antd';
 import Moment from 'react-moment';
 import { gregorianToDate } from 'onnet-portal/core/utils/subroutine';
+import { mk_seals } from '../utils/subroutines';
 
 const redux_state = getDvaApp()._store.getState();
-
-function mk_seals(record, index, RRegEx) {
-  if (_.get(record, 'container.seal_list.seal')) {
-    let seals = _.get(record, 'container.seal_list.seal');
-    return _.isArray(seals) ?
-      seals.map(seal => (
-        RegExp(RRegEx).test(seal) ? 
-        <Space
-          key={`${index}spacekey${seal.replace(/[^A-Za-z0-9]/g, '')}`}
-	>
-          <Tag
-            key={`${index}tagkey${seal.replace(/[^A-Za-z0-9]/g, '')}`}
-            color1={redux_state.settings.primaryColor}
-            style={{ marginRight: '0.5em' }}
-          >
-            {seal}
-          </Tag>
-        </Space> : null
-     ))
-    :
-        RegExp(RRegEx).test(seals) ?       
-        <Space
-          key={`${index}spacekey${seals.replace(/[^A-Za-z0-9]/g, '')}`}
-	>
-          <Tag
-            key={`${index}tagkey${seals.replace(/[^A-Za-z0-9]/g, '')}`}
-            color1={redux_state.settings.primaryColor}
-            style={{ marginRight: '0.5em' }}
-          >
-            {seals}
-          </Tag>
-        </Space> : null;
-  }
-}
 
 export const columns = (onDrawerOpen, formatMessage) => [
     {
@@ -53,9 +18,9 @@ export const columns = (onDrawerOpen, formatMessage) => [
 	>
           {record.container.cnt_name}
         </div>),
-      onCell: (record, rowIndex) => {
+      onCell: (record,) => {
           return {
-                  onClick: event => {
+                  onClick: () => {
                       onDrawerOpen(record);
                   },
           };
