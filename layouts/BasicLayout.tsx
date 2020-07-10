@@ -1,7 +1,5 @@
 import ProLayout, {
   MenuDataItem,
-  Settings,
-  SettingDrawer,
 } from '@ant-design/pro-layout';
 import React, { useEffect } from 'react';
 import { useMediaQuery } from 'react-responsive';
@@ -21,17 +19,6 @@ export type BasicLayoutContext = { [K in 'location'] } & {
 /**
  * use Authorized check all menu item
  */
-
-let tosMenu = {
-  path: "https://www.solvo.ru",
-  target: "_blank",
-  name: "ТОС2",
-  exact: true,
-  locale: "menu.TOS2",
-  key: "https://www.solvo2.ru",
-  routes: null,
-  pro_layout_parentKeys: [],
-};
 
 const footerRender = () => <span />;
 
@@ -59,7 +46,6 @@ const BasicLayout: React.FC = props => {
     kz_login,
     kz_account,
     kz_user,
-    kz_registrations_count,
     authority,
     brt_user,
   } = props;
@@ -125,7 +111,8 @@ const BasicLayout: React.FC = props => {
 
   const isPhone = useMediaQuery({ maxWidth: 640 });
 
-  let logoToShow, styleToApply;
+  let logoToShow;
+  let styleToApply;
 
     if ( isPhone && collapsed ) {
        logoToShow = logo_collapsed_b;
@@ -144,7 +131,7 @@ const BasicLayout: React.FC = props => {
   const menuDataRender = (menuList) =>
     menuList.map(item => {
       if (item.path.includes('tosweb.brterminal.ru')) {
-        if (brt_user?.data?.token != undefined) {
+        if (brt_user?.data?.token !== undefined) {
           item.path += brt_user?.data?.token;
         } else {
           item.name = null;
@@ -202,13 +189,12 @@ const BasicLayout: React.FC = props => {
 };
 
 export default connect(
-  ({ global, settings, kz_login, kz_account, kz_user, kz_registrations_count, authority, brt_user }) => ({
+  ({ global, settings, kz_login, kz_account, kz_user, authority, brt_user }) => ({
     collapsed: global.collapsed,
     settings,
     kz_login,
     kz_account,
     kz_user,
-    kz_registrations_count,
     authority,
     brt_user,
   }),

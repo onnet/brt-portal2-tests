@@ -6,7 +6,7 @@ import { Drawer } from 'antd';
 import { reactJsonProps } from 'onnet-portal/core/utils/props';
 
 const CatalogDrawer = props => {
-  const [data, setData] = useState(false);
+  const [data, setData] = useState({});
 
   const {
     kz_account,
@@ -37,7 +37,7 @@ const CatalogDrawer = props => {
       onClose={onDrawerClose}
       visible={isDrawerVisible}
     >
-      <ReactJson src={data ? data : {}} {...reactJsonProps} />
+      <ReactJson src={data} {...reactJsonProps} />
     </Drawer>
   );
 };

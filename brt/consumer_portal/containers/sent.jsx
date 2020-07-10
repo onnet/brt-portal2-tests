@@ -2,12 +2,10 @@ import React, { useState, useEffect, Fragment } from 'react';
 import { useIntl, connect } from 'umi';
 import { Card, Switch, Table, DatePicker } from 'antd';
 import { useMediaQuery } from 'react-responsive';
-import Moment from 'react-moment';
 import moment from 'moment';
 import * as _ from 'lodash';
-import { gregorianToDate, dateToGregorian } from 'onnet-portal/core/utils/subroutine';
+import { dateToGregorian } from 'onnet-portal/core/utils/subroutine';
 
-import { EditOutlined } from '@ant-design/icons';
 import { PageHeaderWrapper } from '@ant-design/pro-layout';
 import { zbrtContainers } from '@/pages/brt-portal/services/zbrt';
 import { cardProps } from 'onnet-portal/core/utils/props';
@@ -32,7 +30,7 @@ const BRTContainers = props => {
   const [selectedContainer, setSelectedContainer] = useState(false);
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
 
-  const { dispatch, settings, kz_account, brt_account } = props;
+  const { kz_account, brt_account } = props;
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
   const { formatMessage } = useIntl();
@@ -206,8 +204,7 @@ const BRTContainers = props => {
 };
 
 export default connect(
-  ({ settings, kz_login, kz_account, brt_account }) => ({
-    settings,
+  ({ kz_login, kz_account, brt_account }) => ({
     kz_login,
     kz_account,
     brt_account,

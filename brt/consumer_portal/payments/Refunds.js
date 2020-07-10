@@ -6,10 +6,6 @@ import Moment from 'react-moment';
 import * as _ from 'lodash';
 
 import { PageHeaderWrapper } from '@ant-design/pro-layout';
-import BRTChildFlush from '../../components/BRTChildFlush';
-import BRTChildSearch from '../../components/BRTChildSearch';
-import BRTChildrenTable from '../../components/BRTChildrenTable';
-import BRTMaskDropDown from '../../components/BRTMaskDropDown';
 import { bp1cRefunds } from '@/pages/brt-portal/services/zbrt';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from 'onnet-portal/core/style.less';
@@ -22,7 +18,7 @@ const Refunds = props => {
   const [dataRefunds, setDataRefunds] = useState([]);
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
 
-  const { dispatch, kz_account, brt_account } = props;
+  const { kz_account, brt_account } = props;
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
   const { formatMessage } = useIntl();

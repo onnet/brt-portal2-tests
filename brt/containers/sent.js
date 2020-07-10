@@ -2,23 +2,19 @@ import React, { useState, useEffect, Fragment } from 'react';
 import { useIntl, connect } from 'umi';
 import { Card, Switch, Table, DatePicker } from 'antd';
 import { useMediaQuery } from 'react-responsive';
-import Moment from 'react-moment';
 import moment from 'moment';
 import * as _ from 'lodash';
-import { gregorianToDate, dateToGregorian } from 'onnet-portal/core/utils/subroutine';
+import { dateToGregorian } from 'onnet-portal/core/utils/subroutine';
 
-import { EditOutlined } from '@ant-design/icons';
 import { PageHeaderWrapper } from '@ant-design/pro-layout';
-import BRTChildFlush from '../components/BRTChildFlush';
-import BRTChildSearch from '../components/BRTChildSearch';
-import BRTChildrenTable from '../components/BRTChildrenTable';
-import BRTMaskDropDown from '../components/BRTMaskDropDown';
 import { zbrtContainers } from '@/pages/brt-portal/services/zbrt';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from 'onnet-portal/core/style.less';
 import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
 import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
 import ContainerDrawer from '../components/ContainerDrawer';
+import BRTChildFlush from '../components/BRTChildFlush';
+import BRTChildrenTable from '../components/BRTChildrenTable';
 import { columns } from './columns_sent';
 import DownloadCntListPDF from '../components/DownloadCntListPDF';
 import DownloadCntListCSV from '../components/DownloadCntListCSV';
@@ -26,7 +22,7 @@ import DownloadCntListCSV from '../components/DownloadCntListCSV';
 const { RangePicker } = DatePicker;
 
 const BRTContainers = props => {
-  const { dispatch, settings, kz_account, child_account, brt_child_account } = props;
+  const { dispatch, kz_account, child_account, brt_child_account } = props;
   const { formatMessage } = useIntl();
 
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
@@ -223,8 +219,7 @@ const BRTContainers = props => {
 };
 
 export default connect(
-  ({ settings, kz_login, kz_account, kz_children, child_account, brt_child_account }) => ({
-    settings,
+  ({ kz_login, kz_account, kz_children, child_account, brt_child_account }) => ({
     kz_login,
     kz_account,
     kz_children,

@@ -3,10 +3,9 @@ import * as _ from 'lodash';
 import { useIntl, connect } from 'umi';
 import Moment from 'react-moment';
 import { Table, Card } from 'antd';
-
-import styles from './style.less';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import { zbrtContracts } from '@/pages/brt-portal/services/zbrt';
+import styles from './style.less';
 
 const AccountContracts = props => {
   const [dataSource, setDataSource] = useState([]);

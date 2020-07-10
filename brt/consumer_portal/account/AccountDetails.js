@@ -1,15 +1,14 @@
-import React, { useEffect, Fragment } from 'react';
+import React, { Fragment } from 'react';
 import * as _ from 'lodash';
 import { useIntl, connect } from 'umi';
 import funReactJson from 'onnet-portal/core/components/info_details';
 import { InfoCircleOutlined } from '@ant-design/icons';
 import { Table, Button, Card } from 'antd';
-
-import styles from './style.less';
 import { cardProps } from 'onnet-portal/core/utils/props';
+import styles from './style.less';
 
 const AccountDetails = props => {
-  const { dispatch, kz_account, brt_account } = props;
+  const { brt_account } = props;
   const { formatMessage } = useIntl();
 
   const tableData = [
@@ -92,8 +91,7 @@ const AccountDetails = props => {
   );
 };
 
-export default connect(({ kz_login, kz_account, brt_account }) => ({
+export default connect(({ kz_login, brt_account }) => ({
   kz_login,
-  kz_account,
   brt_account,
 }))(AccountDetails);

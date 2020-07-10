@@ -1,3 +1,5 @@
+import React from 'react';
+import * as _ from 'lodash';
 import { getDvaApp } from 'umi';
 import { Tag, Space } from 'antd';
 import Moment from 'react-moment';
@@ -181,7 +183,7 @@ export const columns = (onDrawerOpen, formatMessage) => [
       key: 'empty_loaded',
       align: 'center',
       render: (text, record) => 
-	    (record.container.cnt_cargo_type == "E") ?
+	    (record.container.cnt_cargo_type === "E") ?
               formatMessage({ id: 'core.Empty', defaultMessage: 'Empty' })
             : formatMessage({ id: 'core.Loaded', defaultMessage: 'Loaded' }),
       filters: [

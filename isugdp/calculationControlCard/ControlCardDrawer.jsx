@@ -9,7 +9,7 @@ import { reactJsonProps } from 'onnet-portal/core/utils/props';
 import { isugdpCalculationControlCard } from '../services/brt';
 
 const ControlCardDrawer = props => {
-  const [data, setData] = useState(false);
+  const [data, setData] = useState({});
 
   const {
     kz_account,
@@ -48,7 +48,7 @@ const ControlCardDrawer = props => {
       onClose={onDrawerClose}
       visible={isDrawerVisible}
     >
-      <ReactJson src={data ? data : {}} {...reactJsonProps} />
+      <ReactJson src={data} {...reactJsonProps} />
     </Drawer>
   );
 };

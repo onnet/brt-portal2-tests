@@ -1,23 +1,22 @@
 import React, { useEffect, useState, Fragment } from 'react';
 import { useIntl, connect } from 'umi';
+import * as _ from 'lodash';
 import { useMediaQuery } from 'react-responsive';
 import { InfoCircleOutlined } from '@ant-design/icons';
 import { Table, Card, Switch, Button } from 'antd';
 import { PageHeaderWrapper } from '@ant-design/pro-layout';
 import Moment from 'react-moment';
-import moment from 'moment';
+import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
 import { isugdpInvoiceList } from '../services/brt';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from 'onnet-portal/core/style.less';
 import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
-import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
 import InvoiceDrawer from './InvoiceDrawer';
 
-import info_details_fun from 'onnet-portal/core/components/info_details';
 
 const InvoiceList = props => {
 
-  const { settings, kz_account } = props;
+  const { kz_account } = props;
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
   const [dataSource, setDataSource] = useState([]);
   const [dataOrig, setDataOrig] = useState([]);
@@ -207,7 +206,6 @@ const InvoiceList = props => {
   );
 };
 
-export default connect(({ settings, kz_account }) => ({
-  settings,
+export default connect(({ kz_account }) => ({
   kz_account,
 }))(InvoiceList);

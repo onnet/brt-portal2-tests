@@ -1,17 +1,17 @@
 import React, { useEffect, useState, Fragment } from 'react';
+import * as _ from 'lodash';
 import { useIntl, connect } from 'umi';
-import { InfoCircleOutlined } from '@ant-design/icons';
 import { Card, Switch, Select, Table } from 'antd';
 import { PageHeaderWrapper } from '@ant-design/pro-layout';
 import Moment from 'react-moment';
 import moment from 'moment';
 import { useMediaQuery } from 'react-responsive';
-import { isugdpNsi, isugdpNsiMeta } from '../services/brt';
 import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
-import CatalogDrawer from './CatalogDrawer';
 import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
 import styles from 'onnet-portal/core/style.less';
 import { cardProps } from 'onnet-portal/core/utils/props';
+import { isugdpNsi, isugdpNsiMeta } from '../services/brt';
+import CatalogDrawer from './CatalogDrawer';
 
 const { Option } = Select;
 
