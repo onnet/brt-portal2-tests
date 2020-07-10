@@ -1,7 +1,5 @@
 import React from 'react';
-import * as _ from 'lodash';
 import { getDvaApp } from 'umi';
-import { Tag, Space } from 'antd';
 import Moment from 'react-moment';
 import { gregorianToDate } from 'onnet-portal/core/utils/subroutine';
 import { mk_seals } from '../utils/subroutines';

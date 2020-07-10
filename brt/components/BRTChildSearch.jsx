@@ -32,18 +32,18 @@ function fetch(value, callback) {
 const BRTChildSearch = props => {
 
   const [data, setData] = useState([]);
-  const [value, setValue] = useState(undefined);
   const [loading, setLoading] = useState(false);
 
   const { dispatch } = props;
 
   const { formatMessage } = useIntl();
 
-  const handleSearch = value => {
+  const handleSearch = val => {
+	  console.log('handleSearch val: ',val);
     setLoading(true);
-    if (value) {
-      fetch(value, data => {
-	      setData(data);
+    if (val) {
+      fetch(val, dat => {
+	      setData(dat);
 	      setLoading(false)
       });
     } else {
@@ -52,22 +52,21 @@ const BRTChildSearch = props => {
     }
   };
 
-  const handleChange = value => {
-    setValue(value);
+  const handleChange = val => {
+    console.log('handleChange val: ',val);
   };
 
-  const handleSelect = value => {
+  const handleSelect = val => {
     dispatch({
       type: 'child_account/refresh',
-      payload: { account_id: value },
+      payload: { account_id: val },
     });
     dispatch({
       type: 'brt_child_account/refresh',
-      payload: { account_id: value },
+      payload: { account_id: val },
     });
     setData([]);
     setLoading(false);
-    setValue(undefined);
   };
 
     const options = data.map(d => <Option key={d.id}>{d.name}</Option>);

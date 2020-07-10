@@ -131,8 +131,8 @@ const BRTPaymentsRefunds = props => {
         dataIndex: 'settlement_payment',
         key: 'settlement_payment',
         align: 'center',
-        render: (text, record) =>
-          record.settlement_payment ? record.settlement_payment : record.payment_amount,
+        render: (text, row) =>
+          row.settlement_payment ? row.settlement_payment : row.payment_amount,
       },
       {
         title: formatMessage({ id: 'core.VAT', defaultMessage: 'VAT' }),

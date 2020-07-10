@@ -12,7 +12,7 @@ import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
 import ControlCardDrawer from './ControlCardDrawer';
 import { isugdpCalculationControlCardList } from '../services/brt';
 
-const calculationControlCardList = props => {
+const CalculationControlCardList = props => {
 
   const { kz_account } = props;
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
@@ -146,7 +146,6 @@ const calculationControlCardList = props => {
                   pagination={isPaginated}
                   loading={dataSourceLoading}
                   size="small"
-                  rowKey={record => record.id}
                 />
               }
             />
@@ -163,4 +162,4 @@ const calculationControlCardList = props => {
 
 export default connect(({ kz_account }) => ({
   kz_account,
-}))(calculationControlCardList);
+}))(CalculationControlCardList);

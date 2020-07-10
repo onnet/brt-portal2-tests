@@ -22,7 +22,7 @@ export type BasicLayoutContext = { [K in 'location'] } & {
 
 const footerRender = () => <span />;
 
-const breadcrumbRender = (routers = []) => {
+const BreadcrumbRender = (routers = []) => {
   const { formatMessage } = useIntl();
   const pathList = [
     {
@@ -148,7 +148,7 @@ const BasicLayout: React.FC = props => {
       <ProLayout
         logo={logoToShow}
         title={false}
-        menuHeaderRender={(logo, title) => (
+        menuHeaderRender={(logoTS,) => (
           <div
           style={styleToApply}
           id="customize_menu_header"
@@ -156,7 +156,7 @@ const BasicLayout: React.FC = props => {
             history.push('/');
           }}
       >
-        {logo}
+        {logoTS}
       </div>
     )}
         onCollapse={handleMenuCollapse}
@@ -167,7 +167,7 @@ const BasicLayout: React.FC = props => {
 
           return <Link to={menuItemProps.path}>{defaultDom}</Link>;
         }}
-        breadcrumbRender={breadcrumbRender}
+        breadcrumbRender={BreadcrumbRender}
         itemRender={(route, params, routes, paths) => {
           const first = routes.indexOf(route) === 0;
           return first ? (
