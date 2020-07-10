@@ -6,16 +6,15 @@ import Moment from 'react-moment';
 import * as _ from 'lodash';
 import numeral from 'numeral';
 
+import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
 import { PageHeaderWrapper } from '@ant-design/pro-layout';
 import BRTChildFlush from '../components/BRTChildFlush';
 import BRTChildSearch from '../components/BRTChildSearch';
 import BRTChildrenTable from '../components/BRTChildrenTable';
-import BRTMaskDropDown from '../components/BRTMaskDropDown';
 import { zbrtsDailyFee } from '@/pages/brt-portal/services/zbrt';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from 'onnet-portal/core/style.less';
 import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
-import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
 import { gregorianToDate } from 'onnet-portal/core/utils/subroutine';
 import DownloadDailyFeeDoc from '../components/DownloadDailyFeeDoc';
 

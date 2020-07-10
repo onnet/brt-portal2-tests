@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import ReactJson from 'react-json-view';
-import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
 import { useIntl, connect } from 'umi';
 import { Drawer } from 'antd';

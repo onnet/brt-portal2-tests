@@ -1,15 +1,15 @@
 import React, { useState } from 'react';
 import { zbrtsDailyFeeDoc } from '../../services/zbrt';
 import download from 'downloadjs';
-import { DownloadOutlined } from '@ant-design/icons';
 import { Button } from 'antd';
+import { DownloadOutlined } from '@ant-design/icons';
 
 const DownloadDoc = props => {
   const [isLoading, setIsLoading] = useState(false);
 
   const { record, account_id, doc_id, filename } = props;
 
-  const downloadDoc = rec => {
+  const downloadDoc = () => {
     setIsLoading(true);
     zbrtsDailyFeeDoc({
       account_id,
@@ -32,7 +32,7 @@ const DownloadDoc = props => {
       shape="circle"
       icon={<DownloadOutlined />}
       loading={isLoading}
-      onClick={() => downloadDoc(record)}
+      onClick={() => downloadDoc()}
     />
   );
 };

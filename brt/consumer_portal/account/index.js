@@ -2,11 +2,10 @@ import React, { useEffect } from 'react';
 import { useIntl, connect } from 'umi';
 import Masonry from 'react-masonry-css';
 import { PageHeaderWrapper } from '@ant-design/pro-layout';
-import { zbrtContainers } from '@/pages/brt-portal/services/zbrt';
+import { masonryBreakpointCols } from 'onnet-portal/core/utils/props';
 import AccountDetails from './AccountDetails';
 import AccountContracts from './AccountContracts';
 import AccountContacts from './AccountContacts';
-import { masonryBreakpointCols } from 'onnet-portal/core/utils/props';
 
 const BRTPortal = props => {
   const { dispatch, kz_account, brt_account } = props;

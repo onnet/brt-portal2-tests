@@ -5,8 +5,8 @@ import funReactJson from 'onnet-portal/core/components/info_details';
 import { InfoCircleOutlined } from '@ant-design/icons';
 import { Table, Button, Card } from 'antd';
 
-import styles from './style.less';
 import { cardProps } from 'onnet-portal/core/utils/props';
+import styles from './style.less';
 
 const AccountDetails = props => {
   const { dispatch, kz_account, brt_child_account } = props;
