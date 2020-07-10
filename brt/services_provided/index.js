@@ -187,6 +187,7 @@ const ServicesProvided = (props) => {
         columns={cols}
         dataSource={record.fees}
         pagination={false}
+        rowKey="nomenclature_key"
         footer={() => <p />}
         bordered
         style={{ margin: '2em' }}
