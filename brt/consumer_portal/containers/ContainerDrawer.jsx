@@ -6,9 +6,9 @@ import { useIntl, connect } from 'umi';
 import { Drawer, Timeline, Collapse, Card, Table } from 'antd';
 import { gregorianToDate } from 'onnet-portal/core/utils/subroutine';
 import styles from 'onnet-portal/core/style.less';
-import ContainerActionDrawer from './ContainerActionDrawer';
 import { zbrtLedgersByCnt } from '@/pages/brt-portal/services/zbrt';
 import { cardProps } from 'onnet-portal/core/utils/props';
+import ContainerActionDrawer from './ContainerActionDrawer';
 
 const { Panel } = Collapse;
 
@@ -166,7 +166,7 @@ const ContainerDrawer = props => {
               columns={columns}
               pagination={false}
               rowKey={record => record.source.id}
-              showHeader={true}
+              showHeader
               size="small"
             />
           }

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import ReactJson from 'react-json-view';
+import * as _ from 'lodash';
 import { useMediaQuery } from 'react-responsive';
 import { useIntl, connect } from 'umi';
 import { Drawer } from 'antd';
@@ -12,7 +13,6 @@ const ContainerActionDrawer = props => {
   const {
     settings,
     kz_account,
-    brt_account,
     selectedAction,
     onActionDrawerClose,
     isActionDrawerVisible,
@@ -64,8 +64,7 @@ const ContainerActionDrawer = props => {
   );
 };
 
-export default connect(({ settings, kz_account, brt_account }) => ({
+export default connect(({ settings, kz_account }) => ({
   settings,
   kz_account,
-  brt_account,
 }))(ContainerActionDrawer);

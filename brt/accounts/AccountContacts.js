@@ -3,10 +3,9 @@ import * as _ from 'lodash';
 import { useIntl, connect } from 'umi';
 import { findPhoneNumbersInText } from 'libphonenumber-js';
 import { Table, Card, Tag } from 'antd';
-
-import styles from './style.less';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import { zbrtContacts } from '@/pages/brt-portal/services/zbrt';
+import styles from './style.less';
 
 const AccountContacts = props => {
   const [dataSource, setDataSource] = useState([]);

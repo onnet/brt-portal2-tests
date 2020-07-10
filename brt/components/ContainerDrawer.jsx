@@ -169,7 +169,7 @@ const ContainerDrawer = props => {
               dataSource={cntLedgers}
               columns={columns}
               pagination={false}
-              showHeader={true}
+              showHeader
               size="small"
             />
           }

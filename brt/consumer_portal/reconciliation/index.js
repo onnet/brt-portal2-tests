@@ -23,7 +23,7 @@ const BRTContainers = props => {
   const [selectedContainer, setSelectedContainer] = useState(false);
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
 
-  const { dispatch, kz_account, brt_account } = props;
+  const { kz_account, brt_account } = props;
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
   const { formatMessage } = useIntl();

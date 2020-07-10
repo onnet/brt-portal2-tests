@@ -1,17 +1,17 @@
 import React, { useState, useEffect } from 'react';
 import ReactJson from 'react-json-view';
 import Moment from 'react-moment';
+import * as _ from 'lodash';
 import { useMediaQuery } from 'react-responsive';
-import { useIntl, connect } from 'umi';
+import { connect } from 'umi';
 import { Drawer } from 'antd';
-import { isugdpInvoice } from '../services/brt';
 import { reactJsonProps } from 'onnet-portal/core/utils/props';
+import { isugdpInvoice } from '../services/brt';
 
 const InvoiceDrawer = props => {
   const [data, setData] = useState(false);
 
   const {
-    settings,
     kz_account,
     selectedInvoice,
     onDrawerClose,
@@ -19,7 +19,6 @@ const InvoiceDrawer = props => {
   } = props;
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
-  const { formatMessage } = useIntl();
 
   useEffect(() => {
     if (kz_account.data && selectedInvoice) {
@@ -54,7 +53,6 @@ const InvoiceDrawer = props => {
   );
 };
 
-export default connect(({ settings, kz_account, }) => ({
-  settings,
+export default connect(({ kz_account, }) => ({
   kz_account,
 }))(InvoiceDrawer);

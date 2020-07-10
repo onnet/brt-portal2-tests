@@ -3,15 +3,14 @@ import * as _ from 'lodash';
 import { useIntl, connect } from 'umi';
 import { findPhoneNumbersInText } from 'libphonenumber-js';
 import { Table, Card, Tag } from 'antd';
-
-import styles from './style.less';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import { zbrtContacts } from '@/pages/brt-portal/services/zbrt';
+import styles from './style.less';
 
 const AccountContacts = props => {
   const [dataSource, setDataSource] = useState([]);
 
-  const { settings, kz_account, brt_account } = props;
+  const { settings, kz_account } = props;
   const { formatMessage } = useIntl();
 
   useEffect(() => {
@@ -113,9 +112,8 @@ const AccountContacts = props => {
   );
 };
 
-export default connect(({ settings, kz_login, kz_account, brt_account }) => ({
+export default connect(({ settings, kz_login, kz_account }) => ({
   settings,
   kz_login,
   kz_account,
-  brt_account,
 }))(AccountContacts);

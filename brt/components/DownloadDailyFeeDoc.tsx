@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import { zbrtsDailyFeeDoc } from '../../services/zbrt';
 import download from 'downloadjs';
 import { Button } from 'antd';
 import { DownloadOutlined } from '@ant-design/icons';
+import { zbrtsDailyFeeDoc } from '../../services/zbrt';
 
 const DownloadDoc = props => {
   const [isLoading, setIsLoading] = useState(false);
