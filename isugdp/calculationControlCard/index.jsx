@@ -12,8 +12,7 @@ import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
 import ControlCardDrawer from './ControlCardDrawer';
 import { isugdpCalculationControlCardList } from '../services/brt';
 
-const CalculationControlCardList = props => {
-
+const CalculationControlCardList = (props) => {
   const { kz_account } = props;
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
   const [dataSource, setDataSource] = useState([]);
@@ -25,13 +24,11 @@ const CalculationControlCardList = props => {
   useEffect(() => {
     if (kz_account.data) {
       setDataSourceLoading(true);
-      isugdpCalculationControlCardList({ account_id: kz_account.data.id, }).then(
-        respCCCL => {
-          setDataOrig(_.get(respCCCL, 'data', []));
-          setDataSource(_.get(respCCCL, 'data', []));
-          setDataSourceLoading(false);
-        },
-      );
+      isugdpCalculationControlCardList({ account_id: kz_account.data.id }).then((respCCCL) => {
+        setDataOrig(_.get(respCCCL, 'data', []));
+        setDataSource(_.get(respCCCL, 'data', []));
+        setDataSourceLoading(false);
+      });
     }
   }, [kz_account]);
 
@@ -46,10 +43,17 @@ const CalculationControlCardList = props => {
       }),
       dataIndex: 'etranRequestDate',
       key: 'etranRequestDate',
-      render: (text, record) =>
-	<Button type="link" onClick={() => {setSelectedCard(record); setIsDrawerVisible(true);}}>
-	  <Moment format="YYYY-MM-DD HH:mm:ss">{text}</Moment>
-	</Button>,
+      render: (text, record) => (
+        <Button
+          type="link"
+          onClick={() => {
+            setSelectedCard(record);
+            setIsDrawerVisible(true);
+          }}
+        >
+          <Moment format="YYYY-MM-DD HH:mm:ss">{text}</Moment>
+        </Button>
+      ),
       width: '13em',
     },
     {
@@ -73,10 +77,10 @@ const CalculationControlCardList = props => {
     },
   ];
 
-  const onSearchChange = value => {
+  const onSearchChange = (value) => {
     console.log('Value: ', value);
     if (value.length > 1) {
-      const searchRes = _.filter(dataOrig, o =>
+      const searchRes = _.filter(dataOrig, (o) =>
         _.includes(_.toString(Object.values(o)).toLowerCase(), value.toLowerCase()),
       );
       setDataSource(searchRes);
@@ -85,7 +89,7 @@ const CalculationControlCardList = props => {
     }
   };
 
-  const handlePagination = e => {
+  const handlePagination = (e) => {
     if (e) {
       setIsPaginated({ position: 'bottom' });
     } else {
@@ -99,62 +103,61 @@ const CalculationControlCardList = props => {
   };
 
   return (
-
     <PageHeaderWrapper
-      title={
-          formatMessage({ id: 'core.calculation-control', defaultMessage: 'Calculation control' })
-      }
+      title={formatMessage({
+        id: 'core.calculation-control',
+        defaultMessage: 'Calculation control',
+      })}
       key="pagewrapper88"
-      extra={[
-      ]}
+      extra={[]}
     >
       <Fragment>
-          <Card hoverable className={styles.card} {...cardProps}>
-            <Card.Meta
-              title={
-                <Fragment>
-                  <HeaderSearch
-                    className={`${gh_styles.action} ${gh_styles.search}`}
-                    style={{ display: 'inline-flex' }}
-                    onSearch={value => {
-                      console.log('input', value);
-                    }}
-                    onChange={onSearchChange}
-                  />
-                  <p style={{ float: 'right', display: 'inline-flex' }}>
-                    {!isSmallDevice
-                      ? `${formatMessage({
-                          id: 'core.pagination',
-                          defaultMessage: 'pagination',
-                        })}: `
-                      : null}
-
-                    <Switch
-                      style={{ marginLeft: '1em', marginTop: '0.4em' }}
-                      checked={!!isPaginated}
-                      onChange={handlePagination}
-                      size="small"
-                    />
-                  </p>
-                </Fragment>
-              }
-              description={
-                <Table
-                  dataSource={dataSource}
-                  rowKey="id"
-                  columns={columns}
-                  pagination={isPaginated}
-                  loading={dataSourceLoading}
-                  size="small"
+        <Card hoverable className={styles.card} {...cardProps}>
+          <Card.Meta
+            title={
+              <Fragment>
+                <HeaderSearch
+                  className={`${gh_styles.action} ${gh_styles.search}`}
+                  style={{ display: 'inline-flex' }}
+                  onSearch={(value) => {
+                    console.log('input', value);
+                  }}
+                  onChange={onSearchChange}
                 />
-              }
-            />
-          </Card>
-          <ControlCardDrawer
-            selectedCard={selectedCard}
-            onDrawerClose={onDrawerClose}
-            isDrawerVisible={isDrawerVisible}
+                <p style={{ float: 'right', display: 'inline-flex' }}>
+                  {!isSmallDevice
+                    ? `${formatMessage({
+                        id: 'core.pagination',
+                        defaultMessage: 'pagination',
+                      })}: `
+                    : null}
+
+                  <Switch
+                    style={{ marginLeft: '1em', marginTop: '0.4em' }}
+                    checked={!!isPaginated}
+                    onChange={handlePagination}
+                    size="small"
+                  />
+                </p>
+              </Fragment>
+            }
+            description={
+              <Table
+                dataSource={dataSource}
+                rowKey="id"
+                columns={columns}
+                pagination={isPaginated}
+                loading={dataSourceLoading}
+                size="small"
+              />
+            }
           />
+        </Card>
+        <ControlCardDrawer
+          selectedCard={selectedCard}
+          onDrawerClose={onDrawerClose}
+          isDrawerVisible={isDrawerVisible}
+        />
       </Fragment>
     </PageHeaderWrapper>
   );

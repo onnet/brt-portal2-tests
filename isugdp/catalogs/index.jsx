@@ -15,7 +15,7 @@ import CatalogDrawer from './CatalogDrawer';
 
 const { Option } = Select;
 
-const ISUGDPCatalog = props => {
+const ISUGDPCatalog = (props) => {
   const { settings, kz_account } = props;
   const { formatMessage } = useIntl();
 
@@ -29,7 +29,7 @@ const ISUGDPCatalog = props => {
 
   useEffect(() => {
     if (kz_account.data) {
-      isugdpNsiMeta({ account_id: kz_account.data.id }).then(respMeta => {
+      isugdpNsiMeta({ account_id: kz_account.data.id }).then((respMeta) => {
         console.log('respMeta');
         console.log(respMeta);
         if (respMeta) {
@@ -43,7 +43,7 @@ const ISUGDPCatalog = props => {
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
 
-  const loadCatalog = catalogId => {
+  const loadCatalog = (catalogId) => {
     setDataSourceLoading(true);
     const reqPayload = kz_account.data
       ? {
@@ -57,7 +57,7 @@ const ISUGDPCatalog = props => {
           },
         }
       : {};
-    isugdpNsi(reqPayload).then(respCurCalls => {
+    isugdpNsi(reqPayload).then((respCurCalls) => {
       if (respCurCalls.data) {
         console.log('respCurCalls.data.data');
         console.log(respCurCalls.data.data);
@@ -90,12 +90,10 @@ const ISUGDPCatalog = props => {
       dataIndex: 'expirationDate',
       key: 'expirationDate',
       align: 'center',
-      render: text => (
+      render: (text) => (
         <Moment
           format="LL"
-          style={moment().isBefore(text) ?
-		  { color: settings.primaryColor } :
-		  { color: 'yellow' }}
+          style={moment().isBefore(text) ? { color: settings.primaryColor } : { color: 'yellow' }}
         >
           {text}
         </Moment>
@@ -103,9 +101,9 @@ const ISUGDPCatalog = props => {
     },
   ];
 
-  const onSearchChange = value => {
+  const onSearchChange = (value) => {
     if (value.length > 1) {
-      const searchRes = _.filter(dataOrig, o =>
+      const searchRes = _.filter(dataOrig, (o) =>
         _.includes(_.toString(Object.values(o)).toLowerCase(), value.toLowerCase()),
       );
       setDataSource(searchRes);
@@ -114,7 +112,7 @@ const ISUGDPCatalog = props => {
     }
   };
 
-  const handlePagination = e => {
+  const handlePagination = (e) => {
     if (e) {
       setIsPaginated({ position: 'bottom' });
     } else {
@@ -137,12 +135,12 @@ const ISUGDPCatalog = props => {
           style={{ width: '35em' }}
           placeholder="Select catalog"
           optionFilterProp="children"
-          onChange={event => {
+          onChange={(event) => {
             console.log(`onCahnge ${event}`);
             loadCatalog(event);
           }}
         >
-          {catalogs.map(catalog => (
+          {catalogs.map((catalog) => (
             <Option key={catalog.id} value={catalog.id}>
               {catalog.id}. {catalog.description}
             </Option>
@@ -150,72 +148,71 @@ const ISUGDPCatalog = props => {
         </Select>,
       ]}
     >
-          <Card hoverable className={styles.card} {...cardProps}>
-            <Card.Meta
-              title={
-                <Fragment>
-                  <HeaderSearch
-                    className={`${gh_styles.action} ${gh_styles.search}`}
-                    style={{ marginLeft: '0.5em', display: 'inline-flex' }}
-                    onSearch={value => {
-                      console.log('input', value);
-                    }}
-                    onChange={onSearchChange}
-                  />
-                  <p style={{ float: 'right', display: 'inline-flex' }}>
-                    {!isSmallDevice
-                      ? `${formatMessage({
-                          id: 'core.pagination',
-                          defaultMessage: 'pagination',
-                        })}: `
-                      : null}
-                    <Switch
-                      style={{ marginLeft: '1em', marginTop: '0.4em' }}
-                      checked={!!isPaginated}
-                      onChange={handlePagination}
-                      size="small"
-                    />
-                  </p>
-                </Fragment>
-              }
-              description={
-
-      <Table
-        dataSource={dataSource}
-        rowKey="id"
-        columns={columns}
-        pagination={isPaginated}
-        bordered
-        loading={dataSourceLoading}
-        onRow={(record) => {
-            return {
-                    onClick: () => {
-                      const result = dataSource.find(({ id }) => id === record.id);
-                      setSelectedCatalog(result);
-                      setIsDrawerVisible(true);
-                    },
-            };
-        }}
-        rowClassName={() => styles.cursorpointer}
-        //   onChange={}
-        //      onChange={(pagination, filter, sorter, { currentDataSource }) => {
-        //        this.setState({
-        //          currentTableLength: currentDataSource.length,
-        //          currentFilter: filter,
-        //        });
-        //      }
-        //      }
-        style={{ backgroundColor: 'white' }}
-      />
-              }
+      <Card hoverable className={styles.card} {...cardProps}>
+        <Card.Meta
+          title={
+            <Fragment>
+              <HeaderSearch
+                className={`${gh_styles.action} ${gh_styles.search}`}
+                style={{ marginLeft: '0.5em', display: 'inline-flex' }}
+                onSearch={(value) => {
+                  console.log('input', value);
+                }}
+                onChange={onSearchChange}
+              />
+              <p style={{ float: 'right', display: 'inline-flex' }}>
+                {!isSmallDevice
+                  ? `${formatMessage({
+                      id: 'core.pagination',
+                      defaultMessage: 'pagination',
+                    })}: `
+                  : null}
+                <Switch
+                  style={{ marginLeft: '1em', marginTop: '0.4em' }}
+                  checked={!!isPaginated}
+                  onChange={handlePagination}
+                  size="small"
+                />
+              </p>
+            </Fragment>
+          }
+          description={
+            <Table
+              dataSource={dataSource}
+              rowKey="id"
+              columns={columns}
+              pagination={isPaginated}
+              bordered
+              loading={dataSourceLoading}
+              onRow={(record) => {
+                return {
+                  onClick: () => {
+                    const result = dataSource.find(({ id }) => id === record.id);
+                    setSelectedCatalog(result);
+                    setIsDrawerVisible(true);
+                  },
+                };
+              }}
+              rowClassName={() => styles.cursorpointer}
+              //   onChange={}
+              //      onChange={(pagination, filter, sorter, { currentDataSource }) => {
+              //        this.setState({
+              //          currentTableLength: currentDataSource.length,
+              //          currentFilter: filter,
+              //        });
+              //      }
+              //      }
+              style={{ backgroundColor: 'white' }}
             />
-          </Card>
-
-        <CatalogDrawer
-          selectedCatalog={selectedCatalog}
-          onDrawerClose={onDrawerClose}
-          isDrawerVisible={isDrawerVisible}
+          }
         />
+      </Card>
+
+      <CatalogDrawer
+        selectedCatalog={selectedCatalog}
+        onDrawerClose={onDrawerClose}
+        isDrawerVisible={isDrawerVisible}
+      />
     </PageHeaderWrapper>
   );
 };

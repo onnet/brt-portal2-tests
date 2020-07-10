@@ -1,5 +1,11 @@
 import request from 'onnet-portal/core/utils/request_kazoo';
-import { kzRequest, accountsUrl, timeRange, PDF_HEADERS, CSV_HEADERS } from 'onnet-portal/core/services/kazoo';
+import {
+  kzRequest,
+  accountsUrl,
+  timeRange,
+  PDF_HEADERS,
+  CSV_HEADERS,
+} from 'onnet-portal/core/services/kazoo';
 
 export function zbrtVariables(params: FormDataTyp): Promise<any> {
   return kzRequest(`${accountsUrl(params)}/zbrt_variables`, params);
@@ -25,7 +31,9 @@ export function bp1cDocument(params: FormDataTyp): Promise<any> {
 }
 
 export function bp1cAttachment(params) {
-  const url = `${accountsUrl(params)}/zbrt_bp1c/${params.doc_id}?accept=pdf&filename=${params.filename }`;
+  const url = `${accountsUrl(params)}/zbrt_bp1c/${params.doc_id}?accept=pdf&filename=${
+    params.filename
+  }`;
   return request(url, {
     method: 'GET',
     headers: PDF_HEADERS(),
@@ -55,13 +63,20 @@ export function zbrtContacts(params: FormDataTyp): Promise<any> {
 
 export function zbrtContainers(params: FormDataTyp): Promise<any> {
   if (params.cnt_lookup_key) {
-    return kzRequest(`${accountsUrl(params)}/zbrt_containers/${params.cnt_lookup_key}${timeRange(params)}&page_size=100000`, params);
+    return kzRequest(
+      `${accountsUrl(params)}/zbrt_containers/${params.cnt_lookup_key}${timeRange(
+        params,
+      )}&page_size=100000`,
+      params,
+    );
   }
   return kzRequest(`${accountsUrl(params)}/zbrt_containers`, params);
 }
 
 export function zbrtContainersPdf(params) {
-  const url = `${accountsUrl(params)}/zbrt_containers/${params.cnt_lookup_key}${timeRange(params)}&accept=pdf&filename=${params.filename }&page_size=100000`;
+  const url = `${accountsUrl(params)}/zbrt_containers/${params.cnt_lookup_key}${timeRange(
+    params,
+  )}&accept=pdf&filename=${params.filename}&page_size=100000`;
   return request(url, {
     method: 'GET',
     headers: PDF_HEADERS(),
@@ -70,7 +85,9 @@ export function zbrtContainersPdf(params) {
 }
 
 export function zbrtContainersCsv(params) {
-  const url = `${accountsUrl(params)}/zbrt_containers/${params.cnt_lookup_key}${timeRange(params)}&accept=csv&filename=${params.filename }&page_size=100000`;
+  const url = `${accountsUrl(params)}/zbrt_containers/${params.cnt_lookup_key}${timeRange(
+    params,
+  )}&accept=csv&filename=${params.filename}&page_size=100000`;
   return request(url, {
     method: 'GET',
     headers: CSV_HEADERS(),
@@ -93,11 +110,12 @@ export function zbrtsDailyFee(params: FormDataTyp): Promise<any> {
 }
 
 export function zbrtsDailyFeeDoc(params) {
-  const url = `${accountsUrl(params)}/zbrts/daily_fee/${params.doc_id}?accept=pdf&filename=${params.filename}`;
+  const url = `${accountsUrl(params)}/zbrts/daily_fee/${params.doc_id}?accept=pdf&filename=${
+    params.filename
+  }`;
   return request(url, {
     method: 'GET',
     headers: PDF_HEADERS(),
     responseType: 'blob',
   });
 }
-

@@ -12,14 +12,14 @@ import BRTChildSearch from '../components/BRTChildSearch';
 import BRTChildrenTable from '../components/BRTChildrenTable';
 import BRTMaskDropDown from '../components/BRTMaskDropDown';
 
-const BRTPortal = props => {
+const BRTPortal = (props) => {
   const { dispatch, kz_account, brt_child_account } = props;
   const { formatMessage } = useIntl();
 
   useEffect(() => {
     if (kz_account.data) {
       zbrtContainers({ account_id: kz_account.data?.id, method: 'GET' })
-        .then(resp => console.log('zbrtContainers: ', resp))
+        .then((resp) => console.log('zbrtContainers: ', resp))
         .catch(() => console.log('Oops errors!'));
 
       dispatch({

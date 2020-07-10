@@ -7,7 +7,7 @@ import { Drawer } from 'antd';
 import { zbrts } from '@/pages/brt-portal/services/zbrt';
 import { reactJsonProps } from 'onnet-portal/core/utils/props';
 
-const ContainerActionDrawer = props => {
+const ContainerActionDrawer = (props) => {
   const [actionData, setActionData] = useState({});
 
   const {
@@ -32,7 +32,7 @@ const ContainerActionDrawer = props => {
       doc_id: selectedAction.event_doc_id,
       method: 'GET',
     })
-      .then(resp => {
+      .then((resp) => {
         console.log('zbrts resp: ', resp);
         setActionData(resp.data);
       })

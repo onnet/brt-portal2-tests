@@ -4,7 +4,7 @@ import { DownOutlined, UserOutlined } from '@ant-design/icons';
 import { Menu, Dropdown, Button, message } from 'antd';
 import { useIntl, connect, history } from 'umi';
 
-const BRTMaskDropDown = props => {
+const BRTMaskDropDown = (props) => {
   const { dispatch, brt_child_account, child_account, child_brief_users } = props;
   const { formatMessage } = useIntl();
 
@@ -21,7 +21,7 @@ const BRTMaskDropDown = props => {
             },
           ]
             .concat(child_brief_users.data)
-            .map(u => (
+            .map((u) => (
               <Menu.Item
                 key={u.id}
                 account_id={child_account.data.id}

@@ -7,7 +7,7 @@ import { Table, Button, Card } from 'antd';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from './style.less';
 
-const AccountDetails = props => {
+const AccountDetails = (props) => {
   const { brt_account } = props;
   const { formatMessage } = useIntl();
 
@@ -53,12 +53,7 @@ const AccountDetails = props => {
   ];
 
   return (
-    <Card 
-      key="accountdetailscard"
-      hoverable 
-      className={styles.card} 
-      {...cardProps}
-    >
+    <Card key="accountdetailscard" hoverable className={styles.card} {...cardProps}>
       <Card.Meta
         key="accountdetailscardmeta"
         title={
@@ -67,10 +62,7 @@ const AccountDetails = props => {
               id: 'reseller_portal.account_details',
               defaultMessage: 'Account details',
             })}
-            <Button
-              type="link"
-              onClick={() => funReactJson(_.omit(brt_account, 'auth_token'))}
-            >
+            <Button type="link" onClick={() => funReactJson(_.omit(brt_account, 'auth_token'))}>
               <InfoCircleOutlined />
             </Button>
           </Fragment>

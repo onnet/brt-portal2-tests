@@ -17,7 +17,7 @@ import BRTChildrenTable from '../components/BRTChildrenTable';
 import DownloadCntListPDF from '../components/DownloadCntListPDF';
 import DownloadCntListCSV from '../components/DownloadCntListCSV';
 
-const BRTContainers = props => {
+const BRTContainers = (props) => {
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
   const [dataSource, setDataSource] = useState([]);
   const [dataCnts, setDataCnts] = useState([]);
@@ -52,10 +52,10 @@ const BRTContainers = props => {
     setDataSource([]);
     zbrtContainers({
       account_id: child_account.data.id,
-      cnt_lookup_key: "at_terminal",
+      cnt_lookup_key: 'at_terminal',
       method: 'GET',
     })
-      .then(resp => {
+      .then((resp) => {
         console.log('zbrtContainers resp: ', resp);
         setDataCnts(resp.data);
         setDataCntsQty(resp.page_size);
@@ -65,9 +65,9 @@ const BRTContainers = props => {
       .catch(() => console.log('Oops errors!'));
   }
 
-  const onSearchChange = value => {
+  const onSearchChange = (value) => {
     if (value.length > 1) {
-      const searchRes = _.filter(dataCnts, o =>
+      const searchRes = _.filter(dataCnts, (o) =>
         _.includes(_.toString(Object.values(o.container)).toLowerCase(), value.toLowerCase()),
       );
       setDataSource(searchRes);
@@ -76,7 +76,7 @@ const BRTContainers = props => {
     }
   };
 
-  const handlePagination = e => {
+  const handlePagination = (e) => {
     if (e) {
       setIsPaginated({ position: 'bottom' });
     } else {
@@ -95,8 +95,8 @@ const BRTContainers = props => {
   };
 
   const myOnChange = (pagination, filters, sorter, currentDataSource) => {
-	  console.log('pagination :', pagination);
-	  console.log('currentDataSource :', currentDataSource);
+    console.log('pagination :', pagination);
+    console.log('currentDataSource :', currentDataSource);
   };
 
   if (!brt_child_account) return null;
@@ -109,18 +109,18 @@ const BRTContainers = props => {
           : formatMessage({ id: 'menu.billing.accounts', defaultMessage: 'Accounts' })
       }
       subTitle={
-        brt_child_account.data
-          ? <>{formatMessage({
-                        id: 'brt.Containers_at_terminal',
-                        defaultMessage: "Containers at terminal",
-              })}
-              {' '}
-              ({dataCntsQty})
-            </>
-          : null
+        brt_child_account.data ? (
+          <>
+            {formatMessage({
+              id: 'brt.Containers_at_terminal',
+              defaultMessage: 'Containers at terminal',
+            })}{' '}
+            ({dataCntsQty})
+          </>
+        ) : null
       }
       key="pagewrapper"
-      extra={[<BRTChildFlush key="extraFlush" />,]}
+      extra={[<BRTChildFlush key="extraFlush" />]}
     >
       {brt_child_account.data ? (
         <Fragment>
@@ -130,20 +130,20 @@ const BRTContainers = props => {
                 <Fragment>
                   <DownloadCntListCSV
                     style={{ cursor: 'pointer' }}
-	            account_id={child_account?.data?.id}
+                    account_id={child_account?.data?.id}
                     cnt_lookup_key="at_terminal"
-                    filename="at_terminal.csv" 
-		  />
+                    filename="at_terminal.csv"
+                  />
                   <DownloadCntListPDF
                     style={{ cursor: 'pointer' }}
-	            account_id={child_account?.data?.id}
+                    account_id={child_account?.data?.id}
                     cnt_lookup_key="at_terminal"
-                    filename="at_terminal.pdf" 
-		  />
+                    filename="at_terminal.pdf"
+                  />
                   <HeaderSearch
                     className={`${gh_styles.action} ${gh_styles.search}`}
                     style={{ marginLeft: '0.5em', display: 'inline-flex' }}
-                    onSearch={value => {
+                    onSearch={(value) => {
                       console.log('input', value);
                     }}
                     onChange={onSearchChange}
@@ -171,9 +171,9 @@ const BRTContainers = props => {
                   loading={dataSourceLoading}
                   size="small"
                   columns={columns(onDrawerOpen, formatMessage)}
-		  bordered
-		  onChange={myOnChange} 
-                  rowKey={record => record.id}
+                  bordered
+                  onChange={myOnChange}
+                  rowKey={(record) => record.id}
                 />
               }
             />

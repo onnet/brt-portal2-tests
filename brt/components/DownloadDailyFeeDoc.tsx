@@ -4,7 +4,7 @@ import { Button } from 'antd';
 import { DownloadOutlined } from '@ant-design/icons';
 import { zbrtsDailyFeeDoc } from '../../services/zbrt';
 
-const DownloadDoc = props => {
+const DownloadDoc = (props) => {
   const [isLoading, setIsLoading] = useState(false);
 
   const { account_id, doc_id, filename } = props;
@@ -16,11 +16,11 @@ const DownloadDoc = props => {
       doc_id,
       filename,
     })
-      .then(response => {
+      .then((response) => {
         download(response, filename, 'application/pdf');
         setIsLoading(false);
       })
-      .catch(error => {
+      .catch((error) => {
         console.log(error);
         setIsLoading(false);
       });

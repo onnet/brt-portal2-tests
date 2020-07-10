@@ -4,7 +4,7 @@ import { Table } from 'antd';
 import { PageHeaderWrapper } from '@ant-design/pro-layout';
 import { listOrders } from './services/deltrans';
 
-const DtsOrdersList = props => {
+const DtsOrdersList = (props) => {
   const [dataSource, setDataSource] = useState([]);
   const [dataSourceLoading, setDataSourceLoading] = useState(true);
 
@@ -13,7 +13,7 @@ const DtsOrdersList = props => {
 
   useEffect(() => {
     if (kz_account.data) {
-      listOrders({ account_id: kz_account.data.id }).then(resp => {
+      listOrders({ account_id: kz_account.data.id }).then((resp) => {
         console.log('Deltrans orders list resp', resp);
         if (resp) {
           if (resp.data) {

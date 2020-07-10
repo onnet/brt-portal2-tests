@@ -5,15 +5,10 @@ import { connect } from 'umi';
 import { Drawer } from 'antd';
 import { reactJsonProps } from 'onnet-portal/core/utils/props';
 
-const CatalogDrawer = props => {
+const CatalogDrawer = (props) => {
   const [data, setData] = useState({});
 
-  const {
-    kz_account,
-    selectedCatalog,
-    onDrawerClose,
-    isDrawerVisible,
-  } = props;
+  const { kz_account, selectedCatalog, onDrawerClose, isDrawerVisible } = props;
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
 
@@ -27,9 +22,7 @@ const CatalogDrawer = props => {
     <Drawer
       title={
         selectedCatalog ? (
-            <b style={{ color: '#2a2f49' }}>
-		{selectedCatalog.etranRequestDate}
-            </b>
+          <b style={{ color: '#2a2f49' }}>{selectedCatalog.etranRequestDate}</b>
         ) : null
       }
       width={isSmallDevice ? '100%' : '50%'}
@@ -42,6 +35,6 @@ const CatalogDrawer = props => {
   );
 };
 
-export default connect(({ kz_account, }) => ({
+export default connect(({ kz_account }) => ({
   kz_account,
 }))(CatalogDrawer);

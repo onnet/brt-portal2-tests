@@ -8,7 +8,7 @@ import moment from 'moment';
 import info_details_fun from 'onnet-portal/core/components/info_details';
 import { isugdpDeliveryRemoveStatementList } from '../services/brt';
 
-const DeliveryRemoveStatement = props => {
+const DeliveryRemoveStatement = (props) => {
   const { settings, kz_account } = props;
   const { formatMessage } = useIntl();
 
@@ -18,7 +18,7 @@ const DeliveryRemoveStatement = props => {
   useEffect(() => {
     if (kz_account.data) {
       isugdpDeliveryRemoveStatementList({ account_id: kz_account.data.id, data: [] }).then(
-        respDRSL => {
+        (respDRSL) => {
           console.log('respDRSL');
           console.log(respDRSL);
           if (respDRSL) {
@@ -68,7 +68,7 @@ const DeliveryRemoveStatement = props => {
       dataIndex: 'finishDate',
       key: 'finishDate',
       align: 'center',
-      render: text => (
+      render: (text) => (
         <Moment
           format="LL"
           style={moment().isBefore(text) ? { color: settings.primaryColor } : { color: 'yellow' }}

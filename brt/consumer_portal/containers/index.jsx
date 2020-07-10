@@ -15,7 +15,7 @@ import { columns } from '../../containers/columns_at_terminal';
 import DownloadCntListPDF from '../../components/DownloadCntListPDF';
 import DownloadCntListCSV from '../../components/DownloadCntListCSV';
 
-const BRTContainers = props => {
+const BRTContainers = (props) => {
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
   const [dataSource, setDataSource] = useState([]);
   const [dataCnts, setDataCnts] = useState([]);
@@ -30,7 +30,7 @@ const BRTContainers = props => {
   const { formatMessage } = useIntl();
 
   useEffect(() => {
-      if (kz_account.data && brt_account.data) setContainersState();
+    if (kz_account.data && brt_account.data) setContainersState();
   }, [kz_account, brt_account]);
 
   function setContainersState() {
@@ -40,10 +40,10 @@ const BRTContainers = props => {
     setDataSource([]);
     zbrtContainers({
       account_id: kz_account.data.id,
-      cnt_lookup_key: "at_terminal",
+      cnt_lookup_key: 'at_terminal',
       method: 'GET',
     })
-      .then(resp => {
+      .then((resp) => {
         console.log('zbrtContainers resp: ', resp);
         setDataCnts(resp.data);
         setDataCntsQty(resp.page_size);
@@ -53,9 +53,9 @@ const BRTContainers = props => {
       .catch(() => console.log('Oops errors!'));
   }
 
-  const onSearchChange = value => {
+  const onSearchChange = (value) => {
     if (value.length > 1) {
-      const searchRes = _.filter(dataCnts, o =>
+      const searchRes = _.filter(dataCnts, (o) =>
         _.includes(_.toString(Object.values(o.container)).toLowerCase(), value.toLowerCase()),
       );
       setDataSource(searchRes);
@@ -64,7 +64,7 @@ const BRTContainers = props => {
     }
   };
 
-  const handlePagination = e => {
+  const handlePagination = (e) => {
     if (e) {
       setIsPaginated({ position: 'bottom' });
     } else {
@@ -92,15 +92,15 @@ const BRTContainers = props => {
           : formatMessage({ id: 'menu.billing.accounts', defaultMessage: 'Accounts' })
       }
       subTitle={
-        brt_account.data
-          ? <>{formatMessage({
-                        id: 'brt.Containers_at_terminal',
-                        defaultMessage: "Containers at terminal",
-              })}
-              {' '}
-              ({dataCntsQty})
-            </>
-          : null
+        brt_account.data ? (
+          <>
+            {formatMessage({
+              id: 'brt.Containers_at_terminal',
+              defaultMessage: 'Containers at terminal',
+            })}{' '}
+            ({dataCntsQty})
+          </>
+        ) : null
       }
       key="pagewrapper"
     >
@@ -125,7 +125,7 @@ const BRTContainers = props => {
                   <HeaderSearch
                     className={`${gh_styles.action} ${gh_styles.search}`}
                     style={{ marginLeft: '0.5em', display: 'inline-flex' }}
-                    onSearch={value => {
+                    onSearch={(value) => {
                       console.log('input', value);
                     }}
                     onChange={onSearchChange}
@@ -152,9 +152,9 @@ const BRTContainers = props => {
                   columns={columns(onDrawerOpen, formatMessage)}
                   pagination={isPaginated}
                   loading={dataSourceLoading}
-		  bordered
+                  bordered
                   size="small"
-                  rowKey={record => record.id}
+                  rowKey={(record) => record.id}
                 />
               }
             />
@@ -165,16 +165,13 @@ const BRTContainers = props => {
             isCntDrawerVisible={isCntDrawerVisible}
           />
         </Fragment>
-      ) : null
-      }
+      ) : null}
     </PageHeaderWrapper>
   );
 };
 
-export default connect(
-  ({ kz_login, kz_account, brt_account }) => ({
-    kz_login,
-    kz_account,
-    brt_account,
-  }),
-)(BRTContainers);
+export default connect(({ kz_login, kz_account, brt_account }) => ({
+  kz_login,
+  kz_account,
+  brt_account,
+}))(BRTContainers);

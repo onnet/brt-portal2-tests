@@ -12,7 +12,7 @@ import styles from 'onnet-portal/core/style.less';
 import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
 import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
 
-const ServicesProvided = props => {
+const ServicesProvided = (props) => {
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
   const [dataSource, setDataSource] = useState([]);
   const [dataSales, setDataSales] = useState([]);
@@ -24,7 +24,7 @@ const ServicesProvided = props => {
   const { formatMessage } = useIntl();
 
   useEffect(() => {
-      if (kz_account.data && brt_account.data) setSalesState();
+    if (kz_account.data && brt_account.data) setSalesState();
   }, [kz_account, brt_account]);
 
   function setSalesState() {
@@ -35,7 +35,7 @@ const ServicesProvided = props => {
       account_id: kz_account.data.id,
       method: 'GET',
     })
-      .then(resp => {
+      .then((resp) => {
         console.log('bp1cServicesProvided resp: ', resp);
         setDataSales(resp.data);
         setDataSource(resp.data);
@@ -44,10 +44,10 @@ const ServicesProvided = props => {
       .catch(() => console.log('Oops bp1cServicesProvided errors!'));
   }
 
-  const onSearchChange = value => {
+  const onSearchChange = (value) => {
     console.log('Value: ', value);
     if (value.length > 1) {
-      const searchRes = _.filter(dataSales, o =>
+      const searchRes = _.filter(dataSales, (o) =>
         _.includes(_.toString(Object.values(o)).toLowerCase(), value.toLowerCase()),
       );
       setDataSource(searchRes);
@@ -56,7 +56,7 @@ const ServicesProvided = props => {
     }
   };
 
-  const handlePagination = e => {
+  const handlePagination = (e) => {
     if (e) {
       setIsPaginated({ position: 'bottom' });
     } else {
@@ -69,7 +69,7 @@ const ServicesProvided = props => {
       title: formatMessage({ id: 'core.Date', defaultMessage: 'Date' }),
       dataIndex: 'date',
       key: 'date',
-      render: text => <Moment format="YYYY-MM-DD">{text}</Moment>,
+      render: (text) => <Moment format="YYYY-MM-DD">{text}</Moment>,
     },
     {
       title: formatMessage({ id: 'core.Number', defaultMessage: 'Number' }),
@@ -85,7 +85,7 @@ const ServicesProvided = props => {
     },
   ];
 
-  const expandedRowRender = record => {
+  const expandedRowRender = (record) => {
     console.log('expandedRowTable record: ', record.services_description);
     const cols = [
       {
@@ -157,7 +157,7 @@ const ServicesProvided = props => {
                   <HeaderSearch
                     className={`${gh_styles.action} ${gh_styles.search}`}
                     style={{ marginLeft: '1em', display: 'inline-flex' }}
-                    onSearch={value => {
+                    onSearch={(value) => {
                       console.log('input', value);
                     }}
                     onChange={onSearchChange}
@@ -185,23 +185,20 @@ const ServicesProvided = props => {
                   pagination={isPaginated}
                   loading={dataSourceLoading}
                   size="small"
-                  rowKey={record => record.id}
+                  rowKey={(record) => record.id}
                   expandable={{ expandedRowRender }}
                 />
               }
             />
           </Card>
         </Fragment>
-      ) : null
-      }
+      ) : null}
     </PageHeaderWrapper>
   );
 };
 
-export default connect(
-  ({ kz_login, kz_account, brt_account }) => ({
-    kz_login,
-    kz_account,
-    brt_account,
-  }),
-)(ServicesProvided);
+export default connect(({ kz_login, kz_account, brt_account }) => ({
+  kz_login,
+  kz_account,
+  brt_account,
+}))(ServicesProvided);

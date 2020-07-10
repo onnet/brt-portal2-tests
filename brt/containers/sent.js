@@ -21,7 +21,7 @@ import DownloadCntListCSV from '../components/DownloadCntListCSV';
 
 const { RangePicker } = DatePicker;
 
-const BRTContainers = props => {
+const BRTContainers = (props) => {
   const { dispatch, kz_account, child_account, brt_child_account } = props;
   const { formatMessage } = useIntl();
 
@@ -58,12 +58,12 @@ const BRTContainers = props => {
     setDataSource([]);
     zbrtContainers({
       account_id: child_account.data.id,
-      cnt_lookup_key: "modb",
+      cnt_lookup_key: 'modb',
       created_to: dateToGregorian(createdTo.toDate()),
       created_from: dateToGregorian(createdFrom.toDate()),
       method: 'GET',
     })
-      .then(resp => {
+      .then((resp) => {
         console.log('zbrtContainers resp: ', resp);
         setDataCnts(resp.data);
         setDataCntsQty(resp.page_size);
@@ -73,12 +73,10 @@ const BRTContainers = props => {
       .catch(() => console.log('Oops errors!'));
   }
 
-  const onSearchChange = value => {
+  const onSearchChange = (value) => {
     if (value.length > 1) {
-      const searchRes = _.filter(dataCnts, o =>
-        _.includes(_.toString(Object.values(o.container)).toLowerCase(),
-		   value.toLowerCase()
-	          ),
+      const searchRes = _.filter(dataCnts, (o) =>
+        _.includes(_.toString(Object.values(o.container)).toLowerCase(), value.toLowerCase()),
       );
       setDataSource(searchRes);
     } else {
@@ -86,7 +84,7 @@ const BRTContainers = props => {
     }
   };
 
-  const handlePagination = e => {
+  const handlePagination = (e) => {
     if (e) {
       setIsPaginated({ position: 'bottom' });
     } else {
@@ -121,18 +119,18 @@ const BRTContainers = props => {
           : formatMessage({ id: 'menu.billing.accounts', defaultMessage: 'Accounts' })
       }
       subTitle={
-        brt_child_account.data
-          ? <>{formatMessage({
-                        id: 'brt.Sent_containers',
-                        defaultMessage: "Sent containers",
-              })}
-	      {' '}
-	      ({dataCntsQty})
-	    </>
-          : null
+        brt_child_account.data ? (
+          <>
+            {formatMessage({
+              id: 'brt.Sent_containers',
+              defaultMessage: 'Sent containers',
+            })}{' '}
+            ({dataCntsQty})
+          </>
+        ) : null
       }
       key="pagewrapper"
-      extra={[<BRTChildFlush key="extraFlush" />,]}
+      extra={[<BRTChildFlush key="extraFlush" />]}
     >
       {brt_child_account.data ? (
         <Fragment>
@@ -156,25 +154,26 @@ const BRTContainers = props => {
                     created_from={dateToGregorian(createdFrom.toDate())}
                     filename="sent.pdf"
                   />
-                  {!isSmallDevice
-                    ? <>
-			<span style={{ marginLeft: '0.5em', display: 'inline-flex' }}>
-			  {formatMessage({ id: 'core.DepartureDate', defaultMessage: 'Departure Date' })}
-			</span>
-                        {' '}
-                        <RangePicker
-			  format='DD.MM.YYYY'
-                          style={{ marginLeft: '1em', display: 'inline-flex' }}
-                          onChange={onRangeChange}
-                          defaultValue={[createdFrom, createdTo]}
-                        />
-                      </>
-                    : null
-		  }
+                  {!isSmallDevice ? (
+                    <>
+                      <span style={{ marginLeft: '0.5em', display: 'inline-flex' }}>
+                        {formatMessage({
+                          id: 'core.DepartureDate',
+                          defaultMessage: 'Departure Date',
+                        })}
+                      </span>{' '}
+                      <RangePicker
+                        format="DD.MM.YYYY"
+                        style={{ marginLeft: '1em', display: 'inline-flex' }}
+                        onChange={onRangeChange}
+                        defaultValue={[createdFrom, createdTo]}
+                      />
+                    </>
+                  ) : null}
                   <HeaderSearch
                     className={`${gh_styles.action} ${gh_styles.search}`}
                     style={{ marginLeft: '1em', display: 'inline-flex' }}
-                    onSearch={value => {
+                    onSearch={(value) => {
                       console.log('input', value);
                     }}
                     onChange={onSearchChange}
@@ -202,7 +201,7 @@ const BRTContainers = props => {
                   pagination={isPaginated}
                   loading={dataSourceLoading}
                   size="small"
-                  rowKey={record => record.id}
+                  rowKey={(record) => record.id}
                 />
               }
             />

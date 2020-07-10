@@ -12,27 +12,28 @@ import ContainerActionDrawer from './ContainerActionDrawer';
 
 const { Panel } = Collapse;
 
-const ContainerDrawer = props => {
+const ContainerDrawer = (props) => {
   const [isActionDrawerVisible, setIsActionDrawerVisible] = useState(false);
   const [selectedAction, setSelectedAction] = useState(false);
   const [cntLedgers, setCntLedgers] = useState([]);
 
-  const { settings,
-	  kz_account,
-          child_account,
-          brt_child_account,
-	  selectedContainer,
-	  onDrawerClose,
-	  isCntDrawerVisible
-        } = props;
+  const {
+    settings,
+    kz_account,
+    child_account,
+    brt_child_account,
+    selectedContainer,
+    onDrawerClose,
+    isCntDrawerVisible,
+  } = props;
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
   const { formatMessage } = useIntl();
 
   useEffect(() => {
-	  console.log('Inside useEffect selectedContainer', selectedContainer);
+    console.log('Inside useEffect selectedContainer', selectedContainer);
     if (kz_account.data) {
-	  console.log('Inside useEffect 2');
+      console.log('Inside useEffect 2');
       if (child_account.data && selectedContainer.id) setLedgersState();
     }
   }, [kz_account, brt_child_account, child_account, selectedContainer]);
@@ -44,7 +45,7 @@ const ContainerDrawer = props => {
       cnt_id: selectedContainer.id,
       method: 'GET',
     })
-      .then(resp => {
+      .then((resp) => {
         console.log('zbrtLedgersByCnt resp: ', resp);
         setCntLedgers(resp.data);
       })
@@ -53,7 +54,7 @@ const ContainerDrawer = props => {
 
   const items = _.keys(selectedContainer.events_history)
     .sort()
-    .map(key => (
+    .map((key) => (
       <Timeline.Item key={key}>
         <Moment format="YYYY-MM-DD HH:mm:ss">{gregorianToDate(key)}</Moment>{' '}
         <span
@@ -83,26 +84,22 @@ const ContainerDrawer = props => {
       dataIndex: 'name',
       key: 'name',
       width: '50%',
-      render: (text, record) => (
-        _.get(record,
-              'metadata.rate_jobj.name',
-	      record.metadata.rate_path.join(' --> ')
-             )
-      ),
+      render: (text, record) =>
+        _.get(record, 'metadata.rate_jobj.name', record.metadata.rate_path.join(' --> ')),
     },
     {
       title: formatMessage({ id: 'core.Rate', defaultMessage: 'Rate' }),
       dataIndex: 'rate',
       key: 'rate',
       align: 'center',
-      render: (text, record) => (record.metadata.rate_jobj.rate),
+      render: (text, record) => record.metadata.rate_jobj.rate,
     },
     {
       title: formatMessage({ id: 'core.Quantity', defaultMessage: 'Quantity' }),
       dataIndex: 'quantity',
       key: 'quantity',
       align: 'center',
-      render: (text, record) => (record.usage.quantity),
+      render: (text, record) => record.usage.quantity,
     },
     {
       title: formatMessage({ id: 'core.Amount', defaultMessage: 'Amount' }),
@@ -131,52 +128,52 @@ const ContainerDrawer = props => {
         onClose={onDrawerClose}
         visible={isCntDrawerVisible}
       >
-
-    <Collapse defaultActiveKey={['1']}  accordion>
-      <Panel
-        header={formatMessage({ id: 'core.Container_operations',
-		                defaultMessage: 'Container operations'
-	                     })}
-        key="1"
-      >
-
-
-      <Card hoverable className={styles.card} {...cardProps} key="cntoperations">
-        <Card.Meta
-          description={
-        <Fragment>
-        <Timeline style={{marginTop: '1em'}}>{items}</Timeline>
-        <ContainerActionDrawer
-          selectedAction={selectedAction}
-          onActionDrawerClose={onActionDrawerClose}
-          isActionDrawerVisible={isActionDrawerVisible}
-        />
-        </Fragment>
-          }
-        />
-      </Card>
-      </Panel>
-      <Panel
-	header={formatMessage({ id: 'core.Container_services',
-	                             defaultMessage: 'Container services' })}
-        key="2"
-      >
-      <Card hoverable className={styles.card} {...cardProps} key="cntservices">
-        <Card.Meta
-          description={
-            <Table
-              rowKey={record => record.source.id}
-              dataSource={cntLedgers}
-              columns={columns}
-              pagination={false}
-              showHeader
-              size="small"
-            />
-          }
-        />
-      </Card>
-      </Panel>
-      </Collapse>
+        <Collapse defaultActiveKey={['1']} accordion>
+          <Panel
+            header={formatMessage({
+              id: 'core.Container_operations',
+              defaultMessage: 'Container operations',
+            })}
+            key="1"
+          >
+            <Card hoverable className={styles.card} {...cardProps} key="cntoperations">
+              <Card.Meta
+                description={
+                  <Fragment>
+                    <Timeline style={{ marginTop: '1em' }}>{items}</Timeline>
+                    <ContainerActionDrawer
+                      selectedAction={selectedAction}
+                      onActionDrawerClose={onActionDrawerClose}
+                      isActionDrawerVisible={isActionDrawerVisible}
+                    />
+                  </Fragment>
+                }
+              />
+            </Card>
+          </Panel>
+          <Panel
+            header={formatMessage({
+              id: 'core.Container_services',
+              defaultMessage: 'Container services',
+            })}
+            key="2"
+          >
+            <Card hoverable className={styles.card} {...cardProps} key="cntservices">
+              <Card.Meta
+                description={
+                  <Table
+                    rowKey={(record) => record.source.id}
+                    dataSource={cntLedgers}
+                    columns={columns}
+                    pagination={false}
+                    showHeader
+                    size="small"
+                  />
+                }
+              />
+            </Card>
+          </Panel>
+        </Collapse>
       </Drawer>
     </>
   );

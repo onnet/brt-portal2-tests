@@ -7,15 +7,15 @@ import AccountDetails from './AccountDetails';
 import AccountContracts from './AccountContracts';
 import AccountContacts from './AccountContacts';
 
-const BRTPortal = props => {
+const BRTPortal = (props) => {
   const { dispatch, kz_account, brt_account } = props;
 
   useEffect(() => {
     if (kz_account.data) {
-          dispatch({
-            type: 'brt_account/refresh',
-            payload: { account_id: kz_account.data?.id },
-          });
+      dispatch({
+        type: 'brt_account/refresh',
+        payload: { account_id: kz_account.data?.id },
+      });
     }
   }, [kz_account]);
 
@@ -23,10 +23,9 @@ const BRTPortal = props => {
 
   return (
     <PageHeaderWrapper
-      title={ brt_account.data?.mdm_stakeholder?.name || null }
+      title={brt_account.data?.mdm_stakeholder?.name || null}
       key="pagewrapper"
-      extra={[
-      ]}
+      extra={[]}
     >
       {brt_account.data ? (
         <Masonry
@@ -38,8 +37,7 @@ const BRTPortal = props => {
           <AccountContacts key="AccountContacts" />
           <AccountContracts key="AccountContracts" />
         </Masonry>
-      ) : null
-      }
+      ) : null}
     </PageHeaderWrapper>
   );
 };

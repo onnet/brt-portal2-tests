@@ -9,7 +9,7 @@ import { bp1cPayments } from '@/pages/brt-portal/services/zbrt';
 import Payments from './Payments';
 import Refunds from './Refunds';
 
-const BRTPaymentsRefunds = props => {
+const BRTPaymentsRefunds = (props) => {
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
   const [dataSource, setDataSource] = useState([]);
   const [dataPayments, setDataPayments] = useState([]);
@@ -20,7 +20,7 @@ const BRTPaymentsRefunds = props => {
   const { formatMessage } = useIntl();
 
   useEffect(() => {
-    if (kz_account.data &&brt_account.data) setPaymentsState();
+    if (kz_account.data && brt_account.data) setPaymentsState();
   }, [kz_account, brt_account]);
 
   function setPaymentsState() {
@@ -31,7 +31,7 @@ const BRTPaymentsRefunds = props => {
       account_id: kz_account.data.id,
       method: 'GET',
     })
-      .then(resp => {
+      .then((resp) => {
         console.log('bp1cPayments resp: ', resp);
         setDataPayments(resp.data);
         setDataSource(resp.data);
@@ -40,10 +40,10 @@ const BRTPaymentsRefunds = props => {
       .catch(() => console.log('Oops bp1cPayments errors!'));
   }
 
-  const onSearchChange = value => {
+  const onSearchChange = (value) => {
     console.log('Value: ', value);
     if (value.length > 1) {
-      const searchRes = _.filter(dataPayments, o =>
+      const searchRes = _.filter(dataPayments, (o) =>
         _.includes(_.toString(Object.values(o)).toLowerCase(), value.toLowerCase()),
       );
       setDataSource(searchRes);
@@ -52,7 +52,7 @@ const BRTPaymentsRefunds = props => {
     }
   };
 
-  const handlePagination = e => {
+  const handlePagination = (e) => {
     if (e) {
       setIsPaginated({ position: 'bottom' });
     } else {
@@ -66,7 +66,7 @@ const BRTPaymentsRefunds = props => {
       dataIndex: 'date',
       key: 'date',
       width: '7em',
-      render: text => <Moment format="YYYY-MM-DD">{text}</Moment>,
+      render: (text) => <Moment format="YYYY-MM-DD">{text}</Moment>,
     },
     {
       title: formatMessage({ id: 'core.Number', defaultMessage: 'Number' }),
@@ -93,7 +93,7 @@ const BRTPaymentsRefunds = props => {
       key: 'doc_amount',
       align: 'center',
       width: '9em',
-      render: text => text,
+      render: (text) => text,
     },
     {
       title: formatMessage({ id: 'core.Payment_purpose', defaultMessage: 'Payment purpose' }),
@@ -104,7 +104,7 @@ const BRTPaymentsRefunds = props => {
     },
   ];
 
-  const expandedRowRender = record => {
+  const expandedRowRender = (record) => {
     console.log('expandedRowTable record: ', record.payment_description);
     const cols = [
       {
@@ -153,19 +153,16 @@ const BRTPaymentsRefunds = props => {
     >
       {brt_account.data ? (
         <Fragment>
-	  <Payments />
-	  <Refunds />
+          <Payments />
+          <Refunds />
         </Fragment>
-      ) : null
-      }
+      ) : null}
     </PageHeaderWrapper>
   );
 };
 
-export default connect(
-  ({ kz_login, kz_account, brt_account }) => ({
-    kz_login,
-    kz_account,
-    brt_account,
-  }),
-)(BRTPaymentsRefunds);
+export default connect(({ kz_login, kz_account, brt_account }) => ({
+  kz_login,
+  kz_account,
+  brt_account,
+}))(BRTPaymentsRefunds);

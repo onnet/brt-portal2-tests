@@ -21,9 +21,7 @@ export default defineConfig({
   targets: {
     ie: 11,
   },
-  extraBabelPlugins: [
-    'transform-remove-console',
-  ],
+  extraBabelPlugins: ['transform-remove-console'],
   exportStatic: {},
   routes: [
     { path: '/', redirect: '/ext/main' },
@@ -64,7 +62,6 @@ export default defineConfig({
       Routes: ['@/pages/brt-portal/layouts/Authorized'],
       authority: ['admin', 'user', 'reseller'],
       routes: [
-
         {
           path: '/int/reseller_portal',
           name: 'reseller_portal',
@@ -216,35 +213,35 @@ export default defineConfig({
               path: '/int/isugdp/cumulative-list',
               component: './brt-portal/isugdp/catalogs',
             },
-    //            {
-    //              name: 'isugdptest',
-    //              path: '/int/isugdp/isugdtest',
-    //              component: './brt-portal/isugdp/isugdptest',
-    //            },
+            //            {
+            //              name: 'isugdptest',
+            //              path: '/int/isugdp/isugdtest',
+            //              component: './brt-portal/isugdp/isugdptest',
+            //            },
           ],
         },
-        { 
-            path : 'https://tosweb.brterminal.ru:8443/brt/sso.aspx?token=', 
-            target : '_blank', 
-            name : "TOS", 
-            icon: 'dashboard',
+        {
+          path: 'https://tosweb.brterminal.ru:8443/brt/sso.aspx?token=',
+          target: '_blank',
+          name: 'TOS',
+          icon: 'dashboard',
         },
 
-    //    {
-    //      path: '/int/deltrans',
-    //      name: 'deltrans',
-    //      icon: 'unordered-list',
-    //      //authority: ['superduper_admin', 'reseller'],
-    //      //authority: ['superduper_admin'],
-    //      authority: ['354c50fb268bf2da40e317dee90f7de3', 'acff8fd6047d4c81dfeb0d4719342484'],
-    //      routes: [
-    //        {
-    //          name: 'orderlist',
-    //          path: '/int/deltrans/orderlist',
-    //          component: './brt-portal/deltrans/dtsOrdersList',
-    //        },
-    //      ],
-    //    },
+        //    {
+        //      path: '/int/deltrans',
+        //      name: 'deltrans',
+        //      icon: 'unordered-list',
+        //      //authority: ['superduper_admin', 'reseller'],
+        //      //authority: ['superduper_admin'],
+        //      authority: ['354c50fb268bf2da40e317dee90f7de3', 'acff8fd6047d4c81dfeb0d4719342484'],
+        //      routes: [
+        //        {
+        //          name: 'orderlist',
+        //          path: '/int/deltrans/orderlist',
+        //          component: './brt-portal/deltrans/dtsOrdersList',
+        //        },
+        //      ],
+        //    },
       ],
     },
     {

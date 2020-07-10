@@ -3,7 +3,7 @@ import { connect } from 'dva';
 import { UserDeleteOutlined } from '@ant-design/icons';
 import { Button } from 'antd';
 
-const BRTChildFlush = props => {
+const BRTChildFlush = (props) => {
   const { dispatch, brt_child_account } = props;
 
   const clearRsChild = () => {

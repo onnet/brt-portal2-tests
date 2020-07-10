@@ -7,7 +7,7 @@ import { cardProps } from 'onnet-portal/core/utils/props';
 import { zbrtContracts } from '@/pages/brt-portal/services/zbrt';
 import styles from './style.less';
 
-const AccountContracts = props => {
+const AccountContracts = (props) => {
   const [dataSource, setDataSource] = useState([]);
   const { formatMessage } = useIntl();
 
@@ -20,18 +20,17 @@ const AccountContracts = props => {
         account_id: kz_account.data.id,
         method: 'GET',
       })
-        .then(resp => {
+        .then((resp) => {
           if (isSubscribed) {
             setDataSource(resp);
-            console.log(
-              `zbrtContracts child_account.data.id: ${kz_account.data.id} resp: `,
-              resp,
-            );
+            console.log(`zbrtContracts child_account.data.id: ${kz_account.data.id} resp: `, resp);
           }
         })
         .catch(() => console.log('Oops errors!'));
     }
-    return () => {isSubscribed = false};
+    return () => {
+      isSubscribed = false;
+    };
   }, [kz_account]);
 
   const columns = [
@@ -47,7 +46,11 @@ const AccountContracts = props => {
       render: (text, record) => (
         <Fragment>
           <Moment format="YYYY-MM-DD">{record.date_begin}</Moment>
-          { (record.date_end.length === 10) ? <>{' - '} <Moment format="YYYY-MM-DD">{record.date_end}</Moment></> : null}
+          {record.date_end.length === 10 ? (
+            <>
+              {' - '} <Moment format="YYYY-MM-DD">{record.date_end}</Moment>
+            </>
+          ) : null}
         </Fragment>
       ),
       align: 'center',
@@ -67,12 +70,7 @@ const AccountContracts = props => {
   ];
 
   return (
-    <Card 
-      key="acctcontractscard"
-      hoverable 
-      className={styles.card} 
-      {...cardProps}
-    >
+    <Card key="acctcontractscard" hoverable className={styles.card} {...cardProps}>
       <Card.Meta
         key="acccontractcardmeta1"
         title={formatMessage({

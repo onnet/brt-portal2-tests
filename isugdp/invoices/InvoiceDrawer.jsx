@@ -8,26 +8,17 @@ import { Drawer } from 'antd';
 import { reactJsonProps } from 'onnet-portal/core/utils/props';
 import { isugdpInvoice } from '../services/brt';
 
-const InvoiceDrawer = props => {
+const InvoiceDrawer = (props) => {
   const [data, setData] = useState({});
 
-  const {
-    kz_account,
-    selectedInvoice,
-    onDrawerClose,
-    isDrawerVisible,
-  } = props;
+  const { kz_account, selectedInvoice, onDrawerClose, isDrawerVisible } = props;
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
 
   useEffect(() => {
     if (kz_account.data && selectedInvoice) {
-      isugdpInvoice(
-	{ account_id: kz_account.data.id,
-          invoice_id: selectedInvoice.id,
-	}
-      ).then(
-        respCCC => {
+      isugdpInvoice({ account_id: kz_account.data.id, invoice_id: selectedInvoice.id }).then(
+        (respCCC) => {
           setData(_.get(respCCC, 'data', {}));
         },
       );
@@ -38,9 +29,9 @@ const InvoiceDrawer = props => {
     <Drawer
       title={
         selectedInvoice ? (
-            <b style={{ color: '#2a2f49' }}>
-		<Moment format="YYYY-MM-DD HH:mm:ss">{selectedInvoice.etranRequestDate}</Moment>
-            </b>
+          <b style={{ color: '#2a2f49' }}>
+            <Moment format="YYYY-MM-DD HH:mm:ss">{selectedInvoice.etranRequestDate}</Moment>
+          </b>
         ) : null
       }
       width={isSmallDevice ? '100%' : '50%'}
@@ -53,6 +44,6 @@ const InvoiceDrawer = props => {
   );
 };
 
-export default connect(({ kz_account, }) => ({
+export default connect(({ kz_account }) => ({
   kz_account,
 }))(InvoiceDrawer);

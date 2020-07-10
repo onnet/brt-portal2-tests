@@ -1,6 +1,4 @@
-import ProLayout, {
-  MenuDataItem,
-} from '@ant-design/pro-layout';
+import ProLayout, { MenuDataItem } from '@ant-design/pro-layout';
 import React, { useEffect } from 'react';
 import { useMediaQuery } from 'react-responsive';
 import { history, Link, connect, useIntl } from 'umi';
@@ -37,7 +35,7 @@ const BreadcrumbRender = (routers = []) => {
   return pathList;
 };
 
-const BasicLayout: React.FC = props => {
+const BasicLayout: React.FC = (props) => {
   const {
     dispatch,
     children,
@@ -114,22 +112,22 @@ const BasicLayout: React.FC = props => {
   let logoToShow;
   let styleToApply;
 
-    if ( isPhone && collapsed ) {
-       logoToShow = logo_collapsed_b;
-       styleToApply = {textAlign: 'center'}
-    } else if( isPhone && !collapsed ) {
-       logoToShow = logo;
-       styleToApply = {marginTop: '1.2em', textAlign: 'center'}
-    } else if( collapsed ) {
-       logoToShow = logo_collapsed;
-       styleToApply = {marginTop: '1.2em', textAlign: 'center'}
-    } else {
-       logoToShow = logo;
-       styleToApply = {marginTop: '1.2em', textAlign: 'center'}
-    }
+  if (isPhone && collapsed) {
+    logoToShow = logo_collapsed_b;
+    styleToApply = { textAlign: 'center' };
+  } else if (isPhone && !collapsed) {
+    logoToShow = logo;
+    styleToApply = { marginTop: '1.2em', textAlign: 'center' };
+  } else if (collapsed) {
+    logoToShow = logo_collapsed;
+    styleToApply = { marginTop: '1.2em', textAlign: 'center' };
+  } else {
+    logoToShow = logo;
+    styleToApply = { marginTop: '1.2em', textAlign: 'center' };
+  }
 
   const menuDataRender = (menuList) =>
-    menuList.map(item => {
+    menuList.map((item) => {
       if (item.path.includes('tosweb.brterminal.ru')) {
         if (brt_user?.data?.token !== undefined) {
           item.path += brt_user?.data?.token;
@@ -137,54 +135,51 @@ const BasicLayout: React.FC = props => {
           item.name = null;
         }
       }
-      const localItem =
-        { ...item,
-          children: item.children ? menuDataRender(item.children) : []
-        };
+      const localItem = { ...item, children: item.children ? menuDataRender(item.children) : [] };
       return Authorized.check(item.authority, localItem, null) as MenuDataItem;
     });
 
   return (
-      <ProLayout
-        logo={logoToShow}
-        title={false}
-        menuHeaderRender={(logoTS,) => (
-          <div
+    <ProLayout
+      logo={logoToShow}
+      title={false}
+      menuHeaderRender={(logoTS) => (
+        <div
           style={styleToApply}
           id="customize_menu_header"
           onClick={() => {
             history.push('/');
           }}
-      >
-        {logoTS}
-      </div>
-    )}
-        onCollapse={handleMenuCollapse}
-        menuItemRender={(menuItemProps, defaultDom) => {
-          if (menuItemProps.isUrl) {
-            return defaultDom;
-          }
+        >
+          {logoTS}
+        </div>
+      )}
+      onCollapse={handleMenuCollapse}
+      menuItemRender={(menuItemProps, defaultDom) => {
+        if (menuItemProps.isUrl) {
+          return defaultDom;
+        }
 
-          return <Link to={menuItemProps.path}>{defaultDom}</Link>;
-        }}
-        breadcrumbRender={BreadcrumbRender}
-        itemRender={(route, params, routes, paths) => {
-          const first = routes.indexOf(route) === 0;
-          return first ? (
-            <Link to={paths.join('/')}>{route.breadcrumbName}</Link>
-          ) : (
-            <span>{route.breadcrumbName}</span>
-          );
-        }}
-        footerRender={footerRender}
-        menuDataRender={menuDataRender}
-        formatMessage={formatMessage}
-        rightContentRender={rightProps => <RightContent {...rightProps} />}
-        {...props}
-        {...settings}
-      >
-        {children}
-      </ProLayout>
+        return <Link to={menuItemProps.path}>{defaultDom}</Link>;
+      }}
+      breadcrumbRender={BreadcrumbRender}
+      itemRender={(route, params, routes, paths) => {
+        const first = routes.indexOf(route) === 0;
+        return first ? (
+          <Link to={paths.join('/')}>{route.breadcrumbName}</Link>
+        ) : (
+          <span>{route.breadcrumbName}</span>
+        );
+      }}
+      footerRender={footerRender}
+      menuDataRender={menuDataRender}
+      formatMessage={formatMessage}
+      rightContentRender={(rightProps) => <RightContent {...rightProps} />}
+      {...props}
+      {...settings}
+    >
+      {children}
+    </ProLayout>
   );
 };
 

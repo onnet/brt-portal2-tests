@@ -4,7 +4,7 @@ import { Button } from 'antd';
 import { FilePdfOutlined } from '@ant-design/icons';
 import { zbrtContainersPdf } from '../../services/zbrt';
 
-const DownloadCntListPDF = props => {
+const DownloadCntListPDF = (props) => {
   const [isLoading, setIsLoading] = useState(false);
 
   const { account_id, cnt_lookup_key, created_from, created_to, filename } = props;
@@ -18,11 +18,11 @@ const DownloadCntListPDF = props => {
       created_to,
       filename,
     })
-      .then(response => {
+      .then((response) => {
         download(response, filename, 'application/pdf');
         setIsLoading(false);
       })
-      .catch(error => {
+      .catch((error) => {
         console.log(error);
         setIsLoading(false);
       });

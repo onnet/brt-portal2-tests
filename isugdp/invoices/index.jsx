@@ -12,9 +12,7 @@ import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
 import { isugdpInvoiceList } from '../services/brt';
 import InvoiceDrawer from './InvoiceDrawer';
 
-
-const InvoiceList = props => {
-
+const InvoiceList = (props) => {
   const { kz_account } = props;
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
   const [dataSource, setDataSource] = useState([]);
@@ -26,13 +24,11 @@ const InvoiceList = props => {
   useEffect(() => {
     if (kz_account.data) {
       setDataSourceLoading(true);
-      isugdpInvoiceList({ account_id: kz_account.data.id, data: [] }).then(
-        respInvoiceList => {
-          setDataOrig(_.get(respInvoiceList, 'data', []));
-          setDataSource(_.get(respInvoiceList, 'data', []));
-          setDataSourceLoading(false);
-        },
-      );
+      isugdpInvoiceList({ account_id: kz_account.data.id, data: [] }).then((respInvoiceList) => {
+        setDataOrig(_.get(respInvoiceList, 'data', []));
+        setDataSource(_.get(respInvoiceList, 'data', []));
+        setDataSourceLoading(false);
+      });
     }
   }, [kz_account]);
 
@@ -47,10 +43,17 @@ const InvoiceList = props => {
       }),
       dataIndex: 'createDate',
       key: 'createDate',
-      render: (text, record) =>
-	<Button type="link" onClick={() => {setSelectedInvoice(record); setIsDrawerVisible(true);}}>
-	  <Moment format="YYYY-MM-DD HH:mm:ss">{text}</Moment>
-	</Button>,
+      render: (text, record) => (
+        <Button
+          type="link"
+          onClick={() => {
+            setSelectedInvoice(record);
+            setIsDrawerVisible(true);
+          }}
+        >
+          <Moment format="YYYY-MM-DD HH:mm:ss">{text}</Moment>
+        </Button>
+      ),
     },
     {
       title: formatMessage({
@@ -117,10 +120,10 @@ const InvoiceList = props => {
     },
   ];
 
-  const onSearchChange = value => {
+  const onSearchChange = (value) => {
     console.log('Value: ', value);
     if (value.length > 1) {
-      const searchRes = _.filter(dataOrig, o =>
+      const searchRes = _.filter(dataOrig, (o) =>
         _.includes(_.toString(Object.values(o)).toLowerCase(), value.toLowerCase()),
       );
       setDataSource(searchRes);
@@ -129,7 +132,7 @@ const InvoiceList = props => {
     }
   };
 
-  const handlePagination = e => {
+  const handlePagination = (e) => {
     if (e) {
       setIsPaginated({ position: 'bottom' });
     } else {
@@ -143,62 +146,61 @@ const InvoiceList = props => {
   };
 
   return (
-
     <PageHeaderWrapper
-      title={
-          formatMessage({ id: 'core.calculation-control', defaultMessage: 'Calculation control' })
-      }
+      title={formatMessage({
+        id: 'core.calculation-control',
+        defaultMessage: 'Calculation control',
+      })}
       key="pagewrapper88"
-      extra={[
-      ]}
+      extra={[]}
     >
       <Fragment>
-          <Card hoverable className={styles.card} {...cardProps}>
-            <Card.Meta
-              title={
-                <Fragment>
-                  <HeaderSearch
-                    className={`${gh_styles.action} ${gh_styles.search}`}
-                    style={{ display: 'inline-flex' }}
-                    onSearch={value => {
-                      console.log('input', value);
-                    }}
-                    onChange={onSearchChange}
-                  />
-                  <p style={{ float: 'right', display: 'inline-flex' }}>
-                    {!isSmallDevice
-                      ? `${formatMessage({
-                          id: 'core.pagination',
-                          defaultMessage: 'pagination',
-                        })}: `
-                      : null}
-
-                    <Switch
-                      style={{ marginLeft: '1em', marginTop: '0.4em' }}
-                      checked={!!isPaginated}
-                      onChange={handlePagination}
-                      size="small"
-                    />
-                  </p>
-                </Fragment>
-              }
-              description={
-                <Table
-                  dataSource={dataSource}
-                  rowKey="id"
-                  columns={columns}
-                  pagination={isPaginated}
-                  loading={dataSourceLoading}
-                  size="small"
+        <Card hoverable className={styles.card} {...cardProps}>
+          <Card.Meta
+            title={
+              <Fragment>
+                <HeaderSearch
+                  className={`${gh_styles.action} ${gh_styles.search}`}
+                  style={{ display: 'inline-flex' }}
+                  onSearch={(value) => {
+                    console.log('input', value);
+                  }}
+                  onChange={onSearchChange}
                 />
-              }
-            />
-          </Card>
-          <InvoiceDrawer
-            selectedInvoice={selectedInvoice}
-            onDrawerClose={onDrawerClose}
-            isDrawerVisible={isDrawerVisible}
+                <p style={{ float: 'right', display: 'inline-flex' }}>
+                  {!isSmallDevice
+                    ? `${formatMessage({
+                        id: 'core.pagination',
+                        defaultMessage: 'pagination',
+                      })}: `
+                    : null}
+
+                  <Switch
+                    style={{ marginLeft: '1em', marginTop: '0.4em' }}
+                    checked={!!isPaginated}
+                    onChange={handlePagination}
+                    size="small"
+                  />
+                </p>
+              </Fragment>
+            }
+            description={
+              <Table
+                dataSource={dataSource}
+                rowKey="id"
+                columns={columns}
+                pagination={isPaginated}
+                loading={dataSourceLoading}
+                size="small"
+              />
+            }
           />
+        </Card>
+        <InvoiceDrawer
+          selectedInvoice={selectedInvoice}
+          onDrawerClose={onDrawerClose}
+          isDrawerVisible={isDrawerVisible}
+        />
       </Fragment>
     </PageHeaderWrapper>
   );

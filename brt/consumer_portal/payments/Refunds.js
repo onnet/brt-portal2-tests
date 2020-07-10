@@ -11,7 +11,7 @@ import styles from 'onnet-portal/core/style.less';
 import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
 import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
 
-const Refunds = props => {
+const Refunds = (props) => {
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
   const [dataSource, setDataSource] = useState([]);
   const [dataRefunds, setDataRefunds] = useState([]);
@@ -34,7 +34,7 @@ const Refunds = props => {
       account_id: kz_account.data.id,
       method: 'GET',
     })
-      .then(resp => {
+      .then((resp) => {
         console.log('bp1cRefunds resp: ', resp);
         setDataRefunds(resp.data);
         setDataSource(resp.data);
@@ -43,10 +43,10 @@ const Refunds = props => {
       .catch(() => console.log('Oops bp1cRefunds errors!'));
   }
 
-  const onSearchChange = value => {
+  const onSearchChange = (value) => {
     console.log('Value: ', value);
     if (value.length > 1) {
-      const searchRes = _.filter(dataRefunds, o =>
+      const searchRes = _.filter(dataRefunds, (o) =>
         _.includes(_.toString(Object.values(o)).toLowerCase(), value.toLowerCase()),
       );
       setDataSource(searchRes);
@@ -55,7 +55,7 @@ const Refunds = props => {
     }
   };
 
-  const handlePagination = e => {
+  const handlePagination = (e) => {
     if (e) {
       setIsPaginated({ position: 'bottom' });
     } else {
@@ -69,7 +69,7 @@ const Refunds = props => {
       dataIndex: 'date',
       key: 'date',
       width: '7em',
-      render: text => <Moment format="YYYY-MM-DD">{text}</Moment>,
+      render: (text) => <Moment format="YYYY-MM-DD">{text}</Moment>,
     },
     {
       title: formatMessage({ id: 'core.Number', defaultMessage: 'Number' }),
@@ -96,7 +96,7 @@ const Refunds = props => {
       key: 'doc_amount',
       align: 'center',
       width: '9em',
-      render: text => text,
+      render: (text) => text,
     },
     {
       title: formatMessage({ id: 'core.Payment_purpose', defaultMessage: 'Payment purpose' }),
@@ -107,7 +107,7 @@ const Refunds = props => {
     },
   ];
 
-  const expandedRowRender = record => {
+  const expandedRowRender = (record) => {
     console.log('expandedRowTable record: ', record.payment_description);
     const cols = [
       {
@@ -144,60 +144,58 @@ const Refunds = props => {
   };
 
   return (
-          <Card hoverable className={styles.card} {...cardProps}>
-            <Card.Meta
-              title={
-                <Fragment>
-                  {!isSmallDevice
-                    ? formatMessage({
-                        id: 'core.Refunds',
-                        defaultMessage: 'Refunds',
-                      })
-                    : null}
-                  <HeaderSearch
-                    className={`${gh_styles.action} ${gh_styles.search}`}
-                    style={{ marginLeft: '1em', display: 'inline-flex' }}
-                    onSearch={value => {
-                      console.log('input', value);
-                    }}
-                    onChange={onSearchChange}
-                  />
-                  <p style={{ float: 'right', display: 'inline-flex' }}>
-                    {!isSmallDevice
-                      ? `${formatMessage({
-                          id: 'core.pagination',
-                          defaultMessage: 'pagination',
-                        })}: `
-                      : null}
-                    <Switch
-                      style={{ marginLeft: '1em', marginTop: '0.4em' }}
-                      checked={!!isPaginated}
-                      onChange={handlePagination}
-                      size="small"
-                    />
-                  </p>
-                </Fragment>
-              }
-              description={
-                <Table
-                  dataSource={dataSource}
-                  columns={columns}
-                  pagination={isPaginated}
-                  loading={dataSourceLoading}
-                  size="small"
-                  rowKey={record => record.id}
-                  expandable={{ expandedRowRender }}
-                />
-              }
+    <Card hoverable className={styles.card} {...cardProps}>
+      <Card.Meta
+        title={
+          <Fragment>
+            {!isSmallDevice
+              ? formatMessage({
+                  id: 'core.Refunds',
+                  defaultMessage: 'Refunds',
+                })
+              : null}
+            <HeaderSearch
+              className={`${gh_styles.action} ${gh_styles.search}`}
+              style={{ marginLeft: '1em', display: 'inline-flex' }}
+              onSearch={(value) => {
+                console.log('input', value);
+              }}
+              onChange={onSearchChange}
             />
-          </Card>
+            <p style={{ float: 'right', display: 'inline-flex' }}>
+              {!isSmallDevice
+                ? `${formatMessage({
+                    id: 'core.pagination',
+                    defaultMessage: 'pagination',
+                  })}: `
+                : null}
+              <Switch
+                style={{ marginLeft: '1em', marginTop: '0.4em' }}
+                checked={!!isPaginated}
+                onChange={handlePagination}
+                size="small"
+              />
+            </p>
+          </Fragment>
+        }
+        description={
+          <Table
+            dataSource={dataSource}
+            columns={columns}
+            pagination={isPaginated}
+            loading={dataSourceLoading}
+            size="small"
+            rowKey={(record) => record.id}
+            expandable={{ expandedRowRender }}
+          />
+        }
+      />
+    </Card>
   );
 };
 
-export default connect(
-  ({ kz_login, kz_account, brt_account }) => ({
-    kz_login,
-    kz_account,
-    brt_account,
-  }),
-)(Refunds);
+export default connect(({ kz_login, kz_account, brt_account }) => ({
+  kz_login,
+  kz_account,
+  brt_account,
+}))(Refunds);

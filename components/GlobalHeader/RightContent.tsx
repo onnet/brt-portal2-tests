@@ -6,7 +6,7 @@ import RsDemaskBtn from '../../brt/components/RsDemaskBtn.jsx';
 import SelectLang from '../SelectLang';
 import styles from './index.less';
 
-const GlobalHeaderRight = props => {
+const GlobalHeaderRight = (props) => {
   const { settings, kz_account = {}, kz_login = {} } = props;
   let className = styles.right;
 
@@ -16,7 +16,7 @@ const GlobalHeaderRight = props => {
 
   return (
     <div className={className}>
-      {kz_account?.data?.id !== kz_login?.data?.account_id ?  <RsDemaskBtn /> : null}
+      {kz_account?.data?.id !== kz_login?.data?.account_id ? <RsDemaskBtn /> : null}
       <Avatar />
       <SelectLang className={styles.action} />
     </div>

@@ -18,7 +18,7 @@ import BRTChildFlush from '../components/BRTChildFlush';
 import BRTChildSearch from '../components/BRTChildSearch';
 import BRTChildrenTable from '../components/BRTChildrenTable';
 
-const ServicesProvided = props => {
+const ServicesProvided = (props) => {
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
   const [dataSource, setDataSource] = useState([]);
   const [dataSales, setDataSales] = useState([]);
@@ -51,7 +51,7 @@ const ServicesProvided = props => {
       account_id: child_account.data.id,
       method: 'GET',
     })
-      .then(resp => {
+      .then((resp) => {
         console.log('zbrtsDailyFee resp: ', resp);
         setDataSales(resp.data);
         setDataSource(resp.data);
@@ -60,10 +60,10 @@ const ServicesProvided = props => {
       .catch(() => console.log('Oops zbrtsDailyFee errors!'));
   }
 
-  const onSearchChange = value => {
+  const onSearchChange = (value) => {
     console.log('Value: ', value);
     if (value.length > 1) {
-      const searchRes = _.filter(dataSales, o =>
+      const searchRes = _.filter(dataSales, (o) =>
         _.includes(_.toString(Object.values(o)).toLowerCase(), value.toLowerCase()),
       );
       setDataSource(searchRes);
@@ -72,7 +72,7 @@ const ServicesProvided = props => {
     }
   };
 
-  const handlePagination = e => {
+  const handlePagination = (e) => {
     if (e) {
       setIsPaginated({ position: 'bottom' });
     } else {
@@ -85,14 +85,14 @@ const ServicesProvided = props => {
       title: formatMessage({ id: 'core.Date', defaultMessage: 'Date' }),
       dataIndex: 'date',
       key: 'date',
-      render: text => <Moment format="YYYY-MM-DD">{gregorianToDate(text)}</Moment>,
+      render: (text) => <Moment format="YYYY-MM-DD">{gregorianToDate(text)}</Moment>,
     },
     {
       title: formatMessage({ id: 'core.Amount', defaultMessage: 'Amount' }),
       dataIndex: 'summ_money',
       key: 'summ_money',
       align: 'center',
-      render: text => numeral(text).format('0,0.00').replace(/,/g,' '),
+      render: (text) => numeral(text).format('0,0.00').replace(/,/g, ' '),
     },
     {
       title: formatMessage({ id: 'core.ProformaInvoice', defaultMessage: 'Proforma invoice' }),
@@ -100,13 +100,13 @@ const ServicesProvided = props => {
       key: 'proforma_invoice',
       align: 'center',
       render: (text, record) =>
-	    record.docs_attached?.proforma_invoice ?
-	          <DownloadDailyFeeDoc
-                    account_id={child_account.data.id}
-                    doc_id={record.docs_attached?.proforma_invoice.doc_id}
-                    filename={record.docs_attached?.proforma_invoice.doc_id}
-                  />
-                  : null,
+        record.docs_attached?.proforma_invoice ? (
+          <DownloadDailyFeeDoc
+            account_id={child_account.data.id}
+            doc_id={record.docs_attached?.proforma_invoice.doc_id}
+            filename={record.docs_attached?.proforma_invoice.doc_id}
+          />
+        ) : null,
     },
     {
       title: formatMessage({ id: 'core.DepartureRegistry', defaultMessage: 'Departure registry' }),
@@ -114,13 +114,13 @@ const ServicesProvided = props => {
       key: 'departure_registry',
       align: 'center',
       render: (text, record) =>
-	    record.docs_attached?.cnts_departure_registry ?
-	          <DownloadDailyFeeDoc
-                    account_id={child_account.data.id}
-                    doc_id={record.docs_attached?.cnts_departure_registry.doc_id}
-                    filename={record.docs_attached?.cnts_departure_registry.doc_id}
-                  />
-                  : null,
+        record.docs_attached?.cnts_departure_registry ? (
+          <DownloadDailyFeeDoc
+            account_id={child_account.data.id}
+            doc_id={record.docs_attached?.cnts_departure_registry.doc_id}
+            filename={record.docs_attached?.cnts_departure_registry.doc_id}
+          />
+        ) : null,
     },
     {
       title: formatMessage({ id: 'core.ArrivalRegistry', defaultMessage: 'Arrival registry' }),
@@ -128,14 +128,13 @@ const ServicesProvided = props => {
       key: 'arrival_registry',
       align: 'center',
       render: (text, record) =>
-	    record.docs_attached?.cnts_arrival_registry ?
-	          <DownloadDailyFeeDoc
-                    account_id={child_account.data.id}
-                    doc_id={record.docs_attached?.cnts_arrival_registry.doc_id}
-                    filename={record.docs_attached?.cnts_arrival_registry.doc_id}
-                  />
-                  : null,
-
+        record.docs_attached?.cnts_arrival_registry ? (
+          <DownloadDailyFeeDoc
+            account_id={child_account.data.id}
+            doc_id={record.docs_attached?.cnts_arrival_registry.doc_id}
+            filename={record.docs_attached?.cnts_arrival_registry.doc_id}
+          />
+        ) : null,
     },
     {
       title: formatMessage({ id: 'core.StorageRegistry', defaultMessage: 'Storage registry' }),
@@ -143,18 +142,17 @@ const ServicesProvided = props => {
       key: 'storage_registry',
       align: 'center',
       render: (text, record) =>
-	    record.docs_attached?.cnts_storage_registry ?
-	          <DownloadDailyFeeDoc
-                    account_id={child_account.data.id}
-                    doc_id={record.docs_attached?.cnts_storage_registry.doc_id}
-                    filename={record.docs_attached?.cnts_storage_registry.doc_id}
-                  />
-                  : null,
-
+        record.docs_attached?.cnts_storage_registry ? (
+          <DownloadDailyFeeDoc
+            account_id={child_account.data.id}
+            doc_id={record.docs_attached?.cnts_storage_registry.doc_id}
+            filename={record.docs_attached?.cnts_storage_registry.doc_id}
+          />
+        ) : null,
     },
   ];
 
-  const expandedRowRender = record => {
+  const expandedRowRender = (record) => {
     console.log('expandedRowTable record: ', record.fees);
     const cols = [
       {
@@ -168,7 +166,7 @@ const ServicesProvided = props => {
         dataIndex: 'rate_money',
         key: 'rate_money',
         align: 'center',
-        render: text => numeral(text).format('0,0.00').replace(/,/g,' '),
+        render: (text) => numeral(text).format('0,0.00').replace(/,/g, ' '),
       },
       {
         title: formatMessage({ id: 'core.Quantity', defaultMessage: 'Quantity' }),
@@ -181,7 +179,7 @@ const ServicesProvided = props => {
         dataIndex: 'cost_money',
         key: 'cost_money',
         align: 'center',
-        render: text => numeral(text).format('0,0.00').replace(/,/g,' '),
+        render: (text) => numeral(text).format('0,0.00').replace(/,/g, ' '),
       },
     ];
     return (
@@ -206,10 +204,7 @@ const ServicesProvided = props => {
           : formatMessage({ id: 'core.Services_provided', defaultMessage: 'Services provided' })
       }
       key="pagewrapper"
-      extra={[
-        <BRTChildFlush key="extraFlush" />,
-        <BRTChildSearch key="extraSearch" />,
-      ]}
+      extra={[<BRTChildFlush key="extraFlush" />, <BRTChildSearch key="extraSearch" />]}
     >
       {brt_child_account.data ? (
         <Fragment>
@@ -226,7 +221,7 @@ const ServicesProvided = props => {
                   <HeaderSearch
                     className={`${gh_styles.action} ${gh_styles.search}`}
                     style={{ marginLeft: '1em', display: 'inline-flex' }}
-                    onSearch={value => {
+                    onSearch={(value) => {
                       console.log('input', value);
                     }}
                     onChange={onSearchChange}
@@ -254,7 +249,7 @@ const ServicesProvided = props => {
                   pagination={isPaginated}
                   loading={dataSourceLoading}
                   size="small"
-                  rowKey={record => record.id}
+                  rowKey={(record) => record.id}
                   expandable={{ expandedRowRender }}
                 />
               }

@@ -4,7 +4,7 @@ import { Button } from 'antd';
 import { FileExcelOutlined } from '@ant-design/icons';
 import { zbrtContainersCsv } from '../../services/zbrt';
 
-const DownloadCntListCSV = props => {
+const DownloadCntListCSV = (props) => {
   const [isLoading, setIsLoading] = useState(false);
 
   const { account_id, cnt_lookup_key, created_from, created_to, filename } = props;
@@ -18,11 +18,11 @@ const DownloadCntListCSV = props => {
       created_to,
       filename,
     })
-      .then(response => {
+      .then((response) => {
         download(response, filename, 'text/csv');
         setIsLoading(false);
       })
-      .catch(error => {
+      .catch((error) => {
         console.log(error);
         setIsLoading(false);
       });

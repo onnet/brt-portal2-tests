@@ -8,7 +8,7 @@ import { Table, Button, Card } from 'antd';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from './style.less';
 
-const AccountDetails = props => {
+const AccountDetails = (props) => {
   const { dispatch, kz_account, brt_child_account } = props;
   const { formatMessage } = useIntl();
 

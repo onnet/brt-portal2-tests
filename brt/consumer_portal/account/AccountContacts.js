@@ -6,7 +6,7 @@ import { cardProps } from 'onnet-portal/core/utils/props';
 import { zbrtContacts } from '@/pages/brt-portal/services/zbrt';
 import styles from './style.less';
 
-const AccountContacts = props => {
+const AccountContacts = (props) => {
   const [dataSource, setDataSource] = useState([]);
 
   const { settings, kz_account } = props;
@@ -19,18 +19,17 @@ const AccountContacts = props => {
         account_id: kz_account.data.id,
         method: 'GET',
       })
-        .then(resp => {
+        .then((resp) => {
           if (isSubscribed) {
             setDataSource(resp);
-            console.log(
-              `zbrtContracts child_account.data.id: ${kz_account.data.id} resp: `,
-              resp,
-            );
+            console.log(`zbrtContracts child_account.data.id: ${kz_account.data.id} resp: `, resp);
           }
         })
         .catch(() => console.log('Oops errors!'));
     }
-    return () => {isSubscribed = false};
+    return () => {
+      isSubscribed = false;
+    };
   }, [kz_account]);
 
   const columns = [
@@ -49,7 +48,7 @@ const AccountContacts = props => {
       title: formatMessage({ id: 'core.Phone', defaultMessage: 'Phone' }),
       key: 'phone',
       render: (text, record, index) =>
-        record.contact.phone.concat(record.contact.work_phone).map(phone => {
+        record.contact.phone.concat(record.contact.work_phone).map((phone) => {
           const phoneNumber = findPhoneNumbersInText(phone, 'RU');
           return (
             <Tag
@@ -68,27 +67,20 @@ const AccountContacts = props => {
       key: 'email',
       align: 'center',
       render: (text, record, index) =>
-        record.contact.email.map(email => (
+        record.contact.email.map((email) => (
           <Tag
             key={`${index}tagkey${email.replace(/[^A-Za-z0-9]/g, '')}`}
             color1={settings.primaryColor}
             style={{ marginRight: '0.5em' }}
           >
-            <a href={`mailto:${email}`}>
-              {email}
-            </a>
+            <a href={`mailto:${email}`}>{email}</a>
           </Tag>
         )),
     },
   ];
 
   return (
-    <Card
-      key="accountcontactscard"
-      hoverable
-      className={styles.card}
-      {...cardProps}
-    >
+    <Card key="accountcontactscard" hoverable className={styles.card} {...cardProps}>
       <Card.Meta
         key="accountcontactscardmeta"
         title={formatMessage({

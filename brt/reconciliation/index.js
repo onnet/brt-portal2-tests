@@ -18,7 +18,7 @@ import BRTChildrenTable from '../components/BRTChildrenTable';
 import ContainerDrawer from '../components/ContainerDrawer';
 import DownloadBP1CDoc from '../components/DownloadBP1CDoc';
 
-const BRTContainers = props => {
+const BRTContainers = (props) => {
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
   const [dataSource, setDataSource] = useState([]);
   const [dataSales, setDataSales] = useState([]);
@@ -53,7 +53,7 @@ const BRTContainers = props => {
       account_id: child_account.data.id,
       method: 'GET',
     })
-      .then(resp => {
+      .then((resp) => {
         console.log('bp1cReconciliation resp: ', resp);
         setDataSales(resp.data);
         setDataSource(resp.data);
@@ -62,10 +62,10 @@ const BRTContainers = props => {
       .catch(() => console.log('Oops bp1cReconciliation errors!'));
   }
 
-  const onSearchChange = value => {
+  const onSearchChange = (value) => {
     console.log('Value: ', value);
     if (value.length > 1) {
-      const searchRes = _.filter(dataSales, o =>
+      const searchRes = _.filter(dataSales, (o) =>
         _.includes(_.toString(Object.values(o)).toLowerCase(), value.toLowerCase()),
       );
       setDataSource(searchRes);
@@ -74,7 +74,7 @@ const BRTContainers = props => {
     }
   };
 
-  const handlePagination = e => {
+  const handlePagination = (e) => {
     if (e) {
       setIsPaginated({ position: 'bottom' });
     } else {
@@ -92,7 +92,7 @@ const BRTContainers = props => {
       title: formatMessage({ id: 'core.Date', defaultMessage: 'Date' }),
       dataIndex: 'date',
       key: 'date',
-      render: text => <Moment format="YYYY-MM-DD">{text}</Moment>,
+      render: (text) => <Moment format="YYYY-MM-DD">{text}</Moment>,
       align: 'center',
     },
     {
@@ -132,14 +132,14 @@ const BRTContainers = props => {
       title: '',
       dataIndex: '',
       key: 'x',
-      render: record =>
-	        record.attachment_exists ?
-	          <DownloadBP1CDoc
-	            account_id={child_account.data.id}
-	            doc_id={record.id}
-	            filename='reconciliation_file.pdf'
-	          />
-	          : null,
+      render: (record) =>
+        record.attachment_exists ? (
+          <DownloadBP1CDoc
+            account_id={child_account.data.id}
+            doc_id={record.id}
+            filename="reconciliation_file.pdf"
+          />
+        ) : null,
     },
   ];
 
@@ -158,10 +158,7 @@ const BRTContainers = props => {
           : formatMessage({ id: 'core.Reconciliation', defaultMessage: 'Reconciliation' })
       }
       key="pagewrapper"
-      extra={[
-        <BRTChildFlush key="extraFlush" />,
-        <BRTChildSearch key="extraSearch" />,
-      ]}
+      extra={[<BRTChildFlush key="extraFlush" />, <BRTChildSearch key="extraSearch" />]}
     >
       {brt_child_account.data ? (
         <Fragment>
@@ -178,7 +175,7 @@ const BRTContainers = props => {
                   <HeaderSearch
                     className={`${gh_styles.action} ${gh_styles.search}`}
                     style={{ marginLeft: '1em', display: 'inline-flex' }}
-                    onSearch={value => {
+                    onSearch={(value) => {
                       console.log('input', value);
                     }}
                     onChange={onSearchChange}
@@ -206,7 +203,7 @@ const BRTContainers = props => {
                   pagination={isPaginated}
                   loading={dataSourceLoading}
                   size="small"
-                  rowKey={record => record.id}
+                  rowKey={(record) => record.id}
                 />
               }
             />
