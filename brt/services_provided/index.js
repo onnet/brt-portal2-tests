@@ -6,10 +6,10 @@ import Moment from 'react-moment';
 import * as _ from 'lodash';
 import numeral from 'numeral';
 
-import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
 import { PageHeaderWrapper } from '@ant-design/pro-layout';
 import { zbrtsDailyFee } from '@/pages/brt-portal/services/zbrt';
 import { cardProps } from 'onnet-portal/core/utils/props';
+import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
 import styles from 'onnet-portal/core/style.less';
 import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
 import { gregorianToDate } from 'onnet-portal/core/utils/subroutine';
@@ -31,7 +31,7 @@ const ServicesProvided = (props) => {
 
   useEffect(() => {
     if (kz_account.data) {
-      if (child_account.data && brt_child_account.data) setSalesState();
+      if (child_account.data && brt_child_account.data) SetSalesState();
       dispatch({
         type: 'kz_children/refresh',
         payload: { account_id: kz_account.data.id, method: 'GET' },
@@ -43,7 +43,7 @@ const ServicesProvided = (props) => {
     }
   }, [kz_account, brt_child_account, child_account]);
 
-  function setSalesState() {
+  function SetSalesState() {
     setDataSourceLoading(true);
     setDataSales([]);
     setDataSource([]);
@@ -208,55 +208,53 @@ const ServicesProvided = (props) => {
       extra={[<BRTChildFlush key="extraFlush" />, <BRTChildSearch key="extraSearch" />]}
     >
       {brt_child_account.data ? (
-        <Fragment>
-          <Card hoverable className={styles.card} {...cardProps}>
-            <Card.Meta
-              title={
-                <Fragment>
-                  {!isSmallDevice
-                    ? formatMessage({
-                        id: 'core.Daily_services',
-                        defaultMessage: 'Daily services',
-                      })
-                    : null}
-                  <HeaderSearch
-                    className={`${gh_styles.action} ${gh_styles.search}`}
-                    style={{ marginLeft: '1em', display: 'inline-flex' }}
-                    onSearch={(value) => {
-                      console.log('input', value);
-                    }}
-                    onChange={onSearchChange}
-                  />
-                  <p style={{ float: 'right', display: 'inline-flex' }}>
-                    {!isSmallDevice
-                      ? `${formatMessage({
-                          id: 'core.pagination',
-                          defaultMessage: 'pagination',
-                        })}: `
-                      : null}
-                    <Switch
-                      style={{ marginLeft: '1em', marginTop: '0.4em' }}
-                      checked={!!isPaginated}
-                      onChange={handlePagination}
-                      size="small"
-                    />
-                  </p>
-                </Fragment>
-              }
-              description={
-                <Table
-                  dataSource={dataSource}
-                  columns={columns}
-                  pagination={isPaginated}
-                  loading={dataSourceLoading}
-                  size="small"
-                  rowKey={(record) => record.id}
-                  expandable={{ expandedRowRender }}
+        <Card hoverable className={styles.card} {...cardProps}>
+          <Card.Meta
+            title={
+              <Fragment>
+                {!isSmallDevice
+                  ? formatMessage({
+                      id: 'core.Daily_services',
+                      defaultMessage: 'Daily services',
+                    })
+                  : null}
+                <HeaderSearch
+                  className={`${gh_styles.action} ${gh_styles.search}`}
+                  style={{ marginLeft: '1em', display: 'inline-flex' }}
+                  onSearch={(value) => {
+                    console.log('input', value);
+                  }}
+                  onChange={onSearchChange}
                 />
-              }
-            />
-          </Card>
-        </Fragment>
+                <p style={{ float: 'right', display: 'inline-flex' }}>
+                  {!isSmallDevice
+                    ? `${formatMessage({
+                        id: 'core.pagination',
+                        defaultMessage: 'pagination',
+                      })}: `
+                    : null}
+                  <Switch
+                    style={{ marginLeft: '1em', marginTop: '0.4em' }}
+                    checked={!!isPaginated}
+                    onChange={handlePagination}
+                    size="small"
+                  />
+                </p>
+              </Fragment>
+            }
+            description={
+              <Table
+                dataSource={dataSource}
+                columns={columns}
+                pagination={isPaginated}
+                loading={dataSourceLoading}
+                size="small"
+                rowKey={(record) => record.id}
+                expandable={{ expandedRowRender }}
+              />
+            }
+          />
+        </Card>
       ) : (
         <BRTChildrenTable />
       )}

@@ -13,7 +13,7 @@ import BRTChildrenTable from '../components/BRTChildrenTable';
 import BRTMaskDropDown from '../components/BRTMaskDropDown';
 
 const BRTPortal = (props) => {
-  const { dispatch, kz_account, brt_child_account } = props;
+  const { dispatch, kz_account, brt_children, brt_child_account } = props;
   const { formatMessage } = useIntl();
 
   useEffect(() => {
@@ -42,6 +42,11 @@ const BRTPortal = (props) => {
           ? brt_child_account.data.mdm_stakeholder.name
           : formatMessage({ id: 'menu.billing.accounts', defaultMessage: 'Accounts' })
       }
+      subTitle={
+        brt_children?.page_size && !brt_child_account?.data ? (
+          <>({brt_children?.page_size})</>
+        ) : null
+      }
       key="pagewrapper"
       extra={[
         <BRTChildFlush key="extraFlush" />,
@@ -66,9 +71,12 @@ const BRTPortal = (props) => {
   );
 };
 
-export default connect(({ kz_login, kz_account, kz_children, brt_child_account }) => ({
-  kz_login,
-  kz_account,
-  kz_children,
-  brt_child_account,
-}))(BRTPortal);
+export default connect(
+  ({ kz_login, kz_account, kz_children, brt_children, brt_child_account }) => ({
+    kz_login,
+    kz_account,
+    kz_children,
+    brt_children,
+    brt_child_account,
+  }),
+)(BRTPortal);

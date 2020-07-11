@@ -1,20 +1,54 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, Fragment } from 'react';
+import * as _ from 'lodash';
 import { useIntl, connect, getDvaApp } from 'umi';
 import { InfoCircleOutlined } from '@ant-design/icons';
-import { Button, Table } from 'antd';
+import { Card, Button, Table, Switch } from 'antd';
+import { useMediaQuery } from 'react-responsive';
 import info_details_fun from 'onnet-portal/core/components/info_details';
+import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
+import styles from 'onnet-portal/core/style.less';
+import { cardProps } from 'onnet-portal/core/utils/props';
+import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
 
 const ResellerChildrenTable = (props) => {
   const { settings, brt_children } = props;
   const { formatMessage } = useIntl();
 
+  const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
   const [dataSource, setDataSource] = useState([]);
+  const [dataSales, setDataSales] = useState([]);
+  const [dataSourceLoading, setDataSourceLoading] = useState(false);
+
+  const isSmallDevice = useMediaQuery({ maxWidth: 991 });
 
   useEffect(() => {
-    if (brt_children.data) {
+    if (brt_children?.data) {
+      setDataSourceLoading(true);
+      setDataSales(brt_children.data);
       setDataSource(brt_children.data);
+      setDataSourceLoading(false);
     }
   }, [brt_children]);
+
+  const onSearchChange = (value) => {
+    console.log('Value: ', value);
+    if (value.length > 1) {
+      const searchRes = _.filter(dataSales, (o) =>
+        _.includes(_.toString(Object.values(o)).toLowerCase(), value.toLowerCase()),
+      );
+      setDataSource(searchRes);
+    } else {
+      setDataSource(dataSales);
+    }
+  };
+
+  const handlePagination = (e) => {
+    if (e) {
+      setIsPaginated({ position: 'bottom' });
+    } else {
+      setIsPaginated(false);
+    }
+  };
 
   const columns = [
     {
@@ -71,15 +105,48 @@ const ResellerChildrenTable = (props) => {
   ];
 
   return (
-    <Table
-      dataSource={dataSource}
-      rowKey="id"
-      columns={columns}
-      pagination={{ position: 'both' }}
-      bordered
-      //          loading={dataSourceLoading}
-      style={{ backgroundColor: 'white' }}
-    />
+    <Card hoverable className={styles.card} {...cardProps}>
+      <Card.Meta
+        title={
+          <Fragment>
+            <HeaderSearch
+              className={`${gh_styles.action} ${gh_styles.search}`}
+              style={{ marginLeft: '1em', display: 'inline-flex' }}
+              onSearch={(value) => {
+                console.log('input', value);
+              }}
+              onChange={onSearchChange}
+            />
+            <p style={{ float: 'right', display: 'inline-flex' }}>
+              {!isSmallDevice
+                ? `${formatMessage({
+                    id: 'core.pagination',
+                    defaultMessage: 'pagination',
+                  })}: `
+                : null}
+              <Switch
+                style={{ marginLeft: '1em', marginTop: '0.4em' }}
+                checked={!!isPaginated}
+                onChange={handlePagination}
+                size="small"
+              />
+            </p>
+          </Fragment>
+        }
+        description={
+          <Table
+            dataSource={dataSource}
+            rowKey="id"
+            columns={columns}
+            bordered
+            pagination={isPaginated}
+            loading={dataSourceLoading}
+            size="small"
+            style={{ backgroundColor: 'white' }}
+          />
+        }
+      />
+    </Card>
   );
 };
 
