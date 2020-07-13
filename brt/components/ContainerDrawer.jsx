@@ -151,6 +151,7 @@ const ContainerDrawer = (props) => {
               />
             </Card>
           </Panel>
+         {( cntLedgers && cntLedgers.length > 0 ) ?
           <Panel
             header={formatMessage({
               id: 'core.Container_services',
@@ -173,6 +174,7 @@ const ContainerDrawer = (props) => {
               />
             </Card>
           </Panel>
+          : null }
         </Collapse>
       </Drawer>
     </>
