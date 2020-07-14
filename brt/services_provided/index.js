@@ -85,8 +85,8 @@ const ServicesProvided = (props) => {
       title: formatMessage({ id: 'core.Date', defaultMessage: 'Date' }),
       dataIndex: 'date',
       key: 'date',
-      render: (text, record) => record.doc_date ?
-	    <Moment format="YYYY-MM-DD">{record.doc_date}</Moment>
+      render: (text, record) => record.doc_date_iso ?
+	    <Moment format="YYYY-MM-DD">{record.doc_date_iso}</Moment>
 	    : <Moment format="YYYY-MM-DD">{gregorianToDate(record.date)}</Moment>,
     },
     {
