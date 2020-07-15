@@ -1,8 +1,9 @@
 import React, { useState, useEffect, Fragment } from 'react';
 import { useIntl, connect } from 'umi';
-import { Card, Switch, Table } from 'antd';
+import { Card, Switch, Table, DatePicker } from 'antd';
 import { useMediaQuery } from 'react-responsive';
 import Moment from 'react-moment';
+import moment from 'moment';
 import * as _ from 'lodash';
 import numeral from 'numeral';
 
@@ -12,17 +13,21 @@ import { cardProps } from 'onnet-portal/core/utils/props';
 import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
 import styles from 'onnet-portal/core/style.less';
 import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
-import { gregorianToDate } from 'onnet-portal/core/utils/subroutine';
+import { gregorianToDate, dateToGregorian } from 'onnet-portal/core/utils/subroutine';
 import DownloadDailyFeeDoc from '../components/DownloadDailyFeeDoc';
 import BRTChildFlush from '../components/BRTChildFlush';
 import BRTChildSearch from '../components/BRTChildSearch';
 import BRTChildrenTable from '../components/BRTChildrenTable';
+
+const { RangePicker } = DatePicker;
 
 const ServicesProvided = (props) => {
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
   const [dataSource, setDataSource] = useState([]);
   const [dataSales, setDataSales] = useState([]);
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
+  const [createdFrom, setCreatedFrom] = useState(moment().subtract(1, 'weeks').startOf('day'));
+  const [createdTo, setCreatedTo] = useState(moment().endOf('day'));
 
   const { dispatch, kz_account, child_account, brt_child_account } = props;
 
@@ -41,7 +46,7 @@ const ServicesProvided = (props) => {
         payload: { account_id: kz_account.data.id, method: 'GET' },
       });
     }
-  }, [kz_account, brt_child_account, child_account]);
+  }, [kz_account, brt_child_account, child_account, createdTo, createdFrom]);
 
   function SetSalesState() {
     setDataSourceLoading(true);
@@ -49,6 +54,8 @@ const ServicesProvided = (props) => {
     setDataSource([]);
     zbrtsDailyFee({
       account_id: child_account.data.id,
+      created_from: dateToGregorian(createdFrom.add(3, "hours").toDate()),
+      created_to: dateToGregorian(createdTo.add(3, "hours").toDate()),
       method: 'GET',
     })
       .then((resp) => {
@@ -79,6 +86,13 @@ const ServicesProvided = (props) => {
       setIsPaginated(false);
     }
   };
+
+  function onRangeChange(value) {
+    if (value) {
+      setCreatedFrom(value[0].startOf('day'));
+      setCreatedTo(value[1].endOf('day'));
+    }
+  }
 
   const columns = [
     {
@@ -214,11 +228,20 @@ const ServicesProvided = (props) => {
           <Card.Meta
             title={
               <Fragment>
-                {!isSmallDevice
-                  ? formatMessage({
+                {!isSmallDevice ?
+                  <>
+		{formatMessage({
                       id: 'core.Daily_services',
                       defaultMessage: 'Daily services',
-                    })
+                    })}
+                      {' '}
+                      <RangePicker
+                        format="DD.MM.YYYY"
+                        style={{ marginLeft: '1em', display: 'inline-flex' }}
+                        onChange={onRangeChange}
+                        defaultValue={[createdFrom, createdTo]}
+                      />
+                  </>
                   : null}
                 <HeaderSearch
                   className={`${gh_styles.action} ${gh_styles.search}`}
