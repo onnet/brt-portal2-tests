@@ -50,6 +50,7 @@ export default {
   'core.AdmissionDate': 'Дата приёма',
   'core.DepartureDate': 'Дата отправки',
   'core.LastOperation': 'Последняя операция',
+  'core.Invoices': 'Счета',
   'brt.truck_vizit_discharge_container': 'ВЫГРУЗКА КОНТЕЙНЕРА С АВТОТРАНСПОРТА',
   'brt.waggon_discharge_container': 'ВЫГРУЗКА КОНТЕЙНЕРА С ЖД ПЛАТФОРМЫ',
   'brt.truck_vizit_load_container': 'ФАКТ УБЫТИЯ НА АВТОТРАНСПОРТЕ',

@@ -5,140 +5,14 @@ import Moment from 'react-moment';
 import * as _ from 'lodash';
 
 import { PageHeaderWrapper } from '@ant-design/pro-layout';
-import { bp1cPayments } from '@/pages/brt-portal/services/zbrt';
+import Invoices from './Invoices';
 import Payments from './Payments';
 import Refunds from './Refunds';
 
 const BRTPaymentsRefunds = (props) => {
-  const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
-  const [dataSource, setDataSource] = useState([]);
-  const [dataPayments, setDataPayments] = useState([]);
-  const [dataSourceLoading, setDataSourceLoading] = useState(false);
-
-  const { kz_account, brt_account } = props;
+  const { brt_account } = props;
 
   const { formatMessage } = useIntl();
-
-  useEffect(() => {
-    if (kz_account.data && brt_account.data) setPaymentsState();
-  }, [kz_account, brt_account]);
-
-  function setPaymentsState() {
-    setDataSourceLoading(true);
-    setDataPayments([]);
-    setDataSource([]);
-    bp1cPayments({
-      account_id: kz_account.data.id,
-      method: 'GET',
-    })
-      .then((resp) => {
-        console.log('bp1cPayments resp: ', resp);
-        setDataPayments(resp.data);
-        setDataSource(resp.data);
-        setDataSourceLoading(false);
-      })
-      .catch(() => console.log('Oops bp1cPayments errors!'));
-  }
-
-  const onSearchChange = (value) => {
-    console.log('Value: ', value);
-    if (value.length > 1) {
-      const searchRes = _.filter(dataPayments, (o) =>
-        _.includes(_.toString(Object.values(o)).toLowerCase(), value.toLowerCase()),
-      );
-      setDataSource(searchRes);
-    } else {
-      setDataSource(dataPayments);
-    }
-  };
-
-  const handlePagination = (e) => {
-    if (e) {
-      setIsPaginated({ position: 'bottom' });
-    } else {
-      setIsPaginated(false);
-    }
-  };
-
-  const columns = [
-    {
-      title: formatMessage({ id: 'core.Date', defaultMessage: 'Date' }),
-      dataIndex: 'date',
-      key: 'date',
-      width: '7em',
-      render: (text) => <Moment format="YYYY-MM-DD">{text}</Moment>,
-    },
-    {
-      title: formatMessage({ id: 'core.Number', defaultMessage: 'Number' }),
-      dataIndex: 'number',
-      key: 'number',
-      align: 'center',
-      width: '8em',
-    },
-    {
-      title: formatMessage({ id: 'core.Payment_order', defaultMessage: 'Payment order' }),
-      dataIndex: 'payment_order',
-      key: 'payment_order',
-      align: 'center',
-      width: '15em',
-      render: (text, record) => (
-        <Fragment>
-          № {record.inputdoc_number} от <Moment format="YYYY-MM-DD">{record.inputdoc_date}</Moment>
-        </Fragment>
-      ),
-    },
-    {
-      title: formatMessage({ id: 'core.Amount', defaultMessage: 'Amount' }),
-      dataIndex: 'doc_amount',
-      key: 'doc_amount',
-      align: 'center',
-      width: '9em',
-      render: (text) => text,
-    },
-    {
-      title: formatMessage({ id: 'core.Payment_purpose', defaultMessage: 'Payment purpose' }),
-      dataIndex: 'payment_purpose',
-      key: 'payment_purpose',
-      align: 'center',
-      ellipsis: true,
-    },
-  ];
-
-  const expandedRowRender = (record) => {
-    console.log('expandedRowTable record: ', record.payment_description);
-    const cols = [
-      {
-        title: formatMessage({ id: 'core.Reason', defaultMessage: 'Reason' }),
-        dataIndex: 'invoice',
-        key: 'invoice',
-        align: 'center',
-      },
-      {
-        title: formatMessage({ id: 'core.Amount', defaultMessage: 'Amount' }),
-        dataIndex: 'settlement_payment',
-        key: 'settlement_payment',
-        align: 'center',
-        render: (text, row) =>
-          row.settlement_payment ? row.settlement_payment : row.payment_amount,
-      },
-      {
-        title: formatMessage({ id: 'core.VAT', defaultMessage: 'VAT' }),
-        dataIndex: 'tax_amount',
-        key: 'tax_amount',
-        align: 'center',
-      },
-    ];
-    return (
-      <Table
-        columns={cols}
-        dataSource={record.payment_description}
-        pagination={false}
-        footer={() => <p />}
-        bordered
-        style={{ margin: '2em' }}
-      />
-    );
-  };
 
   if (!brt_account) return null;
 
@@ -153,6 +27,7 @@ const BRTPaymentsRefunds = (props) => {
     >
       {brt_account.data ? (
         <Fragment>
+          <Invoices />
           <Payments />
           <Refunds />
         </Fragment>
@@ -161,8 +36,6 @@ const BRTPaymentsRefunds = (props) => {
   );
 };
 
-export default connect(({ kz_login, kz_account, brt_account }) => ({
-  kz_login,
-  kz_account,
+export default connect(({ brt_account }) => ({
   brt_account,
 }))(BRTPaymentsRefunds);
