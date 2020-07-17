@@ -1,47 +1,62 @@
 import React, { useState, useEffect, Fragment } from 'react';
 import { useIntl, connect } from 'umi';
-import { Card, Switch, Table } from 'antd';
+import { Card, Switch, Table, DatePicker } from 'antd';
 import { useMediaQuery } from 'react-responsive';
 import Moment from 'react-moment';
+import moment from 'moment';
 import * as _ from 'lodash';
+import numeral from 'numeral';
 
 import { PageHeaderWrapper } from '@ant-design/pro-layout';
-import { bp1cServicesProvided } from '@/pages/brt-portal/services/zbrt';
+import { zbrtsDailyFee } from '@/pages/brt-portal/services/zbrt';
 import { cardProps } from 'onnet-portal/core/utils/props';
+import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
 import styles from 'onnet-portal/core/style.less';
 import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
-import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
+import { gregorianToDate, dateToGregorian } from 'onnet-portal/core/utils/subroutine';
+import DownloadDailyFeeDoc from '../../components/DownloadDailyFeeDoc';
+import BRTChildFlush from '../../components/BRTChildFlush';
+import BRTChildSearch from '../../components/BRTChildSearch';
+import BRTChildrenTable from '../../components/BRTChildrenTable';
+
+const { RangePicker } = DatePicker;
 
 const ServicesProvided = (props) => {
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
   const [dataSource, setDataSource] = useState([]);
   const [dataSales, setDataSales] = useState([]);
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
+  const [createdFrom, setCreatedFrom] = useState(moment().subtract(1, 'weeks').startOf('day'));
+  const [createdTo, setCreatedTo] = useState(moment().endOf('day'));
 
-  const { kz_account, brt_account } = props;
+  const { dispatch, kz_account, brt_account } = props;
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
   const { formatMessage } = useIntl();
 
   useEffect(() => {
-    if (kz_account.data && brt_account.data) setSalesState();
-  }, [kz_account, brt_account]);
+    if (kz_account.data) {
+      if (kz_account.data && brt_account.data) SetSalesState();
+    }
+  }, [kz_account, brt_account, createdTo, createdFrom]);
 
-  function setSalesState() {
+  function SetSalesState() {
     setDataSourceLoading(true);
     setDataSales([]);
     setDataSource([]);
-    bp1cServicesProvided({
+    zbrtsDailyFee({
       account_id: kz_account.data.id,
+      created_from: dateToGregorian(createdFrom.add(3, "hours").toDate()),
+      created_to: dateToGregorian(createdTo.add(3, "hours").toDate()),
       method: 'GET',
     })
       .then((resp) => {
-        console.log('bp1cServicesProvided resp: ', resp);
+        console.log('zbrtsDailyFee resp: ', resp);
         setDataSales(resp.data);
         setDataSource(resp.data);
         setDataSourceLoading(false);
       })
-      .catch(() => console.log('Oops bp1cServicesProvided errors!'));
+      .catch(() => console.log('Oops zbrtsDailyFee errors!'));
   }
 
   const onSearchChange = (value) => {
@@ -64,41 +79,102 @@ const ServicesProvided = (props) => {
     }
   };
 
+  function onRangeChange(value) {
+    if (value) {
+      setCreatedFrom(value[0].startOf('day'));
+      setCreatedTo(value[1].endOf('day'));
+    }
+  }
+
   const columns = [
     {
       title: formatMessage({ id: 'core.Date', defaultMessage: 'Date' }),
       dataIndex: 'date',
       key: 'date',
-      render: (text) => <Moment format="YYYY-MM-DD">{text}</Moment>,
+      render: (text, record) => record.doc_date_iso ?
+	    <Moment format="YYYY-MM-DD">{record.doc_date_iso}</Moment>
+	    : <Moment format="YYYY-MM-DD">{gregorianToDate(record.date)}</Moment>,
     },
     {
-      title: formatMessage({ id: 'core.Number', defaultMessage: 'Number' }),
-      dataIndex: 'number',
-      key: 'number',
+      title: formatMessage({ id: 'core.Amount', defaultMessage: 'Amount' }),
+      dataIndex: 'summ_money',
+      key: 'summ_money',
       align: 'center',
+      render: (text) => numeral(text).format('0,0.00').replace(/,/g, ' '),
     },
     {
-      title: formatMessage({ id: 'core.Document_status', defaultMessage: 'Document status' }),
-      dataIndex: 'doc_status',
-      key: 'doc_status',
+      title: formatMessage({ id: 'core.ProformaInvoice', defaultMessage: 'Proforma invoice' }),
+      dataIndex: 'proforma_invoice',
+      key: 'proforma_invoice',
       align: 'center',
+      render: (text, record) =>
+        record.docs_attached?.proforma_invoice ? (
+          <DownloadDailyFeeDoc
+            account_id={kz_account.data.id}
+            doc_id={record.docs_attached?.proforma_invoice.doc_id}
+            filename={record.docs_attached?.proforma_invoice.doc_id}
+          />
+        ) : null,
+    },
+    {
+      title: formatMessage({ id: 'core.DepartureRegistry', defaultMessage: 'Departure registry' }),
+      dataIndex: 'departure_registry',
+      key: 'departure_registry',
+      align: 'center',
+      render: (text, record) =>
+        record.docs_attached?.cnts_departure_registry ? (
+          <DownloadDailyFeeDoc
+            account_id={kz_account.data.id}
+            doc_id={record.docs_attached?.cnts_departure_registry.doc_id}
+            filename={record.docs_attached?.cnts_departure_registry.doc_id}
+          />
+        ) : null,
+    },
+    {
+      title: formatMessage({ id: 'core.ArrivalRegistry', defaultMessage: 'Arrival registry' }),
+      dataIndex: 'arrival_registry',
+      key: 'arrival_registry',
+      align: 'center',
+      render: (text, record) =>
+        record.docs_attached?.cnts_arrival_registry ? (
+          <DownloadDailyFeeDoc
+            account_id={kz_account.data.id}
+            doc_id={record.docs_attached?.cnts_arrival_registry.doc_id}
+            filename={record.docs_attached?.cnts_arrival_registry.doc_id}
+          />
+        ) : null,
+    },
+    {
+      title: formatMessage({ id: 'core.StorageRegistry', defaultMessage: 'Storage registry' }),
+      dataIndex: 'storage_registry',
+      key: 'storage_registry',
+      align: 'center',
+      render: (text, record) =>
+        record.docs_attached?.cnts_storage_registry ? (
+          <DownloadDailyFeeDoc
+            account_id={kz_account.data.id}
+            doc_id={record.docs_attached?.cnts_storage_registry.doc_id}
+            filename={record.docs_attached?.cnts_storage_registry.doc_id}
+          />
+        ) : null,
     },
   ];
 
   const expandedRowRender = (record) => {
-    console.log('expandedRowTable record: ', record.services_description);
+    console.log('expandedRowTable record: ', record.fees);
     const cols = [
       {
         title: formatMessage({ id: 'core.Reason', defaultMessage: 'Reason' }),
-        dataIndex: 'nomenclature',
-        key: 'nomenclature',
+        dataIndex: 'name',
+        key: 'name',
         align: 'left',
       },
       {
         title: formatMessage({ id: 'core.Price', defaultMessage: 'Price' }),
-        dataIndex: 'price',
-        key: 'price',
+        dataIndex: 'rate_money',
+        key: 'rate_money',
         align: 'center',
+        render: (text) => numeral(text).format('0,0.00').replace(/,/g, ' '),
       },
       {
         title: formatMessage({ id: 'core.Quantity', defaultMessage: 'Quantity' }),
@@ -108,22 +184,18 @@ const ServicesProvided = (props) => {
       },
       {
         title: formatMessage({ id: 'core.Amount', defaultMessage: 'Amount' }),
-        dataIndex: 'amount',
-        key: 'amount',
+        dataIndex: 'cost_money',
+        key: 'cost_money',
         align: 'center',
-      },
-      {
-        title: formatMessage({ id: 'core.VAT', defaultMessage: 'VAT' }),
-        dataIndex: 'tax_amount',
-        key: 'tax_amount',
-        align: 'center',
+        render: (text) => numeral(text).format('0,0.00').replace(/,/g, ' '),
       },
     ];
     return (
       <Table
         columns={cols}
-        dataSource={record.services_description}
+        dataSource={record.fees}
         pagination={false}
+        rowKey="nomenclature_key"
         footer={() => <p />}
         bordered
         style={{ margin: '2em' }}
@@ -141,64 +213,76 @@ const ServicesProvided = (props) => {
           : formatMessage({ id: 'core.Services_provided', defaultMessage: 'Services provided' })
       }
       key="pagewrapper"
+      extra={[<BRTChildFlush key="extraFlush" />, <BRTChildSearch key="extraSearch" />]}
     >
       {brt_account.data ? (
-        <Fragment>
-          <Card hoverable className={styles.card} {...cardProps}>
-            <Card.Meta
-              title={
-                <Fragment>
-                  {!isSmallDevice
-                    ? formatMessage({
-                        id: 'core.Daily_services',
-                        defaultMessage: 'Daily services',
-                      })
-                    : null}
-                  <HeaderSearch
-                    className={`${gh_styles.action} ${gh_styles.search}`}
-                    style={{ marginLeft: '1em', display: 'inline-flex' }}
-                    onSearch={(value) => {
-                      console.log('input', value);
-                    }}
-                    onChange={onSearchChange}
-                  />
-                  <p style={{ float: 'right', display: 'inline-flex' }}>
-                    {!isSmallDevice
-                      ? `${formatMessage({
-                          id: 'core.pagination',
-                          defaultMessage: 'pagination',
-                        })}: `
-                      : null}
-                    <Switch
-                      style={{ marginLeft: '1em', marginTop: '0.4em' }}
-                      checked={!!isPaginated}
-                      onChange={handlePagination}
-                      size="small"
-                    />
-                  </p>
-                </Fragment>
-              }
-              description={
-                <Table
-                  dataSource={dataSource}
-                  columns={columns}
-                  pagination={isPaginated}
-                  loading={dataSourceLoading}
-                  size="small"
-                  rowKey={(record) => record.id}
-                  expandable={{ expandedRowRender }}
+        <Card hoverable className={styles.card} {...cardProps}>
+          <Card.Meta
+            title={
+              <Fragment>
+                {!isSmallDevice ?
+                  <>
+		{formatMessage({
+                      id: 'core.Daily_services',
+                      defaultMessage: 'Daily services',
+                    })}
+                      {' '}
+                      <RangePicker
+                        format="DD.MM.YYYY"
+                        style={{ marginLeft: '1em', display: 'inline-flex' }}
+                        onChange={onRangeChange}
+                        defaultValue={[createdFrom, createdTo]}
+                      />
+                  </>
+                  : null}
+                <HeaderSearch
+                  className={`${gh_styles.action} ${gh_styles.search}`}
+                  style={{ marginLeft: '1em', display: 'inline-flex' }}
+                  onSearch={(value) => {
+                    console.log('input', value);
+                  }}
+                  onChange={onSearchChange}
                 />
-              }
-            />
-          </Card>
-        </Fragment>
-      ) : null}
+                <p style={{ float: 'right', display: 'inline-flex' }}>
+                  {!isSmallDevice
+                    ? `${formatMessage({
+                        id: 'core.pagination',
+                        defaultMessage: 'pagination',
+                      })}: `
+                    : null}
+                  <Switch
+                    style={{ marginLeft: '1em', marginTop: '0.4em' }}
+                    checked={!!isPaginated}
+                    onChange={handlePagination}
+                    size="small"
+                  />
+                </p>
+              </Fragment>
+            }
+            description={
+              <Table
+                dataSource={dataSource}
+                columns={columns}
+                pagination={isPaginated}
+                loading={dataSourceLoading}
+                size="small"
+                rowKey={(record) => record.id}
+                expandable={{ expandedRowRender }}
+              />
+            }
+          />
+        </Card>
+      ) : (
+        <BRTChildrenTable />
+      )}
     </PageHeaderWrapper>
   );
 };
 
-export default connect(({ kz_login, kz_account, brt_account }) => ({
-  kz_login,
-  kz_account,
-  brt_account,
-}))(ServicesProvided);
+export default connect(
+  ({ kz_login, kz_account, brt_account }) => ({
+    kz_login,
+    kz_account,
+    brt_account,
+  }),
+)(ServicesProvided);
