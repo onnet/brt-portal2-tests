@@ -3,19 +3,24 @@ import { useIntl, connect } from 'umi';
 import { Card, Switch, Table } from 'antd';
 import { useMediaQuery } from 'react-responsive';
 import Moment from 'react-moment';
+import moment from 'moment';
+import numeral from 'numeral';
 import * as _ from 'lodash';
 
-import { bp1cPayments } from '@/pages/brt-portal/services/zbrt';
+import { zbrtsAPPI } from '@/pages/brt-portal/services/zbrt';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from 'onnet-portal/core/style.less';
 import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
 import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
+import { gregorianToDate, dateToGregorian } from 'onnet-portal/core/utils/subroutine';
 
 const Invoices = (props) => {
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
   const [dataSource, setDataSource] = useState([]);
-  const [dataPayments, setDataPayments] = useState([]);
+  const [dataInvoices, setDataInvoices] = useState([]);
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
+  const [createdFrom, setCreatedFrom] = useState(moment().subtract(1, 'weeks').startOf('day'));
+  const [createdTo, setCreatedTo] = useState(moment().endOf('day'));
 
   const { kz_account, brt_account } = props;
 
@@ -23,35 +28,37 @@ const Invoices = (props) => {
   const { formatMessage } = useIntl();
 
   useEffect(() => {
-    if (kz_account.data && brt_account.data) setPayments();
+    if (kz_account.data && brt_account.data) setInvoices();
   }, [kz_account, brt_account]);
 
-  function setPayments() {
+  function setInvoices() {
     setDataSourceLoading(true);
-    setDataPayments([]);
+    setDataInvoices([]);
     setDataSource([]);
-    bp1cPayments({
+    zbrtsAPPI({
       account_id: kz_account.data.id,
+      created_from: dateToGregorian(createdFrom.add(3, "hours").toDate()),
+      created_to: dateToGregorian(createdTo.add(3, "hours").toDate()),
       method: 'GET',
     })
       .then((resp) => {
-        console.log('bp1cPayments resp: ', resp);
-        setDataPayments(resp.data);
+        console.log('zbrtsAPPI resp: ', resp);
+        setDataInvoices(resp.data);
         setDataSource(resp.data);
         setDataSourceLoading(false);
       })
-      .catch(() => console.log('Oops bp1cPayments errors!'));
+      .catch(() => console.log('Oops zbrtsAPPI errors!'));
   }
 
   const onSearchChange = (value) => {
     console.log('Value: ', value);
     if (value.length > 1) {
-      const searchRes = _.filter(dataPayments, (o) =>
+      const searchRes = _.filter(dataInvoices, (o) =>
         _.includes(_.toString(Object.values(o)).toLowerCase(), value.toLowerCase()),
       );
       setDataSource(searchRes);
     } else {
-      setDataSource(dataPayments);
+      setDataSource(dataInvoices);
     }
   };
 
@@ -79,18 +86,6 @@ const Invoices = (props) => {
       width: '8em',
     },
     {
-      title: formatMessage({ id: 'core.Payment_order', defaultMessage: 'Payment order' }),
-      dataIndex: 'payment_order',
-      key: 'payment_order',
-      align: 'center',
-      width: '15em',
-      render: (text, record) => (
-        <Fragment>
-          № {record.inputdoc_number} от <Moment format="YYYY-MM-DD">{record.inputdoc_date}</Moment>
-        </Fragment>
-      ),
-    },
-    {
       title: formatMessage({ id: 'core.Amount', defaultMessage: 'Amount' }),
       dataIndex: 'doc_amount',
       key: 'doc_amount',
@@ -106,42 +101,6 @@ const Invoices = (props) => {
       ellipsis: true,
     },
   ];
-
-  const expandedRowRender = (record) => {
-    console.log('expandedRowTable record: ', record.payment_description);
-    const cols = [
-      {
-        title: formatMessage({ id: 'core.Reason', defaultMessage: 'Reason' }),
-        dataIndex: 'invoice',
-        key: 'invoice',
-        align: 'center',
-      },
-      {
-        title: formatMessage({ id: 'core.Amount', defaultMessage: 'Amount' }),
-        dataIndex: 'settlement_payment',
-        key: 'settlement_payment',
-        align: 'center',
-        render: (text, rec) =>
-          rec.settlement_payment ? rec.settlement_payment : rec.payment_amount,
-      },
-      {
-        title: formatMessage({ id: 'core.VAT', defaultMessage: 'VAT' }),
-        dataIndex: 'tax_amount',
-        key: 'tax_amount',
-        align: 'center',
-      },
-    ];
-    return (
-      <Table
-        columns={cols}
-        dataSource={record.payment_description}
-        pagination={false}
-        footer={() => <p />}
-        bordered
-        style={{ margin: '2em' }}
-      />
-    );
-  };
 
   return (
     <Card hoverable className={styles.card} {...cardProps}>
@@ -186,7 +145,6 @@ const Invoices = (props) => {
             loading={dataSourceLoading}
             size="small"
             rowKey={(record) => record.id}
-            expandable={{ expandedRowRender }}
           />
         }
       />

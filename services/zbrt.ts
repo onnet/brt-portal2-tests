@@ -119,3 +119,16 @@ export function zbrtsDailyFeeDoc(params) {
     responseType: 'blob',
   });
 }
+
+export function zbrtsAPPI(params: FormDataTyp): Promise<any> {
+  return kzRequest(`${accountsUrl(params)}/zbrts/appi${timeRange(params)}`, params);
+}
+
+export function zbrtsAPPIDoc(params) {
+  const url = `${accountsUrl(params)}/zbrts/appi/${params.doc_id}?accept=pdf`;
+  return request(url, {
+    method: 'GET',
+    headers: PDF_HEADERS(),
+    responseType: 'blob',
+  });
+}
