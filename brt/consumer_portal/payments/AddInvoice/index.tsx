@@ -1,15 +1,20 @@
-import { PlusCircleOutlined, DownloadOutlined, ExclamationCircleOutlined } from '@ant-design/icons';
+import React, { useRef, useState } from 'react';
+import { useIntl, connect } from 'umi';
+import { PlusCircleOutlined, DownloadOutlined, ExclamationCircleOutlined, LoadingOutlined } from '@ant-design/icons';
 import { AutoComplete, Input, Popconfirm, message, Modal } from 'antd';
 import useMergeValue from 'use-merge-value';
 import { AutoCompleteProps } from 'antd/es/auto-complete';
-import React, { useRef } from 'react';
+import { zbrtsAPPI } from '@/pages/brt-portal/services/zbrt';
 
 import classNames from 'classnames';
 import styles from './index.less';
 
 const AddInvoice = (props) => {
+
+  const [appiCreating, setAPPICreating] = useState(false);
+
   const {
-    className,
+    kz_account,
   } = props;
 
   const inputRef = useRef(null);
@@ -44,6 +49,17 @@ const AddInvoice = (props) => {
       content: `Amount: ${value}`,
       onOk() {
         console.log('OK');
+        setAPPICreating(true);
+        zbrtsAPPI({
+          account_id: kz_account.data.id,
+          method: 'PUT',
+          data: { appi_amount: value,},
+        })
+          .then((resp) => {
+            console.log('zbrtsAPPI PUT resp: ', resp);
+            setAPPICreating(false);
+          })
+          .catch(() => console.log('Oops zbrtsAPPI PUT errors!'));
       },
       onCancel() {
         console.log('Cancel');
@@ -62,7 +78,21 @@ const AddInvoice = (props) => {
         }
       }}
     >
-      {value ? 
+      {!value ? 
+      <PlusCircleOutlined
+        key="Icon"
+        style={{
+          cursor: 'pointer',
+        }}
+      />
+      : appiCreating ?
+      <LoadingOutlined
+        key="Icon"
+        style={{
+          cursor: 'pointer',
+        }}
+      /> 
+      :
       <DownloadOutlined
         key="Icon"
         style={{
@@ -70,13 +100,7 @@ const AddInvoice = (props) => {
         }}
         onClick={MaybeInvoice}
       /> 
-      :
-      <PlusCircleOutlined
-        key="Icon"
-        style={{
-          cursor: 'pointer',
-        }}
-      />} 
+      } 
       <AutoComplete
         key="AutoComplete"
         className={inputClass}
@@ -107,4 +131,8 @@ const AddInvoice = (props) => {
   );
 };
 
-export default AddInvoice;
+export default connect(({ kz_account, brt_account }) => ({
+  kz_account,
+  brt_account,
+}))(AddInvoice);
+
