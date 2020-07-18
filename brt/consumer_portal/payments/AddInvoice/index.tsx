@@ -1,5 +1,5 @@
-import { PlusCircleOutlined, DownloadOutlined } from '@ant-design/icons';
-import { AutoComplete, Input } from 'antd';
+import { PlusCircleOutlined, DownloadOutlined, ExclamationCircleOutlined } from '@ant-design/icons';
+import { AutoComplete, Input, Popconfirm, message, Modal } from 'antd';
 import useMergeValue from 'use-merge-value';
 import { AutoCompleteProps } from 'antd/es/auto-complete';
 import React, { useRef } from 'react';
@@ -12,9 +12,9 @@ const AddInvoice = (props) => {
     className,
   } = props;
 
-  const inputRef = useRef<Input | null>(null);
+  const inputRef = useRef(null);
 
-  const [value, setValue] = useMergeValue<string | undefined>('', {
+  const [value, setValue] = useMergeValue('', {
     value: props.value,
   });
 
@@ -25,6 +25,31 @@ const AddInvoice = (props) => {
   const inputClass = classNames(styles.input, {
     [styles.show]: searchMode,
   });
+
+  const { confirm } = Modal;
+
+  const onInputChange = val => {
+    const reg = /^-?\d*(\.\d*)?$/;
+    if ((!isNaN(val) && reg.test(val)) || val === '' || val === '-') {
+      setValue(val);
+    } else {
+      message.error(`${val} is not a number`);
+    }
+  };
+
+  const MaybeInvoice = () => {
+    confirm({
+      title: 'Do you Want to create Invoice?',
+      icon: <ExclamationCircleOutlined />,
+      content: `Amount: ${value}`,
+      onOk() {
+        console.log('OK');
+      },
+      onCancel() {
+        console.log('Cancel');
+      },
+    });
+  }
 
   return (
     <div
@@ -43,6 +68,7 @@ const AddInvoice = (props) => {
         style={{
           cursor: 'pointer',
         }}
+        onClick={MaybeInvoice}
       /> 
       :
       <PlusCircleOutlined
@@ -59,7 +85,7 @@ const AddInvoice = (props) => {
           height: 26,
           marginTop: -6,
         }}
-        onChange={setValue}
+        onChange={onInputChange}
       >
         <Input
           ref={inputRef}
@@ -67,6 +93,7 @@ const AddInvoice = (props) => {
           onKeyDown={(e) => {
             if (e.key === 'Enter') {
               console.log('onKeyDown Enter', value);
+              MaybeInvoice();
             }
           }}
           onBlur={() => {
