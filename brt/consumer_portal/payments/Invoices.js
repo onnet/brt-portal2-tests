@@ -11,6 +11,7 @@ import { zbrtsAPPI } from '@/pages/brt-portal/services/zbrt';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from 'onnet-portal/core/style.less';
 import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
+import AddInvoice from './AddInvoice';
 import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
 import { gregorianToDate, dateToGregorian } from 'onnet-portal/core/utils/subroutine';
 
@@ -113,6 +114,11 @@ const Invoices = (props) => {
                   defaultMessage: 'Invoices',
                 })
               : null}
+            <AddInvoice
+              className={`${gh_styles.action} ${gh_styles.search}`}
+              style={{ marginLeft: '1em', display: 'inline-flex' }}
+              onChange={onSearchChange}
+            />
             <HeaderSearch
               className={`${gh_styles.action} ${gh_styles.search}`}
               style={{ marginLeft: '1em', display: 'inline-flex' }}
