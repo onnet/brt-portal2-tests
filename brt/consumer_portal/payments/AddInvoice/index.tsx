@@ -3,8 +3,9 @@ import { useIntl, connect } from 'umi';
 import { PlusCircleOutlined, DownloadOutlined, ExclamationCircleOutlined, LoadingOutlined } from '@ant-design/icons';
 import { AutoComplete, Input, Popconfirm, message, Modal } from 'antd';
 import useMergeValue from 'use-merge-value';
+import download from 'downloadjs';
 import { AutoCompleteProps } from 'antd/es/auto-complete';
-import { zbrtsAPPI } from '@/pages/brt-portal/services/zbrt';
+import { zbrtsAPPI, zbrtsAPPIDoc } from '@/pages/brt-portal/services/zbrt';
 
 import classNames from 'classnames';
 import styles from './index.less';
@@ -15,6 +16,7 @@ const AddInvoice = (props) => {
 
   const {
     kz_account,
+    loadInvoices,
   } = props;
 
   const inputRef = useRef(null);
@@ -57,7 +59,16 @@ const AddInvoice = (props) => {
         })
           .then((resp) => {
             console.log('zbrtsAPPI PUT resp: ', resp);
-            setAPPICreating(false);
+            zbrtsAPPIDoc({
+              account_id: kz_account.data.id,
+              doc_id: resp.data.id,
+            })
+            .then((resp2) => {
+              console.log('zbrtsAPPIDoc PUT resp2: ', resp2);
+              download(resp2, `${resp.data.id}.pdf`, 'application/pdf');
+              setAPPICreating(false);
+              loadInvoices();
+            })
           })
           .catch(() => console.log('Oops zbrtsAPPI PUT errors!'));
       },

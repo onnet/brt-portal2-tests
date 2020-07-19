@@ -12,6 +12,7 @@ import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from 'onnet-portal/core/style.less';
 import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
 import AddInvoice from './AddInvoice';
+import DownloadAPPIDoc from './DownloadAPPIDoc';
 import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
 import { gregorianToDate, dateToGregorian } from 'onnet-portal/core/utils/subroutine';
 
@@ -29,10 +30,10 @@ const Invoices = (props) => {
   const { formatMessage } = useIntl();
 
   useEffect(() => {
-    if (kz_account.data && brt_account.data) setInvoices();
+    if (kz_account.data && brt_account.data) loadInvoices();
   }, [kz_account, brt_account]);
 
-  function setInvoices() {
+  function loadInvoices() {
     setDataSourceLoading(true);
     setDataInvoices([]);
     setDataSource([]);
@@ -101,6 +102,16 @@ const Invoices = (props) => {
       align: 'center',
       ellipsis: true,
     },
+    {
+      key: 'download_proforma_invoice',
+      align: 'center',
+      render: (text, record) =>
+          <DownloadAPPIDoc
+            account_id={kz_account.data.id}
+            doc_id={record.id}
+          />
+    },
+
   ];
 
   return (
@@ -117,7 +128,7 @@ const Invoices = (props) => {
             <AddInvoice
               className={`${gh_styles.action} ${gh_styles.search}`}
               style={{ marginLeft: '1em', display: 'inline-flex' }}
-              onChange={onSearchChange}
+              loadInvoices={loadInvoices}
             />
             <HeaderSearch
               className={`${gh_styles.action} ${gh_styles.search}`}
