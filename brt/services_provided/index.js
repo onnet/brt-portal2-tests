@@ -119,7 +119,7 @@ const ServicesProvided = (props) => {
         record.docs_attached?.proforma_invoice ? (
           <DownloadDailyFeeDoc
             account_id={child_account.data.id}
-            doc_id={record.docs_attached?.proforma_invoice.doc_id}
+            doc_id={record.id}
             filename={record.docs_attached?.proforma_invoice.doc_id}
           />
         ) : null,
@@ -133,7 +133,7 @@ const ServicesProvided = (props) => {
         record.docs_attached?.cnts_departure_registry ? (
           <DownloadDailyFeeDoc
             account_id={child_account.data.id}
-            doc_id={record.docs_attached?.cnts_departure_registry.doc_id}
+            doc_id={record.id}
             filename={record.docs_attached?.cnts_departure_registry.doc_id}
           />
         ) : null,
@@ -147,7 +147,7 @@ const ServicesProvided = (props) => {
         record.docs_attached?.cnts_arrival_registry ? (
           <DownloadDailyFeeDoc
             account_id={child_account.data.id}
-            doc_id={record.docs_attached?.cnts_arrival_registry.doc_id}
+            doc_id={record.id}
             filename={record.docs_attached?.cnts_arrival_registry.doc_id}
           />
         ) : null,
@@ -161,7 +161,7 @@ const ServicesProvided = (props) => {
         record.docs_attached?.cnts_storage_registry ? (
           <DownloadDailyFeeDoc
             account_id={child_account.data.id}
-            doc_id={record.docs_attached?.cnts_storage_registry.doc_id}
+            doc_id={record.id}
             filename={record.docs_attached?.cnts_storage_registry.doc_id}
           />
         ) : null,
