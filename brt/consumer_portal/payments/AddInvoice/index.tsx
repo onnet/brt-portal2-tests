@@ -4,6 +4,7 @@ import { PlusCircleOutlined, DownloadOutlined, ExclamationCircleOutlined, Loadin
 import { AutoComplete, Input, Popconfirm, message, Modal } from 'antd';
 import useMergeValue from 'use-merge-value';
 import download from 'downloadjs';
+import numeral from 'numeral';
 import { AutoCompleteProps } from 'antd/es/auto-complete';
 import { zbrtsAPPI, zbrtsAPPIDoc } from '@/pages/brt-portal/services/zbrt';
 
@@ -20,6 +21,7 @@ const AddInvoice = (props) => {
   } = props;
 
   const inputRef = useRef(null);
+  const { formatMessage } = useIntl();
 
   const [value, setValue] = useMergeValue('', {
     value: props.value,
@@ -46,9 +48,10 @@ const AddInvoice = (props) => {
 
   const MaybeInvoice = () => {
     confirm({
-      title: 'Do you Want to create Invoice?',
+      title: formatMessage({ id: 'core.do_you_want_to_create_invoice',
+                             defaultMessage: 'Do you want to create an invoice?' }),
       icon: <ExclamationCircleOutlined />,
-      content: `Amount: ${value}`,
+      content: `${formatMessage({ id: 'core.Amount', defaultMessage: 'Amount' })}: ${numeral(value).format('0,0.00').replace(/,/g, ' ')}`,
       onOk() {
         console.log('OK');
         setAPPICreating(true);
@@ -67,6 +70,7 @@ const AddInvoice = (props) => {
               console.log('zbrtsAPPIDoc PUT resp2: ', resp2);
               download(resp2, `${resp.data.id}.pdf`, 'application/pdf');
               setAPPICreating(false);
+              setValue('');
               loadInvoices();
             })
           })
@@ -124,7 +128,8 @@ const AddInvoice = (props) => {
       >
         <Input
           ref={inputRef}
-          placeholder="Input amount"
+          placeholder={formatMessage({ id: 'core.InputAmount',
+                                       defaultMessage: 'Input amount' })}
           onKeyDown={(e) => {
             if (e.key === 'Enter') {
               console.log('onKeyDown Enter', value);

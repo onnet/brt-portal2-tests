@@ -93,7 +93,7 @@ const Invoices = (props) => {
       key: 'amount',
       align: 'center',
       width: '9em',
-      render: (text) => text,
+      render: (text) => numeral(text).format('0,0.00').replace(/,/g, ' '),
     },
     {
       title: formatMessage({ id: 'core.Payment_purpose', defaultMessage: 'Payment purpose' }),
@@ -121,8 +121,8 @@ const Invoices = (props) => {
           <Fragment>
             {!isSmallDevice
               ? formatMessage({
-                  id: 'core.Invoices',
-                  defaultMessage: 'Invoices',
+                  id: 'core.AdvanceInvoices',
+                  defaultMessage: 'Advance invoices',
                 })
               : null}
             <AddInvoice
