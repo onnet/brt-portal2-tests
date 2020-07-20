@@ -214,6 +214,10 @@ const ServicesProvided = (props) => {
     );
   };
 
+  const onDrawerClose = () => {
+    setIsOneTimeSvcDrawerVisible(false);
+  };
+
   if (!brt_child_account) return null;
 
   return (
@@ -239,7 +243,8 @@ const ServicesProvided = (props) => {
                       defaultMessage: 'Daily services',
                     })}
                       <PlusCircleOutlined
-                        style={{ marginLeft: '1em', display: 'inline-flex' }}
+                        style={{ marginLeft: '1em', display: 'inline-flex', cursor: 'pointer' }}
+			onClick={() => setIsOneTimeSvcDrawerVisible(true)}
                       />
                       <RangePicker
                         format="DD.MM.YYYY"
@@ -286,7 +291,10 @@ const ServicesProvided = (props) => {
             }
           />
         </Card>
-        <OneTimeSvcDrawer />
+        <OneTimeSvcDrawer
+          isOneTimeSvcDrawerVisible={isOneTimeSvcDrawerVisible}
+          onDrawerClose={onDrawerClose}
+        />
         </Fragment>
       ) : (
         <BRTChildrenTable />

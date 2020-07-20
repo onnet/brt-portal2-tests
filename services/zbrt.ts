@@ -132,3 +132,7 @@ export function zbrtsAPPIDoc(params) {
     responseType: 'blob',
   });
 }
+
+export function ledgers(params: FormDataTyp): Promise<any> {
+  return kzRequest(`${accountsUrl(params)}/ledgers${timeRange(params)}`, params);
+}
