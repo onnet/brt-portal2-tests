@@ -1,6 +1,7 @@
 import React, { useState, useEffect, Fragment } from 'react';
 import { useIntl, connect } from 'umi';
 import { Card, Switch, Table, DatePicker } from 'antd';
+import { PlusCircleOutlined } from '@ant-design/icons';
 import { useMediaQuery } from 'react-responsive';
 import Moment from 'react-moment';
 import moment from 'moment';
@@ -18,6 +19,7 @@ import DownloadDailyFeeDoc from '../components/DownloadDailyFeeDoc';
 import BRTChildFlush from '../components/BRTChildFlush';
 import BRTChildSearch from '../components/BRTChildSearch';
 import BRTChildrenTable from '../components/BRTChildrenTable';
+import OneTimeSvcDrawer from '../components/OneTimeSvcDrawer';
 
 const { RangePicker } = DatePicker;
 
@@ -28,6 +30,7 @@ const ServicesProvided = (props) => {
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
   const [createdFrom, setCreatedFrom] = useState(moment().subtract(1, 'weeks').startOf('day'));
   const [createdTo, setCreatedTo] = useState(moment().endOf('day'));
+  const [isOneTimeSvcDrawerVisible, setIsOneTimeSvcDrawerVisible] = useState(false);
 
   const { dispatch, kz_account, child_account, brt_child_account } = props;
 
@@ -234,7 +237,9 @@ const ServicesProvided = (props) => {
                       id: 'core.Daily_services',
                       defaultMessage: 'Daily services',
                     })}
-                      {' '}
+                      <PlusCircleOutlined
+                        style={{ marginLeft: '1em', display: 'inline-flex' }}
+                      />
                       <RangePicker
                         format="DD.MM.YYYY"
                         style={{ marginLeft: '1em', display: 'inline-flex' }}

@@ -22,6 +22,8 @@ const BRTUserModel: BRTUserModelType = {
   effects: {
     *refresh({ payload }, { call, put }) {
       if (!payload.owner_id) return;
+      const redux_state = getDvaApp()._store.getState();
+      if (redux_state?.kz_account?.data?.is_reseller) return;
       const response = yield call(zbrtUser, payload);
       if (response?.status === 'success') {
         yield put({
