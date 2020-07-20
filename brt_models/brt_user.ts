@@ -23,7 +23,7 @@ const BRTUserModel: BRTUserModelType = {
     *refresh({ payload }, { call, put }) {
       if (!payload.owner_id) return;
       const response = yield call(zbrtUser, payload);
-      if (response.status === 'success') {
+      if (response?.status === 'success') {
         yield put({
           type: 'update',
           payload: response.data,
