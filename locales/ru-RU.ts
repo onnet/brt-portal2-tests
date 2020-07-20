@@ -50,6 +50,7 @@ export default {
   'core.AdmissionDate': 'Дата приёма',
   'core.DepartureDate': 'Дата отправки',
   'core.LastOperation': 'Последняя операция',
+  'core.Rates': 'Тарифы',
   'core.Invoices': 'Счета',
   'core.InputAmount': 'Введите сумму',
   'core.AdvanceInvoices': 'Авансовые счета',

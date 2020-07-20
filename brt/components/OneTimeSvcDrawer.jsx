@@ -4,18 +4,18 @@ import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
 import { useIntl, connect } from 'umi';
 import moment from 'moment';
-import { Drawer, Timeline, Collapse, Card, Table } from 'antd';
+import { Drawer, Timeline, Collapse, Card, Table, Button } from 'antd';
 import { gregorianToDate, dateToGregorian } from 'onnet-portal/core/utils/subroutine';
 import { ledgers } from '@/pages/brt-portal/services/zbrt';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from 'onnet-portal/core/style.less';
-import ContainerActionDrawer from './ContainerActionDrawer';
+import RatesDrawer from './RatesDrawer';
 
 const { Panel } = Collapse;
 
 const ContainerDrawer = (props) => {
-  const [isActionDrawerVisible, setIsActionDrawerVisible] = useState(false);
-  const [selectedAction, setSelectedAction] = useState(false);
+  const [isRatesDrawerVisible, setIsRatesDrawerVisible] = useState(false);
+  const [selectedService, setSelectedService] = useState(false);
   const [ledgersBag, setLedgersBag] = useState([]);
   const [createdFrom, setCreatedFrom] = useState(moment().subtract(1, 'days').startOf('day'));
   const [createdTo, setCreatedTo] = useState(moment().endOf('day'));
@@ -54,9 +54,9 @@ const ContainerDrawer = (props) => {
       .catch(() => console.log('Oops errors!'));
   }
 
-  const onActionDrawerClose = () => {
-    setIsActionDrawerVisible(false);
-    setSelectedAction(false);
+  const onRatesDrawerClose = () => {
+    setIsRatesDrawerVisible(false);
+    setSelectedService(false);
   };
 
   const columns = [
@@ -117,10 +117,11 @@ const ContainerDrawer = (props) => {
                 description={
                   <Fragment>
 		    Hello
-                    <ContainerActionDrawer
-                      selectedAction={selectedAction}
-                      onActionDrawerClose={onActionDrawerClose}
-                      isActionDrawerVisible={isActionDrawerVisible}
+                    <Button />
+                    <RatesDrawer
+                      selectedService={selectedService}
+                      onRatesDrawerClose={onRatesDrawerClose}
+                      isRatesDrawerVisible={isRatesDrawerVisible}
                     />
                   </Fragment>
                 }

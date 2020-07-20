@@ -57,6 +57,7 @@ export default {
   'core.AdmissionDate': 'Admission date',
   'core.DepartureDate': 'Departure date',
   'core.LastOperation': 'Last operation',
+  'core.Rates': 'Rates',
   'core.Invoices': 'Invoices',
   'core.AdvanceInvoices': 'Advance invoices',
   'core.InputAmount': 'Input amount',
