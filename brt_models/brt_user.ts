@@ -28,7 +28,7 @@ const BRTUserModel: BRTUserModelType = {
       if (response?.status === 'success') {
         yield put({
           type: 'update',
-          payload: response.data,
+          payload: response?.data,
         });
       } else {
         yield put({

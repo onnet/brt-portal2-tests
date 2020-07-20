@@ -227,6 +227,7 @@ const ServicesProvided = (props) => {
       extra={[<BRTChildFlush key="extraFlush" />, <BRTChildSearch key="extraSearch" />]}
     >
       {brt_child_account.data ? (
+        <Fragment>
         <Card hoverable className={styles.card} {...cardProps}>
           <Card.Meta
             title={
@@ -285,6 +286,8 @@ const ServicesProvided = (props) => {
             }
           />
         </Card>
+        <OneTimeSvcDrawer />
+        </Fragment>
       ) : (
         <BRTChildrenTable />
       )}
