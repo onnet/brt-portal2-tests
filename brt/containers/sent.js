@@ -59,6 +59,7 @@ const BRTContainers = (props) => {
     zbrtContainers({
       account_id: child_account.data.id,
       cnt_lookup_key: 'modb',
+      lookup_field: 'latest_event',
       created_to: dateToGregorian(createdTo.toDate()),
       created_from: dateToGregorian(createdFrom.toDate()),
       method: 'GET',
@@ -102,10 +103,12 @@ const BRTContainers = (props) => {
     setSelectedContainer(false);
   };
 
-  function onRangeChange(value) {
+  function onRangeChange(value, dateString) {
     if (value) {
+	    console.log("onRangeChange value: ~p", value);
+	    console.log("onRangeChange dateString: ~p", dateString);
       setCreatedFrom(value[0]);
-      setCreatedTo(value[1]);
+      setCreatedTo(value[1].endOf('day'));
     }
   }
 
@@ -141,6 +144,7 @@ const BRTContainers = (props) => {
                   <DownloadCntListCSV
                     style={{ cursor: 'pointer' }}
                     account_id={child_account?.data?.id}
+                    lookup_field='latest_event'
                     cnt_lookup_key="sent"
                     created_to={dateToGregorian(createdTo.toDate())}
                     created_from={dateToGregorian(createdFrom.toDate())}
@@ -149,6 +153,7 @@ const BRTContainers = (props) => {
                   <DownloadCntListPDF
                     style={{ cursor: 'pointer' }}
                     account_id={child_account?.data?.id}
+                    lookup_field='latest_event'
                     cnt_lookup_key="sent"
                     created_to={dateToGregorian(createdTo.toDate())}
                     created_from={dateToGregorian(createdFrom.toDate())}

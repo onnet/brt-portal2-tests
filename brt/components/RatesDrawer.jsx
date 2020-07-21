@@ -32,7 +32,7 @@ const ContainerActionDrawer = (props) => {
     setActionData({});
     zbrts({
       account_id: child_account.data.id,
-      doc_id: "rates",
+      doc_id: "zbrt_rates",
       method: 'GET',
     })
       .then((resp) => {

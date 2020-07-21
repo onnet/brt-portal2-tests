@@ -97,6 +97,7 @@ const BasicLayout: React.FC = (props) => {
     }
     return () => {
       console.log('kz_login.data yet...');
+      history.push('/ext/login');
     };
   }, [kz_account, kz_user, brt_user, authority]);
 

@@ -7,13 +7,14 @@ import { zbrtContainersPdf } from '../../services/zbrt';
 const DownloadCntListPDF = (props) => {
   const [isLoading, setIsLoading] = useState(false);
 
-  const { account_id, cnt_lookup_key, created_from, created_to, filename } = props;
+  const { account_id, cnt_lookup_key, created_from, created_to, lookup_field, filename } = props;
 
   const downloadDoc = () => {
     setIsLoading(true);
     zbrtContainersPdf({
       account_id,
       cnt_lookup_key,
+      lookup_field,
       created_from,
       created_to,
       filename,

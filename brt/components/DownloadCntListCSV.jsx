@@ -7,13 +7,14 @@ import { zbrtContainersCsv } from '../../services/zbrt';
 const DownloadCntListCSV = (props) => {
   const [isLoading, setIsLoading] = useState(false);
 
-  const { account_id, cnt_lookup_key, created_from, created_to, filename } = props;
+  const { account_id, cnt_lookup_key, created_from, created_to, lookup_field, filename } = props;
 
   const downloadDoc = () => {
     setIsLoading(true);
     zbrtContainersCsv({
       account_id,
       cnt_lookup_key,
+      lookup_field,
       created_from,
       created_to,
       filename,
