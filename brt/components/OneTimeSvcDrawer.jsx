@@ -116,8 +116,7 @@ const ContainerDrawer = (props) => {
               <Card.Meta
                 description={
                   <Fragment>
-		    Hello
-                    <Button />
+                    <Button key="btntwo" type="primary" onClick={() => setIsRatesDrawerVisible(true)}>Add fee</Button>
                     <RatesDrawer
                       selectedService={selectedService}
                       onRatesDrawerClose={onRatesDrawerClose}

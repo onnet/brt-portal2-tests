@@ -63,6 +63,7 @@ export default {
   'core.InputAmount': 'Input amount',
   'core.do_you_want_to_create_invoice': 'Do you want to create an advance invoice?',
   'core.OneTimeFees': 'One-time fees',
+  'core.ServicesPack': 'Terminal services pack',
   'brt.truck_vizit_discharge_container': 'ВЫГРУЗКА КОНТЕЙНЕРА С АВТОТРАНСПОРТА',
   'brt.waggon_discharge_container': 'ВЫГРУЗКА КОНТЕЙНЕРА С ЖД ПЛАТФОРМЫ',
   'brt.truck_vizit_load_container': 'ФАКТ УБЫТИЯ НА АВТОТРАНСПОРТЕ',
