@@ -104,7 +104,11 @@ const RatesDrawer = (props) => {
             <Card hoverable className={styles.card} {...cardProps} key="cntoperations">
               <Card.Meta
                 description={
-                  <ServicesPackCollapse spRates={rates?.services_pack} columns={columns} onServiceSelect={onServiceSelect} />
+                  <ServicesPackCollapse
+                    spRates={rates?.services_pack}
+                    columns={columns}
+                    onServiceSelect={onServiceSelect}
+                  />
                 }
               />
             </Card>
@@ -128,7 +132,9 @@ const RatesDrawer = (props) => {
                     size="small"
                     onRow={(record, rowIndex) => {
                       return {
-                        onDoubleClick: (event) => {onServiceSelect(record);},
+                        onDoubleClick: (event) => {
+                          onServiceSelect(record);
+                        },
                       };
                     }}
                   />
@@ -146,7 +152,11 @@ const RatesDrawer = (props) => {
             <Card hoverable className={styles.card} {...cardProps} key="cntservices">
               <Card.Meta
                 description={
-                  <StorageServicesCollapse stRates={rates?.storage_services} columns={columns} onServiceSelect={onServiceSelect} />
+                  <StorageServicesCollapse
+                    stRates={rates?.storage_services}
+                    columns={columns}
+                    onServiceSelect={onServiceSelect}
+                  />
                 }
               />
             </Card>
@@ -170,7 +180,9 @@ const RatesDrawer = (props) => {
                     size="small"
                     onRow={(record, rowIndex) => {
                       return {
-                        onDoubleClick: (event) => {onServiceSelect(record)},
+                        onDoubleClick: (event) => {
+                          onServiceSelect(record);
+                        },
                       };
                     }}
                   />
@@ -197,7 +209,9 @@ const RatesDrawer = (props) => {
                     size="small"
                     onRow={(record, rowIndex) => {
                       return {
-                        onDoubleClick: (event) => {onServiceSelect(record)},
+                        onDoubleClick: (event) => {
+                          onServiceSelect(record);
+                        },
                       };
                     }}
                   />
@@ -224,7 +238,9 @@ const RatesDrawer = (props) => {
                     size="small"
                     onRow={(record, rowIndex) => {
                       return {
-                        onDoubleClick: (event) => {onServiceSelect(record)},
+                        onDoubleClick: (event) => {
+                          onServiceSelect(record);
+                        },
                       };
                     }}
                   />

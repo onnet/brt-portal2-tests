@@ -4,7 +4,18 @@ import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
 import { useIntl, connect } from 'umi';
 import moment from 'moment';
-import { Drawer, Timeline, Collapse, Card, Table, Button, Form, Input, InputNumber, message } from 'antd';
+import {
+  Drawer,
+  Timeline,
+  Collapse,
+  Card,
+  Table,
+  Button,
+  Form,
+  Input,
+  InputNumber,
+  message,
+} from 'antd';
 import { gregorianToDate, dateToGregorian } from 'onnet-portal/core/utils/subroutine';
 import { ledgers } from '@/pages/brt-portal/services/zbrt';
 import { cardProps } from 'onnet-portal/core/utils/props';
@@ -60,26 +71,24 @@ const OneTimeSvcDrawer = (props) => {
 
   const onServiceSelect = (record) => {
     setIsRatesDrawerVisible(false);
-	  console.log("onServiceSelect record: ", record);
+    console.log('onServiceSelect record: ', record);
     setSelectedService(record);
   };
 
   const onRatesDrawerClose = () => {
     setIsRatesDrawerVisible(false);
-//    setSelectedService(false);
+    //    setSelectedService(false);
   };
 
   const handleSubmit = (values) => {
-	  console.log("Submit values: ", values),
-    ledgers({
-      method: 'GET',
-      account_id: child_account.data?.id,
-      data: { password: "assword" },
-    }).then(() => {
-      message.info(
-        `Service successfully added.`,
-      );
-    });
+    console.log('Submit values: ', values),
+      ledgers({
+        method: 'GET',
+        account_id: child_account.data?.id,
+        data: { password: 'assword' },
+      }).then(() => {
+        message.info(`Service successfully added.`);
+      });
     form.resetFields();
     setSelectedService(false);
   };
@@ -134,74 +143,73 @@ const OneTimeSvcDrawer = (props) => {
         onClose={onDrawerClose}
         visible={isOneTimeSvcDrawerVisible}
       >
-		{selectedService ?
-            <Card hoverable className={styles.card} {...cardProps} key="addservice">
-              <Card.Meta
-                description={
-                  <Fragment>
-	<h3>Назначить услугу:</h3>
-	<h2 style={{ color: settings.primaryColor, marginTop: '1em', marginBottom: '1.5em' }}>
-	{selectedService?.name}
-	</h2>
-    <Form form={form}
-          name="horizontal_login"
-	layout="inline"
-	onFinish={handleSubmit}
-        initialValues={{ quantity: 1, }}
-   >
-      <Form.Item
-        name="quantity"
-            label={
-              <span>
-		    {formatMessage({ id: 'core.Quantity', defaultMessage: 'Quantity' })} 
-              </span>
-            }
-
-      >
-        <InputNumber min={1} max={10000} />
-      </Form.Item>
-
-      <Form.Item shouldUpdate>
-        {() => (
-          <Button
-            type="primary"
-            htmlType="submit"
-          >
-            {formatMessage({ id: 'core.AddFee', defaultMessage: 'Add fee' })}
-          </Button>
-        )}
-      </Form.Item>
-      <Form.Item>
-        <Button type="primary" onClick={handleReset} >
-            {formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
-          </Button>
-      </Form.Item>
-    </Form>
-
-                  </Fragment>
-                }
-              />
-            </Card> : null }
-            <Card hoverable className={styles.card} {...cardProps} key="cntoperations">
-              <Card.Meta
-                description={
-                  <Fragment>
-                    <Button
-                      key="btntwo"
-                      type="primary"
-                      onClick={() => setIsRatesDrawerVisible(true)}
+        {selectedService ? (
+          <Card hoverable className={styles.card} {...cardProps} key="addservice">
+            <Card.Meta
+              description={
+                <Fragment>
+                  <h3>Назначить услугу:</h3>
+                  <h2
+                    style={{
+                      color: settings.primaryColor,
+                      marginTop: '1em',
+                      marginBottom: '1.5em',
+                    }}
+                  >
+                    {selectedService?.name}
+                  </h2>
+                  <Form
+                    form={form}
+                    name="horizontal_login"
+                    layout="inline"
+                    onFinish={handleSubmit}
+                    initialValues={{ quantity: 1 }}
+                  >
+                    <Form.Item
+                      name="quantity"
+                      label={
+                        <span>
+                          {formatMessage({ id: 'core.Quantity', defaultMessage: 'Quantity' })}
+                        </span>
+                      }
                     >
-                      Add fee
-                    </Button>
-                  </Fragment>
-                }
-              />
-                    <RatesDrawer
-                      onServiceSelect={onServiceSelect}
-                      onRatesDrawerClose={onRatesDrawerClose}
-                      isRatesDrawerVisible={isRatesDrawerVisible}
-                    />
-            </Card>
+                      <InputNumber min={1} max={10000} />
+                    </Form.Item>
+
+                    <Form.Item shouldUpdate>
+                      {() => (
+                        <Button type="primary" htmlType="submit">
+                          {formatMessage({ id: 'core.AddFee', defaultMessage: 'Add fee' })}
+                        </Button>
+                      )}
+                    </Form.Item>
+                    <Form.Item>
+                      <Button type="primary" onClick={handleReset}>
+                        {formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+                      </Button>
+                    </Form.Item>
+                  </Form>
+                </Fragment>
+              }
+            />
+          </Card>
+        ) : null}
+        <Card hoverable className={styles.card} {...cardProps} key="cntoperations">
+          <Card.Meta
+            description={
+              <Fragment>
+                <Button key="btntwo" type="primary" onClick={() => setIsRatesDrawerVisible(true)}>
+                  Add fee
+                </Button>
+              </Fragment>
+            }
+          />
+          <RatesDrawer
+            onServiceSelect={onServiceSelect}
+            onRatesDrawerClose={onRatesDrawerClose}
+            isRatesDrawerVisible={isRatesDrawerVisible}
+          />
+        </Card>
       </Drawer>
     </>
   );
