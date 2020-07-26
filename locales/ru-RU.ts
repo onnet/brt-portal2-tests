@@ -67,6 +67,7 @@ export default {
   'core.SelectService': 'Выберите услугу',
   'core.AddFee': 'Назначить услугу',
   'core.Cancel': 'Отмена',
+  'core.AppliedOneTimeFees': 'Назначенные разовые услуги',
   'brt.truck_vizit_discharge_container': 'ВЫГРУЗКА КОНТЕЙНЕРА С АВТОТРАНСПОРТА',
   'brt.waggon_discharge_container': 'ВЫГРУЗКА КОНТЕЙНЕРА С ЖД ПЛАТФОРМЫ',
   'brt.truck_vizit_load_container': 'ФАКТ УБЫТИЯ НА АВТОТРАНСПОРТЕ',

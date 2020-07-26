@@ -1,7 +1,7 @@
 import React, { useState, useEffect, Fragment } from 'react';
 import { useIntl, connect } from 'umi';
 import { Card, Switch, Table, DatePicker } from 'antd';
-import { PlusCircleOutlined } from '@ant-design/icons';
+import { EditOutlined } from '@ant-design/icons';
 import { useMediaQuery } from 'react-responsive';
 import Moment from 'react-moment';
 import moment from 'moment';
@@ -245,7 +245,7 @@ const ServicesProvided = (props) => {
                         id: 'core.Daily_services',
                         defaultMessage: 'Daily services',
                       })}
-                      <PlusCircleOutlined
+                      <EditOutlined
                         style={{ marginLeft: '1em', display: 'inline-flex', cursor: 'pointer' }}
                         onClick={() => setIsOneTimeSvcDrawerVisible(true)}
                       />

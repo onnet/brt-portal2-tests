@@ -14,13 +14,17 @@ import {
   Form,
   Input,
   InputNumber,
+  Switch,
   message,
 } from 'antd';
+import { PlusCircleOutlined } from '@ant-design/icons';
 import { gregorianToDate, dateToGregorian } from 'onnet-portal/core/utils/subroutine';
 import { ledgers } from '@/pages/brt-portal/services/zbrt';
+import { kzUser } from '@/pages/onnet-portal/core/services/kazoo';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from 'onnet-portal/core/style.less';
-import { kzUser } from '@/pages/onnet-portal/core/services/kazoo';
+import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
+import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
 import RatesDrawer from './RatesDrawer';
 
 const { Panel } = Collapse;
@@ -31,6 +35,12 @@ const OneTimeSvcDrawer = (props) => {
   const [ledgersBag, setLedgersBag] = useState([]);
   const [createdFrom, setCreatedFrom] = useState(moment().subtract(1, 'days').startOf('day'));
   const [createdTo, setCreatedTo] = useState(moment().endOf('day'));
+
+  const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
+  const [dataSource, setDataSource] = useState([]);
+  const [dataRefunds, setDataRefunds] = useState([]);
+  const [dataSourceLoading, setDataSourceLoading] = useState(false);
+
 
   const {
     settings,
@@ -96,6 +106,26 @@ const OneTimeSvcDrawer = (props) => {
   const handleReset = () => {
     form.resetFields();
     setSelectedService(false);
+  };
+
+  const onSearchChange = (value) => {
+    console.log('Value: ', value);
+    if (value.length > 1) {
+      const searchRes = _.filter(dataRefunds, (o) =>
+        _.includes(_.toString(Object.values(o)).toLowerCase(), value.toLowerCase()),
+      );
+      setDataSource(searchRes);
+    } else {
+      setDataSource(dataRefunds);
+    }
+  };
+
+  const handlePagination = (e) => {
+    if (e) {
+      setIsPaginated({ position: 'bottom' });
+    } else {
+      setIsPaginated(false);
+    }
   };
 
   const columns = [
@@ -194,14 +224,55 @@ const OneTimeSvcDrawer = (props) => {
             />
           </Card>
         ) : null}
-        <Card hoverable className={styles.card} {...cardProps} key="cntoperations">
+        <Card hoverable className={styles.card} {...cardProps} key="appliedfees">
           <Card.Meta
+        title={
+          <Fragment>
+            {!isSmallDevice
+              ? formatMessage({
+                  id: 'core.AppliedOneTimeFees',
+                  defaultMessage: 'Applied one-time fees',
+                })
+              : null}
+		                      <PlusCircleOutlined
+                        style={{ marginLeft: '1em', display: 'inline-flex', cursor: 'pointer' }}
+                        onClick={() => setIsRatesDrawerVisible(true)}
+                      />
+
+            <HeaderSearch
+              className={`${gh_styles.action} ${gh_styles.search}`}
+              style={{ marginLeft: '1em', display: 'inline-flex' }}
+              onSearch={(value) => {
+                console.log('input', value);
+              }}
+              onChange={onSearchChange}
+            />
+            <p style={{ float: 'right', display: 'inline-flex' }}>
+              {!isSmallDevice
+                ? `${formatMessage({
+                    id: 'core.pagination',
+                    defaultMessage: 'pagination',
+                  })}: `
+                : null}
+              <Switch
+                style={{ marginLeft: '1em', marginTop: '0.4em' }}
+                checked={!!isPaginated}
+                onChange={handlePagination}
+                size="small"
+              />
+            </p>
+          </Fragment>
+        }
+
             description={
-              <Fragment>
-                <Button key="btntwo" type="primary" onClick={() => setIsRatesDrawerVisible(true)}>
-                  Add fee
-                </Button>
-              </Fragment>
+	            <Table
+            dataSource={dataSource}
+            columns={columns}
+            pagination={isPaginated}
+            loading={dataSourceLoading}
+            size="small"
+            rowKey={(record) => record.id}
+          />
             }
           />
           <RatesDrawer

@@ -50,11 +50,12 @@ const StorageServicesCollapse = (props) => {
                 size="small"
                 onRow={(record, rowIndex) => {
                   return {
-                    onDoubleClick: (event) => {
+                    onClick: (event) => {
                       onServiceSelect(record);
                     },
                   };
                 }}
+                rowClassName={() => styles.cursorpointer}
               />
             }
           />
@@ -79,11 +80,12 @@ const StorageServicesCollapse = (props) => {
                 size="small"
                 onRow={(record, rowIndex) => {
                   return {
-                    onDoubleClick: (event) => {
+                    onClick: (event) => {
                       onServiceSelect(record);
                     },
                   };
                 }}
+                rowClassName={() => styles.cursorpointer}
               />
             }
           />
