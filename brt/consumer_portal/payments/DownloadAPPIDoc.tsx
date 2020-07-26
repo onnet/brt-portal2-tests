@@ -4,7 +4,6 @@ import { Button } from 'antd';
 import { DownloadOutlined } from '@ant-design/icons';
 import { zbrtsAPPIDoc } from '@/pages/brt-portal/services/zbrt';
 
-
 const DownloadDoc = (props) => {
   const [isLoading, setIsLoading] = useState(false);
 

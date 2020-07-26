@@ -46,8 +46,8 @@ const ServicesProvided = (props) => {
     setDataSource([]);
     zbrtsDailyFee({
       account_id: kz_account.data.id,
-      created_from: dateToGregorian(createdFrom.add(3, "hours").toDate()),
-      created_to: dateToGregorian(createdTo.add(3, "hours").toDate()),
+      created_from: dateToGregorian(createdFrom.add(3, 'hours').toDate()),
+      created_to: dateToGregorian(createdTo.add(3, 'hours').toDate()),
       method: 'GET',
     })
       .then((resp) => {
@@ -91,9 +91,12 @@ const ServicesProvided = (props) => {
       title: formatMessage({ id: 'core.Date', defaultMessage: 'Date' }),
       dataIndex: 'date',
       key: 'date',
-      render: (text, record) => record.doc_date_iso ?
-	    <Moment format="YYYY-MM-DD">{record.doc_date_iso}</Moment>
-	    : <Moment format="YYYY-MM-DD">{gregorianToDate(record.date)}</Moment>,
+      render: (text, record) =>
+        record.doc_date_iso ? (
+          <Moment format="YYYY-MM-DD">{record.doc_date_iso}</Moment>
+        ) : (
+          <Moment format="YYYY-MM-DD">{gregorianToDate(record.date)}</Moment>
+        ),
     },
     {
       title: formatMessage({ id: 'core.Amount', defaultMessage: 'Amount' }),
@@ -219,21 +222,20 @@ const ServicesProvided = (props) => {
           <Card.Meta
             title={
               <Fragment>
-                {!isSmallDevice ?
+                {!isSmallDevice ? (
                   <>
-		{formatMessage({
+                    {formatMessage({
                       id: 'core.Daily_services',
                       defaultMessage: 'Daily services',
-                    })}
-                      {' '}
-                      <RangePicker
-                        format="DD.MM.YYYY"
-                        style={{ marginLeft: '1em', display: 'inline-flex' }}
-                        onChange={onRangeChange}
-                        defaultValue={[createdFrom, createdTo]}
-                      />
+                    })}{' '}
+                    <RangePicker
+                      format="DD.MM.YYYY"
+                      style={{ marginLeft: '1em', display: 'inline-flex' }}
+                      onChange={onRangeChange}
+                      defaultValue={[createdFrom, createdTo]}
+                    />
                   </>
-                  : null}
+                ) : null}
                 <HeaderSearch
                   className={`${gh_styles.action} ${gh_styles.search}`}
                   style={{ marginLeft: '1em', display: 'inline-flex' }}
@@ -278,10 +280,8 @@ const ServicesProvided = (props) => {
   );
 };
 
-export default connect(
-  ({ kz_login, kz_account, brt_account }) => ({
-    kz_login,
-    kz_account,
-    brt_account,
-  }),
-)(ServicesProvided);
+export default connect(({ kz_login, kz_account, brt_account }) => ({
+  kz_login,
+  kz_account,
+  brt_account,
+}))(ServicesProvided);

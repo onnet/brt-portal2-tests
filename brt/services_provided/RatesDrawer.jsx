@@ -37,24 +37,29 @@ const RatesDrawer = (props) => {
   useEffect(() => {
     if (kz_account.data) {
       if (child_account.data) {
-
-
-    setRates(false);
-    zbrts({
-      account_id: child_account.data.id,
-      doc_id: "zbrt_rates",
-      method: 'GET',
-    })
-      .then((resp) => {
-        console.log('zbrts resp: ', resp);
-        setRates(resp.data);
-        console.log('zbrts branchEndObjects(resp.data?.crane_operations): ', branchEndObjects(resp.data?.crane_operations, []));
-	setCraneOperations(branchEndObjects(resp.data?.crane_operations, []).slice());
-	setCustomsStorageServices(branchEndObjects(resp.data?.customs_storage_services, []).slice());
-	setTransportationServices(branchEndObjects(resp.data?.transportation_services, []).slice());
-	setOtherServices(branchEndObjects(resp.data?.other_services, []).slice());
-      })
-      .catch(() => console.log('Oops errors!'));
+        setRates(false);
+        zbrts({
+          account_id: child_account.data.id,
+          doc_id: 'zbrt_rates',
+          method: 'GET',
+        })
+          .then((resp) => {
+            console.log('zbrts resp: ', resp);
+            setRates(resp.data);
+            console.log(
+              'zbrts branchEndObjects(resp.data?.crane_operations): ',
+              branchEndObjects(resp.data?.crane_operations, []),
+            );
+            setCraneOperations(branchEndObjects(resp.data?.crane_operations, []).slice());
+            setCustomsStorageServices(
+              branchEndObjects(resp.data?.customs_storage_services, []).slice(),
+            );
+            setTransportationServices(
+              branchEndObjects(resp.data?.transportation_services, []).slice(),
+            );
+            setOtherServices(branchEndObjects(resp.data?.other_services, []).slice());
+          })
+          .catch(() => console.log('Oops errors!'));
       }
     }
   }, [kz_account, brt_child_account, child_account]);
@@ -78,22 +83,20 @@ const RatesDrawer = (props) => {
   return (
     <Drawer
       title={
-            <b style={{ color: settings.primaryColor }}>
-              {formatMessage({
-                id: 'core.SelectService',
-                defaultMessage: 'Select service',
-              })}
-            </b>
+        <b style={{ color: settings.primaryColor }}>
+          {formatMessage({
+            id: 'core.SelectService',
+            defaultMessage: 'Select service',
+          })}
+        </b>
       }
       width={isSmallDevice ? '100%' : '70%'}
       placement="right"
       onClose={onRatesDrawerClose}
       visible={isRatesDrawerVisible}
     >
-
-
-      {rates ?
-	          <Collapse accordion>
+      {rates ? (
+        <Collapse accordion>
           <Panel
             header={`1. ${formatMessage({
               id: 'core.ServicesPack',
@@ -104,10 +107,7 @@ const RatesDrawer = (props) => {
             <Card hoverable className={styles.card} {...cardProps} key="cntoperations">
               <Card.Meta
                 description={
-			<ServicesPackCollapse
-			    spRates={rates?.services_pack}
-			    columns={columns}
-			/>
+                  <ServicesPackCollapse spRates={rates?.services_pack} columns={columns} />
                 }
               />
             </Card>
@@ -130,7 +130,6 @@ const RatesDrawer = (props) => {
                     showHeader
                     size="small"
                   />
-
                 }
               />
             </Card>
@@ -145,10 +144,7 @@ const RatesDrawer = (props) => {
             <Card hoverable className={styles.card} {...cardProps} key="cntservices">
               <Card.Meta
                 description={
-			<StorageServicesCollapse
-			    stRates={rates?.storage_services}
-			    columns={columns}
-			/>
+                  <StorageServicesCollapse stRates={rates?.storage_services} columns={columns} />
                 }
               />
             </Card>
@@ -171,7 +167,6 @@ const RatesDrawer = (props) => {
                     showHeader
                     size="small"
                   />
-
                 }
               />
             </Card>
@@ -193,14 +188,14 @@ const RatesDrawer = (props) => {
                     pagination={false}
                     showHeader
                     size="small"
-			  onRow={(record, rowIndex) => {
-    return {
-      onDoubleClick: event => {console.log("Hello: record:", record)}, // double click row
-    };
-  }}
-
+                    onRow={(record, rowIndex) => {
+                      return {
+                        onDoubleClick: (event) => {
+                          console.log('Hello: record:', record);
+                        }, // double click row
+                      };
+                    }}
                   />
-
                 }
               />
             </Card>
@@ -223,15 +218,12 @@ const RatesDrawer = (props) => {
                     showHeader
                     size="small"
                   />
-
                 }
               />
             </Card>
           </Panel>
         </Collapse>
-
-      : null}
-
+      ) : null}
     </Drawer>
   );
 };

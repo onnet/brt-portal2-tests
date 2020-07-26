@@ -9,15 +9,7 @@ import { branchEndObjects } from '@/pages/onnet-portal/core/utils/subroutine';
 const { Panel } = Collapse;
 
 const ServicesPackSubCollapse = (props) => {
-
-  const {
-    settings,
-    kz_account,
-    child_account,
-    brt_child_account,
-    spRates,
-    columns,
-  } = props;
+  const { settings, kz_account, child_account, brt_child_account, spRates, columns } = props;
 
   const [onArrival, setOnArrival] = useState([]);
   const [onDeparture, setOnDeparture] = useState([]);
@@ -25,58 +17,57 @@ const ServicesPackSubCollapse = (props) => {
   const { formatMessage } = useIntl();
 
   useEffect(() => {
-        setOnArrival(branchEndObjects(spRates.arrival, []).slice());
-        setOnDeparture(branchEndObjects(spRates.departure, []).slice());
+    setOnArrival(branchEndObjects(spRates.arrival, []).slice());
+    setOnDeparture(branchEndObjects(spRates.departure, []).slice());
   }, [spRates]);
 
-
   return (
-         <Collapse accordion>
-          <Panel
-            header={formatMessage({
-              id: 'core.OnArrival',
-              defaultMessage: 'On arrival',
-            })}
-            key="1"
-          >
-            <Card hoverable className={styles.card} {...cardProps} key="cntoperations">
-              <Card.Meta
-                description={
-                  <Table
-                    rowKey={(record) => record.nomenclature_key}
-                    dataSource={onArrival}
-                    columns={columns}
-                    pagination={false}
-                    showHeader
-                    size="small"
-                  />
-                }
+    <Collapse accordion>
+      <Panel
+        header={formatMessage({
+          id: 'core.OnArrival',
+          defaultMessage: 'On arrival',
+        })}
+        key="1"
+      >
+        <Card hoverable className={styles.card} {...cardProps} key="cntoperations">
+          <Card.Meta
+            description={
+              <Table
+                rowKey={(record) => record.nomenclature_key}
+                dataSource={onArrival}
+                columns={columns}
+                pagination={false}
+                showHeader
+                size="small"
               />
-            </Card>
-          </Panel>
-          <Panel
-            header={formatMessage({
-              id: 'core.OnDeparture',
-              defaultMessage: 'On departure',
-            })}
-            key="2"
-          >
-            <Card hoverable className={styles.card} {...cardProps} key="cntservices">
-              <Card.Meta
-                description={
-                  <Table
-                    rowKey={(record) => record.nomenclature_key}
-                    dataSource={onDeparture}
-                    columns={columns}
-                    pagination={false}
-                    showHeader
-                    size="small"
-                  />
-                }
+            }
+          />
+        </Card>
+      </Panel>
+      <Panel
+        header={formatMessage({
+          id: 'core.OnDeparture',
+          defaultMessage: 'On departure',
+        })}
+        key="2"
+      >
+        <Card hoverable className={styles.card} {...cardProps} key="cntservices">
+          <Card.Meta
+            description={
+              <Table
+                rowKey={(record) => record.nomenclature_key}
+                dataSource={onDeparture}
+                columns={columns}
+                pagination={false}
+                showHeader
+                size="small"
               />
-            </Card>
-          </Panel>
-        </Collapse>
+            }
+          />
+        </Card>
+      </Panel>
+    </Collapse>
   );
 };
 

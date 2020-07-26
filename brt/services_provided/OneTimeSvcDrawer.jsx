@@ -35,7 +35,7 @@ const ContainerDrawer = (props) => {
   useEffect(() => {
     if (kz_account.data) {
       console.log('Inside useEffect 2');
-      if (child_account.data ) setLedgersState();
+      if (child_account.data) setLedgersState();
     }
   }, [kz_account, brt_child_account, child_account]);
 
@@ -43,8 +43,8 @@ const ContainerDrawer = (props) => {
     setLedgersBag([]);
     ledgers({
       account_id: child_account.data.id,
-      created_from: dateToGregorian(createdFrom.add(3, "hours").toDate()),
-      created_to: dateToGregorian(createdTo.add(3, "hours").toDate()),
+      created_from: dateToGregorian(createdFrom.add(3, 'hours').toDate()),
+      created_to: dateToGregorian(createdTo.add(3, 'hours').toDate()),
       method: 'GET',
     })
       .then((resp) => {
@@ -95,9 +95,9 @@ const ContainerDrawer = (props) => {
     <>
       <Drawer
         title={
-              <b style={{ color: settings.primaryColor }}>
-                {`${formatMessage({ id: 'core.OneTimeFees', defaultMessage: 'One-time fees' })}: `}
-              </b>
+          <b style={{ color: settings.primaryColor }}>
+            {`${formatMessage({ id: 'core.OneTimeFees', defaultMessage: 'One-time fees' })}: `}
+          </b>
         }
         width={isSmallDevice ? '100%' : '70%'}
         placement="right"
@@ -116,7 +116,13 @@ const ContainerDrawer = (props) => {
               <Card.Meta
                 description={
                   <Fragment>
-                    <Button key="btntwo" type="primary" onClick={() => setIsRatesDrawerVisible(true)}>Add fee</Button>
+                    <Button
+                      key="btntwo"
+                      type="primary"
+                      onClick={() => setIsRatesDrawerVisible(true)}
+                    >
+                      Add fee
+                    </Button>
                     <RatesDrawer
                       selectedService={selectedService}
                       onRatesDrawerClose={onRatesDrawerClose}
@@ -127,30 +133,30 @@ const ContainerDrawer = (props) => {
               />
             </Card>
           </Panel>
-         {( ledgersBag && ledgersBag.length > 0 ) ?
-          <Panel
-            header={formatMessage({
-              id: 'core.Container_services',
-              defaultMessage: 'Container services',
-            })}
-            key="2"
-          >
-            <Card hoverable className={styles.card} {...cardProps} key="cntservices">
-              <Card.Meta
-                description={
-                  <Table
-                    rowKey={(record) => record.source.id}
-                    dataSource={ledgersBag}
-                    columns={columns}
-                    pagination={false}
-                    showHeader
-                    size="small"
-                  />
-                }
-              />
-            </Card>
-          </Panel>
-          : null }
+          {ledgersBag && ledgersBag.length > 0 ? (
+            <Panel
+              header={formatMessage({
+                id: 'core.Container_services',
+                defaultMessage: 'Container services',
+              })}
+              key="2"
+            >
+              <Card hoverable className={styles.card} {...cardProps} key="cntservices">
+                <Card.Meta
+                  description={
+                    <Table
+                      rowKey={(record) => record.source.id}
+                      dataSource={ledgersBag}
+                      columns={columns}
+                      pagination={false}
+                      showHeader
+                      size="small"
+                    />
+                  }
+                />
+              </Card>
+            </Panel>
+          ) : null}
         </Collapse>
       </Drawer>
     </>

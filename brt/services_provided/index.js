@@ -57,8 +57,8 @@ const ServicesProvided = (props) => {
     setDataSource([]);
     zbrtsDailyFee({
       account_id: child_account.data.id,
-      created_from: dateToGregorian(createdFrom.add(3, "hours").toDate()),
-      created_to: dateToGregorian(createdTo.add(3, "hours").toDate()),
+      created_from: dateToGregorian(createdFrom.add(3, 'hours').toDate()),
+      created_to: dateToGregorian(createdTo.add(3, 'hours').toDate()),
       method: 'GET',
     })
       .then((resp) => {
@@ -102,9 +102,12 @@ const ServicesProvided = (props) => {
       title: formatMessage({ id: 'core.Date', defaultMessage: 'Date' }),
       dataIndex: 'date',
       key: 'date',
-      render: (text, record) => record.doc_date_iso ?
-	    <Moment format="YYYY-MM-DD">{record.doc_date_iso}</Moment>
-	    : <Moment format="YYYY-MM-DD">{gregorianToDate(record.date)}</Moment>,
+      render: (text, record) =>
+        record.doc_date_iso ? (
+          <Moment format="YYYY-MM-DD">{record.doc_date_iso}</Moment>
+        ) : (
+          <Moment format="YYYY-MM-DD">{gregorianToDate(record.date)}</Moment>
+        ),
     },
     {
       title: formatMessage({ id: 'core.Amount', defaultMessage: 'Amount' }),
@@ -232,19 +235,19 @@ const ServicesProvided = (props) => {
     >
       {brt_child_account.data ? (
         <Fragment>
-        <Card hoverable className={styles.card} {...cardProps}>
-          <Card.Meta
-            title={
-              <Fragment>
-                {!isSmallDevice ?
-                  <>
-		{formatMessage({
-                      id: 'core.Daily_services',
-                      defaultMessage: 'Daily services',
-                    })}
+          <Card hoverable className={styles.card} {...cardProps}>
+            <Card.Meta
+              title={
+                <Fragment>
+                  {!isSmallDevice ? (
+                    <>
+                      {formatMessage({
+                        id: 'core.Daily_services',
+                        defaultMessage: 'Daily services',
+                      })}
                       <PlusCircleOutlined
                         style={{ marginLeft: '1em', display: 'inline-flex', cursor: 'pointer' }}
-			onClick={() => setIsOneTimeSvcDrawerVisible(true)}
+                        onClick={() => setIsOneTimeSvcDrawerVisible(true)}
                       />
                       <RangePicker
                         format="DD.MM.YYYY"
@@ -252,49 +255,49 @@ const ServicesProvided = (props) => {
                         onChange={onRangeChange}
                         defaultValue={[createdFrom, createdTo]}
                       />
-                  </>
-                  : null}
-                <HeaderSearch
-                  className={`${gh_styles.action} ${gh_styles.search}`}
-                  style={{ marginLeft: '1em', display: 'inline-flex' }}
-                  onSearch={(value) => {
-                    console.log('input', value);
-                  }}
-                  onChange={onSearchChange}
-                />
-                <p style={{ float: 'right', display: 'inline-flex' }}>
-                  {!isSmallDevice
-                    ? `${formatMessage({
-                        id: 'core.pagination',
-                        defaultMessage: 'pagination',
-                      })}: `
-                    : null}
-                  <Switch
-                    style={{ marginLeft: '1em', marginTop: '0.4em' }}
-                    checked={!!isPaginated}
-                    onChange={handlePagination}
-                    size="small"
+                    </>
+                  ) : null}
+                  <HeaderSearch
+                    className={`${gh_styles.action} ${gh_styles.search}`}
+                    style={{ marginLeft: '1em', display: 'inline-flex' }}
+                    onSearch={(value) => {
+                      console.log('input', value);
+                    }}
+                    onChange={onSearchChange}
                   />
-                </p>
-              </Fragment>
-            }
-            description={
-              <Table
-                dataSource={dataSource}
-                columns={columns}
-                pagination={isPaginated}
-                loading={dataSourceLoading}
-                size="small"
-                rowKey={(record) => record.id}
-                expandable={{ expandedRowRender }}
-              />
-            }
+                  <p style={{ float: 'right', display: 'inline-flex' }}>
+                    {!isSmallDevice
+                      ? `${formatMessage({
+                          id: 'core.pagination',
+                          defaultMessage: 'pagination',
+                        })}: `
+                      : null}
+                    <Switch
+                      style={{ marginLeft: '1em', marginTop: '0.4em' }}
+                      checked={!!isPaginated}
+                      onChange={handlePagination}
+                      size="small"
+                    />
+                  </p>
+                </Fragment>
+              }
+              description={
+                <Table
+                  dataSource={dataSource}
+                  columns={columns}
+                  pagination={isPaginated}
+                  loading={dataSourceLoading}
+                  size="small"
+                  rowKey={(record) => record.id}
+                  expandable={{ expandedRowRender }}
+                />
+              }
+            />
+          </Card>
+          <OneTimeSvcDrawer
+            isOneTimeSvcDrawerVisible={isOneTimeSvcDrawerVisible}
+            onDrawerClose={onDrawerClose}
           />
-        </Card>
-        <OneTimeSvcDrawer
-          isOneTimeSvcDrawerVisible={isOneTimeSvcDrawerVisible}
-          onDrawerClose={onDrawerClose}
-        />
         </Fragment>
       ) : (
         <BRTChildrenTable />

@@ -151,30 +151,30 @@ const ContainerDrawer = (props) => {
               />
             </Card>
           </Panel>
-         {( cntLedgers && cntLedgers.length > 0 ) ?
-          <Panel
-            header={formatMessage({
-              id: 'core.Container_services',
-              defaultMessage: 'Container services',
-            })}
-            key="2"
-          >
-            <Card hoverable className={styles.card} {...cardProps} key="cntservices">
-              <Card.Meta
-                description={
-                  <Table
-                    rowKey={(record) => record.source.id}
-                    dataSource={cntLedgers}
-                    columns={columns}
-                    pagination={false}
-                    showHeader
-                    size="small"
-                  />
-                }
-              />
-            </Card>
-          </Panel>
-          : null }
+          {cntLedgers && cntLedgers.length > 0 ? (
+            <Panel
+              header={formatMessage({
+                id: 'core.Container_services',
+                defaultMessage: 'Container services',
+              })}
+              key="2"
+            >
+              <Card hoverable className={styles.card} {...cardProps} key="cntservices">
+                <Card.Meta
+                  description={
+                    <Table
+                      rowKey={(record) => record.source.id}
+                      dataSource={cntLedgers}
+                      columns={columns}
+                      pagination={false}
+                      showHeader
+                      size="small"
+                    />
+                  }
+                />
+              </Card>
+            </Panel>
+          ) : null}
         </Collapse>
       </Drawer>
     </>

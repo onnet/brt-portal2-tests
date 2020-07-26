@@ -39,8 +39,8 @@ const Invoices = (props) => {
     setDataSource([]);
     zbrtsAPPI({
       account_id: kz_account.data.id,
-      created_from: dateToGregorian(createdFrom.add(3, "hours").toDate()),
-      created_to: dateToGregorian(createdTo.add(3, "hours").toDate()),
+      created_from: dateToGregorian(createdFrom.add(3, 'hours').toDate()),
+      created_to: dateToGregorian(createdTo.add(3, 'hours').toDate()),
       method: 'GET',
     })
       .then((resp) => {
@@ -105,13 +105,10 @@ const Invoices = (props) => {
     {
       key: 'download_proforma_invoice',
       align: 'center',
-      render: (text, record) =>
-          <DownloadAPPIDoc
-            account_id={kz_account.data.id}
-            doc_id={record.id}
-          />
+      render: (text, record) => (
+        <DownloadAPPIDoc account_id={kz_account.data.id} doc_id={record.id} />
+      ),
     },
-
   ];
 
   return (

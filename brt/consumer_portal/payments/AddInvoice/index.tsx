@@ -1,7 +1,12 @@
 import React, { useRef, useState } from 'react';
 import { useIntl, connect } from 'umi';
 import { AutoComplete, Input, Popconfirm, message, Modal } from 'antd';
-import { PlusCircleOutlined, DownloadOutlined, ExclamationCircleOutlined, LoadingOutlined } from '@ant-design/icons';
+import {
+  PlusCircleOutlined,
+  DownloadOutlined,
+  ExclamationCircleOutlined,
+  LoadingOutlined,
+} from '@ant-design/icons';
 import useMergeValue from 'use-merge-value';
 import download from 'downloadjs';
 import numeral from 'numeral';
@@ -12,13 +17,9 @@ import classNames from 'classnames';
 import styles from './index.less';
 
 const AddInvoice = (props) => {
-
   const [appiCreating, setAPPICreating] = useState(false);
 
-  const {
-    kz_account,
-    loadInvoices,
-  } = props;
+  const { kz_account, loadInvoices } = props;
 
   const inputRef = useRef(null);
   const { formatMessage } = useIntl();
@@ -37,7 +38,7 @@ const AddInvoice = (props) => {
 
   const { confirm } = Modal;
 
-  const onInputChange = val => {
+  const onInputChange = (val) => {
     const reg = /^-?\d*(\.\d*)?$/;
     if ((!isNaN(val) && reg.test(val)) || val === '' || val === '-') {
       setValue(val);
@@ -48,31 +49,34 @@ const AddInvoice = (props) => {
 
   const MaybeInvoice = () => {
     confirm({
-      title: formatMessage({ id: 'core.do_you_want_to_create_invoice',
-                             defaultMessage: 'Do you want to create an invoice?' }),
+      title: formatMessage({
+        id: 'core.do_you_want_to_create_invoice',
+        defaultMessage: 'Do you want to create an invoice?',
+      }),
       icon: <ExclamationCircleOutlined />,
-      content: `${formatMessage({ id: 'core.Amount', defaultMessage: 'Amount' })}: ${numeral(value).format('0,0.00').replace(/,/g, ' ')}`,
+      content: `${formatMessage({ id: 'core.Amount', defaultMessage: 'Amount' })}: ${numeral(value)
+        .format('0,0.00')
+        .replace(/,/g, ' ')}`,
       onOk() {
         console.log('OK');
         setAPPICreating(true);
         zbrtsAPPI({
           account_id: kz_account.data.id,
           method: 'PUT',
-          data: { appi_amount: value,},
+          data: { appi_amount: value },
         })
           .then((resp) => {
             console.log('zbrtsAPPI PUT resp: ', resp);
             zbrtsAPPIDoc({
               account_id: kz_account.data.id,
               doc_id: resp.data.id,
-            })
-            .then((resp2) => {
+            }).then((resp2) => {
               console.log('zbrtsAPPIDoc PUT resp2: ', resp2);
               download(resp2, `${resp.data.id}.pdf`, 'application/pdf');
               setAPPICreating(false);
               setValue('');
               loadInvoices();
-            })
+            });
           })
           .catch(() => console.log('Oops zbrtsAPPI PUT errors!'));
       },
@@ -80,7 +84,7 @@ const AddInvoice = (props) => {
         console.log('Cancel');
       },
     });
-  }
+  };
 
   return (
     <div
@@ -93,29 +97,29 @@ const AddInvoice = (props) => {
         }
       }}
     >
-      {!value ? 
-      <PlusCircleOutlined
-        key="Icon"
-        style={{
-          cursor: 'pointer',
-        }}
-      />
-      : appiCreating ?
-      <LoadingOutlined
-        key="Icon"
-        style={{
-          cursor: 'pointer',
-        }}
-      /> 
-      :
-      <DownloadOutlined
-        key="Icon"
-        style={{
-          cursor: 'pointer',
-        }}
-        onClick={MaybeInvoice}
-      /> 
-      } 
+      {!value ? (
+        <PlusCircleOutlined
+          key="Icon"
+          style={{
+            cursor: 'pointer',
+          }}
+        />
+      ) : appiCreating ? (
+        <LoadingOutlined
+          key="Icon"
+          style={{
+            cursor: 'pointer',
+          }}
+        />
+      ) : (
+        <DownloadOutlined
+          key="Icon"
+          style={{
+            cursor: 'pointer',
+          }}
+          onClick={MaybeInvoice}
+        />
+      )}
       <AutoComplete
         key="AutoComplete"
         className={inputClass}
@@ -128,8 +132,7 @@ const AddInvoice = (props) => {
       >
         <Input
           ref={inputRef}
-          placeholder={formatMessage({ id: 'core.InputAmount',
-                                       defaultMessage: 'Input amount' })}
+          placeholder={formatMessage({ id: 'core.InputAmount', defaultMessage: 'Input amount' })}
           onKeyDown={(e) => {
             if (e.key === 'Enter') {
               console.log('onKeyDown Enter', value);
@@ -151,4 +154,3 @@ export default connect(({ kz_account, brt_account }) => ({
   kz_account,
   brt_account,
 }))(AddInvoice);
-
