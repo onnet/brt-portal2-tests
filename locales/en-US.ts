@@ -72,6 +72,8 @@ export default {
   'core.TransportationServices': 'Transportation services',
   'core.OtherServices': 'Other services',
   'core.SelectService': 'Select service',
+  'core.AddFee': 'Add fee',
+  'core.Cancel': 'Cancel',
   'brt.truck_vizit_discharge_container': 'ВЫГРУЗКА КОНТЕЙНЕРА С АВТОТРАНСПОРТА',
   'brt.waggon_discharge_container': 'ВЫГРУЗКА КОНТЕЙНЕРА С ЖД ПЛАТФОРМЫ',
   'brt.truck_vizit_load_container': 'ФАКТ УБЫТИЯ НА АВТОТРАНСПОРТЕ',

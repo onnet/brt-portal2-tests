@@ -9,7 +9,7 @@ import { branchEndObjects } from '@/pages/onnet-portal/core/utils/subroutine';
 const { Panel } = Collapse;
 
 const StorageServicesCollapse = (props) => {
-  const { settings, kz_account, child_account, brt_child_account, stRates, columns } = props;
+  const { settings, kz_account, child_account, brt_child_account, stRates, columns, onServiceSelect, } = props;
 
   const [onArrival, setOnArrival] = useState([]);
   const [onDeparture, setOnDeparture] = useState([]);
@@ -40,6 +40,11 @@ const StorageServicesCollapse = (props) => {
                 pagination={false}
                 showHeader
                 size="small"
+		                        onRow={(record, rowIndex) => {
+                      return {
+                        onDoubleClick: (event) => {onServiceSelect(record);},
+                      };
+                    }}
               />
             }
           />
@@ -62,6 +67,11 @@ const StorageServicesCollapse = (props) => {
                 pagination={false}
                 showHeader
                 size="small"
+		                        onRow={(record, rowIndex) => {
+                      return {
+                        onDoubleClick: (event) => {onServiceSelect(record);},
+                      };
+                    }}
               />
             }
           />

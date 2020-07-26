@@ -4,16 +4,17 @@ import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
 import { useIntl, connect } from 'umi';
 import moment from 'moment';
-import { Drawer, Timeline, Collapse, Card, Table, Button } from 'antd';
+import { Drawer, Timeline, Collapse, Card, Table, Button, Form, Input, InputNumber, message } from 'antd';
 import { gregorianToDate, dateToGregorian } from 'onnet-portal/core/utils/subroutine';
 import { ledgers } from '@/pages/brt-portal/services/zbrt';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from 'onnet-portal/core/style.less';
+import { kzUser } from '@/pages/onnet-portal/core/services/kazoo';
 import RatesDrawer from './RatesDrawer';
 
 const { Panel } = Collapse;
 
-const ContainerDrawer = (props) => {
+const OneTimeSvcDrawer = (props) => {
   const [isRatesDrawerVisible, setIsRatesDrawerVisible] = useState(false);
   const [selectedService, setSelectedService] = useState(false);
   const [ledgersBag, setLedgersBag] = useState([]);
@@ -28,6 +29,9 @@ const ContainerDrawer = (props) => {
     onDrawerClose,
     isOneTimeSvcDrawerVisible,
   } = props;
+
+  const [form] = Form.useForm();
+  const inputStyle = { maxWidth: '11em' };
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
   const { formatMessage } = useIntl();
@@ -54,8 +58,34 @@ const ContainerDrawer = (props) => {
       .catch(() => console.log('Oops errors!'));
   }
 
+  const onServiceSelect = (record) => {
+    setIsRatesDrawerVisible(false);
+	  console.log("onServiceSelect record: ", record);
+    setSelectedService(record);
+  };
+
   const onRatesDrawerClose = () => {
     setIsRatesDrawerVisible(false);
+//    setSelectedService(false);
+  };
+
+  const handleSubmit = (values) => {
+	  console.log("Submit values: ", values),
+    ledgers({
+      method: 'GET',
+      account_id: child_account.data?.id,
+      data: { password: "assword" },
+    }).then(() => {
+      message.info(
+        `Service successfully added.`,
+      );
+    });
+    form.resetFields();
+    setSelectedService(false);
+  };
+
+  const handleReset = () => {
+    form.resetFields();
     setSelectedService(false);
   };
 
@@ -104,14 +134,54 @@ const ContainerDrawer = (props) => {
         onClose={onDrawerClose}
         visible={isOneTimeSvcDrawerVisible}
       >
-        <Collapse defaultActiveKey={['1']} accordion>
-          <Panel
-            header={formatMessage({
-              id: 'core.Container_operations',
-              defaultMessage: 'Container operations',
-            })}
-            key="1"
+		{selectedService ?
+            <Card hoverable className={styles.card} {...cardProps} key="addservice">
+              <Card.Meta
+                description={
+                  <Fragment>
+	<h3>Назначить услугу:</h3>
+	<h2 style={{ color: settings.primaryColor, marginTop: '1em', marginBottom: '1.5em' }}>
+	{selectedService?.name}
+	</h2>
+    <Form form={form}
+          name="horizontal_login"
+	layout="inline"
+	onFinish={handleSubmit}
+        initialValues={{ quantity: 1, }}
+   >
+      <Form.Item
+        name="quantity"
+            label={
+              <span>
+		    {formatMessage({ id: 'core.Quantity', defaultMessage: 'Quantity' })} 
+              </span>
+            }
+
+      >
+        <InputNumber min={1} max={10000} />
+      </Form.Item>
+
+      <Form.Item shouldUpdate>
+        {() => (
+          <Button
+            type="primary"
+            htmlType="submit"
           >
+            {formatMessage({ id: 'core.AddFee', defaultMessage: 'Add fee' })}
+          </Button>
+        )}
+      </Form.Item>
+      <Form.Item>
+        <Button type="primary" onClick={handleReset} >
+            {formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+          </Button>
+      </Form.Item>
+    </Form>
+
+                  </Fragment>
+                }
+              />
+            </Card> : null }
             <Card hoverable className={styles.card} {...cardProps} key="cntoperations">
               <Card.Meta
                 description={
@@ -123,41 +193,15 @@ const ContainerDrawer = (props) => {
                     >
                       Add fee
                     </Button>
-                    <RatesDrawer
-                      selectedService={selectedService}
-                      onRatesDrawerClose={onRatesDrawerClose}
-                      isRatesDrawerVisible={isRatesDrawerVisible}
-                    />
                   </Fragment>
                 }
               />
-            </Card>
-          </Panel>
-          {ledgersBag && ledgersBag.length > 0 ? (
-            <Panel
-              header={formatMessage({
-                id: 'core.Container_services',
-                defaultMessage: 'Container services',
-              })}
-              key="2"
-            >
-              <Card hoverable className={styles.card} {...cardProps} key="cntservices">
-                <Card.Meta
-                  description={
-                    <Table
-                      rowKey={(record) => record.source.id}
-                      dataSource={ledgersBag}
-                      columns={columns}
-                      pagination={false}
-                      showHeader
-                      size="small"
+                    <RatesDrawer
+                      onServiceSelect={onServiceSelect}
+                      onRatesDrawerClose={onRatesDrawerClose}
+                      isRatesDrawerVisible={isRatesDrawerVisible}
                     />
-                  }
-                />
-              </Card>
-            </Panel>
-          ) : null}
-        </Collapse>
+            </Card>
       </Drawer>
     </>
   );
@@ -168,4 +212,4 @@ export default connect(({ settings, kz_account, child_account, brt_child_account
   kz_account,
   child_account,
   brt_child_account,
-}))(ContainerDrawer);
+}))(OneTimeSvcDrawer);

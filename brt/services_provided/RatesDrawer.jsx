@@ -28,6 +28,7 @@ const RatesDrawer = (props) => {
     child_account,
     brt_child_account,
     onRatesDrawerClose,
+    onServiceSelect,
     isRatesDrawerVisible,
   } = props;
 
@@ -46,10 +47,6 @@ const RatesDrawer = (props) => {
           .then((resp) => {
             console.log('zbrts resp: ', resp);
             setRates(resp.data);
-            console.log(
-              'zbrts branchEndObjects(resp.data?.crane_operations): ',
-              branchEndObjects(resp.data?.crane_operations, []),
-            );
             setCraneOperations(branchEndObjects(resp.data?.crane_operations, []).slice());
             setCustomsStorageServices(
               branchEndObjects(resp.data?.customs_storage_services, []).slice(),
@@ -107,7 +104,7 @@ const RatesDrawer = (props) => {
             <Card hoverable className={styles.card} {...cardProps} key="cntoperations">
               <Card.Meta
                 description={
-                  <ServicesPackCollapse spRates={rates?.services_pack} columns={columns} />
+                  <ServicesPackCollapse spRates={rates?.services_pack} columns={columns} onServiceSelect={onServiceSelect} />
                 }
               />
             </Card>
@@ -129,6 +126,11 @@ const RatesDrawer = (props) => {
                     pagination={false}
                     showHeader
                     size="small"
+                    onRow={(record, rowIndex) => {
+                      return {
+                        onDoubleClick: (event) => {onServiceSelect(record);},
+                      };
+                    }}
                   />
                 }
               />
@@ -144,7 +146,7 @@ const RatesDrawer = (props) => {
             <Card hoverable className={styles.card} {...cardProps} key="cntservices">
               <Card.Meta
                 description={
-                  <StorageServicesCollapse stRates={rates?.storage_services} columns={columns} />
+                  <StorageServicesCollapse stRates={rates?.storage_services} columns={columns} onServiceSelect={onServiceSelect} />
                 }
               />
             </Card>
@@ -166,6 +168,11 @@ const RatesDrawer = (props) => {
                     pagination={false}
                     showHeader
                     size="small"
+                    onRow={(record, rowIndex) => {
+                      return {
+                        onDoubleClick: (event) => {onServiceSelect(record)},
+                      };
+                    }}
                   />
                 }
               />
@@ -190,9 +197,7 @@ const RatesDrawer = (props) => {
                     size="small"
                     onRow={(record, rowIndex) => {
                       return {
-                        onDoubleClick: (event) => {
-                          console.log('Hello: record:', record);
-                        }, // double click row
+                        onDoubleClick: (event) => {onServiceSelect(record)},
                       };
                     }}
                   />
@@ -217,6 +222,11 @@ const RatesDrawer = (props) => {
                     pagination={false}
                     showHeader
                     size="small"
+                    onRow={(record, rowIndex) => {
+                      return {
+                        onDoubleClick: (event) => {onServiceSelect(record)},
+                      };
+                    }}
                   />
                 }
               />
