@@ -99,7 +99,7 @@ const ContainerDrawer = (props) => {
                 {`${formatMessage({ id: 'core.OneTimeFees', defaultMessage: 'One-time fees' })}: `}
               </b>
         }
-        width={isSmallDevice ? '100%' : '50%'}
+        width={isSmallDevice ? '100%' : '70%'}
         placement="right"
         onClose={onDrawerClose}
         visible={isOneTimeSvcDrawerVisible}

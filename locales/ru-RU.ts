@@ -57,6 +57,7 @@ export default {
   'core.do_you_want_to_create_invoice': 'Вы хотите создать счет на предоплату?',
   'core.OneTimeFees': 'Разовые начисления',
   'core.ServicesPack': 'Комплекс терминальных услуг',
+  'core.StorageServices': 'Хранение контейнеров',
   'brt.truck_vizit_discharge_container': 'ВЫГРУЗКА КОНТЕЙНЕРА С АВТОТРАНСПОРТА',
   'brt.waggon_discharge_container': 'ВЫГРУЗКА КОНТЕЙНЕРА С ЖД ПЛАТФОРМЫ',
   'brt.truck_vizit_load_container': 'ФАКТ УБЫТИЯ НА АВТОТРАНСПОРТЕ',

@@ -12,8 +12,10 @@ import styles from 'onnet-portal/core/style.less';
 
 const { Panel } = Collapse;
 
-const ContainerActionDrawer = (props) => {
-  const [actionData, setActionData] = useState(false);
+const RatesDrawer = (props) => {
+  const [rates, setRates] = useState(false);
+  const [servicesPack, setServicesPack] = useState([]);
+  const [storageServices, setStorageServices] = useState([]);
 
   const {
     settings,
@@ -32,7 +34,7 @@ const ContainerActionDrawer = (props) => {
       if (child_account.data) {
 
 
-    setActionData(false);
+    setRates(false);
     zbrts({
       account_id: child_account.data.id,
       doc_id: "zbrt_rates",
@@ -40,71 +42,42 @@ const ContainerActionDrawer = (props) => {
     })
       .then((resp) => {
         console.log('zbrts resp: ', resp);
-        setActionData(resp.data);
-	      printValues(resp.data);
+        setRates(resp.data);
+        console.log('zbrts printValues(resp.data?.services_pack): ', printValues(resp.data?.services_pack, []));
+	setServicesPack(printValues(resp.data?.services_pack, []).slice());
+        console.log('zbrts printValues(resp.data?.services_pack): ', printValues(resp.data?.storage_services, []));
+	setStorageServices(printValues(resp.data?.storage_services, []).slice());
       })
       .catch(() => console.log('Oops errors!'));
-
-
-
       }
     }
   }, [kz_account, brt_child_account, child_account]);
-
-  function setActionState() {
-    setActionData(false);
-    zbrts({
-      account_id: child_account.data.id,
-      doc_id: "zbrt_rates",
-      method: 'GET',
-    })
-      .then((resp) => {
-        console.log('zbrts resp: ', resp);
-        setActionData(resp.data);
-      })
-      .catch(() => console.log('Oops errors!'));
-  }
-
 
   const columns = [
     {
       title: formatMessage({ id: 'core.Service_name', defaultMessage: 'Service' }),
       dataIndex: 'name',
       key: 'name',
-      width: '50%',
+      width: '90%',
     },
     {
       title: formatMessage({ id: 'core.Rate', defaultMessage: 'Rate' }),
       dataIndex: 'rate',
       key: 'rate',
       align: 'center',
-      render: (text, record) => record.metadata.rate_jobj?.rate,
-    },
-    {
-      title: formatMessage({ id: 'core.Quantity', defaultMessage: 'Quantity' }),
-      dataIndex: 'quantity',
-      key: 'quantity',
-      align: 'center',
-      render: (text, record) => record.usage?.quantity,
-    },
-    {
-      title: formatMessage({ id: 'core.Amount', defaultMessage: 'Amount' }),
-      dataIndex: 'amount',
-      key: 'amount',
-      align: 'center',
+      render: (text, record) => record.rate,
     },
   ];
 
-function printValues(obj) {
+function printValues(obj, acc) {
     for(var k in obj) {
         if(depthOf(obj[k]) > 1) {
-    //        console.log("obj[k]: ", obj[k]);
-    //        console.log("Depth: ", depthOf(obj[k]));
-            printValues(obj[k]);
+          printValues(obj[k], acc);
         } else {
-            console.log(obj[k]);
+          if (obj[k].nomenclature_key) acc.push(obj[k]);
         };
     }
+    return acc;
 };
 
 function depthOf(object) {
@@ -130,7 +103,7 @@ function depthOf(object) {
               })}
             </b>
       }
-      width={isSmallDevice ? '100%' : '50%'}
+      width={isSmallDevice ? '100%' : '70%'}
       placement="right"
       onClose={onRatesDrawerClose}
       visible={isRatesDrawerVisible}
@@ -138,7 +111,7 @@ function depthOf(object) {
 
 	  <Fragment>
 
-      {actionData ?
+      {rates ?
 	          <Collapse defaultActiveKey={['1']} accordion>
           <Panel
             header={formatMessage({
@@ -150,15 +123,22 @@ function depthOf(object) {
             <Card hoverable className={styles.card} {...cardProps} key="cntoperations">
               <Card.Meta
                 description={
-			'Hello1'
+                  <Table
+                    rowKey={(record) => record.nomenclature_key}
+                    dataSource={servicesPack}
+                    columns={columns}
+                    pagination={false}
+                    showHeader
+                    size="small"
+                  />
                 }
               />
             </Card>
           </Panel>
           <Panel
             header={formatMessage({
-              id: 'core.Container_services',
-              defaultMessage: 'Container services',
+              id: 'core.StorageServices',
+              defaultMessage: 'Storage services',
             })}
             key="2"
           >
@@ -166,7 +146,8 @@ function depthOf(object) {
               <Card.Meta
                 description={
                   <Table
-                    dataSource={[]}
+                    rowKey={(record) => record.nomenclature_key}
+                    dataSource={storageServices}
                     columns={columns}
                     pagination={false}
                     showHeader
@@ -181,8 +162,8 @@ function depthOf(object) {
       : null}
 
 
-      {actionData ?
-      <ReactJson src={actionData} {...reactJsonProps} />
+      {rates ?
+      <ReactJson src={servicesPack} {...reactJsonProps} />
       : <SyncOutlined spin />}
 
 	  </Fragment>
@@ -195,4 +176,4 @@ export default connect(({ settings, kz_account, child_account, brt_child_account
   kz_account,
   child_account,
   brt_child_account,
-}))(ContainerActionDrawer);
+}))(RatesDrawer);
