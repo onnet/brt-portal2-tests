@@ -18,6 +18,9 @@ const { Panel } = Collapse;
 const RatesDrawer = (props) => {
   const [rates, setRates] = useState(false);
   const [craneOperations, setCraneOperations] = useState([]);
+  const [customsStorageServices, setCustomsStorageServices] = useState([]);
+  const [transportationServices, setTransportationServices] = useState([]);
+  const [otherServices, setOtherServices] = useState([]);
 
   const {
     settings,
@@ -47,6 +50,9 @@ const RatesDrawer = (props) => {
         setRates(resp.data);
         console.log('zbrts branchEndObjects(resp.data?.crane_operations): ', branchEndObjects(resp.data?.crane_operations, []));
 	setCraneOperations(branchEndObjects(resp.data?.crane_operations, []).slice());
+	setCustomsStorageServices(branchEndObjects(resp.data?.customs_storage_services, []).slice());
+	setTransportationServices(branchEndObjects(resp.data?.transportation_services, []).slice());
+	setOtherServices(branchEndObjects(resp.data?.other_services, []).slice());
       })
       .catch(() => console.log('Oops errors!'));
       }
@@ -74,8 +80,8 @@ const RatesDrawer = (props) => {
       title={
             <b style={{ color: settings.primaryColor }}>
               {formatMessage({
-                id: 'core.Rates',
-                defaultMessage: 'Rates',
+                id: 'core.SelectService',
+                defaultMessage: 'Select service',
               })}
             </b>
       }
@@ -85,7 +91,6 @@ const RatesDrawer = (props) => {
       visible={isRatesDrawerVisible}
     >
 
-	  <Fragment>
 
       {rates ?
 	          <Collapse accordion>
@@ -160,7 +165,7 @@ const RatesDrawer = (props) => {
                 description={
                   <Table
                     rowKey={(record) => record.nomenclature_key}
-                    dataSource={craneOperations}
+                    dataSource={customsStorageServices}
                     columns={columns}
                     pagination={false}
                     showHeader
@@ -183,7 +188,7 @@ const RatesDrawer = (props) => {
                 description={
                   <Table
                     rowKey={(record) => record.nomenclature_key}
-                    dataSource={craneOperations}
+                    dataSource={transportationServices}
                     columns={columns}
                     pagination={false}
                     showHeader
@@ -206,7 +211,7 @@ const RatesDrawer = (props) => {
                 description={
                   <Table
                     rowKey={(record) => record.nomenclature_key}
-                    dataSource={craneOperations}
+                    dataSource={otherServices}
                     columns={columns}
                     pagination={false}
                     showHeader
@@ -221,12 +226,6 @@ const RatesDrawer = (props) => {
 
       : null}
 
-
-      {rates ?
-      <ReactJson src={rates} {...reactJsonProps} />
-      : <SyncOutlined spin />}
-
-	  </Fragment>
     </Drawer>
   );
 };

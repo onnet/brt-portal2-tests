@@ -64,6 +64,7 @@ export default {
   'core.CustomsStorageServices': 'Услуги склада временного хранения (СВХ)',
   'core.TransportationServices': 'Транспортные услуги',
   'core.OtherServices': 'Прочие услуги',
+  'core.SelectService': 'Выберите услугу',
   'brt.truck_vizit_discharge_container': 'ВЫГРУЗКА КОНТЕЙНЕРА С АВТОТРАНСПОРТА',
   'brt.waggon_discharge_container': 'ВЫГРУЗКА КОНТЕЙНЕРА С ЖД ПЛАТФОРМЫ',
   'brt.truck_vizit_load_container': 'ФАКТ УБЫТИЯ НА АВТОТРАНСПОРТЕ',
