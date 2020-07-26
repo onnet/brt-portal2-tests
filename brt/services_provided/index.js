@@ -19,7 +19,7 @@ import DownloadDailyFeeDoc from '../components/DownloadDailyFeeDoc';
 import BRTChildFlush from '../components/BRTChildFlush';
 import BRTChildSearch from '../components/BRTChildSearch';
 import BRTChildrenTable from '../components/BRTChildrenTable';
-import OneTimeSvcDrawer from '../components/OneTimeSvcDrawer';
+import OneTimeSvcDrawer from './OneTimeSvcDrawer';
 
 const { RangePicker } = DatePicker;
 

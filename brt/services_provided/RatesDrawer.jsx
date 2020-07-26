@@ -9,13 +9,15 @@ import { zbrts } from '@/pages/brt-portal/services/zbrt';
 import { reactJsonProps } from 'onnet-portal/core/utils/props';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from 'onnet-portal/core/style.less';
+import { branchEndObjects } from '@/pages/onnet-portal/core/utils/subroutine';
+import ServicesPackCollapse from './ServicesPackCollapse';
+import StorageServicesCollapse from './StorageServicesCollapse';
 
 const { Panel } = Collapse;
 
 const RatesDrawer = (props) => {
   const [rates, setRates] = useState(false);
-  const [servicesPack, setServicesPack] = useState([]);
-  const [storageServices, setStorageServices] = useState([]);
+  const [craneOperations, setCraneOperations] = useState([]);
 
   const {
     settings,
@@ -43,10 +45,8 @@ const RatesDrawer = (props) => {
       .then((resp) => {
         console.log('zbrts resp: ', resp);
         setRates(resp.data);
-        console.log('zbrts printValues(resp.data?.services_pack): ', printValues(resp.data?.services_pack, []));
-	setServicesPack(printValues(resp.data?.services_pack, []).slice());
-        console.log('zbrts printValues(resp.data?.services_pack): ', printValues(resp.data?.storage_services, []));
-	setStorageServices(printValues(resp.data?.storage_services, []).slice());
+        console.log('zbrts branchEndObjects(resp.data?.crane_operations): ', branchEndObjects(resp.data?.crane_operations, []));
+	setCraneOperations(branchEndObjects(resp.data?.crane_operations, []).slice());
       })
       .catch(() => console.log('Oops errors!'));
       }
@@ -69,30 +69,6 @@ const RatesDrawer = (props) => {
     },
   ];
 
-function printValues(obj, acc) {
-    for(var k in obj) {
-        if(depthOf(obj[k]) > 1) {
-          printValues(obj[k], acc);
-        } else {
-          if (obj[k].nomenclature_key) acc.push(obj[k]);
-        };
-    }
-    return acc;
-};
-
-function depthOf(object) {
-    var level = 1;
-    for(var key in object) {
-        if (!object.hasOwnProperty(key)) continue;
-
-        if(typeof object[key] == 'object'){
-            var depth = depthOf(object[key]) + 1;
-            level = Math.max(depth, level);
-        }
-    }
-    return level;
-}
-
   return (
     <Drawer
       title={
@@ -112,47 +88,131 @@ function depthOf(object) {
 	  <Fragment>
 
       {rates ?
-	          <Collapse defaultActiveKey={['1']} accordion>
+	          <Collapse accordion>
           <Panel
-            header={formatMessage({
+            header={`1. ${formatMessage({
               id: 'core.ServicesPack',
               defaultMessage: 'Services pack',
-            })}
+            })}`}
             key="1"
           >
             <Card hoverable className={styles.card} {...cardProps} key="cntoperations">
               <Card.Meta
                 description={
-                  <Table
-                    rowKey={(record) => record.nomenclature_key}
-                    dataSource={servicesPack}
-                    columns={columns}
-                    pagination={false}
-                    showHeader
-                    size="small"
-                  />
+			<ServicesPackCollapse
+			    spRates={rates?.services_pack}
+			    columns={columns}
+			/>
                 }
               />
             </Card>
           </Panel>
           <Panel
-            header={formatMessage({
-              id: 'core.StorageServices',
-              defaultMessage: 'Storage services',
-            })}
+            header={`2. ${formatMessage({
+              id: 'core.CraneOperations',
+              defaultMessage: 'Crane operations',
+            })}`}
             key="2"
           >
-            <Card hoverable className={styles.card} {...cardProps} key="cntservices">
+            <Card hoverable className={styles.card} {...cardProps} key="craneoperations">
               <Card.Meta
                 description={
                   <Table
                     rowKey={(record) => record.nomenclature_key}
-                    dataSource={storageServices}
+                    dataSource={craneOperations}
                     columns={columns}
                     pagination={false}
                     showHeader
                     size="small"
                   />
+
+                }
+              />
+            </Card>
+          </Panel>
+          <Panel
+            header={`3. ${formatMessage({
+              id: 'core.StorageServices',
+              defaultMessage: 'Storage services',
+            })}`}
+            key="3"
+          >
+            <Card hoverable className={styles.card} {...cardProps} key="cntservices">
+              <Card.Meta
+                description={
+			<StorageServicesCollapse
+			    stRates={rates?.storage_services}
+			    columns={columns}
+			/>
+                }
+              />
+            </Card>
+          </Panel>
+          <Panel
+            header={`4. ${formatMessage({
+              id: 'core.CustomsStorageServices',
+              defaultMessage: 'Customs storage services',
+            })}`}
+            key="4"
+          >
+            <Card hoverable className={styles.card} {...cardProps} key="customsstorageservices">
+              <Card.Meta
+                description={
+                  <Table
+                    rowKey={(record) => record.nomenclature_key}
+                    dataSource={craneOperations}
+                    columns={columns}
+                    pagination={false}
+                    showHeader
+                    size="small"
+                  />
+
+                }
+              />
+            </Card>
+          </Panel>
+          <Panel
+            header={`5. ${formatMessage({
+              id: 'core.TransportationServices',
+              defaultMessage: 'Transportation services',
+            })}`}
+            key="5"
+          >
+            <Card hoverable className={styles.card} {...cardProps} key="transportationservices">
+              <Card.Meta
+                description={
+                  <Table
+                    rowKey={(record) => record.nomenclature_key}
+                    dataSource={craneOperations}
+                    columns={columns}
+                    pagination={false}
+                    showHeader
+                    size="small"
+                  />
+
+                }
+              />
+            </Card>
+          </Panel>
+          <Panel
+            header={`6. ${formatMessage({
+              id: 'core.OtherServices',
+              defaultMessage: 'Other services',
+            })}`}
+            key="6"
+          >
+            <Card hoverable className={styles.card} {...cardProps} key="otherservices">
+              <Card.Meta
+                description={
+                  <Table
+                    rowKey={(record) => record.nomenclature_key}
+                    dataSource={craneOperations}
+                    columns={columns}
+                    pagination={false}
+                    showHeader
+                    size="small"
+                  />
+
                 }
               />
             </Card>
@@ -163,7 +223,7 @@ function depthOf(object) {
 
 
       {rates ?
-      <ReactJson src={servicesPack} {...reactJsonProps} />
+      <ReactJson src={rates} {...reactJsonProps} />
       : <SyncOutlined spin />}
 
 	  </Fragment>
