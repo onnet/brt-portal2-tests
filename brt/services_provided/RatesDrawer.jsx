@@ -193,6 +193,12 @@ const RatesDrawer = (props) => {
                     pagination={false}
                     showHeader
                     size="small"
+			  onRow={(record, rowIndex) => {
+    return {
+      onDoubleClick: event => {console.log("Hello: record:", record)}, // double click row
+    };
+  }}
+
                   />
 
                 }
