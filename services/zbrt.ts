@@ -3,6 +3,7 @@ import {
   kzRequest,
   accountsUrl,
   timeRange,
+  JSON_HEADERS,
   PDF_HEADERS,
   CSV_HEADERS,
 } from 'onnet-portal/core/services/kazoo';
@@ -136,3 +137,17 @@ export function zbrtsAPPIDoc(params) {
 export function ledgers(params: FormDataTyp): Promise<any> {
   return kzRequest(`${accountsUrl(params)}/ledgers${timeRange(params)}`, params);
 }
+
+export function ledgers_by_source(params: FormDataTyp): Promise<any> {
+  return kzRequest(`${accountsUrl(params)}/ledgers/${params.ledgers_source}${timeRange(params)}`, params);
+}
+
+export function ledgersDebit(params) {
+  const url = `${accountsUrl(params)}/ledgers/debit`;
+  return request(url, {
+    method: 'PUT',
+    headers: JSON_HEADERS(),
+    data: params,
+  });
+}
+

@@ -103,10 +103,10 @@ const ServicesProvided = (props) => {
       dataIndex: 'date',
       key: 'date',
       render: (text, record) =>
-        record.doc_date_iso ? (
-          <Moment format="YYYY-MM-DD">{record.doc_date_iso}</Moment>
+        record?.doc_date_iso ? (
+          <Moment format="YYYY-MM-DD">{record?.doc_date_iso}</Moment>
         ) : (
-          <Moment format="YYYY-MM-DD">{gregorianToDate(record.date)}</Moment>
+          <Moment format="YYYY-MM-DD">{gregorianToDate(record?.date)}</Moment>
         ),
     },
     {
@@ -122,11 +122,11 @@ const ServicesProvided = (props) => {
       key: 'proforma_invoice',
       align: 'center',
       render: (text, record) =>
-        record.docs_attached?.proforma_invoice ? (
+        record?.docs_attached?.proforma_invoice ? (
           <DownloadDailyFeeDoc
             account_id={child_account.data.id}
-            doc_id={record.id}
-            filename={record.docs_attached?.proforma_invoice.doc_id}
+            doc_id={record?.id}
+            filename={record?.docs_attached?.proforma_invoice.doc_id}
           />
         ) : null,
     },
@@ -136,11 +136,11 @@ const ServicesProvided = (props) => {
       key: 'departure_registry',
       align: 'center',
       render: (text, record) =>
-        record.docs_attached?.cnts_departure_registry ? (
+        record?.docs_attached?.cnts_departure_registry ? (
           <DownloadDailyFeeDoc
             account_id={child_account.data.id}
-            doc_id={record.id}
-            filename={record.docs_attached?.cnts_departure_registry.doc_id}
+            doc_id={record?.id}
+            filename={record?.docs_attached?.cnts_departure_registry.doc_id}
           />
         ) : null,
     },
@@ -150,11 +150,11 @@ const ServicesProvided = (props) => {
       key: 'arrival_registry',
       align: 'center',
       render: (text, record) =>
-        record.docs_attached?.cnts_arrival_registry ? (
+        record?.docs_attached?.cnts_arrival_registry ? (
           <DownloadDailyFeeDoc
             account_id={child_account.data.id}
-            doc_id={record.id}
-            filename={record.docs_attached?.cnts_arrival_registry.doc_id}
+            doc_id={record?.id}
+            filename={record?.docs_attached?.cnts_arrival_registry.doc_id}
           />
         ) : null,
     },
@@ -164,24 +164,25 @@ const ServicesProvided = (props) => {
       key: 'storage_registry',
       align: 'center',
       render: (text, record) =>
-        record.docs_attached?.cnts_storage_registry ? (
+        record?.docs_attached?.cnts_storage_registry ? (
           <DownloadDailyFeeDoc
             account_id={child_account.data.id}
-            doc_id={record.id}
-            filename={record.docs_attached?.cnts_storage_registry.doc_id}
+            doc_id={record?.id}
+            filename={record?.docs_attached?.cnts_storage_registry.doc_id}
           />
         ) : null,
     },
   ];
 
   const expandedRowRender = (record) => {
-    console.log('expandedRowTable record: ', record.fees);
+    console.log('expandedRowTable record: ', record?.fees);
     const cols = [
       {
         title: formatMessage({ id: 'core.Reason', defaultMessage: 'Reason' }),
         dataIndex: 'name',
         key: 'name',
         align: 'left',
+        width: '70%',
       },
       {
         title: formatMessage({ id: 'core.Price', defaultMessage: 'Price' }),
@@ -207,7 +208,7 @@ const ServicesProvided = (props) => {
     return (
       <Table
         columns={cols}
-        dataSource={record.fees}
+        dataSource={record?.fees}
         pagination={false}
         rowKey="nomenclature_key"
         footer={() => <p />}
@@ -288,7 +289,7 @@ const ServicesProvided = (props) => {
                   pagination={isPaginated}
                   loading={dataSourceLoading}
                   size="small"
-                  rowKey={(record) => record.id}
+                  rowKey={(record) => record?.id}
                   expandable={{ expandedRowRender }}
                 />
               }

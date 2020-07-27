@@ -4,6 +4,7 @@ import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
 import { useIntl, connect } from 'umi';
 import moment from 'moment';
+import numeral from 'numeral';
 import {
   Drawer,
   Timeline,
@@ -19,7 +20,7 @@ import {
 } from 'antd';
 import { PlusCircleOutlined } from '@ant-design/icons';
 import { gregorianToDate, dateToGregorian } from 'onnet-portal/core/utils/subroutine';
-import { ledgers } from '@/pages/brt-portal/services/zbrt';
+import { ledgers_by_source, ledgersDebit } from '@/pages/brt-portal/services/zbrt';
 import { kzUser } from '@/pages/onnet-portal/core/services/kazoo';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from 'onnet-portal/core/style.less';
@@ -66,15 +67,17 @@ const OneTimeSvcDrawer = (props) => {
 
   function setLedgersState() {
     setLedgersBag([]);
-    ledgers({
+    ledgers_by_source({
       account_id: child_account.data.id,
+      ledgers_source: 'manual_addons',
       created_from: dateToGregorian(createdFrom.add(3, 'hours').toDate()),
       created_to: dateToGregorian(createdTo.add(3, 'hours').toDate()),
       method: 'GET',
     })
       .then((resp) => {
-        console.log('zbrtLedgersByCnt resp: ', resp);
+        console.log('ledgers_by_source resp: ', resp);
         setLedgersBag(resp.data);
+        setDataSource(resp.data);
       })
       .catch(() => console.log('Oops errors!'));
   }
@@ -92,12 +95,33 @@ const OneTimeSvcDrawer = (props) => {
 
   const handleSubmit = (values) => {
     console.log('Submit values: ', values),
-      ledgers({
-        method: 'GET',
+      ledgersDebit({
+        method: 'PUT',
         account_id: child_account.data?.id,
-        data: { password: 'assword' },
-      }).then(() => {
-        message.info(`Service successfully added.`);
+        data: { 
+        "amount": selectedService.rate * values.quantity,
+        "description": selectedService.nomenclature_key,
+        "metadata": {
+            "rate_jobj": selectedService,
+            "rate_path": selectedService.nomenclature_key,
+        },
+        "source": {
+            "service": "manual_addons",
+            "id": selectedService.nomenclature_key
+        },
+        "usage": {
+		"type": "manual_addon",
+            "quantity": values.quantity,
+            "unit": "unit"
+        },
+        "period": {
+            "start": dateToGregorian(new Date()),
+        }
+	},
+      }).then((res) => {
+	       console.log("ledgersDebit res: ", res);
+   //     message.info(`Service successfully added.`);
+	setLedgersState();
       });
     form.resetFields();
     setSelectedService(false);
@@ -111,12 +135,12 @@ const OneTimeSvcDrawer = (props) => {
   const onSearchChange = (value) => {
     console.log('Value: ', value);
     if (value.length > 1) {
-      const searchRes = _.filter(dataRefunds, (o) =>
-        _.includes(_.toString(Object.values(o)).toLowerCase(), value.toLowerCase()),
+      const searchRes = _.filter(ledgersBag, (o) =>
+        _.includes(_.toString(Object.values(o.metadata.rate_jobj)).toLowerCase(), value.toLowerCase()),
       );
       setDataSource(searchRes);
     } else {
-      setDataSource(dataRefunds);
+      setDataSource(ledgersBag);
     }
   };
 
@@ -130,19 +154,27 @@ const OneTimeSvcDrawer = (props) => {
 
   const columns = [
     {
+      title: formatMessage({ id: 'core.Date', defaultMessage: 'Date' }),
+      dataIndex: 'date',
+      key: 'date',
+      align: 'center',
+      render: (text, record) =>
+	<Moment format="YYYY-MM-DD">{gregorianToDate(record?.period?.start)}</Moment>,
+    },
+    {
       title: formatMessage({ id: 'core.Service_name', defaultMessage: 'Service' }),
       dataIndex: 'name',
       key: 'name',
       width: '50%',
-      render: (text, record) =>
-        _.get(record, 'metadata.rate_jobj.name', record.metadata.rate_path.join(' --> ')),
+      render: (text, record) => record?.metadata?.rate_jobj?.name,
     },
     {
       title: formatMessage({ id: 'core.Rate', defaultMessage: 'Rate' }),
       dataIndex: 'rate',
       key: 'rate',
       align: 'center',
-      render: (text, record) => record.metadata.rate_jobj.rate,
+      render: (text, record) =>
+        numeral(record?.metadata?.rate_jobj?.rate).format('0,0.00').replace(/,/g, ' '),
     },
     {
       title: formatMessage({ id: 'core.Quantity', defaultMessage: 'Quantity' }),
@@ -156,7 +188,8 @@ const OneTimeSvcDrawer = (props) => {
       dataIndex: 'amount',
       key: 'amount',
       align: 'center',
-      render: (text, record) => Math.abs(record.amount / 10000),
+      render: (text, record) =>
+        numeral(Math.abs(record.amount)).format('0,0.00').replace(/,/g, ' '),
     },
   ];
 
@@ -187,6 +220,8 @@ const OneTimeSvcDrawer = (props) => {
                     }}
                   >
                     {selectedService?.name}
+		      <br />
+		    {`  Стоимость: ${numeral(selectedService?.rate).format('0,0.00').replace(/,/g, ' ')} руб/ед.`} 
                   </h2>
                   <Form
                     form={form}

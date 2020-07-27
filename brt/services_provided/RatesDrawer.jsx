@@ -2,6 +2,7 @@ import React, { useState, useEffect, Fragment } from 'react';
 import ReactJson from 'react-json-view';
 import * as _ from 'lodash';
 import { useMediaQuery } from 'react-responsive';
+import numeral from 'numeral';
 import { useIntl, connect } from 'umi';
 import { Drawer, Collapse, Card, Table } from 'antd';
 import { SyncOutlined } from '@ant-design/icons';
@@ -73,7 +74,7 @@ const RatesDrawer = (props) => {
       dataIndex: 'rate',
       key: 'rate',
       align: 'center',
-      render: (text, record) => record.rate,
+      render: (text, record) => numeral(record?.rate).format('0,0.00').replace(/,/g, ' '),
     },
   ];
 
