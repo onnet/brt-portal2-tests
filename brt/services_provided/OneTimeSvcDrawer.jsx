@@ -18,7 +18,7 @@ import {
   Switch,
   message,
 } from 'antd';
-import { PlusCircleOutlined } from '@ant-design/icons';
+import { PlusCircleOutlined, DeleteOutlined } from '@ant-design/icons';
 import { gregorianToDate, dateToGregorian } from 'onnet-portal/core/utils/subroutine';
 import { ledgers_by_source, ledgersDebit } from '@/pages/brt-portal/services/zbrt';
 import { kzUser } from '@/pages/onnet-portal/core/services/kazoo';
@@ -26,7 +26,9 @@ import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from 'onnet-portal/core/style.less';
 import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
 import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
+import funReactJson from 'onnet-portal/core/components/info_details';
 import RatesDrawer from './RatesDrawer';
+// import InfoDrawer from './InfoDrawer';
 
 const { Panel } = Collapse;
 
@@ -42,6 +44,8 @@ const OneTimeSvcDrawer = (props) => {
   const [dataRefunds, setDataRefunds] = useState([]);
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
 
+//  const [isInfoDrawerVisible, setIsInfoDrawerVisible] = useState(false);
+//  const [selectedLedgerInfo, setSelectedLedgerInfo] = useState(false);
 
   const {
     settings,
@@ -92,6 +96,11 @@ const OneTimeSvcDrawer = (props) => {
     setIsRatesDrawerVisible(false);
     //    setSelectedService(false);
   };
+
+//  const onInfoDrawerClose = () => {
+//    setIsInfoDrawerVisible(false);
+//    //    setSelectedService(false);
+//  };
 
   const handleSubmit = (values) => {
     console.log('Submit values: ', values),
@@ -191,7 +200,71 @@ const OneTimeSvcDrawer = (props) => {
       render: (text, record) =>
         numeral(Math.abs(record.amount)).format('0,0.00').replace(/,/g, ' '),
     },
+//    {
+//      dataIndex: 'info',
+//      key: 'info',
+//      align: 'center',
+//      render: (text, record) =>
+//            <Button
+//              type="link"
+//              onClick={() => {setSelectedLedgerInfo(record); setIsInfoDrawerVisible(true)}}
+//            >
+//              <InfoCircleOutlined />
+//            </Button>
+//    },
+    {
+      dataIndex: 'delete',
+      key: 'delete',
+      align: 'center',
+      render: (text, record) =>
+            <Button
+              type="link"
+              onClick={() => {console.log('Delete button clicked for record: ', record)}}
+            >
+              <DeleteOutlined />
+            </Button>
+    },
   ];
+
+  const expandedRowRender = (record) => {
+    console.log('expandedRowTable record: ', record);
+    const cols = [
+      {
+        title: formatMessage({ id: 'core.Manager', defaultMessage: 'Manager' }),
+        dataIndex: 'expfull_name',
+        key: 'expfull_name',
+	render: (text, record) => record?.audit?.agent?.full_name,
+        align: 'center',
+      },
+    {
+      title: formatMessage({ id: 'core.Time', defaultMessage: 'Time' }),
+      dataIndex: 'expdate',
+      key: 'expdate',
+      align: 'center',
+      render: (text, record) =>
+	<Moment format="YYYY-MM-DD H:m">{gregorianToDate(record?.period?.start)}</Moment>,
+    },
+      {
+        title: formatMessage({ id: 'core.IpAddress', defaultMessage: 'IP address' }),
+        dataIndex: 'expipaddress',
+        key: 'expipaddress',
+	render: (text, record) => record?.audit?.request?.client_ip,
+        align: 'center',
+      },
+    ];
+    return (
+      <Table
+        columns={cols}
+        dataSource={[record]}
+        pagination={false}
+        rowKey="id"
+        footer={() => <p />}
+        bordered
+        style={{ margin: '2em' }}
+      />
+    );
+  };
+
 
   return (
     <>
@@ -307,6 +380,8 @@ const OneTimeSvcDrawer = (props) => {
             loading={dataSourceLoading}
             size="small"
             rowKey={(record) => record.id}
+            expandable={{ expandedRowRender }}
+
           />
             }
           />
