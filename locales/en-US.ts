@@ -74,6 +74,8 @@ export default {
   'core.SelectService': 'Select service',
   'core.AddFee': 'Add fee',
   'core.Cancel': 'Cancel',
+  'core.Delete': 'Delete',
+  'core.DeleteThisLedger': 'Delete this ledger',
   'core.IpAddress': 'IP address',
   'core.Time': 'Time',
   'core.Manager': 'Manager',

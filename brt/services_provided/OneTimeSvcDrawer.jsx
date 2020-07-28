@@ -16,12 +16,12 @@ import {
   Input,
   InputNumber,
   Switch,
+  Popconfirm,
   message,
 } from 'antd';
 import { PlusCircleOutlined, DeleteOutlined } from '@ant-design/icons';
 import { gregorianToDate, dateToGregorian } from 'onnet-portal/core/utils/subroutine';
-import { ledgers_by_source, ledgersDebit } from '@/pages/brt-portal/services/zbrt';
-import { kzUser } from '@/pages/onnet-portal/core/services/kazoo';
+import { ledgers_by_source, ledgersDebit, zbrtLedgers } from '@/pages/brt-portal/services/zbrt';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from 'onnet-portal/core/style.less';
 import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
@@ -36,7 +36,7 @@ const OneTimeSvcDrawer = (props) => {
   const [isRatesDrawerVisible, setIsRatesDrawerVisible] = useState(false);
   const [selectedService, setSelectedService] = useState(false);
   const [ledgersBag, setLedgersBag] = useState([]);
-  const [createdFrom, setCreatedFrom] = useState(moment().subtract(1, 'days').startOf('day'));
+  const [createdFrom, setCreatedFrom] = useState(moment().subtract(7, 'days').startOf('day'));
   const [createdTo, setCreatedTo] = useState(moment().endOf('day'));
 
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
@@ -222,14 +222,27 @@ const OneTimeSvcDrawer = (props) => {
       align: 'center',
       render: (text, record) => (
 	     moment(gregorianToDate(record?.period?.start)).isSame(new Date(), "day") ?
-        <Button
-          type="link"
-          onClick={() => {
-            console.log('Delete button clicked for record: ', record);
+        <Popconfirm
+	          title={`${formatMessage({ id: "core.DeleteThisLedger", defaultMessage: "Delete this ledger" })}?`}
+    okText={formatMessage({ id: 'core.Delete', defaultMessage: 'Delete' })}
+    cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+
+          onConfirm={() => {
+              zbrtLedgers({
+                method: 'DELETE',
+                account_id: child_account.data?.id,
+		ledger_id: record.id
+	      }).then((res) => {
+        console.log('zbrtLedgers DELETE res: ', res);
+		      setLedgersState();
+      });
           }}
         >
+        <Button
+          type="link"
+        >
           <DeleteOutlined />
-        </Button> : null
+        </Button></Popconfirm> : null
       ),
     },
   ];
