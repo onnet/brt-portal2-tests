@@ -138,7 +138,7 @@ const RatesDrawer = (props) => {
                         },
                       };
                     }}
-                   rowClassName={() => styles.cursorpointer}
+                    rowClassName={() => styles.cursorpointer}
                   />
                 }
               />
@@ -187,7 +187,7 @@ const RatesDrawer = (props) => {
                         },
                       };
                     }}
-                   rowClassName={() => styles.cursorpointer}
+                    rowClassName={() => styles.cursorpointer}
                   />
                 }
               />
@@ -217,7 +217,7 @@ const RatesDrawer = (props) => {
                         },
                       };
                     }}
-                   rowClassName={() => styles.cursorpointer}
+                    rowClassName={() => styles.cursorpointer}
                   />
                 }
               />
@@ -247,7 +247,7 @@ const RatesDrawer = (props) => {
                         },
                       };
                     }}
-                   rowClassName={() => styles.cursorpointer}
+                    rowClassName={() => styles.cursorpointer}
                   />
                 }
               />

@@ -17,7 +17,6 @@ import StorageServicesCollapse from './StorageServicesCollapse';
 const { Panel } = Collapse;
 
 const InfoDrawer = (props) => {
-
   const {
     settings,
     kz_account,
@@ -43,13 +42,11 @@ const InfoDrawer = (props) => {
       onClose={onInfoDrawerClose}
       visible={isInfoDrawerVisible}
     >
-       <Card hoverable className={styles.card} {...cardProps} key="manualledgerdetails">
-              <Card.Meta
-                description={
-		<ReactJson src={selectedLedgerInfo?.audit} {...reactJsonProps} />
-                }
-              />
-            </Card>
+      <Card hoverable className={styles.card} {...cardProps} key="manualledgerdetails">
+        <Card.Meta
+          description={<ReactJson src={selectedLedgerInfo?.audit} {...reactJsonProps} />}
+        />
+      </Card>
     </Drawer>
   );
 };

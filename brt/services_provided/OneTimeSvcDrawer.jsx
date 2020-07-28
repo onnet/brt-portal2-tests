@@ -44,8 +44,8 @@ const OneTimeSvcDrawer = (props) => {
   const [dataRefunds, setDataRefunds] = useState([]);
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
 
-//  const [isInfoDrawerVisible, setIsInfoDrawerVisible] = useState(false);
-//  const [selectedLedgerInfo, setSelectedLedgerInfo] = useState(false);
+  //  const [isInfoDrawerVisible, setIsInfoDrawerVisible] = useState(false);
+  //  const [selectedLedgerInfo, setSelectedLedgerInfo] = useState(false);
 
   const {
     settings,
@@ -97,40 +97,40 @@ const OneTimeSvcDrawer = (props) => {
     //    setSelectedService(false);
   };
 
-//  const onInfoDrawerClose = () => {
-//    setIsInfoDrawerVisible(false);
-//    //    setSelectedService(false);
-//  };
+  //  const onInfoDrawerClose = () => {
+  //    setIsInfoDrawerVisible(false);
+  //    //    setSelectedService(false);
+  //  };
 
   const handleSubmit = (values) => {
     console.log('Submit values: ', values),
       ledgersDebit({
         method: 'PUT',
         account_id: child_account.data?.id,
-        data: { 
-        "amount": selectedService.rate * values.quantity,
-        "description": selectedService.nomenclature_key,
-        "metadata": {
-            "rate_jobj": selectedService,
-            "rate_path": selectedService.nomenclature_key,
+        data: {
+          amount: selectedService.rate * values.quantity,
+          description: selectedService.nomenclature_key,
+          metadata: {
+            rate_jobj: selectedService,
+            rate_path: selectedService.nomenclature_key,
+          },
+          source: {
+            service: 'manual_addons',
+            id: selectedService.nomenclature_key,
+          },
+          usage: {
+            type: 'manual_addon',
+            quantity: values.quantity,
+            unit: 'unit',
+          },
+          period: {
+            start: dateToGregorian(new Date()),
+          },
         },
-        "source": {
-            "service": "manual_addons",
-            "id": selectedService.nomenclature_key
-        },
-        "usage": {
-		"type": "manual_addon",
-            "quantity": values.quantity,
-            "unit": "unit"
-        },
-        "period": {
-            "start": dateToGregorian(new Date()),
-        }
-	},
       }).then((res) => {
-	       console.log("ledgersDebit res: ", res);
-   //     message.info(`Service successfully added.`);
-	setLedgersState();
+        console.log('ledgersDebit res: ', res);
+        //     message.info(`Service successfully added.`);
+        setLedgersState();
       });
     form.resetFields();
     setSelectedService(false);
@@ -145,7 +145,10 @@ const OneTimeSvcDrawer = (props) => {
     console.log('Value: ', value);
     if (value.length > 1) {
       const searchRes = _.filter(ledgersBag, (o) =>
-        _.includes(_.toString(Object.values(o.metadata.rate_jobj)).toLowerCase(), value.toLowerCase()),
+        _.includes(
+          _.toString(Object.values(o.metadata.rate_jobj)).toLowerCase(),
+          value.toLowerCase(),
+        ),
       );
       setDataSource(searchRes);
     } else {
@@ -167,8 +170,9 @@ const OneTimeSvcDrawer = (props) => {
       dataIndex: 'date',
       key: 'date',
       align: 'center',
-      render: (text, record) =>
-	<Moment format="YYYY-MM-DD">{gregorianToDate(record?.period?.start)}</Moment>,
+      render: (text, record) => (
+        <Moment format="YYYY-MM-DD">{gregorianToDate(record?.period?.start)}</Moment>
+      ),
     },
     {
       title: formatMessage({ id: 'core.Service_name', defaultMessage: 'Service' }),
@@ -200,29 +204,32 @@ const OneTimeSvcDrawer = (props) => {
       render: (text, record) =>
         numeral(Math.abs(record.amount)).format('0,0.00').replace(/,/g, ' '),
     },
-//    {
-//      dataIndex: 'info',
-//      key: 'info',
-//      align: 'center',
-//      render: (text, record) =>
-//            <Button
-//              type="link"
-//              onClick={() => {setSelectedLedgerInfo(record); setIsInfoDrawerVisible(true)}}
-//            >
-//              <InfoCircleOutlined />
-//            </Button>
-//    },
+    //    {
+    //      dataIndex: 'info',
+    //      key: 'info',
+    //      align: 'center',
+    //      render: (text, record) =>
+    //            <Button
+    //              type="link"
+    //              onClick={() => {setSelectedLedgerInfo(record); setIsInfoDrawerVisible(true)}}
+    //            >
+    //              <InfoCircleOutlined />
+    //            </Button>
+    //    },
     {
       dataIndex: 'delete',
       key: 'delete',
       align: 'center',
-      render: (text, record) =>
-            <Button
-              type="link"
-              onClick={() => {console.log('Delete button clicked for record: ', record)}}
-            >
-              <DeleteOutlined />
-            </Button>
+      render: (text, record) => (
+        <Button
+          type="link"
+          onClick={() => {
+            console.log('Delete button clicked for record: ', record);
+          }}
+        >
+          <DeleteOutlined />
+        </Button>
+      ),
     },
   ];
 
@@ -233,22 +240,23 @@ const OneTimeSvcDrawer = (props) => {
         title: formatMessage({ id: 'core.Manager', defaultMessage: 'Manager' }),
         dataIndex: 'expfull_name',
         key: 'expfull_name',
-	render: (text, record) => record?.audit?.agent?.full_name,
+        render: (text, record) => record?.audit?.agent?.full_name,
         align: 'center',
       },
-    {
-      title: formatMessage({ id: 'core.Time', defaultMessage: 'Time' }),
-      dataIndex: 'expdate',
-      key: 'expdate',
-      align: 'center',
-      render: (text, record) =>
-	<Moment format="YYYY-MM-DD H:m">{gregorianToDate(record?.period?.start)}</Moment>,
-    },
+      {
+        title: formatMessage({ id: 'core.Time', defaultMessage: 'Time' }),
+        dataIndex: 'expdate',
+        key: 'expdate',
+        align: 'center',
+        render: (text, record) => (
+          <Moment format="YYYY-MM-DD H:m">{gregorianToDate(record?.period?.start)}</Moment>
+        ),
+      },
       {
         title: formatMessage({ id: 'core.IpAddress', defaultMessage: 'IP address' }),
         dataIndex: 'expipaddress',
         key: 'expipaddress',
-	render: (text, record) => record?.audit?.request?.client_ip,
+        render: (text, record) => record?.audit?.request?.client_ip,
         align: 'center',
       },
     ];
@@ -264,7 +272,6 @@ const OneTimeSvcDrawer = (props) => {
       />
     );
   };
-
 
   return (
     <>
@@ -293,8 +300,10 @@ const OneTimeSvcDrawer = (props) => {
                     }}
                   >
                     {selectedService?.name}
-		      <br />
-		    {`  Стоимость: ${numeral(selectedService?.rate).format('0,0.00').replace(/,/g, ' ')} руб/ед.`} 
+                    <br />
+                    {`  Стоимость: ${numeral(selectedService?.rate)
+                      .format('0,0.00')
+                      .replace(/,/g, ' ')} руб/ед.`}
                   </h2>
                   <Form
                     form={form}
@@ -334,55 +343,53 @@ const OneTimeSvcDrawer = (props) => {
         ) : null}
         <Card hoverable className={styles.card} {...cardProps} key="appliedfees">
           <Card.Meta
-        title={
-          <Fragment>
-            {!isSmallDevice
-              ? formatMessage({
-                  id: 'core.AppliedOneTimeFees',
-                  defaultMessage: 'Applied one-time fees',
-                })
-              : null}
-		                      <PlusCircleOutlined
-                        style={{ marginLeft: '1em', display: 'inline-flex', cursor: 'pointer' }}
-                        onClick={() => setIsRatesDrawerVisible(true)}
-                      />
+            title={
+              <Fragment>
+                {!isSmallDevice
+                  ? formatMessage({
+                      id: 'core.AppliedOneTimeFees',
+                      defaultMessage: 'Applied one-time fees',
+                    })
+                  : null}
+                <PlusCircleOutlined
+                  style={{ marginLeft: '1em', display: 'inline-flex', cursor: 'pointer' }}
+                  onClick={() => setIsRatesDrawerVisible(true)}
+                />
 
-            <HeaderSearch
-              className={`${gh_styles.action} ${gh_styles.search}`}
-              style={{ marginLeft: '1em', display: 'inline-flex' }}
-              onSearch={(value) => {
-                console.log('input', value);
-              }}
-              onChange={onSearchChange}
-            />
-            <p style={{ float: 'right', display: 'inline-flex' }}>
-              {!isSmallDevice
-                ? `${formatMessage({
-                    id: 'core.pagination',
-                    defaultMessage: 'pagination',
-                  })}: `
-                : null}
-              <Switch
-                style={{ marginLeft: '1em', marginTop: '0.4em' }}
-                checked={!!isPaginated}
-                onChange={handlePagination}
-                size="small"
-              />
-            </p>
-          </Fragment>
-        }
-
+                <HeaderSearch
+                  className={`${gh_styles.action} ${gh_styles.search}`}
+                  style={{ marginLeft: '1em', display: 'inline-flex' }}
+                  onSearch={(value) => {
+                    console.log('input', value);
+                  }}
+                  onChange={onSearchChange}
+                />
+                <p style={{ float: 'right', display: 'inline-flex' }}>
+                  {!isSmallDevice
+                    ? `${formatMessage({
+                        id: 'core.pagination',
+                        defaultMessage: 'pagination',
+                      })}: `
+                    : null}
+                  <Switch
+                    style={{ marginLeft: '1em', marginTop: '0.4em' }}
+                    checked={!!isPaginated}
+                    onChange={handlePagination}
+                    size="small"
+                  />
+                </p>
+              </Fragment>
+            }
             description={
-	            <Table
-            dataSource={dataSource}
-            columns={columns}
-            pagination={isPaginated}
-            loading={dataSourceLoading}
-            size="small"
-            rowKey={(record) => record.id}
-            expandable={{ expandedRowRender }}
-
-          />
+              <Table
+                dataSource={dataSource}
+                columns={columns}
+                pagination={isPaginated}
+                loading={dataSourceLoading}
+                size="small"
+                rowKey={(record) => record.id}
+                expandable={{ expandedRowRender }}
+              />
             }
           />
           <RatesDrawer

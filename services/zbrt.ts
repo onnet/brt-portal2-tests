@@ -139,7 +139,10 @@ export function ledgers(params: FormDataTyp): Promise<any> {
 }
 
 export function ledgers_by_source(params: FormDataTyp): Promise<any> {
-  return kzRequest(`${accountsUrl(params)}/ledgers/${params.ledgers_source}${timeRange(params)}`, params);
+  return kzRequest(
+    `${accountsUrl(params)}/ledgers/${params.ledgers_source}${timeRange(params)}`,
+    params,
+  );
 }
 
 export function ledgersDebit(params) {
@@ -150,4 +153,3 @@ export function ledgersDebit(params) {
     data: params,
   });
 }
-
