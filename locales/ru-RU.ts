@@ -227,6 +227,7 @@ export default {
   'menu.reseller_portal': 'Портал реселлера',
   'menu.reseller_portal.settings': 'Настройки реселлера',
   'menu.reseller_portal.accounts': 'Клиенты',
+  'menu.reseller_portal.rates': 'Тарифы',
   'menu.dashboard': 'Панель',
   'navBar.lang': 'Выбрать язык',
   'menu.home': 'Начало',

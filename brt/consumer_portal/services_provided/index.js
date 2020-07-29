@@ -45,7 +45,7 @@ const ServicesProvided = (props) => {
     setDataSales([]);
     setDataSource([]);
     zbrtsDailyFee({
-      account_id: kz_account.data.id,
+      account_id: kz_account?.data?.id,
       created_from: dateToGregorian(createdFrom.add(3, 'hours').toDate()),
       created_to: dateToGregorian(createdTo.add(3, 'hours').toDate()),
       method: 'GET',
@@ -113,9 +113,9 @@ const ServicesProvided = (props) => {
       render: (text, record) =>
         record.docs_attached?.proforma_invoice ? (
           <DownloadDailyFeeDoc
-            account_id={kz_account.data.id}
-            doc_id={record.docs_attached?.proforma_invoice.doc_id}
-            filename={record.docs_attached?.proforma_invoice.doc_id}
+            account_id={kz_account?.data?.id}
+            doc_id={record.docs_attached?.proforma_invoice?.doc_id}
+            filename={record.docs_attached?.proforma_invoice?.doc_id}
           />
         ) : null,
     },
@@ -127,9 +127,9 @@ const ServicesProvided = (props) => {
       render: (text, record) =>
         record.docs_attached?.cnts_departure_registry ? (
           <DownloadDailyFeeDoc
-            account_id={kz_account.data.id}
-            doc_id={record.docs_attached?.cnts_departure_registry.doc_id}
-            filename={record.docs_attached?.cnts_departure_registry.doc_id}
+            account_id={kz_account?.data?.id}
+            doc_id={record.docs_attached?.cnts_departure_registry?.doc_id}
+            filename={record.docs_attached?.cnts_departure_registry?.doc_id}
           />
         ) : null,
     },
@@ -141,9 +141,9 @@ const ServicesProvided = (props) => {
       render: (text, record) =>
         record.docs_attached?.cnts_arrival_registry ? (
           <DownloadDailyFeeDoc
-            account_id={kz_account.data.id}
-            doc_id={record.docs_attached?.cnts_arrival_registry.doc_id}
-            filename={record.docs_attached?.cnts_arrival_registry.doc_id}
+            account_id={kz_account?.data?.id}
+            doc_id={record.docs_attached?.cnts_arrival_registry?.doc_id}
+            filename={record.docs_attached?.cnts_arrival_registry?.doc_id}
           />
         ) : null,
     },
@@ -155,9 +155,9 @@ const ServicesProvided = (props) => {
       render: (text, record) =>
         record.docs_attached?.cnts_storage_registry ? (
           <DownloadDailyFeeDoc
-            account_id={kz_account.data.id}
-            doc_id={record.docs_attached?.cnts_storage_registry.doc_id}
-            filename={record.docs_attached?.cnts_storage_registry.doc_id}
+            account_id={kz_account?.data?.id}
+            doc_id={record.docs_attached?.cnts_storage_registry?.doc_id}
+            filename={record.docs_attached?.cnts_storage_registry?.doc_id}
           />
         ) : null,
     },
@@ -212,7 +212,7 @@ const ServicesProvided = (props) => {
     <PageHeaderWrapper
       title={
         brt_account.data
-          ? brt_account.data.mdm_stakeholder.name
+          ? brt_account?.data?.mdm_stakeholder?.name
           : formatMessage({ id: 'core.Services_provided', defaultMessage: 'Services provided' })
       }
       key="pagewrapper"

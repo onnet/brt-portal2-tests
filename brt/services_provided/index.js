@@ -1,5 +1,5 @@
 import React, { useState, useEffect, Fragment } from 'react';
-import { useIntl, connect } from 'umi';
+import { useIntl, connect, history } from 'umi';
 import { Card, Switch, Table, DatePicker } from 'antd';
 import { EditOutlined } from '@ant-design/icons';
 import { useMediaQuery } from 'react-responsive';
@@ -42,21 +42,23 @@ const ServicesProvided = (props) => {
       if (child_account.data && brt_child_account.data) SetSalesState();
       dispatch({
         type: 'kz_children/refresh',
-        payload: { account_id: kz_account.data.id, method: 'GET' },
+        payload: { account_id: kz_account?.data?.id, method: 'GET' },
       });
       dispatch({
         type: 'brt_children/refresh',
-        payload: { account_id: kz_account.data.id, method: 'GET' },
+        payload: { account_id: kz_account?.data?.id, method: 'GET' },
       });
     }
   }, [kz_account, brt_child_account, child_account, createdTo, createdFrom]);
+
+  if (!child_account?.data?.id) history.push('/int/brt/general_info');
 
   function SetSalesState() {
     setDataSourceLoading(true);
     setDataSales([]);
     setDataSource([]);
     zbrtsDailyFee({
-      account_id: child_account.data.id,
+      account_id: child_account?.data?.id,
       created_from: dateToGregorian(createdFrom.add(3, 'hours').toDate()),
       created_to: dateToGregorian(createdTo.add(3, 'hours').toDate()),
       method: 'GET',
@@ -124,7 +126,7 @@ const ServicesProvided = (props) => {
       render: (text, record) =>
         record?.docs_attached?.proforma_invoice ? (
           <DownloadDailyFeeDoc
-            account_id={child_account.data.id}
+            account_id={child_account?.data?.id}
             doc_id={record?.id}
             filename={record?.docs_attached?.proforma_invoice.doc_id}
           />
@@ -138,7 +140,7 @@ const ServicesProvided = (props) => {
       render: (text, record) =>
         record?.docs_attached?.cnts_departure_registry ? (
           <DownloadDailyFeeDoc
-            account_id={child_account.data.id}
+            account_id={child_account?.data?.id}
             doc_id={record?.id}
             filename={record?.docs_attached?.cnts_departure_registry.doc_id}
           />
@@ -152,7 +154,7 @@ const ServicesProvided = (props) => {
       render: (text, record) =>
         record?.docs_attached?.cnts_arrival_registry ? (
           <DownloadDailyFeeDoc
-            account_id={child_account.data.id}
+            account_id={child_account?.data?.id}
             doc_id={record?.id}
             filename={record?.docs_attached?.cnts_arrival_registry.doc_id}
           />
@@ -166,9 +168,9 @@ const ServicesProvided = (props) => {
       render: (text, record) =>
         record?.docs_attached?.cnts_storage_registry ? (
           <DownloadDailyFeeDoc
-            account_id={child_account.data.id}
+            account_id={child_account?.data?.id}
             doc_id={record?.id}
-            filename={record?.docs_attached?.cnts_storage_registry.doc_id}
+            filename={record?.docs_attached?.cnts_storage_registry?.doc_id}
           />
         ) : null,
     },
@@ -228,7 +230,7 @@ const ServicesProvided = (props) => {
     <PageHeaderWrapper
       title={
         brt_child_account.data
-          ? brt_child_account.data.mdm_stakeholder.name
+          ? brt_child_account?.data?.mdm_stakeholder.name
           : formatMessage({ id: 'core.Services_provided', defaultMessage: 'Services provided' })
       }
       key="pagewrapper"

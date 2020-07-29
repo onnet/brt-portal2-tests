@@ -220,30 +220,31 @@ const OneTimeSvcDrawer = (props) => {
       dataIndex: 'delete',
       key: 'delete',
       align: 'center',
-      render: (text, record) => (
-	     moment(gregorianToDate(record?.period?.start)).isSame(new Date(), "day") ?
-        <Popconfirm
-	          title={`${formatMessage({ id: "core.DeleteThisLedger", defaultMessage: "Delete this ledger" })}?`}
-    okText={formatMessage({ id: 'core.Delete', defaultMessage: 'Delete' })}
-    cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
-
-          onConfirm={() => {
+      render: (text, record) =>
+        moment(gregorianToDate(record?.period?.start)).isSame(new Date(), 'day') ? (
+          <Popconfirm
+            title={`${formatMessage({
+              id: 'core.DeleteThisLedger',
+              defaultMessage: 'Delete this ledger',
+            })}?`}
+            okText={formatMessage({ id: 'core.Delete', defaultMessage: 'Delete' })}
+            cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+            onConfirm={() => {
               zbrtLedgers({
                 method: 'DELETE',
                 account_id: child_account.data?.id,
-		ledger_id: record.id
-	      }).then((res) => {
-        console.log('zbrtLedgers DELETE res: ', res);
-		      setLedgersState();
-      });
-          }}
-        >
-        <Button
-          type="link"
-        >
-          <DeleteOutlined />
-        </Button></Popconfirm> : null
-      ),
+                ledger_id: record.id,
+              }).then((res) => {
+                console.log('zbrtLedgers DELETE res: ', res);
+                setLedgersState();
+              });
+            }}
+          >
+            <Button type="link">
+              <DeleteOutlined />
+            </Button>
+          </Popconfirm>
+        ) : null,
     },
   ];
 
