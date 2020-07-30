@@ -72,6 +72,8 @@ export default {
   'core.IpAddress': 'IP адрес',
   'core.Time': 'Время',
   'core.Manager': 'Менеджер',
+  'core.General-purposeCnts': 'Универсальные контейнеры',
+  'core.SpecializedCnts': 'Специализированные контейнеры (рефрижераторные или танк)',
   'core.AppliedOneTimeFees': 'Назначенные разовые услуги',
   'brt.truck_vizit_discharge_container': 'ВЫГРУЗКА КОНТЕЙНЕРА С АВТОТРАНСПОРТА',
   'brt.waggon_discharge_container': 'ВЫГРУЗКА КОНТЕЙНЕРА С ЖД ПЛАТФОРМЫ',

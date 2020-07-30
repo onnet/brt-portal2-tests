@@ -19,14 +19,16 @@ const ServicesPackSubCollapse = (props) => {
     onServiceSelect,
   } = props;
 
-  const [onArrival, setOnArrival] = useState([]);
+  const [onArrivalGeneral, setOnArrivalGeneral] = useState([]);
+  const [onArrivalSpecial, setOnArrivalSpecial] = useState([]);
   const [onDeparture, setOnDeparture] = useState([]);
   const [other, setOther] = useState([]);
 
   const { formatMessage } = useIntl();
 
   useEffect(() => {
-    setOnArrival(branchEndObjects(spRates.arrival, []).slice());
+    setOnArrivalGeneral(branchEndObjects(spRates?.arrival?.general_cnt, []).slice());
+    setOnArrivalSpecial(branchEndObjects(spRates?.arrival?.special_cnt, []).slice());
     setOnDeparture(branchEndObjects(spRates.departure, []).slice());
     setOther(branchEndObjects(spRates.other, []).slice());
   }, [spRates]);
@@ -40,25 +42,71 @@ const ServicesPackSubCollapse = (props) => {
         })}
         key="1"
       >
-        <Card hoverable className={styles.card} {...cardProps} key="cntoperations">
+        <Card hoverable className={styles.card} {...cardProps} key="arrivalcntset">
           <Card.Meta
             description={
-              <Table
-                rowKey={(record) => record.nomenclature_key}
-                dataSource={onArrival}
-                columns={columns}
-                pagination={false}
-                showHeader
-                size="small"
-                onRow={(record, rowIndex) => {
-                  return {
-                    onClick: (event) => {
-                      onServiceSelect(record);
-                    },
-                  };
-                }}
-                rowClassName={() => styles.cursorpointer}
-              />
+              <Collapse accordion>
+                <Panel
+                  header={formatMessage({
+                    id: 'core.General-purposeCnts',
+                    defaultMessage: 'General-purpose containers',
+                  })}
+                  key="11"
+                >
+                  <Card hoverable className={styles.card} {...cardProps} key="arrivalcntsetgeneral">
+                    <Card.Meta
+                      description={
+                        <Table
+                          rowKey={(record) => record.nomenclature_key}
+                          dataSource={onArrivalGeneral}
+                          columns={columns}
+                          pagination={false}
+                          showHeader
+                          size="small"
+                          onRow={(record, rowIndex) => {
+                            return {
+                              onClick: (event) => {
+                                onServiceSelect(record);
+                              },
+                            };
+                          }}
+                          rowClassName={() => styles.cursorpointer}
+                        />
+                      }
+                    />
+                  </Card>
+                </Panel>
+                <Panel
+                  header={formatMessage({
+                    id: 'core.SpecializedCnts',
+                    defaultMessage: 'Specialized containers',
+                  })}
+                  key="12"
+                >
+                  <Card hoverable className={styles.card} {...cardProps} key="arrivalcntsetspecial">
+                    <Card.Meta
+                      description={
+                        <Table
+                          rowKey={(record) => record.nomenclature_key}
+                          dataSource={onArrivalSpecial}
+                          columns={columns}
+                          pagination={false}
+                          showHeader
+                          size="small"
+                          onRow={(record, rowIndex) => {
+                            return {
+                              onClick: (event) => {
+                                onServiceSelect(record);
+                              },
+                            };
+                          }}
+                          rowClassName={() => styles.cursorpointer}
+                        />
+                      }
+                    />
+                  </Card>
+                </Panel>
+              </Collapse>
             }
           />
         </Card>

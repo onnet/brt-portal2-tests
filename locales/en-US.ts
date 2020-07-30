@@ -79,6 +79,8 @@ export default {
   'core.IpAddress': 'IP address',
   'core.Time': 'Time',
   'core.Manager': 'Manager',
+  'core.General-purposeCnts': 'General-purpose containers',
+  'core.SpecializedCnts': 'Specialized containers',
   'core.AppliedOneTimeFees': 'Applied one-time fees',
   'brt.truck_vizit_discharge_container': 'ВЫГРУЗКА КОНТЕЙНЕРА С АВТОТРАНСПОРТА',
   'brt.waggon_discharge_container': 'ВЫГРУЗКА КОНТЕЙНЕРА С ЖД ПЛАТФОРМЫ',
