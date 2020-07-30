@@ -21,12 +21,14 @@ const ServicesPackSubCollapse = (props) => {
 
   const [onArrival, setOnArrival] = useState([]);
   const [onDeparture, setOnDeparture] = useState([]);
+  const [other, setOther] = useState([]);
 
   const { formatMessage } = useIntl();
 
   useEffect(() => {
     setOnArrival(branchEndObjects(spRates.arrival, []).slice());
     setOnDeparture(branchEndObjects(spRates.departure, []).slice());
+    setOther(branchEndObjects(spRates.other, []).slice());
   }, [spRates]);
 
   return (
@@ -74,6 +76,36 @@ const ServicesPackSubCollapse = (props) => {
               <Table
                 rowKey={(record) => record.nomenclature_key}
                 dataSource={onDeparture}
+                columns={columns}
+                pagination={false}
+                showHeader
+                size="small"
+                onRow={(record, rowIndex) => {
+                  return {
+                    onClick: (event) => {
+                      onServiceSelect(record);
+                    },
+                  };
+                }}
+                rowClassName={() => styles.cursorpointer}
+              />
+            }
+          />
+        </Card>
+      </Panel>
+      <Panel
+        header={formatMessage({
+          id: 'core.OtherServices',
+          defaultMessage: 'Other services',
+        })}
+        key="3"
+      >
+        <Card hoverable className={styles.card} {...cardProps} key="sp_other_services">
+          <Card.Meta
+            description={
+              <Table
+                rowKey={(record) => record.nomenclature_key}
+                dataSource={other}
                 columns={columns}
                 pagination={false}
                 showHeader
