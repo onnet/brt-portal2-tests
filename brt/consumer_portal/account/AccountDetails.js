@@ -57,15 +57,10 @@ const AccountDetails = (props) => {
       <Card.Meta
         key="accountdetailscardmeta"
         title={
-          <Fragment>
-            {formatMessage({
+            formatMessage({
               id: 'reseller_portal.account_details',
               defaultMessage: 'Account details',
-            })}
-            <Button type="link" onClick={() => funReactJson(_.omit(brt_account, 'auth_token'))}>
-              <InfoCircleOutlined />
-            </Button>
-          </Fragment>
+            })
         }
         description={
           <Table

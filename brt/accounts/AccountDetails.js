@@ -1,16 +1,18 @@
-import React, { useEffect, Fragment } from 'react';
+import React, { useEffect, useState, Fragment } from 'react';
 import * as _ from 'lodash';
 import { useIntl, connect } from 'umi';
 import funReactJson from 'onnet-portal/core/components/info_details';
 import { InfoCircleOutlined } from '@ant-design/icons';
-import { Table, Button, Card } from 'antd';
+import { Table, Button, Card, Drawer } from 'antd';
 
 import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from './style.less';
+import AccountDetailsDrawer from './AccountDetailsDrawer';
 
 const AccountDetails = (props) => {
   const { dispatch, kz_account, brt_child_account } = props;
   const { formatMessage } = useIntl();
+  const [isAccountDetailsDrawerVisible, setIsAccountDetailsDrawerVisible] = useState(false);
 
   useEffect(() => {
     if (kz_account.data) {
@@ -62,6 +64,10 @@ const AccountDetails = (props) => {
     },
   ];
 
+  const onAccountDetailsDrawerClose = () => {
+    setIsAccountDetailsDrawerVisible(false);
+  };
+
   return (
     <Card hoverable className={styles.card} {...cardProps}>
       <Card.Meta
@@ -73,13 +79,14 @@ const AccountDetails = (props) => {
             })}
             <Button
               type="link"
-              onClick={() => funReactJson(_.omit(brt_child_account, 'auth_token'))}
+              onClick={() => setIsAccountDetailsDrawerVisible(true)}
             >
               <InfoCircleOutlined />
             </Button>
           </Fragment>
         }
         description={
+          <Fragment>
           <Table
             key="accountdetailsstable"
             rowKey={() => `details_$(record.id}`}
@@ -89,6 +96,11 @@ const AccountDetails = (props) => {
             showHeader={false}
             size="small"
           />
+          <AccountDetailsDrawer
+            isAccountDetailsDrawerVisible={isAccountDetailsDrawerVisible}
+            onAccountDetailsDrawerClose={onAccountDetailsDrawerClose}
+          />
+          </Fragment>
         }
       />
     </Card>
