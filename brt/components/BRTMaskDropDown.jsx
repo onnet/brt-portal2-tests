@@ -53,10 +53,6 @@ const BRTMaskDropDown = (props) => {
       payload: { account_id: e.item.props.account_id, owner_id: e.item.props.user_id },
     });
     dispatch({
-      type: 'brt_user/refresh',
-      payload: { account_id: e.item.props.account_id, owner_id: e.item.props.user_id },
-    });
-    dispatch({
       type: 'mask_history/mask',
       payload: { account_id: e.item.props.account_id, owner_id: e.item.props.user_id },
     });
@@ -74,6 +70,12 @@ const BRTMaskDropDown = (props) => {
     });
     dispatch({
       type: 'brt_children/flush',
+    });
+    dispatch({
+      type: 'brt_user/flush',
+    });
+    dispatch({
+      type: 'brt_user/debouncedRefresh',
     });
     if (child_account.data.is_reseller) {
       history.push('/int/brt/general_info');

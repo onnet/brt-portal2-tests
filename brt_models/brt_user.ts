@@ -20,11 +20,24 @@ const BRTUserModel: BRTUserModelType = {
   state: {},
 
   effects: {
-    *refresh({ payload }, { call, put }) {
-      if (!payload.owner_id) return;
+        debouncedRefresh: [
+      function* (action, { put }) {
+        yield saga.delay(4000);
+        yield put({
+          ...action,
+          type: 'refresh',
+        });
+      }, { type: "takeLatest" }
+    ],
+
+    *refresh({ timeout }, { call, put, takeLatest }) {
       const redux_state = getDvaApp()._store.getState();
+      if (!redux_state?.kz_account?.data?.id) return;
+      if (!redux_state?.kz_user?.data?.id) return;
       if (redux_state?.kz_account?.data?.is_reseller) return;
-      const response = yield call(zbrtUser, payload);
+      const response = yield call(zbrtUser, {account_id: redux_state?.kz_account?.data?.id,
+				             owner_id: redux_state?.kz_user?.data?.id}
+				 );
       if (response?.status === 'success') {
         yield put({
           type: 'update',
@@ -39,7 +52,7 @@ const BRTUserModel: BRTUserModelType = {
       getDvaApp()._store.dispatch({ type: 'authority/refresh', payload: {} });
     },
     *flush({ timeout }, { call, put }) {
-      yield call(saga.delay, timeout || 0);
+      yield saga.delay(timeout || 0);
       yield put({
         type: 'update',
         payload: {},

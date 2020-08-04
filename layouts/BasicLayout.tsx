@@ -71,15 +71,11 @@ const BasicLayout: React.FC = (props) => {
             },
           });
         }
-        if (!brt_user.data && !brt_user.error) {
+ //       if (!brt_user.data && !brt_user.error) {
           dispatch({
-            type: 'brt_user/refresh',
-            payload: {
-              account_id: kz_login.data?.account_id,
-              owner_id: kz_login.data?.owner_id,
-            },
+            type: 'brt_user/debouncedRefresh',
           });
-        }
+   //     }
       }
       const interval = setInterval(() => {
         console.log('tick');
@@ -99,7 +95,7 @@ const BasicLayout: React.FC = (props) => {
       console.log('kz_login.data yet...');
       history.push('/ext/login');
     };
-  }, [kz_account, kz_user, brt_user, authority]);
+  }, [kz_account, kz_user, authority]);
 
   const handleMenuCollapse = (payload: boolean): void =>
     dispatch &&
