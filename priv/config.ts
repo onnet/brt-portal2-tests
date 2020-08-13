@@ -21,7 +21,7 @@ export default defineConfig({
   targets: {
     ie: 11,
   },
-  extraBabelPlugins: ['transform-remove-console'],
+//  extraBabelPlugins: ['transform-remove-console'],
   exportStatic: {},
   routes: [
     { path: '/', redirect: '/ext/main' },
@@ -78,6 +78,11 @@ export default defineConfig({
               name: 'settings',
               component: './onnet-portal/reseller/settings',
             },
+            {
+              path: '/int/reseller_portal/rates',
+              name: 'rates',
+              component: './brt-portal/reseller/rates',
+            },
           ],
         },
 
@@ -115,6 +120,11 @@ export default defineConfig({
               path: '/int/brt/cnts',
               authority: ['brt_child_selected'],
               routes: [
+                {
+                  name: 'arrived',
+                  path: '/int/brt/cnts/arrived',
+                  component: './brt-portal/brt/containers/arrived',
+                },
                 {
                   name: 'at_terminal',
                   path: '/int/brt/cnts/at_terminal',
@@ -253,6 +263,7 @@ export default defineConfig({
     // ...darkTheme,
     'primary-color': defaultSettings.primaryColor,
   },
+  title: false,
   ignoreMomentLocale: true,
   proxy: proxy[REACT_APP_ENV || 'dev'],
   manifest: {
