@@ -19,8 +19,6 @@ import { columns } from './columns_arrived';
 import DownloadCntListPDF from '../components/DownloadCntListPDF';
 import DownloadCntListCSV from '../components/DownloadCntListCSV';
 
-const { RangePicker } = DatePicker;
-
 const BRTContainers = (props) => {
   const { dispatch, kz_account, child_account, brt_child_account } = props;
   const { formatMessage } = useIntl();
@@ -29,7 +27,7 @@ const BRTContainers = (props) => {
   const [dataSource, setDataSource] = useState([]);
   const [dataCnts, setDataCnts] = useState([]);
   const [dataCntsQty, setDataCntsQty] = useState(0);
-  const [createdFrom, setCreatedFrom] = useState(moment().subtract(1, 'weeks').startOf('day'));
+  const [createdFrom, setCreatedFrom] = useState(moment().startOf('day'));
   const [createdTo, setCreatedTo] = useState(moment().endOf('day'));
   const [isCntDrawerVisible, setIsCntDrawerVisible] = useState(false);
   const [selectedContainer, setSelectedContainer] = useState(false);
@@ -56,6 +54,8 @@ const BRTContainers = (props) => {
     setDataCnts([]);
     setDataCntsQty(0);
     setDataSource([]);
+      console.log('setContainersState createdFrom: ~p', createdFrom);
+      console.log('setContainersState createdTo: ~p', createdTo);
     zbrtContainers({
       account_id: child_account.data.id,
       lookup_field: 'created',
@@ -65,9 +65,9 @@ const BRTContainers = (props) => {
       method: 'GET',
     })
       .then((resp) => {
-        console.log('zbrtContainers resp: ', resp);
+        console.log('zbrtContainers arrival resp: ', resp);
         setDataCnts(resp.data);
-        setDataCntsQty(resp.page_size);
+        setDataCntsQty(resp.data.length);
         setDataSource(resp.data);
         setDataSourceLoading(false);
       })
@@ -103,12 +103,12 @@ const BRTContainers = (props) => {
     setSelectedContainer(false);
   };
 
-  function onRangeChange(value, dateString) {
+  function onDateChange(value, dateString) {
     if (value) {
-      console.log('onRangeChange value: ~p', value);
-      console.log('onRangeChange dateString: ~p', dateString);
-      setCreatedFrom(value[0]);
-      setCreatedTo(value[1].endOf('day'));
+      const sartOfDay = value.clone().startOf('day');
+      const endOfDay = value.clone().endOf('day');
+      setCreatedTo(endOfDay);
+      setCreatedFrom(sartOfDay);
     }
   }
 
@@ -125,8 +125,8 @@ const BRTContainers = (props) => {
         brt_child_account.data ? (
           <>
             {formatMessage({
-              id: 'brt.Sent_containers',
-              defaultMessage: 'Sent containers',
+              id: 'brt.Arrived_containers',
+              defaultMessage: 'Arrived containers',
             })}{' '}
             ({dataCntsQty})
           </>
@@ -163,15 +163,15 @@ const BRTContainers = (props) => {
                     <>
                       <span style={{ marginLeft: '0.5em', display: 'inline-flex' }}>
                         {formatMessage({
-                          id: 'core.DepartureDate',
-                          defaultMessage: 'Departure Date',
+                          id: 'core.ArrivalDate',
+                          defaultMessage: 'Arrival Date',
                         })}
                       </span>{' '}
-                      <RangePicker
+                      <DatePicker
                         format="DD.MM.YYYY"
                         style={{ marginLeft: '1em', display: 'inline-flex' }}
-                        onChange={onRangeChange}
-                        defaultValue={[createdFrom, createdTo]}
+                        onChange={onDateChange}
+                        defaultValue={createdFrom}
                       />
                     </>
                   ) : null}
