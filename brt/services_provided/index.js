@@ -242,25 +242,24 @@ const ServicesProvided = (props) => {
             <Card.Meta
               title={
                 <Fragment>
-                  {!isSmallDevice ? 
-                      formatMessage({
+                  {!isSmallDevice
+                    ? formatMessage({
                         id: 'core.Daily_services',
                         defaultMessage: 'Daily services',
                       })
-                   : null
-		  }
+                    : null}
                   <EditOutlined
                     style={{ marginLeft: '1em', display: 'inline-flex', cursor: 'pointer' }}
-                        onClick={() => setIsOneTimeSvcDrawerVisible(true)}
+                    onClick={() => setIsOneTimeSvcDrawerVisible(true)}
                   />
-                  {!isSmallDevice ? 
-                      <RangePicker
-                        format="DD.MM.YYYY"
-                        style={{ marginLeft: '1em', display: 'inline-flex' }}
-                        onChange={onRangeChange}
-                        defaultValue={[createdFrom, createdTo]}
-                      />
-                  : null}
+                  {!isSmallDevice ? (
+                    <RangePicker
+                      format="DD.MM.YYYY"
+                      style={{ marginLeft: '1em', display: 'inline-flex' }}
+                      onChange={onRangeChange}
+                      defaultValue={[createdFrom, createdTo]}
+                    />
+                  ) : null}
                   <HeaderSearch
                     className={`${gh_styles.action} ${gh_styles.search}`}
                     style={{ marginLeft: '1em', display: 'inline-flex' }}

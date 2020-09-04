@@ -70,11 +70,7 @@ const AccountDetailsDrawer = (props) => {
             key="1"
           >
             <Card hoverable className={styles.card} {...cardProps} key="cntoperations">
-              <Card.Meta
-                description={
-                  <AccountRatesCard />
-                }
-              />
+              <Card.Meta description={<AccountRatesCard />} />
             </Card>
           </Panel>
           <Panel
@@ -87,10 +83,7 @@ const AccountDetailsDrawer = (props) => {
             <Card hoverable className={styles.card} {...cardProps} key="craneoperations">
               <Card.Meta
                 description={
-                  <ReactJson
-			src={_.omit(brt_child_account, 'auth_token')}
-			{...reactJsonProps}
-		 />
+                  <ReactJson src={_.omit(brt_child_account, 'auth_token')} {...reactJsonProps} />
                 }
               />
             </Card>

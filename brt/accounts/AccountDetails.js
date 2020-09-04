@@ -77,29 +77,26 @@ const AccountDetails = (props) => {
               id: 'reseller_portal.account_details',
               defaultMessage: 'Account details',
             })}
-            <Button
-              type="link"
-              onClick={() => setIsAccountDetailsDrawerVisible(true)}
-            >
+            <Button type="link" onClick={() => setIsAccountDetailsDrawerVisible(true)}>
               <InfoCircleOutlined />
             </Button>
           </Fragment>
         }
         description={
           <Fragment>
-          <Table
-            key="accountdetailsstable"
-            rowKey={() => `details_$(record.id}`}
-            dataSource={tableData}
-            columns={columns}
-            pagination={false}
-            showHeader={false}
-            size="small"
-          />
-          <AccountDetailsDrawer
-            isAccountDetailsDrawerVisible={isAccountDetailsDrawerVisible}
-            onAccountDetailsDrawerClose={onAccountDetailsDrawerClose}
-          />
+            <Table
+              key="accountdetailsstable"
+              rowKey={() => `details_$(record.id}`}
+              dataSource={tableData}
+              columns={columns}
+              pagination={false}
+              showHeader={false}
+              size="small"
+            />
+            <AccountDetailsDrawer
+              isAccountDetailsDrawerVisible={isAccountDetailsDrawerVisible}
+              onAccountDetailsDrawerClose={onAccountDetailsDrawerClose}
+            />
           </Fragment>
         }
       />

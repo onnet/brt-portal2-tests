@@ -45,12 +45,11 @@ const AccountRatesCard = (props) => {
       .catch(() => console.log('Oops errors!'));
   }
 
-// is_master_account
+  // is_master_account
 
-//  const onEdit = () => {
-//    if (kz_login?.data?.is_master_account) {
-//  };
-
+  //  const onEdit = () => {
+  //    if (kz_login?.data?.is_master_account) {
+  //  };
 
   return rates ? (
     <Card hoverable className={styles.card} {...cardProps}>
@@ -61,44 +60,44 @@ const AccountRatesCard = (props) => {
               id: 'core.Rates',
               defaultMessage: 'Rates',
             })}
-	{kz_login?.data?.is_master_account ?
-            <Button
-              type="link"
-              style={{ float: 'right' }}
-              onClick={() => {
-                console.log('UndoOutlined clicked');
-                setUpdatedRates(false);
-                getFreshRates();
-              }}
-              disabled={!updatedRates}
-            >
-              <UndoOutlined />
-            </Button>
-	: null}
-	{kz_login?.data?.is_master_account ?
-            <Button
-              type="link"
-              style={{ float: 'right' }}
-              onClick={() => {
-                console.log('SaveOutlined clicked updatedRates: ', updatedRates);
-                zbrts({
-                  account_id: child_account.data.id,
-                  doc_id: 'zbrt_rates',
-                  method: 'POST',
-                  data: updatedRates,
-                })
-                  .then((resp) => {
-                    console.log('zbrts resp: ', resp);
-                    setRates(resp.data);
-                    setUpdatedRates(false);
+            {kz_login?.data?.is_master_account ? (
+              <Button
+                type="link"
+                style={{ float: 'right' }}
+                onClick={() => {
+                  console.log('UndoOutlined clicked');
+                  setUpdatedRates(false);
+                  getFreshRates();
+                }}
+                disabled={!updatedRates}
+              >
+                <UndoOutlined />
+              </Button>
+            ) : null}
+            {kz_login?.data?.is_master_account ? (
+              <Button
+                type="link"
+                style={{ float: 'right' }}
+                onClick={() => {
+                  console.log('SaveOutlined clicked updatedRates: ', updatedRates);
+                  zbrts({
+                    account_id: child_account.data.id,
+                    doc_id: 'zbrt_rates',
+                    method: 'POST',
+                    data: updatedRates,
                   })
-                  .catch(() => console.log('Oops errors!'));
-              }}
-              disabled={!updatedRates}
-            >
-              <SaveOutlined />
-            </Button>
-	: null}
+                    .then((resp) => {
+                      console.log('zbrts resp: ', resp);
+                      setRates(resp.data);
+                      setUpdatedRates(false);
+                    })
+                    .catch(() => console.log('Oops errors!'));
+                }}
+                disabled={!updatedRates}
+              >
+                <SaveOutlined />
+              </Button>
+            ) : null}
           </Fragment>
         }
         description={
@@ -106,29 +105,29 @@ const AccountRatesCard = (props) => {
             collapsed={1}
             src={rates}
             onEdit={
-              kz_login?.data?.is_master_account ?
-		    (event) => {
-                      console.log('ReactJson onEdit event: ', event);
-                     setUpdatedRates(event.updated_src);
-                    }
-		    : false
-	    }
+              kz_login?.data?.is_master_account
+                ? (event) => {
+                    console.log('ReactJson onEdit event: ', event);
+                    setUpdatedRates(event.updated_src);
+                  }
+                : false
+            }
             onAdd={
-              kz_login?.data?.is_master_account ?
-		    (event) => {
-                      console.log('ReactJson onAdd event: ', event);
-                     setUpdatedRates(event.updated_src);
-                    }
-		    : false
-	    }
+              kz_login?.data?.is_master_account
+                ? (event) => {
+                    console.log('ReactJson onAdd event: ', event);
+                    setUpdatedRates(event.updated_src);
+                  }
+                : false
+            }
             onDelete={
-              kz_login?.data?.is_master_account ?
-		    (event) => {
-                      console.log('ReactJson onDelete event: ', event);
-                     setUpdatedRates(event.updated_src);
-                    }
-		    : false
-	    }
+              kz_login?.data?.is_master_account
+                ? (event) => {
+                    console.log('ReactJson onDelete event: ', event);
+                    setUpdatedRates(event.updated_src);
+                  }
+                : false
+            }
           />
         }
       />

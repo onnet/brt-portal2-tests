@@ -61,6 +61,8 @@ export default {
   'core.DepartureDate': 'Departure date',
   'core.ArrivalDate': 'Arrival date',
   'core.LastOperation': 'Last operation',
+  'core.Nomenclature': 'Nomenclature',
+  'core.MDMkey': 'MDM key',
   'core.Rates': 'Rates',
   'core.Invoices': 'Invoices',
   'core.AdvanceInvoices': 'Advance invoices',

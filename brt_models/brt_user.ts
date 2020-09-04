@@ -20,14 +20,15 @@ const BRTUserModel: BRTUserModelType = {
   state: {},
 
   effects: {
-        debouncedRefresh: [
+    debouncedRefresh: [
       function* (action, { put }) {
         yield saga.delay(4000);
         yield put({
           ...action,
           type: 'refresh',
         });
-      }, { type: "takeLatest" }
+      },
+      { type: 'takeLatest' },
     ],
 
     *refresh({ timeout }, { call, put, takeLatest }) {
@@ -35,9 +36,10 @@ const BRTUserModel: BRTUserModelType = {
       if (!redux_state?.kz_account?.data?.id) return;
       if (!redux_state?.kz_user?.data?.id) return;
       if (redux_state?.kz_account?.data?.is_reseller) return;
-      const response = yield call(zbrtUser, {account_id: redux_state?.kz_account?.data?.id,
-				             owner_id: redux_state?.kz_user?.data?.id}
-				 );
+      const response = yield call(zbrtUser, {
+        account_id: redux_state?.kz_account?.data?.id,
+        owner_id: redux_state?.kz_user?.data?.id,
+      });
       if (response?.status === 'success') {
         yield put({
           type: 'update',

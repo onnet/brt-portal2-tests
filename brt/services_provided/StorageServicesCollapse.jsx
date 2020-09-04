@@ -42,7 +42,7 @@ const StorageServicesCollapse = (props) => {
         })}
         key="1"
       >
-	          <Card hoverable className={styles.card} {...cardProps} key="arrivalcntset">
+        <Card hoverable className={styles.card} {...cardProps} key="arrivalcntset">
           <Card.Meta
             description={
               <Collapse accordion>

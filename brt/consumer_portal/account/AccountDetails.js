@@ -56,12 +56,10 @@ const AccountDetails = (props) => {
     <Card key="accountdetailscard" hoverable className={styles.card} {...cardProps}>
       <Card.Meta
         key="accountdetailscardmeta"
-        title={
-            formatMessage({
-              id: 'reseller_portal.account_details',
-              defaultMessage: 'Account details',
-            })
-        }
+        title={formatMessage({
+          id: 'reseller_portal.account_details',
+          defaultMessage: 'Account details',
+        })}
         description={
           <Table
             key="accountdetailsstable"

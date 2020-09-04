@@ -54,8 +54,8 @@ const BRTContainers = (props) => {
     setDataCnts([]);
     setDataCntsQty(0);
     setDataSource([]);
-      console.log('setContainersState createdFrom: ~p', createdFrom);
-      console.log('setContainersState createdTo: ~p', createdTo);
+    console.log('setContainersState createdFrom: ~p', createdFrom);
+    console.log('setContainersState createdTo: ~p', createdTo);
     zbrtContainers({
       account_id: child_account.data.id,
       lookup_field: 'created',

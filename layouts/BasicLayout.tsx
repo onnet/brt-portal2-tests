@@ -71,11 +71,11 @@ const BasicLayout: React.FC = (props) => {
             },
           });
         }
- //       if (!brt_user.data && !brt_user.error) {
-          dispatch({
-            type: 'brt_user/debouncedRefresh',
-          });
-   //     }
+        //       if (!brt_user.data && !brt_user.error) {
+        dispatch({
+          type: 'brt_user/debouncedRefresh',
+        });
+        //     }
       }
       const interval = setInterval(() => {
         console.log('tick');

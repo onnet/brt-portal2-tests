@@ -11,6 +11,7 @@ import { reactJsonProps } from 'onnet-portal/core/utils/props';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from 'onnet-portal/core/style.less';
 import { branchEndObjects } from '@/pages/onnet-portal/core/utils/subroutine';
+import Nomenclature from './Nomenclature';
 
 const { Panel } = Collapse;
 
@@ -46,70 +47,73 @@ const RatesDrawer = (props) => {
   }
 
   return rates ? (
-    <Card hoverable className={styles.card} {...cardProps}>
-      <Card.Meta
-        title={
-          <Fragment>
-            {formatMessage({
-              id: 'core.Rates',
-              defaultMessage: 'Rates',
-            })}
-            <Button
-              type="link"
-              style={{ float: 'right' }}
-              onClick={() => {
-                console.log('UndoOutlined clicked');
-                setUpdatedRates(false);
-                getFreshRates();
-              }}
-              disabled={!updatedRates}
-            >
-              <UndoOutlined />
-            </Button>
-            <Button
-              type="link"
-              style={{ float: 'right' }}
-              onClick={() => {
-                console.log('SaveOutlined clicked updatedRates: ', updatedRates);
-                zbrts({
-                  account_id: child_account.data.id,
-                  doc_id: 'zbrt_rates',
-                  method: 'POST',
-                  data: updatedRates,
-                })
-                  .then((resp) => {
-                    console.log('zbrts resp: ', resp);
-                    setRates(resp.data);
-                    setUpdatedRates(false);
+    <Fragment>
+      <Card hoverable className={styles.card} {...cardProps}>
+        <Card.Meta
+          title={
+            <Fragment>
+              {formatMessage({
+                id: 'core.Rates',
+                defaultMessage: 'Rates',
+              })}
+              <Button
+                type="link"
+                style={{ float: 'right' }}
+                onClick={() => {
+                  console.log('UndoOutlined clicked');
+                  setUpdatedRates(false);
+                  getFreshRates();
+                }}
+                disabled={!updatedRates}
+              >
+                <UndoOutlined />
+              </Button>
+              <Button
+                type="link"
+                style={{ float: 'right' }}
+                onClick={() => {
+                  console.log('SaveOutlined clicked updatedRates: ', updatedRates);
+                  zbrts({
+                    account_id: child_account.data.id,
+                    doc_id: 'zbrt_rates',
+                    method: 'POST',
+                    data: updatedRates,
                   })
-                  .catch(() => console.log('Oops errors!'));
+                    .then((resp) => {
+                      console.log('zbrts resp: ', resp);
+                      setRates(resp.data);
+                      setUpdatedRates(false);
+                    })
+                    .catch(() => console.log('Oops errors!'));
+                }}
+                disabled={!updatedRates}
+              >
+                <SaveOutlined />
+              </Button>
+            </Fragment>
+          }
+          description={
+            <ReactJson
+              collapsed={1}
+              src={rates}
+              onEdit={(event) => {
+                console.log('ReactJson onEdit event: ', event);
+                setUpdatedRates(event.updated_src);
               }}
-              disabled={!updatedRates}
-            >
-              <SaveOutlined />
-            </Button>
-          </Fragment>
-        }
-        description={
-          <ReactJson
-            collapsed={1}
-            src={rates}
-            onEdit={(event) => {
-              console.log('ReactJson onEdit event: ', event);
-              setUpdatedRates(event.updated_src);
-            }}
-            onAdd={(event) => {
-              console.log('ReactJson onAdd event: ', event);
-              setUpdatedRates(event.updated_src);
-            }}
-            onDelete={(event) => {
-              console.log('ReactJson onDelete event: ', event);
-              setUpdatedRates(event.updated_src);
-            }}
-          />
-        }
-      />
-    </Card>
+              onAdd={(event) => {
+                console.log('ReactJson onAdd event: ', event);
+                setUpdatedRates(event.updated_src);
+              }}
+              onDelete={(event) => {
+                console.log('ReactJson onDelete event: ', event);
+                setUpdatedRates(event.updated_src);
+              }}
+            />
+          }
+        />
+      </Card>
+      <Nomenclature rates={rates} updatedRates={updatedRates} />
+    </Fragment>
   ) : null;
 };
 
