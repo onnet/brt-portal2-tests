@@ -7,6 +7,7 @@ import * as _ from 'lodash';
 
 import { zbrtNomenclature } from '@/pages/brt-portal/services/zbrt';
 import { cardProps } from 'onnet-portal/core/utils/props';
+import { branchEndObjects } from '@/pages/onnet-portal/core/utils/subroutine';
 import styles from 'onnet-portal/core/style.less';
 import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
 import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
@@ -28,7 +29,7 @@ const Nomenclature = (props) => {
         setNomenclature();
       }
     }
-  }, [kz_account, brt_child_account, child_account]);
+  }, [kz_account, brt_child_account, child_account, rates]);
 
   function setNomenclature() {
     setDataSourceLoading(true);
@@ -39,9 +40,15 @@ const Nomenclature = (props) => {
       method: 'GET',
     })
       .then((resp) => {
+	      const nomKeys = _.uniq(_.map(branchEndObjects(rates, []), 'nomenclature_key'));
+      const filteredNomenclature = _.filter(resp.data, (o) =>
+        !_.includes(nomKeys, o.nomenclature_key),
+      );
+	      console.log('filteredNomenclature', filteredNomenclature);
         console.log('zbrtNomenclature resp: ', resp);
-        setDataNomenclature(resp.data);
-        setDataSource(resp.data);
+        setDataNomenclature(filteredNomenclature);
+        setDataSource(filteredNomenclature);
+  //      setDataSource(resp.data);
         setDataSourceLoading(false);
       })
       .catch(() => console.log('Oops zbrtNomenclature errors!'));
