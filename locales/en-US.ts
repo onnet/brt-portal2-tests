@@ -52,6 +52,7 @@ export default {
   'core.EmptyLoaded': 'Empty/Loaded',
   'core.Empty': 'Empty',
   'core.Loaded': 'Loaded',
+  'core.notUsedOnly': 'not used only',
   'core.Destination': 'Destination',
   'core.Container_operations': 'Container operations',
   'core.Container_services': 'Container services',

@@ -47,6 +47,7 @@ export default {
   'core.EmptyLoaded': 'порожний/груженый',
   'core.Empty': 'порожний',
   'core.Loaded': 'груженый',
+  'core.notUsedOnly': 'только несипользованные',
   'core.Destination': 'Пункт назначения',
   'core.Reconciliation': 'Сверки',
   'core.ArrivalDate': 'Дата прибытия',

@@ -17,6 +17,7 @@ const Nomenclature = (props) => {
   const [dataSource, setDataSource] = useState([]);
   const [dataNomenclature, setDataNomenclature] = useState([]);
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
+  const [notUsedOnly, setNotUsedOnly] = useState(false);
 
   const { rates, updatedRates, dispatch, kz_account, child_account, brt_child_account } = props;
 
@@ -29,7 +30,7 @@ const Nomenclature = (props) => {
         setNomenclature();
       }
     }
-  }, [kz_account, brt_child_account, child_account, rates]);
+  }, [kz_account, brt_child_account, child_account, rates, notUsedOnly]);
 
   function setNomenclature() {
     setDataSourceLoading(true);
@@ -40,15 +41,18 @@ const Nomenclature = (props) => {
       method: 'GET',
     })
       .then((resp) => {
-	      const nomKeys = _.uniq(_.map(branchEndObjects(rates, []), 'nomenclature_key'));
-      const filteredNomenclature = _.filter(resp.data, (o) =>
-        !_.includes(nomKeys, o.nomenclature_key),
-      );
-	      console.log('filteredNomenclature', filteredNomenclature);
-        console.log('zbrtNomenclature resp: ', resp);
-        setDataNomenclature(filteredNomenclature);
-        setDataSource(filteredNomenclature);
-  //      setDataSource(resp.data);
+        if (notUsedOnly) {
+          const nomKeys = _.uniq(_.map(branchEndObjects(rates, []), 'nomenclature_key'));
+          const filteredNomenclature = _.filter(
+            resp.data,
+            (o) => !_.includes(nomKeys, o.nomenclature_key),
+          );
+          setDataNomenclature(filteredNomenclature);
+          setDataSource(filteredNomenclature);
+        } else {
+          setDataNomenclature(resp.data);
+          setDataSource(resp.data);
+        }
         setDataSourceLoading(false);
       })
       .catch(() => console.log('Oops zbrtNomenclature errors!'));
@@ -71,6 +75,14 @@ const Nomenclature = (props) => {
       setIsPaginated({ position: 'bottom' });
     } else {
       setIsPaginated(false);
+    }
+  };
+
+  const handleNotUsedOnly = (e) => {
+    if (e) {
+      setNotUsedOnly(true);
+    } else {
+      setNotUsedOnly(false);
     }
   };
 
@@ -123,6 +135,20 @@ const Nomenclature = (props) => {
                 style={{ marginLeft: '1em', marginTop: '0.4em' }}
                 checked={!!isPaginated}
                 onChange={handlePagination}
+                size="small"
+              />
+            </p>
+            <p style={{ float: 'right', display: 'inline-flex' }}>
+              {!isSmallDevice
+                ? `${formatMessage({
+                    id: 'core.notUsedOnly',
+                    defaultMessage: 'notUsedOnly',
+                  })}: `
+                : null}
+              <Switch
+                style={{ marginLeft: '1em', marginRight: '2em', marginTop: '0.4em' }}
+                checked={!!notUsedOnly}
+                onChange={handleNotUsedOnly}
                 size="small"
               />
             </p>
