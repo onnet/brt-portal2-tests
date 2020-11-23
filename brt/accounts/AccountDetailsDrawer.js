@@ -12,6 +12,7 @@ import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from 'onnet-portal/core/style.less';
 import { branchEndObjects } from '@/pages/onnet-portal/core/utils/subroutine';
 import AccountRatesCard from './AccountRatesCard';
+import AccountRatesTableCard from './AccountRatesTableCard';
 
 const { Panel } = Collapse;
 
@@ -71,6 +72,17 @@ const AccountDetailsDrawer = (props) => {
           >
             <Card hoverable className={styles.card} {...cardProps} key="cntoperations">
               <Card.Meta description={<AccountRatesCard />} />
+            </Card>
+          </Panel>
+          <Panel
+            header={`3. ${formatMessage({
+              id: 'core.Rates_table',
+              defaultMessage: "Rates table",
+            })}`}
+            key="3"
+          >
+            <Card hoverable className={styles.card} {...cardProps} key="cntoperations">
+              <Card.Meta description={<AccountRatesTableCard />} />
             </Card>
           </Panel>
           <Panel
