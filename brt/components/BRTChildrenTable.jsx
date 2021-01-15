@@ -17,7 +17,7 @@ const ResellerChildrenTable = (props) => {
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
   const [dataSource, setDataSource] = useState([]);
   const [dataSales, setDataSales] = useState([]);
-  const [dataSourceLoading, setDataSourceLoading] = useState(false);
+  const [dataSourceLoading, setDataSourceLoading] = useState(true);
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
 

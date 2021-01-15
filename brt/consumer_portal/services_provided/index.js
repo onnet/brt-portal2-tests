@@ -105,7 +105,7 @@ const ServicesProvided = (props) => {
       align: 'center',
       render: (text) => numeral(text).format('0,0.00').replace(/,/g, ' '),
     },
-    {
+  /*  {
       title: formatMessage({ id: 'core.ProformaInvoice', defaultMessage: 'Proforma invoice' }),
       dataIndex: 'proforma_invoice',
       key: 'proforma_invoice',
@@ -116,6 +116,20 @@ const ServicesProvided = (props) => {
             account_id={kz_account?.data?.id}
             doc_id={record.docs_attached?.proforma_invoice?.doc_id}
             filename={record.docs_attached?.proforma_invoice?.doc_id}
+          />
+        ) : null,
+    }, */
+    {
+      title: formatMessage({ id: 'core.ServicesReport', defaultMessage: 'Services report' }),
+      dataIndex: 'account_services_report',
+      key: 'account_services_report',
+      align: 'center',
+      render: (text, record) =>
+        record.docs_attached?.account_services_report ? (
+          <DownloadDailyFeeDoc
+            account_id={kz_account?.data?.id}
+            doc_id={record.docs_attached?.account_services_report?.doc_id}
+            filename={record.docs_attached?.account_services_report?.doc_id}
           />
         ) : null,
     },

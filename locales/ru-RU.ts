@@ -199,6 +199,7 @@ export default {
   'core.Video_codecs': 'Видео кодеки',
   'core.Details': 'Подробно',
   'core.ProformaInvoice': 'Счёт',
+  'core.ServicesReport': 'Отчет об услугах',
   'core.DepartureRegistry': 'Реестр по отправлению',
   'core.ArrivalRegistry': 'Реестр по прибытию',
   'core.StorageRegistry': 'Реестр по хранению',

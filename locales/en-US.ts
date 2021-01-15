@@ -350,6 +350,7 @@ export default {
   'core.DocId': 'Document ID',
   'core.Date': 'Date',
   'core.ProformaInvoice': 'Proforma invoice',
+  'core.ServicesReport': 'Services report',
   'core.DepartureRegistry': 'Departure registry',
   'core.ArrivalRegistry': 'Arrival registry',
   'core.StorageRegistry': 'Storage registry',
