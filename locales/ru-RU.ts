@@ -204,6 +204,7 @@ export default {
   'core.ArrivalRegistry': 'Реестр по прибытию',
   'core.StorageRegistry': 'Реестр по хранению',
   'core.Date': 'Дата',
+  'core.DeleteServiceLine': 'Вы хотите удалить эту услугу',
   'core.SendTo1C': 'Отправить реализацию в 1С',
   'core.SendToDv': 'Отправить отчеты в Доксвижн',
   'core.sent_btn': 'отправлено',

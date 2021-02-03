@@ -1,7 +1,7 @@
 import React, { useState, useEffect, Fragment } from 'react';
 import { useIntl, connect, history } from 'umi';
 import { Card, Switch, Table, DatePicker, Button, Popconfirm, Tooltip } from 'antd';
-import { SendOutlined, EditOutlined, CheckOutlined } from '@ant-design/icons';
+import { SendOutlined, EditOutlined, CheckOutlined, DeleteOutlined, PlusCircleOutlined } from '@ant-design/icons';
 import { useMediaQuery } from 'react-responsive';
 import Moment from 'react-moment';
 import moment from 'moment';
@@ -22,9 +22,11 @@ import BRTChildFlush from '../components/BRTChildFlush';
 import BRTChildSearch from '../components/BRTChildSearch';
 import BRTChildrenTable from '../components/BRTChildrenTable';
 import OneTimeSvcDrawer from './OneTimeSvcDrawer';
+import RatesDrawerEditDailyServices from './RatesDrawerEditDailyServices';
 import { IconSvg1C } from '../../components/MyIcons';
 
 const { RangePicker } = DatePicker;
+const EditableContext = React.createContext(null);
 
 const ServicesProvided = (props) => {
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
@@ -34,6 +36,7 @@ const ServicesProvided = (props) => {
   const [createdFrom, setCreatedFrom] = useState(moment().subtract(1, 'weeks').startOf('day'));
   const [createdTo, setCreatedTo] = useState(moment().endOf('day'));
   const [isOneTimeSvcDrawerVisible, setIsOneTimeSvcDrawerVisible] = useState(false);
+  const [isRatesDrawerEditDailyServices, setIsRatesDrawerEditDailyServices] = useState(false);
 
   const { dispatch, settings, kz_account, child_account, brt_child_account } = props;
 
@@ -311,7 +314,15 @@ const ServicesProvided = (props) => {
     console.log('expandedRowTable record: ', record?.fees);
     const cols = [
       {
-        title: formatMessage({ id: 'core.Reason', defaultMessage: 'Reason' }),
+        title: <Fragment>
+	        <>{formatMessage({ id: 'core.Reason', defaultMessage: 'Reason' })}</>
+	        <Button danger
+                    type="link"
+                    size="small"
+                    icon={<PlusCircleOutlined style={{ color: settings.primaryColor }} />}
+                    onClick={() => setIsRatesDrawerEditDailyServices(true)}
+                />
+	       </Fragment>,
         dataIndex: 'name',
         key: 'name',
         align: 'left',
@@ -337,6 +348,43 @@ const ServicesProvided = (props) => {
         align: 'center',
         render: (text) => numeral(text).format('0,0.00').replace(/,/g, ' '),
       },
+      {
+        dataIndex: 'edit_row',
+        key: 'edit_row',
+        align: 'center',
+        render: (text, record) =>
+	    <Button danger
+		type="link"
+                size="small"
+                icon={<EditOutlined style={{ color: settings.primaryColor }} />}
+            onClick={() => {
+		    btn_edit_service_line_clicked(record)
+            }}
+            />,
+      },
+      {
+        dataIndex: 'delete_row',
+        key: 'delete_row',
+        align: 'center',
+        render: (text, record) =>
+	  <Popconfirm
+            title={`${formatMessage({
+              id: 'core.DeleteServiceLine',
+              defaultMessage: 'Do you want to delete this service',
+            })}?`}
+            okText={formatMessage({ id: 'core.Delete', defaultMessage: 'Delete' })}
+            cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+            onConfirm={() => {
+		    btn_delete_service_line_clicked(record)
+            }}
+          >
+	    <Button danger
+		type="link"
+                size="small"
+                icon={<DeleteOutlined style={{ color: settings.primaryColor }} />}
+            />
+          </Popconfirm>,
+      },
     ];
     return (
       <Table
@@ -351,8 +399,24 @@ const ServicesProvided = (props) => {
     );
   };
 
+  const btn_add_service_line_clicked = () => {
+    console.log('btn_add_service_line_clicked value');
+  };
+
+  const btn_delete_service_line_clicked = (value) => {
+    console.log('btn_delete_service_line_clicked value: ', value);
+  };
+
+  const btn_edit_service_line_clicked = (value) => {
+    console.log('btn_edit_service_line_clicked value: ', value);
+  };
+
   const onDrawerClose = () => {
     setIsOneTimeSvcDrawerVisible(false);
+  };
+
+  const onRatesDrawerClose = () => {
+    setIsRatesDrawerEditDailyServices(false);
   };
 
   if (!brt_child_account) return null;
@@ -431,6 +495,10 @@ const ServicesProvided = (props) => {
           <OneTimeSvcDrawer
             isOneTimeSvcDrawerVisible={isOneTimeSvcDrawerVisible}
             onDrawerClose={onDrawerClose}
+          />
+          <RatesDrawerEditDailyServices
+            onRatesDrawerClose={onRatesDrawerClose}
+            isRatesDrawerVisible={isRatesDrawerEditDailyServices}
           />
         </Fragment>
       ) : (

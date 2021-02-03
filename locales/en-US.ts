@@ -353,6 +353,7 @@ export default {
   'core.send_btn': 'send',
   'core.Send_btn': 'Send',
   'core.Docsvision': 'Docsvision',
+  'core.DeleteServiceLine': 'Do you want to delete this service',
   'core.SendTo1C': 'Send daily services to 1C',
   'core.SendToDv': 'Send reports to Docsvision',
   'core.ProformaInvoice': 'Proforma invoice',
