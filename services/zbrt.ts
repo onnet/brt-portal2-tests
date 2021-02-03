@@ -125,6 +125,14 @@ export function zbrtsDailyFeeDoc(params) {
   });
 }
 
+export function zbrtDailyFeeToDv(params: FormDataTyp): Promise<any> {
+  return kzRequest(`${accountsUrl(params)}/zbrts/daily_fee/${params.daily_fee_doc_id}/send_to_dv`, params);
+}
+
+export function zbrtDailyFeeTo1C(params: FormDataTyp): Promise<any> {
+  return kzRequest(`${accountsUrl(params)}/zbrts/daily_fee/${params.daily_fee_doc_id}/send_to_bp1c`, params);
+}
+
 export function zbrtsAPPI(params: FormDataTyp): Promise<any> {
   return kzRequest(`${accountsUrl(params)}/zbrts/appi${timeRange(params)}`, params);
 }

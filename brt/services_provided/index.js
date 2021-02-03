@@ -1,7 +1,7 @@
 import React, { useState, useEffect, Fragment } from 'react';
 import { useIntl, connect, history } from 'umi';
-import { Card, Switch, Table, DatePicker } from 'antd';
-import { EditOutlined } from '@ant-design/icons';
+import { Card, Switch, Table, DatePicker, Button, Popconfirm, Tooltip } from 'antd';
+import { SendOutlined, EditOutlined, CheckOutlined } from '@ant-design/icons';
 import { useMediaQuery } from 'react-responsive';
 import Moment from 'react-moment';
 import moment from 'moment';
@@ -10,6 +10,8 @@ import numeral from 'numeral';
 
 import { PageHeaderWrapper } from '@ant-design/pro-layout';
 import { zbrtsDailyFee } from '@/pages/brt-portal/services/zbrt';
+import { zbrtDailyFeeToDv } from '@/pages/brt-portal/services/zbrt';
+import { zbrtDailyFeeTo1C } from '@/pages/brt-portal/services/zbrt';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
 import styles from 'onnet-portal/core/style.less';
@@ -20,6 +22,7 @@ import BRTChildFlush from '../components/BRTChildFlush';
 import BRTChildSearch from '../components/BRTChildSearch';
 import BRTChildrenTable from '../components/BRTChildrenTable';
 import OneTimeSvcDrawer from './OneTimeSvcDrawer';
+import { IconSvg1C } from '../../components/MyIcons';
 
 const { RangePicker } = DatePicker;
 
@@ -32,7 +35,7 @@ const ServicesProvided = (props) => {
   const [createdTo, setCreatedTo] = useState(moment().endOf('day'));
   const [isOneTimeSvcDrawerVisible, setIsOneTimeSvcDrawerVisible] = useState(false);
 
-  const { dispatch, kz_account, child_account, brt_child_account } = props;
+  const { dispatch, settings, kz_account, child_account, brt_child_account } = props;
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
   const { formatMessage } = useIntl();
@@ -188,7 +191,105 @@ const ServicesProvided = (props) => {
           />
         ) : null,
     },
+    {
+      title: formatMessage({ id: 'core.Docsvision', defaultMessage: 'Docsvision' }),
+      dataIndex: 'btn_dv',
+      key: 'btn_dv',
+      align: 'center',
+      render: (text, record) =>
+      record?.docs_attached?.account_services_report ? (
+        record?.dv_account_services_report_sent_ts ?
+	  <CheckOutlined style={{ color: settings.primaryColor }} /> : 
+	  (
+	  <Popconfirm
+            title={`${formatMessage({
+              id: 'core.SendToDv',
+              defaultMessage: 'Send reports to Docsvision',
+            })}?`}
+            okText={formatMessage({ id: 'core.Send_btn', defaultMessage: 'Send' })}
+            cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+            onConfirm={() => {
+		    btn_dv_clicked(record?.id)
+            }}
+          >
+	   <Tooltip placement="left"
+		    title={formatMessage({ id: 'core.send_btn', defaultMessage: 'send' })}
+		    arrowPointAtCenter
+		    color={settings.primaryColor}
+	   >
+	    <Button danger
+		type="link"
+                size="small"
+                icon={<SendOutlined style={{ color: settings.primaryColor }} />}
+            />
+	   </Tooltip>
+          </Popconfirm>
+          )
+      ) : null,
+    },
+    {
+      title: '1C',
+      dataIndex: 'btn_1c',
+      key: 'btn_1c',
+      align: 'center',
+      render: (text, record) =>
+      record?.docs_attached?.account_services_report ? (
+        record?.send_fees_to_bp1c_attempt ?
+	  <CheckOutlined style={{ color: settings.primaryColor }} /> : 
+	  (
+	  <Popconfirm
+            title={`${formatMessage({
+              id: 'core.SendTo1C',
+              defaultMessage: 'Send daily services to 1C',
+            })}?`}
+            okText={formatMessage({ id: 'core.Send_btn', defaultMessage: 'Send' })}
+            cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+            onConfirm={() => {
+		    btn_1c_clicked(record?.id)
+            }}
+          >
+	   <Tooltip placement="left"
+		    title={formatMessage({ id: 'core.send_btn', defaultMessage: 'send' })}
+		    arrowPointAtCenter
+		    color={settings.primaryColor}
+	   >
+	    <Button danger
+		type="link"
+                size="small"
+                icon={<SendOutlined style={{ color: settings.primaryColor }} />}
+            />
+	   </Tooltip>
+          </Popconfirm>
+          )
+      ) : null,
+    },
   ];
+
+  const btn_dv_clicked = (value) => {
+    console.log('Daily fee doc id: ', value);
+    zbrtDailyFeeToDv({
+      account_id: child_account?.data?.id,
+      daily_fee_doc_id: value,
+      method: 'GET',
+    })
+      .then((resp) => {
+	      SetSalesState();
+      })
+      .catch(() => console.log('Oops zbrtDailyFeeToDv errors!'));
+  }
+
+  const btn_1c_clicked = (value) => {
+    console.log('Daily fee doc id: ', value);
+    zbrtDailyFeeTo1C({
+      account_id: child_account?.data?.id,
+      daily_fee_doc_id: value,
+      method: 'GET',
+    })
+      .then((resp) => {
+	      SetSalesState();
+      })
+      .catch(() => console.log('Oops zbrtDailyFeeTo1C errors!'));
+  }
 
   const expandedRowRender = (record) => {
     console.log('expandedRowTable record: ', record?.fees);
@@ -324,7 +425,8 @@ const ServicesProvided = (props) => {
 };
 
 export default connect(
-  ({ kz_login, kz_account, kz_children, child_account, brt_child_account }) => ({
+  ({ settings, kz_login, kz_account, kz_children, child_account, brt_child_account }) => ({
+    settings,
     kz_login,
     kz_account,
     kz_children,
