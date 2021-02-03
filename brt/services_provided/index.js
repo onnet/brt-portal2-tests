@@ -199,7 +199,15 @@ const ServicesProvided = (props) => {
       render: (text, record) =>
       record?.docs_attached?.account_services_report ? (
         record?.dv_account_services_report_sent_ts ?
-	  <CheckOutlined style={{ color: settings.primaryColor }} /> : 
+	  <Tooltip placement="bottom"
+	    title=<Moment format="YYYY-MM-DD HH:mm">
+	              {gregorianToDate(record?.dv_account_services_report_sent_ts)}
+	          </Moment>
+	    arrowPointAtCenter
+	    color={settings.primaryColor}
+	  >
+	   <CheckOutlined style={{ color: settings.primaryColor }} /> 
+	  </Tooltip> :
 	  (
 	  <Popconfirm
             title={`${formatMessage({
@@ -235,7 +243,15 @@ const ServicesProvided = (props) => {
       render: (text, record) =>
       record?.docs_attached?.account_services_report ? (
         record?.send_fees_to_bp1c_attempt ?
-	  <CheckOutlined style={{ color: settings.primaryColor }} /> : 
+	  <Tooltip placement="bottom"
+	    title=<Moment format="YYYY-MM-DD HH:mm">
+	              {gregorianToDate(record?.send_fees_to_bp1c_attempt)}
+	          </Moment>
+	    arrowPointAtCenter
+	    color={settings.primaryColor}
+	  >
+	   <CheckOutlined style={{ color: settings.primaryColor }} /> 
+	  </Tooltip> :
 	  (
 	  <Popconfirm
             title={`${formatMessage({
@@ -248,7 +264,7 @@ const ServicesProvided = (props) => {
 		    btn_1c_clicked(record?.id)
             }}
           >
-	   <Tooltip placement="left"
+	   <Tooltip placement="bottom"
 		    title={formatMessage({ id: 'core.send_btn', defaultMessage: 'send' })}
 		    arrowPointAtCenter
 		    color={settings.primaryColor}

@@ -349,6 +349,7 @@ export default {
   'core.Daily_services': 'Daily services',
   'core.DocId': 'Document ID',
   'core.Date': 'Date',
+  'core.sent_btn': 'sent',
   'core.send_btn': 'send',
   'core.Send_btn': 'Send',
   'core.Docsvision': 'Docsvision',

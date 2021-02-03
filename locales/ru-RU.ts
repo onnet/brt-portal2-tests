@@ -206,6 +206,7 @@ export default {
   'core.Date': 'Дата',
   'core.SendTo1C': 'Отправить реализацию в 1С',
   'core.SendToDv': 'Отправить отчеты в Доксвижн',
+  'core.sent_btn': 'отправлено',
   'core.send_btn': 'отправить',
   'core.Send_btn': 'Отправить',
   'core.Docsvision': 'Доксвижн',
