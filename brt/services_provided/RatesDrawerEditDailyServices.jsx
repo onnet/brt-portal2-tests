@@ -6,7 +6,7 @@ import numeral from 'numeral';
 import { useIntl, connect } from 'umi';
 import { Drawer, Collapse, Card, Table, InputNumber, Form, Button } from 'antd';
 import { SyncOutlined } from '@ant-design/icons';
-import { zbrts } from '@/pages/brt-portal/services/zbrt';
+import { zbrts, zbrtsDailyFeeDoc } from '@/pages/brt-portal/services/zbrt';
 import { reactJsonProps } from 'onnet-portal/core/utils/props';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from 'onnet-portal/core/style.less';
@@ -31,6 +31,7 @@ const RatesDrawerEditDailyServices = (props) => {
     brt_child_account,
     onRatesDrawerClose,
     isRatesDrawerVisible,
+    dailyFeeDocId,
   } = props;
 
   const [form] = Form.useForm();
@@ -71,33 +72,18 @@ const RatesDrawerEditDailyServices = (props) => {
 
   const handleSubmit = (values) => {
     console.log('Submit values: ', values),
-      zbrts({
-        method: 'PUT',
+      zbrtsDailyFeeDoc({
+        method: 'POST',
         account_id: child_account.data?.id,
+        doc_id: dailyFeeDocId,
         data: {
-          amount: selectedService.rate * values.quantity,
-          description: selectedService.nomenclature_key,
-          metadata: {
-            rate_jobj: selectedService,
-            rate_path: selectedService.nomenclature_key,
-          },
-          source: {
-            service: 'manual_addons',
-            id: selectedService.nomenclature_key,
-          },
-          usage: {
-            type: 'manual_addon',
-            quantity: values.quantity,
-            unit: 'unit',
-          },
-          period: {
-            start: dateToGregorian(new Date()),
-          },
+          nomenclature_key: selectedService.nomenclature_key,
+          quantity: values.quantity,
+          rate_path: selectedService.nomenclature_key,
         },
       }).then((res) => {
-        console.log('ledgersDebit res: ', res);
+        console.log('zbrtsDailyFeeDoc res: ', res);
         //     message.info(`Service successfully added.`);
-        setLedgersState();
       });
     form.resetFields();
     setSelectedService(false);

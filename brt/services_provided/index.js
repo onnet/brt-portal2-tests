@@ -37,6 +37,7 @@ const ServicesProvided = (props) => {
   const [createdTo, setCreatedTo] = useState(moment().endOf('day'));
   const [isOneTimeSvcDrawerVisible, setIsOneTimeSvcDrawerVisible] = useState(false);
   const [isRatesDrawerEditDailyServices, setIsRatesDrawerEditDailyServices] = useState(false);
+  const [dailyFeeDocId, setDailyFeeDocId] = useState("");
 
   const { dispatch, settings, kz_account, child_account, brt_child_account } = props;
 
@@ -312,6 +313,7 @@ const ServicesProvided = (props) => {
 
   const expandedRowRender = (record) => {
     console.log('expandedRowTable record: ', record?.fees);
+    console.log('expandedRowTable record: ', record?.id);
     const cols = [
       {
         title: <Fragment>
@@ -320,7 +322,11 @@ const ServicesProvided = (props) => {
                     type="link"
                     size="small"
                     icon={<PlusCircleOutlined style={{ color: settings.primaryColor }} />}
-                    onClick={() => setIsRatesDrawerEditDailyServices(true)}
+                    onClick={() => {
+			    setDailyFeeDocId(record?.id);
+			    setIsRatesDrawerEditDailyServices(true);
+                            console.log('Reason clicked: ', record?.id);
+		    }}
                 />
 	       </Fragment>,
         dataIndex: 'name',
@@ -499,6 +505,7 @@ const ServicesProvided = (props) => {
           <RatesDrawerEditDailyServices
             onRatesDrawerClose={onRatesDrawerClose}
             isRatesDrawerVisible={isRatesDrawerEditDailyServices}
+            dailyFeeDocId={dailyFeeDocId}
           />
         </Fragment>
       ) : (

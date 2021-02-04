@@ -115,14 +115,19 @@ export function zbrtsDailyFee(params: FormDataTyp): Promise<any> {
 }
 
 export function zbrtsDailyFeeDoc(params) {
-  const url = `${accountsUrl(params)}/zbrts/daily_fee/${params.doc_id}?accept=pdf&filename=${
-    params.filename
-  }`;
-  return request(url, {
-    method: 'GET',
-    headers: PDF_HEADERS(),
-    responseType: 'blob',
-  });
+  if (params.method == 'POST') {
+    const url = `${accountsUrl(params)}/zbrts/daily_fee/${params.doc_id}`
+    return kzRequest(url, params);
+  } else {
+    const url = `${accountsUrl(params)}/zbrts/daily_fee/${params.doc_id}?accept=pdf&filename=${
+      params.filename
+    }`;
+    return request(url, {
+      method: 'GET',
+      headers: PDF_HEADERS(),
+      responseType: 'blob',
+    });
+  }
 }
 
 export function zbrtDailyFeeToDv(params: FormDataTyp): Promise<any> {
