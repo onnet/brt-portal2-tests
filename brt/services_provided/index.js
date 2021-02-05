@@ -356,20 +356,6 @@ const ServicesProvided = (props) => {
         render: (text) => numeral(text).format('0,0.00').replace(/,/g, ' '),
       },
       {
-        dataIndex: 'edit_row',
-        key: 'edit_row',
-        align: 'center',
-        render: (text, record) =>
-	    <Button danger
-		type="link"
-                size="small"
-                icon={<EditOutlined style={{ color: settings.primaryColor }} />}
-            onClick={() => {
-		    btn_edit_service_line_clicked(record)
-            }}
-            />,
-      },
-      {
         dataIndex: 'delete_row',
         key: 'delete_row',
         align: 'center',
@@ -456,10 +442,6 @@ const ServicesProvided = (props) => {
                       setExpDataSourceLoading(false);
                      }
               );
-  };
-
-  const btn_edit_service_line_clicked = (value) => {
-    console.log('btn_edit_service_line_clicked value: ', value);
   };
 
   const onDrawerClose = () => {
