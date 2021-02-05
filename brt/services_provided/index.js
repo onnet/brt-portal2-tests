@@ -1,6 +1,6 @@
 import React, { useState, useEffect, Fragment } from 'react';
 import { useIntl, connect, history } from 'umi';
-import { Card, Switch, Table, DatePicker, Button, Popconfirm, Tooltip } from 'antd';
+import { Card, Switch, Table, DatePicker, Button, Popconfirm, Tooltip, message } from 'antd';
 import { SendOutlined, EditOutlined, CheckOutlined, DeleteOutlined, PlusCircleOutlined } from '@ant-design/icons';
 import { useMediaQuery } from 'react-responsive';
 import Moment from 'react-moment';
@@ -9,7 +9,7 @@ import * as _ from 'lodash';
 import numeral from 'numeral';
 
 import { PageHeaderWrapper } from '@ant-design/pro-layout';
-import { zbrtsDailyFee } from '@/pages/brt-portal/services/zbrt';
+import { zbrtsDailyFee, zbrtsDailyFeeDoc } from '@/pages/brt-portal/services/zbrt';
 import { zbrtDailyFeeToDv } from '@/pages/brt-portal/services/zbrt';
 import { zbrtDailyFeeTo1C } from '@/pages/brt-portal/services/zbrt';
 import { cardProps } from 'onnet-portal/core/utils/props';
@@ -33,6 +33,7 @@ const ServicesProvided = (props) => {
   const [dataSource, setDataSource] = useState([]);
   const [dataSales, setDataSales] = useState([]);
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
+  const [expDataSourceLoading, setExpDataSourceLoading] = useState(false);
   const [createdFrom, setCreatedFrom] = useState(moment().subtract(1, 'weeks').startOf('day'));
   const [createdTo, setCreatedTo] = useState(moment().endOf('day'));
   const [isOneTimeSvcDrawerVisible, setIsOneTimeSvcDrawerVisible] = useState(false);
@@ -372,7 +373,7 @@ const ServicesProvided = (props) => {
         dataIndex: 'delete_row',
         key: 'delete_row',
         align: 'center',
-        render: (text, record) =>
+        render: (text, recordx) =>
 	  <Popconfirm
             title={`${formatMessage({
               id: 'core.DeleteServiceLine',
@@ -381,7 +382,7 @@ const ServicesProvided = (props) => {
             okText={formatMessage({ id: 'core.Delete', defaultMessage: 'Delete' })}
             cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
             onConfirm={() => {
-		    btn_delete_service_line_clicked(record)
+		    btn_delete_service_line_clicked(recordx, record?.id)
             }}
           >
 	    <Button danger
@@ -395,8 +396,10 @@ const ServicesProvided = (props) => {
     return (
       <Table
         columns={cols}
+     //   dataSource={record?.fees.map(v => ({...v, daily_fee_doc_id: record?.id}))}
         dataSource={record?.fees}
         pagination={false}
+        loading={expDataSourceLoading}
         rowKey="nomenclature_key"
         footer={() => <p />}
         bordered
@@ -409,8 +412,50 @@ const ServicesProvided = (props) => {
     console.log('btn_add_service_line_clicked value');
   };
 
-  const btn_delete_service_line_clicked = (value) => {
+  const btn_delete_service_line_clicked = (value, daily_fee_doc_id) => {
     console.log('btn_delete_service_line_clicked value: ', value);
+    console.log('btn_delete_service_line_clicked daily_fee_doc_id: ', daily_fee_doc_id);
+      setExpDataSourceLoading(true);
+      zbrtsDailyFeeDoc({
+        method: 'POST',
+        account_id: child_account.data?.id,
+        doc_id: daily_fee_doc_id,
+        data: {
+          nomenclature_key: value.nomenclature_key,
+          quantity: 0,
+          rate_path: value.bin_path,
+        },
+      }).then((res) => {
+        console.log('zbrtsDailyFeeDoc res: ', res);
+        console.log('zbrtsDailyFeeDoc res.ok: ', res.ok);
+        console.log('zbrtsDailyFeeDoc res.status: ', res.status);
+	if (res.status == 'success'){
+          zbrtsDailyFee({
+            account_id: child_account?.data?.id,
+            created_from: dateToGregorian(createdFrom.add(3, 'hours').toDate()),
+            created_to: dateToGregorian(createdTo.add(3, 'hours').toDate()),
+            method: 'GET',
+          })
+            .then((resp) => {
+              console.log('zbrtsDailyFee in btn_delete_service_line_clicked resp: ', resp);
+              setDataSales(resp.data);
+              setDataSource(resp.data);
+              setExpDataSourceLoading(false);
+            }).catch(() => {
+  		           console.log('Oops zbrtsDailyFee in btn_delete_service_line_clicked errors!')
+                             setExpDataSourceLoading(false);
+  	                 }
+    	          );
+
+        } else {
+            throw {"name": "ResponseNotOkError", "message": "message", "status": res.status};
+        }
+      }).catch(() => {
+	              console.log('Oops btn_delete_service_line_clicked errors!')
+	              message.error('Something went wrong!');
+                      setExpDataSourceLoading(false);
+                     }
+              );
   };
 
   const btn_edit_service_line_clicked = (value) => {
@@ -506,6 +551,12 @@ const ServicesProvided = (props) => {
             onRatesDrawerClose={onRatesDrawerClose}
             isRatesDrawerVisible={isRatesDrawerEditDailyServices}
             dailyFeeDocId={dailyFeeDocId}
+	    createdFrom={createdFrom}
+	    createdTo={createdTo}
+	    setDataSales={setDataSales}
+	    setDataSource={setDataSource}
+	    setExpDataSourceLoading={setExpDataSourceLoading}
+	    setIsRatesDrawerEditDailyServices={setIsRatesDrawerEditDailyServices}
           />
         </Fragment>
       ) : (
