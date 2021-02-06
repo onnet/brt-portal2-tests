@@ -63,8 +63,8 @@ const ServicesProvided = (props) => {
 
   function SetSalesState() {
     setDataSourceLoading(true);
-    setDataSales([]);
-    setDataSource([]);
+//    setDataSales([]);
+//    setDataSource([]);
     zbrtsDailyFee({
       account_id: child_account?.data?.id,
       created_from: dateToGregorian(createdFrom.add(3, 'hours').toDate()),
@@ -76,6 +76,7 @@ const ServicesProvided = (props) => {
         setDataSales(resp.data);
         setDataSource(resp.data);
         setDataSourceLoading(false);
+        setExpDataSourceLoading(false);
       })
       .catch(() => console.log('Oops zbrtsDailyFee errors!'));
   }
@@ -203,7 +204,9 @@ const ServicesProvided = (props) => {
       align: 'center',
       render: (text, record) =>
       record?.docs_attached?.account_services_report ? (
-        record?.dv_account_services_report_sent_ts ?
+        (record?.docs_attached?.account_services_report?.pvt_modified
+	 <
+	 record?.dv_account_services_report_sent_ts) ?
 	  <Tooltip placement="bottom"
 	    title=<Moment format="YYYY-MM-DD HH:mm">
 	              {gregorianToDate(record?.dv_account_services_report_sent_ts)}
@@ -247,7 +250,9 @@ const ServicesProvided = (props) => {
       align: 'center',
       render: (text, record) =>
       record?.docs_attached?.account_services_report ? (
-        record?.send_fees_to_bp1c_attempt ?
+        (record?.docs_attached?.account_services_report?.pvt_modified
+	 <
+	 record?.send_fees_to_bp1c_attempt) ?
 	  <Tooltip placement="bottom"
 	    title=<Moment format="YYYY-MM-DD HH:mm">
 	              {gregorianToDate(record?.send_fees_to_bp1c_attempt)}
@@ -419,25 +424,10 @@ const ServicesProvided = (props) => {
         console.log('zbrtsDailyFeeDoc res.ok: ', res.ok);
         console.log('zbrtsDailyFeeDoc res.status: ', res.status);
 	if (res.status == 'success'){
-          zbrtsDailyFee({
-            account_id: child_account?.data?.id,
-            created_from: dateToGregorian(createdFrom.add(3, 'hours').toDate()),
-            created_to: dateToGregorian(createdTo.add(3, 'hours').toDate()),
-            method: 'GET',
-          })
-            .then((resp) => {
-              console.log('zbrtsDailyFee in btn_delete_service_line_clicked resp: ', resp);
-              setDataSales(resp.data);
-              setDataSource(resp.data);
-              setExpDataSourceLoading(false);
-            }).catch(() => {
-  		           console.log('Oops zbrtsDailyFee in btn_delete_service_line_clicked errors!')
-                             setExpDataSourceLoading(false);
-  	                 }
-    	          );
-
+	      setTimeout(SetSalesState(), 3000);
         } else {
-            throw {"name": "ResponseNotOkError", "message": "message", "status": res.status};
+	    message.error('Something went wrong!');
+	    SetSalesState();
         }
       }).catch(() => {
 	              console.log('Oops btn_delete_service_line_clicked errors!')
