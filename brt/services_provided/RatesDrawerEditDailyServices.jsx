@@ -87,6 +87,7 @@ const RatesDrawerEditDailyServices = (props) => {
         data: {
           nomenclature_key: selectedService.nomenclature_key,
           quantity: values.quantity,
+          registry_num: values.registry_num,
           rate_path: selectedService.nomenclature_key,
         },
       }).then((res) => {
@@ -204,7 +205,7 @@ const RatesDrawerEditDailyServices = (props) => {
                       <InputNumber min={1} max={10000} />
                     </Form.Item>
                     <Form.Item
-                      name="registry_number"
+                      name="registry_num"
                       label={
                         <span>
                           {formatMessage({ id: 'core.RegistryNumber', defaultMessage: 'Registry Number' })}
