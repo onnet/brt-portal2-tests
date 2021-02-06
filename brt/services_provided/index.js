@@ -360,6 +360,7 @@ const ServicesProvided = (props) => {
         key: 'delete_row',
         align: 'center',
         render: (text, recordx) =>
+	      (recordx.bin_path == recordx.nomenclature_key) ?
 	  <Popconfirm
             title={`${formatMessage({
               id: 'core.DeleteServiceLine',
@@ -376,7 +377,9 @@ const ServicesProvided = (props) => {
                 size="small"
                 icon={<DeleteOutlined style={{ color: settings.primaryColor }} />}
             />
-          </Popconfirm>,
+          </Popconfirm>
+		    :
+          <CheckOutlined style={{ color: settings.primaryColor }} />,
       },
     ];
     return (

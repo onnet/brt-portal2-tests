@@ -4,7 +4,7 @@ import * as _ from 'lodash';
 import { useMediaQuery } from 'react-responsive';
 import numeral from 'numeral';
 import { useIntl, connect } from 'umi';
-import { Drawer, Collapse, Card, Table, InputNumber, Form, Button, message } from 'antd';
+import { Drawer, Collapse, Card, Table, Input, InputNumber, Form, Button, message } from 'antd';
 import { SyncOutlined } from '@ant-design/icons';
 import { zbrts, zbrtsDailyFeeDoc, zbrtsDailyFee } from '@/pages/brt-portal/services/zbrt';
 import { reactJsonProps } from 'onnet-portal/core/utils/props';
@@ -167,7 +167,12 @@ const RatesDrawerEditDailyServices = (props) => {
             <Card.Meta
               description={
                 <Fragment>
-                  <h3>Назначить услугу:</h3>
+                  <h3>
+                    {formatMessage({
+                      id: 'core.AssignService',
+                      defaultMessage: 'Assign service',
+                    })}:
+		  </h3>
                   <h2
                     style={{
                       color: settings.primaryColor,
@@ -198,7 +203,16 @@ const RatesDrawerEditDailyServices = (props) => {
                     >
                       <InputNumber min={1} max={10000} />
                     </Form.Item>
-
+                    <Form.Item
+                      name="registry_number"
+                      label={
+                        <span>
+                          {formatMessage({ id: 'core.RegistryNumber', defaultMessage: 'Registry Number' })}
+                        </span>
+                      }
+                    >
+                      <Input style={{ width: 100, textAlign: 'center' }} />
+                    </Form.Item>
                     <Form.Item shouldUpdate>
                       {() => (
                         <Button type="primary" htmlType="submit">

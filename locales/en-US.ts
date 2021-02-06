@@ -206,6 +206,8 @@ export default {
   'core.No': 'No',
   'core.Price': 'Price',
   'core.Quantity': 'Quantity',
+  'core.AssignService': 'Assign service',
+  'core.RegistryNumber': 'Registry number',
   'core.Contracts': 'Contracts',
   'core.Contacts': 'Contacts',
   'core.Contract_period': 'Contract period',
