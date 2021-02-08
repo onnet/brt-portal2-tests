@@ -324,16 +324,23 @@ const ServicesProvided = (props) => {
       {
         title: <Fragment>
 	        <>{formatMessage({ id: 'core.Reason', defaultMessage: 'Reason' })}</>
-	        <Button danger
-                    type="link"
-                    size="small"
-                    icon={<PlusCircleOutlined style={{ color: settings.primaryColor }} />}
-                    onClick={() => {
-			    setDailyFeeDocId(record?.id);
-			    setIsRatesDrawerEditDailyServices(true);
-                            console.log('Reason clicked: ', record?.id);
-		    }}
-                />
+	        {(record.held.toString() == 'true' || record.doc_status == "Подписан") ?
+	          <Button danger
+                      type="link"
+                      size="small"
+		      icon={<CheckOutlined style={{ color: settings.primaryColor }} />}
+                  />
+			:
+	          <Button danger
+                      type="link"
+                      size="small"
+                      icon={<PlusCircleOutlined style={{ color: settings.primaryColor }} />}
+                      onClick={() => {
+  			    setDailyFeeDocId(record?.id);
+  			    setIsRatesDrawerEditDailyServices(true);
+                              console.log('Reason clicked: ', record?.id);
+  		    }}
+                  />}
 	       </Fragment>,
         dataIndex: 'name',
         key: 'name',
@@ -364,27 +371,35 @@ const ServicesProvided = (props) => {
         dataIndex: 'delete_row',
         key: 'delete_row',
         align: 'center',
-        render: (text, recordx) =>
-	      (recordx.bin_path == recordx.nomenclature_key) ?
-	  <Popconfirm
-            title={`${formatMessage({
-              id: 'core.DeleteServiceLine',
-              defaultMessage: 'Do you want to delete this service',
-            })}?`}
-            okText={formatMessage({ id: 'core.Delete', defaultMessage: 'Delete' })}
-            cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
-            onConfirm={() => {
-		    btn_delete_service_line_clicked(recordx, record?.id)
-            }}
-          >
-	    <Button danger
-		type="link"
-                size="small"
-                icon={<DeleteOutlined style={{ color: settings.primaryColor }} />}
-            />
-          </Popconfirm>
-		    :
-          <CheckOutlined style={{ color: settings.primaryColor }} />,
+        render: (text, recordx) => {
+	      if (record.held.toString() == 'true' || record.doc_status == "Подписан") {
+	        console.log(' 1 ');
+                return <CheckOutlined style={{ color: settings.primaryColor }} />;
+	      } else if (recordx.bin_path == recordx.nomenclature_key) {
+	        console.log(' 2 ');
+	        return <Popconfirm
+                    title={`${formatMessage({
+                                id: 'core.DeleteServiceLine',
+                                defaultMessage: 'Do you want to delete this service',
+                              })}?`
+		           }
+                    okText={formatMessage({ id: 'core.Delete', defaultMessage: 'Delete' })}
+                    cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+                    onConfirm={() => {
+		      btn_delete_service_line_clicked(recordx, record?.id)
+                    }}
+                  >
+                    <Button danger
+                      type="link"
+                      size="small"
+                      icon={<DeleteOutlined style={{ color: settings.primaryColor }} />}
+                    />
+                  </Popconfirm>;
+              } else {
+	        console.log(' 3 ');
+                return <CheckOutlined style={{ color: settings.primaryColor }} />;
+              }
+	},
       },
     ];
     return (

@@ -221,6 +221,7 @@ export default {
   'core.Contacts': 'Контакты',
   'core.Price': 'Цена',
   'core.Quantity': 'Количество',
+  'core.AssignService': 'Назначить услугу',
   'core.RegistryNumber': 'Номер реестра',
   'core.Payments': 'Платежи',
   'core.Document_status': 'Статус документа',

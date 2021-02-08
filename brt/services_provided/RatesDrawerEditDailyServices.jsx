@@ -205,6 +205,7 @@ const RatesDrawerEditDailyServices = (props) => {
                       <InputNumber min={1} max={10000} />
                     </Form.Item>
                     <Form.Item
+		      style={{display: 'none'}}
                       name="registry_num"
                       label={
                         <span>
