@@ -367,20 +367,22 @@ const OneTimeSvcDrawer = (props) => {
                     })
                   : null}
                 <PlusCircleOutlined
-                  style={{ marginLeft: '1em',
-	                   display: 'inline-flex',
-		           cursor: 'pointer',
-			   color: settings.primaryColor
-		  }}
+                  style={{
+                    marginLeft: '1em',
+                    display: 'inline-flex',
+                    cursor: 'pointer',
+                    color: settings.primaryColor,
+                  }}
                   onClick={() => setIsRatesDrawerVisible(true)}
                 />
 
                 <HeaderSearch
                   className={`${gh_styles.action} ${gh_styles.search}`}
-                  style={{ marginLeft: '1em',
-		           display: 'inline-flex',
-			   color: settings.primaryColor
-		  }}
+                  style={{
+                    marginLeft: '1em',
+                    display: 'inline-flex',
+                    color: settings.primaryColor,
+                  }}
                   onSearch={(value) => {
                     console.log('input', value);
                   }}

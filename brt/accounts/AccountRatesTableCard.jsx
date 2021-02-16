@@ -51,90 +51,85 @@ const AccountRatesCard = (props) => {
   //    if (kz_login?.data?.is_master_account) {
   //  };
 
-const render2Content = (value, row, index) => {
-	console.log(row);
-  const obj = {
-    children: value,
-    props: {},
+  const render2Content = (value, row, index) => {
+    console.log(row);
+    const obj = {
+      children: value,
+      props: {},
+    };
+    if (row.tree_num === '1.' || row.tree_num === '1.1') {
+      console.log('inside 1.');
+      obj.props.colSpan = 4;
+    }
+    console.log('obj: ', obj);
+    return obj;
   };
-  if (row.tree_num === '1.'
-     || row.tree_num === '1.1'
-     ) {
-	console.log('inside 1.');
-    obj.props.colSpan = 4;
-  }
-	console.log('obj: ', obj);
-  return obj;
-};
 
-const render31Content = (value, row, index) => {
-	console.log(row);
-  const obj = {
-    children: value,
-    props: {},
+  const render31Content = (value, row, index) => {
+    console.log(row);
+    const obj = {
+      children: value,
+      props: {},
+    };
+    if (row.tree_num === '1.' || row.tree_num === '1.1') {
+      obj.props.colSpan = 0;
+    }
+    return obj;
   };
-  if (row.tree_num === '1.'
-     || row.tree_num === '1.1'
-     ) {
-    obj.props.colSpan = 0;
-  }
-  return obj;
-};
 
-const columns = [
-  {
-    title: '№',
-    dataIndex: 'tree_num',
-  },
-  {
-    title: 'Прайс-лист на услуги ООО «ТЛЦ «Белый Раст»',
-    colSpan: 2,
-    dataIndex: 'service_name',
-    render: render2Content,
-  },
-  {
-    title: 'Тарифы в руб, с НДС',
-    children: [
-      {
-        title: '20 фут',
-        dataIndex: 'companyAddress',
-        key: '20ft',
-        width: 200,
-        render: render31Content,
-      },
-      {
-        title: '40 фут',
-        dataIndex: 'companyName',
-        key: '40ft',
-        render: render31Content,
-      },
-    ],
-  },
-];
+  const columns = [
+    {
+      title: '№',
+      dataIndex: 'tree_num',
+    },
+    {
+      title: 'Прайс-лист на услуги ООО «ТЛЦ «Белый Раст»',
+      colSpan: 2,
+      dataIndex: 'service_name',
+      render: render2Content,
+    },
+    {
+      title: 'Тарифы в руб, с НДС',
+      children: [
+        {
+          title: '20 фут',
+          dataIndex: 'companyAddress',
+          key: '20ft',
+          width: 200,
+          render: render31Content,
+        },
+        {
+          title: '40 фут',
+          dataIndex: 'companyName',
+          key: '40ft',
+          render: render31Content,
+        },
+      ],
+    },
+  ];
 
-const data = [
-];
+  const data = [];
 
-data.push({
+  data.push({
     key: '1.',
     tree_num: '1.',
     service_name: 'Комплекс терминальных услуг',
     colSpan: 4,
   });
-data.push({
+  data.push({
     key: '1.1',
     tree_num: '1.1',
     service_name: 'По прибытию',
     colSpan: 4,
   });
-data.push({
+  data.push({
     key: '1.1.1',
     tree_num: '1.1.1',
     service_name: 'Универсальные контейнеры',
     colSpan: 4,
   });
 
-console.log(data);
+  console.log(data);
 
   return rates ? (
     <Card hoverable className={styles.card} {...cardProps}>
@@ -186,9 +181,9 @@ console.log(data);
           </Fragment>
         }
         description={
-	    <Fragment>
-		<Table columns={columns} dataSource={data} bordered />
-	    </Fragment>
+          <Fragment>
+            <Table columns={columns} dataSource={data} bordered />
+          </Fragment>
         }
       />
     </Card>

@@ -77,7 +77,7 @@ const AccountDetailsDrawer = (props) => {
           <Panel
             header={`3. ${formatMessage({
               id: 'core.Rates_table',
-              defaultMessage: "Rates table",
+              defaultMessage: 'Rates table',
             })}`}
             key="3"
           >

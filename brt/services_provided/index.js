@@ -1,7 +1,15 @@
 import React, { useState, useEffect, Fragment } from 'react';
 import { useIntl, connect, history } from 'umi';
 import { Card, Switch, Table, DatePicker, Button, Popconfirm, Tooltip, message } from 'antd';
-import { SendOutlined, EditOutlined, CheckOutlined, DeleteOutlined, PlusCircleOutlined } from '@ant-design/icons';
+import {
+  SendOutlined,
+  EditOutlined,
+  CheckOutlined,
+  DeleteOutlined,
+  PlusCircleOutlined,
+  ReloadOutlined,
+  ClearOutlined,
+} from '@ant-design/icons';
 import { useMediaQuery } from 'react-responsive';
 import Moment from 'react-moment';
 import moment from 'moment';
@@ -38,7 +46,7 @@ const ServicesProvided = (props) => {
   const [createdTo, setCreatedTo] = useState(moment().endOf('day'));
   const [isOneTimeSvcDrawerVisible, setIsOneTimeSvcDrawerVisible] = useState(false);
   const [isRatesDrawerEditDailyServices, setIsRatesDrawerEditDailyServices] = useState(false);
-  const [dailyFeeDocId, setDailyFeeDocId] = useState("");
+  const [dailyFeeDocId, setDailyFeeDocId] = useState('');
 
   const { dispatch, settings, kz_account, child_account, brt_child_account } = props;
 
@@ -63,8 +71,8 @@ const ServicesProvided = (props) => {
 
   function SetSalesState() {
     setDataSourceLoading(true);
-//    setDataSales([]);
-//    setDataSource([]);
+    //    setDataSales([]);
+    //    setDataSource([]);
     zbrtsDailyFee({
       account_id: child_account?.data?.id,
       created_from: dateToGregorian(createdFrom.add(3, 'hours').toDate()),
@@ -127,7 +135,7 @@ const ServicesProvided = (props) => {
       align: 'center',
       render: (text) => numeral(text).format('0,0.00').replace(/,/g, ' '),
     },
- /*   {
+    /*   {
       title: formatMessage({ id: 'core.ProformaInvoice', defaultMessage: 'Proforma invoice' }),
       dataIndex: 'proforma_invoice',
       key: 'proforma_invoice',
@@ -203,45 +211,47 @@ const ServicesProvided = (props) => {
       key: 'btn_dv',
       align: 'center',
       render: (text, record) =>
-      record?.docs_attached?.account_services_report ? (
-        (record?.docs_attached?.account_services_report?.pvt_modified
-	 <
-	 record?.dv_account_services_report_sent_ts) ?
-	  <Tooltip placement="bottom"
-	    title=<Moment format="YYYY-MM-DD HH:mm">
-	              {gregorianToDate(record?.dv_account_services_report_sent_ts)}
-	          </Moment>
-	    arrowPointAtCenter
-	    color={settings.primaryColor}
-	  >
-	   <CheckOutlined style={{ color: settings.primaryColor }} /> 
-	  </Tooltip> :
-	  (
-	  <Popconfirm
-            title={`${formatMessage({
-              id: 'core.SendToDv',
-              defaultMessage: 'Send reports to Docsvision',
-            })}?`}
-            okText={formatMessage({ id: 'core.Send_btn', defaultMessage: 'Send' })}
-            cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
-            onConfirm={() => {
-		    btn_dv_clicked(record?.id)
-            }}
-          >
-	   <Tooltip placement="left"
-		    title={formatMessage({ id: 'core.send_btn', defaultMessage: 'send' })}
-		    arrowPointAtCenter
-		    color={settings.primaryColor}
-	   >
-	    <Button danger
-		type="link"
-                size="small"
-                icon={<SendOutlined style={{ color: settings.primaryColor }} />}
-            />
-	   </Tooltip>
-          </Popconfirm>
+        record?.docs_attached?.account_services_report ? (
+          record?.docs_attached?.account_services_report?.pvt_modified <
+          record?.dv_account_services_report_sent_ts ? (
+            <Tooltip
+              placement="bottom"
+              title=<Moment format="YYYY-MM-DD HH:mm">
+                {gregorianToDate(record?.dv_account_services_report_sent_ts)}
+              </Moment>
+              arrowPointAtCenter
+              color={settings.primaryColor}
+            >
+              <CheckOutlined style={{ color: settings.primaryColor }} />
+            </Tooltip>
+          ) : (
+            <Popconfirm
+              title={`${formatMessage({
+                id: 'core.SendToDv',
+                defaultMessage: 'Send reports to Docsvision',
+              })}?`}
+              okText={formatMessage({ id: 'core.Send_btn', defaultMessage: 'Send' })}
+              cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+              onConfirm={() => {
+                btn_dv_clicked(record?.id);
+              }}
+            >
+              <Tooltip
+                placement="left"
+                title={formatMessage({ id: 'core.send_btn', defaultMessage: 'send' })}
+                arrowPointAtCenter
+                color={settings.primaryColor}
+              >
+                <Button
+                  danger
+                  type="link"
+                  size="small"
+                  icon={<SendOutlined style={{ color: settings.primaryColor }} />}
+                />
+              </Tooltip>
+            </Popconfirm>
           )
-      ) : null,
+        ) : null,
     },
     {
       title: '1C',
@@ -249,45 +259,47 @@ const ServicesProvided = (props) => {
       key: 'btn_1c',
       align: 'center',
       render: (text, record) =>
-      record?.docs_attached?.account_services_report ? (
-        (record?.docs_attached?.account_services_report?.pvt_modified
-	 <
-	 record?.send_fees_to_bp1c_attempt) ?
-	  <Tooltip placement="bottom"
-	    title=<Moment format="YYYY-MM-DD HH:mm">
-	              {gregorianToDate(record?.send_fees_to_bp1c_attempt)}
-	          </Moment>
-	    arrowPointAtCenter
-	    color={settings.primaryColor}
-	  >
-	   <CheckOutlined style={{ color: settings.primaryColor }} /> 
-	  </Tooltip> :
-	  (
-	  <Popconfirm
-            title={`${formatMessage({
-              id: 'core.SendTo1C',
-              defaultMessage: 'Send daily services to 1C',
-            })}?`}
-            okText={formatMessage({ id: 'core.Send_btn', defaultMessage: 'Send' })}
-            cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
-            onConfirm={() => {
-		    btn_1c_clicked(record?.id)
-            }}
-          >
-	   <Tooltip placement="bottom"
-		    title={formatMessage({ id: 'core.send_btn', defaultMessage: 'send' })}
-		    arrowPointAtCenter
-		    color={settings.primaryColor}
-	   >
-	    <Button danger
-		type="link"
-                size="small"
-                icon={<SendOutlined style={{ color: settings.primaryColor }} />}
-            />
-	   </Tooltip>
-          </Popconfirm>
+        record?.docs_attached?.account_services_report ? (
+          record?.docs_attached?.account_services_report?.pvt_modified <
+          record?.send_fees_to_bp1c_attempt ? (
+            <Tooltip
+              placement="bottom"
+              title=<Moment format="YYYY-MM-DD HH:mm">
+                {gregorianToDate(record?.send_fees_to_bp1c_attempt)}
+              </Moment>
+              arrowPointAtCenter
+              color={settings.primaryColor}
+            >
+              <CheckOutlined style={{ color: settings.primaryColor }} />
+            </Tooltip>
+          ) : (
+            <Popconfirm
+              title={`${formatMessage({
+                id: 'core.SendTo1C',
+                defaultMessage: 'Send daily services to 1C',
+              })}?`}
+              okText={formatMessage({ id: 'core.Send_btn', defaultMessage: 'Send' })}
+              cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+              onConfirm={() => {
+                btn_1c_clicked(record?.id);
+              }}
+            >
+              <Tooltip
+                placement="bottom"
+                title={formatMessage({ id: 'core.send_btn', defaultMessage: 'send' })}
+                arrowPointAtCenter
+                color={settings.primaryColor}
+              >
+                <Button
+                  danger
+                  type="link"
+                  size="small"
+                  icon={<SendOutlined style={{ color: settings.primaryColor }} />}
+                />
+              </Tooltip>
+            </Popconfirm>
           )
-      ) : null,
+        ) : null,
     },
   ];
 
@@ -299,10 +311,10 @@ const ServicesProvided = (props) => {
       method: 'GET',
     })
       .then((resp) => {
-	      SetSalesState();
+        SetSalesState();
       })
       .catch(() => console.log('Oops zbrtDailyFeeToDv errors!'));
-  }
+  };
 
   const btn_1c_clicked = (value) => {
     console.log('Daily fee doc id: ', value);
@@ -312,36 +324,65 @@ const ServicesProvided = (props) => {
       method: 'GET',
     })
       .then((resp) => {
-	      SetSalesState();
+        SetSalesState();
       })
       .catch(() => console.log('Oops zbrtDailyFeeTo1C errors!'));
-  }
+  };
 
   const expandedRowRender = (record) => {
     console.log('expandedRowTable record: ', record?.fees);
     console.log('expandedRowTable record: ', record?.id);
     const cols = [
       {
-        title: <Fragment>
-	        <>{formatMessage({ id: 'core.Reason', defaultMessage: 'Reason' })}</>
-	        {(record.held.toString() == 'true' || record.doc_status == "Подписан") ?
-	          <Button danger
-                      type="link"
-                      size="small"
-		      icon={<CheckOutlined style={{ color: settings.primaryColor }} />}
-                  />
-			:
-	          <Button danger
-                      type="link"
-                      size="small"
-                      icon={<PlusCircleOutlined style={{ color: settings.primaryColor }} />}
-                      onClick={() => {
-  			    setDailyFeeDocId(record?.id);
-  			    setIsRatesDrawerEditDailyServices(true);
-                              console.log('Reason clicked: ', record?.id);
-  		    }}
-                  />}
-	       </Fragment>,
+        title: (
+          <Fragment>
+            <>{formatMessage({ id: 'core.Reason', defaultMessage: 'Reason' })}</>
+            {record.held.toString() == 'true' || record.doc_status == 'Подписан' ? (
+              <Button
+                danger
+                type="link"
+                size="small"
+                icon={<CheckOutlined style={{ color: settings.primaryColor }} />}
+              />
+            ) : (
+              <Fragment>
+                <Button
+                  danger
+                  type="link"
+                  size="small"
+                  icon={<PlusCircleOutlined style={{ color: settings.primaryColor }} />}
+                  onClick={() => {
+                    setDailyFeeDocId(record?.id);
+                    setIsRatesDrawerEditDailyServices(true);
+                    console.log('Reason clicked: ', record?.id);
+                  }}
+                />
+                <Button
+                  danger
+                  type="link"
+                  size="small"
+                  icon={<ReloadOutlined style={{ color: settings.primaryColor }} />}
+                  onClick={() => {
+                    setDailyFeeDocId(record?.id);
+                    setIsRatesDrawerEditDailyServices(true);
+                    console.log('Reason clicked: ', record?.id);
+                  }}
+                />
+                <Button
+                  danger
+                  type="link"
+                  size="small"
+                  icon={<ClearOutlined style={{ color: settings.primaryColor }} />}
+                  onClick={() => {
+                    setDailyFeeDocId(record?.id);
+                    setIsRatesDrawerEditDailyServices(true);
+                    console.log('Reason clicked: ', record?.id);
+                  }}
+                />
+              </Fragment>
+            )}
+          </Fragment>
+        ),
         dataIndex: 'name',
         key: 'name',
         align: 'left',
@@ -372,40 +413,42 @@ const ServicesProvided = (props) => {
         key: 'delete_row',
         align: 'center',
         render: (text, recordx) => {
-	      if (record.held.toString() == 'true' || record.doc_status == "Подписан") {
-	        console.log(' 1 ');
-                return <CheckOutlined style={{ color: settings.primaryColor }} />;
-	      } else if (recordx.bin_path == recordx.nomenclature_key) {
-	        console.log(' 2 ');
-	        return <Popconfirm
-                    title={`${formatMessage({
-                                id: 'core.DeleteServiceLine',
-                                defaultMessage: 'Do you want to delete this service',
-                              })}?`
-		           }
-                    okText={formatMessage({ id: 'core.Delete', defaultMessage: 'Delete' })}
-                    cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
-                    onConfirm={() => {
-		      btn_delete_service_line_clicked(recordx, record?.id)
-                    }}
-                  >
-                    <Button danger
-                      type="link"
-                      size="small"
-                      icon={<DeleteOutlined style={{ color: settings.primaryColor }} />}
-                    />
-                  </Popconfirm>;
-              } else {
-	        console.log(' 3 ');
-                return <CheckOutlined style={{ color: settings.primaryColor }} />;
-              }
-	},
+          if (record.held.toString() == 'true' || record.doc_status == 'Подписан') {
+            console.log(' 1 ');
+            return <CheckOutlined style={{ color: settings.primaryColor }} />;
+          } else if (recordx.bin_path == recordx.nomenclature_key) {
+            console.log(' 2 ');
+            return (
+              <Popconfirm
+                title={`${formatMessage({
+                  id: 'core.DeleteServiceLine',
+                  defaultMessage: 'Do you want to delete this service',
+                })}?`}
+                okText={formatMessage({ id: 'core.Delete', defaultMessage: 'Delete' })}
+                cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+                onConfirm={() => {
+                  btn_delete_service_line_clicked(recordx, record?.id);
+                }}
+              >
+                <Button
+                  danger
+                  type="link"
+                  size="small"
+                  icon={<DeleteOutlined style={{ color: settings.primaryColor }} />}
+                />
+              </Popconfirm>
+            );
+          } else {
+            console.log(' 3 ');
+            return <CheckOutlined style={{ color: settings.primaryColor }} />;
+          }
+        },
       },
     ];
     return (
       <Table
         columns={cols}
-     //   dataSource={record?.fees.map(v => ({...v, daily_fee_doc_id: record?.id}))}
+        //   dataSource={record?.fees.map(v => ({...v, daily_fee_doc_id: record?.id}))}
         dataSource={record?.fees}
         pagination={false}
         loading={expDataSourceLoading}
@@ -424,32 +467,33 @@ const ServicesProvided = (props) => {
   const btn_delete_service_line_clicked = (value, daily_fee_doc_id) => {
     console.log('btn_delete_service_line_clicked value: ', value);
     console.log('btn_delete_service_line_clicked daily_fee_doc_id: ', daily_fee_doc_id);
-      setExpDataSourceLoading(true);
-      zbrtsDailyFeeDoc({
-        method: 'POST',
-        account_id: child_account.data?.id,
-        doc_id: daily_fee_doc_id,
-        data: {
-          nomenclature_key: value.nomenclature_key,
-          quantity: 0,
-          rate_path: value.bin_path,
-        },
-      }).then((res) => {
+    setExpDataSourceLoading(true);
+    zbrtsDailyFeeDoc({
+      method: 'POST',
+      account_id: child_account.data?.id,
+      doc_id: daily_fee_doc_id,
+      data: {
+        nomenclature_key: value.nomenclature_key,
+        quantity: 0,
+        rate_path: value.bin_path,
+      },
+    })
+      .then((res) => {
         console.log('zbrtsDailyFeeDoc res: ', res);
         console.log('zbrtsDailyFeeDoc res.ok: ', res.ok);
         console.log('zbrtsDailyFeeDoc res.status: ', res.status);
-	if (res.status == 'success'){
-	      setTimeout(SetSalesState(), 3000);
+        if (res.status == 'success') {
+          setTimeout(SetSalesState(), 3000);
         } else {
-	    message.error('Something went wrong!');
-	    SetSalesState();
+          message.error('Something went wrong!');
+          SetSalesState();
         }
-      }).catch(() => {
-	              console.log('Oops btn_delete_service_line_clicked errors!')
-	              message.error('Something went wrong!');
-                      setExpDataSourceLoading(false);
-                     }
-              );
+      })
+      .catch(() => {
+        console.log('Oops btn_delete_service_line_clicked errors!');
+        message.error('Something went wrong!');
+        setExpDataSourceLoading(false);
+      });
   };
 
   const onDrawerClose = () => {
@@ -541,12 +585,12 @@ const ServicesProvided = (props) => {
             onRatesDrawerClose={onRatesDrawerClose}
             isRatesDrawerVisible={isRatesDrawerEditDailyServices}
             dailyFeeDocId={dailyFeeDocId}
-	    createdFrom={createdFrom}
-	    createdTo={createdTo}
-	    setDataSales={setDataSales}
-	    setDataSource={setDataSource}
-	    setExpDataSourceLoading={setExpDataSourceLoading}
-	    setIsRatesDrawerEditDailyServices={setIsRatesDrawerEditDailyServices}
+            createdFrom={createdFrom}
+            createdTo={createdTo}
+            setDataSales={setDataSales}
+            setDataSource={setDataSource}
+            setExpDataSourceLoading={setExpDataSourceLoading}
+            setIsRatesDrawerEditDailyServices={setIsRatesDrawerEditDailyServices}
           />
         </Fragment>
       ) : (

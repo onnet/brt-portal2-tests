@@ -83,7 +83,7 @@ export default {
   'core.SpecializedCnts': 'Специализированные контейнеры (рефрижераторные или танк)',
   'core.AppliedOneTimeFees': 'Назначенные разовые услуги',
   'core.AccountsRates': 'Тарифы клиента',
-  'core.Rates_table': "Тарифная таблица",
+  'core.Rates_table': 'Тарифная таблица',
   'brt.truck_vizit_discharge_container': 'ВЫГРУЗКА КОНТЕЙНЕРА С АВТОТРАНСПОРТА',
   'brt.waggon_discharge_container': 'ВЫГРУЗКА КОНТЕЙНЕРА С ЖД ПЛАТФОРМЫ',
   'brt.truck_vizit_load_container': 'ФАКТ УБЫТИЯ НА АВТОТРАНСПОРТЕ',

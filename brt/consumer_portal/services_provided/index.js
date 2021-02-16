@@ -105,7 +105,7 @@ const ServicesProvided = (props) => {
       align: 'center',
       render: (text) => numeral(text).format('0,0.00').replace(/,/g, ' '),
     },
-  /*  {
+    /*  {
       title: formatMessage({ id: 'core.ProformaInvoice', defaultMessage: 'Proforma invoice' }),
       dataIndex: 'proforma_invoice',
       key: 'proforma_invoice',

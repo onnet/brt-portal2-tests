@@ -116,7 +116,7 @@ export function zbrtsDailyFee(params: FormDataTyp): Promise<any> {
 
 export function zbrtsDailyFeeDoc(params) {
   if (params.method == 'POST') {
-    const url = `${accountsUrl(params)}/zbrts/daily_fee/${params.doc_id}`
+    const url = `${accountsUrl(params)}/zbrts/daily_fee/${params.doc_id}`;
     return kzRequest(url, params);
   } else {
     const url = `${accountsUrl(params)}/zbrts/daily_fee/${params.doc_id}?accept=pdf&filename=${
@@ -131,11 +131,17 @@ export function zbrtsDailyFeeDoc(params) {
 }
 
 export function zbrtDailyFeeToDv(params: FormDataTyp): Promise<any> {
-  return kzRequest(`${accountsUrl(params)}/zbrts/daily_fee/${params.daily_fee_doc_id}/send_to_dv`, params);
+  return kzRequest(
+    `${accountsUrl(params)}/zbrts/daily_fee/${params.daily_fee_doc_id}/send_to_dv`,
+    params,
+  );
 }
 
 export function zbrtDailyFeeTo1C(params: FormDataTyp): Promise<any> {
-  return kzRequest(`${accountsUrl(params)}/zbrts/daily_fee/${params.daily_fee_doc_id}/send_to_bp1c`, params);
+  return kzRequest(
+    `${accountsUrl(params)}/zbrts/daily_fee/${params.daily_fee_doc_id}/send_to_bp1c`,
+    params,
+  );
 }
 
 export function zbrtsAPPI(params: FormDataTyp): Promise<any> {

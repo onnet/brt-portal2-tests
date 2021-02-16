@@ -10,7 +10,11 @@ import { zbrts, zbrtsDailyFeeDoc, zbrtsDailyFee } from '@/pages/brt-portal/servi
 import { reactJsonProps } from 'onnet-portal/core/utils/props';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from 'onnet-portal/core/style.less';
-import { branchEndObjects, gregorianToDate, dateToGregorian } from '@/pages/onnet-portal/core/utils/subroutine';
+import {
+  branchEndObjects,
+  gregorianToDate,
+  dateToGregorian,
+} from '@/pages/onnet-portal/core/utils/subroutine';
 import ServicesPackCollapse from './ServicesPackCollapse';
 import StorageServicesCollapse from './StorageServicesCollapse';
 
@@ -77,26 +81,26 @@ const RatesDrawerEditDailyServices = (props) => {
   };
 
   const handleSubmit = (values) => {
-    console.log('Submit values: ', values),
-      setExpDataSourceLoading(true);
-      setIsRatesDrawerEditDailyServices(false);
-      zbrtsDailyFeeDoc({
-        method: 'POST',
-        account_id: child_account.data?.id,
-        doc_id: dailyFeeDocId,
-        data: {
-          nomenclature_key: selectedService.nomenclature_key,
-          quantity: values.quantity,
-          registry_num: values.registry_num,
-          rate_path: selectedService.nomenclature_key,
-        },
-      }).then((res) => {
+    console.log('Submit values: ', values), setExpDataSourceLoading(true);
+    setIsRatesDrawerEditDailyServices(false);
+    zbrtsDailyFeeDoc({
+      method: 'POST',
+      account_id: child_account.data?.id,
+      doc_id: dailyFeeDocId,
+      data: {
+        nomenclature_key: selectedService.nomenclature_key,
+        quantity: values.quantity,
+        registry_num: values.registry_num,
+        rate_path: selectedService.nomenclature_key,
+      },
+    })
+      .then((res) => {
         console.log('zbrtsDailyFeeDoc res: ', res);
         //     message.info(`Service successfully added.`);
         console.log('zbrtsDailyFeeDoc res: ', res);
         console.log('zbrtsDailyFeeDoc res.ok: ', res.ok);
         console.log('zbrtsDailyFeeDoc res.status: ', res.status);
-        if (res.status == 'success'){
+        if (res.status == 'success') {
           zbrtsDailyFee({
             account_id: child_account?.data?.id,
             created_from: dateToGregorian(createdFrom.add(3, 'hours').toDate()),
@@ -108,21 +112,20 @@ const RatesDrawerEditDailyServices = (props) => {
               setDataSales(resp.data);
               setDataSource(resp.data);
               setExpDataSourceLoading(false);
-            }).catch(() => {
-                           console.log('Oops zbrtsDailyFee in btn_delete_service_line_clicked errors!')
-                             setExpDataSourceLoading(false);
-                         }
-                  );
-
+            })
+            .catch(() => {
+              console.log('Oops zbrtsDailyFee in btn_delete_service_line_clicked errors!');
+              setExpDataSourceLoading(false);
+            });
         } else {
-            throw {"name": "ResponseNotOkError", "message": "message", "status": res.status};
+          throw { name: 'ResponseNotOkError', message: 'message', status: res.status };
         }
-      }).catch(() => {
-                      console.log('Oops add service_line errors!')
-                      message.error('Something went wrong!');
-                      setExpDataSourceLoading(false);
-                     }
-              );
+      })
+      .catch(() => {
+        console.log('Oops add service_line errors!');
+        message.error('Something went wrong!');
+        setExpDataSourceLoading(false);
+      });
     form.resetFields();
     setSelectedService(false);
   };
@@ -163,78 +166,82 @@ const RatesDrawerEditDailyServices = (props) => {
       onClose={onRatesDrawerClose}
       visible={isRatesDrawerVisible}
     >
-        {selectedService ? (
-          <Card hoverable className={styles.card} {...cardProps} key="addservice">
-            <Card.Meta
-              description={
-                <Fragment>
-                  <h3>
-                    {formatMessage({
-                      id: 'core.AssignService',
-                      defaultMessage: 'Assign service',
-                    })}:
-		  </h3>
-                  <h2
-                    style={{
-                      color: settings.primaryColor,
-                      marginTop: '1em',
-                      marginBottom: '1.5em',
-                    }}
+      {selectedService ? (
+        <Card hoverable className={styles.card} {...cardProps} key="addservice">
+          <Card.Meta
+            description={
+              <Fragment>
+                <h3>
+                  {formatMessage({
+                    id: 'core.AssignService',
+                    defaultMessage: 'Assign service',
+                  })}
+                  :
+                </h3>
+                <h2
+                  style={{
+                    color: settings.primaryColor,
+                    marginTop: '1em',
+                    marginBottom: '1.5em',
+                  }}
+                >
+                  {selectedService?.name}
+                  <br />
+                  {`  Стоимость: ${numeral(selectedService?.rate)
+                    .format('0,0.00')
+                    .replace(/,/g, ' ')} руб/ед.`}
+                </h2>
+                <Form
+                  form={form}
+                  name="horizontal_login"
+                  layout="inline"
+                  onFinish={handleSubmit}
+                  initialValues={{ quantity: 1 }}
+                >
+                  <Form.Item
+                    name="quantity"
+                    label={
+                      <span>
+                        {formatMessage({ id: 'core.Quantity', defaultMessage: 'Quantity' })}
+                      </span>
+                    }
                   >
-                    {selectedService?.name}
-                    <br />
-                    {`  Стоимость: ${numeral(selectedService?.rate)
-                      .format('0,0.00')
-                      .replace(/,/g, ' ')} руб/ед.`}
-                  </h2>
-                  <Form
-                    form={form}
-                    name="horizontal_login"
-                    layout="inline"
-                    onFinish={handleSubmit}
-                    initialValues={{ quantity: 1 }}
+                    <InputNumber min={1} max={10000} />
+                  </Form.Item>
+                  <Form.Item
+                    //  style={{display: 'none'}}
+                    name="registry_num"
+                    label={
+                      <span>
+                        {formatMessage({
+                          id: 'core.RegistryNumber',
+                          defaultMessage: 'Registry Number',
+                        })}
+                      </span>
+                    }
                   >
-                    <Form.Item
-                      name="quantity"
-                      label={
-                        <span>
-                          {formatMessage({ id: 'core.Quantity', defaultMessage: 'Quantity' })}
-                        </span>
-                      }
-                    >
-                      <InputNumber min={1} max={10000} />
-                    </Form.Item>
-                    <Form.Item
-		      style={{display: 'none'}}
-                      name="registry_num"
-                      label={
-                        <span>
-                          {formatMessage({ id: 'core.RegistryNumber', defaultMessage: 'Registry Number' })}
-                        </span>
-                      }
-                    >
-                      <Input style={{ width: 100, textAlign: 'center' }} />
-                    </Form.Item>
-                    <Form.Item shouldUpdate>
-                      {() => (
-                        <Button type="primary" htmlType="submit">
-                          {formatMessage({ id: 'core.AddFee', defaultMessage: 'Add fee' })}
-                        </Button>
-                      )}
-                    </Form.Item>
-                    <Form.Item>
-                      <Button type="primary" onClick={handleReset}>
-                        {formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+                    <Input style={{ width: 100, textAlign: 'center' }} />
+                  </Form.Item>
+                  <Form.Item shouldUpdate>
+                    {() => (
+                      <Button type="primary" htmlType="submit">
+                        {formatMessage({ id: 'core.AddFee', defaultMessage: 'Add fee' })}
                       </Button>
-                    </Form.Item>
-                  </Form>
-                </Fragment>
-              }
-            />
-          </Card>
-        ) : null}
+                    )}
+                  </Form.Item>
+                  <Form.Item>
+                    <Button type="primary" onClick={handleReset}>
+                      {formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+                    </Button>
+                  </Form.Item>
+                </Form>
+              </Fragment>
+            }
+          />
+        </Card>
+      ) : null}
 
-      {(rates && !selectedService) ? (
+      {rates && !selectedService ? (
         <Collapse accordion>
           <Panel
             header={`1. ${formatMessage({
