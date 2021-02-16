@@ -303,6 +303,33 @@ const ServicesProvided = (props) => {
     },
   ];
 
+  const btn_rebuild_doc_clicked = (value) => {
+    console.log('Daily fee doc id rebuild: ', value);
+    zbrtsDailyFeeDoc({
+      account_id: child_account?.data?.id,
+      doc_id: value,
+      method: 'PUT',
+      data: {}
+    })
+      .then((resp) => {
+        SetSalesState();
+      })
+      .catch(() => console.log('Oops zbrtDailyFeeToDv errors!'));
+  };
+
+  const btn_remove_all_services_clicked = (value) => {
+    console.log('Daily fee doc id remove_all_services: ', value);
+    zbrtsDailyFeeDoc({
+      account_id: child_account?.data?.id,
+      doc_id: value,
+      method: 'DELETE',
+    })
+      .then((resp) => {
+        SetSalesState();
+      })
+      .catch(() => console.log('Oops zbrtDailyFeeToDv errors!'));
+  };
+
   const btn_dv_clicked = (value) => {
     console.log('Daily fee doc id: ', value);
     zbrtDailyFeeToDv({
@@ -346,39 +373,61 @@ const ServicesProvided = (props) => {
               />
             ) : (
               <Fragment>
-                <Button
-                  danger
-                  type="link"
-                  size="small"
-                  icon={<PlusCircleOutlined style={{ color: settings.primaryColor }} />}
-                  onClick={() => {
-                    setDailyFeeDocId(record?.id);
-                    setIsRatesDrawerEditDailyServices(true);
-                    console.log('Reason clicked: ', record?.id);
-                  }}
-                />
-                <Button
-                  danger
-                  type="link"
-                  size="small"
-                  icon={<ReloadOutlined style={{ color: settings.primaryColor }} />}
-                  onClick={() => {
-                    setDailyFeeDocId(record?.id);
-                    setIsRatesDrawerEditDailyServices(true);
-                    console.log('Reason clicked: ', record?.id);
-                  }}
-                />
-                <Button
-                  danger
-                  type="link"
-                  size="small"
-                  icon={<ClearOutlined style={{ color: settings.primaryColor }} />}
-                  onClick={() => {
-                    setDailyFeeDocId(record?.id);
-                    setIsRatesDrawerEditDailyServices(true);
-                    console.log('Reason clicked: ', record?.id);
-                  }}
-                />
+                <Tooltip
+                  placement="bottom"
+                  title={formatMessage({
+                    id: 'core.add_service_btn',
+                    defaultMessage: 'add service',
+                  })}
+                  arrowPointAtCenter
+                  color={settings.primaryColor}
+                >
+                  <Button
+                    danger
+                    type="link"
+                    size="small"
+                    icon={<PlusCircleOutlined style={{ color: settings.primaryColor }} />}
+                    onClick={() => {
+                      setDailyFeeDocId(record?.id);
+                      setIsRatesDrawerEditDailyServices(true);
+                      console.log('Add service clicked: ', record?.id);
+                    }}
+                  />
+                </Tooltip>
+                <Tooltip
+                  placement="bottom"
+                  title={formatMessage({ id: 'core.rebuild_doc_btn', defaultMessage: 'rebuild document' })}
+                  arrowPointAtCenter
+                  color={settings.primaryColor}
+                >
+                  <Button
+                    danger
+                    type="link"
+                    size="small"
+                    icon={<ReloadOutlined style={{ color: settings.primaryColor }} />}
+                    onClick={() => {
+                      btn_rebuild_doc_clicked(record?.id);
+                      console.log('Rebuild document clicked: ', record?.id);
+                    }}
+                  />
+                </Tooltip>
+                <Tooltip
+                  placement="bottom"
+                  title={formatMessage({ id: 'core.remove_all_btn', defaultMessage: 'remove all services' })}
+                  arrowPointAtCenter
+                  color={settings.primaryColor}
+                >
+                  <Button
+                    danger
+                    type="link"
+                    size="small"
+                    icon={<ClearOutlined style={{ color: settings.primaryColor }} />}
+                    onClick={() => {
+                      btn_remove_all_services_clicked(record?.id);
+                      console.log('Remove all services clicked: ', record?.id);
+                    }}
+                  />
+                </Tooltip>
               </Fragment>
             )}
           </Fragment>

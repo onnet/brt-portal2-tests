@@ -115,7 +115,7 @@ export function zbrtsDailyFee(params: FormDataTyp): Promise<any> {
 }
 
 export function zbrtsDailyFeeDoc(params) {
-  if (params.method == 'POST') {
+  if (params.method == 'PUT' || params.method == 'POST' || params.method == 'DELETE') {
     const url = `${accountsUrl(params)}/zbrts/daily_fee/${params.doc_id}`;
     return kzRequest(url, params);
   } else {
