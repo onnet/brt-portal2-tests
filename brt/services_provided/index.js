@@ -305,6 +305,7 @@ const ServicesProvided = (props) => {
 
   const btn_rebuild_doc_clicked = (value) => {
     console.log('Daily fee doc id rebuild: ', value);
+    setExpDataSourceLoading(true);
     zbrtsDailyFeeDoc({
       account_id: child_account?.data?.id,
       doc_id: value,
@@ -319,6 +320,7 @@ const ServicesProvided = (props) => {
 
   const btn_remove_all_services_clicked = (value) => {
     console.log('Daily fee doc id remove_all_services: ', value);
+    setExpDataSourceLoading(true);
     zbrtsDailyFeeDoc({
       account_id: child_account?.data?.id,
       doc_id: value,
@@ -394,6 +396,18 @@ const ServicesProvided = (props) => {
                     }}
                   />
                 </Tooltip>
+            <Popconfirm
+              title={`${formatMessage({
+                id: 'core.Rebuild_document',
+                defaultMessage: 'Rebuild document',
+              })}?`}
+              okText={formatMessage({ id: 'core.Rebuild_btn', defaultMessage: 'Rebuild' })}
+              cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+              onConfirm={() => {
+                      console.log('Rebuild document clicked: ', record?.id);
+                      btn_rebuild_doc_clicked(record?.id);
+              }}
+            >
                 <Tooltip
                   placement="bottom"
                   title={formatMessage({ id: 'core.rebuild_doc_btn', defaultMessage: 'rebuild document' })}
@@ -405,12 +419,22 @@ const ServicesProvided = (props) => {
                     type="link"
                     size="small"
                     icon={<ReloadOutlined style={{ color: settings.primaryColor }} />}
-                    onClick={() => {
-                      btn_rebuild_doc_clicked(record?.id);
-                      console.log('Rebuild document clicked: ', record?.id);
-                    }}
+             //       onClick={() => { }}
                   />
                 </Tooltip>
+            </Popconfirm>
+            <Popconfirm
+              title={`${formatMessage({
+                id: 'core.Remove_all_services',
+                defaultMessage: 'Remove all services',
+              })}?`}
+              okText={formatMessage({ id: 'core.Remove_btn', defaultMessage: 'Remove' })}
+              cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+              onConfirm={() => {
+                      console.log('Remove all services clicked: ', record?.id);
+                      btn_remove_all_services_clicked(record?.id);
+              }}
+            >
                 <Tooltip
                   placement="bottom"
                   title={formatMessage({ id: 'core.remove_all_btn', defaultMessage: 'remove all services' })}
@@ -422,12 +446,10 @@ const ServicesProvided = (props) => {
                     type="link"
                     size="small"
                     icon={<ClearOutlined style={{ color: settings.primaryColor }} />}
-                    onClick={() => {
-                      btn_remove_all_services_clicked(record?.id);
-                      console.log('Remove all services clicked: ', record?.id);
-                    }}
+             //       onClick={() => { }}
                   />
                 </Tooltip>
+            </Popconfirm>
               </Fragment>
             )}
           </Fragment>
