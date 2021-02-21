@@ -432,6 +432,8 @@ export default {
   'reseller_portal.Local_calls': 'Local calls',
   'reseller_portal.Long_distance_calls': 'Long distance calls',
   'reseller_portal.accounts_devices': 'Devices',
+  'core.Portal': 'Portal',
+  'core.TOS': 'TOS',
   'menu.TOS': 'TOS',
   'menu.accounting': 'Accounting',
   'menu.accounting.documents': 'Documents',

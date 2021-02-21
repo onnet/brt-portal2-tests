@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useIntl, connect } from 'umi';
 import { findPhoneNumbersInText } from 'libphonenumber-js';
 import { Table, Card, Tag } from 'antd';
+import { CheckOutlined, CloseOutlined } from '@ant-design/icons';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import { zbrtContacts } from '@/pages/brt-portal/services/zbrt';
 import styles from './style.less';
@@ -79,6 +80,24 @@ const AccountContacts = (props) => {
             <a href={`mailto:${email}`}>{email}</a>
           </Tag>
         )),
+    },
+    {
+      title: formatMessage({ id: 'core.Portal', defaultMessage: 'Portal' }),
+      key: 'brt_www',
+      align: 'center',
+      render: (text, record) => (record.contact.brt_www == 'true') ?
+	    <CheckOutlined style={{ color: settings.primaryColor }} />
+	    :
+	    <CloseOutlined style={{ color: settings.primaryColor }} />,
+    },
+    {
+      title: formatMessage({ id: 'core.TOS', defaultMessage: 'TOS' }),
+      key: 'tos_www',
+      align: 'center',
+      render: (text, record) => (record.contact.tos_www == 'true') ?
+	    <CheckOutlined style={{ color: settings.primaryColor }} />
+	    :
+	    <CloseOutlined style={{ color: settings.primaryColor }} />,
     },
   ];
 
