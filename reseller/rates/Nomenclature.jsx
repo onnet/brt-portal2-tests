@@ -103,6 +103,13 @@ const Nomenclature = (props) => {
       align: 'center',
       width: '8em',
     },
+    {
+      title: formatMessage({ id: 'core.Rate', defaultMessage: 'Rate' }),
+      dataIndex: 'nomenclature_rate',
+      key: 'nomenclature_rate',
+      align: 'center',
+      width: '8em',
+    },
   ];
 
   return (
