@@ -1,9 +1,11 @@
 import React, { useEffect, useState, Fragment } from 'react';
+import Moment from 'react-moment';
 import * as _ from 'lodash';
 import { useIntl, connect, getDvaApp } from 'umi';
 import { InfoCircleOutlined } from '@ant-design/icons';
 import { Card, Button, Table, Switch } from 'antd';
 import { useMediaQuery } from 'react-responsive';
+import { gregorianToDate } from 'onnet-portal/core/utils/subroutine';
 import info_details_fun from 'onnet-portal/core/components/info_details';
 import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
 import styles from 'onnet-portal/core/style.less';
@@ -78,6 +80,23 @@ const ResellerChildrenTable = (props) => {
           {text}
         </Button>
       ),
+    },
+    {
+      title: formatMessage({ id: 'reseller_portal.contract', defaultMessage: 'Contract' }),
+      dataIndex: 'contract',
+      key: 'contract',
+      align: 'left',
+      render: (text, record) => <>{record.contract_name}</>,
+    },
+    {
+      title: formatMessage({ id: 'core.date', defaultMessage: 'Date' }),
+      dataIndex: 'date',
+      key: 'date',
+      align: 'center',
+      sorter: (a, b) => a.contract_ts - b.contract_ts,
+      defaultSortOrder: 'descend',
+      render: (text, record) =>
+	<Moment format="DD-MM-YYYY">{gregorianToDate(record.contract_ts)}</Moment>,
     },
     {
       title: formatMessage({ id: 'reseller_portal.realm', defaultMessage: 'Realm' }),

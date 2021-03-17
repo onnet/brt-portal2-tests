@@ -306,6 +306,7 @@ export default {
   'menu.reseller_portal': 'Reseller Portal',
   'menu.reseller_portal.accounts': 'Reseller Accounts',
   'menu.reseller_portal.rates': 'Rates',
+  'reseller_portal.contract': 'Contract',
   'menu.cards-list': 'Cards List',
   'menu.reseller_portal.monitor.amqp_messages': 'AMQP messages',
   'menu.isugdp': 'IS UGDP',
