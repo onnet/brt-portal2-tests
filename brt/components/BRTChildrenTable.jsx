@@ -1,6 +1,7 @@
 import React, { useEffect, useState, Fragment } from 'react';
 import Moment from 'react-moment';
 import * as _ from 'lodash';
+import numeral from 'numeral';
 import { useIntl, connect, getDvaApp } from 'umi';
 import { InfoCircleOutlined } from '@ant-design/icons';
 import { Card, Button, Table, Switch } from 'antd';
@@ -94,9 +95,38 @@ const ResellerChildrenTable = (props) => {
       key: 'date',
       align: 'center',
       sorter: (a, b) => a.contract_ts - b.contract_ts,
-      defaultSortOrder: 'descend',
       render: (text, record) =>
 	<Moment format="DD-MM-YYYY">{gregorianToDate(record.contract_ts)}</Moment>,
+    },
+    {
+      title: <>
+	      {formatMessage({ id: 'reseller_portal.sale', defaultMessage: 'Sale' })}
+	     </>,
+      dataIndex: 'sale',
+      key: 'sale',
+      align: 'left',
+      sorter: (a, b) => {
+          if(a.latest_fees_ts && b.latest_fees_ts) {
+              return a.latest_fees_ts - b.latest_fees_ts;
+          } else if(a.latest_fees_ts) {
+              return 1;
+          } else if(b.latest_fees_ts) {
+              return -1;
+          } 
+          return 0;
+      },
+      defaultSortOrder: 'descend',
+      render: (text, record) =>
+	    <>{record.latest_fees_ts ? 
+                <Moment format="DD-MM-YYYY">
+		    {gregorianToDate(record.latest_fees_ts)}
+		</Moment>
+	        : null
+	      }
+	      {' '}
+	    ({numeral(record.latest_fees_summ_money).format('0,0.00').replace(/,/g, ' ')}
+             {formatMessage({ id: 'reseller_portal.rub_short', defaultMessage: 'rub' })})
+	    </>,
     },
     {
       title: formatMessage({ id: 'reseller_portal.realm', defaultMessage: 'Realm' }),

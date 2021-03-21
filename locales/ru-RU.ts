@@ -361,6 +361,8 @@ export default {
   'reseller_portal.Long_distance_calls': 'Мoбильные и мг/мн вызовы',
   'reseller_portal.accounts_devices': 'Устройства',
   'reseller_portal.contract': 'Договор',
+  'reseller_portal.sale': 'Реализация',
+  'reseller_portal.date': 'дата',
   'core.Portal': 'Портал',
   'core.date': 'Дата',
   'core.TOS': 'ТОС',
