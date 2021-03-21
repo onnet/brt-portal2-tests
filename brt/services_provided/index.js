@@ -67,7 +67,7 @@ const ServicesProvided = (props) => {
     }
   }, [kz_account, brt_child_account, child_account, createdTo, createdFrom]);
 
-  if (!child_account?.data?.id) history.push('/int/brt/general_info');
+//  if (!child_account?.data?.id) history.push('/int/brt/general_info');
 
   function SetSalesState() {
     setDataSourceLoading(true);

@@ -2,7 +2,7 @@ import React, { useEffect, useState, Fragment } from 'react';
 import Moment from 'react-moment';
 import * as _ from 'lodash';
 import numeral from 'numeral';
-import { useIntl, connect, getDvaApp } from 'umi';
+import { useIntl, connect, getDvaApp, history } from 'umi';
 import { InfoCircleOutlined } from '@ant-design/icons';
 import { Card, Button, Table, Switch } from 'antd';
 import { useMediaQuery } from 'react-responsive';
@@ -71,6 +71,7 @@ const ResellerChildrenTable = (props) => {
               type: 'brt_child_account/refresh',
               payload: { account_id: record.id },
             });
+            history.push('/int/brt/general_info');
             window.scrollTo({
               top: 0,
               left: 0,
@@ -117,7 +118,27 @@ const ResellerChildrenTable = (props) => {
       },
       defaultSortOrder: 'descend',
       render: (text, record) =>
-	    <>{record.latest_fees_ts ? 
+        <Button
+          size="small"
+          type="link"
+          onClick={() => {
+            getDvaApp()._store.dispatch({
+              type: 'child_account/refresh',
+              payload: { account_id: record.id },
+            });
+            getDvaApp()._store.dispatch({
+              type: 'brt_child_account/refresh',
+              payload: { account_id: record.id },
+            });
+            history.push('/int/brt/services_provided');
+            window.scrollTo({
+              top: 0,
+              left: 0,
+              behavior: 'smooth',
+            });
+          }}
+        >
+	    {record.latest_fees_ts ? 
                 <Moment format="DD-MM-YYYY">
 		    {gregorianToDate(record.latest_fees_ts)}
 		</Moment>
@@ -126,7 +147,7 @@ const ResellerChildrenTable = (props) => {
 	      {' '}
 	    ({numeral(record.latest_fees_summ_money).format('0,0.00').replace(/,/g, ' ')}
              {formatMessage({ id: 'reseller_portal.rub_short', defaultMessage: 'rub' })})
-	    </>,
+        </Button>,
     },
     {
       title: formatMessage({ id: 'reseller_portal.realm', defaultMessage: 'Realm' }),
