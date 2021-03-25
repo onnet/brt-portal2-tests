@@ -96,8 +96,15 @@ const ResellerChildrenTable = (props) => {
       key: 'date',
       align: 'center',
       sorter: (a, b) => a.contract_ts - b.contract_ts,
-      render: (text, record) =>
-	<Moment format="DD-MM-YYYY">{gregorianToDate(record.contract_ts)}</Moment>,
+      render: (text, record) => {
+	  if (record.contract_ts) {
+              return <Moment format="DD-MM-YYYY">
+                         {gregorianToDate(record.contract_ts)}
+                     </Moment>;
+          } else {
+              return null;
+          }
+      },
     },
     {
       title: <>
