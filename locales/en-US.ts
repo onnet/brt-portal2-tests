@@ -356,6 +356,7 @@ export default {
   'core.sent_btn': 'sent',
   'core.send_btn': 'send',
   'core.Send_btn': 'Send',
+  'core.add_edit_service_btn': 'add/edit service',
   'core.add_service_btn': 'add service',
   'core.remove_all_btn': 'remove all services',
   'core.Remove_all_services': 'Remove all services',

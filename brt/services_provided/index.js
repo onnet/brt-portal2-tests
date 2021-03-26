@@ -599,10 +599,20 @@ const ServicesProvided = (props) => {
                         defaultMessage: 'Daily services',
                       })
                     : null}
+                <Tooltip
+                  placement="bottom"
+                  title={formatMessage({
+                    id: 'core.add_edit_service_btn',
+                    defaultMessage: 'add service',
+                  })}
+                  arrowPointAtCenter
+                  color={settings.primaryColor}
+                >
                   <EditOutlined
-                    style={{ marginLeft: '1em', display: 'inline-flex', cursor: 'pointer' }}
+                    style={{ marginLeft: '1em', display: 'inline-flex', cursor: 'pointer', color: settings.primaryColor }}
                     onClick={() => setIsOneTimeSvcDrawerVisible(true)}
                   />
+                </Tooltip>
                   {!isSmallDevice ? (
                     <RangePicker
                       format="DD.MM.YYYY"
