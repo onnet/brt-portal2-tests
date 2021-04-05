@@ -1,12 +1,13 @@
 import React, { useEffect, useState, Fragment } from 'react';
 import Moment from 'react-moment';
+import moment from 'moment';
 import * as _ from 'lodash';
 import numeral from 'numeral';
 import { useIntl, connect, getDvaApp, history } from 'umi';
 import { InfoCircleOutlined } from '@ant-design/icons';
 import { Card, Button, Table, Switch } from 'antd';
 import { useMediaQuery } from 'react-responsive';
-import { gregorianToDate } from 'onnet-portal/core/utils/subroutine';
+import { gregorianToDate, dateToGregorian } from 'onnet-portal/core/utils/subroutine';
 import info_details_fun from 'onnet-portal/core/components/info_details';
 import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
 import styles from 'onnet-portal/core/style.less';
@@ -58,6 +59,8 @@ const ResellerChildrenTable = (props) => {
       title: formatMessage({ id: 'reseller_portal.account_name', defaultMessage: 'Account name' }),
       dataIndex: 'name',
       key: 'name',
+      width: '25%',
+      ellipsis: true,
       render: (text, record) => (
         <Button
           size="small"
@@ -95,7 +98,16 @@ const ResellerChildrenTable = (props) => {
       dataIndex: 'date',
       key: 'date',
       align: 'center',
-      sorter: (a, b) => a.contract_ts - b.contract_ts,
+      sorter: (a, b) => {
+          if(a.contract_ts && b.contract_ts) {
+              return a.contract_ts - b.contract_ts;
+          } else if(a.contract_ts) {
+              return 1;
+          } else if(b.contract_ts) {
+              return -1;
+          } 
+          return 0;
+      },
       render: (text, record) => {
 	  if (record.contract_ts) {
               return <Moment format="DD-MM-YYYY">
@@ -104,6 +116,25 @@ const ResellerChildrenTable = (props) => {
           } else {
               return null;
           }
+      },
+      filters: [
+      {
+        text: '2020',
+        value: '2020',
+      },
+      {
+        text: '2021',
+        value: '2021',
+      }],
+      onFilter: (value, record) => {
+	      let yearBegin = dateToGregorian(new Date(value + '-01-01'));
+	      let yearEnd = dateToGregorian(new Date(value + '-12-31'));
+	      let result = (record.contract_ts > yearBegin && record.contract_ts < yearEnd);
+	      console.log("onFilter yearBegin: ", yearBegin);
+	      console.log("onFilter yearEnd: ", yearEnd);
+	      console.log("onFilter record.contract_ts: ", record.contract_ts);
+	      console.log("onFilter result: ", result);
+	      return result;
       },
     },
     {
@@ -165,6 +196,7 @@ const ResellerChildrenTable = (props) => {
     {
       //      title: 'Details',
       dataIndex: 'id',
+      width: '3%',
       key: 'id',
       align: 'center',
       render: (text, record) => (
