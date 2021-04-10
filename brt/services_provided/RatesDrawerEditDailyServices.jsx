@@ -63,7 +63,7 @@ const RatesDrawerEditDailyServices = (props) => {
             setRates(resp.data);
             setCraneOperations(branchEndObjects(resp.data?.crane_operations, []).slice());
             setCustomsStorageServices(
-              branchEndObjects(resp.data?.customs_storage_services, []).slice(),
+              branchEndObjects(resp.data?.svh_services, []).slice(),
             );
             setTransportationServices(
               branchEndObjects(resp.data?.transportation_services, []).slice(),
@@ -318,7 +318,7 @@ const RatesDrawerEditDailyServices = (props) => {
             })}`}
             key="4"
           >
-            <Card hoverable className={styles.card} {...cardProps} key="customsstorageservices">
+            <Card hoverable className={styles.card} {...cardProps} key="svh_services">
               <Card.Meta
                 description={
                   <Table

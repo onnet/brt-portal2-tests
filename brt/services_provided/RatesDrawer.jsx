@@ -50,7 +50,7 @@ const RatesDrawer = (props) => {
             setRates(resp.data);
             setCraneOperations(branchEndObjects(resp.data?.crane_operations, []).slice());
             setCustomsStorageServices(
-              branchEndObjects(resp.data?.customs_storage_services, []).slice(),
+              branchEndObjects(resp.data?.svh_services, []).slice(),
             );
             setTransportationServices(
               branchEndObjects(resp.data?.transportation_services, []).slice(),
