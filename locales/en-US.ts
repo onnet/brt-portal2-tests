@@ -78,6 +78,8 @@ export default {
   'core.CustomsStorageServices': 'Customs storage services',
   'core.TransportationServices': 'Transportation services',
   'core.OtherServices': 'Other services',
+  'core.WaggonTerminalParkingServices': 'Waggon terminal parking services',
+  'core.ContrailersServices': 'Contrailers',
   'core.SelectService': 'Select service',
   'core.AddFee': 'Add fee',
   'core.Cancel': 'Cancel',

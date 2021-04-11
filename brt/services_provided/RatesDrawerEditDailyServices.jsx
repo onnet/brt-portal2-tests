@@ -26,6 +26,9 @@ const RatesDrawerEditDailyServices = (props) => {
   const [customsStorageServices, setCustomsStorageServices] = useState([]);
   const [transportationServices, setTransportationServices] = useState([]);
   const [otherServices, setOtherServices] = useState([]);
+  const [waggonTerminalParkingServices, setWaggonTerminalParkingServices] = useState([]);
+  const [contrailersServices, setContrailersServices] = useState([]);
+
   const [selectedService, setSelectedService] = useState(false);
 
   const {
@@ -69,6 +72,8 @@ const RatesDrawerEditDailyServices = (props) => {
               branchEndObjects(resp.data?.transportation_services, []).slice(),
             );
             setOtherServices(branchEndObjects(resp.data?.other_services, []).slice());
+            setWaggonTerminalParkingServices(branchEndObjects(resp.data?.waggon_terminal_parking, []).slice());
+            setContrailersServices(branchEndObjects(resp.data?.contrailers, []).slice());
           })
           .catch(() => console.log('Oops errors!'));
       }
@@ -384,6 +389,66 @@ const RatesDrawerEditDailyServices = (props) => {
                   <Table
                     rowKey={(record) => record.nomenclature_key}
                     dataSource={otherServices}
+                    columns={columns}
+                    pagination={false}
+                    showHeader
+                    size="small"
+                    onRow={(record, rowIndex) => {
+                      return {
+                        onClick: (event) => {
+                          onServiceSelect(record);
+                        },
+                      };
+                    }}
+                    rowClassName={() => styles.cursorpointer}
+                  />
+                }
+              />
+            </Card>
+          </Panel>
+          <Panel
+            header={`7. ${formatMessage({
+              id: 'core.WaggonTerminalParkingServices',
+              defaultMessage: 'Waggon Terminal Parkin gServices',
+            })}`}
+            key="7"
+          >
+            <Card hoverable className={styles.card} {...cardProps} key="waggon_terminal_parking">
+              <Card.Meta
+                description={
+                  <Table
+                    rowKey={(record) => record.nomenclature_key}
+                    dataSource={waggonTerminalParkingServices}
+                    columns={columns}
+                    pagination={false}
+                    showHeader
+                    size="small"
+                    onRow={(record, rowIndex) => {
+                      return {
+                        onClick: (event) => {
+                          onServiceSelect(record);
+                        },
+                      };
+                    }}
+                    rowClassName={() => styles.cursorpointer}
+                  />
+                }
+              />
+            </Card>
+          </Panel>
+          <Panel
+            header={`8. ${formatMessage({
+              id: 'core.ContrailersServices',
+              defaultMessage: 'Contrailers',
+            })}`}
+            key="8"
+          >
+            <Card hoverable className={styles.card} {...cardProps} key="contrailers">
+              <Card.Meta
+                description={
+                  <Table
+                    rowKey={(record) => record.nomenclature_key}
+                    dataSource={contrailersServices}
                     columns={columns}
                     pagination={false}
                     showHeader
