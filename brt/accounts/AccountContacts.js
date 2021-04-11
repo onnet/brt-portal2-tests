@@ -85,19 +85,23 @@ const AccountContacts = (props) => {
       title: formatMessage({ id: 'core.Portal', defaultMessage: 'Portal' }),
       key: 'brt_www',
       align: 'center',
-      render: (text, record) => (record.contact.brt_www == 'true') ?
-	    <CheckOutlined style={{ color: settings.primaryColor }} />
-	    :
-	    <CloseOutlined style={{ color: settings.primaryColor }} />,
+      render: (text, record) =>
+        record.contact.brt_www == 'true' ? (
+          <CheckOutlined style={{ color: settings.primaryColor }} />
+        ) : (
+          <CloseOutlined style={{ color: settings.primaryColor }} />
+        ),
     },
     {
       title: formatMessage({ id: 'core.TOS', defaultMessage: 'TOS' }),
       key: 'tos_www',
       align: 'center',
-      render: (text, record) => (record.contact.tos_www == 'true') ?
-	    <CheckOutlined style={{ color: settings.primaryColor }} />
-	    :
-	    <CloseOutlined style={{ color: settings.primaryColor }} />,
+      render: (text, record) =>
+        record.contact.tos_www == 'true' ? (
+          <CheckOutlined style={{ color: settings.primaryColor }} />
+        ) : (
+          <CloseOutlined style={{ color: settings.primaryColor }} />
+        ),
     },
   ];
 

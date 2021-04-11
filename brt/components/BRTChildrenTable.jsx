@@ -99,63 +99,60 @@ const ResellerChildrenTable = (props) => {
       key: 'date',
       align: 'center',
       sorter: (a, b) => {
-          if(a.contract_ts && b.contract_ts) {
-              return a.contract_ts - b.contract_ts;
-          } else if(a.contract_ts) {
-              return 1;
-          } else if(b.contract_ts) {
-              return -1;
-          } 
-          return 0;
+        if (a.contract_ts && b.contract_ts) {
+          return a.contract_ts - b.contract_ts;
+        } else if (a.contract_ts) {
+          return 1;
+        } else if (b.contract_ts) {
+          return -1;
+        }
+        return 0;
       },
       render: (text, record) => {
-	  if (record.contract_ts) {
-              return <Moment format="DD-MM-YYYY">
-                         {gregorianToDate(record.contract_ts)}
-                     </Moment>;
-          } else {
-              return null;
-          }
+        if (record.contract_ts) {
+          return <Moment format="DD-MM-YYYY">{gregorianToDate(record.contract_ts)}</Moment>;
+        } else {
+          return null;
+        }
       },
       filters: [
-      {
-        text: '2020',
-        value: '2020',
-      },
-      {
-        text: '2021',
-        value: '2021',
-      }],
+        {
+          text: '2020',
+          value: '2020',
+        },
+        {
+          text: '2021',
+          value: '2021',
+        },
+      ],
       onFilter: (value, record) => {
-	      let yearBegin = dateToGregorian(new Date(value + '-01-01'));
-	      let yearEnd = dateToGregorian(new Date(value + '-12-31'));
-	      let result = (record.contract_ts > yearBegin && record.contract_ts < yearEnd);
-	      console.log("onFilter yearBegin: ", yearBegin);
-	      console.log("onFilter yearEnd: ", yearEnd);
-	      console.log("onFilter record.contract_ts: ", record.contract_ts);
-	      console.log("onFilter result: ", result);
-	      return result;
+        let yearBegin = dateToGregorian(new Date(value + '-01-01'));
+        let yearEnd = dateToGregorian(new Date(value + '-12-31'));
+        let result = record.contract_ts > yearBegin && record.contract_ts < yearEnd;
+        console.log('onFilter yearBegin: ', yearBegin);
+        console.log('onFilter yearEnd: ', yearEnd);
+        console.log('onFilter record.contract_ts: ', record.contract_ts);
+        console.log('onFilter result: ', result);
+        return result;
       },
     },
     {
-      title: <>
-	      {formatMessage({ id: 'reseller_portal.sale', defaultMessage: 'Sale' })}
-	     </>,
+      title: <>{formatMessage({ id: 'reseller_portal.sale', defaultMessage: 'Sale' })}</>,
       dataIndex: 'sale',
       key: 'sale',
       align: 'left',
       sorter: (a, b) => {
-          if(a.latest_fees_ts && b.latest_fees_ts) {
-              return a.latest_fees_ts - b.latest_fees_ts;
-          } else if(a.latest_fees_ts) {
-              return 1;
-          } else if(b.latest_fees_ts) {
-              return -1;
-          } 
-          return 0;
+        if (a.latest_fees_ts && b.latest_fees_ts) {
+          return a.latest_fees_ts - b.latest_fees_ts;
+        } else if (a.latest_fees_ts) {
+          return 1;
+        } else if (b.latest_fees_ts) {
+          return -1;
+        }
+        return 0;
       },
       defaultSortOrder: 'descend',
-      render: (text, record) =>
+      render: (text, record) => (
         <Button
           size="small"
           type="link"
@@ -176,16 +173,13 @@ const ResellerChildrenTable = (props) => {
             });
           }}
         >
-	    {record.latest_fees_ts ? 
-                <Moment format="DD-MM-YYYY">
-		    {gregorianToDate(record.latest_fees_ts)}
-		</Moment>
-	        : null
-	      }
-	      {' '}
-	    ({numeral(record.latest_fees_summ_money).format('0,0.00').replace(/,/g, ' ')}
-             {formatMessage({ id: 'reseller_portal.rub_short', defaultMessage: 'rub' })})
-        </Button>,
+          {record.latest_fees_ts ? (
+            <Moment format="DD-MM-YYYY">{gregorianToDate(record.latest_fees_ts)}</Moment>
+          ) : null}{' '}
+          ({numeral(record.latest_fees_summ_money).format('0,0.00').replace(/,/g, ' ')}
+          {formatMessage({ id: 'reseller_portal.rub_short', defaultMessage: 'rub' })})
+        </Button>
+      ),
     },
     {
       title: formatMessage({ id: 'reseller_portal.realm', defaultMessage: 'Realm' }),

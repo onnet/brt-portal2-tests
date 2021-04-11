@@ -71,7 +71,8 @@ export default {
   'core.CustomsStorageServices': 'Услуги склада временного хранения (СВХ)',
   'core.TransportationServices': 'Транспортные услуги',
   'core.OtherServices': 'Прочие услуги',
-  'core.WaggonTerminalParkingServices': 'Размещение вагонов/фитинговых платформ на путях станции терминала',
+  'core.WaggonTerminalParkingServices':
+    'Размещение вагонов/фитинговых платформ на путях станции терминала',
   'core.ContrailersServices': 'Контрейлеры',
   'core.SelectService': 'Выберите услугу',
   'core.AddFee': 'Назначить услугу',

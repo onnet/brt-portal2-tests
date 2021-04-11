@@ -67,7 +67,7 @@ const ServicesProvided = (props) => {
     }
   }, [kz_account, brt_child_account, child_account, createdTo, createdFrom]);
 
-//  if (!child_account?.data?.id) history.push('/int/brt/general_info');
+  //  if (!child_account?.data?.id) history.push('/int/brt/general_info');
 
   function SetSalesState() {
     setDataSourceLoading(true);
@@ -310,7 +310,7 @@ const ServicesProvided = (props) => {
       account_id: child_account?.data?.id,
       doc_id: value,
       method: 'PUT',
-      data: {}
+      data: {},
     })
       .then((resp) => {
         SetSalesState();
@@ -396,60 +396,66 @@ const ServicesProvided = (props) => {
                     }}
                   />
                 </Tooltip>
-            <Popconfirm
-              title={`${formatMessage({
-                id: 'core.Rebuild_document',
-                defaultMessage: 'Rebuild document',
-              })}?`}
-              okText={formatMessage({ id: 'core.Rebuild_btn', defaultMessage: 'Rebuild' })}
-              cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
-              onConfirm={() => {
-                      console.log('Rebuild document clicked: ', record?.id);
-                      btn_rebuild_doc_clicked(record?.id);
-              }}
-            >
-                <Tooltip
-                  placement="bottom"
-                  title={formatMessage({ id: 'core.rebuild_doc_btn', defaultMessage: 'rebuild document' })}
-                  arrowPointAtCenter
-                  color={settings.primaryColor}
+                <Popconfirm
+                  title={`${formatMessage({
+                    id: 'core.Rebuild_document',
+                    defaultMessage: 'Rebuild document',
+                  })}?`}
+                  okText={formatMessage({ id: 'core.Rebuild_btn', defaultMessage: 'Rebuild' })}
+                  cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+                  onConfirm={() => {
+                    console.log('Rebuild document clicked: ', record?.id);
+                    btn_rebuild_doc_clicked(record?.id);
+                  }}
                 >
-                  <Button
-                    danger
-                    type="link"
-                    size="small"
-                    icon={<ReloadOutlined style={{ color: settings.primaryColor }} />}
-             //       onClick={() => { }}
-                  />
-                </Tooltip>
-            </Popconfirm>
-            <Popconfirm
-              title={`${formatMessage({
-                id: 'core.Remove_all_services',
-                defaultMessage: 'Remove all services',
-              })}?`}
-              okText={formatMessage({ id: 'core.Remove_btn', defaultMessage: 'Remove' })}
-              cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
-              onConfirm={() => {
-                      console.log('Remove all services clicked: ', record?.id);
-                      btn_remove_all_services_clicked(record?.id);
-              }}
-            >
-                <Tooltip
-                  placement="bottom"
-                  title={formatMessage({ id: 'core.remove_all_btn', defaultMessage: 'remove all services' })}
-                  arrowPointAtCenter
-                  color={settings.primaryColor}
+                  <Tooltip
+                    placement="bottom"
+                    title={formatMessage({
+                      id: 'core.rebuild_doc_btn',
+                      defaultMessage: 'rebuild document',
+                    })}
+                    arrowPointAtCenter
+                    color={settings.primaryColor}
+                  >
+                    <Button
+                      danger
+                      type="link"
+                      size="small"
+                      icon={<ReloadOutlined style={{ color: settings.primaryColor }} />}
+                      //       onClick={() => { }}
+                    />
+                  </Tooltip>
+                </Popconfirm>
+                <Popconfirm
+                  title={`${formatMessage({
+                    id: 'core.Remove_all_services',
+                    defaultMessage: 'Remove all services',
+                  })}?`}
+                  okText={formatMessage({ id: 'core.Remove_btn', defaultMessage: 'Remove' })}
+                  cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+                  onConfirm={() => {
+                    console.log('Remove all services clicked: ', record?.id);
+                    btn_remove_all_services_clicked(record?.id);
+                  }}
                 >
-                  <Button
-                    danger
-                    type="link"
-                    size="small"
-                    icon={<ClearOutlined style={{ color: settings.primaryColor }} />}
-             //       onClick={() => { }}
-                  />
-                </Tooltip>
-            </Popconfirm>
+                  <Tooltip
+                    placement="bottom"
+                    title={formatMessage({
+                      id: 'core.remove_all_btn',
+                      defaultMessage: 'remove all services',
+                    })}
+                    arrowPointAtCenter
+                    color={settings.primaryColor}
+                  >
+                    <Button
+                      danger
+                      type="link"
+                      size="small"
+                      icon={<ClearOutlined style={{ color: settings.primaryColor }} />}
+                      //       onClick={() => { }}
+                    />
+                  </Tooltip>
+                </Popconfirm>
               </Fragment>
             )}
           </Fragment>
@@ -599,20 +605,25 @@ const ServicesProvided = (props) => {
                         defaultMessage: 'Daily services',
                       })
                     : null}
-                <Tooltip
-                  placement="bottom"
-                  title={formatMessage({
-                    id: 'core.add_edit_service_btn',
-                    defaultMessage: 'add service',
-                  })}
-                  arrowPointAtCenter
-                  color={settings.primaryColor}
-                >
-                  <EditOutlined
-                    style={{ marginLeft: '1em', display: 'inline-flex', cursor: 'pointer', color: settings.primaryColor }}
-                    onClick={() => setIsOneTimeSvcDrawerVisible(true)}
-                  />
-                </Tooltip>
+                  <Tooltip
+                    placement="bottom"
+                    title={formatMessage({
+                      id: 'core.add_edit_service_btn',
+                      defaultMessage: 'add service',
+                    })}
+                    arrowPointAtCenter
+                    color={settings.primaryColor}
+                  >
+                    <EditOutlined
+                      style={{
+                        marginLeft: '1em',
+                        display: 'inline-flex',
+                        cursor: 'pointer',
+                        color: settings.primaryColor,
+                      }}
+                      onClick={() => setIsOneTimeSvcDrawerVisible(true)}
+                    />
+                  </Tooltip>
                   {!isSmallDevice ? (
                     <RangePicker
                       format="DD.MM.YYYY"

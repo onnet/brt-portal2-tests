@@ -51,14 +51,14 @@ const RatesDrawer = (props) => {
             console.log('zbrts resp: ', resp);
             setRates(resp.data);
             setCraneOperations(branchEndObjects(resp.data?.crane_operations, []).slice());
-            setCustomsStorageServices(
-              branchEndObjects(resp.data?.svh_services, []).slice(),
-            );
+            setCustomsStorageServices(branchEndObjects(resp.data?.svh_services, []).slice());
             setTransportationServices(
               branchEndObjects(resp.data?.transportation_services, []).slice(),
             );
             setOtherServices(branchEndObjects(resp.data?.other_services, []).slice());
-            setWaggonTerminalParkingServices(branchEndObjects(resp.data?.waggon_terminal_parking, []).slice());
+            setWaggonTerminalParkingServices(
+              branchEndObjects(resp.data?.waggon_terminal_parking, []).slice(),
+            );
             setContrailersServices(branchEndObjects(resp.data?.contrailers, []).slice());
           })
           .catch(() => console.log('Oops errors!'));
