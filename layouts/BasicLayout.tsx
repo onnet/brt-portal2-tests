@@ -71,7 +71,7 @@ const BasicLayout: React.FC = (props) => {
             },
           });
         }
-        //       if (!brt_user.data && !brt_user.error) {
+        //       if (!brt_user.tosweb?.data && !brt_user.tosweb?.error) {
         dispatch({
           type: 'brt_user/debouncedRefresh',
         });
@@ -126,8 +126,8 @@ const BasicLayout: React.FC = (props) => {
   const menuDataRender = (menuList) =>
     menuList.map((item) => {
       if (item.path.includes('tosweb.brterminal.ru')) {
-        if (brt_user?.data?.token !== undefined) {
-          item.path += brt_user?.data?.token;
+        if (brt_user?.tosweb?.data?.token !== undefined) {
+          item.path += brt_user?.tosweb?.data?.token;
         } else {
           item.name = null;
         }

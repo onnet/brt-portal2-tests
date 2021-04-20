@@ -15,7 +15,7 @@ import { cardProps } from 'onnet-portal/core/utils/props';
 import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
 
 const ResellerChildrenTable = (props) => {
-  const { settings, brt_children } = props;
+  const { settings, brt_children, authority } = props;
   const { formatMessage } = useIntl();
 
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
@@ -32,7 +32,7 @@ const ResellerChildrenTable = (props) => {
       setDataSource(brt_children.data);
       setDataSourceLoading(false);
     }
-  }, [brt_children]);
+  }, [brt_children, authority]);
 
   const onSearchChange = (value) => {
     console.log('Value: ', value);
@@ -54,7 +54,7 @@ const ResellerChildrenTable = (props) => {
     }
   };
 
-  const columns = [
+  const cols_base = [
     {
       title: formatMessage({ id: 'reseller_portal.account_name', defaultMessage: 'Account name' }),
       dataIndex: 'name',
@@ -181,12 +181,14 @@ const ResellerChildrenTable = (props) => {
         </Button>
       ),
     },
-    {
-      title: formatMessage({ id: 'reseller_portal.realm', defaultMessage: 'Realm' }),
-      dataIndex: 'accounting_code',
-      key: 'accounting_code',
-      align: 'center',
-    },
+//    {
+//      title: formatMessage({ id: 'reseller_portal.realm', defaultMessage: 'Realm' }),
+//      dataIndex: 'accounting_code',
+//      key: 'accounting_code',
+//      align: 'center',
+//    },
+    ];
+    const cols_plus = [
     {
       //      title: 'Details',
       dataIndex: 'id',
@@ -206,6 +208,8 @@ const ResellerChildrenTable = (props) => {
       ),
     },
   ];
+
+  const columns = authority?.currentAuthority?.includes('show_tech_details') ? cols_base.concat(cols_plus) : cols_base;
 
   return (
     <Card hoverable className={styles.card} {...cardProps}>
@@ -253,7 +257,8 @@ const ResellerChildrenTable = (props) => {
   );
 };
 
-export default connect(({ settings, brt_children }) => ({
+export default connect(({ settings, brt_children, authority }) => ({
   settings,
   brt_children,
+  authority,
 }))(ResellerChildrenTable);

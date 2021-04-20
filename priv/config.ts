@@ -21,7 +21,7 @@ export default defineConfig({
   targets: {
     ie: 11,
   },
-  // extraBabelPlugins: ['transform-remove-console'],
+  extraBabelPlugins: ['transform-remove-console'],
   exportStatic: {},
   routes: [
     { path: '/', redirect: '/ext/main' },
@@ -231,7 +231,7 @@ export default defineConfig({
         //          ],
         //        },
         {
-          path: 'https://tosweb.brterminal.ru:8443/brt/sso.aspx?token=',
+          path: 'https://tosweb.brterminal.ru:8443/webbrt/sso.aspx?token=',
           target: '_blank',
           name: 'TOS',
           icon: 'dashboard',

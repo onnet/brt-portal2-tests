@@ -48,7 +48,7 @@ const ServicesProvided = (props) => {
   const [isRatesDrawerEditDailyServices, setIsRatesDrawerEditDailyServices] = useState(false);
   const [dailyFeeDocId, setDailyFeeDocId] = useState('');
 
-  const { dispatch, settings, kz_account, child_account, brt_child_account } = props;
+  const { dispatch, settings, kz_account, child_account, brt_child_account, authority } = props;
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
   const { formatMessage } = useIntl();
@@ -65,7 +65,7 @@ const ServicesProvided = (props) => {
         payload: { account_id: kz_account?.data?.id, method: 'GET' },
       });
     }
-  }, [kz_account, brt_child_account, child_account, createdTo, createdFrom]);
+  }, [kz_account, brt_child_account, child_account, createdTo, createdFrom, authority]);
 
   //  if (!child_account?.data?.id) history.push('/int/brt/general_info');
 
@@ -224,7 +224,7 @@ const ServicesProvided = (props) => {
             >
               <CheckOutlined style={{ color: settings.primaryColor }} />
             </Tooltip>
-          ) : (
+          ) : ( authority?.currentAuthority?.includes('send_registry_outside') ?
             <Popconfirm
               title={`${formatMessage({
                 id: 'core.SendToDv',
@@ -249,7 +249,7 @@ const ServicesProvided = (props) => {
                   icon={<SendOutlined style={{ color: settings.primaryColor }} />}
                 />
               </Tooltip>
-            </Popconfirm>
+            </Popconfirm> : null
           )
         ) : null,
     },
@@ -272,7 +272,7 @@ const ServicesProvided = (props) => {
             >
               <CheckOutlined style={{ color: settings.primaryColor }} />
             </Tooltip>
-          ) : (
+          ) : ( authority?.currentAuthority?.includes('send_registry_outside') ?
             <Popconfirm
               title={`${formatMessage({
                 id: 'core.SendTo1C',
@@ -297,7 +297,7 @@ const ServicesProvided = (props) => {
                   icon={<SendOutlined style={{ color: settings.primaryColor }} />}
                 />
               </Tooltip>
-            </Popconfirm>
+            </Popconfirm> : null
           )
         ) : null,
     },
@@ -361,7 +361,7 @@ const ServicesProvided = (props) => {
   const expandedRowRender = (record) => {
     console.log('expandedRowTable record: ', record?.fees);
     console.log('expandedRowTable record: ', record?.id);
-    const cols = [
+    const cols_base = [
       {
         title: (
           <Fragment>
@@ -373,7 +373,7 @@ const ServicesProvided = (props) => {
                 size="small"
                 icon={<CheckOutlined style={{ color: settings.primaryColor }} />}
               />
-            ) : (
+            ) : ( 
               <Fragment>
                 <Tooltip
                   placement="bottom"
@@ -456,7 +456,7 @@ const ServicesProvided = (props) => {
                     />
                   </Tooltip>
                 </Popconfirm>
-              </Fragment>
+              </Fragment> 
             )}
           </Fragment>
         ),
@@ -485,9 +485,11 @@ const ServicesProvided = (props) => {
         align: 'center',
         render: (text) => numeral(text).format('0,0.00').replace(/,/g, ' '),
       },
+    ];
+    const cols_plus = [
       {
-        dataIndex: 'delete_row',
-        key: 'delete_row',
+        dataIndex: 'delete_col',
+        key: 'delete_col',
         align: 'center',
         render: (text, recordx) => {
           if (record.held.toString() == 'true' || record.doc_status == 'Подписан') {
@@ -522,6 +524,8 @@ const ServicesProvided = (props) => {
         },
       },
     ];
+//    const cols = authority?.currentAuthority?.includes('manage_services') ? cols_base.concat(cols_plus) : cols_base;
+    const cols = cols_base.concat(cols_plus);
     return (
       <Table
         columns={cols}
@@ -693,12 +697,13 @@ const ServicesProvided = (props) => {
 };
 
 export default connect(
-  ({ settings, kz_login, kz_account, kz_children, child_account, brt_child_account }) => ({
+  ({ settings, kz_login, kz_account, kz_children, child_account, brt_child_account, authority }) => ({
     settings,
     kz_login,
     kz_account,
     kz_children,
     child_account,
     brt_child_account,
+    authority,
   }),
 )(ServicesProvided);

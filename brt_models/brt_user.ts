@@ -35,7 +35,7 @@ const BRTUserModel: BRTUserModelType = {
       const redux_state = getDvaApp()._store.getState();
       if (!redux_state?.kz_account?.data?.id) return;
       if (!redux_state?.kz_user?.data?.id) return;
-      if (redux_state?.kz_account?.data?.is_reseller) return;
+//      if (redux_state?.kz_account?.data?.is_reseller) return;
       const response = yield call(zbrtUser, {
         account_id: redux_state?.kz_account?.data?.id,
         owner_id: redux_state?.kz_user?.data?.id,
