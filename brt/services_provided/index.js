@@ -224,7 +224,7 @@ const ServicesProvided = (props) => {
             >
               <CheckOutlined style={{ color: settings.primaryColor }} />
             </Tooltip>
-          ) : ( authority?.currentAuthority?.includes('send_registry_outside') ?
+          ) : authority?.currentAuthority?.includes('send_registry_outside') ? (
             <Popconfirm
               title={`${formatMessage({
                 id: 'core.SendToDv',
@@ -249,8 +249,8 @@ const ServicesProvided = (props) => {
                   icon={<SendOutlined style={{ color: settings.primaryColor }} />}
                 />
               </Tooltip>
-            </Popconfirm> : null
-          )
+            </Popconfirm>
+          ) : null
         ) : null,
     },
     {
@@ -272,7 +272,7 @@ const ServicesProvided = (props) => {
             >
               <CheckOutlined style={{ color: settings.primaryColor }} />
             </Tooltip>
-          ) : ( authority?.currentAuthority?.includes('send_registry_outside') ?
+          ) : authority?.currentAuthority?.includes('send_registry_outside') ? (
             <Popconfirm
               title={`${formatMessage({
                 id: 'core.SendTo1C',
@@ -297,8 +297,8 @@ const ServicesProvided = (props) => {
                   icon={<SendOutlined style={{ color: settings.primaryColor }} />}
                 />
               </Tooltip>
-            </Popconfirm> : null
-          )
+            </Popconfirm>
+          ) : null
         ) : null,
     },
   ];
@@ -373,7 +373,7 @@ const ServicesProvided = (props) => {
                 size="small"
                 icon={<CheckOutlined style={{ color: settings.primaryColor }} />}
               />
-            ) : ( 
+            ) : (
               <Fragment>
                 <Tooltip
                   placement="bottom"
@@ -456,7 +456,7 @@ const ServicesProvided = (props) => {
                     />
                   </Tooltip>
                 </Popconfirm>
-              </Fragment> 
+              </Fragment>
             )}
           </Fragment>
         ),
@@ -524,7 +524,7 @@ const ServicesProvided = (props) => {
         },
       },
     ];
-//    const cols = authority?.currentAuthority?.includes('manage_services') ? cols_base.concat(cols_plus) : cols_base;
+    //    const cols = authority?.currentAuthority?.includes('manage_services') ? cols_base.concat(cols_plus) : cols_base;
     const cols = cols_base.concat(cols_plus);
     return (
       <Table
@@ -697,7 +697,15 @@ const ServicesProvided = (props) => {
 };
 
 export default connect(
-  ({ settings, kz_login, kz_account, kz_children, child_account, brt_child_account, authority }) => ({
+  ({
+    settings,
+    kz_login,
+    kz_account,
+    kz_children,
+    child_account,
+    brt_child_account,
+    authority,
+  }) => ({
     settings,
     kz_login,
     kz_account,

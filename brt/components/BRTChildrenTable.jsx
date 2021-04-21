@@ -1,11 +1,11 @@
-import React, { useEffect, useState, Fragment } from 'react';
+import React, { useRef, useEffect, useState, Fragment } from 'react';
 import Moment from 'react-moment';
 import moment from 'moment';
 import * as _ from 'lodash';
 import numeral from 'numeral';
 import { useIntl, connect, getDvaApp, history } from 'umi';
-import { InfoCircleOutlined } from '@ant-design/icons';
-import { Card, Button, Table, Switch } from 'antd';
+import { InfoCircleOutlined, EditOutlined } from '@ant-design/icons';
+import { Card, Button, Table, Switch, Tooltip } from 'antd';
 import { useMediaQuery } from 'react-responsive';
 import { gregorianToDate, dateToGregorian } from 'onnet-portal/core/utils/subroutine';
 import info_details_fun from 'onnet-portal/core/components/info_details';
@@ -13,9 +13,10 @@ import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
 import styles from 'onnet-portal/core/style.less';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
+import brtChildDocCommentModal from '../components/brtChildDocCommentModal';
 
 const ResellerChildrenTable = (props) => {
-  const { settings, brt_children, authority } = props;
+  const { settings, kz_account, brt_children, authority } = props;
   const { formatMessage } = useIntl();
 
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
@@ -181,14 +182,40 @@ const ResellerChildrenTable = (props) => {
         </Button>
       ),
     },
-//    {
-//      title: formatMessage({ id: 'reseller_portal.realm', defaultMessage: 'Realm' }),
-//      dataIndex: 'accounting_code',
-//      key: 'accounting_code',
-//      align: 'center',
-//    },
-    ];
-    const cols_plus = [
+    //    {
+    //      title: formatMessage({ id: 'reseller_portal.realm', defaultMessage: 'Realm' }),
+    //      dataIndex: 'accounting_code',
+    //      key: 'accounting_code',
+    //      align: 'center',
+    //    },
+    {
+      title: formatMessage({ id: 'reseller_portal.Comment', defaultMessage: 'Comment' }),
+      dataIndex: 'comment',
+      key: 'comment',
+      align: 'center',
+      //      ellipsis: true,
+      render: (text, record) => (
+        <Tooltip
+          placement="bottom"
+          title={record?.comment}
+          arrowPointAtCenter
+          color={settings.primaryColor}
+        >
+          {record?.comment?.substring(0, 13)}
+          <EditOutlined
+            style={{ color: settings.primaryColor, paddingLeft: '0.5em' }}
+            onClick={(event) => {
+              console.log('event', event);
+              const result = dataSource.find(({ id }) => id === record.id);
+              console.log('result', result.comment);
+              brtChildDocCommentModal(result, kz_account.data.id);
+            }}
+          />
+        </Tooltip>
+      ),
+    },
+  ];
+  const cols_plus = [
     {
       //      title: 'Details',
       dataIndex: 'id',
@@ -209,7 +236,9 @@ const ResellerChildrenTable = (props) => {
     },
   ];
 
-  const columns = authority?.currentAuthority?.includes('show_tech_details') ? cols_base.concat(cols_plus) : cols_base;
+  const columns = authority?.currentAuthority?.includes('show_tech_details')
+    ? cols_base.concat(cols_plus)
+    : cols_base;
 
   return (
     <Card hoverable className={styles.card} {...cardProps}>
@@ -257,8 +286,9 @@ const ResellerChildrenTable = (props) => {
   );
 };
 
-export default connect(({ settings, brt_children, authority }) => ({
+export default connect(({ settings, kz_account, brt_children, authority }) => ({
   settings,
+  kz_account,
   brt_children,
   authority,
 }))(ResellerChildrenTable);
