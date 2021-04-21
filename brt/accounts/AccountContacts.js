@@ -54,15 +54,15 @@ const AccountContacts = (props) => {
       render: (text, record, index) =>
         record.contact.phone.concat(record.contact.work_phone).map((phone) => {
           const phoneNumber = findPhoneNumbersInText(phone, 'RU');
-          return (
+          return phone ? (
             <Tag
-              key={`${index}tagkey${phone.replace(/[^A-Za-z0-9]/g, '')}`}
+              key={`phone${index}tagkey${phone.replace(/[^A-Za-z0-9]/g, '')}`}
               color1={settings.primaryColor}
               style={{ marginRight: '0.5em' }}
             >
               {phoneNumber.length > 0 ? phoneNumber[0].number.format('NATIONAL') : phone}
             </Tag>
-          );
+          ) : null;
         }),
       align: 'center',
     },
@@ -71,15 +71,17 @@ const AccountContacts = (props) => {
       key: 'email',
       align: 'center',
       render: (text, record, index) =>
-        record.contact.email.map((email) => (
-          <Tag
-            key={`${index}tagkey${email.replace(/[^A-Za-z0-9]/g, '')}`}
-            color1={settings.primaryColor}
-            style={{ marginRight: '0.5em' }}
-          >
-            <a href={`mailto:${email}`}>{email}</a>
-          </Tag>
-        )),
+        record.contact.email.map((email) =>
+          email ? (
+            <Tag
+              key={`email${index}tagkey${email.replace(/[^A-Za-z0-9]/g, '')}`}
+              color1={settings.primaryColor}
+              style={{ marginRight: '0.5em' }}
+            >
+              <a href={`mailto:${email}`}>{email}</a>
+            </Tag>
+          ) : null,
+        ),
     },
     {
       title: formatMessage({ id: 'core.Portal', defaultMessage: 'Portal' }),
