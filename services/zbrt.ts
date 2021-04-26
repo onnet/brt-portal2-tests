@@ -16,6 +16,10 @@ export function zbrtUser(params: FormDataTyp): Promise<any> {
   return kzRequest(`${accountsUrl(params)}/zbrt_users/${params.owner_id}`, params);
 }
 
+export function zbrtUserTOS(params: FormDataTyp): Promise<any> {
+  return kzRequest(`${accountsUrl(params)}/zbrt_users/${params.owner_id}/tos_www`, params);
+}
+
 export function zbrtChildren(params: FormDataTyp): Promise<any> {
   return kzRequest(`${accountsUrl(params)}/zbrt_variables/children?page_size=100000`, params);
 }

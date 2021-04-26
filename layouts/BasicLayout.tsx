@@ -125,13 +125,13 @@ const BasicLayout: React.FC = (props) => {
 
   const menuDataRender = (menuList) =>
     menuList.map((item) => {
-      if (item.path.includes('tosweb.brterminal.ru')) {
-        if (brt_user?.tosweb?.data?.token !== undefined) {
-          item.path += brt_user?.tosweb?.data?.token;
-        } else {
-          item.name = null;
-        }
-      }
+//      if (item.path.includes('tosweb.brterminal.ru')) {
+//        if (brt_user?.tosweb?.data?.token !== undefined) {
+//          item.path += brt_user?.tosweb?.data?.token;
+//        } else {
+//          item.name = null;
+//        }
+//      }
       const localItem = { ...item, children: item.children ? menuDataRender(item.children) : [] };
       return Authorized.check(item.authority, localItem, null) as MenuDataItem;
     });

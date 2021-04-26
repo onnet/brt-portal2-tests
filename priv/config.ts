@@ -21,7 +21,7 @@ export default defineConfig({
   targets: {
     ie: 11,
   },
-  extraBabelPlugins: ['transform-remove-console'],
+ // extraBabelPlugins: ['transform-remove-console'],
   exportStatic: {},
   routes: [
     { path: '/', redirect: '/ext/main' },
@@ -191,67 +191,13 @@ export default defineConfig({
             },
           ],
         },
-
-        //        {
-        //          path: '/int/isugdp',
-        //          name: 'isugdp',
-        //          icon: 'global',
-        //          authority: ['354c50fb268bf2da40e317dee90f7de3', 'acff8fd6047d4c81dfeb0d4719342484'],
-        //          routes: [
-        //            {
-        //              name: 'catalogs',
-        //              path: '/int/isugdp/catalogs',
-        //              component: './brt-portal/isugdp/catalogs',
-        //            },
-        //            {
-        //              name: 'delivery-remove-statement',
-        //              path: '/int/isugdp/del-rem-stmt',
-        //              component: './brt-portal/isugdp/deliveryRemoveStatement',
-        //            },
-        //            {
-        //              name: 'calculation-control',
-        //              path: '/int/isugdp/calc-control',
-        //              component: './brt-portal/isugdp/calculationControlCard',
-        //            },
-        //            {
-        //              name: 'invoice-calculation',
-        //              path: '/int/isugdp/invoice-calc',
-        //              component: './brt-portal/isugdp/invoices',
-        //            },
-        //            {
-        //              name: 'cumulative-list',
-        //              path: '/int/isugdp/cumulative-list',
-        //              component: './brt-portal/isugdp/catalogs',
-        //            },
-        //            //            {
-        //            //              name: 'isugdptest',
-        //            //              path: '/int/isugdp/isugdtest',
-        //            //              component: './brt-portal/isugdp/isugdptest',
-        //            //            },
-        //          ],
-        //        },
         {
-          path: 'https://tosweb.brterminal.ru:8443/webbrt/sso.aspx?token=',
-          target: '_blank',
+          authority: ['tos_www'],
+          path: '/int/tos_www',
+          component: './brt-portal/brt/consumer_portal/tos_www',
           name: 'TOS',
           icon: 'dashboard',
         },
-
-        //    {
-        //      path: '/int/deltrans',
-        //      name: 'deltrans',
-        //      icon: 'unordered-list',
-        //      //authority: ['superduper_admin', 'reseller'],
-        //      //authority: ['superduper_admin'],
-        //      authority: ['354c50fb268bf2da40e317dee90f7de3', 'acff8fd6047d4c81dfeb0d4719342484'],
-        //      routes: [
-        //        {
-        //          name: 'orderlist',
-        //          path: '/int/deltrans/orderlist',
-        //          component: './brt-portal/deltrans/dtsOrdersList',
-        //        },
-        //      ],
-        //    },
       ],
     },
     {
