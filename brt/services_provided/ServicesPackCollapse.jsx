@@ -17,6 +17,7 @@ const ServicesPackSubCollapse = (props) => {
     spRates,
     columns,
     onServiceSelect,
+    rowCN,
   } = props;
 
   const [onArrivalGeneral, setOnArrivalGeneral] = useState([]);
@@ -30,8 +31,8 @@ const ServicesPackSubCollapse = (props) => {
   useEffect(() => {
     setOnArrivalGeneral(branchEndObjects(spRates?.arrival?.general_cnt, []).slice());
     setOnArrivalSpecial(branchEndObjects(spRates?.arrival?.special_cnt, []).slice());
-    setOnDepartureGeneral(branchEndObjects(spRates.departure?.general_cnt, []).slice());
-    setOnDepartureSpecial(branchEndObjects(spRates.departure?.special_cnt, []).slice());
+    setOnDepartureGeneral(branchEndObjects(spRates?.departure?.general_cnt, []).slice());
+    setOnDepartureSpecial(branchEndObjects(spRates?.departure?.special_cnt, []).slice());
     setOther(branchEndObjects(spRates.other, []).slice());
   }, [spRates]);
 
@@ -72,7 +73,7 @@ const ServicesPackSubCollapse = (props) => {
                               },
                             };
                           }}
-                          rowClassName={() => styles.cursorpointer}
+                          rowClassName={(rowCN == 'cursorpointer') ? () => styles.cursorpointer : null}
                         />
                       }
                     />
@@ -102,7 +103,7 @@ const ServicesPackSubCollapse = (props) => {
                               },
                             };
                           }}
-                          rowClassName={() => styles.cursorpointer}
+                          rowClassName={(rowCN == 'cursorpointer') ? () => styles.cursorpointer : null}
                         />
                       }
                     />
@@ -153,7 +154,7 @@ const ServicesPackSubCollapse = (props) => {
                               },
                             };
                           }}
-                          rowClassName={() => styles.cursorpointer}
+                          rowClassName={(rowCN == 'cursorpointer') ? () => styles.cursorpointer : null}
                         />
                       }
                     />
@@ -188,7 +189,7 @@ const ServicesPackSubCollapse = (props) => {
                               },
                             };
                           }}
-                          rowClassName={() => styles.cursorpointer}
+                          rowClassName={(rowCN == 'cursorpointer') ? () => styles.cursorpointer : null}
                         />
                       }
                     />
@@ -223,7 +224,7 @@ const ServicesPackSubCollapse = (props) => {
                     },
                   };
                 }}
-                rowClassName={() => styles.cursorpointer}
+                rowClassName={(rowCN == 'cursorpointer') ? () => styles.cursorpointer : null}
               />
             }
           />

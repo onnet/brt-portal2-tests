@@ -13,6 +13,7 @@ import styles from 'onnet-portal/core/style.less';
 import { branchEndObjects } from '@/pages/onnet-portal/core/utils/subroutine';
 import AccountRatesCard from './AccountRatesCard';
 import AccountRatesTableCard from './AccountRatesTableCard';
+import RatesDrawerAccordion from '../services_provided/RatesDrawerAccordion';
 
 const { Panel } = Collapse;
 
@@ -49,6 +50,12 @@ const AccountDetailsDrawer = (props) => {
     }
   }, [kz_account, brt_child_account, child_account]);
 
+  const onRatesDrawerClose = () => {
+    setIsRatesDrawerVisible(false);
+    //    setSelectedService(false);
+  };
+
+
   return (
     <Drawer
       title={
@@ -64,33 +71,37 @@ const AccountDetailsDrawer = (props) => {
       {rates ? (
         <Collapse accordion>
           <Panel
-            header={`1. ${formatMessage({
+            header={`${formatMessage({
               id: 'core.AccountsRates',
               defaultMessage: "Account's rates",
             })}`}
             key="1"
           >
             <Card hoverable className={styles.card} {...cardProps} key="cntoperations">
-              <Card.Meta description={<AccountRatesCard />} />
+              <Card.Meta description={
+                  <RatesDrawerAccordion onServiceSelect={() => console.log("RatesDrawerAccordion onServiceSelect")} />
+	      } />
             </Card>
           </Panel>
           <Panel
-            header={`3. ${formatMessage({
-              id: 'core.Rates_table',
-              defaultMessage: 'Rates table',
+            header={`${formatMessage({
+              id: 'core.AccountsRates',
+              defaultMessage: "Account's rates",
             })}`}
-            key="3"
+            key="2"
           >
             <Card hoverable className={styles.card} {...cardProps} key="cntoperations">
-              <Card.Meta description={<AccountRatesTableCard />} />
+              <Card.Meta description={
+                  <RatesDrawerAccordion onServiceSelect={() => console.log("RatesDrawerAccordion onServiceSelect")} />
+	      } />
             </Card>
           </Panel>
           <Panel
-            header={`2. ${formatMessage({
+            header={`${formatMessage({
               id: 'core.Details',
               defaultMessage: 'Details',
             })}`}
-            key="2"
+            key="3"
           >
             <Card hoverable className={styles.card} {...cardProps} key="craneoperations">
               <Card.Meta

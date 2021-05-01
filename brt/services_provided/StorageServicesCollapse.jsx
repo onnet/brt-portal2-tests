@@ -17,6 +17,7 @@ const StorageServicesCollapse = (props) => {
     stRates,
     columns,
     onServiceSelect,
+    rowCN,
   } = props;
 
   const [onArrivalGeneral, setOnArrivalGeneral] = useState([]);
@@ -70,7 +71,7 @@ const StorageServicesCollapse = (props) => {
                               },
                             };
                           }}
-                          rowClassName={() => styles.cursorpointer}
+                          rowClassName={(rowCN == 'cursorpointer') ? () => styles.cursorpointer : null}
                         />
                       }
                     />
@@ -101,7 +102,7 @@ const StorageServicesCollapse = (props) => {
                               },
                             };
                           }}
-                          rowClassName={() => styles.cursorpointer}
+                          rowClassName={(rowCN == 'cursorpointer') ? () => styles.cursorpointer : null}
                         />
                       }
                     />
@@ -152,7 +153,7 @@ const StorageServicesCollapse = (props) => {
                               },
                             };
                           }}
-                          rowClassName={() => styles.cursorpointer}
+                          rowClassName={(rowCN == 'cursorpointer') ? () => styles.cursorpointer : null}
                         />
                       }
                     />
@@ -187,7 +188,7 @@ const StorageServicesCollapse = (props) => {
                               },
                             };
                           }}
-                          rowClassName={() => styles.cursorpointer}
+                          rowClassName={(rowCN == 'cursorpointer') ? () => styles.cursorpointer : null}
                         />
                       }
                     />
