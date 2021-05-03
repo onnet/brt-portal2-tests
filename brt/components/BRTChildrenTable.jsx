@@ -14,7 +14,7 @@ import styles from 'onnet-portal/core/style.less';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
 import brtChildDocCommentModal from '../components/brtChildDocCommentModal';
-import AccountDetailsDrawer from './AccountDetailsDrawer';
+import AccountDetailsDrawerId from './AccountDetailsDrawerId';
 
 const ResellerChildrenTable = (props) => {
   const { settings, kz_account, brt_children, authority } = props;
@@ -24,6 +24,8 @@ const ResellerChildrenTable = (props) => {
   const [dataSource, setDataSource] = useState([]);
   const [dataSales, setDataSales] = useState([]);
   const [dataSourceLoading, setDataSourceLoading] = useState(true);
+  const [isAccountDetailsDrawerIdVisible, setIsAccountDetailsDrawerIdVisible] = useState(false);
+  const [selectedAccountId, setSelectedAccountId] = useState(false);
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
 
@@ -228,9 +230,12 @@ const ResellerChildrenTable = (props) => {
           style={{ color: settings.primaryColor }}
           onClick={(event) => {
             console.log('event', event);
-            const result = dataSource.find(({ id }) => id === record.id);
-            console.log('result', result);
-            info_details_fun(result);
+            //            const result = dataSource.find(({ id }) => id === record.id);
+            //            console.log('result', result);
+            //            info_details_fun(result);
+            console.log('record.id: ', record.id);
+            setSelectedAccountId(record.id);
+            setIsAccountDetailsDrawerIdVisible(true);
           }}
         />
       ),
@@ -241,49 +246,60 @@ const ResellerChildrenTable = (props) => {
     ? cols_base.concat(cols_plus)
     : cols_base;
 
+  const onAccountDetailsDrawerIdClose = () => {
+    setIsAccountDetailsDrawerIdVisible(false);
+  };
+
   return (
-    <Card hoverable className={styles.card} {...cardProps}>
-      <Card.Meta
-        title={
-          <Fragment>
-            <HeaderSearch
-              className={`${gh_styles.action} ${gh_styles.search}`}
-              style={{ marginLeft: '1em', display: 'inline-flex' }}
-              onSearch={(value) => {
-                console.log('input', value);
-              }}
-              onChange={onSearchChange}
-            />
-            <p style={{ float: 'right', display: 'inline-flex' }}>
-              {!isSmallDevice
-                ? `${formatMessage({
-                    id: 'core.pagination',
-                    defaultMessage: 'pagination',
-                  })}: `
-                : null}
-              <Switch
-                style={{ marginLeft: '1em', marginTop: '0.4em' }}
-                checked={!!isPaginated}
-                onChange={handlePagination}
-                size="small"
+    <Fragment>
+      <Card hoverable className={styles.card} {...cardProps}>
+        <Card.Meta
+          title={
+            <Fragment>
+              <HeaderSearch
+                className={`${gh_styles.action} ${gh_styles.search}`}
+                style={{ marginLeft: '1em', display: 'inline-flex' }}
+                onSearch={(value) => {
+                  console.log('input', value);
+                }}
+                onChange={onSearchChange}
               />
-            </p>
-          </Fragment>
-        }
-        description={
-          <Table
-            dataSource={dataSource}
-            rowKey="id"
-            columns={columns}
-            bordered
-            pagination={isPaginated}
-            loading={dataSourceLoading}
-            size="small"
-            style={{ backgroundColor: 'white' }}
-          />
-        }
+              <p style={{ float: 'right', display: 'inline-flex' }}>
+                {!isSmallDevice
+                  ? `${formatMessage({
+                      id: 'core.pagination',
+                      defaultMessage: 'pagination',
+                    })}: `
+                  : null}
+                <Switch
+                  style={{ marginLeft: '1em', marginTop: '0.4em' }}
+                  checked={!!isPaginated}
+                  onChange={handlePagination}
+                  size="small"
+                />
+              </p>
+            </Fragment>
+          }
+          description={
+            <Table
+              dataSource={dataSource}
+              rowKey="id"
+              columns={columns}
+              bordered
+              pagination={isPaginated}
+              loading={dataSourceLoading}
+              size="small"
+              style={{ backgroundColor: 'white' }}
+            />
+          }
+        />
+      </Card>
+      <AccountDetailsDrawerId
+        isAccountDetailsDrawerIdVisible={isAccountDetailsDrawerIdVisible}
+        onAccountDetailsDrawerIdClose={onAccountDetailsDrawerIdClose}
+        selectedAccountId={selectedAccountId}
       />
-    </Card>
+    </Fragment>
   );
 };
 

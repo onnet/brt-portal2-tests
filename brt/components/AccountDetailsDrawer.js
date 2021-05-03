@@ -11,7 +11,7 @@ import { reactJsonProps } from 'onnet-portal/core/utils/props';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from 'onnet-portal/core/style.less';
 import { branchEndObjects } from '@/pages/onnet-portal/core/utils/subroutine';
-import ResellerAccountRoles from './ResellerAccountRoles';
+import ResellerAccountIdRoles from './ResellerAccountIdRoles';
 import RatesDrawerAccordion from '../services_provided/RatesDrawerAccordion';
 
 const { Panel } = Collapse;
@@ -94,7 +94,9 @@ const AccountDetailsDrawer = (props) => {
             key="2"
           >
             <Card hoverable className={styles.card} {...cardProps} key="cntoperations">
-              <Card.Meta description={<ResellerAccountRoles />} />
+              <Card.Meta
+                description={<ResellerAccountIdRoles selectedAccountId={child_account.data.id} />}
+              />
             </Card>
           </Panel>
           {authority?.currentAuthority?.includes('show_tech_details') ? (
