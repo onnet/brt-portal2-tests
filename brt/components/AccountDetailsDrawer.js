@@ -95,7 +95,7 @@ const AccountDetailsDrawer = (props) => {
           >
             <Card hoverable className={styles.card} {...cardProps} key="cntoperations">
               <Card.Meta
-                description={<ResellerAccountIdRoles selectedAccountId={child_account.data.id} />}
+                description={<ResellerAccountIdRoles selectedAccountId={child_account?.data?.id} />}
               />
             </Card>
           </Panel>
