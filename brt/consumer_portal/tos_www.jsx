@@ -12,16 +12,18 @@ const BRTPaymentsRefunds = (props) => {
 
   if (!kz_user) return null;
 
-  let reqPayload =
-    {
-        account_id: kz_account?.data?.id,
-        owner_id: kz_user?.data?.id,
-    }
+  let reqPayload = {
+    account_id: kz_account?.data?.id,
+    owner_id: kz_user?.data?.id,
+  };
 
   zbrtUserTOS(reqPayload).then((resp) => {
-	  console.log("zbrtUserTOS resp: ", `https://tosweb.brterminal.ru:8443/webbrt/sso?token=${resp.data.data.token}`);
+    console.log(
+      'zbrtUserTOS resp: ',
+      `https://tosweb.brterminal.ru:8443/webbrt/sso?token=${resp.data.data.token}`,
+    );
     window.open(`https://tosweb.brterminal.ru:8443/webbrt/sso?token=${resp.data.data.token}`);
-  })
+  });
 
   history.goBack();
   return null;

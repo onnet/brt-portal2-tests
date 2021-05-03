@@ -83,232 +83,230 @@ const RatesDrawer = (props) => {
     },
   ];
 
-  return (
-      rates ? (
-        <Collapse accordion>
-          <Panel
-            header={`1. ${formatMessage({
-              id: 'core.ServicesPack',
-              defaultMessage: 'Services pack',
-            })}`}
-            key="1"
-          >
-            <Card hoverable className={styles.card} {...cardProps} key="cntoperations">
-              <Card.Meta
-                description={
-                  <ServicesPackCollapse
-                    spRates={rates?.services_pack}
-                    columns={columns}
-                    onServiceSelect={onServiceSelect}
-                    rowCN={rowCN}
-                  />
-                }
+  return rates ? (
+    <Collapse accordion>
+      <Panel
+        header={`1. ${formatMessage({
+          id: 'core.ServicesPack',
+          defaultMessage: 'Services pack',
+        })}`}
+        key="1"
+      >
+        <Card hoverable className={styles.card} {...cardProps} key="cntoperations">
+          <Card.Meta
+            description={
+              <ServicesPackCollapse
+                spRates={rates?.services_pack}
+                columns={columns}
+                onServiceSelect={onServiceSelect}
+                rowCN={rowCN}
               />
-            </Card>
-          </Panel>
-          <Panel
-            header={`2. ${formatMessage({
-              id: 'core.CraneOperations',
-              defaultMessage: 'Crane operations',
-            })}`}
-            key="2"
-          >
-            <Card hoverable className={styles.card} {...cardProps} key="craneoperations">
-              <Card.Meta
-                description={
-                  <Table
-                    rowKey={(record) => record.nomenclature_key}
-                    dataSource={craneOperations}
-                    columns={columns}
-                    pagination={false}
-                    showHeader
-                    size="small"
-                    onRow={(record, rowIndex) => {
-                      return {
-                        onClick: (event) => {
-                          onServiceSelect(record);
-                        },
-                      };
-                    }}
-                    rowClassName={(rowCN == 'cursorpointer') ? () => styles.cursorpointer : null}
-                  />
-                }
+            }
+          />
+        </Card>
+      </Panel>
+      <Panel
+        header={`2. ${formatMessage({
+          id: 'core.CraneOperations',
+          defaultMessage: 'Crane operations',
+        })}`}
+        key="2"
+      >
+        <Card hoverable className={styles.card} {...cardProps} key="craneoperations">
+          <Card.Meta
+            description={
+              <Table
+                rowKey={(record) => record.nomenclature_key}
+                dataSource={craneOperations}
+                columns={columns}
+                pagination={false}
+                showHeader
+                size="small"
+                onRow={(record, rowIndex) => {
+                  return {
+                    onClick: (event) => {
+                      onServiceSelect(record);
+                    },
+                  };
+                }}
+                rowClassName={rowCN == 'cursorpointer' ? () => styles.cursorpointer : null}
               />
-            </Card>
-          </Panel>
-          <Panel
-            header={`3. ${formatMessage({
-              id: 'core.StorageServices',
-              defaultMessage: 'Storage services',
-            })}`}
-            key="3"
-          >
-            <Card hoverable className={styles.card} {...cardProps} key="cntservices">
-              <Card.Meta
-                description={
-                  <StorageServicesCollapse
-                    stRates={rates?.storage_services}
-                    columns={columns}
-                    onServiceSelect={onServiceSelect}
-                    rowCN={rowCN}
-                  />
-                }
+            }
+          />
+        </Card>
+      </Panel>
+      <Panel
+        header={`3. ${formatMessage({
+          id: 'core.StorageServices',
+          defaultMessage: 'Storage services',
+        })}`}
+        key="3"
+      >
+        <Card hoverable className={styles.card} {...cardProps} key="cntservices">
+          <Card.Meta
+            description={
+              <StorageServicesCollapse
+                stRates={rates?.storage_services}
+                columns={columns}
+                onServiceSelect={onServiceSelect}
+                rowCN={rowCN}
               />
-            </Card>
-          </Panel>
-          <Panel
-            header={`4. ${formatMessage({
-              id: 'core.CustomsStorageServices',
-              defaultMessage: 'Customs storage services',
-            })}`}
-            key="4"
-          >
-            <Card hoverable className={styles.card} {...cardProps} key="customsstorageservices">
-              <Card.Meta
-                description={
-                  <Table
-                    rowKey={(record) => record.nomenclature_key}
-                    dataSource={customsStorageServices}
-                    columns={columns}
-                    pagination={false}
-                    showHeader
-                    size="small"
-                    onRow={(record, rowIndex) => {
-                      return {
-                        onClick: (event) => {
-                          onServiceSelect(record);
-                        },
-                      };
-                    }}
-                    rowClassName={(rowCN == 'cursorpointer') ? () => styles.cursorpointer : null}
-                  />
-                }
+            }
+          />
+        </Card>
+      </Panel>
+      <Panel
+        header={`4. ${formatMessage({
+          id: 'core.CustomsStorageServices',
+          defaultMessage: 'Customs storage services',
+        })}`}
+        key="4"
+      >
+        <Card hoverable className={styles.card} {...cardProps} key="customsstorageservices">
+          <Card.Meta
+            description={
+              <Table
+                rowKey={(record) => record.nomenclature_key}
+                dataSource={customsStorageServices}
+                columns={columns}
+                pagination={false}
+                showHeader
+                size="small"
+                onRow={(record, rowIndex) => {
+                  return {
+                    onClick: (event) => {
+                      onServiceSelect(record);
+                    },
+                  };
+                }}
+                rowClassName={rowCN == 'cursorpointer' ? () => styles.cursorpointer : null}
               />
-            </Card>
-          </Panel>
-          <Panel
-            header={`5. ${formatMessage({
-              id: 'core.TransportationServices',
-              defaultMessage: 'Transportation services',
-            })}`}
-            key="5"
-          >
-            <Card hoverable className={styles.card} {...cardProps} key="transportationservices">
-              <Card.Meta
-                description={
-                  <Table
-                    rowKey={(record) => record.nomenclature_key}
-                    dataSource={transportationServices}
-                    columns={columns}
-                    pagination={false}
-                    showHeader
-                    size="small"
-                    onRow={(record, rowIndex) => {
-                      return {
-                        onClick: (event) => {
-                          onServiceSelect(record);
-                        },
-                      };
-                    }}
-                    rowClassName={(rowCN == 'cursorpointer') ? () => styles.cursorpointer : null}
-                  />
-                }
+            }
+          />
+        </Card>
+      </Panel>
+      <Panel
+        header={`5. ${formatMessage({
+          id: 'core.TransportationServices',
+          defaultMessage: 'Transportation services',
+        })}`}
+        key="5"
+      >
+        <Card hoverable className={styles.card} {...cardProps} key="transportationservices">
+          <Card.Meta
+            description={
+              <Table
+                rowKey={(record) => record.nomenclature_key}
+                dataSource={transportationServices}
+                columns={columns}
+                pagination={false}
+                showHeader
+                size="small"
+                onRow={(record, rowIndex) => {
+                  return {
+                    onClick: (event) => {
+                      onServiceSelect(record);
+                    },
+                  };
+                }}
+                rowClassName={rowCN == 'cursorpointer' ? () => styles.cursorpointer : null}
               />
-            </Card>
-          </Panel>
-          <Panel
-            header={`6. ${formatMessage({
-              id: 'core.OtherServices',
-              defaultMessage: 'Other services',
-            })}`}
-            key="6"
-          >
-            <Card hoverable className={styles.card} {...cardProps} key="otherservices">
-              <Card.Meta
-                description={
-                  <Table
-                    rowKey={(record) => record.nomenclature_key}
-                    dataSource={otherServices}
-                    columns={columns}
-                    pagination={false}
-                    showHeader
-                    size="small"
-                    onRow={(record, rowIndex) => {
-                      return {
-                        onClick: (event) => {
-                          onServiceSelect(record);
-                        },
-                      };
-                    }}
-                    rowClassName={(rowCN == 'cursorpointer') ? () => styles.cursorpointer : null}
-                  />
-                }
+            }
+          />
+        </Card>
+      </Panel>
+      <Panel
+        header={`6. ${formatMessage({
+          id: 'core.OtherServices',
+          defaultMessage: 'Other services',
+        })}`}
+        key="6"
+      >
+        <Card hoverable className={styles.card} {...cardProps} key="otherservices">
+          <Card.Meta
+            description={
+              <Table
+                rowKey={(record) => record.nomenclature_key}
+                dataSource={otherServices}
+                columns={columns}
+                pagination={false}
+                showHeader
+                size="small"
+                onRow={(record, rowIndex) => {
+                  return {
+                    onClick: (event) => {
+                      onServiceSelect(record);
+                    },
+                  };
+                }}
+                rowClassName={rowCN == 'cursorpointer' ? () => styles.cursorpointer : null}
               />
-            </Card>
-          </Panel>
-          <Panel
-            header={`7. ${formatMessage({
-              id: 'core.WaggonTerminalParkingServices',
-              defaultMessage: 'Waggon Terminal Parkin gServices',
-            })}`}
-            key="7"
-          >
-            <Card hoverable className={styles.card} {...cardProps} key="waggon_terminal_parking">
-              <Card.Meta
-                description={
-                  <Table
-                    rowKey={(record) => record.nomenclature_key}
-                    dataSource={waggonTerminalParkingServices}
-                    columns={columns}
-                    pagination={false}
-                    showHeader
-                    size="small"
-                    onRow={(record, rowIndex) => {
-                      return {
-                        onClick: (event) => {
-                          onServiceSelect(record);
-                        },
-                      };
-                    }}
-                    rowClassName={(rowCN == 'cursorpointer') ? () => styles.cursorpointer : null}
-                  />
-                }
+            }
+          />
+        </Card>
+      </Panel>
+      <Panel
+        header={`7. ${formatMessage({
+          id: 'core.WaggonTerminalParkingServices',
+          defaultMessage: 'Waggon Terminal Parkin gServices',
+        })}`}
+        key="7"
+      >
+        <Card hoverable className={styles.card} {...cardProps} key="waggon_terminal_parking">
+          <Card.Meta
+            description={
+              <Table
+                rowKey={(record) => record.nomenclature_key}
+                dataSource={waggonTerminalParkingServices}
+                columns={columns}
+                pagination={false}
+                showHeader
+                size="small"
+                onRow={(record, rowIndex) => {
+                  return {
+                    onClick: (event) => {
+                      onServiceSelect(record);
+                    },
+                  };
+                }}
+                rowClassName={rowCN == 'cursorpointer' ? () => styles.cursorpointer : null}
               />
-            </Card>
-          </Panel>
-          <Panel
-            header={`8. ${formatMessage({
-              id: 'core.ContrailersServices',
-              defaultMessage: 'Contrailers',
-            })}`}
-            key="8"
-          >
-            <Card hoverable className={styles.card} {...cardProps} key="contrailers">
-              <Card.Meta
-                description={
-                  <Table
-                    rowKey={(record) => record.nomenclature_key}
-                    dataSource={contrailersServices}
-                    columns={columns}
-                    pagination={false}
-                    showHeader
-                    size="small"
-                    onRow={(record, rowIndex) => {
-                      return {
-                        onClick: (event) => {
-                          onServiceSelect(record);
-                        },
-                      };
-                    }}
-                    rowClassName={(rowCN == 'cursorpointer') ? () => styles.cursorpointer : null}
-                  />
-                }
+            }
+          />
+        </Card>
+      </Panel>
+      <Panel
+        header={`8. ${formatMessage({
+          id: 'core.ContrailersServices',
+          defaultMessage: 'Contrailers',
+        })}`}
+        key="8"
+      >
+        <Card hoverable className={styles.card} {...cardProps} key="contrailers">
+          <Card.Meta
+            description={
+              <Table
+                rowKey={(record) => record.nomenclature_key}
+                dataSource={contrailersServices}
+                columns={columns}
+                pagination={false}
+                showHeader
+                size="small"
+                onRow={(record, rowIndex) => {
+                  return {
+                    onClick: (event) => {
+                      onServiceSelect(record);
+                    },
+                  };
+                }}
+                rowClassName={rowCN == 'cursorpointer' ? () => styles.cursorpointer : null}
               />
-            </Card>
-          </Panel>
-        </Collapse>
-      ) : null
-  );
+            }
+          />
+        </Card>
+      </Panel>
+    </Collapse>
+  ) : null;
 };
 
 export default connect(({ settings, kz_account, child_account, brt_child_account }) => ({

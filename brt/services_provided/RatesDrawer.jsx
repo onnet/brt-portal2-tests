@@ -96,7 +96,7 @@ const RatesDrawer = (props) => {
       onClose={onRatesDrawerClose}
       visible={isRatesDrawerVisible}
     >
-	  <RatesDrawerAccordion onServiceSelect={onServiceSelect} rowCN={'cursorpointer'} />
+      <RatesDrawerAccordion onServiceSelect={onServiceSelect} rowCN={'cursorpointer'} />
     </Drawer>
   );
 };

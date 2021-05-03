@@ -73,7 +73,9 @@ const ServicesPackSubCollapse = (props) => {
                               },
                             };
                           }}
-                          rowClassName={(rowCN == 'cursorpointer') ? () => styles.cursorpointer : null}
+                          rowClassName={
+                            rowCN == 'cursorpointer' ? () => styles.cursorpointer : null
+                          }
                         />
                       }
                     />
@@ -103,7 +105,9 @@ const ServicesPackSubCollapse = (props) => {
                               },
                             };
                           }}
-                          rowClassName={(rowCN == 'cursorpointer') ? () => styles.cursorpointer : null}
+                          rowClassName={
+                            rowCN == 'cursorpointer' ? () => styles.cursorpointer : null
+                          }
                         />
                       }
                     />
@@ -154,7 +158,9 @@ const ServicesPackSubCollapse = (props) => {
                               },
                             };
                           }}
-                          rowClassName={(rowCN == 'cursorpointer') ? () => styles.cursorpointer : null}
+                          rowClassName={
+                            rowCN == 'cursorpointer' ? () => styles.cursorpointer : null
+                          }
                         />
                       }
                     />
@@ -189,7 +195,9 @@ const ServicesPackSubCollapse = (props) => {
                               },
                             };
                           }}
-                          rowClassName={(rowCN == 'cursorpointer') ? () => styles.cursorpointer : null}
+                          rowClassName={
+                            rowCN == 'cursorpointer' ? () => styles.cursorpointer : null
+                          }
                         />
                       }
                     />
@@ -224,7 +232,7 @@ const ServicesPackSubCollapse = (props) => {
                     },
                   };
                 }}
-                rowClassName={(rowCN == 'cursorpointer') ? () => styles.cursorpointer : null}
+                rowClassName={rowCN == 'cursorpointer' ? () => styles.cursorpointer : null}
               />
             }
           />

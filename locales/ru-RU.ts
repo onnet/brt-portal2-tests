@@ -370,6 +370,7 @@ export default {
   'core.Portal': 'Портал',
   'core.date': 'Дата',
   'core.TOS': 'ТОС',
+  'core.Roles': 'Роли',
   'menu.TOS': 'ТОС',
   'menu.accounting': 'Расчеты',
   'menu.accounting.payments': 'Оплата услуг',

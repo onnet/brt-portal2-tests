@@ -3,11 +3,11 @@ import * as _ from 'lodash';
 import { useIntl, connect } from 'umi';
 import funReactJson from 'onnet-portal/core/components/info_details';
 import { InfoCircleOutlined } from '@ant-design/icons';
-import { Table, Button, Card, Drawer } from 'antd';
+import { Table, Button, Card } from 'antd';
 
 import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from './style.less';
-import AccountDetailsDrawer from './AccountDetailsDrawer';
+import AccountDetailsDrawer from '../components/AccountDetailsDrawer';
 
 const AccountDetails = (props) => {
   const { dispatch, kz_account, brt_child_account } = props;

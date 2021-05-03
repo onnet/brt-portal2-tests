@@ -440,6 +440,7 @@ export default {
   'reseller_portal.accounts_devices': 'Devices',
   'core.Portal': 'Portal',
   'core.TOS': 'TOS',
+  'core.Roles': 'Roles',
   'menu.TOS': 'TOS',
   'menu.accounting': 'Accounting',
   'menu.accounting.documents': 'Documents',

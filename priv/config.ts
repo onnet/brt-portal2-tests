@@ -21,7 +21,7 @@ export default defineConfig({
   targets: {
     ie: 11,
   },
- // extraBabelPlugins: ['transform-remove-console'],
+  // extraBabelPlugins: ['transform-remove-console'],
   exportStatic: {},
   routes: [
     { path: '/', redirect: '/ext/main' },

@@ -71,7 +71,9 @@ const StorageServicesCollapse = (props) => {
                               },
                             };
                           }}
-                          rowClassName={(rowCN == 'cursorpointer') ? () => styles.cursorpointer : null}
+                          rowClassName={
+                            rowCN == 'cursorpointer' ? () => styles.cursorpointer : null
+                          }
                         />
                       }
                     />
@@ -102,7 +104,9 @@ const StorageServicesCollapse = (props) => {
                               },
                             };
                           }}
-                          rowClassName={(rowCN == 'cursorpointer') ? () => styles.cursorpointer : null}
+                          rowClassName={
+                            rowCN == 'cursorpointer' ? () => styles.cursorpointer : null
+                          }
                         />
                       }
                     />
@@ -153,7 +157,9 @@ const StorageServicesCollapse = (props) => {
                               },
                             };
                           }}
-                          rowClassName={(rowCN == 'cursorpointer') ? () => styles.cursorpointer : null}
+                          rowClassName={
+                            rowCN == 'cursorpointer' ? () => styles.cursorpointer : null
+                          }
                         />
                       }
                     />
@@ -188,7 +194,9 @@ const StorageServicesCollapse = (props) => {
                               },
                             };
                           }}
-                          rowClassName={(rowCN == 'cursorpointer') ? () => styles.cursorpointer : null}
+                          rowClassName={
+                            rowCN == 'cursorpointer' ? () => styles.cursorpointer : null
+                          }
                         />
                       }
                     />

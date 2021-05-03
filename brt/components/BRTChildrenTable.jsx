@@ -14,6 +14,7 @@ import styles from 'onnet-portal/core/style.less';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
 import brtChildDocCommentModal from '../components/brtChildDocCommentModal';
+import AccountDetailsDrawer from './AccountDetailsDrawer';
 
 const ResellerChildrenTable = (props) => {
   const { settings, kz_account, brt_children, authority } = props;
