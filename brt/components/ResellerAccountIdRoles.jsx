@@ -38,10 +38,8 @@ const ResellerAccountIdRoles = (props) => {
     }
   }
 
-  //  if (!child_full_users[owner_id]) return null;
-
   const gridStyle = {
-    width: '25%',
+    width: '50%',
     textAlign: 'center',
   };
 
@@ -69,17 +67,6 @@ const ResellerAccountIdRoles = (props) => {
   };
 
   return (
-    //    <Card hoverable className={styles.card} {...cardProps}>
-    //      <Card.Meta
-    //       title={
-    //         <Fragment>
-    //           {formatMessage({
-    //             id: 'core.Consumer_roles',
-    //             defaultMessage: 'Consumer roles',
-    //           })}
-    //         </Fragment>
-    //       }
-    //       description={
     <>
       <Card.Grid style={gridStyle}>
         <Switch
@@ -100,9 +87,6 @@ const ResellerAccountIdRoles = (props) => {
         />
       </Card.Grid>
     </>
-    //        }
-    //      />
-    //    </Card>
   );
 };
 
