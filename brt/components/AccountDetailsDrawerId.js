@@ -12,6 +12,7 @@ import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from 'onnet-portal/core/style.less';
 import { branchEndObjects } from '@/pages/onnet-portal/core/utils/subroutine';
 import ResellerAccountIdRoles from './ResellerAccountIdRoles';
+import ResellerAccountIdTags from './ResellerAccountIdTags';
 import { zbrtVariables } from '@/pages/brt-portal/services/zbrt';
 
 const { Panel } = Collapse;
@@ -68,11 +69,24 @@ const AccountDetailsDrawerId = (props) => {
             id: 'core.Roles',
             defaultMessage: 'Roles',
           })}`}
-          key="2"
+          key="1"
         >
           <Card hoverable className={styles.card} {...cardProps} key="cntoperations">
             <Card.Meta
               description={<ResellerAccountIdRoles selectedAccountId={selectedAccountId} />}
+            />
+          </Card>
+        </Panel>
+        <Panel
+          header={`${formatMessage({
+            id: 'core.Tags',
+            defaultMessage: 'Tags',
+          })}`}
+          key="2"
+        >
+          <Card hoverable className={styles.card} {...cardProps} key="cntoperations">
+            <Card.Meta
+              description={<ResellerAccountIdTags selectedAccountId={selectedAccountId} />}
             />
           </Card>
         </Panel>

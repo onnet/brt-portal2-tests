@@ -441,6 +441,7 @@ export default {
   'core.Portal': 'Portal',
   'core.TOS': 'TOS',
   'core.Roles': 'Roles',
+  'core.Tags': 'Tags',
   'menu.TOS': 'TOS',
   'menu.accounting': 'Accounting',
   'menu.accounting.documents': 'Documents',

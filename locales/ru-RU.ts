@@ -371,6 +371,7 @@ export default {
   'core.date': 'Дата',
   'core.TOS': 'ТОС',
   'core.Roles': 'Роли',
+  'core.Tags': 'Тэги',
   'menu.TOS': 'ТОС',
   'menu.accounting': 'Расчеты',
   'menu.accounting.payments': 'Оплата услуг',
