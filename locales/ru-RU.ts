@@ -372,6 +372,8 @@ export default {
   'core.TOS': 'ТОС',
   'core.Roles': 'Роли',
   'core.Tags': 'Тэги',
+  'brt.Tax_number': 'Налоговый номер',
+  'brt.Registration_number': 'Регистрационный номер',
   'menu.TOS': 'ТОС',
   'menu.accounting': 'Расчеты',
   'menu.accounting.payments': 'Оплата услуг',

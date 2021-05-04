@@ -17,7 +17,7 @@ import brtChildDocCommentModal from '../components/brtChildDocCommentModal';
 import AccountDetailsDrawerId from './AccountDetailsDrawerId';
 
 const ResellerChildrenTable = (props) => {
-  const { settings, kz_account, brt_children, authority } = props;
+  const { settings, kz_account, brt_children, brt_account, authority } = props;
   const { formatMessage } = useIntl();
 
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
@@ -58,7 +58,10 @@ const ResellerChildrenTable = (props) => {
     }
   };
 
-  const cols_base = [
+  const tags_filters = brt_account.data?.available_tags.map((tag) => ({ text: tag, value: tag }));
+
+  //  const cols_base = [
+  const columns = [
     {
       title: formatMessage({ id: 'reseller_portal.account_name', defaultMessage: 'Account name' }),
       dataIndex: 'name',
@@ -89,6 +92,11 @@ const ResellerChildrenTable = (props) => {
           {text}
         </Button>
       ),
+      filters: tags_filters,
+      onFilter: (value, record) => {
+        let result = record.tags?.includes(value);
+        return result;
+      },
     },
     {
       title: formatMessage({ id: 'reseller_portal.contract', defaultMessage: 'Contract' }),
@@ -133,10 +141,6 @@ const ResellerChildrenTable = (props) => {
         let yearBegin = dateToGregorian(new Date(value + '-01-01'));
         let yearEnd = dateToGregorian(new Date(value + '-12-31'));
         let result = record.contract_ts > yearBegin && record.contract_ts < yearEnd;
-        console.log('onFilter yearBegin: ', yearBegin);
-        console.log('onFilter yearEnd: ', yearEnd);
-        console.log('onFilter record.contract_ts: ', record.contract_ts);
-        console.log('onFilter result: ', result);
         return result;
       },
     },
@@ -217,8 +221,8 @@ const ResellerChildrenTable = (props) => {
         </Tooltip>
       ),
     },
-  ];
-  const cols_plus = [
+    //  ];
+    //  const cols_plus = [
     {
       //      title: 'Details',
       dataIndex: 'id',
@@ -242,9 +246,9 @@ const ResellerChildrenTable = (props) => {
     },
   ];
 
-  const columns = authority?.currentAuthority?.includes('show_tech_details')
-    ? cols_base.concat(cols_plus)
-    : cols_base;
+  //  const columns = authority?.currentAuthority?.includes('show_tech_details')
+  //    ? cols_base.concat(cols_plus)
+  //    : cols_base;
 
   const onAccountDetailsDrawerIdClose = () => {
     setIsAccountDetailsDrawerIdVisible(false);
@@ -303,9 +307,10 @@ const ResellerChildrenTable = (props) => {
   );
 };
 
-export default connect(({ settings, kz_account, brt_children, authority }) => ({
+export default connect(({ settings, kz_account, brt_children, brt_account, authority }) => ({
   settings,
   kz_account,
   brt_children,
+  brt_account,
   authority,
 }))(ResellerChildrenTable);

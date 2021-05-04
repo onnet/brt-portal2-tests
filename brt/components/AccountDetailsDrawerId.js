@@ -33,10 +33,8 @@ const AccountDetailsDrawerId = (props) => {
   const { formatMessage } = useIntl();
 
   useEffect(() => {
-    console.log('useEffect');
     if (kz_account.data) {
       RefreshState();
-      console.log('useEffect2');
     }
   }, [kz_account, selectedAccountId]);
 

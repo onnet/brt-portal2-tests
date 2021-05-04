@@ -13,9 +13,7 @@ const ResellerAccountIdRoles = (props) => {
   const { dispatch, kz_account, selectedAccountId } = props;
 
   useEffect(() => {
-    console.log('useEffect');
     if (kz_account.data) {
-      console.log('useEffect2');
       RefreshState();
     }
     setIsLoading({});

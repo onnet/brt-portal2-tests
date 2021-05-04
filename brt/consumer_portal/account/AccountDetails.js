@@ -11,7 +11,7 @@ const AccountDetails = (props) => {
   const { brt_account } = props;
   const { formatMessage } = useIntl();
 
-  const tableData = [
+  const tableDataName = [
     {
       key: '2',
       name: formatMessage({
@@ -20,22 +20,48 @@ const AccountDetails = (props) => {
       }),
       value: _.get(brt_account, 'data.mdm_stakeholder.fullname', null),
     },
-    {
-      key: '3',
-      name: `${formatMessage({
-        id: 'brt.INN',
-        defaultMessage: 'INN',
-      })} / ${formatMessage({
-        id: 'brt.KPP',
-        defaultMessage: 'KPP',
-      })}`,
-      value: `${_.get(brt_account, 'data.mdm_stakeholder.accounting_code', null)} / ${_.get(
-        brt_account,
-        'data.mdm_stakeholder.kpp',
-        null,
-      )}`,
-    },
   ];
+
+  const tableDataINN = _.get(brt_account, 'data.mdm_stakeholder.accounting_code', null)
+    ? [
+        {
+          key: '3',
+          name: `${formatMessage({
+            id: 'brt.INN',
+            defaultMessage: 'INN',
+          })} / ${formatMessage({
+            id: 'brt.KPP',
+            defaultMessage: 'KPP',
+          })}`,
+          value: `${_.get(brt_account, 'data.mdm_stakeholder.accounting_code', null)} / ${_.get(
+            brt_account,
+            'data.mdm_stakeholder.kpp',
+            null,
+          )}`,
+        },
+      ]
+    : [];
+  const tableDataTaxNumber = brt_account.data?.mdm_stakeholder?.tax_number
+    ? [
+        {
+          key: '3',
+          name: `${formatMessage({
+            id: 'brt.Tax_number',
+            defaultMessage: 'Tax number',
+          })} / ${formatMessage({
+            id: 'brt.Registration_number',
+            defaultMessage: 'Registration number',
+          })}`,
+          value: `${_.get(brt_account, 'data.mdm_stakeholder.tax_number', null)} / ${_.get(
+            brt_account,
+            'data.mdm_stakeholder.registration_number',
+            null,
+          )}`,
+        },
+      ]
+    : [];
+
+  const tableData = [...tableDataName, ...tableDataINN, ...tableDataTaxNumber];
 
   const columns = [
     {
