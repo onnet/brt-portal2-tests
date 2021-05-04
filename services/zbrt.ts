@@ -12,6 +12,10 @@ export function zbrtVariables(params: FormDataTyp): Promise<any> {
   return kzRequest(`${accountsUrl(params)}/zbrt_variables`, params);
 }
 
+export function zbrtUserVariables(params: FormDataTyp): Promise<any> {
+  return kzRequest(`${accountsUrl(params)}/zbrt_variables/zuser/${params.zuser_id}`, params);
+}
+
 export function zbrtUser(params: FormDataTyp): Promise<any> {
   return kzRequest(`${accountsUrl(params)}/zbrt_users/${params.owner_id}`, params);
 }

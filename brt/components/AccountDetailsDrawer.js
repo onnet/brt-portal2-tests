@@ -50,11 +50,6 @@ const AccountDetailsDrawer = (props) => {
     }
   }, [kz_account, brt_child_account, child_account]);
 
-  const onRatesDrawerClose = () => {
-    setIsRatesDrawerVisible(false);
-    //    setSelectedService(false);
-  };
-
   return (
     <Drawer
       title={

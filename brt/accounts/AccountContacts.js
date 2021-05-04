@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Fragment } from 'react';
 import { useIntl, connect } from 'umi';
 import { findPhoneNumbersInText } from 'libphonenumber-js';
 import { Table, Card, Tag } from 'antd';
@@ -6,9 +6,14 @@ import { CheckOutlined, CloseOutlined } from '@ant-design/icons';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import { zbrtContacts } from '@/pages/brt-portal/services/zbrt';
 import styles from './style.less';
+import BRTChildUserDetailsDrawer from '../components/BRTChildUserDetailsDrawer';
 
 const AccountContacts = (props) => {
   const [dataSource, setDataSource] = useState([]);
+  const [isBRTChildUserDetailsDrawerVisible, setIsBRTChildUserDetailsDrawerVisible] = useState(
+    false,
+  );
+  const [selectedUser, setSelectedUser] = useState(false);
   const { formatMessage } = useIntl();
 
   const { settings, child_account } = props;
@@ -89,7 +94,16 @@ const AccountContacts = (props) => {
       align: 'center',
       render: (text, record) =>
         record.contact.brt_www == 'true' ? (
-          <CheckOutlined style={{ color: settings.primaryColor }} />
+          <CheckOutlined
+            style={{ color: settings.primaryColor }}
+            onClick={(event) => {
+              console.log('event', event);
+              console.log('record', record);
+              console.log('record.id: ', record.id);
+              setSelectedUser(record);
+              setIsBRTChildUserDetailsDrawerVisible(true);
+            }}
+          />
         ) : (
           <CloseOutlined style={{ color: settings.primaryColor }} />
         ),
@@ -107,27 +121,38 @@ const AccountContacts = (props) => {
     },
   ];
 
+  const onBRTChildUserDetailsDrawerClose = () => {
+    setIsBRTChildUserDetailsDrawerVisible(false);
+  };
+
   return (
-    <Card hoverable className={styles.card} {...cardProps}>
-      <Card.Meta
-        key="accountcontactscardmeta"
-        title={formatMessage({
-          id: 'core.Contacts',
-          defaultMessage: 'Contacts',
-        })}
-        description={
-          <Table
-            key="accountcontactstable"
-            rowKey={() => `contact_$(record.id}`}
-            dataSource={dataSource.data}
-            columns={columns}
-            pagination={false}
-            showHeader
-            size="small"
-          />
-        }
+    <Fragment>
+      <Card hoverable className={styles.card} {...cardProps}>
+        <Card.Meta
+          key="accountcontactscardmeta"
+          title={formatMessage({
+            id: 'core.Contacts',
+            defaultMessage: 'Contacts',
+          })}
+          description={
+            <Table
+              key="accountcontactstable"
+              rowKey={() => `contact_$(record.id}`}
+              dataSource={dataSource.data}
+              columns={columns}
+              pagination={false}
+              showHeader
+              size="small"
+            />
+          }
+        />
+      </Card>
+      <BRTChildUserDetailsDrawer
+        isBRTChildUserDetailsDrawerVisible={isBRTChildUserDetailsDrawerVisible}
+        onBRTChildUserDetailsDrawerClose={onBRTChildUserDetailsDrawerClose}
+        selectedUser={selectedUser}
       />
-    </Card>
+    </Fragment>
   );
 };
 

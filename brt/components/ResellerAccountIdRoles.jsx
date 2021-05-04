@@ -43,7 +43,7 @@ const ResellerAccountIdRoles = (props) => {
     textAlign: 'center',
   };
 
-  const onCodecChange = (checked, role) => {
+  const onRoleChange = (checked, role) => {
     setIsLoading({ [role]: true });
     zbrtVariables({
       method: 'GET',
@@ -73,7 +73,7 @@ const ResellerAccountIdRoles = (props) => {
           checkedChildren="services_provided"
           unCheckedChildren="services_provided"
           checked={roles.includes('consumer_services_provided')}
-          onChange={(checked) => onCodecChange(checked, 'consumer_services_provided')}
+          onChange={(checked) => onRoleChange(checked, 'consumer_services_provided')}
           loading={isLoading.services_provided}
         />
       </Card.Grid>
@@ -82,7 +82,7 @@ const ResellerAccountIdRoles = (props) => {
           checkedChildren="containers"
           unCheckedChildren="containers"
           checked={roles.includes('consumer_containers')}
-          onChange={(checked) => onCodecChange(checked, 'consumer_containers')}
+          onChange={(checked) => onRoleChange(checked, 'consumer_containers')}
           loading={isLoading.containers}
         />
       </Card.Grid>
