@@ -71,11 +71,9 @@ const BasicLayout: React.FC = (props) => {
             },
           });
         }
-        //       if (!brt_user.tosweb?.data && !brt_user.tosweb?.error) {
         dispatch({
           type: 'brt_user/debouncedRefresh',
         });
-        //     }
       }
       const interval = setInterval(() => {
         console.log('tick');

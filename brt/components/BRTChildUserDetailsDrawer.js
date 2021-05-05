@@ -11,7 +11,6 @@ import { reactJsonProps } from 'onnet-portal/core/utils/props';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from 'onnet-portal/core/style.less';
 import { branchEndObjects } from '@/pages/onnet-portal/core/utils/subroutine';
-import ResellerAccountIdRoles from './ResellerAccountIdRoles';
 
 const { Panel } = Collapse;
 

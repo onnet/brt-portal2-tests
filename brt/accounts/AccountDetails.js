@@ -10,7 +10,7 @@ import styles from './style.less';
 import AccountDetailsDrawer from '../components/AccountDetailsDrawer';
 
 const AccountDetails = (props) => {
-  const { dispatch, kz_account, brt_child_account } = props;
+  const { dispatch, kz_account, child_account, brt_child_account } = props;
   const { formatMessage } = useIntl();
   const [isAccountDetailsDrawerVisible, setIsAccountDetailsDrawerVisible] = useState(false);
 
@@ -21,7 +21,7 @@ const AccountDetails = (props) => {
         payload: { account_id: kz_account.data.id },
       });
     }
-  }, [kz_account]);
+  }, [kz_account, brt_child_account]);
 
   const tableDataName = [
     {
@@ -119,6 +119,11 @@ const AccountDetails = (props) => {
   ];
 
   const onAccountDetailsDrawerClose = () => {
+    console.log('Drawer closing');
+    dispatch({
+      type: 'brt_child_account/refresh',
+      payload: { account_id: child_account.data.id },
+    });
     setIsAccountDetailsDrawerVisible(false);
   };
 
@@ -158,9 +163,12 @@ const AccountDetails = (props) => {
   );
 };
 
-export default connect(({ kz_login, kz_account, kz_children, brt_child_account }) => ({
-  kz_login,
-  kz_account,
-  kz_children,
-  brt_child_account,
-}))(AccountDetails);
+export default connect(
+  ({ kz_login, kz_account, kz_children, child_account, brt_child_account }) => ({
+    kz_login,
+    kz_account,
+    kz_children,
+    child_account,
+    brt_child_account,
+  }),
+)(AccountDetails);

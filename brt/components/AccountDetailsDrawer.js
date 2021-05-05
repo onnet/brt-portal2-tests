@@ -12,6 +12,7 @@ import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from 'onnet-portal/core/style.less';
 import { branchEndObjects } from '@/pages/onnet-portal/core/utils/subroutine';
 import ResellerAccountIdRoles from './ResellerAccountIdRoles';
+import ResellerAccountIdTags from './ResellerAccountIdTags';
 import RatesDrawerAccordion from '../services_provided/RatesDrawerAccordion';
 
 const { Panel } = Collapse;
@@ -88,9 +89,22 @@ const AccountDetailsDrawer = (props) => {
             })}`}
             key="2"
           >
-            <Card hoverable className={styles.card} {...cardProps} key="cntoperations">
+            <Card hoverable className={styles.card} {...cardProps} key="rolescardkey">
               <Card.Meta
                 description={<ResellerAccountIdRoles selectedAccountId={child_account?.data?.id} />}
+              />
+            </Card>
+          </Panel>
+          <Panel
+            header={`${formatMessage({
+              id: 'core.Tags',
+              defaultMessage: 'Tags',
+            })}`}
+            key="3"
+          >
+            <Card hoverable className={styles.card} {...cardProps} key="tagscardkey">
+              <Card.Meta
+                description={<ResellerAccountIdTags selectedAccountId={child_account?.data?.id} />}
               />
             </Card>
           </Panel>
@@ -100,7 +114,7 @@ const AccountDetailsDrawer = (props) => {
                 id: 'core.Details',
                 defaultMessage: 'Details',
               })}`}
-              key="3"
+              key="4"
             >
               <Card hoverable className={styles.card} {...cardProps} key="craneoperations">
                 <Card.Meta

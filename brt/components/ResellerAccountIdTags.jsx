@@ -58,7 +58,13 @@ const ResellerAccountIdTags = (props) => {
         method: 'PATCH',
         account_id: selectedAccountId,
         data,
-      }).then(() => RefreshState());
+      }).then(() => {
+        RefreshState();
+        dispatch({
+          type: 'brt_children/refresh',
+          payload: { account_id: kz_account?.data?.id, method: 'GET' },
+        });
+      });
     });
   };
 

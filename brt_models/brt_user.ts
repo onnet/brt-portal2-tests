@@ -22,7 +22,7 @@ const BRTUserModel: BRTUserModelType = {
   effects: {
     debouncedRefresh: [
       function* (action, { put }) {
-        yield saga.delay(4000);
+        yield saga.delay(2000);
         yield put({
           ...action,
           type: 'refresh',
