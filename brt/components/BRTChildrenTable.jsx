@@ -5,12 +5,13 @@ import * as _ from 'lodash';
 import numeral from 'numeral';
 import { useIntl, connect, getDvaApp, history } from 'umi';
 import { InfoCircleOutlined, EditOutlined } from '@ant-design/icons';
-import { Card, Button, Table, Switch, Tooltip } from 'antd';
+import { Card, Button, Table, Switch, Tooltip, Tag } from 'antd';
 import { useMediaQuery } from 'react-responsive';
 import { gregorianToDate, dateToGregorian } from 'onnet-portal/core/utils/subroutine';
 import info_details_fun from 'onnet-portal/core/components/info_details';
 import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
 import styles from 'onnet-portal/core/style.less';
+import table_styles from './BRTChildrenTable.less';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
 import brtChildDocCommentModal from '../components/brtChildDocCommentModal';
@@ -62,6 +63,33 @@ const ResellerChildrenTable = (props) => {
 
   //  const cols_base = [
   const columns = [
+    {
+      dataIndex: 'tags',
+      key: 'tags',
+      width: '5%',
+      align: 'center',
+      sorter: (a, b) => {
+        if (a.tags && b.tags) {
+          return a.tags.length - b.tags.length;
+        } else if (a.tags) {
+          return 1;
+        } else if (b.tags) {
+          return -1;
+        }
+        return 0;
+      },
+      render: (text, record) =>
+        record.tags ? (
+          <Fragment>
+            {' '}
+            {record.tags.map((tag) => (
+              <Tag key={`tagkey${tag}`} color="red">
+                {tag}
+              </Tag>
+            ))}
+          </Fragment>
+        ) : null,
+    },
     {
       title: formatMessage({ id: 'reseller_portal.account_name', defaultMessage: 'Account name' }),
       dataIndex: 'name',
@@ -294,6 +322,13 @@ const ResellerChildrenTable = (props) => {
               loading={dataSourceLoading}
               size="small"
               style={{ backgroundColor: 'white' }}
+              rowClassName={(record) => {
+                if (record.roles) {
+                  return record.roles.includes('consumer_services_provided')
+                    ? null
+                    : table_styles.no_csprole;
+                }
+              }}
             />
           }
         />

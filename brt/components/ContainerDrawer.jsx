@@ -69,9 +69,9 @@ const ContainerDrawer = (props) => {
             id: `brt.${selectedContainer.events_history[key].event_name}`,
             defaultMessage: selectedContainer.events_history[key].event_name,
           })}
-	  {selectedContainer.events_history[key].from_wh ?
-	  ` (${selectedContainer.events_history[key].from_wh} -> ${selectedContainer.events_history[key].to_wh})` : null
-	  }
+          {selectedContainer.events_history[key].from_wh
+            ? ` (${selectedContainer.events_history[key].from_wh} -> ${selectedContainer.events_history[key].to_wh})`
+            : null}
         </span>
       </Timeline.Item>
     ));
