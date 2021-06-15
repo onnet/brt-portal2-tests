@@ -2,6 +2,7 @@ import React, { useState, useEffect, Fragment } from 'react';
 import * as _ from 'lodash';
 import { useIntl, connect } from 'umi';
 import Moment from 'react-moment';
+import numeral from 'numeral';
 import { Table, Card } from 'antd';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import { zbrtContracts } from '@/pages/brt-portal/services/zbrt';
@@ -68,6 +69,18 @@ const AccountContracts = (props) => {
       title: formatMessage({ id: 'core.Status', defaultMessage: 'Status' }),
       dataIndex: 'status',
       key: 'contract_status',
+      align: 'center',
+    },
+    {
+      title: formatMessage({ id: 'core.Balance', defaultMessage: 'Balance' }),
+      dataIndex: 'balance',
+      key: 'contract_balance',
+      render: (text, record) => (
+        numeral(record.current_balance_jobj?.debit
+                -
+                record.current_balance_jobj?.credit
+               ).format('0,0.00').replace(/,/g, ' ')
+      ),
       align: 'center',
     },
   ];

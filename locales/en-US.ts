@@ -93,6 +93,7 @@ export default {
   'core.AppliedOneTimeFees': 'Applied one-time fees',
   'core.AccountsRates': "Account's rates",
   'core.Rates_table': 'Rates table',
+  'core.Balance': 'Balance',
   'brt.truck_vizit_discharge_container': 'ВЫГРУЗКА КОНТЕЙНЕРА С АВТОТРАНСПОРТА',
   'brt.waggon_discharge_container': 'ВЫГРУЗКА КОНТЕЙНЕРА С ЖД ПЛАТФОРМЫ',
   'brt.truck_vizit_load_container': 'ФАКТ УБЫТИЯ НА АВТОТРАНСПОРТЕ',
