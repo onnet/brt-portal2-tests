@@ -3,6 +3,7 @@ import { useIntl, connect } from 'umi';
 import { Card, Switch, Table } from 'antd';
 import { useMediaQuery } from 'react-responsive';
 import Moment from 'react-moment';
+import moment from 'moment';
 import * as _ from 'lodash';
 
 import { bp1cPayments } from '@/pages/brt-portal/services/zbrt';
@@ -80,6 +81,16 @@ const Payments = (props) => {
       key: 'date',
       width: '7em',
       render: (text) => <Moment format="YYYY-MM-DD">{text}</Moment>,
+      sorter: (a, b) => {
+        if (a.date && b.date) {
+          return moment(a.date).unix() - moment(b.date).unix();
+        } else if (a.date) {
+          return 1;
+        } else if (b.date) {
+          return -1;
+        }
+        return 0;
+      },
     },
     {
       title: formatMessage({ id: 'core.Number', defaultMessage: 'Number' }),

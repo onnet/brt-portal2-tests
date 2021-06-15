@@ -3,6 +3,7 @@ import { useIntl, connect } from 'umi';
 import { Card, Switch, Table } from 'antd';
 import { useMediaQuery } from 'react-responsive';
 import Moment from 'react-moment';
+import moment from 'moment';
 import * as _ from 'lodash';
 
 import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
@@ -93,6 +94,16 @@ const BRTContainers = (props) => {
       dataIndex: 'date',
       key: 'date',
       render: (text) => <Moment format="YYYY-MM-DD">{text}</Moment>,
+      sorter: (a, b) => {
+        if (a.date && b.date) {
+          return moment(a.date).unix() - moment(b.date).unix();
+        } else if (a.date) {
+          return 1;
+        } else if (b.date) {
+          return -1;
+        }
+        return 0;
+      },
       align: 'center',
     },
     {
