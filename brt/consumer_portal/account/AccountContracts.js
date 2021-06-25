@@ -3,14 +3,17 @@ import * as _ from 'lodash';
 import { useIntl, connect } from 'umi';
 import Moment from 'react-moment';
 import numeral from 'numeral';
-import { Table, Card } from 'antd';
+import { Table, Card, Button } from 'antd';
+import { InfoCircleOutlined } from '@ant-design/icons';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import { zbrtContracts } from '@/pages/brt-portal/services/zbrt';
 import styles from './style.less';
+import AccountRatesDrawer from './AccountRatesDrawer';
 
 const AccountContracts = (props) => {
   const [dataSource, setDataSource] = useState([]);
   const { formatMessage } = useIntl();
+  const [isAccountRatesDrawerVisible, setIsAccountRatesDrawerVisible] = useState(false);
 
   const { kz_account } = props;
 
@@ -72,34 +75,54 @@ const AccountContracts = (props) => {
       title: formatMessage({ id: 'core.Balance', defaultMessage: 'Balance' }),
       dataIndex: 'balance',
       key: 'contract_balance',
+      render: (text, record) =>
+        numeral(record.current_balance_jobj?.debit - record.current_balance_jobj?.credit)
+          .format('0,0.00')
+          .replace(/,/g, ' '),
+      align: 'center',
+    },
+    {
+      title: formatMessage({ id: 'core.Rates', defaultMessage: 'Rates' }),
+      dataIndex: 'rates',
+      key: 'contract_rates',
       render: (text, record) => (
-        numeral(record.current_balance_jobj?.debit
-                -
-                record.current_balance_jobj?.credit
-               ).format('0,0.00').replace(/,/g, ' ')
+        <Button type="link" onClick={() => setIsAccountRatesDrawerVisible(true)}>
+          <InfoCircleOutlined />
+        </Button>
       ),
       align: 'center',
     },
   ];
 
+  const onAccountRatesDrawerClose = () => {
+    console.log('Drawer closing');
+    setIsAccountRatesDrawerVisible(false);
+  };
+
   return (
     <Card key="acctcontractscard" hoverable className={styles.card} {...cardProps}>
       <Card.Meta
-        key="acccontractcardmeta1"
+        key="acccontractcardmeta13"
         title={formatMessage({
           id: 'core.Contracts',
           defaultMessage: 'Contracts',
         })}
         description={
-          <Table
-            key="contracttable1"
-            rowKey={() => `agrm_$(record.id}`}
-            dataSource={dataSource.data}
-            columns={columns}
-            pagination={false}
-            showHeader
-            size="small"
-          />
+          <Fragment>
+            <Table
+              key="contracttable1"
+              rowKey={() => `agrm_$(record.id}`}
+              dataSource={dataSource.data}
+              columns={columns}
+              pagination={false}
+              showHeader
+              size="small"
+            />
+            <AccountRatesDrawer
+              isAccountRatesDrawerVisible={isAccountRatesDrawerVisible}
+              onAccountRatesDrawerClose={onAccountRatesDrawerClose}
+            />
+          </Fragment>
         }
       />
     </Card>
