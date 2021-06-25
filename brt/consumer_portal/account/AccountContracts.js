@@ -27,7 +27,7 @@ const AccountContracts = (props) => {
         .then((resp) => {
           if (isSubscribed) {
             setDataSource(resp);
-            console.log(`zbrtContracts child_account.data.id: ${kz_account.data.id} resp: `, resp);
+            console.log(`zbrtContracts kz_account.data.id: ${kz_account.data.id} resp: `, resp);
           }
         })
         .catch(() => console.log('Oops errors!'));

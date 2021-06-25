@@ -37,6 +37,7 @@ const AccountRatesDrawer = (props) => {
   const { formatMessage } = useIntl();
 
   useEffect(() => {
+    let isSubscribed = true;
     if (kz_account.data) {
       setRates(false);
       zbrts({
@@ -45,21 +46,26 @@ const AccountRatesDrawer = (props) => {
         method: 'GET',
       })
         .then((resp) => {
-          console.log('zbrts resp: ', resp);
-          setRates(resp.data);
-          setCraneOperations(branchEndObjects(resp.data?.crane_operations, []).slice());
-          setCustomsStorageServices(branchEndObjects(resp.data?.svh_services, []).slice());
-          setTransportationServices(
-            branchEndObjects(resp.data?.transportation_services, []).slice(),
-          );
-          setOtherServices(branchEndObjects(resp.data?.other_services, []).slice());
-          setWaggonTerminalParkingServices(
-            branchEndObjects(resp.data?.waggon_terminal_parking, []).slice(),
-          );
-          setContrailersServices(branchEndObjects(resp.data?.contrailers, []).slice());
+          if (isSubscribed) {
+            console.log('zbrts resp: ', resp);
+            setRates(resp.data);
+            setCraneOperations(branchEndObjects(resp.data?.crane_operations, []).slice());
+            setCustomsStorageServices(branchEndObjects(resp.data?.svh_services, []).slice());
+            setTransportationServices(
+              branchEndObjects(resp.data?.transportation_services, []).slice(),
+            );
+            setOtherServices(branchEndObjects(resp.data?.other_services, []).slice());
+            setWaggonTerminalParkingServices(
+              branchEndObjects(resp.data?.waggon_terminal_parking, []).slice(),
+            );
+            setContrailersServices(branchEndObjects(resp.data?.contrailers, []).slice());
+          }
         })
         .catch(() => console.log('Oops errors!'));
     }
+    return () => {
+      isSubscribed = false;
+    };
   }, [kz_account]);
 
   const columns = [
