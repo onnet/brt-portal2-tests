@@ -63,72 +63,10 @@ const ResellerChildrenTable = (props) => {
 
   const columns = [
     {
-      dataIndex: 'tags',
-      key: 'tags',
-      width: '5%',
-      align: 'center',
-      sorter: (a, b) => {
-        if (a.tags && b.tags) {
-          return a.tags.length - b.tags.length;
-        } else if (a.tags) {
-          return 1;
-        } else if (b.tags) {
-          return -1;
-        }
-        return 0;
-      },
-      render: (text, record) =>
-        record.tags ? (
-          <Fragment>
-            {' '}
-            {record.tags.map((tag) => (
-              <Tag key={`tagkey${tag}`} color="red">
-                {tag}
-              </Tag>
-            ))}
-          </Fragment>
-        ) : null,
-    },
-    {
-      title: formatMessage({ id: 'reseller_portal.account_name', defaultMessage: 'Account name' }),
-      dataIndex: 'name',
-      key: 'name',
-      width: '25%',
-      ellipsis: true,
-      render: (text, record) => (
-        <Button
-          size="small"
-          type="link"
-          onClick={() => {
-            getDvaApp()._store.dispatch({
-              type: 'child_account/refresh',
-              payload: { account_id: record.id },
-            });
-            getDvaApp()._store.dispatch({
-              type: 'brt_child_account/refresh',
-              payload: { account_id: record.id },
-            });
-            history.push('/int/brt/general_info');
-            window.scrollTo({
-              top: 0,
-              left: 0,
-              behavior: 'smooth',
-            });
-          }}
-        >
-          {text}
-        </Button>
-      ),
-      filters: tags_filters,
-      onFilter: (value, record) => {
-        let result = record.tags?.includes(value);
-        return result;
-      },
-    },
-    {
       title: formatMessage({ id: 'core.date', defaultMessage: 'Date' }),
       dataIndex: 'date',
       key: 'date',
+      width: '7%',
       align: 'center',
       sorter: (a, b) => {
         if (a.contract_ts && b.contract_ts) {
@@ -165,33 +103,53 @@ const ResellerChildrenTable = (props) => {
       },
     },
     {
-      title: formatMessage({ id: 'reseller_portal.Comment', defaultMessage: 'Comment' }),
-      dataIndex: 'comment',
-      key: 'comment',
+      title: formatMessage({ id: 'core.Subject', defaultMessage: 'Subject' }),
+      dataIndex: 'message_subject',
+      key: 'message_subject',
       align: 'center',
-      //      ellipsis: true,
-      render: (text, record) => (
-        <Tooltip
-          placement="bottom"
-          title={record?.comment}
-          arrowPointAtCenter
-          color={settings.primaryColor}
-        >
-          {record?.comment?.substring(0, 13)}
-          <EditOutlined
-            style={{ color: settings.primaryColor, paddingLeft: '0.5em' }}
-            onClick={(event) => {
-              console.log('event', event);
-              const result = dataSource.find(({ id }) => id === record.id);
-              console.log('result', result.comment);
-              brtChildDocCommentModal(result, kz_account.data.id);
-            }}
-          />
-        </Tooltip>
-      ),
     },
-    //  ];
-    //  const cols_plus = [
+    {
+      title: formatMessage({ id: 'reseller_portal.account_name', defaultMessage: 'Account name' }),
+      dataIndex: 'name',
+      key: 'name',
+      width: '25%',
+      ellipsis: true,
+      render: (text, record) => (
+        <Button
+          size="small"
+          type="link"
+          onClick={() => {
+            getDvaApp()._store.dispatch({
+              type: 'child_account/refresh',
+              payload: { account_id: record.id },
+            });
+            getDvaApp()._store.dispatch({
+              type: 'brt_child_account/refresh',
+              payload: { account_id: record.id },
+            });
+            history.push('/int/brt/messages');
+            window.scrollTo({
+              top: 0,
+              left: 0,
+              behavior: 'smooth',
+            });
+          }}
+        >
+          {text}
+        </Button>
+      ),
+      filters: tags_filters,
+      onFilter: (value, record) => {
+        let result = record.tags?.includes(value);
+        return result;
+      },
+    },
+    {
+      title: formatMessage({ id: 'core.Sender', defaultMessage: 'Sender' }),
+      dataIndex: 'message_sender',
+      key: 'message_sender',
+      align: 'center',
+    },
     {
       //      title: 'Details',
       dataIndex: 'id',
@@ -214,10 +172,6 @@ const ResellerChildrenTable = (props) => {
       ),
     },
   ];
-
-  //  const columns = authority?.currentAuthority?.includes('show_tech_details')
-  //    ? cols_base.concat(cols_plus)
-  //    : cols_base;
 
   const onAccountDetailsDrawerIdClose = () => {
     setIsAccountDetailsDrawerIdVisible(false);

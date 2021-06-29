@@ -84,6 +84,7 @@ export default {
   'core.AddFee': 'Add fee',
   'core.Cancel': 'Cancel',
   'core.Subject': 'Subject',
+  'core.Sender': 'Sender',
   'core.Delete': 'Delete',
   'core.DeleteThisLedger': 'Delete this ledger',
   'core.IpAddress': 'IP address',

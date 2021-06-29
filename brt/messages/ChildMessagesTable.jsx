@@ -66,6 +66,7 @@ const ResellerChildrenTable = (props) => {
       title: formatMessage({ id: 'core.date', defaultMessage: 'Date' }),
       dataIndex: 'date',
       key: 'date',
+      width: '7%',
       align: 'center',
       sorter: (a, b) => {
         if (a.contract_ts && b.contract_ts) {
@@ -105,6 +106,12 @@ const ResellerChildrenTable = (props) => {
       title: formatMessage({ id: 'core.Subject', defaultMessage: 'Subject' }),
       dataIndex: 'message_subject',
       key: 'message_subject',
+      align: 'center',
+    },
+    {
+      title: formatMessage({ id: 'core.Sender', defaultMessage: 'Sender' }),
+      dataIndex: 'message_sender',
+      key: 'message_sender',
       align: 'center',
     },
     {
