@@ -57,7 +57,8 @@ const AccountContacts = (props) => {
       title: formatMessage({ id: 'core.Phone', defaultMessage: 'Phone' }),
       key: 'phone',
       render: (text, record, index) =>
-        record.contact.phone.concat(record.contact.work_phone).map((phone) => {
+ //       record.contact.phone.concat(record.contact.work_phone).map((phone) => {
+        [...new Set([...record.contact.phone, ...record.contact.work_phone])].map((phone) => {
           const phoneNumber = findPhoneNumbersInText(phone, 'RU');
           return phone ? (
             <Tag
@@ -76,7 +77,7 @@ const AccountContacts = (props) => {
       key: 'email',
       align: 'center',
       render: (text, record, index) =>
-        record.contact.email.map((email) =>
+        [...new Set(record.contact.email)].map((email) =>
           email ? (
             <Tag
               key={`email${index}tagkey${email.replace(/[^A-Za-z0-9]/g, '')}`}
