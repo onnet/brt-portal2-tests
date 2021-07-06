@@ -114,6 +114,7 @@ export default {
   'brt.vapcnt_done': 'ОПИСАНИЕ СОБЫТИЙ ПО ДОПОЛНИТЕЛЬНЫМ ОПЕРАЦИЯМ С КОНТЕЙНЕРАМИ',
   'brt.weighting_done': 'ВЫПОЛНЕНИЕ ЗАЯВОК НА ВЗВЕШИВАНИЕ',
   'brt.move_int': 'ПЕРЕМЕЩЕНИЕ КОНТЕЙНЕРА',
+  'brt.svh_isover': 'ВЫПУСК ПОСЛЕДНЕЙ ПАРТИИ ТОВАРА',
   'brt.nominee_order_confirm': 'НОМИНАЦИЯ КОНТЕЙНЕРА',
   'menu.home': 'Home',
   'menu.dashboard': 'Dashboard',
