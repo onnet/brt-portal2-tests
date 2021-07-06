@@ -21,7 +21,7 @@ export default defineConfig({
   targets: {
     ie: 11,
   },
-  // extraBabelPlugins: ['transform-remove-console'],
+//  extraBabelPlugins: ['transform-remove-console'],
   exportStatic: {},
   routes: [
     { path: '/', redirect: '/ext/main' },
@@ -137,6 +137,11 @@ export default defineConfig({
                 },
               ],
             },
+            {
+              name: 'messages',
+              path: '/int/brt/messages',
+              component: './brt-portal/brt/accounts',
+            },
           ],
         },
 
@@ -163,7 +168,7 @@ export default defineConfig({
               name: 'services_provided',
               path: '/int/fins/services_provided',
               component: './brt-portal/brt/consumer_portal/services_provided',
-              authority: ['consumer'],
+              authority: ['consumer_services_provided'],
             },
             {
               name: 'reconciliation',
@@ -177,7 +182,7 @@ export default defineConfig({
           name: 'containers',
           icon: 'appstore',
           path: '/int/cnts',
-          authority: ['consumer'],
+          authority: ['consumer_containers'],
           routes: [
             {
               name: 'at_terminal',

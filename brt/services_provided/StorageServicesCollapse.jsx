@@ -9,16 +9,7 @@ import { branchEndObjects } from '@/pages/onnet-portal/core/utils/subroutine';
 const { Panel } = Collapse;
 
 const StorageServicesCollapse = (props) => {
-  const {
-    settings,
-    kz_account,
-    child_account,
-    brt_child_account,
-    stRates,
-    columns,
-    onServiceSelect,
-    rowCN,
-  } = props;
+  const { settings, kz_account, stRates, columns, onServiceSelect, rowCN } = props;
 
   const [onArrivalGeneral, setOnArrivalGeneral] = useState([]);
   const [onArrivalSpecial, setOnArrivalSpecial] = useState([]);
@@ -211,9 +202,7 @@ const StorageServicesCollapse = (props) => {
   );
 };
 
-export default connect(({ settings, kz_account, child_account, brt_child_account }) => ({
+export default connect(({ settings, kz_account }) => ({
   settings,
   kz_account,
-  child_account,
-  brt_child_account,
 }))(StorageServicesCollapse);

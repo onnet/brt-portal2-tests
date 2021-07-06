@@ -75,13 +75,10 @@ const AccountContracts = (props) => {
       title: formatMessage({ id: 'core.Balance', defaultMessage: 'Balance' }),
       dataIndex: 'balance',
       key: 'contract_balance',
-      render: (text, record) => (
-        numeral(
-                record.current_balance_jobj?.credit
-                -
-                record.current_balance_jobj?.debit
-               ).format('0,0.00').replace(/,/g, ' ')
-      ),
+      render: (text, record) =>
+        numeral(record.current_balance_jobj?.credit - record.current_balance_jobj?.debit)
+          .format('0,0.00')
+          .replace(/,/g, ' '),
       align: 'center',
     },
   ];
