@@ -49,7 +49,7 @@ const AccountContacts = (props) => {
       key: 'phone',
       render: (text, record, index) =>
         [...new Set([...record.contact.phone, ...record.contact.work_phone])].map((phone) => {
-    //    record.contact.phone.concat(record.contact.work_phone).map((phone) => {
+          //    record.contact.phone.concat(record.contact.work_phone).map((phone) => {
           const phoneNumber = findPhoneNumbersInText(phone, 'RU');
           return (
             <Tag
@@ -69,7 +69,7 @@ const AccountContacts = (props) => {
       align: 'center',
       render: (text, record, index) =>
         [...new Set(record.contact.email)].map((email) => (
-    //    record.contact.email.map((email) => (
+          //    record.contact.email.map((email) => (
           <Tag
             key={`${index}tagkey${email.replace(/[^A-Za-z0-9]/g, '')}`}
             color1={settings.primaryColor}

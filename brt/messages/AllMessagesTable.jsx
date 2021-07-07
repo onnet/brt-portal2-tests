@@ -8,6 +8,7 @@ import { InfoCircleOutlined, EditOutlined } from '@ant-design/icons';
 import { Card, Button, Table, Switch, Tooltip, Tag } from 'antd';
 import { useMediaQuery } from 'react-responsive';
 import { gregorianToDate, dateToGregorian } from 'onnet-portal/core/utils/subroutine';
+import { zbrtMessages } from '@/pages/brt-portal/services/zbrt';
 import info_details_fun from 'onnet-portal/core/components/info_details';
 import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
 import styles from 'onnet-portal/core/style.less';
@@ -18,7 +19,7 @@ import brtChildDocCommentModal from '../components/brtChildDocCommentModal';
 import AccountDetailsDrawerId from '../components/AccountDetailsDrawerId';
 
 const ResellerChildrenTable = (props) => {
-  const { settings, kz_account, brt_children, brt_account, authority } = props;
+  const { dispatch, settings, kz_account, brt_children, brt_account, authority } = props;
   const { formatMessage } = useIntl();
 
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
@@ -31,13 +32,27 @@ const ResellerChildrenTable = (props) => {
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
 
   useEffect(() => {
-    if (brt_children?.data) {
+    if (kz_account.data) {
       setDataSourceLoading(true);
-      setDataSales(brt_children.data);
-      setDataSource(brt_children.data);
+      zbrtMessages({ account_id: kz_account.data?.id, method: 'GET' })
+        .then((resp) => {
+          console.log('zbrtMessages: ', resp);
+          setDataSales(resp.data);
+          setDataSource(resp.data);
+        })
+        .catch(() => console.log('Oops errors!'));
+
+      dispatch({
+        type: 'kz_children/refresh',
+        payload: { account_id: kz_account.data?.id, method: 'GET' },
+      });
+      dispatch({
+        type: 'brt_children/refresh',
+        payload: { account_id: kz_account.data?.id, method: 'GET' },
+      });
       setDataSourceLoading(false);
     }
-  }, [brt_children, authority]);
+  }, [kz_account]);
 
   const onSearchChange = (value) => {
     console.log('Value: ', value);
@@ -63,57 +78,72 @@ const ResellerChildrenTable = (props) => {
 
   const columns = [
     {
+      title: formatMessage({ id: 'core.Subject', defaultMessage: 'Subject' }),
+      dataIndex: 'subj_txt',
+      key: 'subj_txt',
+      //      width: '50%',
+      ellipsis: true,
+      render: (text, record) => (
+        <Button
+          size="small"
+          type="link"
+          onClick={() => {
+            console.log('event', event);
+            //            const result = dataSource.find(({ id }) => id === record.id);
+            //            console.log('result', result);
+            //            info_details_fun(result);
+            console.log('record.id: ', record.id);
+            setSelectedAccountId(record.id);
+            setIsAccountDetailsDrawerIdVisible(true);
+          }}
+        >
+          {text}
+        </Button>
+      ),
+    },
+    {
+      title: formatMessage({ id: 'core.LastReplier', defaultMessage: 'Last replier' }),
+      dataIndex: 'last_replier',
+      key: 'last_replier',
+      align: 'center',
+      render: (text, record) => (
+        <span>
+          {record.last_replier?.first_name} {record.last_replier?.last_name} (
+          {record.last_replier?.username})
+        </span>
+      ),
+    },
+    {
       title: formatMessage({ id: 'core.date', defaultMessage: 'Date' }),
       dataIndex: 'date',
       key: 'date',
-      width: '7%',
+      width: '9%',
       align: 'center',
       sorter: (a, b) => {
-        if (a.contract_ts && b.contract_ts) {
-          return a.contract_ts - b.contract_ts;
-        } else if (a.contract_ts) {
+        if (a.modified && b.modified) {
+          return a.modified - b.modified;
+        } else if (a.modified) {
           return 1;
-        } else if (b.contract_ts) {
+        } else if (b.modified) {
           return -1;
         }
         return 0;
       },
       render: (text, record) => {
-        if (record.contract_ts) {
-          return <Moment format="DD-MM-YYYY">{gregorianToDate(record.contract_ts)}</Moment>;
+        if (record.modified) {
+          return <Moment format="DD-MM-YYYY HH:mm">{gregorianToDate(record.modified)}</Moment>;
         } else {
           return null;
         }
       },
-      filters: [
-        {
-          text: '2020',
-          value: '2020',
-        },
-        {
-          text: '2021',
-          value: '2021',
-        },
-      ],
-      onFilter: (value, record) => {
-        let yearBegin = dateToGregorian(new Date(value + '-01-01'));
-        let yearEnd = dateToGregorian(new Date(value + '-12-31'));
-        let result = record.contract_ts > yearBegin && record.contract_ts < yearEnd;
-        return result;
-      },
-    },
-    {
-      title: formatMessage({ id: 'core.Subject', defaultMessage: 'Subject' }),
-      dataIndex: 'message_subject',
-      key: 'message_subject',
-      align: 'center',
     },
     {
       title: formatMessage({ id: 'reseller_portal.account_name', defaultMessage: 'Account name' }),
       dataIndex: 'name',
       key: 'name',
-      width: '25%',
+      //     width: '20%',
       ellipsis: true,
+      align: 'center',
       render: (text, record) => (
         <Button
           size="small"
@@ -138,38 +168,27 @@ const ResellerChildrenTable = (props) => {
           {text}
         </Button>
       ),
-      filters: tags_filters,
-      onFilter: (value, record) => {
-        let result = record.tags?.includes(value);
-        return result;
+    },
+    {
+      title: formatMessage({ id: 'core.Replies', defaultMessage: 'Replies' }),
+      dataIndex: 'comments_amount',
+      key: 'comments_amount',
+      width: '9%',
+      align: 'center',
+    },
+    {
+      title: formatMessage({ id: 'core.LastActivity', defaultMessage: 'Last activity' }),
+      dataIndex: 'last_activity',
+      key: 'last_activity',
+      align: 'center',
+      width: '9%',
+      render: (text, record) => {
+        if (record.modified) {
+          return <Moment fromNow>{gregorianToDate(record.modified)}</Moment>;
+        } else {
+          return null;
+        }
       },
-    },
-    {
-      title: formatMessage({ id: 'core.Sender', defaultMessage: 'Sender' }),
-      dataIndex: 'message_sender',
-      key: 'message_sender',
-      align: 'center',
-    },
-    {
-      //      title: 'Details',
-      dataIndex: 'id',
-      width: '3%',
-      key: 'id',
-      align: 'center',
-      render: (text, record) => (
-        <InfoCircleOutlined
-          style={{ color: settings.primaryColor }}
-          onClick={(event) => {
-            console.log('event', event);
-            //            const result = dataSource.find(({ id }) => id === record.id);
-            //            console.log('result', result);
-            //            info_details_fun(result);
-            console.log('record.id: ', record.id);
-            setSelectedAccountId(record.id);
-            setIsAccountDetailsDrawerIdVisible(true);
-          }}
-        />
-      ),
     },
   ];
 

@@ -57,7 +57,7 @@ const AccountContacts = (props) => {
       title: formatMessage({ id: 'core.Phone', defaultMessage: 'Phone' }),
       key: 'phone',
       render: (text, record, index) =>
- //       record.contact.phone.concat(record.contact.work_phone).map((phone) => {
+        //       record.contact.phone.concat(record.contact.work_phone).map((phone) => {
         [...new Set([...record.contact.phone, ...record.contact.work_phone])].map((phone) => {
           const phoneNumber = findPhoneNumbersInText(phone, 'RU');
           return phone ? (

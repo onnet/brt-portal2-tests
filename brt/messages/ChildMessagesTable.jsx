@@ -21,6 +21,8 @@ const ResellerChildrenTable = (props) => {
   const { settings, kz_account, brt_children, brt_account, authority } = props;
   const { formatMessage } = useIntl();
 
+  const [isAddMessageDrawer, setIsAddMessageDrawer] = useState(false);
+
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
   const [dataSource, setDataSource] = useState([]);
   const [dataSales, setDataSales] = useState([]);
@@ -147,29 +149,30 @@ const ResellerChildrenTable = (props) => {
         <Card.Meta
           title={
             <Fragment>
-                <Tooltip
-                  placement="bottom"
-                  title={formatMessage({
-                    id: 'core.add_message_btn',
-                    defaultMessage: 'add message',
-                  })}
-                  arrowPointAtCenter
-                  color={settings.primaryColor}
-                >
-                  <Button
-                    danger
-                    type="link"
-                    size="small"
-                    icon={<PlusCircleOutlined style={{ color: settings.primaryColor }} />}
-                    onClick={() => {
-                      console.log('Add message clicked');
-                    }}
-                  />
-                </Tooltip>
+              <Tooltip
+                placement="bottom"
+                title={formatMessage({
+                  id: 'core.add_message_btn',
+                  defaultMessage: 'add message',
+                })}
+                arrowPointAtCenter
+                color={settings.primaryColor}
+              >
+                <Button
+                  danger
+                  type="link"
+                  size="small"
+                  icon={<PlusCircleOutlined style={{ color: settings.primaryColor }} />}
+                  onClick={() => {
+                    console.log('Add message clicked');
+                    setIsAddMessageDrawer(true);
+                  }}
+                />
+              </Tooltip>
 
               <HeaderSearch
                 className={`${gh_styles.action} ${gh_styles.search}`}
-                style={{ marginLeft: '1em', display: 'inline-flex', }}
+                style={{ marginLeft: '1em', display: 'inline-flex' }}
                 onSearch={(value) => {
                   console.log('input', value);
                 }}

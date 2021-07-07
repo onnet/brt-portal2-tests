@@ -74,6 +74,10 @@ export function zbrtContacts(params: FormDataTyp): Promise<any> {
   return kzRequest(`${accountsUrl(params)}/zbrt_contacts`, params);
 }
 
+export function zbrtMessages(params: FormDataTyp): Promise<any> {
+  return kzRequest(`${accountsUrl(params)}/zbrt_messages`, params);
+}
+
 export function zbrtContainers(params: FormDataTyp): Promise<any> {
   if (params.cnt_lookup_key) {
     return kzRequest(
