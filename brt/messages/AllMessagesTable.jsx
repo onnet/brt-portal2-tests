@@ -16,7 +16,7 @@ import table_styles from '../components/BRTChildrenTable.less';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
 import brtChildDocCommentModal from '../components/brtChildDocCommentModal';
-import AccountDetailsDrawerId from '../components/AccountDetailsDrawerId';
+import MessageDrawer from '../components/MessageDrawer';
 
 const ResellerChildrenTable = (props) => {
   const { dispatch, settings, kz_account, brt_children, brt_account, authority } = props;
@@ -26,7 +26,8 @@ const ResellerChildrenTable = (props) => {
   const [dataSource, setDataSource] = useState([]);
   const [dataSales, setDataSales] = useState([]);
   const [dataSourceLoading, setDataSourceLoading] = useState(true);
-  const [isAccountDetailsDrawerIdVisible, setIsAccountDetailsDrawerIdVisible] = useState(false);
+  const [isMessageDrawerVisible, setIsMessageDrawerVisible] = useState(false);
+  const [selectedMessageId, setSelectedMessageId] = useState(false);
   const [selectedAccountId, setSelectedAccountId] = useState(false);
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
@@ -93,8 +94,9 @@ const ResellerChildrenTable = (props) => {
             //            console.log('result', result);
             //            info_details_fun(result);
             console.log('record.id: ', record.id);
-            setSelectedAccountId(record.id);
-            setIsAccountDetailsDrawerIdVisible(true);
+            setSelectedMessageId(record.id);
+            setSelectedAccountId(record.account_id);
+            setIsMessageDrawerVisible(true);
           }}
         >
           {text}
@@ -192,8 +194,8 @@ const ResellerChildrenTable = (props) => {
     },
   ];
 
-  const onAccountDetailsDrawerIdClose = () => {
-    setIsAccountDetailsDrawerIdVisible(false);
+  const onMessageDrawerClose = () => {
+    setIsMessageDrawerVisible(false);
   };
 
   return (
@@ -247,9 +249,10 @@ const ResellerChildrenTable = (props) => {
           }
         />
       </Card>
-      <AccountDetailsDrawerId
-        isAccountDetailsDrawerIdVisible={isAccountDetailsDrawerIdVisible}
-        onAccountDetailsDrawerIdClose={onAccountDetailsDrawerIdClose}
+      <MessageDrawer
+        isMessageDrawerVisible={isMessageDrawerVisible}
+        onMessageDrawerClose={onMessageDrawerClose}
+        selectedMessageId={selectedMessageId}
         selectedAccountId={selectedAccountId}
       />
     </Fragment>
