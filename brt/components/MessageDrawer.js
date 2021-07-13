@@ -111,12 +111,6 @@ const MessageDrawer = (props) => {
     {
       title: 'Title 4',
     },
-    {
-      title: 'Title 5',
-    },
-    {
-      title: 'Title 6',
-    },
   ];
 
   const upload_props = {
@@ -136,6 +130,21 @@ const MessageDrawer = (props) => {
       }
     },
   };
+
+  function att_to_list(message, cmt_ts) {
+                            console.log("inside List dataSource ts:", cmt_ts);
+                            console.log("message?.comments[cmt_ts]:", message?.comments[cmt_ts]);
+                            console.log("message?.comments[cmt_ts]?.comment_attachments:", message?.comments[cmt_ts]?.comment_attachments);
+                            const attachments_ts = message?.comments[cmt_ts]?.comment_attachments
+                              ? Object.keys(message?.comments[cmt_ts]?.comment_attachments).sort(function (a, b) {
+                                  return b - a;
+                                })
+                              : [];
+                            console.log("attachments_ts: ", attachments_ts);
+                            const att_jobjs = attachments_ts.map((att_ts, idx) => message?.comments[cmt_ts]?.comment_attachments[att_ts]);
+                            console.log("att_jobjs: ", att_jobjs);
+                            return att_jobjs;
+  }
 
   return (
     <Drawer
@@ -176,54 +185,64 @@ const MessageDrawer = (props) => {
                     <span style={{ color: settings.primaryColor, paddingBottom: '2em' }}>
                       {message?.comments[cmt_ts].comment_txt}
                     </span>
-                    <div
-                      style={{ paddingTop: '1em', paddingLeft: '1.5em', paddingBottom: '0.5em' }}
-                    >
-                      Attachments
-                      <Upload {...upload_props}>
-                        <Tooltip
-                          placement="bottom"
-                          title={formatMessage({
-                            id: 'core.add_service_btn',
-                            defaultMessage: 'add service',
-                          })}
-                          arrowPointAtCenter
-                          color={settings.primaryColor}
+                    {message?.comments[cmt_ts]?.comment_attachments ? (
+                      <Fragment>
+                        <div
+                          style={{
+                            paddingTop: '1em',
+                            paddingLeft: '1.5em',
+                            paddingBottom: '0.5em',
+                          }}
                         >
-                          <Button
-                            danger
-                            type="link"
-                            size="small"
-                            icon={<PlusCircleOutlined style={{ color: settings.primaryColor }} />}
-                            //        onClick={() => {
-                            //          setDailyFeeDocId(record?.id);
-                            //          setIsRatesDrawerEditDailyServices(true);
-                            //          console.log('Add service clicked: ', record?.id);
-                            //        }}
-                          />
-                        </Tooltip>
-                      </Upload>
-                    </div>
-                    <List
-                      grid={{
-                        gutter: 16,
-                        xs: 1,
-                        sm: 2,
-                        md: 4,
-                        lg: 4,
-                        xl: 6,
-                        xxl: 3,
-                      }}
-                      size="small"
-                      dataSource={list_data}
-                      renderItem={(item) => (
-                        <List.Item>
-                          <Card size="small" title={item.title}>
-                            Card content
-                          </Card>
-                        </List.Item>
-                      )}
-                    />
+                          Attachments
+                          <Upload {...upload_props}>
+                            <Tooltip
+                              placement="bottom"
+                              title={formatMessage({
+                                id: 'core.add_document',
+                                defaultMessage: 'add document',
+                              })}
+                              arrowPointAtCenter
+                              color={settings.primaryColor}
+                            >
+                              <Button
+                                danger
+                                type="link"
+                                size="small"
+                                icon={
+                                  <PlusCircleOutlined style={{ color: settings.primaryColor }} />
+                                }
+                                //        onClick={() => {
+                                //          setDailyFeeDocId(record?.id);
+                                //          setIsRatesDrawerEditDailyServices(true);
+                                //          console.log('Add service clicked: ', record?.id);
+                                //        }}
+                              />
+                            </Tooltip>
+                          </Upload>
+                        </div>
+                        <List
+                          grid={{
+                            gutter: 16,
+                            xs: 1,
+                            sm: 2,
+                            md: 4,
+                            lg: 4,
+                            xl: 6,
+                            xxl: 3,
+                          }}
+                          size="small"
+                          dataSource={att_to_list(message, cmt_ts)}
+                          renderItem={(item) => (
+                            <List.Item>
+                              <Card size="small" title={item.filename}>
+                                Card content
+                              </Card>
+                            </List.Item>
+                          )}
+                        />
+                      </Fragment>
+                    ) : null}
                   </Fragment>
                 />
               </Card>

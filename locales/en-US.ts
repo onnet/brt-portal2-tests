@@ -368,6 +368,7 @@ export default {
   'core.send_btn': 'send',
   'core.Send_btn': 'Send',
   'core.add_edit_service_btn': 'add/edit service',
+  'core.add_document': 'add document',
   'core.add_service_btn': 'add service',
   'core.add_message_btn': 'add message',
   'core.remove_all_btn': 'remove all services',

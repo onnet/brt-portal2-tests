@@ -223,6 +223,7 @@ export default {
   'core.send_btn': 'отправить',
   'core.Send_btn': 'Отправить',
   'core.add_edit_service_btn': 'добавить/редактировать услуги текущего периода',
+  'core.add_document': 'добавить документ',
   'core.add_service_btn': 'добавить услугу',
   'core.add_message_btn': 'добавить сообщение',
   'core.remove_all_btn': 'удалить все услуги',
