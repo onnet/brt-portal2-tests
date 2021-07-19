@@ -111,7 +111,7 @@ const ResellerChildrenTable = (props) => {
       render: (text, record) => (
         <span>
           {record.last_replier?.first_name} {record.last_replier?.last_name} (
-          {record.last_replier?.username})
+          {record.last_replier?.email ? record.last_replier?.email : record.last_replier?.username})
         </span>
       ),
     },

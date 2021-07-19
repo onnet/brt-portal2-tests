@@ -22,7 +22,11 @@ import {
   Input,
 } from 'antd';
 import { FileOutlined, UploadOutlined, PlusCircleOutlined, PlusOutlined } from '@ant-design/icons';
-import { zbrtMessages, zbrtMessagesAtt } from '@/pages/brt-portal/services/zbrt';
+import {
+  zbrtMessages,
+  zbrtMessagesComments,
+  zbrtMessagesAtt,
+} from '@/pages/brt-portal/services/zbrt';
 import { reactJsonProps } from 'onnet-portal/core/utils/props';
 import { gregorianToDate } from 'onnet-portal/core/utils/subroutine';
 import { cardProps } from 'onnet-portal/core/utils/props';
@@ -188,6 +192,22 @@ const MessageDrawer = (props) => {
     console.log('handleEditorSubmit value: ', value);
     console.log('handleEditorSubmit editorValue: ', editorValue);
     console.log('handleEditorSubmit: ', e);
+    zbrtMessagesComments({
+      account_id: selectedAccountId,
+      doc_id: selectedMessageId,
+      method: 'POST',
+      data: { comment_txt: editorValue },
+    })
+      .then((resp) => {
+        console.log('zbrtMessagesComments resp: ', resp);
+        RefreshState();
+        setEditorValue('');
+        setAddCommentHidden(true);
+      })
+      .catch(() => {
+        console.log('zbrtMessagesComments errors!');
+        ant_message.error('comment failed.');
+      });
   };
 
   const handleEditorCancel = () => {
@@ -289,7 +309,10 @@ const MessageDrawer = (props) => {
                 </small>
                 <b style={{ color: settings.primaryColor, paddingLeft: '1em' }}>
                   {message?.comments[cmt_ts].first_name} {message?.comments[cmt_ts].last_name} (
-                  {message?.comments[cmt_ts].username})
+                  {message?.comments[cmt_ts].email
+                    ? message?.comments[cmt_ts].email
+                    : message?.comments[cmt_ts].username}
+                  )
                 </b>
                 {message?.comments[cmt_ts]?.comment_attachments?.length > 0 ? (
                   <b style={{ color: settings.primaryColor, paddingLeft: '1em' }}>

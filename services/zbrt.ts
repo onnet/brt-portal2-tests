@@ -82,6 +82,10 @@ export function zbrtMessages(params: FormDataTyp): Promise<any> {
   return kzRequest(`${accountsUrl(params)}/zbrt_messages`, params);
 }
 
+export function zbrtMessagesComments(params: FormDataTyp): Promise<any> {
+  return kzRequest(`${accountsUrl(params)}/zbrt_messages/${params.doc_id}/msg_comments`, params);
+}
+
 export function zbrtMessagesAtt(params: FormDataTyp): Promise<any> {
   if (params.method == 'PUT' || params.method == 'POST' || params.method == 'DELETE') {
     //    const url = `${accountsUrl(params)}/zbrt_messages/${params.doc_id}/attachments?filename=${params.filename}`;
