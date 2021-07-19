@@ -7,7 +7,6 @@ import { masonryBreakpointCols } from 'onnet-portal/core/utils/props';
 import BRTChildFlush from '../components/BRTChildFlush';
 import BRTChildSearch from '../components/BRTChildSearch';
 import AllMessagesTable from './AllMessagesTable';
-import ChildMessagesTable from './ChildMessagesTable';
 
 const BRTPortal = (props) => {
   const { dispatch, kz_account, brt_children, brt_child_account } = props;

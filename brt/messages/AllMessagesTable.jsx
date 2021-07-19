@@ -19,7 +19,15 @@ import brtChildDocCommentModal from '../components/brtChildDocCommentModal';
 import MessageDrawer from '../components/MessageDrawer';
 
 const ResellerChildrenTable = (props) => {
-  const { dispatch, settings, kz_account, brt_children, brt_account, authority } = props;
+  const {
+    dispatch,
+    settings,
+    kz_account,
+    brt_children,
+    brt_account,
+    authority,
+    child_account,
+  } = props;
   const { formatMessage } = useIntl();
 
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
@@ -35,9 +43,10 @@ const ResellerChildrenTable = (props) => {
   useEffect(() => {
     if (kz_account.data) {
       setDataSourceLoading(true);
-      zbrtMessages({ account_id: child_account.data?.id ? child_account.data?.id : kz_account.data?.id
-                   , method: 'GET'
-                   })
+      zbrtMessages({
+        account_id: child_account.data?.id ? child_account.data?.id : kz_account.data?.id,
+        method: 'GET',
+      })
         .then((resp) => {
           console.log('zbrtMessages: ', resp);
           setDataSales(resp.data);
@@ -261,10 +270,13 @@ const ResellerChildrenTable = (props) => {
   );
 };
 
-export default connect(({ settings, kz_account, brt_children, brt_account, authority }) => ({
-  settings,
-  kz_account,
-  brt_children,
-  brt_account,
-  authority,
-}))(ResellerChildrenTable);
+export default connect(
+  ({ settings, kz_account, brt_children, brt_account, authority, child_account }) => ({
+    settings,
+    kz_account,
+    brt_children,
+    brt_account,
+    authority,
+    child_account,
+  }),
+)(ResellerChildrenTable);
