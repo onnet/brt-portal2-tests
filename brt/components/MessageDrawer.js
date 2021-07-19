@@ -5,7 +5,7 @@ import { useMediaQuery } from 'react-responsive';
 import numeral from 'numeral';
 import Moment from 'react-moment';
 import moment from 'moment';
-import { useIntl, connect } from 'umi';
+import { useIntl, connect, getDvaApp } from 'umi';
 import {
   Drawer,
   Collapse,
@@ -18,9 +18,11 @@ import {
   Upload,
   message as ant_message,
   Button,
+  Form,
+  Input,
 } from 'antd';
-import { FileOutlined, UploadOutlined, PlusCircleOutlined } from '@ant-design/icons';
-import { zbrtMessages } from '@/pages/brt-portal/services/zbrt';
+import { FileOutlined, UploadOutlined, PlusCircleOutlined, PlusOutlined } from '@ant-design/icons';
+import { zbrtMessages, zbrtMessagesAtt } from '@/pages/brt-portal/services/zbrt';
 import { reactJsonProps } from 'onnet-portal/core/utils/props';
 import { gregorianToDate } from 'onnet-portal/core/utils/subroutine';
 import { cardProps } from 'onnet-portal/core/utils/props';
@@ -29,11 +31,26 @@ import { branchEndObjects } from '@/pages/onnet-portal/core/utils/subroutine';
 import ResellerAccountIdRoles from './ResellerAccountIdRoles';
 import ResellerAccountIdTags from './ResellerAccountIdTags';
 import { zbrtVariables } from '@/pages/brt-portal/services/zbrt';
+import {
+  kzRequest,
+  accountsUrl,
+  timeRange,
+  JSON_HEADERS,
+  PDF_HEADERS,
+  CSV_HEADERS,
+} from 'onnet-portal/core/services/kazoo';
 
 const { Panel } = Collapse;
+const { TextArea } = Input;
 
 const MessageDrawer = (props) => {
   const [message, setMessage] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  const [fileList, setFileList] = useState([]);
+  const [commentId, setCommentId] = useState(false);
+  const [editorSubmitting, setEditorSubmitting] = useState(false);
+  const [editorValue, setEditorValue] = useState('');
+  const [addCommentHidden, setAddCommentHidden] = useState(true);
 
   const {
     settings,
@@ -76,79 +93,182 @@ const MessageDrawer = (props) => {
       })
     : [];
 
-  const data = comments_ts.map((cmt_ts, idx) => ({
-    actions: [<span key="comment-list-reply-to-0">Reply to</span>],
-    author: 'Han Solo',
-    author: (
-      <b style={{ color: settings.primaryColor, paddingLeft: '1em' }}>
-        {message?.comments[cmt_ts].first_name} {message?.comments[cmt_ts].last_name} (
-        {message?.comments[cmt_ts].username})
-      </b>
-    ),
-    //   avatar: 'https://zos.alipayobjects.com/rmsportal/ODTLcjxAfvqbxHnVXCYX.png',
-    content: <p>{message?.comments[cmt_ts].comment_txt}</p>,
-    datetime: (
-      <Tooltip
-        title={moment(gregorianToDate(message?.comments[cmt_ts].comment_timestamp)).format(
-          'YYYY-MM-DD HH:mm:ss',
-        )}
-      >
-        <Moment fromNow>{gregorianToDate(message?.comments[cmt_ts].comment_timestamp)}</Moment>
-      </Tooltip>
-    ),
-  }));
-
-  const list_data = [
-    {
-      title: 'Title 1',
-    },
-    {
-      title: 'Title 2',
-    },
-    {
-      title: 'Title 3',
-    },
-    {
-      title: 'Title 4',
-    },
-  ];
-
   const upload_props = {
-    //  name: 'file',
-    //  action: 'https://www.mocky.io/v2/5cc8019d300000980a055e76',
-    //  headers: {
-    //    authorization: 'authorization-text',
-    //  },
-    onChange(info) {
-      if (info.file.status !== 'uploading') {
-        console.log(info.file, info.fileList);
-      }
-      if (info.file.status === 'done') {
-        ant_message.success(`${info.file.name} file uploaded successfully`);
-      } else if (info.file.status === 'error') {
-        ant_message.error(`${info.file.name} file upload failed.`);
-      }
+    //    onRemove: (file) => {
+    //      const index = fileList.indexOf(file);
+    //      const newFileList = fileList.slice();
+    //      newFileList.splice(index, 1);
+    //      setFileList(newFileList);
+    //    },
+    //    beforeUpload: (file) => {
+    //      const newFileList = [...fileList, file];
+    //      setFileList(newFileList);
+    //      console.log('newFileList: ', newFileList);
+    //      //      return false;
+    //    },
+    customRequest: async (options) => {
+      console.log('customRequest options: ', options);
+      const { onSuccess, onError, file, onProgress } = options;
+      const formData = new FormData();
+      formData.append('file', file);
+      formData.append(
+        'data',
+        JSON.stringify({ data: { filename: file.name, comment_id: commentId } }),
+      );
+      zbrtMessagesAtt({
+        headers: {
+          'X-Auth-Token': getDvaApp()._store.getState().kz_login.auth_token,
+        },
+
+        account_id: selectedAccountId,
+        doc_id: selectedMessageId,
+        method: 'POST',
+        filename: file.name,
+        data: formData,
+      })
+        .then((resp) => {
+          console.log('zbrtMessagesAtt resp: ', resp);
+          setFileList([]);
+          setUploading(false);
+          ant_message.success('upload successfully.');
+          RefreshState();
+        })
+        .catch(() => {
+          console.log('zbrtMessagesAtt errors!');
+          setUploading(false);
+          ant_message.error('upload failed.');
+        });
     },
+    fileList,
   };
 
   function att_to_list(message, cmt_ts) {
-                            console.log("inside List dataSource ts:", cmt_ts);
-                            console.log("message?.comments[cmt_ts]:", message?.comments[cmt_ts]);
-                            console.log("message?.comments[cmt_ts]?.comment_attachments:", message?.comments[cmt_ts]?.comment_attachments);
-                            const attachments_ts = message?.comments[cmt_ts]?.comment_attachments
-                              ? Object.keys(message?.comments[cmt_ts]?.comment_attachments).sort(function (a, b) {
-                                  return b - a;
-                                })
-                              : [];
-                            console.log("attachments_ts: ", attachments_ts);
-                            const att_jobjs = attachments_ts.map((att_ts, idx) => message?.comments[cmt_ts]?.comment_attachments[att_ts]);
-                            console.log("att_jobjs: ", att_jobjs);
-                            return att_jobjs;
+    console.log('inside List dataSource ts:', cmt_ts);
+    console.log('message?.comments[cmt_ts]:', message?.comments[cmt_ts]);
+    console.log(
+      'message?.comments[cmt_ts]?.comment_attachments:',
+      message?.comments[cmt_ts]?.comment_attachments,
+    );
+    const attachments_ts = message?.comments[cmt_ts]?.comment_attachments
+      ? Object.keys(message?.comments[cmt_ts]?.comment_attachments).sort(function (a, b) {
+          return b - a;
+        })
+      : [];
+    console.log('attachments_ts: ', attachments_ts);
+    const att_jobjs = attachments_ts.map(
+      (att_ts, idx) => message?.comments[cmt_ts]?.comment_attachments[att_ts],
+    );
+    console.log('att_jobjs: ', att_jobjs);
+    const att_jobjs2 = [...att_jobjs, { key: 'value' }];
+    console.log('att_jobjs2: ', att_jobjs2);
+    return att_jobjs2;
   }
+
+  //const Editor = ({ onChange, onSubmit, submitting, value }) => (
+  //  <>
+  //    <Form.Item>
+  //      <TextArea rows={4} onChange={onChange} />
+  //    </Form.Item>
+  //    <Form.Item>
+  //      <Button htmlType="submit" loading={submitting} onClick={onSubmit} type="primary">
+  //        Add Comment
+  //      </Button>
+  //    </Form.Item>
+  //  </>
+  //);
+
+  const handleEditorChange = (e) => {
+    setEditorValue(e.target.value);
+    console.log('handleEditorChange e.target.value: ', e.target.value);
+    console.log('handleEditorChange e.target: ', e.target);
+    console.log('handleEditorChange: ', e);
+  };
+
+  const handleEditorSubmit = (value, e) => {
+    console.log('handleEditorSubmit value: ', value);
+    console.log('handleEditorSubmit editorValue: ', editorValue);
+    console.log('handleEditorSubmit: ', e);
+  };
+
+  const handleEditorCancel = () => {
+    setEditorValue('');
+    setAddCommentHidden(true);
+  };
 
   return (
     <Drawer
-      title={<b style={{ color: settings.primaryColor }}>{message?.subj_txt}</b>}
+      title={
+        <Fragment>
+          {addCommentHidden ? (
+            <Fragment>
+              <b style={{ color: settings.primaryColor, marginRight: '0.5em' }}>
+                {message?.subj_txt}
+              </b>
+              <Tooltip
+                placement="bottom"
+                title={formatMessage({
+                  id: 'core.add_comment_btn',
+                  defaultMessage: 'add comment',
+                })}
+                arrowPointAtCenter
+                color={settings.primaryColor}
+              >
+                <Button
+                  danger
+                  type="link"
+                  size="small"
+                  icon={<PlusCircleOutlined style={{ color: settings.primaryColor }} />}
+                  onClick={() => {
+                    //          setDailyFeeDocId(record?.id);
+                    //          setIsRatesDrawerEditDailyServices(true);
+                    console.log('Add comment clicked: ', selectedMessageId);
+                    setAddCommentHidden(false);
+                  }}
+                />
+              </Tooltip>
+            </Fragment>
+          ) : (
+            <Fragment>
+              <b style={{ marginRight: '0.5em', marginBottom: '0.5em' }}>
+                {'Добавить комментарий к сообщению: '}
+              </b>
+              <b
+                style={{
+                  color: settings.primaryColor,
+                  marginRight: '0.5em',
+                  marginBottom: '0.5em',
+                }}
+              >
+                {message?.subj_txt}
+              </b>
+            </Fragment>
+          )}
+          <Form hidden={addCommentHidden} style={{ margin: '1em' }}>
+            <Form.Item>
+              <TextArea rows={4} onChange={handleEditorChange} value={editorValue} />
+            </Form.Item>
+            <Form.Item>
+              <Button
+                htmlType="submit"
+                loading={editorSubmitting}
+                onClick={handleEditorSubmit}
+                type="primary"
+              >
+                {formatMessage({
+                  id: 'core.Save',
+                  defaultMessage: 'Save',
+                })}
+              </Button>
+              <Button style={{ marginLeft: '1em' }} onClick={handleEditorCancel}>
+                {formatMessage({
+                  id: 'core.Cancel',
+                  defaultMessage: 'Cancel',
+                })}
+              </Button>
+            </Form.Item>
+          </Form>
+        </Fragment>
+      }
       width={isSmallDevice ? '100%' : '70%'}
       placement="right"
       onClose={onMessageDrawerClose}
@@ -185,64 +305,95 @@ const MessageDrawer = (props) => {
                     <span style={{ color: settings.primaryColor, paddingBottom: '2em' }}>
                       {message?.comments[cmt_ts].comment_txt}
                     </span>
-                    {message?.comments[cmt_ts]?.comment_attachments ? (
-                      <Fragment>
-                        <div
-                          style={{
-                            paddingTop: '1em',
-                            paddingLeft: '1.5em',
-                            paddingBottom: '0.5em',
-                          }}
-                        >
-                          Attachments
-                          <Upload {...upload_props}>
-                            <Tooltip
-                              placement="bottom"
-                              title={formatMessage({
-                                id: 'core.add_document',
-                                defaultMessage: 'add document',
-                              })}
-                              arrowPointAtCenter
-                              color={settings.primaryColor}
-                            >
-                              <Button
-                                danger
-                                type="link"
-                                size="small"
-                                icon={
-                                  <PlusCircleOutlined style={{ color: settings.primaryColor }} />
-                                }
-                                //        onClick={() => {
-                                //          setDailyFeeDocId(record?.id);
-                                //          setIsRatesDrawerEditDailyServices(true);
-                                //          console.log('Add service clicked: ', record?.id);
-                                //        }}
-                              />
-                            </Tooltip>
-                          </Upload>
-                        </div>
-                        <List
-                          grid={{
-                            gutter: 16,
-                            xs: 1,
-                            sm: 2,
-                            md: 4,
-                            lg: 4,
-                            xl: 6,
-                            xxl: 3,
-                          }}
-                          size="small"
-                          dataSource={att_to_list(message, cmt_ts)}
-                          renderItem={(item) => (
+                    <Fragment>
+                      <div
+                        style={{
+                          paddingTop: '1em',
+                          paddingLeft: '1.5em',
+                          paddingBottom: '0.5em',
+                        }}
+                      >
+                        {formatMessage({
+                          id: 'core.Files',
+                          defaultMessage: 'Files',
+                        })}
+                      </div>
+                      <List
+                        grid={{
+                          gutter: 16,
+                          xs: 1,
+                          sm: 2,
+                          md: 4,
+                          lg: 4,
+                          xl: 6,
+                          xxl: 3,
+                        }}
+                        size="small"
+                        dataSource={att_to_list(message, cmt_ts)}
+                        renderItem={(item) =>
+                          item.upload_ts ? (
                             <List.Item>
-                              <Card size="small" title={item.filename}>
-                                Card content
+                              <Card
+                                size="small"
+                                title={
+                                  <div style={{ textAlign: 'center' }}>
+                                    <Moment format="YYYY-MM-DD HH:mm:ss">
+                                      {gregorianToDate(item.upload_ts)}
+                                    </Moment>
+                                  </div>
+                                }
+                              >
+                                <p style={{ textAlign: 'center' }}>{item.filename}</p>
                               </Card>
                             </List.Item>
-                          )}
-                        />
-                      </Fragment>
-                    ) : null}
+                          ) : (
+                            <List.Item>
+                              <Card
+                                size="small"
+                                title={
+                                  <div style={{ textAlign: 'center' }}>
+                                    {formatMessage({
+                                      id: 'core.Upload_file',
+                                      defaultMessage: 'Upload file',
+                                    })}
+                                  </div>
+                                }
+                              >
+                                <div style={{ textAlign: 'center' }}>
+                                  <Upload {...upload_props}>
+                                    <Tooltip
+                                      placement="bottom"
+                                      title={formatMessage({
+                                        id: 'core.add_document',
+                                        defaultMessage: 'add document',
+                                      })}
+                                      arrowPointAtCenter
+                                      color={settings.primaryColor}
+                                    >
+                                      <Button
+                                        danger
+                                        type="link"
+                                        size="small"
+                                        icon={
+                                          <UploadOutlined
+                                            style={{ color: settings.primaryColor }}
+                                          />
+                                        }
+                                        onClick={() => {
+                                          setCommentId(cmt_ts);
+                                          //   setIsRatesDrawerEditDailyServices(true);
+                                          console.log('Add document clicked');
+                                        }}
+                                      />
+                                    </Tooltip>
+                                  </Upload>
+                                </div>
+                              </Card>
+                            </List.Item>
+                          )
+                        }
+                      />
+                    </Fragment>
                   </Fragment>
                 />
               </Card>

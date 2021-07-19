@@ -6,6 +6,7 @@ import {
   JSON_HEADERS,
   PDF_HEADERS,
   CSV_HEADERS,
+  ANY_HEADERS,
 } from 'onnet-portal/core/services/kazoo';
 
 export function zbrtVariables(params: FormDataTyp): Promise<any> {
@@ -79,6 +80,27 @@ export function zbrtMessages(params: FormDataTyp): Promise<any> {
     return kzRequest(`${accountsUrl(params)}/zbrt_messages/${params.doc_id}`, params);
   }
   return kzRequest(`${accountsUrl(params)}/zbrt_messages`, params);
+}
+
+export function zbrtMessagesAtt(params: FormDataTyp): Promise<any> {
+  if (params.method == 'PUT' || params.method == 'POST' || params.method == 'DELETE') {
+    //    const url = `${accountsUrl(params)}/zbrt_messages/${params.doc_id}/attachments?filename=${params.filename}`;
+    const url = `${accountsUrl(params)}/zbrt_messages/${params.doc_id}/attachments`;
+    console.log('ANY_HEADERS(params): ', ANY_HEADERS(params));
+    return request(url, {
+      //     mode: 'no-cors',
+      method: params.method,
+      headers: params.headers,
+      data: params.data,
+    });
+  } else {
+    const url = `${accountsUrl(params)}/zbrt_messages/${params.doc_id}/attachments`;
+    return request(url, {
+      method: 'GET',
+      headers: PDF_HEADERS(),
+      responseType: 'blob',
+    });
+  }
 }
 
 export function zbrtContainers(params: FormDataTyp): Promise<any> {
