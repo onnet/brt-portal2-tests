@@ -29,7 +29,7 @@ const AccountContacts = (props) => {
           if (isSubscribed) {
             setDataSource(resp);
             console.log(
-              `zbrtContracts child_account.data.id: ${child_account.data.id} resp: `,
+              `zbrtContacts child_account.data.id: ${child_account.data.id} resp: `,
               resp,
             );
           }

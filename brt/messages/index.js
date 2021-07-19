@@ -47,7 +47,8 @@ const BRTPortal = (props) => {
       key="pagewrapper"
       extra={[<BRTChildFlush key="extraFlush" />, <BRTChildSearch key="extraSearch" />]}
     >
-      {brt_child_account.data ? <ChildMessagesTable /> : <AllMessagesTable />}
+      {/* brt_child_account.data ? <ChildMessagesTable /> : <AllMessagesTable /> */}
+      <AllMessagesTable />
     </PageHeaderWrapper>
   );
 };
