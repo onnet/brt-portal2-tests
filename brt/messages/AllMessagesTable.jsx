@@ -35,7 +35,9 @@ const ResellerChildrenTable = (props) => {
   useEffect(() => {
     if (kz_account.data) {
       setDataSourceLoading(true);
-      zbrtMessages({ account_id: kz_account.data?.id, method: 'GET' })
+      zbrtMessages({ account_id: child_account.data?.id ? child_account.data?.id : kz_account.data?.id
+                   , method: 'GET'
+                   })
         .then((resp) => {
           console.log('zbrtMessages: ', resp);
           setDataSales(resp.data);
