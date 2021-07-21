@@ -36,7 +36,7 @@ const BRTPortal = (props) => {
       title={
         brt_child_account.data
           ? brt_child_account.data.mdm_stakeholder.name
-          : formatMessage({ id: 'menu.billing.accounts', defaultMessage: 'Accounts' })
+          : formatMessage({ id: 'core.Messages', defaultMessage: 'Messages' })
       }
       subTitle={
         brt_children?.page_size && !brt_child_account?.data ? (

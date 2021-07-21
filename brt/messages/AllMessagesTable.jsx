@@ -4,8 +4,8 @@ import moment from 'moment';
 import * as _ from 'lodash';
 import numeral from 'numeral';
 import { useIntl, connect, getDvaApp, history } from 'umi';
-import { InfoCircleOutlined, EditOutlined } from '@ant-design/icons';
-import { Card, Button, Table, Switch, Tooltip, Tag } from 'antd';
+import { InfoCircleOutlined, EditOutlined, PlusCircleOutlined } from '@ant-design/icons';
+import { Card, Button, Table, Switch, Tooltip, Tag, Form, Input } from 'antd';
 import { useMediaQuery } from 'react-responsive';
 import { gregorianToDate, dateToGregorian } from 'onnet-portal/core/utils/subroutine';
 import { zbrtMessages } from '@/pages/brt-portal/services/zbrt';
@@ -17,6 +17,8 @@ import { cardProps } from 'onnet-portal/core/utils/props';
 import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
 import brtChildDocCommentModal from '../components/brtChildDocCommentModal';
 import MessageDrawer from '../components/MessageDrawer';
+
+const { TextArea } = Input;
 
 const ResellerChildrenTable = (props) => {
   const {
@@ -64,7 +66,7 @@ const ResellerChildrenTable = (props) => {
       });
       setDataSourceLoading(false);
     }
-  }, [kz_account]);
+  }, [kz_account, child_account]);
 
   const onSearchChange = (value) => {
     console.log('Value: ', value);
@@ -88,7 +90,7 @@ const ResellerChildrenTable = (props) => {
 
   const tags_filters = brt_account.data?.available_tags.map((tag) => ({ text: tag, value: tag }));
 
-  const columns = [
+  const columns1 = [
     {
       title: formatMessage({ id: 'core.Subject', defaultMessage: 'Subject' }),
       dataIndex: 'subj_txt',
@@ -130,7 +132,7 @@ const ResellerChildrenTable = (props) => {
       title: formatMessage({ id: 'core.date', defaultMessage: 'Date' }),
       dataIndex: 'date',
       key: 'date',
-      width: '9%',
+      // width: '9%',
       align: 'center',
       sorter: (a, b) => {
         if (a.modified && b.modified) {
@@ -150,43 +152,52 @@ const ResellerChildrenTable = (props) => {
         }
       },
     },
-    {
-      title: formatMessage({ id: 'reseller_portal.account_name', defaultMessage: 'Account name' }),
-      dataIndex: 'name',
-      key: 'name',
-      //     width: '20%',
-      ellipsis: true,
-      align: 'center',
-      render: (text, record) => (
-        <Button
-          size="small"
-          type="link"
-          onClick={() => {
-            getDvaApp()._store.dispatch({
-              type: 'child_account/refresh',
-              payload: { account_id: record.id },
-            });
-            getDvaApp()._store.dispatch({
-              type: 'brt_child_account/refresh',
-              payload: { account_id: record.id },
-            });
-            history.push('/int/brt/messages');
-            window.scrollTo({
-              top: 0,
-              left: 0,
-              behavior: 'smooth',
-            });
-          }}
-        >
-          {text}
-        </Button>
-      ),
-    },
+  ];
+  const columns2 = child_account.data?.id
+    ? []
+    : [
+        {
+          title: formatMessage({
+            id: 'reseller_portal.account_name',
+            defaultMessage: 'Account name',
+          }),
+          dataIndex: 'name',
+          key: 'name',
+          //     width: '20%',
+          ellipsis: true,
+          align: 'center',
+          render: (text, record) => (
+            <Button
+              size="small"
+              type="link"
+              onClick={() => {
+                getDvaApp()._store.dispatch({
+                  type: 'child_account/refresh',
+                  payload: { account_id: record.id },
+                });
+                getDvaApp()._store.dispatch({
+                  type: 'brt_child_account/refresh',
+                  payload: { account_id: record.id },
+                });
+                history.push('/int/brt/messages');
+                window.scrollTo({
+                  top: 0,
+                  left: 0,
+                  behavior: 'smooth',
+                });
+              }}
+            >
+              {text}
+            </Button>
+          ),
+        },
+      ];
+  const columns3 = [
     {
       title: formatMessage({ id: 'core.Replies', defaultMessage: 'Replies' }),
       dataIndex: 'comments_amount',
       key: 'comments_amount',
-      width: '9%',
+      // width: '9%',
       align: 'center',
     },
     {
@@ -194,7 +205,7 @@ const ResellerChildrenTable = (props) => {
       dataIndex: 'last_activity',
       key: 'last_activity',
       align: 'center',
-      width: '9%',
+      // width: '9%',
       render: (text, record) => {
         if (record.modified) {
           return <Moment fromNow>{gregorianToDate(record.modified)}</Moment>;
@@ -204,6 +215,8 @@ const ResellerChildrenTable = (props) => {
       },
     },
   ];
+
+  const columns = [...columns1, ...columns2, ...columns3];
 
   const onMessageDrawerClose = () => {
     setIsMessageDrawerVisible(false);
@@ -215,6 +228,26 @@ const ResellerChildrenTable = (props) => {
         <Card.Meta
           title={
             <Fragment>
+              <Tooltip
+                placement="bottom"
+                title={formatMessage({
+                  id: 'core.add_message_btn',
+                  defaultMessage: 'add message',
+                })}
+                arrowPointAtCenter
+                color={settings.primaryColor}
+              >
+                <Button
+                  danger
+                  type="link"
+                  size="small"
+                  icon={<PlusCircleOutlined style={{ color: settings.primaryColor }} />}
+                  onClick={() => {
+                    console.log('Add message clicked: ');
+                  }}
+                />
+              </Tooltip>
+
               <HeaderSearch
                 className={`${gh_styles.action} ${gh_styles.search}`}
                 style={{ marginLeft: '1em', display: 'inline-flex' }}
@@ -237,6 +270,29 @@ const ResellerChildrenTable = (props) => {
                   size="small"
                 />
               </p>
+          <Form  style={{ margin: '1em' }}>
+            <Form.Item>
+              <TextArea rows={4}  />
+            </Form.Item>
+            <Form.Item>
+              <Button
+                htmlType="submit"
+                type="primary"
+              >
+                {formatMessage({
+                  id: 'core.Save',
+                  defaultMessage: 'Save',
+                })}
+              </Button>
+              <Button style={{ marginLeft: '1em' }} >
+                {formatMessage({
+                  id: 'core.Cancel',
+                  defaultMessage: 'Cancel',
+                })}
+              </Button>
+            </Form.Item>
+          </Form>
+
             </Fragment>
           }
           description={
