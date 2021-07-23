@@ -64,6 +64,7 @@ const MessageDrawer = (props) => {
     authority,
     onMessageDrawerClose,
     isMessageDrawerVisible,
+    messagesRefresh,
   } = props;
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
@@ -136,6 +137,7 @@ const MessageDrawer = (props) => {
           setUploading(false);
           ant_message.success('upload successfully.');
           RefreshState();
+          messagesRefresh();
         })
         .catch(() => {
           console.log('zbrtMessagesAtt errors!');
@@ -203,6 +205,7 @@ const MessageDrawer = (props) => {
         RefreshState();
         setEditorValue('');
         setAddCommentHidden(true);
+        messagesRefresh();
       })
       .catch(() => {
         console.log('zbrtMessagesComments errors!');

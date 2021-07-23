@@ -35,7 +35,7 @@ const BRTPortal = (props) => {
     <PageHeaderWrapper
       title={
         brt_child_account.data
-          ? brt_child_account.data.mdm_stakeholder.name
+          ? brt_child_account.data?.mdm_stakeholder?.name
           : formatMessage({ id: 'core.Messages', defaultMessage: 'Messages' })
       }
       subTitle={

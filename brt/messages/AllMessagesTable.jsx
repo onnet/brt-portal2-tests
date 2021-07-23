@@ -39,6 +39,7 @@ const ResellerChildrenTable = (props) => {
     brt_account,
     authority,
     child_account,
+    brt_child_account,
   } = props;
   const { formatMessage } = useIntl();
 
@@ -58,29 +59,33 @@ const ResellerChildrenTable = (props) => {
 
   useEffect(() => {
     if (kz_account.data) {
-      setDataSourceLoading(true);
-      zbrtMessages({
-        account_id: child_account.data?.id ? child_account.data?.id : kz_account.data?.id,
-        method: 'GET',
-      })
-        .then((resp) => {
-          console.log('zbrtMessages: ', resp);
-          setDataSales(resp.data);
-          setDataSource(resp.data);
-        })
-        .catch(() => console.log('Oops errors!'));
-
-      dispatch({
-        type: 'kz_children/refresh',
-        payload: { account_id: kz_account.data?.id, method: 'GET' },
-      });
-      dispatch({
-        type: 'brt_children/refresh',
-        payload: { account_id: kz_account.data?.id, method: 'GET' },
-      });
-      setDataSourceLoading(false);
+      RefreshState();
     }
   }, [kz_account, child_account]);
+
+  function RefreshState() {
+    setDataSourceLoading(true);
+    zbrtMessages({
+      account_id: child_account.data?.id ? child_account.data?.id : kz_account.data?.id,
+      method: 'GET',
+    })
+      .then((resp) => {
+        console.log('zbrtMessages: ', resp);
+        setDataSales(resp.data);
+        setDataSource(resp.data);
+      })
+      .catch(() => console.log('Oops errors!'));
+
+    dispatch({
+      type: 'kz_children/refresh',
+      payload: { account_id: kz_account.data?.id, method: 'GET' },
+    });
+    dispatch({
+      type: 'brt_children/refresh',
+      payload: { account_id: kz_account.data?.id, method: 'GET' },
+    });
+    setDataSourceLoading(false);
+  }
 
   const onSearchChange = (value) => {
     console.log('Value: ', value);
@@ -254,7 +259,7 @@ const ResellerChildrenTable = (props) => {
     zbrtMessages({
       account_id: child_account.data?.id,
       method: 'POST',
-      data: { comment_txt: textAreaValue, subject: subjectValue },
+      data: { comment_txt: textAreaValue, subj_txt: subjectValue },
     })
       .then((resp) => {
         console.log('zbrtMessagesComments resp: ', resp);
@@ -281,6 +286,15 @@ const ResellerChildrenTable = (props) => {
         <Card.Meta
           title={
             <Fragment>
+              {!isSmallDevice && brt_child_account?.data?.mdm_stakeholder?.name ? (
+                <span style={{ marginRight: '1em' }}>
+                  {formatMessage({
+                    id: 'core.Messages',
+                    defaultMessage: 'Messages',
+                  })}
+                </span>
+              ) : null}
+
               {child_account.data?.id && addMessageHidden ? (
                 <Tooltip
                   placement="bottom"
@@ -391,18 +405,28 @@ const ResellerChildrenTable = (props) => {
         onMessageDrawerClose={onMessageDrawerClose}
         selectedMessageId={selectedMessageId}
         selectedAccountId={selectedAccountId}
+        messagesRefresh={RefreshState}
       />
     </Fragment>
   );
 };
 
 export default connect(
-  ({ settings, kz_account, brt_children, brt_account, authority, child_account }) => ({
+  ({
     settings,
     kz_account,
     brt_children,
     brt_account,
     authority,
     child_account,
+    brt_child_account,
+  }) => ({
+    settings,
+    kz_account,
+    brt_children,
+    brt_account,
+    authority,
+    child_account,
+    brt_child_account,
   }),
 )(ResellerChildrenTable);
