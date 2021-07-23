@@ -90,6 +90,7 @@ export default {
   'core.Save': 'Save',
   'core.Cancel': 'Cancel',
   'core.Subject': 'Subject',
+  'core.Comment': 'Comment',
   'core.Sender': 'Sender',
   'core.Delete': 'Delete',
   'core.DeleteThisLedger': 'Delete this ledger',

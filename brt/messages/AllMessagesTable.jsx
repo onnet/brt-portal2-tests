@@ -5,7 +5,17 @@ import * as _ from 'lodash';
 import numeral from 'numeral';
 import { useIntl, connect, getDvaApp, history } from 'umi';
 import { InfoCircleOutlined, EditOutlined, PlusCircleOutlined } from '@ant-design/icons';
-import { Card, Button, Table, Switch, Tooltip, Tag, Form, Input } from 'antd';
+import {
+  Card,
+  Button,
+  Table,
+  Switch,
+  Tooltip,
+  Tag,
+  Form,
+  Input,
+  message as ant_message,
+} from 'antd';
 import { useMediaQuery } from 'react-responsive';
 import { gregorianToDate, dateToGregorian } from 'onnet-portal/core/utils/subroutine';
 import { zbrtMessages } from '@/pages/brt-portal/services/zbrt';
@@ -39,6 +49,10 @@ const ResellerChildrenTable = (props) => {
   const [isMessageDrawerVisible, setIsMessageDrawerVisible] = useState(false);
   const [selectedMessageId, setSelectedMessageId] = useState(false);
   const [selectedAccountId, setSelectedAccountId] = useState(false);
+  const [editorSubmitting, setEditorSubmitting] = useState(false);
+  const [textAreaValue, setTextAreaValue] = useState('');
+  const [subjectValue, setSubjectValue] = useState('');
+  const [addMessageHidden, setAddMessageHidden] = useState(true);
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
 
@@ -222,31 +236,73 @@ const ResellerChildrenTable = (props) => {
     setIsMessageDrawerVisible(false);
   };
 
+  const handleSubjectChange = (e) => {
+    setSubjectValue(e.target.value);
+    console.log('handleSubjectChange e.target.value: ', e.target.value);
+  };
+
+  const handleTextAreaChange = (e) => {
+    setTextAreaValue(e.target.value);
+    console.log('handleTextAreaChange e.target.value: ', e.target.value);
+  };
+
+  const handleEditorSubmit = (value, e) => {
+    console.log('handleEditorSubmit value: ', value);
+    console.log('handleEditorSubmit: ', e);
+    console.log('handleEditorSubmit subjectValue: ', subjectValue);
+    console.log('handleEditorSubmit textAreaValue: ', textAreaValue);
+    zbrtMessages({
+      account_id: child_account.data?.id,
+      method: 'POST',
+      data: { comment_txt: textAreaValue, subject: subjectValue },
+    })
+      .then((resp) => {
+        console.log('zbrtMessagesComments resp: ', resp);
+        RefreshState();
+        setTextAreaValue('');
+        setSubjectValue('');
+        setAddMessageHidden(true);
+      })
+      .catch(() => {
+        console.log('zbrtMessagesComments errors!');
+        ant_message.error('comment failed.');
+      });
+  };
+
+  const handleEditorCancel = () => {
+    setTextAreaValue('');
+    setSubjectValue('');
+    setAddMessageHidden(true);
+  };
+
   return (
     <Fragment>
       <Card hoverable className={styles.card} {...cardProps}>
         <Card.Meta
           title={
             <Fragment>
-              <Tooltip
-                placement="bottom"
-                title={formatMessage({
-                  id: 'core.add_message_btn',
-                  defaultMessage: 'add message',
-                })}
-                arrowPointAtCenter
-                color={settings.primaryColor}
-              >
-                <Button
-                  danger
-                  type="link"
-                  size="small"
-                  icon={<PlusCircleOutlined style={{ color: settings.primaryColor }} />}
-                  onClick={() => {
-                    console.log('Add message clicked: ');
-                  }}
-                />
-              </Tooltip>
+              {child_account.data?.id && addMessageHidden ? (
+                <Tooltip
+                  placement="bottom"
+                  title={formatMessage({
+                    id: 'core.add_message_btn',
+                    defaultMessage: 'add message',
+                  })}
+                  arrowPointAtCenter
+                  color={settings.primaryColor}
+                >
+                  <Button
+                    danger
+                    type="link"
+                    size="small"
+                    icon={<PlusCircleOutlined style={{ color: settings.primaryColor }} />}
+                    onClick={() => {
+                      console.log('Add message clicked: ');
+                      setAddMessageHidden(false);
+                    }}
+                  />
+                </Tooltip>
+              ) : null}
 
               <HeaderSearch
                 className={`${gh_styles.action} ${gh_styles.search}`}
@@ -270,29 +326,43 @@ const ResellerChildrenTable = (props) => {
                   size="small"
                 />
               </p>
-          <Form  style={{ margin: '1em' }}>
-            <Form.Item>
-              <TextArea rows={4}  />
-            </Form.Item>
-            <Form.Item>
-              <Button
-                htmlType="submit"
-                type="primary"
-              >
-                {formatMessage({
-                  id: 'core.Save',
-                  defaultMessage: 'Save',
-                })}
-              </Button>
-              <Button style={{ marginLeft: '1em' }} >
-                {formatMessage({
-                  id: 'core.Cancel',
-                  defaultMessage: 'Cancel',
-                })}
-              </Button>
-            </Form.Item>
-          </Form>
-
+              <Form hidden={addMessageHidden} layout="vertical" style={{ margin: '1em' }}>
+                <Form.Item
+                  label={formatMessage({
+                    id: 'core.Subject',
+                    defaultMessage: 'Subject',
+                  })}
+                >
+                  <Input onChange={handleSubjectChange} />
+                </Form.Item>
+                <Form.Item
+                  label={formatMessage({
+                    id: 'core.Comment',
+                    defaultMessage: 'Comment',
+                  })}
+                >
+                  <TextArea rows={4} onChange={handleTextAreaChange} value={textAreaValue} />
+                </Form.Item>
+                <Form.Item>
+                  <Button
+                    htmlType="submit"
+                    loading={editorSubmitting}
+                    onClick={handleEditorSubmit}
+                    type="primary"
+                  >
+                    {formatMessage({
+                      id: 'core.Save',
+                      defaultMessage: 'Save',
+                    })}
+                  </Button>
+                  <Button style={{ marginLeft: '1em' }} onClick={handleEditorCancel}>
+                    {formatMessage({
+                      id: 'core.Cancel',
+                      defaultMessage: 'Cancel',
+                    })}
+                  </Button>
+                </Form.Item>
+              </Form>
             </Fragment>
           }
           description={

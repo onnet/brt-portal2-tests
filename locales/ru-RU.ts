@@ -85,6 +85,7 @@ export default {
   'core.Cancel': 'Отмена',
   'core.Delete': 'Удалить',
   'core.Subject': 'Заголовок',
+  'core.Comment': 'Комментарий',
   'core.Sender': 'Отправитель',
   'core.DeleteThisLedger': 'Удалить это начисление',
   'core.IpAddress': 'IP адрес',
