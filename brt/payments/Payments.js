@@ -81,6 +81,7 @@ const Payments = (props) => {
       key: 'date',
       width: '7em',
       render: (text) => <Moment format="YYYY-MM-DD">{text}</Moment>,
+      defaultSortOrder: 'descend',
       sorter: (a, b) => {
         if (a.date && b.date) {
           return moment(a.date).unix() - moment(b.date).unix();
