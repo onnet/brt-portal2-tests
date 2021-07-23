@@ -76,10 +76,23 @@ export function zbrtContacts(params: FormDataTyp): Promise<any> {
 }
 
 export function zbrtMessages(params: FormDataTyp): Promise<any> {
-  if (params.doc_id) {
-    return kzRequest(`${accountsUrl(params)}/zbrt_messages/${params.doc_id}`, params);
+  console.log('zbrtMessages params: ', params);
+  console.log('zbrtMessages params.data: ', params.data);
+  console.log('zbrtMessages params.headers: ', params.headers);
+  if (params.method == 'PUT' || params.method == 'POST' || params.method == 'DELETE') {
+    const url = `${accountsUrl(params)}/zbrt_messages`;
+    return request(url, {
+      // mode: 'no-cors',
+      method: params.method,
+      headers: params.headers ? params.headers : JSON_HEADERS(),
+      data: params.data,
+    });
+  } else {
+    if (params.doc_id) {
+      return kzRequest(`${accountsUrl(params)}/zbrt_messages/${params.doc_id}`, params);
+    }
+    return kzRequest(`${accountsUrl(params)}/zbrt_messages`, params);
   }
-  return kzRequest(`${accountsUrl(params)}/zbrt_messages`, params);
 }
 
 export function zbrtMessagesComments(params: FormDataTyp): Promise<any> {

@@ -4,7 +4,12 @@ import moment from 'moment';
 import * as _ from 'lodash';
 import numeral from 'numeral';
 import { useIntl, connect, getDvaApp, history } from 'umi';
-import { InfoCircleOutlined, EditOutlined, PlusCircleOutlined } from '@ant-design/icons';
+import {
+  UploadOutlined,
+  InfoCircleOutlined,
+  EditOutlined,
+  PlusCircleOutlined,
+} from '@ant-design/icons';
 import {
   Card,
   Button,
@@ -15,6 +20,7 @@ import {
   Form,
   Input,
   message as ant_message,
+  Upload,
 } from 'antd';
 import { useMediaQuery } from 'react-responsive';
 import { gregorianToDate, dateToGregorian } from 'onnet-portal/core/utils/subroutine';
@@ -27,6 +33,7 @@ import { cardProps } from 'onnet-portal/core/utils/props';
 import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
 import brtChildDocCommentModal from '../components/brtChildDocCommentModal';
 import MessageDrawer from '../components/MessageDrawer';
+import { ANY_HEADERS } from 'onnet-portal/core/services/kazoo';
 
 const { TextArea } = Input;
 
@@ -54,6 +61,7 @@ const ResellerChildrenTable = (props) => {
   const [textAreaValue, setTextAreaValue] = useState('');
   const [subjectValue, setSubjectValue] = useState('');
   const [addMessageHidden, setAddMessageHidden] = useState(true);
+  const [uplFile, setUplFile] = useState(false);
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
 
@@ -107,7 +115,7 @@ const ResellerChildrenTable = (props) => {
     }
   };
 
-  const tags_filters = brt_account.data?.available_tags.map((tag) => ({ text: tag, value: tag }));
+  //const tags_filters = brt_account.data?.available_tags.map((tag) => ({ text: tag, value: tag }));
 
   const columns1 = [
     {
@@ -251,33 +259,64 @@ const ResellerChildrenTable = (props) => {
     console.log('handleTextAreaChange e.target.value: ', e.target.value);
   };
 
-  const handleEditorSubmit = (value, e) => {
-    console.log('handleEditorSubmit value: ', value);
+  const handleEditorSubmit = (e) => {
     console.log('handleEditorSubmit: ', e);
     console.log('handleEditorSubmit subjectValue: ', subjectValue);
     console.log('handleEditorSubmit textAreaValue: ', textAreaValue);
+    console.log('handleEditorSubmit uplFile: ', uplFile);
+    const formData = new FormData();
+    if (uplFile) formData.append('file', uplFile);
+    formData.append(
+      'data',
+      JSON.stringify({
+        data: { filename: uplFile.name, comment_txt: textAreaValue, subj_txt: subjectValue },
+      }),
+    );
+    console.log('handleEditorSubmit formData: ', formData);
+    const redux_state = getDvaApp()._store.getState();
+    const headers = { 'X-Auth-Token': redux_state.kz_login.auth_token };
+    console.log(' headers : ', headers);
+
     zbrtMessages({
       account_id: child_account.data?.id,
       method: 'POST',
-      data: { comment_txt: textAreaValue, subj_txt: subjectValue },
+      headers,
+      data: formData,
     })
       .then((resp) => {
         console.log('zbrtMessagesComments resp: ', resp);
         RefreshState();
-        setTextAreaValue('');
-        setSubjectValue('');
         setAddMessageHidden(true);
       })
       .catch(() => {
         console.log('zbrtMessagesComments errors!');
         ant_message.error('comment failed.');
+      })
+      .finally(() => {
+        formData.forEach(function (val, key, fD) {
+          formData.delete(key);
+        });
+        setSubjectValue('');
+        setTextAreaValue('');
+        setUplFile(false);
       });
   };
 
   const handleEditorCancel = () => {
     setTextAreaValue('');
     setSubjectValue('');
+    setUplFile(false);
     setAddMessageHidden(true);
+  };
+
+  const upload_props = {
+    listType: 'picture',
+    maxCount: '1',
+    beforeUpload: (file) => {
+      setUplFile(file);
+      return false;
+    },
+    fileList: uplFile ? [uplFile] : [],
   };
 
   return (
@@ -347,7 +386,7 @@ const ResellerChildrenTable = (props) => {
                     defaultMessage: 'Subject',
                   })}
                 >
-                  <Input onChange={handleSubjectChange} />
+                  <Input onChange={handleSubjectChange} value={subjectValue} />
                 </Form.Item>
                 <Form.Item
                   label={formatMessage({
@@ -358,6 +397,11 @@ const ResellerChildrenTable = (props) => {
                   <TextArea rows={4} onChange={handleTextAreaChange} value={textAreaValue} />
                 </Form.Item>
                 <Form.Item>
+                  <Upload {...upload_props}>
+                    <Button icon={<UploadOutlined />}>Upload (Max: 1)</Button>
+                  </Upload>
+                </Form.Item>
+                <Form.Item style={{ marginTop: '1em' }}>
                   <Button
                     htmlType="submit"
                     loading={editorSubmitting}
