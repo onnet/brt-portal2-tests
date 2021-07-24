@@ -5,7 +5,7 @@ import { useMediaQuery } from 'react-responsive';
 import numeral from 'numeral';
 import Moment from 'react-moment';
 import moment from 'moment';
-import { useIntl, connect, getDvaApp } from 'umi';
+import { useIntl, connect } from 'umi';
 import {
   Drawer,
   Collapse,
@@ -61,6 +61,7 @@ const MessageDrawer = (props) => {
     selectedAccountId,
     selectedMessageId,
     kz_account,
+    kz_login,
     authority,
     onMessageDrawerClose,
     isMessageDrawerVisible,
@@ -123,7 +124,7 @@ const MessageDrawer = (props) => {
       );
       zbrtMessagesAtt({
         headers: {
-          'X-Auth-Token': getDvaApp()._store.getState().kz_login.auth_token,
+          'X-Auth-Token': kz_login.auth_token,
         },
 
         account_id: selectedAccountId,
@@ -171,9 +172,13 @@ const MessageDrawer = (props) => {
       (att_ts, idx) => message?.comments[cmt_ts]?.comment_attachments[att_ts],
     );
     console.log('att_jobjs: ', att_jobjs);
-    const att_jobjs2 = [...att_jobjs, { key: 'value' }];
-    console.log('att_jobjs2: ', att_jobjs2);
-    return att_jobjs2;
+    if (message?.comments[cmt_ts].user_id === kz_login?.data?.owner_id) {
+      const att_jobjs2 = [...att_jobjs, { key: 'value' }];
+      console.log('att_jobjs2: ', att_jobjs2);
+      return att_jobjs2;
+    } else {
+      return att_jobjs;
+    }
   }
 
   //const Editor = ({ onChange, onSubmit, submitting, value }) => (
@@ -228,7 +233,7 @@ const MessageDrawer = (props) => {
     <Drawer
       title={
         <Fragment>
-          {!child_account?.data?.id ? (
+          {!child_account?.data?.id && kz_login?.data?.is_reseller ? (
             <p className={'ant-page-header-heading-title'} style={{ marginBottom: '0.5em' }}>
               {message?.stakeholder_name}
             </p>
@@ -342,95 +347,97 @@ const MessageDrawer = (props) => {
                     <span style={{ color: settings.primaryColor, paddingBottom: '2em' }}>
                       {message?.comments[cmt_ts].comment_txt}
                     </span>
-                    <Fragment>
-                      <div
-                        style={{
-                          paddingTop: '1em',
-                          paddingLeft: '1.5em',
-                          paddingBottom: '0.5em',
-                        }}
-                      >
-                        {formatMessage({
-                          id: 'core.Files',
-                          defaultMessage: 'Files',
-                        })}
-                      </div>
-                      <List
-                        grid={{
-                          gutter: 16,
-                          xs: 1,
-                          sm: 2,
-                          md: 4,
-                          lg: 4,
-                          xl: 6,
-                          xxl: 3,
-                        }}
-                        size="small"
-                        dataSource={att_to_list(message, cmt_ts)}
-                        renderItem={(item) =>
-                          item.upload_ts ? (
-                            <List.Item>
-                              <Card
-                                size="small"
-                                title={
-                                  <div style={{ textAlign: 'center' }}>
-                                    <Moment format="YYYY-MM-DD HH:mm:ss">
-                                      {gregorianToDate(item.upload_ts)}
-                                    </Moment>
-                                  </div>
-                                }
-                              >
-                                <p style={{ textAlign: 'center' }}>{item.filename}</p>
-                              </Card>
-                            </List.Item>
-                          ) : (
-                            <List.Item>
-                              <Card
-                                size="small"
-                                title={
-                                  <div style={{ textAlign: 'center' }}>
-                                    {formatMessage({
-                                      id: 'core.Upload_file',
-                                      defaultMessage: 'Upload file',
-                                    })}
-                                  </div>
-                                }
-                              >
-                                <div style={{ textAlign: 'center' }}>
-                                  <Upload {...upload_props}>
-                                    <Tooltip
-                                      placement="bottom"
-                                      title={formatMessage({
-                                        id: 'core.add_document',
-                                        defaultMessage: 'add document',
+                    {att_to_list(message, cmt_ts).length > 0 ? (
+                      <Fragment>
+                        <div
+                          style={{
+                            paddingTop: '1em',
+                            paddingLeft: '1.5em',
+                            paddingBottom: '0.5em',
+                          }}
+                        >
+                          {formatMessage({
+                            id: 'core.Files',
+                            defaultMessage: 'Files',
+                          })}
+                        </div>
+                        <List
+                          grid={{
+                            gutter: 16,
+                            xs: 1,
+                            sm: 2,
+                            md: 4,
+                            lg: 4,
+                            xl: 6,
+                            xxl: 3,
+                          }}
+                          size="small"
+                          dataSource={att_to_list(message, cmt_ts)}
+                          renderItem={(item) =>
+                            item.upload_ts ? (
+                              <List.Item>
+                                <Card
+                                  size="small"
+                                  title={
+                                    <div style={{ textAlign: 'center' }}>
+                                      <Moment format="YYYY-MM-DD HH:mm:ss">
+                                        {gregorianToDate(item.upload_ts)}
+                                      </Moment>
+                                    </div>
+                                  }
+                                >
+                                  <p style={{ textAlign: 'center' }}>{item.filename}</p>
+                                </Card>
+                              </List.Item>
+                            ) : (
+                              <List.Item>
+                                <Card
+                                  size="small"
+                                  title={
+                                    <div style={{ textAlign: 'center' }}>
+                                      {formatMessage({
+                                        id: 'core.Upload_file',
+                                        defaultMessage: 'Upload file',
                                       })}
-                                      arrowPointAtCenter
-                                      color={settings.primaryColor}
-                                    >
-                                      <Button
-                                        danger
-                                        type="link"
-                                        size="small"
-                                        icon={
-                                          <UploadOutlined
-                                            style={{ color: settings.primaryColor }}
-                                          />
-                                        }
-                                        onClick={() => {
-                                          setCommentId(cmt_ts);
-                                          //   setIsRatesDrawerEditDailyServices(true);
-                                          console.log('Add document clicked');
-                                        }}
-                                      />
-                                    </Tooltip>
-                                  </Upload>
-                                </div>
-                              </Card>
-                            </List.Item>
-                          )
-                        }
-                      />
-                    </Fragment>
+                                    </div>
+                                  }
+                                >
+                                  <div style={{ textAlign: 'center' }}>
+                                    <Upload {...upload_props}>
+                                      <Tooltip
+                                        placement="bottom"
+                                        title={formatMessage({
+                                          id: 'core.add_document',
+                                          defaultMessage: 'add document',
+                                        })}
+                                        arrowPointAtCenter
+                                        color={settings.primaryColor}
+                                      >
+                                        <Button
+                                          danger
+                                          type="link"
+                                          size="small"
+                                          icon={
+                                            <UploadOutlined
+                                              style={{ color: settings.primaryColor }}
+                                            />
+                                          }
+                                          onClick={() => {
+                                            setCommentId(cmt_ts);
+                                            //   setIsRatesDrawerEditDailyServices(true);
+                                            console.log('Add document clicked');
+                                          }}
+                                        />
+                                      </Tooltip>
+                                    </Upload>
+                                  </div>
+                                </Card>
+                              </List.Item>
+                            )
+                          }
+                        />
+                      </Fragment>
+                    ) : null}
                   </Fragment>
                 />
               </Card>
@@ -455,9 +462,10 @@ const MessageDrawer = (props) => {
   );
 };
 
-export default connect(({ settings, kz_account, authority, child_account }) => ({
+export default connect(({ settings, kz_account, kz_login, authority, child_account }) => ({
   settings,
   kz_account,
+  kz_login,
   authority,
   child_account,
 }))(MessageDrawer);

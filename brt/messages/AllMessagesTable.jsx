@@ -3,7 +3,7 @@ import Moment from 'react-moment';
 import moment from 'moment';
 import * as _ from 'lodash';
 import numeral from 'numeral';
-import { useIntl, connect, getDvaApp, history } from 'umi';
+import { useIntl, connect, history } from 'umi';
 import {
   UploadOutlined,
   InfoCircleOutlined,
@@ -42,6 +42,7 @@ const ResellerChildrenTable = (props) => {
     dispatch,
     settings,
     kz_account,
+    kz_login,
     brt_children,
     brt_account,
     authority,
@@ -181,45 +182,46 @@ const ResellerChildrenTable = (props) => {
       },
     },
   ];
-  const columns2 = child_account.data?.id
-    ? []
-    : [
-        {
-          title: formatMessage({
-            id: 'reseller_portal.account_name',
-            defaultMessage: 'Account name',
-          }),
-          dataIndex: 'stakeholder_name',
-          key: 'stakeholder_name',
-          //     width: '20%',
-          ellipsis: true,
-          align: 'center',
-          render: (text, record) => (
-            <Button
-              size="small"
-              type="link"
-              onClick={() => {
-                getDvaApp()._store.dispatch({
-                  type: 'child_account/refresh',
-                  payload: { account_id: record.account_id },
-                });
-                getDvaApp()._store.dispatch({
-                  type: 'brt_child_account/refresh',
-                  payload: { account_id: record.account_id },
-                });
-                history.push('/int/brt/messages');
-                window.scrollTo({
-                  top: 0,
-                  left: 0,
-                  behavior: 'smooth',
-                });
-              }}
-            >
-              {text}
-            </Button>
-          ),
-        },
-      ];
+  const columns2 =
+    child_account.data?.id || !kz_login?.data?.is_reseller
+      ? []
+      : [
+          {
+            title: formatMessage({
+              id: 'reseller_portal.account_name',
+              defaultMessage: 'Account name',
+            }),
+            dataIndex: 'stakeholder_name',
+            key: 'stakeholder_name',
+            //     width: '20%',
+            ellipsis: true,
+            align: 'center',
+            render: (text, record) => (
+              <Button
+                size="small"
+                type="link"
+                onClick={() => {
+                  dispatch({
+                    type: 'child_account/refresh',
+                    payload: { account_id: record.account_id },
+                  });
+                  dispatch({
+                    type: 'brt_child_account/refresh',
+                    payload: { account_id: record.account_id },
+                  });
+                  history.push('/int/brt/messages');
+                  window.scrollTo({
+                    top: 0,
+                    left: 0,
+                    behavior: 'smooth',
+                  });
+                }}
+              >
+                {text}
+              </Button>
+            ),
+          },
+        ];
   const columns3 = [
     {
       title: formatMessage({ id: 'core.Replies', defaultMessage: 'Replies' }),
@@ -274,8 +276,7 @@ const ResellerChildrenTable = (props) => {
       }),
     );
     console.log('handleEditorSubmit formData: ', formData);
-    const redux_state = getDvaApp()._store.getState();
-    const headers = { 'X-Auth-Token': redux_state.kz_login.auth_token };
+    const headers = { 'X-Auth-Token': kz_login.auth_token };
     console.log(' headers : ', headers);
 
     zbrtMessages({
@@ -460,6 +461,7 @@ export default connect(
   ({
     settings,
     kz_account,
+    kz_login,
     brt_children,
     brt_account,
     authority,
@@ -468,6 +470,7 @@ export default connect(
   }) => ({
     settings,
     kz_account,
+    kz_login,
     brt_children,
     brt_account,
     authority,
