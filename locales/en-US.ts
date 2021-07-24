@@ -463,6 +463,7 @@ export default {
   'brt.Registration_number': 'Registration number',
   'menu.TOS': 'TOS',
   'menu.accounts.messages': 'Messages',
+  'menu.messages': 'Messages',
   'menu.accounting': 'Accounting',
   'menu.accounting.documents': 'Documents',
   'menu.accounting.statistics': 'Statistics',

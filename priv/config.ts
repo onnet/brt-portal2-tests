@@ -140,7 +140,8 @@ export default defineConfig({
             {
               name: 'messages',
               path: '/int/brt/messages',
-              component: './brt-portal/brt/accounts',
+              component: './brt-portal/brt/messages',
+              //         icon: 'message',
             },
           ],
         },
@@ -202,6 +203,13 @@ export default defineConfig({
           component: './brt-portal/brt/consumer_portal/tos_www',
           name: 'TOS',
           icon: 'dashboard',
+        },
+        {
+          authority: ['consumer'],
+          name: 'messages',
+          path: '/int/messages',
+          component: './brt-portal/brt/messages',
+          icon: 'message',
         },
       ],
     },

@@ -136,14 +136,19 @@ const MessageDrawer = (props) => {
           console.log('zbrtMessagesAtt resp: ', resp);
           setFileList([]);
           setUploading(false);
-          ant_message.success('upload successfully.');
+          if (resp.status === 'success') {
+            ant_message.success('upload successfully.');
+          } else {
+            console.log('zbrtMessagesAtt !!!!!!!! resp.status: ', resp.status);
+            ant_message.error('upload failed!');
+          }
           RefreshState();
           messagesRefresh();
         })
         .catch(() => {
           console.log('zbrtMessagesAtt errors!');
           setUploading(false);
-          ant_message.error('upload failed.');
+          ant_message.error('upload failed!');
         });
     },
     fileList,

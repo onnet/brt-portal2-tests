@@ -393,6 +393,7 @@ export default {
   'brt.Registration_number': 'Регистрационный номер',
   'menu.TOS': 'ТОС',
   'menu.accounts.messages': 'Сообщения',
+  'menu.messages': 'Сообщения',
   'menu.accounting': 'Расчеты',
   'menu.accounting.payments': 'Оплата услуг',
   'menu.accounting.documents': 'Документы',

@@ -161,6 +161,7 @@ const ResellerChildrenTable = (props) => {
       key: 'date',
       // width: '9%',
       align: 'center',
+      defaultSortOrder: 'descend',
       sorter: (a, b) => {
         if (a.modified && b.modified) {
           return a.modified - b.modified;
