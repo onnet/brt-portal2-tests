@@ -65,6 +65,7 @@ const MessageDrawer = (props) => {
     onMessageDrawerClose,
     isMessageDrawerVisible,
     messagesRefresh,
+    child_account,
   } = props;
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
@@ -222,6 +223,11 @@ const MessageDrawer = (props) => {
     <Drawer
       title={
         <Fragment>
+          {!child_account?.data?.id ? (
+            <p className={'ant-page-header-heading-title'} style={{ marginBottom: '0.5em' }}>
+              {message?.stakeholder_name}
+            </p>
+          ) : null}
           {addCommentHidden ? (
             <Fragment>
               <b style={{ color: settings.primaryColor, marginRight: '0.5em' }}>
@@ -444,8 +450,9 @@ const MessageDrawer = (props) => {
   );
 };
 
-export default connect(({ settings, kz_account, authority }) => ({
+export default connect(({ settings, kz_account, authority, child_account }) => ({
   settings,
   kz_account,
   authority,
+  child_account,
 }))(MessageDrawer);

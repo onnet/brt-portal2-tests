@@ -188,8 +188,8 @@ const ResellerChildrenTable = (props) => {
             id: 'reseller_portal.account_name',
             defaultMessage: 'Account name',
           }),
-          dataIndex: 'name',
-          key: 'name',
+          dataIndex: 'stakeholder_name',
+          key: 'stakeholder_name',
           //     width: '20%',
           ellipsis: true,
           align: 'center',
@@ -200,11 +200,11 @@ const ResellerChildrenTable = (props) => {
               onClick={() => {
                 getDvaApp()._store.dispatch({
                   type: 'child_account/refresh',
-                  payload: { account_id: record.id },
+                  payload: { account_id: record.account_id },
                 });
                 getDvaApp()._store.dispatch({
                   type: 'brt_child_account/refresh',
-                  payload: { account_id: record.id },
+                  payload: { account_id: record.account_id },
                 });
                 history.push('/int/brt/messages');
                 window.scrollTo({
