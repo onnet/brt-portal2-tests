@@ -34,6 +34,7 @@ import styles from 'onnet-portal/core/style.less';
 import { branchEndObjects } from '@/pages/onnet-portal/core/utils/subroutine';
 import ResellerAccountIdRoles from './ResellerAccountIdRoles';
 import ResellerAccountIdTags from './ResellerAccountIdTags';
+import DownloadMsgAtt from './DownloadMsgAtt';
 import { zbrtVariables } from '@/pages/brt-portal/services/zbrt';
 import {
   kzRequest,
@@ -387,6 +388,15 @@ const MessageDrawer = (props) => {
                                   }
                                 >
                                   <p style={{ textAlign: 'center' }}>{item.filename}</p>
+<DownloadMsgAtt
+  style={{ textAlign: 'center' }}
+  account_id={selectedAccountId}
+  doc_id={selectedMessageId}
+  filename={item.filename}
+  comment_id={cmt_ts}
+  attachment_id={item.upload_ts}
+  content_type={item.content_type}
+/> 
                                 </Card>
                               </List.Item>
                             ) : (

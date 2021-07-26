@@ -103,7 +103,7 @@ export function zbrtMessagesAtt(params: FormDataTyp): Promise<any> {
   if (params.method == 'PUT' || params.method == 'POST' || params.method == 'DELETE') {
     //    const url = `${accountsUrl(params)}/zbrt_messages/${params.doc_id}/attachments?filename=${params.filename}`;
     const url = `${accountsUrl(params)}/zbrt_messages/${params.doc_id}/attachments`;
-    console.log('ANY_HEADERS(params): ', ANY_HEADERS(params));
+//    console.log('ANY_HEADERS(params): ', ANY_HEADERS(params));
     return request(url, {
       //     mode: 'no-cors',
       method: params.method,
@@ -111,10 +111,13 @@ export function zbrtMessagesAtt(params: FormDataTyp): Promise<any> {
       data: params.data,
     });
   } else {
-    const url = `${accountsUrl(params)}/zbrt_messages/${params.doc_id}/attachments`;
+    const url = `${accountsUrl(params)}/zbrt_messages/${params.doc_id}/attachments?attachment_id=${params.attachment_id}&comment_id=${params.comment_id}`;
+    console.log('ANY_HEADERS(params): ', ANY_HEADERS(params));
     return request(url, {
       method: 'GET',
-      headers: PDF_HEADERS(),
+   //   mode: 'no-cors',
+      headers: ANY_HEADERS(params),
+   //   headers: params.headers ? params.headers : PDF_HEADERS(),
       responseType: 'blob',
     });
   }
