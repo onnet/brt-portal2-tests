@@ -3,6 +3,8 @@ import Moment from 'react-moment';
 import moment from 'moment';
 import * as _ from 'lodash';
 import numeral from 'numeral';
+import ReactQuill from 'react-quill';
+import 'react-quill/dist/quill.snow.css';
 import { useIntl, connect, history } from 'umi';
 import {
   UploadOutlined,
@@ -257,9 +259,9 @@ const ResellerChildrenTable = (props) => {
     console.log('handleSubjectChange e.target.value: ', e.target.value);
   };
 
-  const handleTextAreaChange = (e) => {
-    setTextAreaValue(e.target.value);
-    console.log('handleTextAreaChange e.target.value: ', e.target.value);
+  const handleTextAreaChange = (value) => {
+    setTextAreaValue(value);
+    console.log('handleTextAreaChange value: ', value);
   };
 
   const handleEditorSubmit = (e) => {
@@ -272,7 +274,11 @@ const ResellerChildrenTable = (props) => {
     formData.append(
       'data',
       JSON.stringify({
-        data: { filename: uplFile.name, comment_txt: textAreaValue, subj_txt: subjectValue },
+        data: {
+          filename: uplFile.name,
+          comment_txt: textAreaValue.replace(/<p><br><\/p>/g, ''),
+          subj_txt: subjectValue,
+        },
       }),
     );
     console.log('handleEditorSubmit formData: ', formData);
@@ -396,7 +402,7 @@ const ResellerChildrenTable = (props) => {
                     defaultMessage: 'Comment',
                   })}
                 >
-                  <TextArea rows={4} onChange={handleTextAreaChange} value={textAreaValue} />
+                  <ReactQuill value={textAreaValue} onChange={handleTextAreaChange} />
                 </Form.Item>
                 <Form.Item>
                   <Upload {...upload_props}>
