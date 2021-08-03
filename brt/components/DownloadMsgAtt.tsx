@@ -17,10 +17,10 @@ const DownloadMsgAtt = (props) => {
       account_id,
       doc_id,
       comment_id,
-      attachment_id
+      attachment_id,
     })
       .then((response) => {
-//        download(response, `${doc_id}.pdf`, 'application/pdf');
+        //        download(response, `${doc_id}.pdf`, 'application/pdf');
         download(response, filename, content_type);
         setIsLoading(false);
       })
@@ -37,7 +37,9 @@ const DownloadMsgAtt = (props) => {
       icon={<DownloadOutlined />}
       loading={isLoading}
       onClick={() => downloadDoc()}
-    >{filename}</Button>
+    >
+      {filename}
+    </Button>
   );
 };
 

@@ -5,6 +5,9 @@ import { useMediaQuery } from 'react-responsive';
 import numeral from 'numeral';
 import Moment from 'react-moment';
 import moment from 'moment';
+import ReactQuill from 'react-quill';
+import 'react-quill/dist/quill.snow.css';
+import ReactHtmlParser from 'react-html-parser';
 import { useIntl, connect } from 'umi';
 import {
   Drawer,
@@ -186,6 +189,7 @@ const MessageDrawer = (props) => {
   //  <>
   //    <Form.Item>
   //      <TextArea rows={4} onChange={onChange} />
+  ///  <TextArea rows={4} onChange={handleEditorChange} value={editorValue} />
   //    </Form.Item>
   //    <Form.Item>
   //      <Button htmlType="submit" loading={submitting} onClick={onSubmit} type="primary">
@@ -195,11 +199,11 @@ const MessageDrawer = (props) => {
   //  </>
   //);
 
-  const handleEditorChange = (e) => {
-    setEditorValue(e.target.value);
-    console.log('handleEditorChange e.target.value: ', e.target.value);
-    console.log('handleEditorChange e.target: ', e.target);
-    console.log('handleEditorChange: ', e);
+  const handleEditorChange = (value) => {
+    console.log('handleEditorChange value: ', value);
+    //    console.log('handleEditorChange e.target: ', e.target);
+    //    console.log('handleEditorChange e.target.value: ', e.target.value);
+    setEditorValue(value);
   };
 
   const handleEditorSubmit = (value, e) => {
@@ -210,7 +214,7 @@ const MessageDrawer = (props) => {
       account_id: selectedAccountId,
       doc_id: selectedMessageId,
       method: 'POST',
-      data: { comment_txt: editorValue },
+      data: { comment_txt: editorValue.replace(/<p><br><\/p>/g, '') },
     })
       .then((resp) => {
         console.log('zbrtMessagesComments resp: ', resp);
@@ -285,7 +289,7 @@ const MessageDrawer = (props) => {
           )}
           <Form hidden={addCommentHidden} style={{ margin: '1em' }}>
             <Form.Item>
-              <TextArea rows={4} onChange={handleEditorChange} value={editorValue} />
+              <ReactQuill value={editorValue} onChange={handleEditorChange} />
             </Form.Item>
             <Form.Item>
               <Button
@@ -345,8 +349,8 @@ const MessageDrawer = (props) => {
               <Card hoverable className={styles.card} {...cardProps} key="cntoperations">
                 <Card.Meta
                   description=<Fragment>
-                    <span style={{ color: settings.primaryColor, paddingBottom: '2em' }}>
-                      {message?.comments[cmt_ts].comment_txt}
+                    <span style={{ color: '#2a2f49', paddingBottom: '2em' }}>
+                      {ReactHtmlParser(message?.comments[cmt_ts].comment_txt)}
                     </span>
                     {att_to_list(message, cmt_ts).length > 0 ? (
                       <Fragment>
@@ -388,15 +392,15 @@ const MessageDrawer = (props) => {
                                   }
                                 >
                                   <p style={{ textAlign: 'center' }}>{item.filename}</p>
-<DownloadMsgAtt
-  style={{ textAlign: 'center' }}
-  account_id={selectedAccountId}
-  doc_id={selectedMessageId}
-  filename={item.filename}
-  comment_id={cmt_ts}
-  attachment_id={item.upload_ts}
-  content_type={item.content_type}
-/> 
+                                  <DownloadMsgAtt
+                                    style={{ textAlign: 'center' }}
+                                    account_id={selectedAccountId}
+                                    doc_id={selectedMessageId}
+                                    filename={item.filename}
+                                    comment_id={cmt_ts}
+                                    attachment_id={item.upload_ts}
+                                    content_type={item.content_type}
+                                  />
                                 </Card>
                               </List.Item>
                             ) : (
