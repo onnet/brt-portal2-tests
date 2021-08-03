@@ -5,7 +5,7 @@ import { useMediaQuery } from 'react-responsive';
 import numeral from 'numeral';
 import Moment from 'react-moment';
 import moment from 'moment';
-import ReactQuill from 'react-quill';
+import ReactQuill, { Quill, Mixin, Toolbar } from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
 import ReactHtmlParser from 'react-html-parser';
 import { useIntl, connect } from 'umi';
@@ -72,6 +72,10 @@ const MessageDrawer = (props) => {
     messagesRefresh,
     child_account,
   } = props;
+
+  var Block = Quill.import('blots/block');
+  Block.tagName = 'div';
+  Quill.register(Block);
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
   const { formatMessage } = useIntl();
@@ -214,7 +218,8 @@ const MessageDrawer = (props) => {
       account_id: selectedAccountId,
       doc_id: selectedMessageId,
       method: 'POST',
-      data: { comment_txt: editorValue.replace(/<p><br><\/p>/g, '') },
+      //   data: { comment_txt: editorValue.replace(/<p><br><\/p>/g, '') },
+      data: { comment_txt: editorValue },
     })
       .then((resp) => {
         console.log('zbrtMessagesComments resp: ', resp);

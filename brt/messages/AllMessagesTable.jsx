@@ -3,7 +3,7 @@ import Moment from 'react-moment';
 import moment from 'moment';
 import * as _ from 'lodash';
 import numeral from 'numeral';
-import ReactQuill from 'react-quill';
+import ReactQuill, { Quill, Mixin, Toolbar } from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
 import { useIntl, connect, history } from 'umi';
 import {
@@ -67,6 +67,16 @@ const ResellerChildrenTable = (props) => {
   const [uplFile, setUplFile] = useState(false);
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
+
+  var Block = Quill.import('blots/block');
+  Block.tagName = 'div';
+  Quill.register(Block);
+
+  const quill_modules = {
+    clipboard: {
+      matchVisual: false,
+    },
+  };
 
   useEffect(() => {
     if (kz_account.data) {
@@ -276,7 +286,8 @@ const ResellerChildrenTable = (props) => {
       JSON.stringify({
         data: {
           filename: uplFile.name,
-          comment_txt: textAreaValue.replace(/<p><br><\/p>/g, ''),
+          //     comment_txt: textAreaValue.replace(/<p><br><\/p>/g, ''),
+          comment_txt: textAreaValue,
           subj_txt: subjectValue,
         },
       }),
@@ -402,7 +413,11 @@ const ResellerChildrenTable = (props) => {
                     defaultMessage: 'Comment',
                   })}
                 >
-                  <ReactQuill value={textAreaValue} onChange={handleTextAreaChange} />
+                  <ReactQuill
+                    modules={quill_modules}
+                    value={textAreaValue}
+                    onChange={handleTextAreaChange}
+                  />
                 </Form.Item>
                 <Form.Item>
                   <Upload {...upload_props}>
