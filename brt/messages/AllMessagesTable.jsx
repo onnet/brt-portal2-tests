@@ -128,8 +128,6 @@ const ResellerChildrenTable = (props) => {
     }
   };
 
-  //const tags_filters = brt_account.data?.available_tags.map((tag) => ({ text: tag, value: tag }));
-
   const columns1 = [
     {
       title: formatMessage({ id: 'core.Subject', defaultMessage: 'Subject' }),
@@ -143,9 +141,6 @@ const ResellerChildrenTable = (props) => {
           type="link"
           onClick={() => {
             console.log('event', event);
-            //            const result = dataSource.find(({ id }) => id === record.id);
-            //            console.log('result', result);
-            //            info_details_fun(result);
             console.log('record.id: ', record.id);
             setSelectedMessageId(record.id);
             setSelectedAccountId(record.account_id);

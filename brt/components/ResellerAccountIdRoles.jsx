@@ -10,27 +10,25 @@ const ResellerAccountIdRoles = (props) => {
   const [isLoading, setIsLoading] = useState({});
   const [roles, setRoles] = useState([]);
 
-  const { dispatch, kz_account, selectedAccountId } = props;
+  const { dispatch, kz_account, brt_account, selectedAccountId } = props;
 
   useEffect(() => {
     if (kz_account.data) {
       RefreshState();
     }
-    setIsLoading({});
   }, [kz_account, selectedAccountId]);
 
   const { formatMessage } = useIntl();
 
   function RefreshState() {
     if (selectedAccountId) {
-      console.log('useEffect selectedAccountId: ', selectedAccountId);
       zbrtVariables({
         account_id: selectedAccountId,
         method: 'GET',
       })
         .then((resp) => {
-          console.log('setBRTChild resp: ', resp);
           setRoles(_.get(resp.data, 'roles', []));
+          setIsLoading({});
         })
         .catch(() => console.log('zbrtVariables errors!'));
     }
@@ -42,7 +40,7 @@ const ResellerAccountIdRoles = (props) => {
   };
 
   const onRoleChange = (checked, role) => {
-    setIsLoading({ [role]: true });
+    setIsLoading({ [{ role }]: true });
     zbrtVariables({
       method: 'GET',
       account_id: selectedAccountId,
@@ -60,34 +58,35 @@ const ResellerAccountIdRoles = (props) => {
         method: 'PATCH',
         account_id: selectedAccountId,
         data,
-      }).then(() => RefreshState());
+      }).then(() => {
+        RefreshState();
+        dispatch({
+          type: 'brt_children/refresh',
+          payload: { account_id: kz_account?.data?.id, method: 'GET' },
+        });
+      });
     });
   };
 
   return (
     <>
-      <Card.Grid style={gridStyle}>
-        <Switch
-          checkedChildren="services_provided"
-          unCheckedChildren="services_provided"
-          checked={roles.includes('consumer_services_provided')}
-          onChange={(checked) => onRoleChange(checked, 'consumer_services_provided')}
-          loading={isLoading.services_provided}
-        />
-      </Card.Grid>
-      <Card.Grid style={gridStyle}>
-        <Switch
-          checkedChildren="containers"
-          unCheckedChildren="containers"
-          checked={roles.includes('consumer_containers')}
-          onChange={(checked) => onRoleChange(checked, 'consumer_containers')}
-          loading={isLoading.containers}
-        />
-      </Card.Grid>
+      {brt_account.data?.available_roles.map((role) => (
+        <Card.Grid style={gridStyle} key={`cardgrid${role}`}>
+          <Switch
+            key={`switch${role}`}
+            checkedChildren={role}
+            unCheckedChildren={role}
+            checked={roles.includes(role)}
+            onChange={(checked) => onRoleChange(checked, role)}
+            loading={isLoading[{ role }]}
+          />
+        </Card.Grid>
+      ))}
     </>
   );
 };
 
-export default connect(({ kz_account }) => ({
+export default connect(({ kz_account, brt_account }) => ({
   kz_account,
+  brt_account,
 }))(ResellerAccountIdRoles);

@@ -396,7 +396,6 @@ const MessageDrawer = (props) => {
                                     </div>
                                   }
                                 >
-                                  <p style={{ textAlign: 'center' }}>{item.filename}</p>
                                   <DownloadMsgAtt
                                     style={{ textAlign: 'center' }}
                                     account_id={selectedAccountId}

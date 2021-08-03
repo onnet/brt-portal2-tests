@@ -111,24 +111,18 @@ const BRTChildUserDetailsDrawer = (props) => {
             <Card.Meta
               description={
                 <>
-                  <Card.Grid style={gridStyle}>
-                    <Switch
-                      checkedChildren="services_provided"
-                      unCheckedChildren="services_provided"
-                      checked={roles.includes('consumer_services_provided')}
-                      onChange={(checked) => onRoleChange(checked, 'consumer_services_provided')}
-                      loading={isLoading.services_provided}
-                    />
-                  </Card.Grid>
-                  <Card.Grid style={gridStyle}>
-                    <Switch
-                      checkedChildren="containers"
-                      unCheckedChildren="containers"
-                      checked={roles.includes('consumer_containers')}
-                      onChange={(checked) => onRoleChange(checked, 'consumer_containers')}
-                      loading={isLoading.containers}
-                    />
-                  </Card.Grid>
+                  {brt_child_account.data?.available_roles.map((role) => (
+                    <Card.Grid style={gridStyle} key={`cardgrid${role}`}>
+                      <Switch
+                        key={`switch${role}`}
+                        checkedChildren={role}
+                        unCheckedChildren={role}
+                        checked={roles.includes(role)}
+                        onChange={(checked) => onRoleChange(checked, role)}
+                        loading={isLoading[{ role }]}
+                      />
+                    </Card.Grid>
+                  ))}
                 </>
               }
             />
