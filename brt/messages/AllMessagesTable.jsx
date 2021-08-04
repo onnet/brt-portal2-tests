@@ -292,7 +292,7 @@ const ResellerChildrenTable = (props) => {
     console.log(' headers : ', headers);
 
     zbrtMessages({
-      account_id: child_account.data?.id,
+      account_id: child_account.data?.id ? child_account.data?.id : kz_account.data?.id,
       method: 'POST',
       headers,
       data: formData,
@@ -348,7 +348,7 @@ const ResellerChildrenTable = (props) => {
                 </span>
               ) : null}
 
-              {child_account.data?.id && addMessageHidden ? (
+              {(child_account.data?.id || !kz_login?.data?.is_reseller) && addMessageHidden ? (
                 <Tooltip
                   placement="bottom"
                   title={formatMessage({

@@ -396,15 +396,17 @@ const MessageDrawer = (props) => {
                                     </div>
                                   }
                                 >
-                                  <DownloadMsgAtt
-                                    style={{ textAlign: 'center' }}
-                                    account_id={selectedAccountId}
-                                    doc_id={selectedMessageId}
-                                    filename={item.filename}
-                                    comment_id={cmt_ts}
-                                    attachment_id={item.upload_ts}
-                                    content_type={item.content_type}
-                                  />
+                                  <div style={{ textAlign: 'center' }}>
+                                    <DownloadMsgAtt
+                                      style={{ textAlign: 'center' }}
+                                      account_id={selectedAccountId}
+                                      doc_id={selectedMessageId}
+                                      filename={item.filename}
+                                      comment_id={cmt_ts}
+                                      attachment_id={item.upload_ts}
+                                      content_type={item.content_type}
+                                    />
+                                  </div>
                                 </Card>
                               </List.Item>
                             ) : (
