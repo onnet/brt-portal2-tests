@@ -49,12 +49,18 @@ const AccountContracts = (props) => {
       key: 'contract_period',
       render: (text, record) => (
         <Fragment>
-          <Moment format="YYYY-MM-DD">{record.date_begin}</Moment>
-          {record.date_end.length === 10 ? (
+          {record.date_begin ? (
+            <Moment format="YYYY-MM-DD">{record.date_begin}</Moment>
+          ) : (
+            <span>... - </span>
+          )}
+          {record.date_end ? (
             <>
               {' - '} <Moment format="YYYY-MM-DD">{record.date_end}</Moment>
             </>
-          ) : null}
+          ) : (
+            <span> - ...</span>
+          )}
         </Fragment>
       ),
       align: 'center',
