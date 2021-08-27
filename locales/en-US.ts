@@ -35,6 +35,8 @@ export default {
   'brt.Arrived_containers': 'Arrived containers',
   'menu.accounts.containers': 'Containers',
   'core.Files': 'Files',
+  'core.Rebuild_webuser': 'Rebuild portal user',
+  'core.WebAccess': 'Web access',
   'core.Upload_file': 'Upload file',
   'core.ContainerId': 'Container ID',
   'core.ContainerType': 'Container Type',

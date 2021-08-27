@@ -4,8 +4,8 @@ import * as _ from 'lodash';
 import { useMediaQuery } from 'react-responsive';
 import numeral from 'numeral';
 import { useIntl, connect } from 'umi';
-import { Drawer, Collapse, Card, Table, Switch } from 'antd';
-import { SyncOutlined } from '@ant-design/icons';
+import { Button, Drawer, Collapse, Card, Table, Switch, Popconfirm, Tooltip, message } from 'antd';
+import { SyncOutlined, RedoOutlined } from '@ant-design/icons';
 import { zbrtUserVariables } from '@/pages/brt-portal/services/zbrt';
 import { reactJsonProps } from 'onnet-portal/core/utils/props';
 import { cardProps } from 'onnet-portal/core/utils/props';
@@ -87,6 +87,20 @@ const BRTChildUserDetailsDrawer = (props) => {
     });
   };
 
+  const btn_rebuild_web_portal_user_clicked = (value) => {
+    console.log('Web portal user to id to rebuild: ', value);
+    zbrtsDailyFeeDoc({
+      account_id: child_account?.data?.id,
+      doc_id: value,
+      method: 'PUT',
+      data: {},
+    })
+      .then((resp) => {
+        SetSalesState();
+      })
+      .catch(() => console.log('Oops zbrtDailyFeeToDv errors!'));
+  };
+
   return (
     <Drawer
       title={
@@ -100,6 +114,48 @@ const BRTChildUserDetailsDrawer = (props) => {
       visible={isBRTChildUserDetailsDrawerVisible}
     >
       <Collapse accordion>
+        <Panel
+          header={`${formatMessage({
+            id: 'core.WebAccess',
+            defaultMessage: 'Web access',
+          })}`}
+          key="1"
+        >
+          <Card hoverable className={styles.card} {...cardProps} key="redouser">
+            <Card.Meta
+              description={
+                <Popconfirm
+                  title={`${formatMessage({
+                    id: 'core.Rebuild_webuser',
+                    defaultMessage: 'Rebuild webuser',
+                  })}?`}
+                  okText={formatMessage({ id: 'core.Rebuild_btn', defaultMessage: 'Rebuild' })}
+                  cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+                  onConfirm={() => {
+                    console.log('Rebuild webuser clicked: ', selectedUser.id);
+                    btn_rebuild_web_portal_user_clicked(selectedUser.id);
+                  }}
+                >
+                  <Tooltip
+                    placement="bottom"
+                    title={formatMessage({
+                      id: 'core.rebuild_doc_btn',
+                      defaultMessage: 'rebuild document',
+                    })}
+                    arrowPointAtCenter
+                    color={settings.primaryColor}
+                  >
+                    <Button
+                      type="primary"
+                      icon={<RedoOutlined />}
+                      onClick={() => console.log('clicked')}
+                    />
+                  </Tooltip>
+                </Popconfirm>
+              }
+            />
+          </Card>
+        </Panel>
         <Panel
           header={`${formatMessage({
             id: 'core.Roles',

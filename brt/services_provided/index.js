@@ -422,7 +422,6 @@ const ServicesProvided = (props) => {
                       type="link"
                       size="small"
                       icon={<ReloadOutlined style={{ color: settings.primaryColor }} />}
-                      //       onClick={() => { }}
                     />
                   </Tooltip>
                 </Popconfirm>

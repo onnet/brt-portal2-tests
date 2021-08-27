@@ -28,6 +28,8 @@ export default {
   'brt.Sent_containers': 'Отправленные контейнеры',
   'brt.Arrived_containers': 'Завезенные контейнеры',
   'core.Files': 'Файлы',
+  'core.WebAccess': 'Web доступ',
+  'core.Rebuild_webuser': 'Пересоздать веб пользователя',
   'core.Upload_file': 'Загрузить файл',
   'core.ContainerId': 'ID контейнера',
   'core.ContainerType': 'Тип контейнера',
