@@ -6,7 +6,7 @@ import numeral from 'numeral';
 import { useIntl, connect } from 'umi';
 import { Button, Drawer, Collapse, Card, Table, Switch, Popconfirm, Tooltip, message } from 'antd';
 import { SyncOutlined, RedoOutlined } from '@ant-design/icons';
-import { zbrtUserVariables } from '@/pages/brt-portal/services/zbrt';
+import { zbrtUserVariables, zbrtUserBRT } from '@/pages/brt-portal/services/zbrt';
 import { reactJsonProps } from 'onnet-portal/core/utils/props';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from 'onnet-portal/core/style.less';
@@ -89,16 +89,19 @@ const BRTChildUserDetailsDrawer = (props) => {
 
   const btn_rebuild_web_portal_user_clicked = (value) => {
     console.log('Web portal user to id to rebuild: ', value);
-    zbrtsDailyFeeDoc({
+    zbrtUserBRT({
       account_id: child_account?.data?.id,
-      doc_id: value,
+      user_id: value,
       method: 'PUT',
       data: {},
     })
       .then((resp) => {
-        SetSalesState();
+        message.success('rebuild successfully.');
       })
-      .catch(() => console.log('Oops zbrtDailyFeeToDv errors!'));
+      .catch(() => {
+        console.log('Oops zbrtUserBRT errors!');
+        message.error('rebuild failed.');
+      });
   };
 
   return (
@@ -124,34 +127,30 @@ const BRTChildUserDetailsDrawer = (props) => {
           <Card hoverable className={styles.card} {...cardProps} key="redouser">
             <Card.Meta
               description={
-                <Popconfirm
-                  title={`${formatMessage({
+                <>
+                  <span>{`${formatMessage({
                     id: 'core.Rebuild_webuser',
                     defaultMessage: 'Rebuild webuser',
-                  })}?`}
-                  okText={formatMessage({ id: 'core.Rebuild_btn', defaultMessage: 'Rebuild' })}
-                  cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
-                  onConfirm={() => {
-                    console.log('Rebuild webuser clicked: ', selectedUser.id);
-                    btn_rebuild_web_portal_user_clicked(selectedUser.id);
-                  }}
-                >
-                  <Tooltip
-                    placement="bottom"
-                    title={formatMessage({
-                      id: 'core.rebuild_doc_btn',
-                      defaultMessage: 'rebuild document',
-                    })}
-                    arrowPointAtCenter
-                    color={settings.primaryColor}
+                  })}: `}</span>
+                  <Popconfirm
+                    title={`${formatMessage({
+                      id: 'core.Rebuild_webuser',
+                      defaultMessage: 'Rebuild webuser',
+                    })}?`}
+                    okText={formatMessage({ id: 'core.Rebuild_btn', defaultMessage: 'Rebuild' })}
+                    cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+                    onConfirm={() => {
+                      console.log('Rebuild webuser clicked: ', selectedUser.id);
+                      btn_rebuild_web_portal_user_clicked(selectedUser.id);
+                    }}
                   >
                     <Button
                       type="primary"
                       icon={<RedoOutlined />}
                       onClick={() => console.log('clicked')}
                     />
-                  </Tooltip>
-                </Popconfirm>
+                  </Popconfirm>
+                </>
               }
             />
           </Card>

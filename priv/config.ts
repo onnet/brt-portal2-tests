@@ -21,7 +21,7 @@ export default defineConfig({
   targets: {
     ie: 11,
   },
-  //  extraBabelPlugins: ['transform-remove-console'],
+  extraBabelPlugins: ['transform-remove-console'],
   exportStatic: {},
   routes: [
     { path: '/', redirect: '/ext/main' },
@@ -138,6 +138,7 @@ export default defineConfig({
               ],
             },
             {
+              authority: ['reseller_messages'],
               name: 'messages',
               path: '/int/brt/messages',
               component: './brt-portal/brt/messages',
@@ -205,7 +206,7 @@ export default defineConfig({
           icon: 'dashboard',
         },
         {
-          authority: ['consumer'],
+          authority: ['consumer_messages'],
           name: 'messages',
           path: '/int/messages',
           component: './brt-portal/brt/messages',
