@@ -24,3 +24,6 @@
 - cd ../../
 - rm -rf config
 - ln -s src/pages/brt-portal/priv/config config
+
+- cp src/pages/onnet-portal/core/assets/* public/icons/
+
