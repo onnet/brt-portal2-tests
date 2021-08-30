@@ -25,13 +25,8 @@ const AccountRatesDrawer = (props) => {
   const [waggonTerminalParkingServices, setWaggonTerminalParkingServices] = useState([]);
   const [contrailersServices, setContrailersServices] = useState([]);
 
-  const {
-    settings,
-    kz_account,
-    onAccountRatesDrawerClose,
-    isAccountRatesDrawerVisible,
-    rowCN,
-  } = props;
+  const { settings, kz_account, onAccountRatesDrawerClose, isAccountRatesDrawerVisible, rowCN } =
+    props;
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
   const { formatMessage } = useIntl();

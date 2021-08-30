@@ -66,6 +66,7 @@ export default [
         path: '/int/brt',
         name: 'accounts',
         icon: 'usergroup-add',
+        authority: ['reseller'],
         //     authority: ['354c50fb268bf2da40e317dee90f7de3', 'acff8fd6047d4c81dfeb0d4719342484'],
         routes: [
           {

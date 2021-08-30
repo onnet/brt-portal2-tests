@@ -11,6 +11,7 @@ import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from 'onnet-portal/core/style.less';
 import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
 import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
+import { dateToGregorian } from 'onnet-portal/core/utils/subroutine';
 
 const Payments = (props) => {
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
@@ -44,6 +45,8 @@ const Payments = (props) => {
     bp1cPayments({
       account_id: child_account.data.id,
       method: 'GET',
+      created_from: dateToGregorian(moment().year(2015).month(1).date(1).toDate()),
+      created_to: dateToGregorian(moment().toDate()),
     })
       .then((resp) => {
         console.log('bp1cPayments resp: ', resp);

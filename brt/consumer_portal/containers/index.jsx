@@ -14,6 +14,7 @@ import ContainerDrawer from './ContainerDrawer';
 import { columns } from '../../containers/columns_at_terminal';
 import DownloadCntListPDF from '../../components/DownloadCntListPDF';
 import DownloadCntListCSV from '../../components/DownloadCntListCSV';
+import { dateToGregorian } from 'onnet-portal/core/utils/subroutine';
 
 const BRTContainers = (props) => {
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
@@ -42,6 +43,8 @@ const BRTContainers = (props) => {
       account_id: kz_account.data.id,
       cnt_lookup_key: 'at_terminal',
       method: 'GET',
+      created_from: dateToGregorian(moment().year(2015).month(1).date(1).toDate()),
+      created_to: dateToGregorian(moment().toDate()),
     })
       .then((resp) => {
         console.log('zbrtContainers resp: ', resp);
@@ -115,12 +118,16 @@ const BRTContainers = (props) => {
                     account_id={kz_account?.data?.id}
                     cnt_lookup_key="at_terminal"
                     filename="at_terminal.csv"
+                    created_from={dateToGregorian(moment().year(2015).month(1).date(1).toDate())}
+                    created_to={dateToGregorian(moment().toDate())}
                   />
                   <DownloadCntListPDF
                     style={{ cursor: 'pointer' }}
                     account_id={kz_account?.data?.id}
                     cnt_lookup_key="at_terminal"
                     filename="at_terminal.pdf"
+                    created_from={dateToGregorian(moment().year(2015).month(1).date(1).toDate())}
+                    created_to={dateToGregorian(moment().toDate())}
                   />
                   <HeaderSearch
                     className={`${gh_styles.action} ${gh_styles.search}`}

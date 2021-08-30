@@ -10,9 +10,8 @@ import BRTChildUserDetailsDrawer from '../components/BRTChildUserDetailsDrawer';
 
 const AccountContacts = (props) => {
   const [dataSource, setDataSource] = useState([]);
-  const [isBRTChildUserDetailsDrawerVisible, setIsBRTChildUserDetailsDrawerVisible] = useState(
-    false,
-  );
+  const [isBRTChildUserDetailsDrawerVisible, setIsBRTChildUserDetailsDrawerVisible] =
+    useState(false);
   const [selectedUser, setSelectedUser] = useState(false);
   const { formatMessage } = useIntl();
 

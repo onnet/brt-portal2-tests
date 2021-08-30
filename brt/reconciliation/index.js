@@ -18,6 +18,7 @@ import BRTChildSearch from '../components/BRTChildSearch';
 import BRTChildrenTable from '../components/BRTChildrenTable';
 import ContainerDrawer from '../components/ContainerDrawer';
 import DownloadBP1CDoc from '../components/DownloadBP1CDoc';
+import { dateToGregorian } from 'onnet-portal/core/utils/subroutine';
 
 const BRTContainers = (props) => {
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
@@ -53,6 +54,8 @@ const BRTContainers = (props) => {
     bp1cReconciliation({
       account_id: child_account.data.id,
       method: 'GET',
+      created_from: dateToGregorian(moment().year(2015).month(1).date(1).toDate()),
+      created_to: dateToGregorian(moment().toDate()),
     })
       .then((resp) => {
         console.log('bp1cReconciliation resp: ', resp);

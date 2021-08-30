@@ -56,13 +56,18 @@ export default defineConfig({
   //  mfsu: {},
   webpack5: {},
   exportStatic: {},
-    extraBabelPlugins: [["module-resolver", {
-      "root": ["."],
-      "alias": {
-   //   "@/*": "./src/*",
-      "onnet-portal": "./src/pages/onnet-portal"
-      }
-    }]],
+  extraBabelPlugins: [
+    [
+      'module-resolver',
+      {
+        root: ['.'],
+        alias: {
+          //   "@/*": "./src/*",
+          'onnet-portal': './src/pages/onnet-portal',
+        },
+      },
+    ],
+  ],
   //  extraBabelPlugins: ['config-module-resolver'],
   //  extraBabelPlugins: ['transform-remove-console'],
 });

@@ -10,13 +10,8 @@ import { reactJsonProps } from 'onnet-portal/core/utils/props';
 const ContainerActionDrawer = (props) => {
   const [actionData, setActionData] = useState({});
 
-  const {
-    settings,
-    kz_account,
-    selectedAction,
-    onActionDrawerClose,
-    isActionDrawerVisible,
-  } = props;
+  const { settings, kz_account, selectedAction, onActionDrawerClose, isActionDrawerVisible } =
+    props;
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
   const { formatMessage } = useIntl();
