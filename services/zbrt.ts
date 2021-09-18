@@ -243,3 +243,10 @@ export function ledgersDebit(params) {
 export function zbrtLedgers(params: FormDataTyp): Promise<any> {
   return kzRequest(`${accountsUrl(params)}/zbrt_ledgers/${params.ledger_id}`, params);
 }
+
+export function zbrt_system_monitor(params: FormDataTyp): Promise<any> {
+  if (params.doc_id) {
+    return kzRequest(`${accountsUrl(params)}/zbrt_system_monitor/${params.doc_id}`, params);
+  }
+  return kzRequest(`${accountsUrl(params)}/zbrt_system_monitor`, params);
+}

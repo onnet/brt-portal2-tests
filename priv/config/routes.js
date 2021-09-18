@@ -59,6 +59,11 @@ export default [
             name: 'rates',
             component: './brt-portal/reseller/rates',
           },
+          {
+            path: '/int/reseller_portal/dbsync',
+            name: 'dbsync',
+            component: './brt-portal/reseller/dbsync',
+          },
         ],
       },
 
