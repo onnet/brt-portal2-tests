@@ -35,6 +35,7 @@ export default {
   'brt.Arrived_containers': 'Arrived containers',
   'menu.accounts.containers': 'Containers',
   'core.Files': 'Files',
+  'core.Help': 'Help',
   'core.Rebuild_webuser': 'Rebuild portal user',
   'core.WebAccess': 'Web access',
   'core.Upload_file': 'Upload file',

@@ -4,6 +4,13 @@ import { useMediaQuery } from 'react-responsive';
 import { history, Link, connect, useIntl } from 'umi';
 import Authorized from '../utils/Authorized';
 import RightContent from '../components/GlobalHeader/RightContent';
+import {
+  GlobalOutlined,
+  LinkOutlined,
+  BookOutlined,
+  LogoutOutlined,
+  UserOutlined,
+} from '@ant-design/icons';
 
 import logo from '../assets/logo_w2.png';
 import logo_collapsed from '../assets/logo_collapsed.png';
@@ -167,6 +174,17 @@ const BasicLayout: React.FC = (props) => {
         );
       }}
       footerRender={footerRender}
+      links={[
+          <Link
+            to={{ pathname: "https://drive.google.com/drive/folders/1ysQYXou49fvCHubIoMSmaq9NlGAtlhF8?usp=sharing" }}
+            target="_blank"
+          >
+            <LinkOutlined />
+            <span>
+              {formatMessage({ id: 'core.Help', defaultMessage: 'Help', })}
+            </span>
+          </Link>,
+      ]}
       menuDataRender={menuDataRender}
       formatMessage={formatMessage}
       rightContentRender={(rightProps) => <RightContent {...rightProps} />}
