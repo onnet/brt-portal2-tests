@@ -93,7 +93,7 @@ const AccountContacts = (props) => {
       key: 'brt_www',
       align: 'center',
       render: (text, record) =>
-        record.contact.brt_www == 'true' ? (
+        record.contact.brt_www === 'true' ? (
           <CheckOutlined
             style={{ color: settings.primaryColor }}
             onClick={(event) => {
@@ -113,7 +113,7 @@ const AccountContacts = (props) => {
       key: 'tos_www',
       align: 'center',
       render: (text, record) =>
-        record.contact.tos_www == 'true' ? (
+        record.contact.tos_www === 'true' ? (
           <CheckOutlined style={{ color: settings.primaryColor }} />
         ) : (
           <CloseOutlined style={{ color: settings.primaryColor }} />

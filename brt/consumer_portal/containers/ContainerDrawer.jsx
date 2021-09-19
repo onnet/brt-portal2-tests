@@ -29,12 +29,6 @@ const ContainerDrawer = (props) => {
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
   const { formatMessage } = useIntl();
 
-  useEffect(() => {
-    if (kz_account.data) {
-      if (kz_account.data && selectedContainer.id) setLedgersState();
-    }
-  }, [kz_account, brt_account, selectedContainer]);
-
   function setLedgersState() {
     setCntLedgers([]);
     zbrtLedgersByCnt({
@@ -48,6 +42,12 @@ const ContainerDrawer = (props) => {
       })
       .catch(() => console.log('Oops errors!'));
   }
+
+  useEffect(() => {
+    if (kz_account.data) {
+      if (kz_account.data && selectedContainer.id) setLedgersState();
+    }
+  }, [kz_account, brt_account, selectedContainer]);
 
   const items = _.keys(selectedContainer.events_history)
     .sort()

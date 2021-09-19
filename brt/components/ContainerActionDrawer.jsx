@@ -23,12 +23,6 @@ const ContainerActionDrawer = (props) => {
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
   const { formatMessage } = useIntl();
 
-  useEffect(() => {
-    if (kz_account.data) {
-      if (child_account.data && selectedAction.event_doc_id) setActionState();
-    }
-  }, [kz_account, brt_child_account, child_account, selectedAction]);
-
   function setActionState() {
     setActionData({});
     zbrts({
@@ -42,6 +36,12 @@ const ContainerActionDrawer = (props) => {
       })
       .catch(() => console.log('Oops errors!'));
   }
+
+  useEffect(() => {
+    if (kz_account.data) {
+      if (child_account.data && selectedAction.event_doc_id) setActionState();
+    }
+  }, [kz_account, brt_child_account, child_account, selectedAction]);
 
   return (
     <Drawer

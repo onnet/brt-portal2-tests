@@ -7,7 +7,7 @@ import { zbrtsAPPIDoc } from '@/pages/brt-portal/services/zbrt';
 const DownloadDoc = (props) => {
   const [isLoading, setIsLoading] = useState(false);
 
-  const { account_id, doc_id, filename } = props;
+  const { account_id, doc_id } = props;
 
   const downloadDoc = () => {
     setIsLoading(true);

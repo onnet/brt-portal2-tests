@@ -65,7 +65,6 @@ export default {
   'core.ArrivalDate': 'Arrival date',
   'core.AdmissionDate': 'Admission date',
   'core.DepartureDate': 'Departure date',
-  'core.ArrivalDate': 'Arrival date',
   'core.LastOperation': 'Last operation',
   'core.LastReplier': 'Last replier',
   'core.LastActivity': 'Last activity',

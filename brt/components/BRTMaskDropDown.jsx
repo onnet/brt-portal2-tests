@@ -8,35 +8,6 @@ const BRTMaskDropDown = (props) => {
   const { dispatch, brt_child_account, child_account, child_brief_users } = props;
   const { formatMessage } = useIntl();
 
-  const menu = (
-    <Menu onClick={handleMenuClick}>
-      {_.get(child_account, 'data') && _.get(child_brief_users, 'data', []).length > 0
-        ? [
-            {
-              id: 'no_user_defined',
-              first_name: 'Faceless',
-              last_name: '',
-              username: 'User',
-              priv_level: 'user',
-            },
-          ]
-            .concat(child_brief_users.data)
-            .map((u) => (
-              <Menu.Item
-                key={u.id}
-                account_id={child_account.data.id}
-                account_name={child_account.data.name}
-                user_username={u.username}
-                user_id={u.id}
-              >
-                <UserOutlined />
-                {u.first_name} {u.last_name} ({u.username})
-              </Menu.Item>
-            ))
-        : null}
-    </Menu>
-  );
-
   function handleMenuClick(e) {
     message.info(`Masking as ${e.item.props.user_username} @ ${e.item.props.account_name}.`);
     console.log('click', e.item.props);
@@ -87,6 +58,35 @@ const BRTMaskDropDown = (props) => {
   if (!brt_child_account.data) {
     return null;
   }
+
+  const menu = (
+    <Menu onClick={handleMenuClick}>
+      {_.get(child_account, 'data') && _.get(child_brief_users, 'data', []).length > 0
+        ? [
+            {
+              id: 'no_user_defined',
+              first_name: 'Faceless',
+              last_name: '',
+              username: 'User',
+              priv_level: 'user',
+            },
+          ]
+            .concat(child_brief_users.data)
+            .map((u) => (
+              <Menu.Item
+                key={u.id}
+                account_id={child_account.data.id}
+                account_name={child_account.data.name}
+                user_username={u.username}
+                user_id={u.id}
+              >
+                <UserOutlined />
+                {u.first_name} {u.last_name} ({u.username})
+              </Menu.Item>
+            ))
+        : null}
+    </Menu>
+  );
 
   return (
     <Dropdown key="dropdownkey1" overlay={menu}>

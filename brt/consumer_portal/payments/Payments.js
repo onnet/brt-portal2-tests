@@ -75,9 +75,11 @@ const Payments = (props) => {
       sorter: (a, b) => {
         if (a.date && b.date) {
           return moment(a.date).unix() - moment(b.date).unix();
-        } else if (a.date) {
+        }
+	if (a.date) {
           return 1;
-        } else if (b.date) {
+        }
+	if (b.date) {
           return -1;
         }
         return 0;

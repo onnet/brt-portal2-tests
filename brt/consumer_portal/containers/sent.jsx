@@ -35,10 +35,6 @@ const BRTContainers = (props) => {
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
   const { formatMessage } = useIntl();
 
-  useEffect(() => {
-    if (kz_account.data && brt_account.data) setContainersState();
-  }, [kz_account, brt_account, createdTo, createdFrom]);
-
   function setContainersState() {
     setDataSourceLoading(true);
     setDataCnts([]);
@@ -60,6 +56,10 @@ const BRTContainers = (props) => {
       })
       .catch(() => console.log('Oops errors!'));
   }
+
+  useEffect(() => {
+    if (kz_account.data && brt_account.data) setContainersState();
+  }, [kz_account, brt_account, createdTo, createdFrom]);
 
   const onSearchChange = (value) => {
     if (value.length > 1) {

@@ -28,10 +28,6 @@ const BRTContainers = (props) => {
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
   const { formatMessage } = useIntl();
 
-  useEffect(() => {
-    if (kz_account.data && brt_account.data) setReconcileState();
-  }, [kz_account, brt_account]);
-
   function setReconcileState() {
     setDataSourceLoading(true);
     setDataSales([]);
@@ -48,6 +44,10 @@ const BRTContainers = (props) => {
       })
       .catch(() => console.log('Oops bp1cReconciliation errors!'));
   }
+
+  useEffect(() => {
+    if (kz_account.data && brt_account.data) setReconcileState();
+  }, [kz_account, brt_account]);
 
   const onSearchChange = (value) => {
     console.log('Value: ', value);

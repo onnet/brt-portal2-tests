@@ -85,7 +85,7 @@ const AccountContracts = (props) => {
       title: formatMessage({ id: 'core.Rates', defaultMessage: 'Rates' }),
       dataIndex: 'rates',
       key: 'contract_rates',
-      render: (text, record) => (
+      render: () => (
         <Button type="link" onClick={() => setIsAccountRatesDrawerVisible(true)}>
           <InfoCircleOutlined />
         </Button>

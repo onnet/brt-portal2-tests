@@ -103,7 +103,7 @@ const BRTContainers = (props) => {
     setSelectedContainer(false);
   };
 
-  function onDateChange(value, dateString) {
+  function onDateChange(value) {
     if (value) {
       const sartOfDay = value.clone().startOf('day');
       const endOfDay = value.clone().endOf('day');
