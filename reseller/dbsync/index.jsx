@@ -14,6 +14,7 @@ import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from 'onnet-portal/core/style.less';
 import { branchEndObjects } from '@/pages/onnet-portal/core/utils/subroutine';
 import PortalStakeholders from './PortalStakeholders';
+import PortalContracts from './PortalContracts';
 import TOS_Stakeholders from './TOS_Stakeholders';
 
 const DSSync = (props) => {
@@ -46,15 +47,12 @@ const DSSync = (props) => {
   }
 
   return syncInfo ? (
-    <Masonry
-      breakpointCols={masonryBreakpointCols}
-      className="my-masonry-grid"
-      columnClassName="my-masonry-grid_column"
-    >
+    <Fragment>
       <PortalStakeholders syncInfo={syncInfo} />
       <TOS_Stakeholders syncInfo={syncInfo} />
+      <PortalContracts syncInfo={syncInfo} />
       <ReactJson src={syncInfo} />
-    </Masonry>
+    </Fragment>
   ) : null;
 };
 
