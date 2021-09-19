@@ -175,15 +175,16 @@ const BasicLayout: React.FC = (props) => {
       }}
       footerRender={footerRender}
       links={[
-          <Link
-            to={{ pathname: "https://drive.google.com/drive/folders/1ysQYXou49fvCHubIoMSmaq9NlGAtlhF8?usp=sharing" }}
-            target="_blank"
-          >
-            <LinkOutlined />
-            <span>
-              {formatMessage({ id: 'core.Help', defaultMessage: 'Help', })}
-            </span>
-          </Link>,
+        <Link
+          to={{
+            pathname:
+              'https://drive.google.com/drive/folders/1ysQYXou49fvCHubIoMSmaq9NlGAtlhF8?usp=sharing',
+          }}
+          target="_blank"
+        >
+          <LinkOutlined />
+          <span>{formatMessage({ id: 'core.Help', defaultMessage: 'Help' })}</span>
+        </Link>,
       ]}
       menuDataRender={menuDataRender}
       formatMessage={formatMessage}

@@ -322,7 +322,7 @@ export default {
   'isugdp.invoice.destinationStation': 'Пункт назначения',
   'isugdp.invoice.netMass': 'Вес нетто',
   'isugdp.invoice.Number': '№',
-  'reseller_portal.dbsync': 'Синхронизация',
+  'reseller_portal.dbsync': 'Синхронизация БД',
   'reseller_portal.mask_account': 'Маскироваться',
   'reseller_portal.delete_account': 'Удалить учетную запись',
   'reseller_portal.please_select_account': 'Выберите учетную запись',
