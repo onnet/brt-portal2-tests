@@ -12,7 +12,7 @@ import styles from 'onnet-portal/core/style.less';
 import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
 import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
 
-const UniqInMDM = (props) => {
+const PortalStakeholders = (props) => {
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
   const [dataSource, setDataSource] = useState([]);
   const [dataNomenclature, setDataNomenclature] = useState([]);
@@ -25,7 +25,7 @@ const UniqInMDM = (props) => {
 
   const uniq_in_mdm_columns = [
     {
-      title: formatMessage({ id: 'core.Name', defaultMessage: 'Name' }),
+      title: formatMessage({ id: 'reseller_portal.Counterparty', defaultMessage: 'Name' }),
       dataIndex: 'name',
       key: 'name',
       width: '7em',
@@ -61,7 +61,7 @@ const UniqInMDM = (props) => {
 
   const uniq_in_portal_columns = [
     {
-      title: formatMessage({ id: 'core.Name', defaultMessage: 'Name' }),
+      title: formatMessage({ id: 'reseller_portal.Counterparty', defaultMessage: 'Counterparty' }),
       dataIndex: 'name',
       key: 'name',
       width: '7em',
@@ -159,4 +159,4 @@ export default connect(
     child_account,
     brt_child_account,
   }),
-)(UniqInMDM);
+)(PortalStakeholders);

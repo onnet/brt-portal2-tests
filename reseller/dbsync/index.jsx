@@ -16,6 +16,7 @@ import { branchEndObjects } from '@/pages/onnet-portal/core/utils/subroutine';
 import PortalStakeholders from './PortalStakeholders';
 import PortalContracts from './PortalContracts';
 import TOS_Stakeholders from './TOS_Stakeholders';
+import TOS_Contracts from './TOS_Contracts';
 
 const DSSync = (props) => {
   const [syncInfo, setSyncInfo] = useState(false);
@@ -46,11 +47,16 @@ const DSSync = (props) => {
       .catch(() => console.log('Oops errors!'));
   }
 
+  //    <PortalStakeholders syncInfo={syncInfo} />
+  //    <TOS_Stakeholders syncInfo={syncInfo} />
+  //    <PortalContracts syncInfo={syncInfo} />
+
   return syncInfo ? (
     <Fragment>
       <PortalStakeholders syncInfo={syncInfo} />
       <TOS_Stakeholders syncInfo={syncInfo} />
       <PortalContracts syncInfo={syncInfo} />
+      <TOS_Contracts syncInfo={syncInfo} />
       <ReactJson src={syncInfo} />
     </Fragment>
   ) : null;

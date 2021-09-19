@@ -14,7 +14,7 @@ import { id_to_uuid } from 'onnet-portal/core/utils/subroutine';
 import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
 import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
 
-const UniqInMDM = (props) => {
+const PortalContracts = (props) => {
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
   const [dataSource, setDataSource] = useState([]);
   const [dataNomenclature, setDataNomenclature] = useState([]);
@@ -25,45 +25,9 @@ const UniqInMDM = (props) => {
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
   const { formatMessage } = useIntl();
 
-  const uniq_contracts_stakeholders2 = [
-    {
-      title: formatMessage({ id: 'core.Name', defaultMessage: 'Name' }),
-      dataIndex: 'name',
-      key: 'name',
-      width: '7em',
-      render: (text) => text,
-      defaultSortOrder: 'ascend',
-      sorter: (a, b) => a.name?.localeCompare(b.name),
-    },
-    {
-      title: (
-        <span>{`${formatMessage({ id: 'brt.INN', defaultMessage: 'INN' })} / ${formatMessage({
-          id: 'brt.KPP',
-          defaultMessage: 'KPP',
-        })}`}</span>
-      ),
-      dataIndex: 'accounting_code',
-      key: 'accounting_code',
-      align: 'center',
-      width: '8em',
-      render: (text, record) => (
-        <span>
-          {record.accounting_code} / {record.kpp}
-        </span>
-      ),
-    },
-    {
-      title: formatMessage({ id: 'core.MDMkey', defaultMessage: 'MDM key' }),
-      dataIndex: 'MDM_Key',
-      key: 'MDM_Key',
-      align: 'center',
-      width: '8em',
-    },
-  ];
-
   const uniq_contracts_stakeholders = [
     {
-      title: formatMessage({ id: 'core.Name', defaultMessage: 'Name' }),
+      title: formatMessage({ id: 'reseller_portal.Counterparty', defaultMessage: 'Counterparty' }),
       dataIndex: 'name',
       key: 'name',
       width: '7em',
@@ -99,9 +63,7 @@ const UniqInMDM = (props) => {
   ];
 
   const expandedRowRender = (exp_record) => {
-    console.log('expandedRowTable exp_record: ', exp_record);
     const exp_data = [...exp_record.uniq_in_mdm, ...exp_record.uniq_in_portal];
-    console.log('expandedRowTable exp_data: ', exp_data);
     const cols = [
       {
         title: formatMessage({ id: 'core.Number', defaultMessage: 'Number' }),
@@ -120,11 +82,7 @@ const UniqInMDM = (props) => {
         dataIndex: 'MDM_Key',
         key: 'MDM_Key',
         align: 'center',
-        render: (text, rec) => {
-          console.log(rec.id);
-          rec.id && console.log(id_to_uuid(rec.id));
-          return rec.MDM_Key ? rec.MDM_Key : id_to_uuid(rec.id);
-        },
+        render: (text, rec) => (rec.MDM_Key ? rec.MDM_Key : id_to_uuid(rec.id)),
       },
       {
         title: formatMessage({ id: 'core.MDM', defaultMessage: 'MDM' }),
@@ -157,12 +115,13 @@ const UniqInMDM = (props) => {
         footer={() => <p />}
         bordered
         style={{ margin: '2em' }}
+        rowKey={(rec) => (rec.MDM_Key ? `exp_${rec.MDM_Key}` : `exp_${rec.id}`)}
       />
     );
   };
 
   return (
-    <Card hoverable className={styles.card} {...cardProps}>
+    <Card hoverable className={styles.card} {...cardProps} key="contracts_uniq_card">
       <Card.Meta
         title={formatMessage({
           id: 'core.PortalContractsDesyncronyzation',
@@ -177,7 +136,7 @@ const UniqInMDM = (props) => {
               pagination={isPaginated}
               loading={dataSourceLoading}
               size="small"
-              rowKey={(record) => record.MDM_Key}
+              rowKey={(record) => record.mdm_stakeholder.MDM_Key}
               bordered
             />
           </Fragment>
@@ -196,4 +155,4 @@ export default connect(
     child_account,
     brt_child_account,
   }),
-)(UniqInMDM);
+)(PortalContracts);

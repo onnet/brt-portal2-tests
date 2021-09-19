@@ -12,7 +12,7 @@ import styles from 'onnet-portal/core/style.less';
 import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
 import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
 
-const UniqInMDM = (props) => {
+const TOS_Stakeholders = (props) => {
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
   const [dataSource, setDataSource] = useState([]);
   const [dataNomenclature, setDataNomenclature] = useState([]);
@@ -25,7 +25,7 @@ const UniqInMDM = (props) => {
 
   const uniq_in_mdm_columns = [
     {
-      title: formatMessage({ id: 'core.Name', defaultMessage: 'Name' }),
+      title: formatMessage({ id: 'reseller_portal.Counterparty', defaultMessage: 'Counterparty' }),
       dataIndex: 'name',
       key: 'name',
       width: '7em',
@@ -61,7 +61,7 @@ const UniqInMDM = (props) => {
 
   const uniq_in_tos_columns = [
     {
-      title: formatMessage({ id: 'core.Name', defaultMessage: 'Name' }),
+      title: formatMessage({ id: 'reseller_portal.Counterparty', defaultMessage: 'Counterparty' }),
       dataIndex: 'name',
       key: 'name',
       width: '7em',
@@ -99,8 +99,8 @@ const UniqInMDM = (props) => {
   const uniq_in_mdm_header = (
     <p style={{ color: 'green' }}>
       {formatMessage({
-        id: 'core.AbsentInPortal',
-        defaultMessage: 'Absent in Portal',
+        id: 'core.AbsentInTOS',
+        defaultMessage: 'Absent in TOS',
       })}
     </p>
   );
@@ -115,8 +115,9 @@ const UniqInMDM = (props) => {
   );
 
   return (
-    <Card hoverable className={styles.card} {...cardProps}>
+    <Card hoverable className={styles.card} {...cardProps} key="tos_uniq_in_mdm_card">
       <Card.Meta
+        key="tos_uniq_in_mdm_card_meta"
         title={formatMessage({
           id: 'core.TOS_Stakeholders',
           defaultMessage: 'TOS stakeholders',
@@ -124,6 +125,7 @@ const UniqInMDM = (props) => {
         description={
           <Fragment>
             <Table
+              key="tos_uniq_in_mdm"
               dataSource={syncInfo.mdm_tos?.stakeholder?.uniq_in_mdm}
               columns={uniq_in_mdm_columns}
               pagination={isPaginated}
@@ -134,13 +136,14 @@ const UniqInMDM = (props) => {
               title={() => uniq_in_mdm_header}
             />
             <Table
+              key="tos_uniq_in_tos"
               style={{ marginTop: '1.3rem' }}
               dataSource={syncInfo.mdm_tos?.stakeholder?.uniq_in_tos}
               columns={uniq_in_tos_columns}
               pagination={isPaginated}
               loading={dataSourceLoading}
               size="small"
-              rowKey={(record) => record.mdm_stakeholder?.MDM_Key}
+              rowKey={(record) => record.stakeholder_syncid}
               bordered
               title={() => uniq_in_tos_header}
             />
@@ -159,4 +162,4 @@ export default connect(
     child_account,
     brt_child_account,
   }),
-)(UniqInMDM);
+)(TOS_Stakeholders);
