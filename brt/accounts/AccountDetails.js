@@ -144,7 +144,6 @@ const AccountDetails = (props) => {
           <Fragment>
             <Table
               key="accountdetailsstable"
-              rowKey={() => `details_$(record.id}`}
               dataSource={tableData}
               columns={columns}
               pagination={false}

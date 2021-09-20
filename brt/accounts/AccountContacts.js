@@ -137,7 +137,7 @@ const AccountContacts = (props) => {
           description={
             <Table
               key="accountcontactstable"
-              rowKey={() => `contact_$(record.id}`}
+              rowKey={(record) => `contact_${record.id}`}
               dataSource={dataSource.data}
               columns={columns}
               pagination={false}
