@@ -5,7 +5,6 @@ import { history, Link, connect, useIntl, FormattedMessage } from 'umi';
 import MenuSelectLang from '@/pages/onnet-portal/core/components/MenuSelectLang';
 import { Popconfirm } from 'antd';
 import Authorized from '../utils/Authorized';
-import RightContent from '../components/GlobalHeader/RightContent';
 import {
   GlobalOutlined,
   LinkOutlined,
@@ -21,31 +20,11 @@ import logo from '../assets/logo_w2.png';
 import logo_collapsed from '../assets/logo_collapsed.png';
 import logo_collapsed_b from '../assets/logo_collapsed_b.png';
 
-export type BasicLayoutContext = { [K in 'location'] } & {
-  breadcrumbNameMap: {
-    [path: string]: MenuDataItem;
-  };
-};
 /**
  * use Authorized check all menu item
  */
 
 const footerRender = () => <span />;
-
-const BreadcrumbRender = (routers = []) => {
-  const { formatMessage } = useIntl();
-  const pathList = [
-    {
-      path: '//dashboard',
-      breadcrumbName: formatMessage({
-        id: 'menu.home',
-        defaultMessage: 'Home',
-      }),
-    },
-    ...routers,
-  ];
-  return pathList;
-};
 
 const BasicLayout: React.FC = (props) => {
   const {
@@ -181,15 +160,7 @@ const BasicLayout: React.FC = (props) => {
 
           return <Link to={menuItemProps.path}>{defaultDom}</Link>;
         }}
-        breadcrumbRender={BreadcrumbRender}
-        itemRender={(route, params, routes, paths) => {
-          const first = routes.indexOf(route) === 0;
-          return first ? (
-            <Link to={paths.join('/')}>{route.breadcrumbName}</Link>
-          ) : (
-            <span>{route.breadcrumbName}</span>
-          );
-        }}
+        breadcrumb={false}
         footerRender={footerRender}
         links={[
           <Link
@@ -233,7 +204,6 @@ const BasicLayout: React.FC = (props) => {
         ]}
         menuDataRender={menuDataRender}
         formatMessage={formatMessage}
-        rightContentRender={(rightProps) => <RightContent {...rightProps} />}
         {...props}
         {...settings}
       >

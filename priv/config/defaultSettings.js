@@ -8,6 +8,7 @@ const Settings = {
   contentWidth: 'Fluid',
   autoHideHeader: false,
   fixedHeader: false,
+  headerRender: false,
   fixSiderbar: true,
   colorWeak: false,
   title: 'BR Terminal',
