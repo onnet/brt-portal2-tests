@@ -101,10 +101,10 @@ const BRTContainers = (props) => {
         if (a.date && b.date) {
           return moment(a.date).unix() - moment(b.date).unix();
         }
-	if (a.date) {
+        if (a.date) {
           return 1;
         }
-	if (b.date) {
+        if (b.date) {
           return -1;
         }
         return 0;

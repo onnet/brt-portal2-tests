@@ -54,16 +54,6 @@ export default [
             name: 'settings',
             component: './onnet-portal/reseller/settings',
           },
-          {
-            path: '/int/reseller_portal/rates',
-            name: 'rates',
-            component: './brt-portal/reseller/rates',
-          },
-          {
-            path: '/int/reseller_portal/dbsync',
-            name: 'dbsync',
-            component: './brt-portal/reseller/dbsync',
-          },
         ],
       },
 
@@ -126,6 +116,30 @@ export default [
             path: '/int/brt/messages',
             component: './brt-portal/brt/messages',
             //         icon: 'message',
+          },
+        ],
+      },
+
+      {
+        path: '/int/dbsync',
+        name: 'dbsync',
+        icon: 'sync',
+        authority: ['show_syncronisation'],
+        routes: [
+          {
+            path: '/int/dbsync/portal',
+            name: 'portal_mdm',
+            component: './brt-portal/reseller/dbsync/portal_mdm',
+          },
+          {
+            path: '/int/dbsync/tos',
+            name: 'tos_mdm',
+            component: './brt-portal/reseller/dbsync/tos_mdm',
+          },
+          {
+            path: '/int/dbsync/containers',
+            name: 'containers',
+            component: './brt-portal/reseller/dbsync/containers_sync',
           },
         ],
       },
