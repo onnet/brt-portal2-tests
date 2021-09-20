@@ -1,7 +1,9 @@
 import ProLayout, { MenuDataItem } from '@ant-design/pro-layout';
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
-import { history, Link, connect, useIntl } from 'umi';
+import { history, Link, connect, useIntl, FormattedMessage } from 'umi';
+import MenuSelectLang from '@/pages/onnet-portal/core/components/MenuSelectLang';
+import { Popconfirm } from 'antd';
 import Authorized from '../utils/Authorized';
 import RightContent from '../components/GlobalHeader/RightContent';
 import {
@@ -11,6 +13,9 @@ import {
   LogoutOutlined,
   UserOutlined,
 } from '@ant-design/icons';
+import EditUserDrawer from '@/pages/onnet-portal/core/components/UsersList/EditUserDrawer';
+import RsDemaskBtn from '@/pages/onnet-portal/reseller/portal/components/RsDemaskBtn';
+import styles from '@/pages/onnet-portal/core/style.less';
 
 import logo from '../assets/logo_w2.png';
 import logo_collapsed from '../assets/logo_collapsed.png';
@@ -55,6 +60,7 @@ const BasicLayout: React.FC = (props) => {
     brt_user,
   } = props;
   const { formatMessage } = useIntl();
+  const [isEditUserDrawerVisible, setIsEditUserDrawerVisible] = useState(false);
 
   useEffect(() => {
     if (kz_login.data) {
@@ -141,59 +147,104 @@ const BasicLayout: React.FC = (props) => {
       return Authorized.check(item.authority, localItem, null) as MenuDataItem;
     });
 
-  return (
-    <ProLayout
-      logo={logoToShow}
-      title={false}
-      menuHeaderRender={(logoTS) => (
-        <div
-          style={styleToApply}
-          id="customize_menu_header"
-          onClick={() => {
-            history.push('/');
-          }}
-        >
-          {logoTS}
-        </div>
-      )}
-      onCollapse={handleMenuCollapse}
-      menuItemRender={(menuItemProps, defaultDom) => {
-        if (menuItemProps.isUrl) {
-          return defaultDom;
-        }
+  const onEditUserDrawerClose = () => {
+    setIsEditUserDrawerVisible(false);
+  };
 
-        return <Link to={menuItemProps.path}>{defaultDom}</Link>;
-      }}
-      breadcrumbRender={BreadcrumbRender}
-      itemRender={(route, params, routes, paths) => {
-        const first = routes.indexOf(route) === 0;
-        return first ? (
-          <Link to={paths.join('/')}>{route.breadcrumbName}</Link>
-        ) : (
-          <span>{route.breadcrumbName}</span>
-        );
-      }}
-      footerRender={footerRender}
-      links={[
-        <Link
-          to={{
-            pathname:
-              'https://drive.google.com/drive/folders/1ysQYXou49fvCHubIoMSmaq9NlGAtlhF8?usp=sharing',
-          }}
-          target="_blank"
-        >
-          <LinkOutlined />
-          <span>{formatMessage({ id: 'core.Help', defaultMessage: 'Help' })}</span>
-        </Link>,
-      ]}
-      menuDataRender={menuDataRender}
-      formatMessage={formatMessage}
-      rightContentRender={(rightProps) => <RightContent {...rightProps} />}
-      {...props}
-      {...settings}
-    >
-      {children}
-    </ProLayout>
+  const onLogoutConfirmed = () => {
+    dispatch({
+      type: 'kz_login/logout',
+    });
+  };
+
+  return (
+    <>
+      <ProLayout
+        logo={logoToShow}
+        title={false}
+        menuHeaderRender={(logoTS) => (
+          <div
+            style={styleToApply}
+            id="customize_menu_header"
+            onClick={() => {
+              history.push('/');
+            }}
+          >
+            {logoTS}
+          </div>
+        )}
+        onCollapse={handleMenuCollapse}
+        menuItemRender={(menuItemProps, defaultDom) => {
+          if (menuItemProps.isUrl) {
+            return defaultDom;
+          }
+
+          return <Link to={menuItemProps.path}>{defaultDom}</Link>;
+        }}
+        breadcrumbRender={BreadcrumbRender}
+        itemRender={(route, params, routes, paths) => {
+          const first = routes.indexOf(route) === 0;
+          return first ? (
+            <Link to={paths.join('/')}>{route.breadcrumbName}</Link>
+          ) : (
+            <span>{route.breadcrumbName}</span>
+          );
+        }}
+        footerRender={footerRender}
+        links={[
+          <Link
+            to={{
+              pathname:
+                'https://drive.google.com/drive/folders/1ysQYXou49fvCHubIoMSmaq9NlGAtlhF8?usp=sharing',
+            }}
+            target="_blank"
+          >
+            <LinkOutlined />
+            <span>{formatMessage({ id: 'core.Help', defaultMessage: 'Help' })}</span>
+          </Link>,
+          <span onClick={() => setIsEditUserDrawerVisible(true)}>
+            <UserOutlined />
+            {!global.collapsed ? (
+              <span style={{ marginLeft: '10px' }}>
+                <FormattedMessage id="menu.account_portal.profile" defaultMessage="Profile" />
+              </span>
+            ) : null}
+          </span>,
+          <MenuSelectLang />,
+
+          <Popconfirm
+            title={`${formatMessage({
+              id: 'menu.account.logout',
+              defaultMessage: 'Logout',
+            })}?`}
+            okText={formatMessage({ id: 'core.Confirm', defaultMessage: 'Confirm' })}
+            cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+            onConfirm={() => {
+              onLogoutConfirmed();
+            }}
+          >
+            <LogoutOutlined />
+            {!global.collapsed ? (
+              <span style={{ marginLeft: '13px' }}>
+                <FormattedMessage id="menu.account.logout" defaultMessage="logout" />
+              </span>
+            ) : null}
+          </Popconfirm>,
+        ]}
+        menuDataRender={menuDataRender}
+        formatMessage={formatMessage}
+        rightContentRender={(rightProps) => <RightContent {...rightProps} />}
+        {...props}
+        {...settings}
+      >
+        {children}
+      </ProLayout>
+      <EditUserDrawer
+        selectedUser={kz_user.data?.id}
+        onDrawerClose={onEditUserDrawerClose}
+        isDrawerVisible={isEditUserDrawerVisible}
+      />
+    </>
   );
 };
 
