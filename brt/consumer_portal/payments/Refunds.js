@@ -34,6 +34,8 @@ const Refunds = (props) => {
     bp1cRefunds({
       account_id: kz_account.data.id,
       method: 'GET',
+      created_from: dateToGregorian(moment().year(2015).month(1).date(1).toDate()),
+      created_to: dateToGregorian(moment().toDate()),
     })
       .then((resp) => {
         console.log('bp1cRefunds resp: ', resp);

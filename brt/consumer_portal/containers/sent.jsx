@@ -101,6 +101,7 @@ const BRTContainers = (props) => {
 
   return (
     <PageHeaderWrapper
+      breadcrumb={false}
       title={
         brt_account.data
           ? brt_account.data.mdm_stakeholder.name
