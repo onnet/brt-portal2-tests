@@ -14,7 +14,6 @@ import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from 'onnet-portal/core/style.less';
 import { branchEndObjects } from '@/pages/onnet-portal/core/utils/subroutine';
 import PortalStakeholders from './PortalStakeholders';
-import PortalContracts from './PortalContracts';
 
 const DSSyncPortal = (props) => {
   const [syncInfo, setSyncInfo] = useState(false);
@@ -48,11 +47,11 @@ const DSSyncPortal = (props) => {
   //    <TOS_Stakeholders syncInfo={syncInfo} />
   //    <TOS_Contracts syncInfo={syncInfo} />
   //    <ReactJson src={syncInfo} />
+  //    <PortalContracts syncInfo={syncInfo} />
 
   return syncInfo ? (
     <Fragment>
       <PortalStakeholders syncInfo={syncInfo} />
-      <PortalContracts syncInfo={syncInfo} />
     </Fragment>
   ) : null;
 };
