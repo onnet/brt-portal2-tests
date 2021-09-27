@@ -94,7 +94,8 @@ const BasicLayout: React.FC = (props) => {
       payload,
     });
 
-  const isPhone = useMediaQuery({ maxWidth: 640 });
+  const isPhone = useMediaQuery({ maxWidth: 480 });
+  const isPhoneH = useMediaQuery({ maxHeight: 480 });
 
   let logoToShow;
   let styleToApply;
@@ -141,6 +142,7 @@ const BasicLayout: React.FC = (props) => {
       <ProLayout
         logo={logoToShow}
         title={false}
+        disableMobile={true}
         menuHeaderRender={(logoTS) => (
           <div
             style={styleToApply}
@@ -160,9 +162,9 @@ const BasicLayout: React.FC = (props) => {
 
           return <Link to={menuItemProps.path}>{defaultDom}</Link>;
         }}
-        breadcrumb={false}
         footerRender={footerRender}
         links={[
+          <span>{(!isPhone && !isPhoneH) ?
           <Link
             to={{
               pathname:
@@ -172,7 +174,9 @@ const BasicLayout: React.FC = (props) => {
           >
             <LinkOutlined />
             <span>{formatMessage({ id: 'core.Help', defaultMessage: 'Help' })}</span>
-          </Link>,
+          </Link>
+          : null} </span>,
+          <span>{(!isPhone && !isPhoneH) ?
           <span onClick={() => setIsEditUserDrawerVisible(true)}>
             <UserOutlined />
             {!global.collapsed ? (
@@ -180,7 +184,8 @@ const BasicLayout: React.FC = (props) => {
                 <FormattedMessage id="menu.account_portal.profile" defaultMessage="Profile" />
               </span>
             ) : null}
-          </span>,
+          </span>
+          : null} </span>,
           <MenuSelectLang />,
 
           <Popconfirm
