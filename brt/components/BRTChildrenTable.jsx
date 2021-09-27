@@ -89,6 +89,7 @@ const ResellerChildrenTable = (props) => {
             ))}
           </Fragment>
         ) : null,
+      responsive: ['md'],
     },
     {
       title: formatMessage({ id: 'reseller_portal.account_name', defaultMessage: 'Account name' }),
@@ -132,6 +133,7 @@ const ResellerChildrenTable = (props) => {
       key: 'contract',
       align: 'left',
       render: (text, record) => <>{record.contract_name}</>,
+      responsive: ['md'],
     },
     {
       title: formatMessage({ id: 'core.date', defaultMessage: 'Date' }),
@@ -171,6 +173,7 @@ const ResellerChildrenTable = (props) => {
         let result = record.contract_ts > yearBegin && record.contract_ts < yearEnd;
         return result;
       },
+      responsive: ['md'],
     },
     {
       title: <>{formatMessage({ id: 'reseller_portal.sale', defaultMessage: 'Sale' })}</>,
@@ -216,13 +219,8 @@ const ResellerChildrenTable = (props) => {
           {formatMessage({ id: 'reseller_portal.rub_short', defaultMessage: 'rub' })})
         </Button>
       ),
+      responsive: ['lg'],
     },
-    //    {
-    //      title: formatMessage({ id: 'reseller_portal.realm', defaultMessage: 'Realm' }),
-    //      dataIndex: 'accounting_code',
-    //      key: 'accounting_code',
-    //      align: 'center',
-    //    },
     {
       title: formatMessage({ id: 'reseller_portal.Comment', defaultMessage: 'Comment' }),
       dataIndex: 'comment',
@@ -248,6 +246,7 @@ const ResellerChildrenTable = (props) => {
           />
         </Tooltip>
       ),
+      responsive: ['md'],
     },
     //  ];
     //  const cols_plus = [
@@ -271,6 +270,7 @@ const ResellerChildrenTable = (props) => {
           }}
         />
       ),
+      responsive: ['md'],
     },
   ];
 

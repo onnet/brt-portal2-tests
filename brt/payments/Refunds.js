@@ -104,6 +104,7 @@ const Refunds = (props) => {
       key: 'number',
       align: 'center',
       width: '8em',
+      responsive: ['md'],
     },
     {
       title: formatMessage({ id: 'core.Payment_order', defaultMessage: 'Payment order' }),
@@ -131,6 +132,7 @@ const Refunds = (props) => {
       key: 'payment_purpose',
       align: 'center',
       ellipsis: true,
+      responsive: ['md'],
     },
   ];
 

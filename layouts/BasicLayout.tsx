@@ -137,6 +137,59 @@ const BasicLayout: React.FC = (props) => {
     });
   };
 
+  const link_help =
+    !isPhone && !isPhoneH
+      ? [
+          <Link
+            to={{
+              pathname:
+                'https://drive.google.com/drive/folders/1ysQYXou49fvCHubIoMSmaq9NlGAtlhF8?usp=sharing',
+            }}
+            target="_blank"
+          >
+            <LinkOutlined />
+            <span>{formatMessage({ id: 'core.Help', defaultMessage: 'Help' })}</span>
+          </Link>,
+        ]
+      : [];
+  const link_profile =
+    !isPhone && !isPhoneH
+      ? [
+          <span onClick={() => setIsEditUserDrawerVisible(true)}>
+            <UserOutlined />
+            {!global.collapsed ? (
+              <span style={{ marginLeft: '10px' }}>
+                <FormattedMessage id="menu.account_portal.profile" defaultMessage="Profile" />
+              </span>
+            ) : null}
+          </span>,
+        ]
+      : [];
+  const link_select_lang = [<MenuSelectLang />];
+
+  const link_logout = [
+    <Popconfirm
+      title={`${formatMessage({
+        id: 'menu.account.logout',
+        defaultMessage: 'Logout',
+      })}?`}
+      okText={formatMessage({ id: 'core.Confirm', defaultMessage: 'Confirm' })}
+      cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+      onConfirm={() => {
+        onLogoutConfirmed();
+      }}
+    >
+      <LogoutOutlined />
+      {!global.collapsed ? (
+        <span style={{ marginLeft: '13px' }}>
+          <FormattedMessage id="menu.account.logout" defaultMessage="logout" />
+        </span>
+      ) : null}
+    </Popconfirm>,
+  ];
+
+  const all_links = [...link_help, ...link_profile, ...link_select_lang, ...link_logout];
+
   return (
     <>
       <ProLayout
@@ -163,50 +216,7 @@ const BasicLayout: React.FC = (props) => {
           return <Link to={menuItemProps.path}>{defaultDom}</Link>;
         }}
         footerRender={footerRender}
-        links={[
-          <span>{(!isPhone && !isPhoneH) ?
-          <Link
-            to={{
-              pathname:
-                'https://drive.google.com/drive/folders/1ysQYXou49fvCHubIoMSmaq9NlGAtlhF8?usp=sharing',
-            }}
-            target="_blank"
-          >
-            <LinkOutlined />
-            <span>{formatMessage({ id: 'core.Help', defaultMessage: 'Help' })}</span>
-          </Link>
-          : null} </span>,
-          <span>{(!isPhone && !isPhoneH) ?
-          <span onClick={() => setIsEditUserDrawerVisible(true)}>
-            <UserOutlined />
-            {!global.collapsed ? (
-              <span style={{ marginLeft: '10px' }}>
-                <FormattedMessage id="menu.account_portal.profile" defaultMessage="Profile" />
-              </span>
-            ) : null}
-          </span>
-          : null} </span>,
-          <MenuSelectLang />,
-
-          <Popconfirm
-            title={`${formatMessage({
-              id: 'menu.account.logout',
-              defaultMessage: 'Logout',
-            })}?`}
-            okText={formatMessage({ id: 'core.Confirm', defaultMessage: 'Confirm' })}
-            cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
-            onConfirm={() => {
-              onLogoutConfirmed();
-            }}
-          >
-            <LogoutOutlined />
-            {!global.collapsed ? (
-              <span style={{ marginLeft: '13px' }}>
-                <FormattedMessage id="menu.account.logout" defaultMessage="logout" />
-              </span>
-            ) : null}
-          </Popconfirm>,
-        ]}
+        links={all_links}
         menuDataRender={menuDataRender}
         formatMessage={formatMessage}
         {...props}
