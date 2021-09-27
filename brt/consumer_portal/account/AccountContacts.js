@@ -44,22 +44,23 @@ const AccountContacts = (props) => {
       render: (text, record) => <span>{record.contact.position}</span>,
       align: 'center',
     },
+
     {
       title: formatMessage({ id: 'core.Phone', defaultMessage: 'Phone' }),
       key: 'phone',
       render: (text, record, index) =>
+        //       record.contact.phone.concat(record.contact.work_phone).map((phone) => {
         [...new Set([...record.contact.phone, ...record.contact.work_phone])].map((phone) => {
-          //    record.contact.phone.concat(record.contact.work_phone).map((phone) => {
           const phoneNumber = findPhoneNumbersInText(phone, 'RU');
-          return (
+          return phone ? (
             <Tag
-              key={`${index}tagkey${phone.replace(/[^A-Za-z0-9]/g, '')}`}
+              key={`phone${index}tagkey${phone.replace(/[^A-Za-z0-9]/g, '')}`}
               color1={settings.primaryColor}
               style={{ marginRight: '0.5em' }}
             >
               {phoneNumber.length > 0 ? phoneNumber[0].number.format('NATIONAL') : phone}
             </Tag>
-          );
+          ) : null;
         }),
       align: 'center',
     },
@@ -68,16 +69,17 @@ const AccountContacts = (props) => {
       key: 'email',
       align: 'center',
       render: (text, record, index) =>
-        [...new Set(record.contact.email)].map((email) => (
-          //    record.contact.email.map((email) => (
-          <Tag
-            key={`${index}tagkey${email.replace(/[^A-Za-z0-9]/g, '')}`}
-            color1={settings.primaryColor}
-            style={{ marginRight: '0.5em' }}
-          >
-            <a href={`mailto:${email}`}>{email}</a>
-          </Tag>
-        )),
+        [...new Set(record.contact.email)].map((email) =>
+          email ? (
+            <Tag
+              key={`email${index}tagkey${email.replace(/[^A-Za-z0-9]/g, '')}`}
+              color1={settings.primaryColor}
+              style={{ marginRight: '0.5em' }}
+            >
+              <a href={`mailto:${email}`}>{email}</a>
+            </Tag>
+          ) : null,
+        ),
     },
   ];
 
@@ -92,7 +94,7 @@ const AccountContacts = (props) => {
         description={
           <Table
             key="accountcontactstable"
-            rowKey={() => `contact_$(record.id}`}
+	    rowKey={(record) => `contact_${record.id}`}
             dataSource={dataSource.data}
             columns={columns}
             pagination={false}
