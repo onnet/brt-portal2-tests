@@ -64,12 +64,14 @@ const AccountContracts = (props) => {
       dataIndex: 'type',
       key: 'contract_type',
       align: 'center',
+      responsive: ['md'],
     },
     {
       title: formatMessage({ id: 'core.Status', defaultMessage: 'Status' }),
       dataIndex: 'status',
       key: 'contract_status',
       align: 'center',
+      responsive: ['md'],
     },
     {
       title: formatMessage({ id: 'core.Balance', defaultMessage: 'Balance' }),

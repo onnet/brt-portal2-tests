@@ -101,7 +101,8 @@ const BasicLayout: React.FC = (props) => {
   let styleToApply;
 
   if (isPhone && collapsed) {
-    logoToShow = logo_collapsed_b;
+//    logoToShow = logo_collapsed_b;
+    logoToShow = logo_collapsed;
     styleToApply = { textAlign: 'center' };
   } else if (isPhone && !collapsed) {
     logoToShow = logo;
