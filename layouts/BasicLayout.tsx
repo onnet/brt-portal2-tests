@@ -5,6 +5,9 @@ import { history, Link, connect, useIntl, FormattedMessage } from 'umi';
 import MenuSelectLang from '@/pages/onnet-portal/core/components/MenuSelectLang';
 import { Popconfirm } from 'antd';
 import Authorized from '../utils/Authorized';
+import BRTChildFlush from '../brt/components/BRTChildFlush';
+import BRTChildSearch from '../brt/components/BRTChildSearch';
+import BRTMaskDropDown from '../brt/components/BRTMaskDropDown';
 import {
   GlobalOutlined,
   LinkOutlined,
@@ -13,7 +16,7 @@ import {
   UserOutlined,
 } from '@ant-design/icons';
 import EditUserDrawer from '@/pages/onnet-portal/core/components/UsersList/EditUserDrawer';
-import RsDemaskBtn from '@/pages/onnet-portal/reseller/portal/components/RsDemaskBtn';
+import RsDemaskBtn from '../brt/components/RsDemaskBtn.jsx';
 import styles from '@/pages/onnet-portal/core/style.less';
 
 import logo from '../assets/logo_w2.png';
@@ -191,6 +194,47 @@ const BasicLayout: React.FC = (props) => {
 
   const all_links = [...link_help, ...link_profile, ...link_select_lang, ...link_logout];
 
+
+  const transform_style = { transform: `translateY(-50%)` };
+
+  const extraConsumerContent = (
+    <div className={styles.extraContent}>
+      <div className={styles.statItem}>
+        <p>
+          {formatMessage({
+            id: 'reseller_portal.Account_status',
+            defaultMessage: 'Account status',
+          })}
+        </p>
+        <p>Active</p>
+      </div>
+      <div className={styles.statItem}>
+        <p>
+          {kz_user.data?.first_name ? `${kz_user.data.first_name} ` : ' '}
+          {kz_user.data?.last_name ? kz_user.data.last_name : ' '}
+        </p>
+        <p>{kz_account.data?.name ? `${kz_account.data?.name}` : ' '}</p>
+      </div>
+      {kz_account.data && kz_account.data.id !== kz_login.data?.account_id ? (
+        <div className={styles.statItem} style={transform_style}>
+          <RsDemaskBtn />
+        </div>
+      ) : null}
+    </div>
+  );
+
+  const extraResellerContent = kz_account?.data?.is_reseller ? (
+    [ <BRTChildFlush key="extraFlush" />,
+      <BRTMaskDropDown key="extraMask" />,
+      <BRTChildSearch key="extraSearch" />
+    ]
+  ) : kz_account.data ? (
+    kz_account.data.id !== kz_login.data?.account_id ? (
+      <RsDemaskBtn />
+    ) : null
+  ) : null;
+
+
   return (
     <>
       <ProLayout
@@ -217,6 +261,7 @@ const BasicLayout: React.FC = (props) => {
           return <Link to={menuItemProps.path}>{defaultDom}</Link>;
         }}
         footerRender={footerRender}
+        extra={kz_account?.data?.is_reseller ? extraResellerContent : extraConsumerContent}
         links={all_links}
         menuDataRender={menuDataRender}
         formatMessage={formatMessage}

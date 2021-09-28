@@ -49,11 +49,6 @@ const BRTPortal = (props) => {
         ) : null
       }
       key="pagewrapper"
-      extra={[
-        <BRTChildFlush key="extraFlush" />,
-        <BRTMaskDropDown key="extraMask" />,
-        <BRTChildSearch key="extraSearch" />,
-      ]}
     >
       {brt_child_account.data ? (
         <Masonry

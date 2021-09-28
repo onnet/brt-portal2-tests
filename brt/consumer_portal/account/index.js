@@ -26,7 +26,6 @@ const BRTPortal = (props) => {
       breadcrumb={false}
       title={brt_account.data?.mdm_stakeholder?.name || null}
       key="pagewrapper"
-      extra={[]}
     >
       {brt_account.data ? (
         <Masonry
