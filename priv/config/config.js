@@ -69,5 +69,5 @@ export default defineConfig({
     ],
   ],
   //  extraBabelPlugins: ['config-module-resolver'],
-  //  extraBabelPlugins: ['transform-remove-console'],
+  extraBabelPlugins: ['transform-remove-console'],
 });

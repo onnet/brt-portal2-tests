@@ -194,7 +194,6 @@ const BasicLayout: React.FC = (props) => {
 
   const all_links = [...link_help, ...link_profile, ...link_select_lang, ...link_logout];
 
-
   const transform_style = { transform: `translateY(-50%)` };
 
   const extraConsumerContent = (
@@ -224,16 +223,18 @@ const BasicLayout: React.FC = (props) => {
   );
 
   const extraResellerContent = kz_account?.data?.is_reseller ? (
-    
     <div className={styles.extraContent}>
-        <div className={styles.statItem_reseller} style={transform_style}>
- <BRTChildFlush key="extraFlush" />
+      <div className={styles.statItem_reseller} style={transform_style}>
+        <BRTChildFlush key="extraFlush" />
       </div>
-        <div className={styles.statItem_reseller} style={{ transform: `translateY(-50%)`, marginRight: '1.5em' }}>
-      <BRTMaskDropDown key="extraMask" />
+      <div
+        className={styles.statItem_reseller}
+        style={{ transform: `translateY(-50%)`, marginRight: '1.5em' }}
+      >
+        <BRTMaskDropDown key="extraMask" />
       </div>
-        <div className={styles.statItem_reseller} style={{ transform: `translateY(-45%)` }}>
-      <BRTChildSearch key="extraSearch" />
+      <div className={styles.statItem_reseller} style={{ transform: `translateY(-45%)` }}>
+        <BRTChildSearch key="extraSearch" />
       </div>
       <div className={styles.statItem}>
         <p>
@@ -242,14 +243,12 @@ const BasicLayout: React.FC = (props) => {
         </p>
         <p>{kz_account.data?.name ? `${kz_account.data?.name}` : ' '}</p>
       </div>
-     </div>
-    
+    </div>
   ) : kz_account.data ? (
     kz_account.data.id !== kz_login.data?.account_id ? (
       <RsDemaskBtn />
     ) : null
   ) : null;
-
 
   return (
     <>
