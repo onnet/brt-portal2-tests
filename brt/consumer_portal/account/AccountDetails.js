@@ -44,7 +44,7 @@ const AccountDetails = (props) => {
   const tableDataTaxNumber = brt_account.data?.mdm_stakeholder?.tax_number
     ? [
         {
-          key: '3',
+          key: '4',
           name: `${formatMessage({
             id: 'brt.Tax_number',
             defaultMessage: 'Tax number',
