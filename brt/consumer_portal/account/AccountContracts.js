@@ -59,20 +59,20 @@ const AccountContracts = (props) => {
       ),
       align: 'center',
     },
-//    {
-//      title: formatMessage({ id: 'core.Type', defaultMessage: 'Type' }),
-//      dataIndex: 'type',
-//      key: 'contract_type',
-//      align: 'center',
-//      responsive: ['md'],
-//    },
-//    {
-//      title: formatMessage({ id: 'core.Status', defaultMessage: 'Status' }),
-//      dataIndex: 'status',
-//      key: 'contract_status',
-//      align: 'center',
-//      responsive: ['md'],
-//    },
+    //    {
+    //      title: formatMessage({ id: 'core.Type', defaultMessage: 'Type' }),
+    //      dataIndex: 'type',
+    //      key: 'contract_type',
+    //      align: 'center',
+    //      responsive: ['md'],
+    //    },
+    //    {
+    //      title: formatMessage({ id: 'core.Status', defaultMessage: 'Status' }),
+    //      dataIndex: 'status',
+    //      key: 'contract_status',
+    //      align: 'center',
+    //      responsive: ['md'],
+    //    },
     {
       title: formatMessage({ id: 'core.Balance', defaultMessage: 'Balance' }),
       dataIndex: 'balance',
@@ -113,7 +113,7 @@ const AccountContracts = (props) => {
           <Fragment>
             <Table
               key="contracttable1"
-              rowKey={(record) => 'agrm_'+record.id}
+              rowKey={(record) => 'agrm_' + record.id}
               dataSource={dataSource.data}
               columns={columns}
               pagination={false}
