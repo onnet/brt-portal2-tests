@@ -54,7 +54,7 @@ const AccountDetails = (props) => {
   const tableDataTaxNumber = brt_child_account.data?.mdm_stakeholder?.tax_number
     ? [
         {
-          key: '3',
+          key: '4',
           name: `${formatMessage({
             id: 'brt.Tax_number',
             defaultMessage: 'Tax number',
@@ -73,7 +73,7 @@ const AccountDetails = (props) => {
   const tableDataComment = brt_child_account?.data?.comment
     ? [
         {
-          key: '3',
+          key: '5',
           name: formatMessage({ id: 'reseller_portal.Comment', defaultMessage: 'Comment' }),
           value: brt_child_account.data.comment,
         },
@@ -83,7 +83,7 @@ const AccountDetails = (props) => {
     brt_child_account?.data?.tags.length > 0
       ? [
           {
-            key: '3',
+            key: '6',
             name: formatMessage({ id: 'core.Tags', defaultMessage: 'Tags' }),
             value: brt_child_account.data?.tags.map((tag) => (
               <Tag key={`tagkey${tag}`} color="red">
