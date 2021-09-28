@@ -224,10 +224,26 @@ const BasicLayout: React.FC = (props) => {
   );
 
   const extraResellerContent = kz_account?.data?.is_reseller ? (
-    [ <BRTChildFlush key="extraFlush" />,
-      <BRTMaskDropDown key="extraMask" />,
+    
+    <div className={styles.extraContent}>
+        <div className={styles.statItem_reseller} style={transform_style}>
+ <BRTChildFlush key="extraFlush" />
+      </div>
+        <div className={styles.statItem_reseller} style={{ transform: `translateY(-50%)`, marginRight: '1.5em' }}>
+      <BRTMaskDropDown key="extraMask" />
+      </div>
+        <div className={styles.statItem_reseller} style={{ transform: `translateY(-45%)` }}>
       <BRTChildSearch key="extraSearch" />
-    ]
+      </div>
+      <div className={styles.statItem}>
+        <p>
+          {kz_user.data?.first_name ? `${kz_user.data.first_name} ` : ' '}
+          {kz_user.data?.last_name ? kz_user.data.last_name : ' '}
+        </p>
+        <p>{kz_account.data?.name ? `${kz_account.data?.name}` : ' '}</p>
+      </div>
+     </div>
+    
   ) : kz_account.data ? (
     kz_account.data.id !== kz_login.data?.account_id ? (
       <RsDemaskBtn />

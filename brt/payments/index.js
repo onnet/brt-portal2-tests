@@ -164,7 +164,6 @@ const BRTPaymentsRefunds = (props) => {
           : formatMessage({ id: 'menu.billing.accounts', defaultMessage: 'Accounts' })
       }
       key="pagewrapper"
-      extra={[<BRTChildFlush key="extraFlush" />, <BRTChildSearch key="extraSearch" />]}
     >
       {brt_child_account.data ? (
         <Fragment>

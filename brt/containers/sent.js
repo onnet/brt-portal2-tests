@@ -134,7 +134,6 @@ const BRTContainers = (props) => {
         ) : null
       }
       key="pagewrapper"
-      extra={[<BRTChildFlush key="extraFlush" />]}
     >
       {brt_child_account.data ? (
         <Fragment>

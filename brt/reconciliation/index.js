@@ -175,7 +175,6 @@ const BRTContainers = (props) => {
           : formatMessage({ id: 'core.Reconciliation', defaultMessage: 'Reconciliation' })
       }
       key="pagewrapper"
-      extra={[<BRTChildFlush key="extraFlush" />, <BRTChildSearch key="extraSearch" />]}
     >
       {brt_child_account.data ? (
         <Fragment>
