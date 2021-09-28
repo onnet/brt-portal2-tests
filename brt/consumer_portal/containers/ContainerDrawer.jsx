@@ -162,7 +162,7 @@ const ContainerDrawer = (props) => {
                     dataSource={cntLedgers}
                     columns={columns}
                     pagination={false}
-                    rowKey={(record) => record.source.id}
+                    rowKey={(record) => record.source?.id+record.metadata?.rate_jobj?.nomenclature_key}
                     showHeader
                     size="small"
                   />
