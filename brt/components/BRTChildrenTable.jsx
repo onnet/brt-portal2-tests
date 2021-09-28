@@ -190,6 +190,7 @@ const ResellerChildrenTable = (props) => {
         }
         return 0;
       },
+      sortDirections: ['descend', 'ascend', 'descend'],
       defaultSortOrder: 'descend',
       render: (text, record) => (
         <Button
