@@ -7,9 +7,14 @@ import { Table, Card } from 'antd';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import { zbrtContracts } from '@/pages/brt-portal/services/zbrt';
 import styles from './style.less';
+import BRTChildContractDetailsDrawer from '../components/BRTChildContractDetailsDrawer';
 
 const AccountContracts = (props) => {
   const [dataSource, setDataSource] = useState([]);
+  const [isBRTChildContractDetailsDrawerVisible, setIsBRTChildContractDetailsDrawerVisible] =
+    useState(false);
+  const [selectedContract, setSelectedContract] = useState(false);
+
   const { formatMessage } = useIntl();
 
   const { child_account } = props;
@@ -42,6 +47,19 @@ const AccountContracts = (props) => {
       title: formatMessage({ id: 'core.Number', defaultMessage: 'Number' }),
       dataIndex: 'name',
       key: 'contract_name',
+      render: (text, record) => (
+        <span
+          onClick={(event) => {
+            console.log('event', event);
+            console.log('record', record);
+            console.log('record.id: ', record.id);
+            setSelectedContract(record);
+            setIsBRTChildContractDetailsDrawerVisible(true);
+          }}
+        >
+          {text}
+        </span>
+      ),
     },
     {
       title: formatMessage({ id: 'core.Contract_period', defaultMessage: 'Contract period' }),
@@ -70,14 +88,14 @@ const AccountContracts = (props) => {
       dataIndex: 'type',
       key: 'contract_type',
       align: 'center',
-      responsive: ['md'],
+      responsive: ['lg'],
     },
     {
       title: formatMessage({ id: 'core.Status', defaultMessage: 'Status' }),
       dataIndex: 'status',
       key: 'contract_status',
       align: 'center',
-      responsive: ['md'],
+      responsive: ['lg'],
     },
     {
       title: formatMessage({ id: 'core.Balance', defaultMessage: 'Balance' }),
@@ -91,27 +109,38 @@ const AccountContracts = (props) => {
     },
   ];
 
+  const onBRTChildContractDetailsDrawerClose = () => {
+    setIsBRTChildContractDetailsDrawerVisible(false);
+  };
+
   return (
-    <Card hoverable className={styles.card} {...cardProps}>
-      <Card.Meta
-        key="contractcardmeta1"
-        title={formatMessage({
-          id: 'core.Contracts',
-          defaultMessage: 'Contracts',
-        })}
-        description={
-          <Table
-            key="contracttable1"
-            rowKey={(record) => 'agrm_' + record.id}
-            dataSource={dataSource.data}
-            columns={columns}
-            pagination={false}
-            showHeader
-            size="small"
-          />
-        }
+    <Fragment>
+      <Card hoverable className={styles.card} {...cardProps}>
+        <Card.Meta
+          key="contractcardmeta1"
+          title={formatMessage({
+            id: 'core.Contracts',
+            defaultMessage: 'Contracts',
+          })}
+          description={
+            <Table
+              key="contracttable1"
+              rowKey={(record) => 'agrm_' + record.id}
+              dataSource={dataSource.data}
+              columns={columns}
+              pagination={false}
+              showHeader
+              size="small"
+            />
+          }
+        />
+      </Card>
+      <BRTChildContractDetailsDrawer
+        isBRTChildContractDetailsDrawerVisible={isBRTChildContractDetailsDrawerVisible}
+        onBRTChildContractDetailsDrawerClose={onBRTChildContractDetailsDrawerClose}
+        selectedContract={selectedContract}
       />
-    </Card>
+    </Fragment>
   );
 };
 
