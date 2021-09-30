@@ -117,72 +117,76 @@ const BRTChildUserDetailsDrawer = (props) => {
       visible={isBRTChildUserDetailsDrawerVisible}
     >
       <Collapse accordion>
-        <Panel
-          header={`${formatMessage({
-            id: 'core.WebAccess',
-            defaultMessage: 'Web access',
-          })}`}
-          key="1"
-        >
-          <Card hoverable className={styles.card} {...cardProps} key="redouser">
-            <Card.Meta
-              description={
-                <>
-                  <span>{`${formatMessage({
-                    id: 'core.Rebuild_webuser',
-                    defaultMessage: 'Rebuild webuser',
-                  })}: `}</span>
-                  <Popconfirm
-                    title={`${formatMessage({
+        {selectedUser.contact?.brt_www === 'true' ? (
+          <Panel
+            header={`${formatMessage({
+              id: 'core.WebAccess',
+              defaultMessage: 'Web access',
+            })}`}
+            key="1"
+          >
+            <Card hoverable className={styles.card} {...cardProps} key="redouser">
+              <Card.Meta
+                description={
+                  <>
+                    <span>{`${formatMessage({
                       id: 'core.Rebuild_webuser',
                       defaultMessage: 'Rebuild webuser',
-                    })}?`}
-                    okText={formatMessage({ id: 'core.Rebuild_btn', defaultMessage: 'Rebuild' })}
-                    cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
-                    onConfirm={() => {
-                      console.log('Rebuild webuser clicked: ', selectedUser.id);
-                      btn_rebuild_web_portal_user_clicked(selectedUser.id);
-                    }}
-                  >
-                    <Button
-                      type="primary"
-                      icon={<RedoOutlined />}
-                      onClick={() => console.log('clicked')}
-                    />
-                  </Popconfirm>
-                </>
-              }
-            />
-          </Card>
-        </Panel>
-        <Panel
-          header={`${formatMessage({
-            id: 'core.Roles',
-            defaultMessage: 'Roles',
-          })}`}
-          key="2"
-        >
-          <Card hoverable className={styles.card} {...cardProps} key="cntoperations">
-            <Card.Meta
-              description={
-                <>
-                  {brt_child_account.data?.available_roles.map((role) => (
-                    <Card.Grid style={gridStyle} key={`cardgrid${role}`}>
-                      <Switch
-                        key={`switch${role}`}
-                        checkedChildren={role}
-                        unCheckedChildren={role}
-                        checked={roles.includes(role)}
-                        onChange={(checked) => onRoleChange(checked, role)}
-                        loading={isLoading[{ role }]}
+                    })}: `}</span>
+                    <Popconfirm
+                      title={`${formatMessage({
+                        id: 'core.Rebuild_webuser',
+                        defaultMessage: 'Rebuild webuser',
+                      })}?`}
+                      okText={formatMessage({ id: 'core.Rebuild_btn', defaultMessage: 'Rebuild' })}
+                      cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+                      onConfirm={() => {
+                        console.log('Rebuild webuser clicked: ', selectedUser.id);
+                        btn_rebuild_web_portal_user_clicked(selectedUser.id);
+                      }}
+                    >
+                      <Button
+                        type="primary"
+                        icon={<RedoOutlined />}
+                        onClick={() => console.log('clicked')}
                       />
-                    </Card.Grid>
-                  ))}
-                </>
-              }
-            />
-          </Card>
-        </Panel>
+                    </Popconfirm>
+                  </>
+                }
+              />
+            </Card>
+          </Panel>
+        ) : null}
+        {selectedUser.contact?.brt_www === 'true' ? (
+          <Panel
+            header={`${formatMessage({
+              id: 'core.Roles',
+              defaultMessage: 'Roles',
+            })}`}
+            key="2"
+          >
+            <Card hoverable className={styles.card} {...cardProps} key="cntoperations">
+              <Card.Meta
+                description={
+                  <>
+                    {brt_child_account.data?.available_roles.map((role) => (
+                      <Card.Grid style={gridStyle} key={`cardgrid${role}`}>
+                        <Switch
+                          key={`switch${role}`}
+                          checkedChildren={role}
+                          unCheckedChildren={role}
+                          checked={roles.includes(role)}
+                          onChange={(checked) => onRoleChange(checked, role)}
+                          loading={isLoading[{ role }]}
+                        />
+                      </Card.Grid>
+                    ))}
+                  </>
+                }
+              />
+            </Card>
+          </Panel>
+        ) : null}
         {authority?.currentAuthority?.includes('show_tech_details') ? (
           <Panel
             header={`${formatMessage({

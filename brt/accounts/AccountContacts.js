@@ -105,7 +105,16 @@ const AccountContacts = (props) => {
             }}
           />
         ) : (
-          <CloseOutlined style={{ color: settings.primaryColor }} />
+          <CloseOutlined
+            style={{ color: settings.primaryColor }}
+            onClick={(event) => {
+              console.log('event', event);
+              console.log('record', record);
+              console.log('record.id: ', record.id);
+              setSelectedUser(record);
+              setIsBRTChildUserDetailsDrawerVisible(true);
+            }}
+          />
         ),
     },
     {
