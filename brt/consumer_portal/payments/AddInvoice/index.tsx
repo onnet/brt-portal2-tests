@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { useIntl, connect } from 'umi';
-import { AutoComplete, Input, Popconfirm, message, Modal } from 'antd';
+import { AutoComplete, Input, message, Modal } from 'antd';
 import {
   PlusCircleOutlined,
   DownloadOutlined,
@@ -10,7 +10,6 @@ import {
 import useMergeValue from 'use-merge-value';
 import download from 'downloadjs';
 import numeral from 'numeral';
-import { AutoCompleteProps } from 'antd/es/auto-complete';
 import { zbrtsAPPI, zbrtsAPPIDoc } from '@/pages/brt-portal/services/zbrt';
 
 import classNames from 'classnames';

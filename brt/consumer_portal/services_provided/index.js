@@ -15,8 +15,6 @@ import styles from 'onnet-portal/core/style.less';
 import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
 import { gregorianToDate, dateToGregorian } from 'onnet-portal/core/utils/subroutine';
 import DownloadDailyFeeDoc from '../../components/DownloadDailyFeeDoc';
-import BRTChildFlush from '../../components/BRTChildFlush';
-import BRTChildSearch from '../../components/BRTChildSearch';
 import BRTChildrenTable from '../../components/BRTChildrenTable';
 
 const { RangePicker } = DatePicker;
@@ -29,7 +27,7 @@ const ServicesProvided = (props) => {
   const [createdFrom, setCreatedFrom] = useState(moment().subtract(1, 'weeks').startOf('day'));
   const [createdTo, setCreatedTo] = useState(moment().endOf('day'));
 
-  const { dispatch, kz_account, brt_account } = props;
+  const { kz_account, brt_account } = props;
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
   const { formatMessage } = useIntl();
