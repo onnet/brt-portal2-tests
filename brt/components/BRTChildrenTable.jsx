@@ -71,9 +71,9 @@ const ResellerChildrenTable = (props) => {
       sorter: (a, b) => {
         if (a.tags && b.tags) {
           return a.tags.length - b.tags.length;
-        } else if (a.tags) {
+        } if (a.tags) {
           return 1;
-        } else if (b.tags) {
+        } if (b.tags) {
           return -1;
         }
         return 0;
@@ -123,7 +123,7 @@ const ResellerChildrenTable = (props) => {
       ),
       filters: tags_filters,
       onFilter: (value, record) => {
-        let result = record.tags?.includes(value);
+        const result = record.tags?.includes(value);
         return result;
       },
     },
@@ -143,9 +143,9 @@ const ResellerChildrenTable = (props) => {
       sorter: (a, b) => {
         if (a.contract_ts && b.contract_ts) {
           return a.contract_ts - b.contract_ts;
-        } else if (a.contract_ts) {
+        } if (a.contract_ts) {
           return 1;
-        } else if (b.contract_ts) {
+        } if (b.contract_ts) {
           return -1;
         }
         return 0;
@@ -153,9 +153,9 @@ const ResellerChildrenTable = (props) => {
       render: (text, record) => {
         if (record.contract_ts) {
           return <Moment format="DD-MM-YYYY">{gregorianToDate(record.contract_ts)}</Moment>;
-        } else {
+        } 
           return null;
-        }
+        
       },
       filters: [
         {
@@ -168,9 +168,9 @@ const ResellerChildrenTable = (props) => {
         },
       ],
       onFilter: (value, record) => {
-        let yearBegin = dateToGregorian(new Date(value + '-01-01'));
-        let yearEnd = dateToGregorian(new Date(value + '-12-31'));
-        let result = record.contract_ts > yearBegin && record.contract_ts < yearEnd;
+        const yearBegin = dateToGregorian(new Date(`${value  }-01-01`));
+        const yearEnd = dateToGregorian(new Date(`${value  }-12-31`));
+        const result = record.contract_ts > yearBegin && record.contract_ts < yearEnd;
         return result;
       },
       responsive: ['md'],
@@ -183,9 +183,9 @@ const ResellerChildrenTable = (props) => {
       sorter: (a, b) => {
         if (a.latest_fees_ts && b.latest_fees_ts) {
           return a.latest_fees_ts - b.latest_fees_ts;
-        } else if (a.latest_fees_ts) {
+        } if (a.latest_fees_ts) {
           return 1;
-        } else if (b.latest_fees_ts) {
+        } if (b.latest_fees_ts) {
           return -1;
         }
         return 0;

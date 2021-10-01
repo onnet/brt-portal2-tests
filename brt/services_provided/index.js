@@ -494,7 +494,7 @@ const ServicesProvided = (props) => {
           if (record.held.toString() == 'true' || record.doc_status == 'Подписан') {
             console.log(' 1 ');
             return <CheckOutlined style={{ color: settings.primaryColor }} />;
-          } else if (recordx.bin_path == recordx.nomenclature_key) {
+          } if (recordx.bin_path == recordx.nomenclature_key) {
             console.log(' 2 ');
             return (
               <Popconfirm
@@ -516,10 +516,10 @@ const ServicesProvided = (props) => {
                 />
               </Popconfirm>
             );
-          } else {
+          } 
             console.log(' 3 ');
             return <CheckOutlined style={{ color: settings.primaryColor }} />;
-          }
+          
         },
       },
     ];

@@ -68,7 +68,7 @@ const ResellerChildrenTable = (props) => {
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
 
-  var Block = Quill.import('blots/block');
+  const Block = Quill.import('blots/block');
   Block.tagName = 'div';
   Quill.register(Block);
 
@@ -173,9 +173,9 @@ const ResellerChildrenTable = (props) => {
       sorter: (a, b) => {
         if (a.modified && b.modified) {
           return a.modified - b.modified;
-        } else if (a.modified) {
+        } if (a.modified) {
           return 1;
-        } else if (b.modified) {
+        } if (b.modified) {
           return -1;
         }
         return 0;
@@ -183,9 +183,9 @@ const ResellerChildrenTable = (props) => {
       render: (text, record) => {
         if (record.modified) {
           return <Moment format="DD-MM-YYYY HH:mm">{gregorianToDate(record.modified)}</Moment>;
-        } else {
+        } 
           return null;
-        }
+        
       },
     },
   ];
@@ -246,9 +246,9 @@ const ResellerChildrenTable = (props) => {
       render: (text, record) => {
         if (record.modified) {
           return <Moment fromNow>{gregorianToDate(record.modified)}</Moment>;
-        } else {
+        } 
           return null;
-        }
+        
       },
     },
   ];

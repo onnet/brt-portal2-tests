@@ -12,7 +12,7 @@ const BRTPaymentsRefunds = (props) => {
 
   if (!kz_user) return null;
 
-  let reqPayload = {
+  const reqPayload = {
     account_id: kz_account?.data?.id,
     owner_id: kz_user?.data?.id,
   };

@@ -91,12 +91,12 @@ export function zbrtMessages(params: FormDataTyp): Promise<any> {
       headers: params.headers ? params.headers : JSON_HEADERS(),
       data: params.data,
     });
-  } else {
+  } 
     if (params.doc_id) {
       return kzRequest(`${accountsUrl(params)}/zbrt_messages/${params.doc_id}`, params);
     }
     return kzRequest(`${accountsUrl(params)}/zbrt_messages`, params);
-  }
+  
 }
 
 export function zbrtMessagesComments(params: FormDataTyp): Promise<any> {
@@ -114,7 +114,7 @@ export function zbrtMessagesAtt(params: FormDataTyp): Promise<any> {
       headers: params.headers,
       data: params.data,
     });
-  } else {
+  } 
     const url = `${accountsUrl(params)}/zbrt_messages/${params.doc_id}/attachments?attachment_id=${
       params.attachment_id
     }&comment_id=${params.comment_id}`;
@@ -126,7 +126,7 @@ export function zbrtMessagesAtt(params: FormDataTyp): Promise<any> {
       //   headers: params.headers ? params.headers : PDF_HEADERS(),
       responseType: 'blob',
     });
-  }
+  
 }
 
 export function zbrtContainers(params: FormDataTyp): Promise<any> {
@@ -181,7 +181,7 @@ export function zbrtsDailyFeeDoc(params) {
   if (params.method == 'PUT' || params.method == 'POST' || params.method == 'DELETE') {
     const url = `${accountsUrl(params)}/zbrts/daily_fee/${params.doc_id}`;
     return kzRequest(url, params);
-  } else {
+  } 
     const url = `${accountsUrl(params)}/zbrts/daily_fee/${params.doc_id}?accept=pdf&filename=${
       params.filename
     }`;
@@ -190,7 +190,7 @@ export function zbrtsDailyFeeDoc(params) {
       headers: PDF_HEADERS(),
       responseType: 'blob',
     });
-  }
+  
 }
 
 export function zbrtDailyFeeToDv(params: FormDataTyp): Promise<any> {

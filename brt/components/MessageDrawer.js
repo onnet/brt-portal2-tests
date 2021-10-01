@@ -73,7 +73,7 @@ const MessageDrawer = (props) => {
     child_account,
   } = props;
 
-  var Block = Quill.import('blots/block');
+  const Block = Quill.import('blots/block');
   Block.tagName = 'div';
   Quill.register(Block);
 
@@ -184,12 +184,12 @@ const MessageDrawer = (props) => {
       const att_jobjs2 = [...att_jobjs, { key: 'value' }];
       console.log('att_jobjs2: ', att_jobjs2);
       return att_jobjs2;
-    } else {
+    } 
       return att_jobjs;
-    }
+    
   }
 
-  //const Editor = ({ onChange, onSubmit, submitting, value }) => (
+  // const Editor = ({ onChange, onSubmit, submitting, value }) => (
   //  <>
   //    <Form.Item>
   //      <TextArea rows={4} onChange={onChange} />
@@ -201,7 +201,7 @@ const MessageDrawer = (props) => {
   //      </Button>
   //    </Form.Item>
   //  </>
-  //);
+  // );
 
   const handleEditorChange = (value) => {
     console.log('handleEditorChange value: ', value);
