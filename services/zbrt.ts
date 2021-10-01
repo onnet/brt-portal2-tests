@@ -33,10 +33,6 @@ export function zbrtChildren(params: FormDataTyp): Promise<any> {
   return kzRequest(`${accountsUrl(params)}/zbrt_variables/children?page_size=100000`, params);
 }
 
-export function zbrtNomenclature(params: FormDataTyp): Promise<any> {
-  return kzRequest(`${accountsUrl(params)}/zbrt_variables/nomenclature?page_size=100000`, params);
-}
-
 export function bp1cServicesProvided(params: FormDataTyp): Promise<any> {
   return kzRequest(
     `${accountsUrl(params)}/zbrt_bp1c/services_provided${timeRange(params)}`,

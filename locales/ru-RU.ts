@@ -62,7 +62,6 @@ export default {
   'core.LastReplier': 'Последний ответивший',
   'core.LastActivity': 'Изменено',
   'core.Replies': 'Кол-во сообщений',
-  'core.Nomenclature': 'Номенклатура',
   'core.MDMkey': 'МДМ ключ',
   'core.Rates': 'Тарифы',
   'core.Invoices': 'Счета',

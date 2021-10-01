@@ -69,7 +69,6 @@ export default {
   'core.LastReplier': 'Last replier',
   'core.LastActivity': 'Last activity',
   'core.Replies': 'Replies',
-  'core.Nomenclature': 'Nomenclature',
   'core.MDMkey': 'MDM key',
   'core.Rates': 'Rates',
   'core.Invoices': 'Invoices',
