@@ -39,7 +39,7 @@ const AddInvoice = (props) => {
 
   const onInputChange = (val) => {
     const reg = /^-?\d*(\.\d*)?$/;
-    if ((!isNaN(val) && reg.test(val)) || val === '' || val === '-') {
+    if ((!Number.isNaN(val) && reg.test(val)) || val === '' || val === '-') {
       setValue(val);
     } else {
       message.error(`${val} is not a number`);

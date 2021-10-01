@@ -1,6 +1,5 @@
-import React, { useRef, useEffect, useState, Fragment } from 'react';
+import React, { useEffect, useState, Fragment } from 'react';
 import Moment from 'react-moment';
-import moment from 'moment';
 import * as _ from 'lodash';
 import numeral from 'numeral';
 import { useIntl, connect, getDvaApp, history } from 'umi';
@@ -8,7 +7,6 @@ import { InfoCircleOutlined, EditOutlined } from '@ant-design/icons';
 import { Card, Button, Table, Switch, Tooltip, Tag } from 'antd';
 import { useMediaQuery } from 'react-responsive';
 import { gregorianToDate, dateToGregorian } from 'onnet-portal/core/utils/subroutine';
-import info_details_fun from 'onnet-portal/core/components/info_details';
 import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
 import styles from 'onnet-portal/core/style.less';
 import table_styles from './BRTChildrenTable.less';
@@ -262,9 +260,6 @@ const ResellerChildrenTable = (props) => {
           style={{ color: settings.primaryColor }}
           onClick={(event) => {
             console.log('event', event);
-            //            const result = dataSource.find(({ id }) => id === record.id);
-            //            console.log('result', result);
-            //            info_details_fun(result);
             console.log('record.id: ', record.id);
             setSelectedAccountId(record.id);
             setIsAccountDetailsDrawerIdVisible(true);
@@ -323,13 +318,7 @@ const ResellerChildrenTable = (props) => {
               loading={dataSourceLoading}
               size="small"
               style={{ backgroundColor: 'white' }}
-              rowClassName={(record) => {
-                if (record.roles) {
-                  return record.roles.includes('consumer_services_provided')
-                    ? null
-                    : table_styles.no_csprole;
-                }
-              }}
+              rowClassName={(record) => record.roles && !record.roles?.includes('consumer_services_provided') ? table_styles.no_csprole : null}
             />
           }
         />
