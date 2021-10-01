@@ -5,7 +5,6 @@ import { useMediaQuery } from 'react-responsive';
 import Moment from 'react-moment';
 import * as _ from 'lodash';
 
-import { zbrtNomenclature } from '@/pages/brt-portal/services/zbrt';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import { branchEndObjects } from '@/pages/onnet-portal/core/utils/subroutine';
 import styles from 'onnet-portal/core/style.less';
@@ -16,7 +15,6 @@ import { gregorianToDate } from 'onnet-portal/core/utils/subroutine';
 const PortalStakeholders = (props) => {
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
   const [dataSource, setDataSource] = useState([]);
-  const [dataNomenclature, setDataNomenclature] = useState([]);
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
   const [notUsedOnly, setNotUsedOnly] = useState(false);
 
