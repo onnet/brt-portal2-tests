@@ -13,7 +13,6 @@ import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
 import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
 import ContainerDrawer from '../components/ContainerDrawer';
 import { columns } from './columns_at_terminal';
-import BRTChildFlush from '../components/BRTChildFlush';
 import BRTChildrenTable from '../components/BRTChildrenTable';
 import DownloadCntListPDF from '../components/DownloadCntListPDF';
 import DownloadCntListCSV from '../components/DownloadCntListCSV';
