@@ -1,9 +1,7 @@
-import React, { Fragment } from 'react';
+import React from 'react';
 import * as _ from 'lodash';
 import { useIntl, connect } from 'umi';
-import funReactJson from 'onnet-portal/core/components/info_details';
-import { InfoCircleOutlined } from '@ant-design/icons';
-import { Table, Button, Card } from 'antd';
+import { Table, Card } from 'antd';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from './style.less';
 
