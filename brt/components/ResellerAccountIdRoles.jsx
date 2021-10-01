@@ -1,10 +1,8 @@
 import React, { Fragment, useState, useEffect } from 'react';
 import * as _ from 'lodash';
-import { connect, useIntl } from 'umi';
+import { connect } from 'umi';
 import { Card, Switch } from 'antd';
 import { zbrtVariables } from '@/pages/brt-portal/services/zbrt';
-import { cardProps } from '@/pages/onnet-portal/core/utils/props';
-import styles from '../style.less';
 
 const ResellerAccountIdRoles = (props) => {
   const [isLoading, setIsLoading] = useState({});
@@ -17,8 +15,6 @@ const ResellerAccountIdRoles = (props) => {
       RefreshState();
     }
   }, [kz_account, selectedAccountId]);
-
-  const { formatMessage } = useIntl();
 
   function RefreshState() {
     if (selectedAccountId) {
