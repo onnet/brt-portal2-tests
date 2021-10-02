@@ -21,8 +21,8 @@ const Invoices = (props) => {
   const [dataSource, setDataSource] = useState([]);
   const [dataInvoices, setDataInvoices] = useState([]);
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
-  const [createdFrom, setCreatedFrom] = useState(moment().subtract(1, 'weeks').startOf('day'));
-  const [createdTo, setCreatedTo] = useState(moment().endOf('day'));
+  const [createdFrom, ] = useState(moment().subtract(1, 'weeks').startOf('day'));
+  const [createdTo, ] = useState(moment().endOf('day'));
 
   const { kz_account, brt_account } = props;
 

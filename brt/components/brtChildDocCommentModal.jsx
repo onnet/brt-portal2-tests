@@ -1,7 +1,8 @@
 import React from 'react';
 import { getDvaApp } from 'umi';
-import { Button, Modal, Form, Input, Radio } from 'antd';
+import { Modal, Input } from 'antd';
 import { zbrtVariables } from '@/pages/brt-portal/services/zbrt';
+import * as _ from 'lodash';
 
 const { TextArea } = Input;
 
@@ -38,6 +39,7 @@ export default function funEditComment(info_details, reseller_id) {
             .catch(reject);
         });
       }
+      return null;
     },
     onCancel() {},
   });
