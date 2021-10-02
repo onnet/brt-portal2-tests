@@ -5,7 +5,7 @@ const Authorized = ({
   authority,
   noMatch = null,
 }) => {
-  const childrenRender: React.ReactNode = typeof children === 'undefined' ? null : children;
+  const childrenRender = typeof children === 'undefined' ? null : children;
   const dom = check(authority, childrenRender, noMatch);
   return <>{dom}</>;
 };

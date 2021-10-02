@@ -1,20 +1,8 @@
-import { Effect, Reducer, getDvaApp } from 'umi';
+import { getDvaApp } from 'umi';
 import { saga } from 'dva';
 import { zbrtUser } from '@/pages/brt-portal/services/zbrt';
 
-export interface BRTUserModelType {
-  namespace: 'brt_user';
-  state: {};
-  effects: {
-    refresh: Effect;
-    flush: Effect;
-  };
-  reducers: {
-    update: Reducer<{}>;
-  };
-}
-
-const BRTUserModel: BRTUserModelType = {
+const BRTUserModel = {
   namespace: 'brt_user',
 
   state: {},
