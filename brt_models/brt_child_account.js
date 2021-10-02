@@ -1,20 +1,8 @@
-import { Effect, Reducer, getDvaApp } from 'umi';
+import { getDvaApp } from 'umi';
 import { zbrtVariables } from '@/pages/brt-portal/services/zbrt';
 
-export interface ModelType {
-  namespace: string;
-  state: {};
-  effects: {
-    refreshAccountState: Effect;
-  };
-  reducers: {
-    update: Reducer<{}>;
-    flush: Reducer<{}>;
-  };
-}
-
-const Model: ModelType = {
-  namespace: 'brt_account',
+const Model = {
+  namespace: 'brt_child_account',
 
   state: {},
 
@@ -25,8 +13,11 @@ const Model: ModelType = {
         type: 'update',
         payload: response,
       });
+      getDvaApp()._store.dispatch({
+        type: 'child_brief_users/refresh',
+        payload,
+      });
       getDvaApp()._store.dispatch({ type: 'authority/refresh', payload: {} });
-      getDvaApp()._store.dispatch({ type: 'brt_user/debouncedRefresh', payload: {} });
     },
     *flush(_, { put }) {
       yield put({
