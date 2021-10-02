@@ -1,16 +1,12 @@
-import React, { useState, useEffect, Fragment } from 'react';
+import React, { useState, useEffect } from 'react';
 import ReactJson from 'react-json-view';
 import * as _ from 'lodash';
 import { useMediaQuery } from 'react-responsive';
-import numeral from 'numeral';
 import { useIntl, connect } from 'umi';
-import { Drawer, Collapse, Card, Table } from 'antd';
-import { SyncOutlined } from '@ant-design/icons';
-import { zbrts } from '@/pages/brt-portal/services/zbrt';
+import { Drawer, Collapse, Card } from 'antd';
 import { reactJsonProps } from 'onnet-portal/core/utils/props';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from 'onnet-portal/core/style.less';
-import { branchEndObjects } from '@/pages/onnet-portal/core/utils/subroutine';
 import ResellerAccountIdRoles from './ResellerAccountIdRoles';
 import ResellerAccountIdTags from './ResellerAccountIdTags';
 import { zbrtVariables } from '@/pages/brt-portal/services/zbrt';

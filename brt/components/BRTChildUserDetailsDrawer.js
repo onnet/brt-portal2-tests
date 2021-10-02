@@ -2,15 +2,13 @@ import React, { useState, useEffect, Fragment } from 'react';
 import ReactJson from 'react-json-view';
 import * as _ from 'lodash';
 import { useMediaQuery } from 'react-responsive';
-import numeral from 'numeral';
 import { useIntl, connect } from 'umi';
-import { Button, Drawer, Collapse, Card, Table, Switch, Popconfirm, Tooltip, message } from 'antd';
-import { SyncOutlined, RedoOutlined } from '@ant-design/icons';
+import { Button, Drawer, Collapse, Card, Switch, Popconfirm, message } from 'antd';
+import { RedoOutlined } from '@ant-design/icons';
 import { zbrtUserVariables, zbrtUserBRT } from '@/pages/brt-portal/services/zbrt';
 import { reactJsonProps } from 'onnet-portal/core/utils/props';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from 'onnet-portal/core/style.less';
-import { branchEndObjects } from '@/pages/onnet-portal/core/utils/subroutine';
 
 const { Panel } = Collapse;
 
@@ -96,6 +94,7 @@ const BRTChildUserDetailsDrawer = (props) => {
       data: {},
     })
       .then((resp) => {
+        console.log('btn_rebuild_web_portal_user_clicked resp: ', resp);
         message.success('rebuild successfully.');
       })
       .catch(() => {
