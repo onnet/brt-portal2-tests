@@ -9,9 +9,7 @@ import BRTChildFlush from '../brt/components/BRTChildFlush';
 import BRTChildSearch from '../brt/components/BRTChildSearch';
 import BRTMaskDropDown from '../brt/components/BRTMaskDropDown';
 import {
-  GlobalOutlined,
   LinkOutlined,
-  BookOutlined,
   LogoutOutlined,
   UserOutlined,
 } from '@ant-design/icons';
@@ -21,7 +19,7 @@ import styles from '@/pages/onnet-portal/core/style.less';
 
 import logo from '../assets/logo_w2.png';
 import logo_collapsed from '../assets/logo_collapsed.png';
-import logo_collapsed_b from '../assets/logo_collapsed_b.png';
+// import logo_collapsed_b from '../assets/logo_collapsed_b.png';
 
 /**
  * use Authorized check all menu item
@@ -39,7 +37,6 @@ const BasicLayout: React.FC = (props) => {
     kz_account,
     kz_user,
     authority,
-    brt_user,
   } = props;
   const { formatMessage } = useIntl();
   const [isEditUserDrawerVisible, setIsEditUserDrawerVisible] = useState(false);
@@ -120,13 +117,6 @@ const BasicLayout: React.FC = (props) => {
 
   const menuDataRender = (menuList) =>
     menuList.map((item) => {
-      //      if (item.path.includes('tosweb.brterminal.ru')) {
-      //        if (brt_user?.tosweb?.data?.token !== undefined) {
-      //          item.path += brt_user?.tosweb?.data?.token;
-      //        } else {
-      //          item.name = null;
-      //        }
-      //      }
       const localItem = { ...item, children: item.children ? menuDataRender(item.children) : [] };
       return Authorized.check(item.authority, localItem, null) as MenuDataItem;
     });
@@ -145,6 +135,7 @@ const BasicLayout: React.FC = (props) => {
     !isPhone && !isPhoneH
       ? [
           <Link
+            key="link_to_help_drive"
             to={{
               pathname:
                 'https://drive.google.com/drive/folders/1ysQYXou49fvCHubIoMSmaq9NlGAtlhF8?usp=sharing',
@@ -159,7 +150,10 @@ const BasicLayout: React.FC = (props) => {
   const link_profile =
     !isPhone && !isPhoneH
       ? [
-          <span onClick={() => setIsEditUserDrawerVisible(true)}>
+          <span
+            key="profile_drawer_span_link"
+            onClick={() => setIsEditUserDrawerVisible(true)}
+          >
             <UserOutlined />
             {!global.collapsed ? (
               <span style={{ marginLeft: '10px' }}>
@@ -169,10 +163,11 @@ const BasicLayout: React.FC = (props) => {
           </span>,
         ]
       : [];
-  const link_select_lang = [<MenuSelectLang />];
+  const link_select_lang = [<MenuSelectLang key="menu_select_lang_link" />];
 
   const link_logout = [
     <Popconfirm
+            key="link_logout"
       title={`${formatMessage({
         id: 'menu.account.logout',
         defaultMessage: 'Logout',
@@ -295,13 +290,12 @@ const BasicLayout: React.FC = (props) => {
 };
 
 export default connect(
-  ({ global, settings, kz_login, kz_account, kz_user, authority, brt_user }) => ({
+  ({ global, settings, kz_login, kz_account, kz_user, authority }) => ({
     collapsed: global.collapsed,
     settings,
     kz_login,
     kz_account,
     kz_user,
     authority,
-    brt_user,
   }),
 )(BasicLayout);

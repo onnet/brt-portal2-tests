@@ -79,7 +79,7 @@ export function zbrtMessages(params: FormDataTyp): Promise<any> {
   console.log('zbrtMessages params: ', params);
   console.log('zbrtMessages params.data: ', params.data);
   console.log('zbrtMessages params.headers: ', params.headers);
-  if (params.method == 'PUT' || params.method == 'POST' || params.method == 'DELETE') {
+  if (params.method === 'PUT' || params.method === 'POST' || params.method === 'DELETE') {
     const url = `${accountsUrl(params)}/zbrt_messages`;
     return request(url, {
       // mode: 'no-cors',
@@ -100,7 +100,7 @@ export function zbrtMessagesComments(params: FormDataTyp): Promise<any> {
 }
 
 export function zbrtMessagesAtt(params: FormDataTyp): Promise<any> {
-  if (params.method == 'PUT' || params.method == 'POST' || params.method == 'DELETE') {
+  if (params.method === 'PUT' || params.method === 'POST' || params.method === 'DELETE') {
     //    const url = `${accountsUrl(params)}/zbrt_messages/${params.doc_id}/attachments?filename=${params.filename}`;
     const url = `${accountsUrl(params)}/zbrt_messages/${params.doc_id}/attachments`;
     //    console.log('ANY_HEADERS(params): ', ANY_HEADERS(params));
@@ -174,7 +174,7 @@ export function zbrtsDailyFee(params: FormDataTyp): Promise<any> {
 }
 
 export function zbrtsDailyFeeDoc(params) {
-  if (params.method == 'PUT' || params.method == 'POST' || params.method == 'DELETE') {
+  if (params.method === 'PUT' || params.method === 'POST' || params.method === 'DELETE') {
     const url = `${accountsUrl(params)}/zbrts/daily_fee/${params.doc_id}`;
     return kzRequest(url, params);
   } 

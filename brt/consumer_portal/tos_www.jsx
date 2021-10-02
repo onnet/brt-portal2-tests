@@ -1,14 +1,8 @@
-import React, { useState, useEffect, Fragment } from 'react';
-import { useIntl, connect, history } from 'umi';
-import { Table } from 'antd';
-import Moment from 'react-moment';
-import * as _ from 'lodash';
+import { connect, history } from 'umi';
 import { zbrtUserTOS } from '@/pages/brt-portal/services/zbrt';
 
 const BRTPaymentsRefunds = (props) => {
   const { kz_user, kz_account } = props;
-
-  const { formatMessage } = useIntl();
 
   if (!kz_user) return null;
 
