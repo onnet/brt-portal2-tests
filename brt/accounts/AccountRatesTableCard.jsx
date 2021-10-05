@@ -1,18 +1,11 @@
 import React, { useState, useEffect, Fragment } from 'react';
-import ReactJson from 'react-json-view';
-import * as _ from 'lodash';
 import { useMediaQuery } from 'react-responsive';
-import numeral from 'numeral';
 import { useIntl, connect } from 'umi';
-import { Drawer, Collapse, Card, Button, Table } from 'antd';
-import { SyncOutlined, UndoOutlined, SaveOutlined } from '@ant-design/icons';
+import { Card, Button, Table } from 'antd';
+import { UndoOutlined, SaveOutlined } from '@ant-design/icons';
 import { zbrts } from '@/pages/brt-portal/services/zbrt';
-import { reactJsonProps } from 'onnet-portal/core/utils/props';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from 'onnet-portal/core/style.less';
-import { branchEndObjects } from '@/pages/onnet-portal/core/utils/subroutine';
-
-const { Panel } = Collapse;
 
 const AccountRatesCard = (props) => {
   const [rates, setRates] = useState(false);
@@ -45,13 +38,7 @@ const AccountRatesCard = (props) => {
       .catch(() => console.log('Oops errors!'));
   }
 
-  // is_master_account
-
-  //  const onEdit = () => {
-  //    if (kz_login?.data?.is_master_account) {
-  //  };
-
-  const render2Content = (value, row, index) => {
+  const render2Content = (value, row) => {
     console.log(row);
     const obj = {
       children: value,
@@ -65,7 +52,7 @@ const AccountRatesCard = (props) => {
     return obj;
   };
 
-  const render31Content = (value, row, index) => {
+  const render31Content = (value, row) => {
     console.log(row);
     const obj = {
       children: value,
