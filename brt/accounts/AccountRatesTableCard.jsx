@@ -1,5 +1,4 @@
 import React, { useState, useEffect, Fragment } from 'react';
-import { useMediaQuery } from 'react-responsive';
 import { useIntl, connect } from 'umi';
 import { Card, Button, Table } from 'antd';
 import { UndoOutlined, SaveOutlined } from '@ant-design/icons';
@@ -11,9 +10,8 @@ const AccountRatesCard = (props) => {
   const [rates, setRates] = useState(false);
   const [updatedRates, setUpdatedRates] = useState(false);
 
-  const { settings, kz_login, kz_account, child_account, brt_child_account } = props;
+  const { kz_login, kz_account, child_account, brt_child_account } = props;
 
-  const isSmallDevice = useMediaQuery({ maxWidth: 991 });
   const { formatMessage } = useIntl();
 
   useEffect(() => {
@@ -177,8 +175,7 @@ const AccountRatesCard = (props) => {
   ) : null;
 };
 
-export default connect(({ settings, kz_login, kz_account, child_account, brt_child_account }) => ({
-  settings,
+export default connect(({ kz_login, kz_account, child_account, brt_child_account }) => ({
   kz_login,
   kz_account,
   child_account,

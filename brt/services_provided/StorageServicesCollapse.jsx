@@ -1,6 +1,5 @@
-import React, { useState, useEffect, Fragment } from 'react';
-import * as _ from 'lodash';
-import { useIntl, connect } from 'umi';
+import React, { useState, useEffect } from 'react';
+import { useIntl } from 'umi';
 import { Collapse, Card, Table } from 'antd';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from 'onnet-portal/core/style.less';
@@ -9,7 +8,7 @@ import { branchEndObjects } from '@/pages/onnet-portal/core/utils/subroutine';
 const { Panel } = Collapse;
 
 const StorageServicesCollapse = (props) => {
-  const { settings, kz_account, stRates, columns, onServiceSelect, rowCN } = props;
+  const { stRates, columns, onServiceSelect, rowCN } = props;
 
   const [onArrivalGeneral, setOnArrivalGeneral] = useState([]);
   const [onArrivalSpecial, setOnArrivalSpecial] = useState([]);
@@ -55,15 +54,15 @@ const StorageServicesCollapse = (props) => {
                           pagination={false}
                           showHeader
                           size="small"
-                          onRow={(record, rowIndex) => {
+                          onRow={(record) => {
                             return {
-                              onClick: (event) => {
+                              onClick: () => {
                                 onServiceSelect(record);
                               },
                             };
                           }}
                           rowClassName={
-                            rowCN == 'cursorpointer' ? () => styles.cursorpointer : null
+                            rowCN === 'cursorpointer' ? () => styles.cursorpointer : null
                           }
                         />
                       }
@@ -88,15 +87,15 @@ const StorageServicesCollapse = (props) => {
                           pagination={false}
                           showHeader
                           size="small"
-                          onRow={(record, rowIndex) => {
+                          onRow={(record) => {
                             return {
-                              onClick: (event) => {
+                              onClick: () => {
                                 onServiceSelect(record);
                               },
                             };
                           }}
                           rowClassName={
-                            rowCN == 'cursorpointer' ? () => styles.cursorpointer : null
+                            rowCN === 'cursorpointer' ? () => styles.cursorpointer : null
                           }
                         />
                       }
@@ -141,15 +140,15 @@ const StorageServicesCollapse = (props) => {
                           pagination={false}
                           showHeader
                           size="small"
-                          onRow={(record, rowIndex) => {
+                          onRow={(record) => {
                             return {
-                              onClick: (event) => {
+                              onClick: () => {
                                 onServiceSelect(record);
                               },
                             };
                           }}
                           rowClassName={
-                            rowCN == 'cursorpointer' ? () => styles.cursorpointer : null
+                            rowCN === 'cursorpointer' ? () => styles.cursorpointer : null
                           }
                         />
                       }
@@ -178,15 +177,15 @@ const StorageServicesCollapse = (props) => {
                           pagination={false}
                           showHeader
                           size="small"
-                          onRow={(record, rowIndex) => {
+                          onRow={(record) => {
                             return {
-                              onClick: (event) => {
+                              onClick: () => {
                                 onServiceSelect(record);
                               },
                             };
                           }}
                           rowClassName={
-                            rowCN == 'cursorpointer' ? () => styles.cursorpointer : null
+                            rowCN === 'cursorpointer' ? () => styles.cursorpointer : null
                           }
                         />
                       }
@@ -202,7 +201,4 @@ const StorageServicesCollapse = (props) => {
   );
 };
 
-export default connect(({ settings, kz_account }) => ({
-  settings,
-  kz_account,
-}))(StorageServicesCollapse);
+export default StorageServicesCollapse;
