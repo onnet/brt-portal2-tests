@@ -1,10 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import * as _ from 'lodash';
 import { useMediaQuery } from 'react-responsive';
 import numeral from 'numeral';
 import { useIntl, connect } from 'umi';
 import { Drawer, Collapse, Card, Table } from 'antd';
-import { SyncOutlined } from '@ant-design/icons';
 import { zbrts } from '@/pages/brt-portal/services/zbrt';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from 'onnet-portal/core/style.less';
@@ -131,7 +129,7 @@ const AccountRatesDrawer = (props) => {
                     pagination={false}
                     showHeader
                     size="small"
-                    rowClassName={rowCN == 'cursorpointer' ? () => styles.cursorpointer : null}
+                    rowClassName={rowCN === 'cursorpointer' ? () => styles.cursorpointer : null}
                   />
                 }
               />
@@ -173,7 +171,7 @@ const AccountRatesDrawer = (props) => {
                     pagination={false}
                     showHeader
                     size="small"
-                    rowClassName={rowCN == 'cursorpointer' ? () => styles.cursorpointer : null}
+                    rowClassName={rowCN === 'cursorpointer' ? () => styles.cursorpointer : null}
                   />
                 }
               />
@@ -196,7 +194,7 @@ const AccountRatesDrawer = (props) => {
                     pagination={false}
                     showHeader
                     size="small"
-                    rowClassName={rowCN == 'cursorpointer' ? () => styles.cursorpointer : null}
+                    rowClassName={rowCN === 'cursorpointer' ? () => styles.cursorpointer : null}
                   />
                 }
               />
@@ -219,7 +217,7 @@ const AccountRatesDrawer = (props) => {
                     pagination={false}
                     showHeader
                     size="small"
-                    rowClassName={rowCN == 'cursorpointer' ? () => styles.cursorpointer : null}
+                    rowClassName={rowCN === 'cursorpointer' ? () => styles.cursorpointer : null}
                   />
                 }
               />
@@ -242,7 +240,7 @@ const AccountRatesDrawer = (props) => {
                     pagination={false}
                     showHeader
                     size="small"
-                    rowClassName={rowCN == 'cursorpointer' ? () => styles.cursorpointer : null}
+                    rowClassName={rowCN === 'cursorpointer' ? () => styles.cursorpointer : null}
                   />
                 }
               />
@@ -265,7 +263,7 @@ const AccountRatesDrawer = (props) => {
                     pagination={false}
                     showHeader
                     size="small"
-                    rowClassName={rowCN == 'cursorpointer' ? () => styles.cursorpointer : null}
+                    rowClassName={rowCN === 'cursorpointer' ? () => styles.cursorpointer : null}
                   />
                 }
               />
