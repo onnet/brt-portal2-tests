@@ -1,38 +1,22 @@
-import React, { useState } from 'react';
+import React from 'react';
 import ReactJson from 'react-json-view';
 import { useMediaQuery } from 'react-responsive';
-import numeral from 'numeral';
-import { useIntl, connect } from 'umi';
-import { Button, Drawer, Collapse, Card, Table, Switch, Popconfirm, Tooltip, message } from 'antd';
-import { SyncOutlined, RedoOutlined } from '@ant-design/icons';
+import { connect } from 'umi';
+import { Drawer, Card } from 'antd';
 import { reactJsonProps } from 'onnet-portal/core/utils/props';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from 'onnet-portal/core/style.less';
-import { branchEndObjects } from '@/pages/onnet-portal/core/utils/subroutine';
-
-const { Panel } = Collapse;
 
 const BRTChildContractDetailsDrawer = (props) => {
-  const [isLoading, setIsLoading] = useState(false);
 
   const {
     settings,
-    kz_account,
-    child_account,
-    brt_child_account,
-    authority,
     selectedContract,
     onBRTChildContractDetailsDrawerClose,
     isBRTChildContractDetailsDrawerVisible,
   } = props;
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
-  const { formatMessage } = useIntl();
-
-  const gridStyle = {
-    width: '50%',
-    textAlign: 'center',
-  };
 
   return (
     <Drawer
@@ -53,10 +37,6 @@ const BRTChildContractDetailsDrawer = (props) => {
   );
 };
 
-export default connect(({ settings, kz_account, child_account, brt_child_account, authority }) => ({
+export default connect(({ settings }) => ({
   settings,
-  kz_account,
-  child_account,
-  brt_child_account,
-  authority,
 }))(BRTChildContractDetailsDrawer);

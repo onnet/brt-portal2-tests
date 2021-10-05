@@ -1,11 +1,8 @@
 import React, { useState, useEffect, Fragment } from 'react';
 import ReactJson from 'react-json-view';
-import * as _ from 'lodash';
 import { useMediaQuery } from 'react-responsive';
-import numeral from 'numeral';
 import Moment from 'react-moment';
-import moment from 'moment';
-import ReactQuill, { Quill, Mixin, Toolbar } from 'react-quill';
+import ReactQuill, { Quill } from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
 import ReactHtmlParser from 'react-html-parser';
 import { useIntl, connect } from 'umi';
@@ -13,18 +10,14 @@ import {
   Drawer,
   Collapse,
   Card,
-  Table,
-  Comment,
-  Avatar,
   Tooltip,
   List,
   Upload,
   message as ant_message,
   Button,
   Form,
-  Input,
 } from 'antd';
-import { FileOutlined, UploadOutlined, PlusCircleOutlined, PlusOutlined } from '@ant-design/icons';
+import { FileOutlined, UploadOutlined, PlusCircleOutlined } from '@ant-design/icons';
 import {
   zbrtMessages,
   zbrtMessagesComments,
@@ -34,29 +27,16 @@ import { reactJsonProps } from 'onnet-portal/core/utils/props';
 import { gregorianToDate } from 'onnet-portal/core/utils/subroutine';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from 'onnet-portal/core/style.less';
-import { branchEndObjects } from '@/pages/onnet-portal/core/utils/subroutine';
-import ResellerAccountIdRoles from './ResellerAccountIdRoles';
-import ResellerAccountIdTags from './ResellerAccountIdTags';
 import DownloadMsgAtt from './DownloadMsgAtt';
-import { zbrtVariables } from '@/pages/brt-portal/services/zbrt';
-import {
-  kzRequest,
-  accountsUrl,
-  timeRange,
-  JSON_HEADERS,
-  PDF_HEADERS,
-  CSV_HEADERS,
-} from 'onnet-portal/core/services/kazoo';
 
 const { Panel } = Collapse;
-const { TextArea } = Input;
 
 const MessageDrawer = (props) => {
   const [message, setMessage] = useState(false);
-  const [uploading, setUploading] = useState(false);
+  const [, setUploading] = useState(false);
   const [fileList, setFileList] = useState([]);
   const [commentId, setCommentId] = useState(false);
-  const [editorSubmitting, setEditorSubmitting] = useState(false);
+  const [editorSubmitting, ] = useState(false);
   const [editorValue, setEditorValue] = useState('');
   const [addCommentHidden, setAddCommentHidden] = useState(true);
 
@@ -98,7 +78,7 @@ const MessageDrawer = (props) => {
           console.log('zbrtMessages resp: ', resp);
           setMessage(resp.data);
         })
-        .catch(() => console.log('zbrtVariables errors!'));
+        .catch(() => console.log('zbrtMessages errors!'));
     }
   }
 
@@ -109,21 +89,9 @@ const MessageDrawer = (props) => {
     : [];
 
   const upload_props = {
-    //    onRemove: (file) => {
-    //      const index = fileList.indexOf(file);
-    //      const newFileList = fileList.slice();
-    //      newFileList.splice(index, 1);
-    //      setFileList(newFileList);
-    //    },
-    //    beforeUpload: (file) => {
-    //      const newFileList = [...fileList, file];
-    //      setFileList(newFileList);
-    //      console.log('newFileList: ', newFileList);
-    //      //      return false;
-    //    },
     customRequest: async (options) => {
       console.log('customRequest options: ', options);
-      const { onSuccess, onError, file, onProgress } = options;
+      const { file } = options;
       const formData = new FormData();
       formData.append('file', file);
       formData.append(
@@ -163,24 +131,24 @@ const MessageDrawer = (props) => {
     fileList,
   };
 
-  function att_to_list(message, cmt_ts) {
+  function att_to_list(msg, cmt_ts) {
     console.log('inside List dataSource ts:', cmt_ts);
-    console.log('message?.comments[cmt_ts]:', message?.comments[cmt_ts]);
+    console.log('msg?.comments[cmt_ts]:', msg?.comments[cmt_ts]);
     console.log(
-      'message?.comments[cmt_ts]?.comment_attachments:',
-      message?.comments[cmt_ts]?.comment_attachments,
+      'msg?.comments[cmt_ts]?.comment_attachments:',
+      msg?.comments[cmt_ts]?.comment_attachments,
     );
-    const attachments_ts = message?.comments[cmt_ts]?.comment_attachments
-      ? Object.keys(message?.comments[cmt_ts]?.comment_attachments).sort(function (a, b) {
+    const attachments_ts = msg?.comments[cmt_ts]?.comment_attachments
+      ? Object.keys(msg?.comments[cmt_ts]?.comment_attachments).sort(function (a, b) {
           return b - a;
         })
       : [];
     console.log('attachments_ts: ', attachments_ts);
     const att_jobjs = attachments_ts.map(
-      (att_ts, idx) => message?.comments[cmt_ts]?.comment_attachments[att_ts],
+      (att_ts) => msg?.comments[cmt_ts]?.comment_attachments[att_ts],
     );
     console.log('att_jobjs: ', att_jobjs);
-    if (message?.comments[cmt_ts].user_id === kz_login?.data?.owner_id) {
+    if (msg?.comments[cmt_ts].user_id === kz_login?.data?.owner_id) {
       const att_jobjs2 = [...att_jobjs, { key: 'value' }];
       console.log('att_jobjs2: ', att_jobjs2);
       return att_jobjs2;
@@ -189,24 +157,8 @@ const MessageDrawer = (props) => {
     
   }
 
-  // const Editor = ({ onChange, onSubmit, submitting, value }) => (
-  //  <>
-  //    <Form.Item>
-  //      <TextArea rows={4} onChange={onChange} />
-  ///  <TextArea rows={4} onChange={handleEditorChange} value={editorValue} />
-  //    </Form.Item>
-  //    <Form.Item>
-  //      <Button htmlType="submit" loading={submitting} onClick={onSubmit} type="primary">
-  //        Add Comment
-  //      </Button>
-  //    </Form.Item>
-  //  </>
-  // );
-
   const handleEditorChange = (value) => {
     console.log('handleEditorChange value: ', value);
-    //    console.log('handleEditorChange e.target: ', e.target);
-    //    console.log('handleEditorChange e.target.value: ', e.target.value);
     setEditorValue(value);
   };
 
@@ -218,7 +170,6 @@ const MessageDrawer = (props) => {
       account_id: selectedAccountId,
       doc_id: selectedMessageId,
       method: 'POST',
-      //   data: { comment_txt: editorValue.replace(/<p><br><\/p>/g, '') },
       data: { comment_txt: editorValue },
     })
       .then((resp) => {

@@ -1,13 +1,8 @@
-import React, { useState, useEffect, Fragment } from 'react';
-import ReactJson from 'react-json-view';
-import * as _ from 'lodash';
-import { useMediaQuery } from 'react-responsive';
+import React, { useState, useEffect } from 'react';
 import numeral from 'numeral';
 import { useIntl, connect } from 'umi';
-import { Drawer, Collapse, Card, Table } from 'antd';
-import { SyncOutlined } from '@ant-design/icons';
+import { Collapse, Card, Table } from 'antd';
 import { zbrts } from '@/pages/brt-portal/services/zbrt';
-import { reactJsonProps } from 'onnet-portal/core/utils/props';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from 'onnet-portal/core/style.less';
 import { branchEndObjects } from '@/pages/onnet-portal/core/utils/subroutine';
@@ -26,17 +21,13 @@ const RatesDrawerAccordion = (props) => {
   const [contrailersServices, setContrailersServices] = useState([]);
 
   const {
-    settings,
     kz_account,
     child_account,
     brt_child_account,
-    onRatesDrawerClose,
     onServiceSelect,
     rowCN,
-    isRatesDrawerVisible,
   } = props;
 
-  const isSmallDevice = useMediaQuery({ maxWidth: 991 });
   const { formatMessage } = useIntl();
 
   useEffect(() => {
@@ -122,14 +113,14 @@ const RatesDrawerAccordion = (props) => {
                 pagination={false}
                 showHeader
                 size="small"
-                onRow={(record, rowIndex) => {
+                onRow={(record) => {
                   return {
-                    onClick: (event) => {
+                    onClick: () => {
                       onServiceSelect(record);
                     },
                   };
                 }}
-                rowClassName={rowCN == 'cursorpointer' ? () => styles.cursorpointer : null}
+                rowClassName={rowCN === 'cursorpointer' ? () => styles.cursorpointer : null}
               />
             }
           />
@@ -172,14 +163,14 @@ const RatesDrawerAccordion = (props) => {
                 pagination={false}
                 showHeader
                 size="small"
-                onRow={(record, rowIndex) => {
+                onRow={(record) => {
                   return {
-                    onClick: (event) => {
+                    onClick: () => {
                       onServiceSelect(record);
                     },
                   };
                 }}
-                rowClassName={rowCN == 'cursorpointer' ? () => styles.cursorpointer : null}
+                rowClassName={rowCN === 'cursorpointer' ? () => styles.cursorpointer : null}
               />
             }
           />
@@ -202,14 +193,14 @@ const RatesDrawerAccordion = (props) => {
                 pagination={false}
                 showHeader
                 size="small"
-                onRow={(record, rowIndex) => {
+                onRow={(record) => {
                   return {
-                    onClick: (event) => {
+                    onClick: () => {
                       onServiceSelect(record);
                     },
                   };
                 }}
-                rowClassName={rowCN == 'cursorpointer' ? () => styles.cursorpointer : null}
+                rowClassName={rowCN === 'cursorpointer' ? () => styles.cursorpointer : null}
               />
             }
           />
@@ -232,14 +223,14 @@ const RatesDrawerAccordion = (props) => {
                 pagination={false}
                 showHeader
                 size="small"
-                onRow={(record, rowIndex) => {
+                onRow={(record) => {
                   return {
-                    onClick: (event) => {
+                    onClick: () => {
                       onServiceSelect(record);
                     },
                   };
                 }}
-                rowClassName={rowCN == 'cursorpointer' ? () => styles.cursorpointer : null}
+                rowClassName={rowCN === 'cursorpointer' ? () => styles.cursorpointer : null}
               />
             }
           />
@@ -262,14 +253,14 @@ const RatesDrawerAccordion = (props) => {
                 pagination={false}
                 showHeader
                 size="small"
-                onRow={(record, rowIndex) => {
+                onRow={(record) => {
                   return {
-                    onClick: (event) => {
+                    onClick: () => {
                       onServiceSelect(record);
                     },
                   };
                 }}
-                rowClassName={rowCN == 'cursorpointer' ? () => styles.cursorpointer : null}
+                rowClassName={rowCN === 'cursorpointer' ? () => styles.cursorpointer : null}
               />
             }
           />
@@ -292,14 +283,14 @@ const RatesDrawerAccordion = (props) => {
                 pagination={false}
                 showHeader
                 size="small"
-                onRow={(record, rowIndex) => {
+                onRow={(record) => {
                   return {
-                    onClick: (event) => {
+                    onClick: () => {
                       onServiceSelect(record);
                     },
                   };
                 }}
-                rowClassName={rowCN == 'cursorpointer' ? () => styles.cursorpointer : null}
+                rowClassName={rowCN === 'cursorpointer' ? () => styles.cursorpointer : null}
               />
             }
           />
@@ -309,8 +300,7 @@ const RatesDrawerAccordion = (props) => {
   ) : null;
 };
 
-export default connect(({ settings, kz_account, child_account, brt_child_account }) => ({
-  settings,
+export default connect(({ kz_account, child_account, brt_child_account }) => ({
   kz_account,
   child_account,
   brt_child_account,

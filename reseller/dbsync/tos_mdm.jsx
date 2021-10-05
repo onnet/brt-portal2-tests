@@ -1,28 +1,12 @@
 import React, { useState, useEffect, Fragment } from 'react';
-import ReactJson from 'react-json-view';
-import * as _ from 'lodash';
-import { useMediaQuery } from 'react-responsive';
-import numeral from 'numeral';
-import { useIntl, connect } from 'umi';
-import { Card, Button, Tabs } from 'antd';
-import { SyncOutlined, UndoOutlined, SaveOutlined } from '@ant-design/icons';
-import Masonry from 'react-masonry-css';
-import { masonryBreakpointCols } from '@/pages/onnet-portal/core/utils/props';
+import { connect } from 'umi';
 import { zbrt_system_monitor } from '@/pages/brt-portal/services/zbrt';
-import { reactJsonProps } from 'onnet-portal/core/utils/props';
-import { cardProps } from 'onnet-portal/core/utils/props';
-import styles from 'onnet-portal/core/style.less';
-import { branchEndObjects } from '@/pages/onnet-portal/core/utils/subroutine';
 import TOS_Stakeholders from './TOS_Stakeholders';
 
 const DSSyncTOS = (props) => {
   const [syncInfo, setSyncInfo] = useState(false);
-  const [updatedSyncInfo, setUpdatedSyncInfo] = useState(false);
 
-  const { settings, kz_account, child_account, brt_child_account } = props;
-
-  const isSmallDevice = useMediaQuery({ maxWidth: 991 });
-  const { formatMessage } = useIntl();
+  const { kz_account } = props;
 
   useEffect(() => {
     if (kz_account.data?.is_reseller) {
@@ -51,9 +35,6 @@ const DSSyncTOS = (props) => {
   ) : null;
 };
 
-export default connect(({ settings, kz_account, child_account, brt_child_account }) => ({
-  settings,
+export default connect(({ kz_account }) => ({
   kz_account,
-  child_account,
-  brt_child_account,
 }))(DSSyncTOS);
