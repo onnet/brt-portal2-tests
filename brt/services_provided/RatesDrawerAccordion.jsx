@@ -16,7 +16,7 @@ import StorageServicesCollapse from './StorageServicesCollapse';
 
 const { Panel } = Collapse;
 
-const RatesDrawer = (props) => {
+const RatesDrawerAccordion = (props) => {
   const [rates, setRates] = useState(false);
   const [craneOperations, setCraneOperations] = useState([]);
   const [customsStorageServices, setCustomsStorageServices] = useState([]);
@@ -314,4 +314,4 @@ export default connect(({ settings, kz_account, child_account, brt_child_account
   kz_account,
   child_account,
   brt_child_account,
-}))(RatesDrawer);
+}))(RatesDrawerAccordion);

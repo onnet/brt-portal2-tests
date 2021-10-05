@@ -1,18 +1,13 @@
 import React, { useState, useEffect, Fragment } from 'react';
-import ReactJson from 'react-json-view';
-import * as _ from 'lodash';
 import { useMediaQuery } from 'react-responsive';
 import numeral from 'numeral';
 import { useIntl, connect } from 'umi';
 import { Drawer, Collapse, Card, Table, Input, InputNumber, Form, Button, message } from 'antd';
-import { SyncOutlined } from '@ant-design/icons';
 import { zbrts, zbrtsDailyFeeDoc, zbrtsDailyFee } from '@/pages/brt-portal/services/zbrt';
-import { reactJsonProps } from 'onnet-portal/core/utils/props';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from 'onnet-portal/core/style.less';
 import {
   branchEndObjects,
-  gregorianToDate,
   dateToGregorian,
 } from '@/pages/onnet-portal/core/utils/subroutine';
 import ServicesPackCollapse from './ServicesPackCollapse';
@@ -86,7 +81,8 @@ const RatesDrawerEditDailyServices = (props) => {
   };
 
   const handleSubmit = (values) => {
-    console.log('Submit values: ', values), setExpDataSourceLoading(true);
+    console.log('Submit values: ', values);
+    setExpDataSourceLoading(true);
     setIsRatesDrawerEditDailyServices(false);
     zbrtsDailyFeeDoc({
       method: 'POST',
@@ -105,7 +101,7 @@ const RatesDrawerEditDailyServices = (props) => {
         console.log('zbrtsDailyFeeDoc res: ', res);
         console.log('zbrtsDailyFeeDoc res.ok: ', res.ok);
         console.log('zbrtsDailyFeeDoc res.status: ', res.status);
-        if (res.status == 'success') {
+        if (res.status === 'success') {
           zbrtsDailyFee({
             account_id: child_account?.data?.id,
             created_from: dateToGregorian(createdFrom.add(3, 'hours').toDate()),
@@ -123,7 +119,11 @@ const RatesDrawerEditDailyServices = (props) => {
               setExpDataSourceLoading(false);
             });
         } else {
-          throw { name: 'ResponseNotOkError', message: 'message', status: res.status };
+          const err_obj = { name: 'ResponseNotOkError',
+		  message: 'message',
+		  status: res.status,
+	  };
+          throw err_obj; 
         }
       })
       .catch(() => {
@@ -284,9 +284,9 @@ const RatesDrawerEditDailyServices = (props) => {
                     pagination={false}
                     showHeader
                     size="small"
-                    onRow={(record, rowIndex) => {
+                    onRow={(record) => {
                       return {
-                        onClick: (event) => {
+                        onClick: () => {
                           onServiceSelect(record);
                         },
                       };
@@ -333,9 +333,9 @@ const RatesDrawerEditDailyServices = (props) => {
                     pagination={false}
                     showHeader
                     size="small"
-                    onRow={(record, rowIndex) => {
+                    onRow={(record) => {
                       return {
-                        onClick: (event) => {
+                        onClick: () => {
                           onServiceSelect(record);
                         },
                       };
@@ -363,9 +363,9 @@ const RatesDrawerEditDailyServices = (props) => {
                     pagination={false}
                     showHeader
                     size="small"
-                    onRow={(record, rowIndex) => {
+                    onRow={(record) => {
                       return {
-                        onClick: (event) => {
+                        onClick: () => {
                           onServiceSelect(record);
                         },
                       };
@@ -393,9 +393,9 @@ const RatesDrawerEditDailyServices = (props) => {
                     pagination={false}
                     showHeader
                     size="small"
-                    onRow={(record, rowIndex) => {
+                    onRow={(record) => {
                       return {
-                        onClick: (event) => {
+                        onClick: () => {
                           onServiceSelect(record);
                         },
                       };
@@ -423,9 +423,9 @@ const RatesDrawerEditDailyServices = (props) => {
                     pagination={false}
                     showHeader
                     size="small"
-                    onRow={(record, rowIndex) => {
+                    onRow={(record) => {
                       return {
-                        onClick: (event) => {
+                        onClick: () => {
                           onServiceSelect(record);
                         },
                       };
@@ -453,9 +453,9 @@ const RatesDrawerEditDailyServices = (props) => {
                     pagination={false}
                     showHeader
                     size="small"
-                    onRow={(record, rowIndex) => {
+                    onRow={(record) => {
                       return {
-                        onClick: (event) => {
+                        onClick: () => {
                           onServiceSelect(record);
                         },
                       };

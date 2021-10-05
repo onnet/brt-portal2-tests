@@ -1,25 +1,19 @@
-import React, { useState, useEffect, Fragment } from 'react';
+import React, { useState, Fragment } from 'react';
 import { useIntl, connect } from 'umi';
-import { Card, Switch, Table } from 'antd';
-import { useMediaQuery } from 'react-responsive';
+import { Card, Table } from 'antd';
 import Moment from 'react-moment';
-import * as _ from 'lodash';
 
 import { cardProps } from 'onnet-portal/core/utils/props';
-import { branchEndObjects } from '@/pages/onnet-portal/core/utils/subroutine';
 import styles from 'onnet-portal/core/style.less';
-import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
-import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
 import { gregorianToDate } from 'onnet-portal/core/utils/subroutine';
+import { id_to_uuid } from '@/pages/brt-portal/brt/utils/subroutines.jsx';
+import { CheckOutlined, CloseOutlined } from '@ant-design/icons';
 
 const PortalStakeholders = (props) => {
-  const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
-  const [dataSource, setDataSource] = useState([]);
-  const [dataSourceLoading, setDataSourceLoading] = useState(false);
-  const [notUsedOnly, setNotUsedOnly] = useState(false);
+  const [isPaginated, ] = useState({ position: 'bottom' });
+  const [dataSourceLoading, ] = useState(false);
 
-  const { syncInfo } = props;
-  const isSmallDevice = useMediaQuery({ maxWidth: 991 });
+  const { settings, syncInfo } = props;
   const { formatMessage } = useIntl();
 
   const uniq_in_mdm_columns = [
@@ -282,7 +276,8 @@ const PortalStakeholders = (props) => {
 };
 
 export default connect(
-  ({ kz_login, kz_account, kz_children, child_account, brt_child_account }) => ({
+  ({ settings, kz_login, kz_account, kz_children, child_account, brt_child_account }) => ({
+    settings,
     kz_login,
     kz_account,
     kz_children,

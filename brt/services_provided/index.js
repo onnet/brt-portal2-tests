@@ -1,5 +1,5 @@
 import React, { useState, useEffect, Fragment } from 'react';
-import { useIntl, connect, history } from 'umi';
+import { useIntl, connect } from 'umi';
 import { Card, Switch, Table, DatePicker, Button, Popconfirm, Tooltip, message } from 'antd';
 import {
   SendOutlined,
@@ -26,15 +26,11 @@ import styles from 'onnet-portal/core/style.less';
 import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
 import { gregorianToDate, dateToGregorian } from 'onnet-portal/core/utils/subroutine';
 import DownloadDailyFeeDoc from '../components/DownloadDailyFeeDoc';
-import BRTChildFlush from '../components/BRTChildFlush';
-import BRTChildSearch from '../components/BRTChildSearch';
 import BRTChildrenTable from '../components/BRTChildrenTable';
 import OneTimeSvcDrawer from './OneTimeSvcDrawer';
 import RatesDrawerEditDailyServices from './RatesDrawerEditDailyServices';
-import { IconSvg1C } from '../../components/MyIcons';
 
 const { RangePicker } = DatePicker;
-const EditableContext = React.createContext(null);
 
 const ServicesProvided = (props) => {
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
@@ -312,7 +308,7 @@ const ServicesProvided = (props) => {
       method: 'PUT',
       data: {},
     })
-      .then((resp) => {
+      .then(() => {
         SetSalesState();
       })
       .catch(() => console.log('Oops zbrtDailyFeeToDv errors!'));
@@ -326,7 +322,7 @@ const ServicesProvided = (props) => {
       doc_id: value,
       method: 'DELETE',
     })
-      .then((resp) => {
+      .then(() => {
         SetSalesState();
       })
       .catch(() => console.log('Oops zbrtDailyFeeToDv errors!'));
@@ -339,7 +335,7 @@ const ServicesProvided = (props) => {
       daily_fee_doc_id: value,
       method: 'GET',
     })
-      .then((resp) => {
+      .then(() => {
         SetSalesState();
       })
       .catch(() => console.log('Oops zbrtDailyFeeToDv errors!'));
@@ -352,7 +348,7 @@ const ServicesProvided = (props) => {
       daily_fee_doc_id: value,
       method: 'GET',
     })
-      .then((resp) => {
+      .then(() => {
         SetSalesState();
       })
       .catch(() => console.log('Oops zbrtDailyFeeTo1C errors!'));
@@ -538,10 +534,6 @@ const ServicesProvided = (props) => {
         style={{ margin: '2em' }}
       />
     );
-  };
-
-  const btn_add_service_line_clicked = () => {
-    console.log('btn_add_service_line_clicked value');
   };
 
   const btn_delete_service_line_clicked = (value, daily_fee_doc_id) => {

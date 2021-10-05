@@ -7,17 +7,13 @@ import moment from 'moment';
 import numeral from 'numeral';
 import {
   Drawer,
-  Timeline,
-  Collapse,
   Card,
   Table,
   Button,
   Form,
-  Input,
   InputNumber,
   Switch,
   Popconfirm,
-  message,
 } from 'antd';
 import { PlusCircleOutlined, DeleteOutlined } from '@ant-design/icons';
 import { gregorianToDate, dateToGregorian } from 'onnet-portal/core/utils/subroutine';
@@ -26,26 +22,18 @@ import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from 'onnet-portal/core/style.less';
 import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
 import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
-import funReactJson from 'onnet-portal/core/components/info_details';
 import RatesDrawer from './RatesDrawer';
-// import InfoDrawer from './InfoDrawer';
-
-const { Panel } = Collapse;
 
 const OneTimeSvcDrawer = (props) => {
   const [isRatesDrawerVisible, setIsRatesDrawerVisible] = useState(false);
   const [selectedService, setSelectedService] = useState(false);
   const [ledgersBag, setLedgersBag] = useState([]);
-  const [createdFrom, setCreatedFrom] = useState(moment().subtract(7, 'days').startOf('day'));
-  const [createdTo, setCreatedTo] = useState(moment().endOf('day'));
+  const [createdFrom, ] = useState(moment().subtract(7, 'days').startOf('day'));
+  const [createdTo, ] = useState(moment().endOf('day'));
 
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
   const [dataSource, setDataSource] = useState([]);
-  const [dataRefunds, setDataRefunds] = useState([]);
-  const [dataSourceLoading, setDataSourceLoading] = useState(false);
-
-  //  const [isInfoDrawerVisible, setIsInfoDrawerVisible] = useState(false);
-  //  const [selectedLedgerInfo, setSelectedLedgerInfo] = useState(false);
+  const [dataSourceLoading, ] = useState(false);
 
   const {
     settings,
@@ -57,7 +45,6 @@ const OneTimeSvcDrawer = (props) => {
   } = props;
 
   const [form] = Form.useForm();
-  const inputStyle = { maxWidth: '11em' };
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
   const { formatMessage } = useIntl();
@@ -103,7 +90,7 @@ const OneTimeSvcDrawer = (props) => {
   //  };
 
   const handleSubmit = (values) => {
-    console.log('Submit values: ', values),
+    console.log('Submit values: ', values);
       ledgersDebit({
         method: 'PUT',
         account_id: child_account.data?.id,
@@ -129,7 +116,6 @@ const OneTimeSvcDrawer = (props) => {
         },
       }).then((res) => {
         console.log('ledgersDebit res: ', res);
-        //     message.info(`Service successfully added.`);
         setLedgersState();
       });
     form.resetFields();
@@ -255,7 +241,7 @@ const OneTimeSvcDrawer = (props) => {
         title: formatMessage({ id: 'core.Manager', defaultMessage: 'Manager' }),
         dataIndex: 'expfull_name',
         key: 'expfull_name',
-        render: (text, record) => record?.audit?.agent?.full_name,
+        render: (text, rec) => rec?.audit?.agent?.full_name,
         align: 'center',
       },
       {
@@ -263,15 +249,15 @@ const OneTimeSvcDrawer = (props) => {
         dataIndex: 'expdate',
         key: 'expdate',
         align: 'center',
-        render: (text, record) => (
-          <Moment format="YYYY-MM-DD H:m">{gregorianToDate(record?.period?.start)}</Moment>
+        render: (text, rec) => (
+          <Moment format="YYYY-MM-DD H:m">{gregorianToDate(rec?.period?.start)}</Moment>
         ),
       },
       {
         title: formatMessage({ id: 'core.IpAddress', defaultMessage: 'IP address' }),
         dataIndex: 'expipaddress',
         key: 'expipaddress',
-        render: (text, record) => record?.audit?.request?.client_ip,
+        render: (text, rec) => rec?.audit?.request?.client_ip,
         align: 'center',
       },
     ];

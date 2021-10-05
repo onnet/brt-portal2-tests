@@ -1,15 +1,11 @@
-import React, { useRef, useEffect, useState, Fragment } from 'react';
+import React, { useEffect, useState, Fragment } from 'react';
 import Moment from 'react-moment';
-import moment from 'moment';
 import * as _ from 'lodash';
-import numeral from 'numeral';
-import ReactQuill, { Quill, Mixin, Toolbar } from 'react-quill';
+import ReactQuill, { Quill } from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
 import { useIntl, connect, history } from 'umi';
 import {
   UploadOutlined,
-  InfoCircleOutlined,
-  EditOutlined,
   PlusCircleOutlined,
 } from '@ant-design/icons';
 import {
@@ -18,26 +14,20 @@ import {
   Table,
   Switch,
   Tooltip,
-  Tag,
   Form,
   Input,
   message as ant_message,
   Upload,
 } from 'antd';
 import { useMediaQuery } from 'react-responsive';
-import { gregorianToDate, dateToGregorian } from 'onnet-portal/core/utils/subroutine';
+import { gregorianToDate } from 'onnet-portal/core/utils/subroutine';
 import { zbrtMessages } from '@/pages/brt-portal/services/zbrt';
-import info_details_fun from 'onnet-portal/core/components/info_details';
 import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
 import styles from 'onnet-portal/core/style.less';
 import table_styles from '../components/BRTChildrenTable.less';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
-import brtChildDocCommentModal from '../components/brtChildDocCommentModal';
 import MessageDrawer from '../components/MessageDrawer';
-import { ANY_HEADERS } from 'onnet-portal/core/services/kazoo';
-
-const { TextArea } = Input;
 
 const ResellerChildrenTable = (props) => {
   const {
@@ -45,9 +35,6 @@ const ResellerChildrenTable = (props) => {
     settings,
     kz_account,
     kz_login,
-    brt_children,
-    brt_account,
-    authority,
     child_account,
     brt_child_account,
   } = props;
@@ -60,7 +47,7 @@ const ResellerChildrenTable = (props) => {
   const [isMessageDrawerVisible, setIsMessageDrawerVisible] = useState(false);
   const [selectedMessageId, setSelectedMessageId] = useState(false);
   const [selectedAccountId, setSelectedAccountId] = useState(false);
-  const [editorSubmitting, setEditorSubmitting] = useState(false);
+  const [editorSubmitting, ] = useState(false);
   const [textAreaValue, setTextAreaValue] = useState('');
   const [subjectValue, setSubjectValue] = useState('');
   const [addMessageHidden, setAddMessageHidden] = useState(true);
@@ -139,7 +126,7 @@ const ResellerChildrenTable = (props) => {
         <Button
           size="small"
           type="link"
-          onClick={() => {
+          onClick={(event) => {
             console.log('event', event);
             console.log('record.id: ', record.id);
             setSelectedMessageId(record.id);
@@ -307,7 +294,7 @@ const ResellerChildrenTable = (props) => {
         ant_message.error('comment failed.');
       })
       .finally(() => {
-        formData.forEach(function (val, key, fD) {
+        formData.forEach(function (val, key) {
           formData.delete(key);
         });
         setSubjectValue('');
@@ -457,6 +444,7 @@ const ResellerChildrenTable = (props) => {
                     ? null
                     : table_styles.no_csprole;
                 }
+		return null;
               }}
             />
           }
@@ -478,18 +466,12 @@ export default connect(
     settings,
     kz_account,
     kz_login,
-    brt_children,
-    brt_account,
-    authority,
     child_account,
     brt_child_account,
   }) => ({
     settings,
     kz_account,
     kz_login,
-    brt_children,
-    brt_account,
-    authority,
     child_account,
     brt_child_account,
   }),
