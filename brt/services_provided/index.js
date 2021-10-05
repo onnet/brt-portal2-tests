@@ -366,7 +366,7 @@ const ServicesProvided = (props) => {
         title: (
           <Fragment>
             <>{formatMessage({ id: 'core.Reason', defaultMessage: 'Reason' })}</>
-            {record.held.toString() == 'true' || record.doc_status == 'Подписан' ? (
+            {record.held.toString() === 'true' || record.doc_status === 'Подписан' ? (
               <Button
                 danger
                 type="link"
@@ -491,10 +491,10 @@ const ServicesProvided = (props) => {
         key: 'delete_col',
         align: 'center',
         render: (text, recordx) => {
-          if (record.held.toString() == 'true' || record.doc_status == 'Подписан') {
+          if (record.held.toString() === 'true' || record.doc_status === 'Подписан') {
             console.log(' 1 ');
             return <CheckOutlined style={{ color: settings.primaryColor }} />;
-          } if (recordx.bin_path == recordx.nomenclature_key) {
+          } if (recordx.bin_path === recordx.nomenclature_key) {
             console.log(' 2 ');
             return (
               <Popconfirm
@@ -562,7 +562,7 @@ const ServicesProvided = (props) => {
         console.log('zbrtsDailyFeeDoc res: ', res);
         console.log('zbrtsDailyFeeDoc res.ok: ', res.ok);
         console.log('zbrtsDailyFeeDoc res.status: ', res.status);
-        if (res.status == 'success') {
+        if (res.status === 'success') {
           setTimeout(SetSalesState(), 3000);
         } else {
           message.error('Something went wrong!');

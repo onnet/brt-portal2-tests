@@ -1,34 +1,21 @@
-import React, { useState, useEffect, Fragment } from 'react';
+import React from 'react';
 import ReactJson from 'react-json-view';
-import * as _ from 'lodash';
 import { useMediaQuery } from 'react-responsive';
-import numeral from 'numeral';
-import { useIntl, connect } from 'umi';
-import { Drawer, Collapse, Card, Table } from 'antd';
-import { SyncOutlined } from '@ant-design/icons';
-import { zbrts } from '@/pages/brt-portal/services/zbrt';
+import { connect } from 'umi';
+import { Drawer, Card } from 'antd';
 import { reactJsonProps } from 'onnet-portal/core/utils/props';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from 'onnet-portal/core/style.less';
-import { branchEndObjects } from '@/pages/onnet-portal/core/utils/subroutine';
-import ServicesPackCollapse from './ServicesPackCollapse';
-import StorageServicesCollapse from './StorageServicesCollapse';
-
-const { Panel } = Collapse;
 
 const InfoDrawer = (props) => {
   const {
     settings,
-    kz_account,
-    child_account,
-    brt_child_account,
     selectedLedgerInfo,
     onInfoDrawerClose,
     isInfoDrawerVisible,
   } = props;
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
-  const { formatMessage } = useIntl();
 
   return (
     <Drawer
@@ -51,9 +38,6 @@ const InfoDrawer = (props) => {
   );
 };
 
-export default connect(({ settings, kz_account, child_account, brt_child_account }) => ({
+export default connect(({ settings }) => ({
   settings,
-  kz_account,
-  child_account,
-  brt_child_account,
 }))(InfoDrawer);
