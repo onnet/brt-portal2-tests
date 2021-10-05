@@ -44,10 +44,6 @@ const DSSyncTOS = (props) => {
       .catch(() => console.log('Oops errors!'));
   }
 
-  //    <PortalStakeholders syncInfo={syncInfo} />
-  //    <PortalContracts syncInfo={syncInfo} />
-  //    <TOS_Contracts syncInfo={syncInfo} />
-
   return syncInfo ? (
     <Fragment>
       <TOS_Stakeholders syncInfo={syncInfo} />

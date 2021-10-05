@@ -1,20 +1,15 @@
-import React, { useState, useEffect, Fragment } from 'react';
+import React, { useState, Fragment } from 'react';
 import { useIntl, connect } from 'umi';
 import { Card, Switch, Table } from 'antd';
 import { useMediaQuery } from 'react-responsive';
 import Moment from 'react-moment';
-import * as _ from 'lodash';
 import { CheckOutlined, CloseOutlined } from '@ant-design/icons';
 
 import { cardProps } from 'onnet-portal/core/utils/props';
-import { branchEndObjects } from '@/pages/onnet-portal/core/utils/subroutine';
 import styles from 'onnet-portal/core/style.less';
-import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
-import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
 import { gregorianToDate } from 'onnet-portal/core/utils/subroutine';
 
 const TOS_Stakeholders = (props) => {
-  const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
   const [dataSource, setDataSource] = useState([]);
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
   const [notUsedOnly, setNotUsedOnly] = useState(false);
@@ -194,7 +189,7 @@ const TOS_Stakeholders = (props) => {
           ),
       },
       {
-        title: formatMessage({ id: 'core.Portal', defaultMessage: 'Portal' }),
+        title: formatMessage({ id: 'core.TOS', defaultMessage: 'TOS' }),
         key: 'portal',
         align: 'center',
         render: (text, rec) =>
@@ -245,7 +240,6 @@ const TOS_Stakeholders = (props) => {
               key="tos_uniq_in_mdm"
               dataSource={syncInfo.mdm_tos?.stakeholder?.uniq_in_mdm}
               columns={uniq_in_mdm_columns}
-              pagination={isPaginated}
               loading={dataSourceLoading}
               size="small"
               rowKey={(record) => record.MDM_Key}
@@ -257,7 +251,6 @@ const TOS_Stakeholders = (props) => {
               style={{ marginTop: '1.3rem' }}
               dataSource={syncInfo.mdm_tos?.stakeholder?.uniq_in_tos}
               columns={uniq_in_tos_columns}
-              pagination={isPaginated}
               loading={dataSourceLoading}
               size="small"
               rowKey={(record) => record.stakeholder_syncid}
@@ -269,7 +262,6 @@ const TOS_Stakeholders = (props) => {
                 dataSource={syncInfo.mdm_tos?.uniq_contracts}
                 columns={uniq_contracts_stakeholders}
                 expandable={{ expandedRowRender }}
-                pagination={isPaginated}
                 loading={dataSourceLoading}
                 size="small"
                 rowKey={(record) => record.mdm_stakeholder.MDM_Key}
