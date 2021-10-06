@@ -276,7 +276,7 @@ const MessageDrawer = (props) => {
     >
       <Fragment>
         <Collapse accordion defaultActiveKey={['0']}>
-          {comments_ts.map((cmt_ts, idx) => (
+          {comments_ts.map((cmt_ts) => (
             <Panel
               header=<Fragment>
                 <Moment format="YYYY-MM-DD HH:mm:ss">{gregorianToDate(cmt_ts)}</Moment>{' '}
@@ -300,7 +300,7 @@ const MessageDrawer = (props) => {
                   </b>
                 ) : null}
               </Fragment>
-              key={idx}
+              key={`msg_drawer_panel_key_${cmt_ts}`}
             >
               <Card hoverable className={styles.card} {...cardProps} key="cntoperations">
                 <Card.Meta
