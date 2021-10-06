@@ -33,8 +33,6 @@ const BRTPaymentsRefunds = (props) => {
   );
 };
 
-export default connect(
-  ({ brt_child_account }) => ({
-    brt_child_account,
-  }),
-)(BRTPaymentsRefunds);
+export default connect(({ brt_child_account }) => ({
+  brt_child_account,
+}))(BRTPaymentsRefunds);

@@ -19,7 +19,7 @@ const BRTUserModel = {
       { type: 'takeLatest' },
     ],
 
-//    *refresh({ timeout }, { call, put, takeLatest }) {
+    //    *refresh({ timeout }, { call, put, takeLatest }) {
     *refresh(_, { call, put }) {
       const redux_state = getDvaApp()._store.getState();
       if (!redux_state?.kz_account?.data?.id) return;

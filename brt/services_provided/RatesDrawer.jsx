@@ -5,13 +5,7 @@ import { Drawer } from 'antd';
 import RatesDrawerAccordion from './RatesDrawerAccordion';
 
 const RatesDrawer = (props) => {
-
-  const {
-    settings,
-    onRatesDrawerClose,
-    onServiceSelect,
-    isRatesDrawerVisible,
-  } = props;
+  const { settings, onRatesDrawerClose, onServiceSelect, isRatesDrawerVisible } = props;
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
   const { formatMessage } = useIntl();

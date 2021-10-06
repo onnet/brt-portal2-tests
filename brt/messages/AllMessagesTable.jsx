@@ -4,10 +4,7 @@ import * as _ from 'lodash';
 import ReactQuill, { Quill } from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
 import { useIntl, connect, history } from 'umi';
-import {
-  UploadOutlined,
-  PlusCircleOutlined,
-} from '@ant-design/icons';
+import { UploadOutlined, PlusCircleOutlined } from '@ant-design/icons';
 import {
   Card,
   Button,
@@ -30,14 +27,7 @@ import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
 import MessageDrawer from '../components/MessageDrawer';
 
 const ResellerChildrenTable = (props) => {
-  const {
-    dispatch,
-    settings,
-    kz_account,
-    kz_login,
-    child_account,
-    brt_child_account,
-  } = props;
+  const { dispatch, settings, kz_account, kz_login, child_account, brt_child_account } = props;
   const { formatMessage } = useIntl();
 
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
@@ -47,7 +37,7 @@ const ResellerChildrenTable = (props) => {
   const [isMessageDrawerVisible, setIsMessageDrawerVisible] = useState(false);
   const [selectedMessageId, setSelectedMessageId] = useState(false);
   const [selectedAccountId, setSelectedAccountId] = useState(false);
-  const [editorSubmitting, ] = useState(false);
+  const [editorSubmitting] = useState(false);
   const [textAreaValue, setTextAreaValue] = useState('');
   const [subjectValue, setSubjectValue] = useState('');
   const [addMessageHidden, setAddMessageHidden] = useState(true);
@@ -160,9 +150,11 @@ const ResellerChildrenTable = (props) => {
       sorter: (a, b) => {
         if (a.modified && b.modified) {
           return a.modified - b.modified;
-        } if (a.modified) {
+        }
+        if (a.modified) {
           return 1;
-        } if (b.modified) {
+        }
+        if (b.modified) {
           return -1;
         }
         return 0;
@@ -170,9 +162,8 @@ const ResellerChildrenTable = (props) => {
       render: (text, record) => {
         if (record.modified) {
           return <Moment format="DD-MM-YYYY HH:mm">{gregorianToDate(record.modified)}</Moment>;
-        } 
-          return null;
-        
+        }
+        return null;
       },
     },
   ];
@@ -233,9 +224,8 @@ const ResellerChildrenTable = (props) => {
       render: (text, record) => {
         if (record.modified) {
           return <Moment fromNow>{gregorianToDate(record.modified)}</Moment>;
-        } 
-          return null;
-        
+        }
+        return null;
       },
     },
   ];
@@ -444,7 +434,7 @@ const ResellerChildrenTable = (props) => {
                     ? null
                     : table_styles.no_csprole;
                 }
-		return null;
+                return null;
               }}
             />
           }
@@ -461,18 +451,10 @@ const ResellerChildrenTable = (props) => {
   );
 };
 
-export default connect(
-  ({
-    settings,
-    kz_account,
-    kz_login,
-    child_account,
-    brt_child_account,
-  }) => ({
-    settings,
-    kz_account,
-    kz_login,
-    child_account,
-    brt_child_account,
-  }),
-)(ResellerChildrenTable);
+export default connect(({ settings, kz_account, kz_login, child_account, brt_child_account }) => ({
+  settings,
+  kz_account,
+  kz_login,
+  child_account,
+  brt_child_account,
+}))(ResellerChildrenTable);

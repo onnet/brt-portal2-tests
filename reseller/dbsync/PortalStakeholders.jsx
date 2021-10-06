@@ -10,8 +10,8 @@ import { id_to_uuid } from '@/pages/brt-portal/brt/utils/subroutines.jsx';
 import { CheckOutlined, CloseOutlined } from '@ant-design/icons';
 
 const PortalStakeholders = (props) => {
-  const [isPaginated, ] = useState({ position: 'bottom' });
-  const [dataSourceLoading, ] = useState(false);
+  const [isPaginated] = useState({ position: 'bottom' });
+  const [dataSourceLoading] = useState(false);
 
   const { settings, syncInfo } = props;
   const { formatMessage } = useIntl();

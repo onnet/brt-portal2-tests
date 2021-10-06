@@ -9,7 +9,6 @@ import styles from 'onnet-portal/core/style.less';
 import { gregorianToDate } from 'onnet-portal/core/utils/subroutine';
 
 const TOS_Stakeholders = (props) => {
-
   const { syncInfo, settings } = props;
   const { formatMessage } = useIntl();
 

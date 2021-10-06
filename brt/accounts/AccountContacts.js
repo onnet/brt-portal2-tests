@@ -55,20 +55,24 @@ const AccountContacts = (props) => {
     {
       title: formatMessage({ id: 'core.Phone', defaultMessage: 'Phone' }),
       key: 'phone',
-      render: (text, record, index) =>
-        //       record.contact.phone.concat(record.contact.work_phone).map((phone) => {
-        [...new Set([...record.contact.phone, ...record.contact.work_phone])].map((phone) => {
+      render: (text, record, index) => {
+        const uniqPhones = new Set();
+        [...record.contact.phone, ...record.contact.work_phone].forEach((phone) =>
+          uniqPhones.add(phone.replace(/[^A-Za-z0-9]/g, '')),
+        );
+        return [...uniqPhones].map((phone) => {
           const phoneNumber = findPhoneNumbersInText(phone, 'RU');
           return phone ? (
             <Tag
-              key={`phone${index}tagkey${phone.replace(/[^A-Za-z0-9]/g, '')}`}
+              key={`phone${index}tagDDkey${phone.replace(/[^A-Za-z0-9]/g, '')}`}
               color1={settings.primaryColor}
               style={{ marginRight: '0.5em' }}
             >
               {phoneNumber.length > 0 ? phoneNumber[0].number.format('NATIONAL') : phone}
             </Tag>
           ) : null;
-        }),
+        });
+      },
       align: 'center',
     },
     {
@@ -79,7 +83,7 @@ const AccountContacts = (props) => {
         [...new Set(record.contact.email)].map((email) =>
           email ? (
             <Tag
-              key={`email${index}tagkey${email.replace(/[^A-Za-z0-9]/g, '')}`}
+              key={`email${index}tagSkey${email.replace(/[^A-Za-z0-9]/g, '')}`}
               color1={settings.primaryColor}
               style={{ marginRight: '0.5em' }}
             >

@@ -8,7 +8,6 @@ import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from 'onnet-portal/core/style.less';
 
 const BRTChildContractDetailsDrawer = (props) => {
-
   const {
     settings,
     selectedContract,

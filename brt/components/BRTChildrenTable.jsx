@@ -69,9 +69,11 @@ const ResellerChildrenTable = (props) => {
       sorter: (a, b) => {
         if (a.tags && b.tags) {
           return a.tags.length - b.tags.length;
-        } if (a.tags) {
+        }
+        if (a.tags) {
           return 1;
-        } if (b.tags) {
+        }
+        if (b.tags) {
           return -1;
         }
         return 0;
@@ -141,9 +143,11 @@ const ResellerChildrenTable = (props) => {
       sorter: (a, b) => {
         if (a.contract_ts && b.contract_ts) {
           return a.contract_ts - b.contract_ts;
-        } if (a.contract_ts) {
+        }
+        if (a.contract_ts) {
           return 1;
-        } if (b.contract_ts) {
+        }
+        if (b.contract_ts) {
           return -1;
         }
         return 0;
@@ -151,9 +155,8 @@ const ResellerChildrenTable = (props) => {
       render: (text, record) => {
         if (record.contract_ts) {
           return <Moment format="DD-MM-YYYY">{gregorianToDate(record.contract_ts)}</Moment>;
-        } 
-          return null;
-        
+        }
+        return null;
       },
       filters: [
         {
@@ -166,8 +169,8 @@ const ResellerChildrenTable = (props) => {
         },
       ],
       onFilter: (value, record) => {
-        const yearBegin = dateToGregorian(new Date(`${value  }-01-01`));
-        const yearEnd = dateToGregorian(new Date(`${value  }-12-31`));
+        const yearBegin = dateToGregorian(new Date(`${value}-01-01`));
+        const yearEnd = dateToGregorian(new Date(`${value}-12-31`));
         const result = record.contract_ts > yearBegin && record.contract_ts < yearEnd;
         return result;
       },
@@ -181,9 +184,11 @@ const ResellerChildrenTable = (props) => {
       sorter: (a, b) => {
         if (a.latest_fees_ts && b.latest_fees_ts) {
           return a.latest_fees_ts - b.latest_fees_ts;
-        } if (a.latest_fees_ts) {
+        }
+        if (a.latest_fees_ts) {
           return 1;
-        } if (b.latest_fees_ts) {
+        }
+        if (b.latest_fees_ts) {
           return -1;
         }
         return 0;
@@ -318,7 +323,11 @@ const ResellerChildrenTable = (props) => {
               loading={dataSourceLoading}
               size="small"
               style={{ backgroundColor: 'white' }}
-              rowClassName={(record) => record.roles && !record.roles?.includes('consumer_services_provided') ? table_styles.no_csprole : null}
+              rowClassName={(record) =>
+                record.roles && !record.roles?.includes('consumer_services_provided')
+                  ? table_styles.no_csprole
+                  : null
+              }
             />
           }
         />

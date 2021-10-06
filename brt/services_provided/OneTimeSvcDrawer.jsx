@@ -5,16 +5,7 @@ import { useMediaQuery } from 'react-responsive';
 import { useIntl, connect } from 'umi';
 import moment from 'moment';
 import numeral from 'numeral';
-import {
-  Drawer,
-  Card,
-  Table,
-  Button,
-  Form,
-  InputNumber,
-  Switch,
-  Popconfirm,
-} from 'antd';
+import { Drawer, Card, Table, Button, Form, InputNumber, Switch, Popconfirm } from 'antd';
 import { PlusCircleOutlined, DeleteOutlined } from '@ant-design/icons';
 import { gregorianToDate, dateToGregorian } from 'onnet-portal/core/utils/subroutine';
 import { ledgers_by_source, ledgersDebit, zbrtLedgers } from '@/pages/brt-portal/services/zbrt';
@@ -28,12 +19,12 @@ const OneTimeSvcDrawer = (props) => {
   const [isRatesDrawerVisible, setIsRatesDrawerVisible] = useState(false);
   const [selectedService, setSelectedService] = useState(false);
   const [ledgersBag, setLedgersBag] = useState([]);
-  const [createdFrom, ] = useState(moment().subtract(7, 'days').startOf('day'));
-  const [createdTo, ] = useState(moment().endOf('day'));
+  const [createdFrom] = useState(moment().subtract(7, 'days').startOf('day'));
+  const [createdTo] = useState(moment().endOf('day'));
 
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
   const [dataSource, setDataSource] = useState([]);
-  const [dataSourceLoading, ] = useState(false);
+  const [dataSourceLoading] = useState(false);
 
   const {
     settings,
@@ -91,33 +82,33 @@ const OneTimeSvcDrawer = (props) => {
 
   const handleSubmit = (values) => {
     console.log('Submit values: ', values);
-      ledgersDebit({
-        method: 'PUT',
-        account_id: child_account.data?.id,
-        data: {
-          amount: selectedService.rate * values.quantity,
-          description: selectedService.nomenclature_key,
-          metadata: {
-            rate_jobj: selectedService,
-            rate_path: selectedService.nomenclature_key,
-          },
-          source: {
-            service: 'manual_addons',
-            id: selectedService.nomenclature_key,
-          },
-          usage: {
-            type: 'manual_addon',
-            quantity: values.quantity,
-            unit: 'unit',
-          },
-          period: {
-            start: dateToGregorian(new Date()),
-          },
+    ledgersDebit({
+      method: 'PUT',
+      account_id: child_account.data?.id,
+      data: {
+        amount: selectedService.rate * values.quantity,
+        description: selectedService.nomenclature_key,
+        metadata: {
+          rate_jobj: selectedService,
+          rate_path: selectedService.nomenclature_key,
         },
-      }).then((res) => {
-        console.log('ledgersDebit res: ', res);
-        setLedgersState();
-      });
+        source: {
+          service: 'manual_addons',
+          id: selectedService.nomenclature_key,
+        },
+        usage: {
+          type: 'manual_addon',
+          quantity: values.quantity,
+          unit: 'unit',
+        },
+        period: {
+          start: dateToGregorian(new Date()),
+        },
+      },
+    }).then((res) => {
+      console.log('ledgersDebit res: ', res);
+      setLedgersState();
+    });
     form.resetFields();
     setSelectedService(false);
   };

@@ -8,11 +8,7 @@ import Authorized from '../utils/Authorized';
 import BRTChildFlush from '../brt/components/BRTChildFlush';
 import BRTChildSearch from '../brt/components/BRTChildSearch';
 import BRTMaskDropDown from '../brt/components/BRTMaskDropDown';
-import {
-  LinkOutlined,
-  LogoutOutlined,
-  UserOutlined,
-} from '@ant-design/icons';
+import { LinkOutlined, LogoutOutlined, UserOutlined } from '@ant-design/icons';
 import EditUserDrawer from '@/pages/onnet-portal/core/components/UsersList/EditUserDrawer';
 import RsDemaskBtn from '../brt/components/RsDemaskBtn.jsx';
 import styles from '@/pages/onnet-portal/core/style.less';
@@ -28,16 +24,8 @@ import logo_collapsed from '../assets/logo_collapsed.png';
 const footerRender = () => <span />;
 
 const BasicLayout: React.FC = (props) => {
-  const {
-    dispatch,
-    children,
-    collapsed,
-    settings,
-    kz_login,
-    kz_account,
-    kz_user,
-    authority,
-  } = props;
+  const { dispatch, children, collapsed, settings, kz_login, kz_account, kz_user, authority } =
+    props;
   const { formatMessage } = useIntl();
   const [isEditUserDrawerVisible, setIsEditUserDrawerVisible] = useState(false);
 
@@ -150,10 +138,7 @@ const BasicLayout: React.FC = (props) => {
   const link_profile =
     !isPhone && !isPhoneH
       ? [
-          <span
-            key="profile_drawer_span_link"
-            onClick={() => setIsEditUserDrawerVisible(true)}
-          >
+          <span key="profile_drawer_span_link" onClick={() => setIsEditUserDrawerVisible(true)}>
             <UserOutlined />
             {!global.collapsed ? (
               <span style={{ marginLeft: '10px' }}>
@@ -167,7 +152,7 @@ const BasicLayout: React.FC = (props) => {
 
   const link_logout = [
     <Popconfirm
-            key="link_logout"
+      key="link_logout"
       title={`${formatMessage({
         id: 'menu.account.logout',
         defaultMessage: 'Logout',
@@ -289,13 +274,11 @@ const BasicLayout: React.FC = (props) => {
   );
 };
 
-export default connect(
-  ({ global, settings, kz_login, kz_account, kz_user, authority }) => ({
-    collapsed: global.collapsed,
-    settings,
-    kz_login,
-    kz_account,
-    kz_user,
-    authority,
-  }),
-)(BasicLayout);
+export default connect(({ global, settings, kz_login, kz_account, kz_user, authority }) => ({
+  collapsed: global.collapsed,
+  settings,
+  kz_login,
+  kz_account,
+  kz_user,
+  authority,
+}))(BasicLayout);

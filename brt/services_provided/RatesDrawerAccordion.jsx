@@ -20,13 +20,7 @@ const RatesDrawerAccordion = (props) => {
   const [waggonTerminalParkingServices, setWaggonTerminalParkingServices] = useState([]);
   const [contrailersServices, setContrailersServices] = useState([]);
 
-  const {
-    kz_account,
-    child_account,
-    brt_child_account,
-    onServiceSelect,
-    rowCN,
-  } = props;
+  const { kz_account, child_account, brt_child_account, onServiceSelect, rowCN } = props;
 
   const { formatMessage } = useIntl();
 

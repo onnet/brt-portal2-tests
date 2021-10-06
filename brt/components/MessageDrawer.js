@@ -36,7 +36,7 @@ const MessageDrawer = (props) => {
   const [, setUploading] = useState(false);
   const [fileList, setFileList] = useState([]);
   const [commentId, setCommentId] = useState(false);
-  const [editorSubmitting, ] = useState(false);
+  const [editorSubmitting] = useState(false);
   const [editorValue, setEditorValue] = useState('');
   const [addCommentHidden, setAddCommentHidden] = useState(true);
 
@@ -152,9 +152,8 @@ const MessageDrawer = (props) => {
       const att_jobjs2 = [...att_jobjs, { key: 'value' }];
       console.log('att_jobjs2: ', att_jobjs2);
       return att_jobjs2;
-    } 
-      return att_jobjs;
-    
+    }
+    return att_jobjs;
   }
 
   const handleEditorChange = (value) => {

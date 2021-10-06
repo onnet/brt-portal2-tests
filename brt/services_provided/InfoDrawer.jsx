@@ -8,12 +8,7 @@ import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from 'onnet-portal/core/style.less';
 
 const InfoDrawer = (props) => {
-  const {
-    settings,
-    selectedLedgerInfo,
-    onInfoDrawerClose,
-    isInfoDrawerVisible,
-  } = props;
+  const { settings, selectedLedgerInfo, onInfoDrawerClose, isInfoDrawerVisible } = props;
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
 

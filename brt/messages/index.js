@@ -30,11 +30,9 @@ const BRTPortal = (props) => {
   );
 };
 
-export default connect(
-  ({ kz_login, kz_children, brt_children, brt_child_account }) => ({
-    kz_login,
-    kz_children,
-    brt_children,
-    brt_child_account,
-  }),
-)(BRTPortal);
+export default connect(({ kz_login, kz_children, brt_children, brt_child_account }) => ({
+  kz_login,
+  kz_children,
+  brt_children,
+  brt_child_account,
+}))(BRTPortal);
