@@ -117,15 +117,6 @@ const PortalStakeholders = (props) => {
     </p>
   );
 
-  const uniq_contacts_portal_stakeholders_header = (
-    <p style={{ color: 'green' }}>
-      {formatMessage({
-        id: 'core.PortalContactsDesyncronyzation',
-        defaultMessage: 'Portal contacts desyncronization',
-      })}
-    </p>
-  );
-
   const uniq_contracts_stakeholders = [
     {
       title: formatMessage({ id: 'reseller_portal.Counterparty', defaultMessage: 'Counterparty' }),
@@ -212,120 +203,6 @@ const PortalStakeholders = (props) => {
       <Table
         columns={cols}
         dataSource={exp_data}
-        pagination={false}
-        footer={() => <p />}
-        bordered
-        style={{ margin: '2em' }}
-        rowKey={(rec) => (rec.MDM_Key ? `exp_${rec.MDM_Key}` : `exp_${rec.id}`)}
-      />
-    );
-  };
-
-  const expandedRowRender2 = (exp_record2) => {
-    const exp_data2 = [...exp_record2.uniq_in_mdm, ...exp_record2.uniq_in_portal];
-    const cols2 = [
-      {
-        title: formatMessage({ id: 'core.Number', defaultMessage: 'Number' }),
-        dataIndex: 'number',
-        key: 'number',
-        render: (text, rec2) => (rec2.number ? rec2.number : rec2.name),
-      },
-      {
-        title: formatMessage({ id: 'core.MDMkey', defaultMessage: 'MDM key' }),
-        dataIndex: 'MDM_Key',
-        key: 'MDM_Key',
-        align: 'center',
-        render: (text, rec2) => (rec2.MDM_Key ? rec2.MDM_Key : id_to_uuid(rec2.id)),
-      },
-      {
-        title: formatMessage({ id: 'core.MDM', defaultMessage: 'MDM' }),
-        key: 'mdm',
-        align: 'center',
-        render: (text, rec2) =>
-          rec2.MDM_Key ? (
-            <CheckOutlined style={{ color: settings.primaryColor }} />
-          ) : (
-            <CloseOutlined style={{ color: settings.primaryColor }} />
-          ),
-      },
-      {
-        title: formatMessage({ id: 'core.Portal', defaultMessage: 'Portal' }),
-        key: 'portal',
-        align: 'center',
-        render: (text, rec2) =>
-          rec2.id ? (
-            <CheckOutlined style={{ color: settings.primaryColor }} />
-          ) : (
-            <CloseOutlined style={{ color: settings.primaryColor }} />
-          ),
-      },
-    ];
-    return (
-      <Table
-        columns={cols2}
-        dataSource={exp_data2}
-        pagination={false}
-        footer={() => <p />}
-        bordered
-        style={{ margin: '2em' }}
-        rowKey={(rec2) => (rec2.MDM_Key ? `exp2_${rec2.MDM_Key}` : `exp2_${rec2.id}`)}
-      />
-    );
-  };
-
-  const expandedContactRowRender = (exp_contact_record) => {
-    console.log('expandedContactRowRender exp_contact_record: ', exp_contact_record);
-    const exp_contact_data = [
-      ...exp_contact_record.uniq_in_mdm,
-      ...exp_contact_record.uniq_in_portal,
-    ];
-    const contact_cols = [
-      {
-        title: formatMessage({ id: 'core.Full_name', defaultMessage: 'Full_name' }),
-        dataIndex: 'name',
-        key: 'name',
-        render: (text, rec) => rec.name,
-      },
-      {
-        title: formatMessage({ id: 'core.Email', defaultMessage: 'Email' }),
-        dataIndex: 'email',
-        key: 'email',
-        render: (text, rec) => rec.email,
-      },
-      {
-        title: formatMessage({ id: 'core.MDMkey', defaultMessage: 'MDM key' }),
-        dataIndex: 'MDM_Key',
-        key: 'MDM_Key',
-        align: 'center',
-        render: (text, rec) => (rec.MDM_Key ? rec.MDM_Key : id_to_uuid(rec.id)),
-      },
-      {
-        title: formatMessage({ id: 'core.MDM', defaultMessage: 'MDM' }),
-        key: 'mdm',
-        align: 'center',
-        render: (text, rec) =>
-          rec.MDM_Key ? (
-            <CheckOutlined style={{ color: settings.primaryColor }} />
-          ) : (
-            <CloseOutlined style={{ color: settings.primaryColor }} />
-          ),
-      },
-      {
-        title: formatMessage({ id: 'core.Portal', defaultMessage: 'Portal' }),
-        key: 'portal',
-        align: 'center',
-        render: (text, rec) =>
-          rec.id ? (
-            <CheckOutlined style={{ color: settings.primaryColor }} />
-          ) : (
-            <CloseOutlined style={{ color: settings.primaryColor }} />
-          ),
-      },
-    ];
-    return (
-      <Table
-        columns={contact_cols}
-        dataSource={exp_contact_data}
         pagination={false}
         footer={() => <p />}
         bordered
