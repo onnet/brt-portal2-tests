@@ -468,6 +468,7 @@ export default {
   'core.PortalStakeholders': 'Portal stakeholders',
   'core.TOS_Stakeholders': 'TOS stakeholders',
   'core.PortalContractsDesyncronyzation': 'Portal contracts desyncronyzation',
+  'core.PortalContactsDesyncronyzation': 'Portal contacts desyncronyzation',
   'core.TOS_ContractsDesyncronyzation': 'TOS contracts desyncronyzation',
   'core.MDM': 'MDM',
   'core.TOS': 'TOS',

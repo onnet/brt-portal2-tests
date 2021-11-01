@@ -398,6 +398,7 @@ export default {
   'core.PortalStakeholders': 'Контрагенты в портале',
   'core.TOS_Stakeholders': 'Контрагенты в ТОС',
   'core.PortalContractsDesyncronyzation': 'Рассинхронизация договоров в портале',
+  'core.PortalContactsDesyncronyzation': 'Рассинхронизация контактных лиц в портале',
   'core.TOS_ContractsDesyncronyzation': 'Рассинхронизация договоров в ТОС',
   'core.date': 'Дата',
   'core.MDM': 'МДМ',
