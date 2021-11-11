@@ -403,6 +403,8 @@ export default {
   'core.date': 'Дата',
   'core.MDM': 'МДМ',
   'core.TOS': 'ТОС',
+  'core.Warning': 'Внимание',
+  'core.BroadcastMessage': 'Это сообщение будет отправлено ВСЕМ КЛИЕНТАМ',
   'core.Roles': 'Роли',
   'core.Tags': 'Тэги',
   'brt.Tax_number': 'Налоговый номер',

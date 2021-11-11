@@ -474,6 +474,8 @@ export default {
   'core.TOS': 'TOS',
   'core.Roles': 'Roles',
   'core.Tags': 'Tags',
+  'core.Warning': 'Warning',
+  'core.BroadcastMessage': 'This message will be sent to ALL ACCOUNTS',
   'brt.Tax_number': 'Tax number',
   'brt.Registration_number': 'Registration number',
   'menu.TOS': 'TOS',

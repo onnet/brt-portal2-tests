@@ -15,6 +15,7 @@ import {
   Input,
   message as ant_message,
   Upload,
+  Alert,
 } from 'antd';
 import { useMediaQuery } from 'react-responsive';
 import { gregorianToDate } from 'onnet-portal/core/utils/subroutine';
@@ -27,7 +28,8 @@ import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
 import MessageDrawer from '../components/MessageDrawer';
 
 const ResellerChildrenTable = (props) => {
-  const { dispatch, settings, kz_account, kz_login, child_account, brt_child_account } = props;
+  const { dispatch, settings, kz_account, kz_login, child_account, brt_child_account, brt_user } =
+    props;
   const { formatMessage } = useIntl();
 
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
@@ -325,7 +327,10 @@ const ResellerChildrenTable = (props) => {
                 </span>
               ) : null}
 
-              {(child_account.data?.id || !kz_login?.data?.is_reseller) && addMessageHidden ? (
+              {(child_account.data?.id ||
+                !kz_login?.data?.is_reseller ||
+                brt_user?.roles?.includes('broadcast_messaging')) &&
+              addMessageHidden ? (
                 <Tooltip
                   placement="bottom"
                   title={formatMessage({
@@ -371,6 +376,24 @@ const ResellerChildrenTable = (props) => {
                 />
               </p>
               <Form hidden={addMessageHidden} layout="vertical" style={{ margin: '1em' }}>
+                {!child_account.data?.id ? (
+                  <Alert
+                    message={
+                      formatMessage({
+                        id: 'core.Warning',
+                        defaultMessage: 'Warning',
+                      }) + '!'
+                    }
+                    description={
+                      formatMessage({
+                        id: 'core.BroadcastMessage',
+                        defaultMessage: 'This message will be sent to ALL ACCOUNTS',
+                      }) + '!!!'
+                    }
+                    type="warning"
+                    style={{ display: 'block', marginBottom: '1em', textAlign: 'center' }}
+                  />
+                ) : null}
                 <Form.Item
                   label={formatMessage({
                     id: 'core.Subject',
@@ -451,10 +474,13 @@ const ResellerChildrenTable = (props) => {
   );
 };
 
-export default connect(({ settings, kz_account, kz_login, child_account, brt_child_account }) => ({
-  settings,
-  kz_account,
-  kz_login,
-  child_account,
-  brt_child_account,
-}))(ResellerChildrenTable);
+export default connect(
+  ({ settings, kz_account, kz_login, child_account, brt_child_account, brt_user }) => ({
+    settings,
+    kz_account,
+    kz_login,
+    child_account,
+    brt_child_account,
+    brt_user,
+  }),
+)(ResellerChildrenTable);
