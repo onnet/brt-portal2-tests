@@ -16,6 +16,7 @@ import {
   message as ant_message,
   Upload,
   Alert,
+  Checkbox,
 } from 'antd';
 import { useMediaQuery } from 'react-responsive';
 import { gregorianToDate } from 'onnet-portal/core/utils/subroutine';
@@ -31,6 +32,7 @@ const ResellerChildrenTable = (props) => {
   const { dispatch, settings, kz_account, kz_login, child_account, brt_child_account, brt_user } =
     props;
   const { formatMessage } = useIntl();
+  const [form] = Form.useForm();
 
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
   const [dataSource, setDataSource] = useState([]);
@@ -44,6 +46,7 @@ const ResellerChildrenTable = (props) => {
   const [subjectValue, setSubjectValue] = useState('');
   const [addMessageHidden, setAddMessageHidden] = useState(true);
   const [uplFile, setUplFile] = useState(false);
+  const [checkBroadcast, setCheckBroadcast] = useState(false);
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
 
@@ -250,6 +253,14 @@ const ResellerChildrenTable = (props) => {
 
   const handleEditorSubmit = (e) => {
     console.log('handleEditorSubmit: ', e);
+    console.log(
+      'handleEditorSubmit broadcast_message_approve.checked: ',
+      broadcast_message_approve.checked,
+    );
+    console.log(
+      'handleEditorSubmit broadcast_message_approve.value: ',
+      broadcast_message_approve.value,
+    );
     console.log('handleEditorSubmit subjectValue: ', subjectValue);
     console.log('handleEditorSubmit textAreaValue: ', textAreaValue);
     console.log('handleEditorSubmit uplFile: ', uplFile);
@@ -263,6 +274,7 @@ const ResellerChildrenTable = (props) => {
           //     comment_txt: textAreaValue.replace(/<p><br><\/p>/g, ''),
           comment_txt: textAreaValue,
           subj_txt: subjectValue,
+          broadcast_message_approve: broadcast_message_approve.checked,
         },
       }),
     );
@@ -292,6 +304,7 @@ const ResellerChildrenTable = (props) => {
         setSubjectValue('');
         setTextAreaValue('');
         setUplFile(false);
+        setCheckBroadcast(false);
       });
   };
 
@@ -299,6 +312,7 @@ const ResellerChildrenTable = (props) => {
     setTextAreaValue('');
     setSubjectValue('');
     setUplFile(false);
+    setCheckBroadcast(false);
     setAddMessageHidden(true);
   };
 
@@ -310,6 +324,10 @@ const ResellerChildrenTable = (props) => {
       return false;
     },
     fileList: uplFile ? [uplFile] : [],
+  };
+
+  const onBroadcastCheckboxChange = (e) => {
+    setCheckBroadcast(e.target.checked);
   };
 
   return (
@@ -375,8 +393,15 @@ const ResellerChildrenTable = (props) => {
                   size="small"
                 />
               </p>
-              <Form hidden={addMessageHidden} layout="vertical" style={{ margin: '1em' }}>
-                {!child_account.data?.id ? (
+              <Form
+                form={form}
+                hidden={addMessageHidden}
+                layout="vertical"
+                style={{ margin: '1em' }}
+              >
+                {!child_account.data?.id &&
+                kz_login?.data?.is_reseller &&
+                brt_user?.roles?.includes('broadcast_messaging') ? (
                   <Alert
                     message={
                       formatMessage({
@@ -393,6 +418,18 @@ const ResellerChildrenTable = (props) => {
                     type="warning"
                     style={{ display: 'block', marginBottom: '1em', textAlign: 'center' }}
                   />
+                ) : null}
+                {!child_account.data?.id &&
+                kz_login?.data?.is_reseller &&
+                brt_user?.roles?.includes('broadcast_messaging') ? (
+                  <Form.Item name="broadcast_message_approve">
+                    <Checkbox checked={checkBroadcast} onChange={onBroadcastCheckboxChange}>
+                      {formatMessage({
+                        id: 'core.ApproveBroadcastMessage',
+                        defaultMessage: 'Approve broadcast message',
+                      })}
+                    </Checkbox>
+                  </Form.Item>
                 ) : null}
                 <Form.Item
                   label={formatMessage({
@@ -425,6 +462,13 @@ const ResellerChildrenTable = (props) => {
                     loading={editorSubmitting}
                     onClick={handleEditorSubmit}
                     type="primary"
+                    disabled={
+                      !child_account.data?.id &&
+                      kz_login?.data?.is_reseller &&
+                      brt_user?.roles?.includes('broadcast_messaging')
+                        ? !checkBroadcast
+                        : false
+                    }
                   >
                     {formatMessage({
                       id: 'core.Save',

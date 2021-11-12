@@ -475,6 +475,7 @@ export default {
   'core.Roles': 'Roles',
   'core.Tags': 'Tags',
   'core.Warning': 'Warning',
+  'core.ApproveBroadcastMessage': 'Approve broadcast message',
   'core.BroadcastMessage': 'This message will be sent to ALL ACCOUNTS',
   'brt.Tax_number': 'Tax number',
   'brt.Registration_number': 'Registration number',

@@ -91,7 +91,7 @@ export function zbrtMessages(params: FormDataTyp): Promise<any> {
   if (params.doc_id) {
     return kzRequest(`${accountsUrl(params)}/zbrt_messages/${params.doc_id}`, params);
   }
-  return kzRequest(`${accountsUrl(params)}/zbrt_messages`, params);
+  return kzRequest(`${accountsUrl(params)}/zbrt_messages?paginate=false`, params);
 }
 
 export function zbrtMessagesComments(params: FormDataTyp): Promise<any> {
