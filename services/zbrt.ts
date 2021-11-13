@@ -123,6 +123,10 @@ export function zbrtMessagesAtt(params: FormDataTyp): Promise<any> {
   });
 }
 
+export function zbrtContainer(params: FormDataTyp): Promise<any> {
+  return kzRequest(`${accountsUrl(params)}/zbrt_containers/${params.cnt_id}`, params);
+}
+
 export function zbrtContainers(params: FormDataTyp): Promise<any> {
   if (params.cnt_lookup_key) {
     return kzRequest(
