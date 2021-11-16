@@ -107,7 +107,15 @@ const PortalContacts = (props) => {
         dataIndex: 'MDM_Key',
         key: 'MDM_Key',
         align: 'center',
-        render: (text, rec) => (rec.MDM_Key ? rec.MDM_Key : id_to_uuid(rec.id)),
+        render: (text, rec) =>
+          rec.MDM_Key ? (
+            rec.MDM_Key
+          ) : (
+            <span>
+              {rec.id}
+              <br />( {id_to_uuid(rec.id)} )
+            </span>
+          ),
       },
       {
         title: formatMessage({ id: 'core.MDM', defaultMessage: 'MDM' }),

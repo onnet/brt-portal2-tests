@@ -39,8 +39,10 @@ export function mk_seals(record, index, RRegEx) {
   return null;
 }
 
-export function id_to_uuid(id_string) {
-  'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'.replace(/[x]/g, function (c, p) {
+export function id_to_uuid(id_string_inbound) {
+  var id_string = id_string_inbound.replace('zuser-', '');
+  var correct_string = 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'.replace(/[x]/g, function (c, p) {
     return id_string[p % id_string.length];
   });
+  return correct_string;
 }
