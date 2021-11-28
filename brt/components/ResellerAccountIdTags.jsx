@@ -7,6 +7,7 @@ import { zbrtVariables } from '@/pages/brt-portal/services/zbrt';
 const ResellerAccountIdTags = (props) => {
   const [isLoading, setIsLoading] = useState({});
   const [tags, setTags] = useState([]);
+  const [availableTags, setAvailableTags] = useState([]);
 
   const { dispatch, kz_account, brt_account, selectedAccountId } = props;
 
@@ -24,6 +25,7 @@ const ResellerAccountIdTags = (props) => {
       })
         .then((resp) => {
           setTags(_.get(resp.data, 'tags', []));
+          setAvailableTags(_.get(resp.data, 'available_tags', []));
           setIsLoading({});
         })
         .catch(() => console.log('zbrtVariables errors!'));
@@ -66,7 +68,7 @@ const ResellerAccountIdTags = (props) => {
 
   return (
     <>
-      {brt_account.data?.available_tags.map((tag) => (
+      {availableTags.map((tag) => (
         <Card.Grid style={gridStyle} key={`cardgrid${tag}`}>
           <Switch
             key={`switch${tag}`}

@@ -7,6 +7,7 @@ import { zbrtVariables } from '@/pages/brt-portal/services/zbrt';
 const ResellerAccountIdRoles = (props) => {
   const [isLoading, setIsLoading] = useState({});
   const [roles, setRoles] = useState([]);
+  const [availableRoles, setAvailableRoles] = useState([]);
 
   const { dispatch, kz_account, brt_account, selectedAccountId } = props;
 
@@ -24,6 +25,7 @@ const ResellerAccountIdRoles = (props) => {
       })
         .then((resp) => {
           setRoles(_.get(resp.data, 'roles', []));
+          setAvailableRoles(_.get(resp.data, 'available_roles', []));
           setIsLoading({});
         })
         .catch(() => console.log('zbrtVariables errors!'));
@@ -66,7 +68,7 @@ const ResellerAccountIdRoles = (props) => {
 
   return (
     <>
-      {brt_account.data?.available_roles.map((role) => (
+      {availableRoles.map((role) => (
         <Card.Grid style={gridStyle} key={`cardgrid${role}`}>
           <Switch
             key={`switch${role}`}
