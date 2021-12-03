@@ -27,6 +27,7 @@ export default {
   'menu.account_portal.settings': 'Account Settings',
   'menu.account_portal.profile': 'Profile',
   'core.Services_provided': 'Services provided',
+  'core.Manually_added_services': 'Manually added services',
   'brt.Full_name': 'Full company name',
   'brt.INN': 'INN',
   'brt.KPP': 'KPP',

@@ -3,7 +3,11 @@ import * as _ from 'lodash';
 import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
 import { useIntl, connect } from 'umi';
-import { Drawer, Timeline, Collapse, Card, Table } from 'antd';
+import { Drawer, Timeline, Collapse, Card, Table, Tooltip, Button } from 'antd';
+import {
+  PlusCircleOutlined,
+} from '@ant-design/icons';
+
 import { gregorianToDate } from 'onnet-portal/core/utils/subroutine';
 import { zbrtLedgersByCnt } from '@/pages/brt-portal/services/zbrt';
 import { cardProps } from 'onnet-portal/core/utils/props';
@@ -14,6 +18,7 @@ const { Panel } = Collapse;
 
 const ContainerDrawer = (props) => {
   const [isActionDrawerVisible, setIsActionDrawerVisible] = useState(false);
+  const [isRatesDrawerEditContainerServices, setIsRatesDrawerEditContainerServices] = useState(false);
   const [selectedAction, setSelectedAction] = useState(false);
   const [cntLedgers, setCntLedgers] = useState([]);
 
@@ -79,6 +84,10 @@ const ContainerDrawer = (props) => {
   const onActionDrawerClose = () => {
     setIsActionDrawerVisible(false);
     setSelectedAction(false);
+  };
+ 
+  const onRatesDrawerClose = () => {
+    setIsRatesDrawerEditContainerServices(false);
   };
 
   const columns = [
@@ -154,6 +163,56 @@ const ContainerDrawer = (props) => {
               />
             </Card>
           </Panel>
+          {!cntLedgers && selectedContainer?.id?.startsWith("cnt-")  ? (
+            <Panel
+              header=<Fragment>
+                       {formatMessage({
+                         id: 'core.Manually_added_services',
+                         defaultMessage: 'Manually added services',
+                       })}
+                <Tooltip
+                  placement="bottom"
+                  title={formatMessage({
+                    id: 'core.add_service_btn',
+                    defaultMessage: 'add service',
+                  })}
+                  arrowPointAtCenter
+                  color={settings.primaryColor}
+                >
+                  <Button
+                    danger
+                    type="link"
+                    size="small"
+                    icon={<PlusCircleOutlined style={{ color: settings.primaryColor }} />}
+                    onClick={() => {
+                      setIsRatesDrawerEditContainerServices(true);
+                      console.log('Add service clicked: ', selectedContainer);
+                    }}
+                  />
+                </Tooltip>
+             </Fragment>
+
+
+              key="2"
+            >
+              <Card hoverable className={styles.card} {...cardProps} key="cntservices">
+                <Card.Meta
+                  description={
+                    <Table
+                      rowKey={(record) =>
+                        record.source?.id + record.metadata?.rate_jobj?.nomenclature_key
+                      }
+                      dataSource={cntLedgers}
+                      columns={columns}
+                      pagination={false}
+                      showHeader
+                      size="small"
+                    />
+                  }
+                />
+              </Card>
+            </Panel>
+          ) : null}
           {cntLedgers && cntLedgers.length > 0 ? (
             <Panel
               header={formatMessage({

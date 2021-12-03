@@ -21,6 +21,7 @@ export default {
   'menu.account_portal.settings': 'Учетная запись',
   'menu.account_portal.profile': ' Профиль',
   'core.Services_provided': 'Оказанные услуги',
+  'core.Manually_added_services': 'Услуги, добавленные вручную',
   'brt.Full_name': 'Полное название организации',
   'brt.INN': 'ИНН',
   'brt.KPP': 'КПП',
