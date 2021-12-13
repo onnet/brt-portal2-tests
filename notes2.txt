@@ -20,6 +20,7 @@
 
 - ln -s ../pages/brt-portal/brt_models brt_models
 - ln -s ../pages/onnet-portal/core/core_models kazoo_models
+- ln -s ../pages/ext/ext_models ext_models
 
 - cd ../../
 - rm -rf config
