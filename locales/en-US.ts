@@ -486,5 +486,6 @@ export default {
   'menu.accounting': 'Accounting',
   'menu.accounting.documents': 'Documents',
   'menu.accounting.statistics': 'Statistics',
+  'core.bill_manually_added_services_only': 'bill manually added services only',
   'core.change_to': 'Change to',
 };

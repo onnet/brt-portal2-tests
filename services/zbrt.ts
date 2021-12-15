@@ -160,6 +160,13 @@ export function zbrtContainersCsv(params) {
   });
 }
 
+export function zbrtContainerManualService(params: FormDataTyp): Promise<any> {
+  return kzRequest(
+    `${accountsUrl(params)}/zbrt_containers/${params.cnt_id}/manual_services/${params.service_id}`,
+    params,
+  );
+}
+
 export function zbrtContainerManualServices(params: FormDataTyp): Promise<any> {
   return kzRequest(
     `${accountsUrl(params)}/zbrt_containers/${params.cnt_id}/manual_services`,

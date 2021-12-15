@@ -3,11 +3,15 @@ import * as _ from 'lodash';
 import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
 import { useIntl, connect } from 'umi';
-import { Drawer, Timeline, Collapse, Card, Table, Tooltip, Button } from 'antd';
-import { PlusCircleOutlined } from '@ant-design/icons';
+import { Drawer, Timeline, Collapse, Card, Table, Tooltip, Button, Popconfirm, Switch } from 'antd';
+import { PlusCircleOutlined, DeleteOutlined, CheckOutlined } from '@ant-design/icons';
 
 import { gregorianToDate } from 'onnet-portal/core/utils/subroutine';
-import { zbrtLedgersByCnt, zbrtContainer } from '@/pages/brt-portal/services/zbrt';
+import {
+  zbrtLedgersByCnt,
+  zbrtContainer,
+  zbrtContainerManualService,
+} from '@/pages/brt-portal/services/zbrt';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from 'onnet-portal/core/style.less';
 import ContainerActionDrawer from './ContainerActionDrawer';
@@ -41,22 +45,26 @@ const ContainerDrawer = (props) => {
     console.log('Inside useEffect selectedContainer', selectedContainer);
     if (kz_account.data && selectedContainerId) {
       console.log('Inside useEffect 2');
-      zbrtContainer({
-        account_id: child_account.data.id,
-        cnt_id: selectedContainerId,
-        method: 'GET',
-      })
-        .then((cnt_resp) => {
-          console.log('zbrtContainer resp: ', cnt_resp);
-          setSelectedContainer(cnt_resp.data);
-          if (child_account.data && selectedContainer.id) setLedgersState();
-        })
-        .catch(() => {
-          console.log('Oops errors!');
-          setSelectedContainer(false);
-        });
+      setContainerState();
     }
   }, [kz_account, brt_child_account, child_account, selectedContainerId]);
+
+  function setContainerState() {
+    zbrtContainer({
+      account_id: child_account.data.id,
+      cnt_id: selectedContainerId,
+      method: 'GET',
+    })
+      .then((cnt_resp) => {
+        console.log('zbrtContainer resp: ', cnt_resp);
+        setSelectedContainer(cnt_resp.data);
+        if (child_account.data && selectedContainer.id) setLedgersState();
+      })
+      .catch(() => {
+        console.log('Oops errors!');
+        setSelectedContainer(false);
+      });
+  }
 
   function setLedgersState() {
     setCntLedgers([]);
@@ -119,6 +127,11 @@ const ContainerDrawer = (props) => {
     setIsRatesDrawerEditContainerServices(false);
   };
 
+  function onManualServicesOnlyChange(checked, selectedContainer) {
+    console.log('onManualServicesOnlyChange checked: ', checked);
+    console.log('onManualServicesOnlyChange selectedContainer: ', selectedContainer);
+  }
+
   const columns_manual_services = [
     {
       title: (
@@ -172,7 +185,64 @@ const ContainerDrawer = (props) => {
       align: 'center',
       render: (text, record) => Math.abs(record.rate * record.quantity),
     },
+    {
+      title: formatMessage({ id: 'core.Delete', defaultMessage: 'Delete' }),
+      dataIndex: 'delete_col',
+      key: 'delete_col',
+      align: 'center',
+      render: (text, record) => (
+        <Popconfirm
+          title={`${formatMessage({
+            id: 'core.DeleteServiceLine',
+            defaultMessage: 'Do you want to delete this service',
+          })}?`}
+          okText={formatMessage({ id: 'core.Delete', defaultMessage: 'Delete' })}
+          cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+          onConfirm={() => {
+            console.log('Confirmed delete record: ', record);
+            console.log('Confirmed delete record.nomenclature_key', record.nomenclature_key);
+            btn_delete_manual_service_line_clicked(record);
+          }}
+        >
+          <Button
+            danger
+            type="link"
+            size="small"
+            icon={<DeleteOutlined style={{ color: settings.primaryColor }} />}
+          />
+        </Popconfirm>
+      ),
+    },
   ];
+
+  const btn_delete_manual_service_line_clicked = (value) => {
+    console.log('btn_delete_manual_service_line_clicked value: ', value);
+    console.log(
+      'btn_delete_manual_service_line_clicked value.nomenclature_key: ',
+      value.nomenclature_key,
+    );
+    console.log(
+      'btn_delete_manual_service_line_clicked selectedContainerId: ',
+      selectedContainerId,
+    );
+    setExpDataSourceLoading(true);
+    zbrtContainerManualService({
+      method: 'DELETE',
+      account_id: child_account.data?.id,
+      cnt_id: selectedContainerId,
+      service_id: value.nomenclature_key,
+    })
+      .then((res) => {
+        console.log('zbrtsDailyFeeDoc res: ', res);
+        setContainerState();
+        setExpDataSourceLoading(false);
+      })
+      .catch(() => {
+        console.log('Oops btn_delete_manual_service_line_clicked errors!');
+        message.error('Something went wrong!');
+        setExpDataSourceLoading(false);
+      });
+  };
 
   const columns = [
     {
@@ -254,6 +324,21 @@ const ContainerDrawer = (props) => {
                   id: 'core.Manually_added_services',
                   defaultMessage: 'Manually added services',
                 })}
+                <span style={{ float: 'right', display: 'inline-flex' }}>
+                  {!isSmallDevice
+                    ? `${formatMessage({
+                        id: 'core.bill_manually_added_services_only',
+                        defaultMessage: 'bill manually added services only',
+                      })}: `
+                    : null}
+                  <Switch
+                    key={`switch${selectedContainer?.id}`}
+                    checked={selectedContainer?.manual_services_only}
+                    onChange={(checked) => onManualServicesOnlyChange(checked, selectedContainer)}
+                    loading={expDataSourceLoading}
+                    style={{ marginLeft: '0.5em' }}
+                  />
+                </span>
               </Fragment>
               key="2"
             >
