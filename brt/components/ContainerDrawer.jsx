@@ -11,6 +11,7 @@ import {
   zbrtLedgersByCnt,
   zbrtContainer,
   zbrtContainerManualService,
+  zbrtContainerManualServicesOnly,
 } from '@/pages/brt-portal/services/zbrt';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from 'onnet-portal/core/style.less';
@@ -108,16 +109,6 @@ const ContainerDrawer = (props) => {
     ? Object.values(selectedContainer?.manual_services)
     : [];
 
-  const manservs2 = () => {
-    console.log(
-      'selectedContainer.manual_services?.values(): ',
-      Object.values(selectedContainer?.manual_services),
-    );
-    return selectedContainer?.manual_services
-      ? Object.values(selectedContainer?.manual_services)
-      : [];
-  };
-
   const onActionDrawerClose = () => {
     setIsActionDrawerVisible(false);
     setSelectedAction(false);
@@ -127,10 +118,30 @@ const ContainerDrawer = (props) => {
     setIsRatesDrawerEditContainerServices(false);
   };
 
-  function onManualServicesOnlyChange(checked, selectedContainer) {
+  function onManualServicesOnlyChange(checked, event) {
     console.log('onManualServicesOnlyChange checked: ', checked);
     console.log('onManualServicesOnlyChange selectedContainer: ', selectedContainer);
-  }
+    event.stopPropagation();
+    setExpDataSourceLoading(true);
+    zbrtContainerManualServicesOnly({
+      method: 'POST',
+      account_id: child_account.data?.id,
+      cnt_id: selectedContainerId,
+      data: {
+        manual_services_only: checked,
+      },
+    })
+      .then((res) => {
+        console.log('zbrtsDailyFeeDoc res: ', res);
+        setContainerState();
+        setExpDataSourceLoading(false);
+      })
+      .catch(() => {
+        console.log('Oops onManualServicesOnlyChange errors!');
+        message.error('Something went wrong!');
+        setExpDataSourceLoading(false);
+      });
+  };
 
   const columns_manual_services = [
     {
@@ -334,9 +345,10 @@ const ContainerDrawer = (props) => {
                   <Switch
                     key={`switch${selectedContainer?.id}`}
                     checked={selectedContainer?.manual_services_only}
-                    onChange={(checked) => onManualServicesOnlyChange(checked, selectedContainer)}
+                    onChange={(checked, event) => onManualServicesOnlyChange(checked, event)}
                     loading={expDataSourceLoading}
-                    style={{ marginLeft: '0.5em' }}
+                    style={{ marginLeft: '0.5em', marginTop: '0.2em' }}
+                        size="small"
                   />
                 </span>
               </Fragment>

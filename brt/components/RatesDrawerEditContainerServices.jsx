@@ -96,6 +96,7 @@ const RatesDrawerEditContainerServices = (props) => {
           const err_obj = { name: 'ResponseNotOkError', message: 'message', status: res.status };
           throw err_obj;
         }
+        setExpDataSourceLoading(false);
       })
       .catch(() => {
         console.log('Oops add service_line errors!');
