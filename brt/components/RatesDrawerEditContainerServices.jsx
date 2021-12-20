@@ -85,7 +85,6 @@ const RatesDrawerEditContainerServices = (props) => {
       data: {
         nomenclature_key: selectedService.nomenclature_key,
         quantity: values.quantity,
-        rate_path: selectedService.nomenclature_key,
       },
     })
       .then((res) => {

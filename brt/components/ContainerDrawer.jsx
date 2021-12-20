@@ -141,7 +141,7 @@ const ContainerDrawer = (props) => {
         message.error('Something went wrong!');
         setExpDataSourceLoading(false);
       });
-  };
+  }
 
   const columns_manual_services = [
     {
@@ -261,8 +261,7 @@ const ContainerDrawer = (props) => {
       dataIndex: 'name',
       key: 'name',
       width: '50%',
-      render: (text, record) =>
-        _.get(record, 'metadata.rate_jobj.name', record.metadata.rate_path.join(' --> ')),
+      render: (text, record) => record.metadata.rate_jobj.name,
     },
     {
       title: formatMessage({ id: 'core.Rate', defaultMessage: 'Rate' }),
@@ -328,7 +327,7 @@ const ContainerDrawer = (props) => {
               />
             </Card>
           </Panel>
-          {!cntLedgers && selectedContainer?.id?.startsWith('cnt-') ? (
+          {!(cntLedgers?.length > 0)  && selectedContainer?.id?.startsWith('cnt-') ? (
             <Panel
               header=<Fragment>
                 {formatMessage({
@@ -348,7 +347,7 @@ const ContainerDrawer = (props) => {
                     onChange={(checked, event) => onManualServicesOnlyChange(checked, event)}
                     loading={expDataSourceLoading}
                     style={{ marginLeft: '0.5em', marginTop: '0.2em' }}
-                        size="small"
+                    size="small"
                   />
                 </span>
               </Fragment>

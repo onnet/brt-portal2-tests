@@ -211,7 +211,7 @@ const BRTContainers = (props) => {
             />
           </Card>
           <ContainerDrawer
-            selectedContainer={selectedContainer}
+            selectedContainerId={selectedContainer.id}
             onDrawerClose={onDrawerClose}
             isCntDrawerVisible={isCntDrawerVisible}
           />

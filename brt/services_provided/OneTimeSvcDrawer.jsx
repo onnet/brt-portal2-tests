@@ -90,7 +90,7 @@ const OneTimeSvcDrawer = (props) => {
         description: selectedService.nomenclature_key,
         metadata: {
           rate_jobj: selectedService,
-          rate_path: selectedService.nomenclature_key,
+  //        rate_path: selectedService.nomenclature_key,
         },
         source: {
           service: 'manual_addons',

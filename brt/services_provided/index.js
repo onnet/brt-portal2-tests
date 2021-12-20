@@ -491,7 +491,7 @@ const ServicesProvided = (props) => {
             console.log(' 1 ');
             return <CheckOutlined style={{ color: settings.primaryColor }} />;
           }
-          if (recordx.bin_path === recordx.nomenclature_key) {
+    //      if (recordx.bin_path === recordx.nomenclature_key) {
             console.log(' 2 ');
             return (
               <Popconfirm
@@ -513,9 +513,9 @@ const ServicesProvided = (props) => {
                 />
               </Popconfirm>
             );
-          }
-          console.log(' 3 ');
-          return <CheckOutlined style={{ color: settings.primaryColor }} />;
+     //     }
+     //     console.log(' 3 ');
+     //     return <CheckOutlined style={{ color: settings.primaryColor }} />;
         },
       },
     ];
@@ -547,7 +547,6 @@ const ServicesProvided = (props) => {
       data: {
         nomenclature_key: value.nomenclature_key,
         quantity: 0,
-        rate_path: value.bin_path,
       },
     })
       .then((res) => {
