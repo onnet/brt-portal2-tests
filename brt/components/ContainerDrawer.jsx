@@ -59,7 +59,7 @@ const ContainerDrawer = (props) => {
       .then((cnt_resp) => {
         console.log('zbrtContainer resp: ', cnt_resp);
         setSelectedContainer(cnt_resp.data);
-        if (child_account.data && selectedContainer.id) setLedgersState();
+        if (child_account.data && selectedContainerId) setLedgersState();
       })
       .catch(() => {
         console.log('Oops errors!');
@@ -71,7 +71,7 @@ const ContainerDrawer = (props) => {
     setCntLedgers([]);
     zbrtLedgersByCnt({
       account_id: child_account.data.id,
-      cnt_id: selectedContainer.id,
+      cnt_id: selectedContainerId,
       method: 'GET',
     })
       .then((resp) => {
@@ -327,7 +327,7 @@ const ContainerDrawer = (props) => {
               />
             </Card>
           </Panel>
-          {!(cntLedgers?.length > 0)  && selectedContainer?.id?.startsWith('cnt-') ? (
+          {!(cntLedgers?.length > 0) && selectedContainer?.id?.startsWith('cnt-') ? (
             <Panel
               header=<Fragment>
                 {formatMessage({

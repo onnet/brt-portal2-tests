@@ -491,31 +491,31 @@ const ServicesProvided = (props) => {
             console.log(' 1 ');
             return <CheckOutlined style={{ color: settings.primaryColor }} />;
           }
-    //      if (recordx.bin_path === recordx.nomenclature_key) {
-            console.log(' 2 ');
-            return (
-              <Popconfirm
-                title={`${formatMessage({
-                  id: 'core.DeleteServiceLine',
-                  defaultMessage: 'Do you want to delete this service',
-                })}?`}
-                okText={formatMessage({ id: 'core.Delete', defaultMessage: 'Delete' })}
-                cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
-                onConfirm={() => {
-                  btn_delete_service_line_clicked(recordx, record?.id);
-                }}
-              >
-                <Button
-                  danger
-                  type="link"
-                  size="small"
-                  icon={<DeleteOutlined style={{ color: settings.primaryColor }} />}
-                />
-              </Popconfirm>
-            );
-     //     }
-     //     console.log(' 3 ');
-     //     return <CheckOutlined style={{ color: settings.primaryColor }} />;
+          //      if (recordx.bin_path === recordx.nomenclature_key) {
+          console.log(' 2 ');
+          return (
+            <Popconfirm
+              title={`${formatMessage({
+                id: 'core.DeleteServiceLine',
+                defaultMessage: 'Do you want to delete this service',
+              })}?`}
+              okText={formatMessage({ id: 'core.Delete', defaultMessage: 'Delete' })}
+              cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+              onConfirm={() => {
+                btn_delete_service_line_clicked(recordx, record?.id);
+              }}
+            >
+              <Button
+                danger
+                type="link"
+                size="small"
+                icon={<DeleteOutlined style={{ color: settings.primaryColor }} />}
+              />
+            </Popconfirm>
+          );
+          //     }
+          //     console.log(' 3 ');
+          //     return <CheckOutlined style={{ color: settings.primaryColor }} />;
         },
       },
     ];

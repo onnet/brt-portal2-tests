@@ -89,7 +89,7 @@ const RatesDrawerEditDailyServices = (props) => {
         nomenclature_key: selectedService.nomenclature_key,
         quantity: values.quantity,
         registry_num: values.registry_num,
-    //    rate_path: selectedService.nomenclature_key,
+        //    rate_path: selectedService.nomenclature_key,
       },
     })
       .then((res) => {
