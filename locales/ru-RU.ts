@@ -405,6 +405,7 @@ export default {
   'core.MDM': 'МДМ',
   'core.TOS': 'ТОС',
   'core.Warning': 'Внимание',
+  'core.FeeDate': 'Дата начисления услуги',
   'core.ApproveBroadcastMessage': 'Подтвердить отправку сообщения всем клиентам',
   'core.BroadcastMessage': 'Это сообщение будет отправлено ВСЕМ КЛИЕНТАМ',
   'core.Roles': 'Роли',

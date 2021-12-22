@@ -5,7 +5,7 @@ import { useMediaQuery } from 'react-responsive';
 import { useIntl, connect } from 'umi';
 import moment from 'moment';
 import numeral from 'numeral';
-import { Drawer, Card, Table, Button, Form, InputNumber, Switch, Popconfirm } from 'antd';
+import { DatePicker, Drawer, Card, Table, Button, Form, InputNumber, Switch, Popconfirm } from 'antd';
 import { PlusCircleOutlined, DeleteOutlined } from '@ant-design/icons';
 import { gregorianToDate, dateToGregorian } from 'onnet-portal/core/utils/subroutine';
 import { ledgers_by_source, ledgersDebit, zbrtLedgers } from '@/pages/brt-portal/services/zbrt';
@@ -20,7 +20,9 @@ const OneTimeSvcDrawer = (props) => {
   const [selectedService, setSelectedService] = useState(false);
   const [ledgersBag, setLedgersBag] = useState([]);
   const [createdFrom] = useState(moment().subtract(7, 'days').startOf('day'));
+  const [today] = useState(moment().endOf('day'));
   const [createdTo] = useState(moment().endOf('day'));
+//  const [createdTo] = useState(moment().add(1, 'month').endOf('day'));
 
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
   const [dataSource, setDataSource] = useState([]);
@@ -102,7 +104,8 @@ const OneTimeSvcDrawer = (props) => {
           unit: 'unit',
         },
         period: {
-          start: dateToGregorian(new Date()),
+  //        start: dateToGregorian(new Date()),
+          start: dateToGregorian(values.feedate.toDate()),
         },
       },
     }).then((res) => {
@@ -302,7 +305,7 @@ const OneTimeSvcDrawer = (props) => {
                     name="horizontal_login"
                     layout="inline"
                     onFinish={handleSubmit}
-                    initialValues={{ quantity: 1 }}
+                    initialValues={{ quantity: 1, feedate: today }}
                   >
                     <Form.Item
                       name="quantity"
@@ -313,6 +316,20 @@ const OneTimeSvcDrawer = (props) => {
                       }
                     >
                       <InputNumber min={1} max={10000} />
+                    </Form.Item>
+
+                    <Form.Item
+                      name="feedate"
+                      label={
+                        <span>
+                          {formatMessage({ id: 'core.FeeDate', defaultMessage: 'Fee date' })}
+                        </span>
+                      }
+                    >
+                      <DatePicker
+                        format="DD.MM.YYYY"
+                        style={{ marginLeft: '1em', display: 'inline-flex' }}
+                      />
                     </Form.Item>
 
                     <Form.Item shouldUpdate>
