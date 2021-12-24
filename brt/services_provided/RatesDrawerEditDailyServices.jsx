@@ -3,7 +3,7 @@ import { useMediaQuery } from 'react-responsive';
 import numeral from 'numeral';
 import { useIntl, connect } from 'umi';
 import { Drawer, Collapse, Card, Table, Input, InputNumber, Form, Button, message } from 'antd';
-import { zbrts, zbrtsDailyFeeDoc, zbrtsDailyFee } from '@/pages/brt-portal/services/zbrt';
+import { zbrts, zbrtsDailyFeeDoc, zbrtsDailyFee, zbrtLedgersDebit } from '@/pages/brt-portal/services/zbrt';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from 'onnet-portal/core/style.less';
 import { branchEndObjects, dateToGregorian } from '@/pages/onnet-portal/core/utils/subroutine';
@@ -31,6 +31,7 @@ const RatesDrawerEditDailyServices = (props) => {
     onRatesDrawerClose,
     isRatesDrawerVisible,
     dailyFeeDocId,
+    dailyFeeDocDate,
     createdFrom,
     createdTo,
     setDataSales,
@@ -81,17 +82,43 @@ const RatesDrawerEditDailyServices = (props) => {
     console.log('Submit values: ', values);
     setExpDataSourceLoading(true);
     setIsRatesDrawerEditDailyServices(false);
-    zbrtsDailyFeeDoc({
-      method: 'POST',
+   zbrtLedgersDebit({
+      method: 'PUT',
       account_id: child_account.data?.id,
-      doc_id: dailyFeeDocId,
       data: {
-        nomenclature_key: selectedService.nomenclature_key,
-        quantity: values.quantity,
-        registry_num: values.registry_num,
-        //    rate_path: selectedService.nomenclature_key,
+        amount: selectedService.rate * values.quantity,
+        description: selectedService.nomenclature_key,
+        metadata: {
+          rate_jobj: selectedService,
+          registry_num: values.registry_num,
+          //        rate_path: selectedService.nomenclature_key,
+        },
+        source: {
+          service: 'manual_addons',
+          id: selectedService.nomenclature_key,
+        },
+        usage: {
+          type: 'manual_addon',
+          quantity: values.quantity,
+          unit: 'unit',
+        },
+        period: {
+          start: dailyFeeDocDate,
+//          start: dateToGregorian(createdFrom.add(3, 'hours').toDate()),
+        },
       },
     })
+//    zbrtsDailyFeeDoc({
+//      method: 'POST',
+//      account_id: child_account.data?.id,
+//      doc_id: dailyFeeDocId,
+//      data: {
+//        nomenclature_key: selectedService.nomenclature_key,
+//        quantity: values.quantity,
+//        registry_num: values.registry_num,
+//        //    rate_path: selectedService.nomenclature_key,
+//      },
+//    })
       .then((res) => {
         console.log('zbrtsDailyFeeDoc res: ', res);
         //     message.info(`Service successfully added.`);

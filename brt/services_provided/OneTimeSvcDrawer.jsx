@@ -8,7 +8,7 @@ import numeral from 'numeral';
 import { DatePicker, Drawer, Card, Table, Button, Form, InputNumber, Switch, Popconfirm } from 'antd';
 import { PlusCircleOutlined, DeleteOutlined } from '@ant-design/icons';
 import { gregorianToDate, dateToGregorian } from 'onnet-portal/core/utils/subroutine';
-import { ledgers_by_source, ledgersDebit, zbrtLedgers } from '@/pages/brt-portal/services/zbrt';
+import { ledgers_by_source, zbrtLedgersDebit, zbrtLedgers } from '@/pages/brt-portal/services/zbrt';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from 'onnet-portal/core/style.less';
 import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
@@ -21,7 +21,7 @@ const OneTimeSvcDrawer = (props) => {
   const [ledgersBag, setLedgersBag] = useState([]);
   const [createdFrom] = useState(moment().subtract(7, 'days').startOf('day'));
   const [today] = useState(moment().endOf('day'));
-  const [createdTo] = useState(moment().endOf('day'));
+  const [createdTo] = useState(moment().add(22, 'days').endOf('day'));
 //  const [createdTo] = useState(moment().add(1, 'month').endOf('day'));
 
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
@@ -34,6 +34,7 @@ const OneTimeSvcDrawer = (props) => {
     child_account,
     brt_child_account,
     onDrawerClose,
+    SetSalesState,
     isOneTimeSvcDrawerVisible,
   } = props;
 
@@ -84,7 +85,7 @@ const OneTimeSvcDrawer = (props) => {
 
   const handleSubmit = (values) => {
     console.log('Submit values: ', values);
-    ledgersDebit({
+    zbrtLedgersDebit({
       method: 'PUT',
       account_id: child_account.data?.id,
       data: {
@@ -109,8 +110,9 @@ const OneTimeSvcDrawer = (props) => {
         },
       },
     }).then((res) => {
-      console.log('ledgersDebit res: ', res);
+      console.log('zberLedgersDebit res: ', res);
       setLedgersState();
+      SetSalesState();
     });
     form.resetFields();
     setSelectedService(false);
@@ -201,7 +203,7 @@ const OneTimeSvcDrawer = (props) => {
       key: 'delete',
       align: 'center',
       render: (text, record) =>
-        moment(gregorianToDate(record?.period?.start)).isSame(new Date(), 'day') ? (
+    //    moment(gregorianToDate(record?.period?.start)).isSame(new Date(), 'day') ? (
           <Popconfirm
             title={`${formatMessage({
               id: 'core.DeleteThisLedger',
@@ -217,6 +219,7 @@ const OneTimeSvcDrawer = (props) => {
               }).then((res) => {
                 console.log('zbrtLedgers DELETE res: ', res);
                 setLedgersState();
+                SetSalesState();
               });
             }}
           >
@@ -224,7 +227,7 @@ const OneTimeSvcDrawer = (props) => {
               <DeleteOutlined />
             </Button>
           </Popconfirm>
-        ) : null,
+      //  ) : null,
     },
   ];
 
@@ -329,6 +332,9 @@ const OneTimeSvcDrawer = (props) => {
                       <DatePicker
                         format="DD.MM.YYYY"
                         style={{ marginLeft: '1em', display: 'inline-flex' }}
+  disabledDate={(current) => {
+     return createdFrom  >= current || createdTo <= current;
+     }}
                       />
                     </Form.Item>
 

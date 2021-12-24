@@ -43,6 +43,7 @@ const ServicesProvided = (props) => {
   const [isOneTimeSvcDrawerVisible, setIsOneTimeSvcDrawerVisible] = useState(false);
   const [isRatesDrawerEditDailyServices, setIsRatesDrawerEditDailyServices] = useState(false);
   const [dailyFeeDocId, setDailyFeeDocId] = useState('');
+  const [dailyFeeDocDate, setDailyFeeDocDate] = useState('');
 
   const { dispatch, settings, kz_account, child_account, brt_child_account, authority } = props;
 
@@ -387,6 +388,7 @@ const ServicesProvided = (props) => {
                     icon={<PlusCircleOutlined style={{ color: settings.primaryColor }} />}
                     onClick={() => {
                       setDailyFeeDocId(record?.id);
+                      setDailyFeeDocDate(record?.doc_date);
                       setIsRatesDrawerEditDailyServices(true);
                       console.log('Add service clicked: ', record?.id);
                     }}
@@ -666,11 +668,13 @@ const ServicesProvided = (props) => {
           <OneTimeSvcDrawer
             isOneTimeSvcDrawerVisible={isOneTimeSvcDrawerVisible}
             onDrawerClose={onDrawerClose}
+            SetSalesState={SetSalesState}
           />
           <RatesDrawerEditDailyServices
             onRatesDrawerClose={onRatesDrawerClose}
             isRatesDrawerVisible={isRatesDrawerEditDailyServices}
             dailyFeeDocId={dailyFeeDocId}
+            dailyFeeDocDate={dailyFeeDocDate}
             createdFrom={createdFrom}
             createdTo={createdTo}
             setDataSales={setDataSales}

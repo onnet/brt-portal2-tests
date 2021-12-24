@@ -327,7 +327,7 @@ const ContainerDrawer = (props) => {
               />
             </Card>
           </Panel>
-          {!(cntLedgers?.length > 0) && selectedContainer?.id?.startsWith('cnt-') ? (
+          {/*  !(cntLedgers?.length > 0) && selectedContainer?.id?.startsWith('cnt-') ? (  */}
             <Panel
               header=<Fragment>
                 {formatMessage({
@@ -381,7 +381,7 @@ const ContainerDrawer = (props) => {
                 />
               </Card>
             </Panel>
-          ) : null}
+{ /*         ) : null  */ } 
           {cntLedgers && cntLedgers.length > 0 ? (
             <Panel
               header={formatMessage({

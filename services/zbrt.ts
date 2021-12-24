@@ -258,6 +258,15 @@ export function ledgersDebit(params) {
   });
 }
 
+export function zbrtLedgersDebit(params) {
+  const url = `${accountsUrl(params)}/zbrt_ledgers/debit`;
+  return request(url, {
+    method: 'PUT',
+    headers: JSON_HEADERS(),
+    data: params,
+  });
+}
+
 export function zbrtLedgers(params: FormDataTyp): Promise<any> {
   return kzRequest(`${accountsUrl(params)}/zbrt_ledgers/${params.ledger_id}`, params);
 }
