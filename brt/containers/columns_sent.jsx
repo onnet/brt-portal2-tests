@@ -44,8 +44,8 @@ export const columns = (onDrawerOpen, formatMessage) => [
   },
   {
     title: formatMessage({ id: 'core.DepartureDate', defaultMessage: 'Departure date' }),
-    dataIndex: 'modified',
-    key: 'modified',
+    dataIndex: 'latest_event',
+    key: 'latest_event',
     render: (text) => <Moment format="DD.MM.YYYY HH:mm">{gregorianToDate(text)}</Moment>,
     sorter: (a, b) => a.modified - b.modified,
   },
