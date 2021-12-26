@@ -33,6 +33,7 @@ const RatesDrawerEditContainerServices = (props) => {
     selectedContainer,
     setSelectedContainer,
     setExpDataSourceLoading,
+    setServicesLoading,
     setIsRatesDrawerEditContainerServices,
     setContainerState,
   } = props;
@@ -78,6 +79,7 @@ const RatesDrawerEditContainerServices = (props) => {
   const handleSubmit = (values) => {
     console.log('Submit values: ', values);
     setExpDataSourceLoading(true);
+    setServicesLoading(true);
     setIsRatesDrawerEditContainerServices(false);
     zbrtContainerManualServices({
       method: 'POST',
@@ -97,12 +99,14 @@ const RatesDrawerEditContainerServices = (props) => {
           throw err_obj;
         }
         setExpDataSourceLoading(false);
+        setServicesLoading(false);
         setContainerState();
       })
       .catch(() => {
         console.log('Oops add service_line errors!');
         message.error('Something went wrong!');
         setExpDataSourceLoading(false);
+        setServicesLoading(false);
       });
     form.resetFields();
     setSelectedService(false);

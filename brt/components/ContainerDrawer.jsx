@@ -25,6 +25,7 @@ const ContainerDrawer = (props) => {
   const [isRatesDrawerEditContainerServices, setIsRatesDrawerEditContainerServices] =
     useState(false);
   const [expDataSourceLoading, setExpDataSourceLoading] = useState(false);
+  const [servicesLoading, setServicesLoading] = useState(false);
   const [selectedAction, setSelectedAction] = useState(false);
   const [cntLedgers, setCntLedgers] = useState([]);
   const [selectedContainer, setSelectedContainer] = useState(false);
@@ -123,6 +124,7 @@ const ContainerDrawer = (props) => {
     console.log('onManualServicesOnlyChange selectedContainer: ', selectedContainer);
     event.stopPropagation();
     setExpDataSourceLoading(true);
+    setServicesLoading(true);
     zbrtContainerManualServicesOnly({
       method: 'POST',
       account_id: child_account.data?.id,
@@ -135,11 +137,13 @@ const ContainerDrawer = (props) => {
         console.log('zbrtsDailyFeeDoc res: ', res);
         setContainerState();
         setExpDataSourceLoading(false);
+        setServicesLoading(false);
       })
       .catch(() => {
         console.log('Oops onManualServicesOnlyChange errors!');
         message.error('Something went wrong!');
         setExpDataSourceLoading(false);
+        setServicesLoading(false);
       });
   }
 
@@ -237,6 +241,7 @@ const ContainerDrawer = (props) => {
       selectedContainerId,
     );
     setExpDataSourceLoading(true);
+    setServicesLoading(true);
     zbrtContainerManualService({
       method: 'DELETE',
       account_id: child_account.data?.id,
@@ -247,11 +252,13 @@ const ContainerDrawer = (props) => {
         console.log('zbrtsDailyFeeDoc res: ', res);
         setContainerState();
         setExpDataSourceLoading(false);
+        setServicesLoading(false);
       })
       .catch(() => {
         console.log('Oops btn_delete_manual_service_line_clicked errors!');
         message.error('Something went wrong!');
         setExpDataSourceLoading(false);
+        setServicesLoading(false);
       });
   };
 
@@ -360,6 +367,7 @@ const ContainerDrawer = (props) => {
                     <Table
                       rowKey={(record) => record.id + record.nomenclature_key}
                       dataSource={manservs}
+                      loading={servicesLoading}
                       columns={columns_manual_services}
                       pagination={false}
                       showHeader
@@ -370,6 +378,7 @@ const ContainerDrawer = (props) => {
                       onRatesDrawerClose={onRatesDrawerClose}
                       isRatesDrawerVisible={isRatesDrawerEditContainerServices}
                       setExpDataSourceLoading={setExpDataSourceLoading}
+                      setServicesLoading={setServicesLoading}
                       setIsRatesDrawerEditContainerServices={setIsRatesDrawerEditContainerServices}
                       selectedContainer={selectedContainer}
                       setSelectedContainer={setSelectedContainer}
@@ -397,6 +406,7 @@ const ContainerDrawer = (props) => {
                         record.source?.id + record.metadata?.rate_jobj?.nomenclature_key
                       }
                       dataSource={cntLedgers}
+                      loading={servicesLoading}
                       columns={columns}
                       pagination={false}
                       showHeader
