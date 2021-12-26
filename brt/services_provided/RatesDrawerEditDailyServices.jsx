@@ -3,7 +3,12 @@ import { useMediaQuery } from 'react-responsive';
 import numeral from 'numeral';
 import { useIntl, connect } from 'umi';
 import { Drawer, Collapse, Card, Table, Input, InputNumber, Form, Button, message } from 'antd';
-import { zbrts, zbrtsDailyFeeDoc, zbrtsDailyFee, zbrtLedgersDebit } from '@/pages/brt-portal/services/zbrt';
+import {
+  zbrts,
+  zbrtsDailyFeeDoc,
+  zbrtsDailyFee,
+  zbrtLedgersDebit,
+} from '@/pages/brt-portal/services/zbrt';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from 'onnet-portal/core/style.less';
 import { branchEndObjects, dateToGregorian } from '@/pages/onnet-portal/core/utils/subroutine';
@@ -82,7 +87,7 @@ const RatesDrawerEditDailyServices = (props) => {
     console.log('Submit values: ', values);
     setExpDataSourceLoading(true);
     setIsRatesDrawerEditDailyServices(false);
-   zbrtLedgersDebit({
+    zbrtLedgersDebit({
       method: 'PUT',
       account_id: child_account.data?.id,
       data: {
@@ -104,21 +109,21 @@ const RatesDrawerEditDailyServices = (props) => {
         },
         period: {
           start: dailyFeeDocDate,
-//          start: dateToGregorian(createdFrom.add(3, 'hours').toDate()),
+          //          start: dateToGregorian(createdFrom.add(3, 'hours').toDate()),
         },
       },
     })
-//    zbrtsDailyFeeDoc({
-//      method: 'POST',
-//      account_id: child_account.data?.id,
-//      doc_id: dailyFeeDocId,
-//      data: {
-//        nomenclature_key: selectedService.nomenclature_key,
-//        quantity: values.quantity,
-//        registry_num: values.registry_num,
-//        //    rate_path: selectedService.nomenclature_key,
-//      },
-//    })
+      //    zbrtsDailyFeeDoc({
+      //      method: 'POST',
+      //      account_id: child_account.data?.id,
+      //      doc_id: dailyFeeDocId,
+      //      data: {
+      //        nomenclature_key: selectedService.nomenclature_key,
+      //        quantity: values.quantity,
+      //        registry_num: values.registry_num,
+      //        //    rate_path: selectedService.nomenclature_key,
+      //      },
+      //    })
       .then((res) => {
         console.log('zbrtsDailyFeeDoc res: ', res);
         //     message.info(`Service successfully added.`);

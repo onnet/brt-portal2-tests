@@ -5,7 +5,17 @@ import { useMediaQuery } from 'react-responsive';
 import { useIntl, connect } from 'umi';
 import moment from 'moment';
 import numeral from 'numeral';
-import { DatePicker, Drawer, Card, Table, Button, Form, InputNumber, Switch, Popconfirm } from 'antd';
+import {
+  DatePicker,
+  Drawer,
+  Card,
+  Table,
+  Button,
+  Form,
+  InputNumber,
+  Switch,
+  Popconfirm,
+} from 'antd';
 import { PlusCircleOutlined, DeleteOutlined } from '@ant-design/icons';
 import { gregorianToDate, dateToGregorian } from 'onnet-portal/core/utils/subroutine';
 import { ledgers_by_source, zbrtLedgersDebit, zbrtLedgers } from '@/pages/brt-portal/services/zbrt';
@@ -22,11 +32,11 @@ const OneTimeSvcDrawer = (props) => {
   const [createdFrom] = useState(moment().subtract(7, 'days').startOf('day'));
   const [today] = useState(moment().endOf('day'));
   const [createdTo] = useState(moment().add(22, 'days').endOf('day'));
-//  const [createdTo] = useState(moment().add(1, 'month').endOf('day'));
+  //  const [createdTo] = useState(moment().add(1, 'month').endOf('day'));
 
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
   const [dataSource, setDataSource] = useState([]);
-  const [dataSourceLoading] = useState(false);
+  const [dataSourceLoading, setDataSourceLoading] = useState(false);
 
   const {
     settings,
@@ -52,6 +62,7 @@ const OneTimeSvcDrawer = (props) => {
 
   function setLedgersState() {
     setLedgersBag([]);
+    setDataSourceLoading(true);
     ledgers_by_source({
       account_id: child_account.data.id,
       ledgers_source: 'manual_addons',
@@ -63,8 +74,12 @@ const OneTimeSvcDrawer = (props) => {
         console.log('ledgers_by_source resp: ', resp);
         setLedgersBag(resp.data);
         setDataSource(resp.data);
+        setDataSourceLoading(false);
       })
-      .catch(() => console.log('Oops errors!'));
+      .catch(() => {
+        setDataSourceLoading(false);
+        console.log('Oops errors!');
+      });
   }
 
   const onServiceSelect = (record) => {
@@ -85,6 +100,7 @@ const OneTimeSvcDrawer = (props) => {
 
   const handleSubmit = (values) => {
     console.log('Submit values: ', values);
+    setDataSourceLoading(true);
     zbrtLedgersDebit({
       method: 'PUT',
       account_id: child_account.data?.id,
@@ -105,7 +121,7 @@ const OneTimeSvcDrawer = (props) => {
           unit: 'unit',
         },
         period: {
-  //        start: dateToGregorian(new Date()),
+          //        start: dateToGregorian(new Date()),
           start: dateToGregorian(values.feedate.toDate()),
         },
       },
@@ -113,6 +129,7 @@ const OneTimeSvcDrawer = (props) => {
       console.log('zberLedgersDebit res: ', res);
       setLedgersState();
       SetSalesState();
+      setDataSourceLoading(false);
     });
     form.resetFields();
     setSelectedService(false);
@@ -202,31 +219,34 @@ const OneTimeSvcDrawer = (props) => {
       dataIndex: 'delete',
       key: 'delete',
       align: 'center',
-      render: (text, record) =>
-    //    moment(gregorianToDate(record?.period?.start)).isSame(new Date(), 'day') ? (
-          <Popconfirm
-            title={`${formatMessage({
-              id: 'core.DeleteThisLedger',
-              defaultMessage: 'Delete this ledger',
-            })}?`}
-            okText={formatMessage({ id: 'core.Delete', defaultMessage: 'Delete' })}
-            cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
-            onConfirm={() => {
-              zbrtLedgers({
-                method: 'DELETE',
-                account_id: child_account.data?.id,
-                ledger_id: record.id,
-              }).then((res) => {
-                console.log('zbrtLedgers DELETE res: ', res);
-                setLedgersState();
-                SetSalesState();
-              });
-            }}
-          >
-            <Button type="link">
-              <DeleteOutlined />
-            </Button>
-          </Popconfirm>
+      render: (text, record) => (
+        //    moment(gregorianToDate(record?.period?.start)).isSame(new Date(), 'day') ? (
+        <Popconfirm
+          title={`${formatMessage({
+            id: 'core.DeleteThisLedger',
+            defaultMessage: 'Delete this ledger',
+          })}?`}
+          okText={formatMessage({ id: 'core.Delete', defaultMessage: 'Delete' })}
+          cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+          onConfirm={() => {
+            setDataSourceLoading(true);
+            zbrtLedgers({
+              method: 'DELETE',
+              account_id: child_account.data?.id,
+              ledger_id: record.id,
+            }).then((res) => {
+              console.log('zbrtLedgers DELETE res: ', res);
+              setLedgersState();
+              SetSalesState();
+              setDataSourceLoading(false);
+            });
+          }}
+        >
+          <Button type="link">
+            <DeleteOutlined />
+          </Button>
+        </Popconfirm>
+      ),
       //  ) : null,
     },
   ];
@@ -332,9 +352,9 @@ const OneTimeSvcDrawer = (props) => {
                       <DatePicker
                         format="DD.MM.YYYY"
                         style={{ marginLeft: '1em', display: 'inline-flex' }}
-  disabledDate={(current) => {
-     return createdFrom  >= current || createdTo <= current;
-     }}
+                        disabledDate={(current) => {
+                          return createdFrom >= current || createdTo <= current;
+                        }}
                       />
                     </Form.Item>
 

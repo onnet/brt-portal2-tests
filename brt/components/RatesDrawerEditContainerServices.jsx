@@ -34,6 +34,7 @@ const RatesDrawerEditContainerServices = (props) => {
     setSelectedContainer,
     setExpDataSourceLoading,
     setIsRatesDrawerEditContainerServices,
+    setContainerState,
   } = props;
 
   const [form] = Form.useForm();
@@ -96,6 +97,7 @@ const RatesDrawerEditContainerServices = (props) => {
           throw err_obj;
         }
         setExpDataSourceLoading(false);
+        setContainerState();
       })
       .catch(() => {
         console.log('Oops add service_line errors!');

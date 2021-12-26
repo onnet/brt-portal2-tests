@@ -173,7 +173,7 @@ const ContainerDrawer = (props) => {
       dataIndex: 'name',
       key: 'name',
       width: '50%',
-      render: (text, record) => record.full_name,
+      render: (text, record) => record.name,
     },
     {
       title: formatMessage({ id: 'core.Rate', defaultMessage: 'Rate' }),
@@ -328,60 +328,59 @@ const ContainerDrawer = (props) => {
             </Card>
           </Panel>
           {/*  !(cntLedgers?.length > 0) && selectedContainer?.id?.startsWith('cnt-') ? (  */}
-            <Panel
-              header=<Fragment>
-                {formatMessage({
-                  id: 'core.Manually_added_services',
-                  defaultMessage: 'Manually added services',
-                })}
-                <span style={{ float: 'right', display: 'inline-flex' }}>
-                  {!isSmallDevice
-                    ? `${formatMessage({
-                        id: 'core.bill_manually_added_services_only',
-                        defaultMessage: 'bill manually added services only',
-                      })}: `
-                    : null}
-                  <Switch
-                    key={`switch${selectedContainer?.id}`}
-                    checked={selectedContainer?.manual_services_only}
-                    onChange={(checked, event) => onManualServicesOnlyChange(checked, event)}
-                    loading={expDataSourceLoading}
-                    style={{ marginLeft: '0.5em', marginTop: '0.2em' }}
-                    size="small"
-                  />
-                </span>
-              </Fragment>
-              key="2"
-            >
-              <Card hoverable className={styles.card} {...cardProps} key="cntmanualservices">
-                <Card.Meta
-                  description={
-                    <Fragment>
-                      <Table
-                        rowKey={(record) => record.id + record.nomenclature_key}
-                        dataSource={manservs}
-                        columns={columns_manual_services}
-                        pagination={false}
-                        showHeader
-                        size="small"
-                      />
-
-                      <RatesDrawerEditContainerServices
-                        onRatesDrawerClose={onRatesDrawerClose}
-                        isRatesDrawerVisible={isRatesDrawerEditContainerServices}
-                        setExpDataSourceLoading={setExpDataSourceLoading}
-                        setIsRatesDrawerEditContainerServices={
-                          setIsRatesDrawerEditContainerServices
-                        }
-                        selectedContainer={selectedContainer}
-                        setSelectedContainer={setSelectedContainer}
-                      />
-                    </Fragment>
-                  }
+          <Panel
+            header=<Fragment>
+              {formatMessage({
+                id: 'core.Manually_added_services',
+                defaultMessage: 'Manually added services',
+              })}
+              <span style={{ float: 'right', display: 'inline-flex' }}>
+                {!isSmallDevice
+                  ? `${formatMessage({
+                      id: 'core.bill_manually_added_services_only',
+                      defaultMessage: 'bill manually added services only',
+                    })}: `
+                  : null}
+                <Switch
+                  key={`switch${selectedContainer?.id}`}
+                  checked={selectedContainer?.manual_services_only}
+                  onChange={(checked, event) => onManualServicesOnlyChange(checked, event)}
+                  loading={expDataSourceLoading}
+                  style={{ marginLeft: '0.5em', marginTop: '0.2em' }}
+                  size="small"
                 />
-              </Card>
-            </Panel>
-{ /*         ) : null  */ } 
+              </span>
+            </Fragment>
+            key="2"
+          >
+            <Card hoverable className={styles.card} {...cardProps} key="cntmanualservices">
+              <Card.Meta
+                description={
+                  <Fragment>
+                    <Table
+                      rowKey={(record) => record.id + record.nomenclature_key}
+                      dataSource={manservs}
+                      columns={columns_manual_services}
+                      pagination={false}
+                      showHeader
+                      size="small"
+                    />
+
+                    <RatesDrawerEditContainerServices
+                      onRatesDrawerClose={onRatesDrawerClose}
+                      isRatesDrawerVisible={isRatesDrawerEditContainerServices}
+                      setExpDataSourceLoading={setExpDataSourceLoading}
+                      setIsRatesDrawerEditContainerServices={setIsRatesDrawerEditContainerServices}
+                      selectedContainer={selectedContainer}
+                      setSelectedContainer={setSelectedContainer}
+                      setContainerState={setContainerState}
+                    />
+                  </Fragment>
+                }
+              />
+            </Card>
+          </Panel>
+          {/*         ) : null  */}
           {cntLedgers && cntLedgers.length > 0 ? (
             <Panel
               header={formatMessage({
