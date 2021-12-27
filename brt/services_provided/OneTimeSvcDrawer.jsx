@@ -181,6 +181,12 @@ const OneTimeSvcDrawer = (props) => {
       render: (text, record) => record?.metadata?.rate_jobj?.name,
     },
     {
+      title: formatMessage({ id: 'core.Container', defaultMessage: 'Container' }),
+      dataIndex: 'car_number',
+      key: 'car_number',
+      render: (text, record) => record?.metadata?.cnt_jobj?.car_number,
+    },
+    {
       title: formatMessage({ id: 'core.Rate', defaultMessage: 'Rate' }),
       dataIndex: 'rate',
       key: 'rate',
