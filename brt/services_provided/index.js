@@ -522,7 +522,8 @@ const ServicesProvided = (props) => {
       },
     ];
     //    const cols = authority?.currentAuthority?.includes('manage_services') ? cols_base.concat(cols_plus) : cols_base;
-    const cols = cols_base.concat(cols_plus);
+    const cols = cols_base;
+    //  const cols = cols_base.concat(cols_plus);
     return (
       <Table
         columns={cols}
