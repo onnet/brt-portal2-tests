@@ -398,6 +398,7 @@ export default {
   'core.DepartureRegistry': 'Departure registry',
   'core.ArrivalRegistry': 'Arrival registry',
   'core.StorageRegistry': 'Storage registry',
+  'core.OtherServicesRegistry': 'Other services registry',
   'core.AbsentInPortal': 'Absent in portal',
   'core.AbsentInMDM': 'Absent in MDM',
   'core.AbsentInTOS': 'Absent in TOS',
