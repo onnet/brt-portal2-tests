@@ -225,6 +225,13 @@ export function zbrtDailyFeeTo1C(params: FormDataTyp): Promise<any> {
   );
 }
 
+export function zbrtDailyFeeManualServicesOnly(params: FormDataTyp): Promise<any> {
+  return kzRequest(
+    `${accountsUrl(params)}/zbrts/daily_fee/${params.daily_fee_doc_id}/manual_services_only`,
+    params,
+  );
+}
+
 export function zbrtsAPPI(params: FormDataTyp): Promise<any> {
   return kzRequest(`${accountsUrl(params)}/zbrts/appi${timeRange(params)}`, params);
 }

@@ -17,9 +17,13 @@ import * as _ from 'lodash';
 import numeral from 'numeral';
 
 import { PageHeaderWrapper } from '@ant-design/pro-layout';
-import { zbrtsDailyFee, zbrtsDailyFeeDoc } from '@/pages/brt-portal/services/zbrt';
-import { zbrtDailyFeeToDv } from '@/pages/brt-portal/services/zbrt';
-import { zbrtDailyFeeTo1C } from '@/pages/brt-portal/services/zbrt';
+import {
+  zbrtsDailyFee,
+  zbrtsDailyFeeDoc,
+  zbrtDailyFeeManualServicesOnly,
+  zbrtDailyFeeToDv,
+  zbrtDailyFeeTo1C,
+} from '@/pages/brt-portal/services/zbrt';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
 import styles from 'onnet-portal/core/style.less';
@@ -455,6 +459,22 @@ const ServicesProvided = (props) => {
                 </Popconfirm>
               </Fragment>
             )}
+            <span style={{ float: 'right', display: 'inline-flex' }}>
+              {!isSmallDevice
+                ? `${formatMessage({
+                    id: 'core.bill_manually_added_services_only',
+                    defaultMessage: 'bill manually added services only',
+                  })}: `
+                : null}
+              <Switch
+                key={`switch${record?.id}`}
+                checked={record?.manual_services_only}
+                onChange={(checked, event) => onManualServicesOnlyChange(record?.id, checked, event)}
+                loading={expDataSourceLoading}
+                style={{ marginLeft: '0.5em', marginTop: '0.2em' }}
+                size="small"
+              />
+            </span>
           </Fragment>
         ),
         dataIndex: 'name',
@@ -538,6 +558,33 @@ const ServicesProvided = (props) => {
       />
     );
   };
+
+  function onManualServicesOnlyChange(daily_fee_doc_id, checked, event) {
+    console.log('onManualServicesOnlyChange checked: ', checked);
+    console.log('onManualServicesOnlyChange event: ', event);
+    console.log('onManualServicesOnlyChange daily_fee_doc_id: ', daily_fee_doc_id);
+    event.stopPropagation();
+    setExpDataSourceLoading(true);
+    zbrtDailyFeeManualServicesOnly({
+      method: 'POST',
+      account_id: child_account.data?.id,
+      daily_fee_doc_id,
+      data: {
+        manual_services_only: checked,
+      },
+    })
+      .then((res) => {
+        console.log('onManualServicesOnlyChange res: ', res);
+        setExpDataSourceLoading(false);
+        setTimeout(SetSalesState(), 3000);
+      })
+      .catch(() => {
+        console.log('Oops onManualServicesOnlyChange errors!');
+        message.error('Something went wrong!');
+        setExpDataSourceLoading(false);
+        SetSalesState();
+      });
+  }
 
   const btn_delete_service_line_clicked = (value, daily_fee_doc_id) => {
     console.log('btn_delete_service_line_clicked value: ', value);
