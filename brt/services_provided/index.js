@@ -469,7 +469,9 @@ const ServicesProvided = (props) => {
               <Switch
                 key={`switch${record?.id}`}
                 checked={record?.manual_services_only}
-                onChange={(checked, event) => onManualServicesOnlyChange(record?.id, checked, event)}
+                onChange={(checked, event) =>
+                  onManualServicesOnlyChange(record?.id, checked, event)
+                }
                 loading={expDataSourceLoading}
                 style={{ marginLeft: '0.5em', marginTop: '0.2em' }}
                 size="small"
