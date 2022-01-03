@@ -39,8 +39,7 @@ const RatesDrawerEditDailyServices = (props) => {
     dailyFeeDocDate,
     createdFrom,
     createdTo,
-    setDataSales,
-    setDataSource,
+    setSalesState,
     setExpDataSourceLoading,
     setIsRatesDrawerEditDailyServices,
   } = props;
@@ -113,44 +112,13 @@ const RatesDrawerEditDailyServices = (props) => {
         },
       },
     })
-      //    zbrtsDailyFeeDoc({
-      //      method: 'POST',
-      //      account_id: child_account.data?.id,
-      //      doc_id: dailyFeeDocId,
-      //      data: {
-      //        nomenclature_key: selectedService.nomenclature_key,
-      //        quantity: values.quantity,
-      //        registry_num: values.registry_num,
-      //        //    rate_path: selectedService.nomenclature_key,
-      //      },
-      //    })
       .then((res) => {
         console.log('zbrtsDailyFeeDoc res: ', res);
         //     message.info(`Service successfully added.`);
         console.log('zbrtsDailyFeeDoc res: ', res);
         console.log('zbrtsDailyFeeDoc res.ok: ', res.ok);
         console.log('zbrtsDailyFeeDoc res.status: ', res.status);
-        if (res.status === 'success') {
-          zbrtsDailyFee({
-            account_id: child_account?.data?.id,
-            created_from: dateToGregorian(createdFrom.add(3, 'hours').toDate()),
-            created_to: dateToGregorian(createdTo.add(3, 'hours').toDate()),
-            method: 'GET',
-          })
-            .then((resp) => {
-              console.log('zbrtsDailyFee in btn_delete_service_line_clicked resp: ', resp);
-              setDataSales(resp.data);
-              setDataSource(resp.data);
-              setExpDataSourceLoading(false);
-            })
-            .catch(() => {
-              console.log('Oops zbrtsDailyFee in btn_delete_service_line_clicked errors!');
-              setExpDataSourceLoading(false);
-            });
-        } else {
-          const err_obj = { name: 'ResponseNotOkError', message: 'message', status: res.status };
-          throw err_obj;
-        }
+        setSalesState();
       })
       .catch(() => {
         console.log('Oops add service_line errors!');

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, Fragment } from 'react';
+import React, { useState, useEffect, Fragment, useRef } from 'react';
 import { useIntl, connect } from 'umi';
 import { Card, Switch, Table, DatePicker, Button, Popconfirm, Tooltip, message } from 'antd';
 import {
@@ -54,6 +54,8 @@ const ServicesProvided = (props) => {
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
   const { formatMessage } = useIntl();
 
+  const childFnRef = useRef();
+
   useEffect(() => {
     if (kz_account.data) {
       if (child_account.data && brt_child_account.data) SetSalesState();
@@ -86,9 +88,16 @@ const ServicesProvided = (props) => {
         setDataSource(resp.data);
         setDataSourceLoading(false);
         setExpDataSourceLoading(false);
+        setOneTimeSvcDrawerLedgersState();
       })
       .catch(() => console.log('Oops zbrtsDailyFee errors!'));
   }
+
+  const setOneTimeSvcDrawerLedgersState = () => {
+    if (childFnRef?.current) {
+      childFnRef.current();
+    }
+  };
 
   const onSearchChange = (value) => {
     console.log('Value: ', value);
@@ -207,7 +216,10 @@ const ServicesProvided = (props) => {
         ) : null,
     },
     {
-      title: formatMessage({ id: 'core.OtherServicesRegistry', defaultMessage: 'Other services registry' }),
+      title: formatMessage({
+        id: 'core.OtherServicesRegistry',
+        defaultMessage: 'Other services registry',
+      }),
       dataIndex: 'other_services_registry',
       key: 'other_services_registry',
       align: 'center',
@@ -733,6 +745,7 @@ const ServicesProvided = (props) => {
             isOneTimeSvcDrawerVisible={isOneTimeSvcDrawerVisible}
             onDrawerClose={onDrawerClose}
             SetSalesState={SetSalesState}
+            ref={childFnRef}
           />
           <RatesDrawerEditDailyServices
             onRatesDrawerClose={onRatesDrawerClose}
@@ -741,8 +754,7 @@ const ServicesProvided = (props) => {
             dailyFeeDocDate={dailyFeeDocDate}
             createdFrom={createdFrom}
             createdTo={createdTo}
-            setDataSales={setDataSales}
-            setDataSource={setDataSource}
+            setSalesState={SetSalesState}
             setExpDataSourceLoading={setExpDataSourceLoading}
             setIsRatesDrawerEditDailyServices={setIsRatesDrawerEditDailyServices}
           />

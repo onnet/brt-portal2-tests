@@ -1,4 +1,4 @@
-import React, { useState, useEffect, Fragment } from 'react';
+import React, { useState, useEffect, Fragment, forwardRef } from 'react';
 import * as _ from 'lodash';
 import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
@@ -25,7 +25,7 @@ import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
 import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
 import RatesDrawer from './RatesDrawer';
 
-const OneTimeSvcDrawer = (props) => {
+let OneTimeSvcDrawer = (props) => {
   const [isRatesDrawerVisible, setIsRatesDrawerVisible] = useState(false);
   const [selectedService, setSelectedService] = useState(false);
   const [ledgersBag, setLedgersBag] = useState([]);
@@ -46,6 +46,7 @@ const OneTimeSvcDrawer = (props) => {
     onDrawerClose,
     SetSalesState,
     isOneTimeSvcDrawerVisible,
+    refInstance,
   } = props;
 
   const [form] = Form.useForm();
@@ -81,6 +82,8 @@ const OneTimeSvcDrawer = (props) => {
         console.log('Oops errors!');
       });
   }
+
+  refInstance.current = setLedgersState;
 
   const onServiceSelect = (record) => {
     setIsRatesDrawerVisible(false);
@@ -301,164 +304,166 @@ const OneTimeSvcDrawer = (props) => {
   };
 
   return (
-    <>
-      <Drawer
-        title={
-          <b style={{ color: settings.primaryColor }}>
-            {`${formatMessage({ id: 'core.OneTimeFees', defaultMessage: 'One-time fees' })}: `}
-          </b>
-        }
-        width={isSmallDevice ? '100%' : '70%'}
-        placement="right"
-        onClose={onDrawerClose}
-        visible={isOneTimeSvcDrawerVisible}
-      >
-        {selectedService ? (
-          <Card hoverable className={styles.card} {...cardProps} key="addservice">
-            <Card.Meta
-              description={
-                <Fragment>
-                  <h3>Назначить услугу:</h3>
-                  <h2
-                    style={{
-                      color: settings.primaryColor,
-                      marginTop: '1em',
-                      marginBottom: '1.5em',
-                    }}
-                  >
-                    {selectedService?.name}
-                    <br />
-                    {`  Стоимость: ${numeral(selectedService?.rate)
-                      .format('0,0.00')
-                      .replace(/,/g, ' ')} руб/ед.`}
-                  </h2>
-                  <Form
-                    form={form}
-                    name="horizontal_login"
-                    layout="inline"
-                    onFinish={handleSubmit}
-                    initialValues={{ quantity: 1, feedate: today }}
-                  >
-                    <Form.Item
-                      name="quantity"
-                      label={
-                        <span>
-                          {formatMessage({ id: 'core.Quantity', defaultMessage: 'Quantity' })}
-                        </span>
-                      }
-                    >
-                      <InputNumber min={1} max={10000} />
-                    </Form.Item>
-
-                    <Form.Item
-                      name="feedate"
-                      label={
-                        <span>
-                          {formatMessage({ id: 'core.FeeDate', defaultMessage: 'Fee date' })}
-                        </span>
-                      }
-                    >
-                      <DatePicker
-                        format="DD.MM.YYYY"
-                        style={{ marginLeft: '1em', display: 'inline-flex' }}
-                        disabledDate={(current) => {
-                          return createdFrom >= current || createdTo <= current;
-                        }}
-                      />
-                    </Form.Item>
-
-                    <Form.Item shouldUpdate>
-                      {() => (
-                        <Button type="primary" htmlType="submit">
-                          {formatMessage({ id: 'core.AddFee', defaultMessage: 'Add fee' })}
-                        </Button>
-                      )}
-                    </Form.Item>
-                    <Form.Item>
-                      <Button type="primary" onClick={handleReset}>
-                        {formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
-                      </Button>
-                    </Form.Item>
-                  </Form>
-                </Fragment>
-              }
-            />
-          </Card>
-        ) : null}
-        <Card hoverable className={styles.card} {...cardProps} key="appliedfees">
+    <Drawer
+      title={
+        <b style={{ color: settings.primaryColor }}>
+          {`${formatMessage({ id: 'core.OneTimeFees', defaultMessage: 'One-time fees' })}: `}
+        </b>
+      }
+      width={isSmallDevice ? '100%' : '70%'}
+      placement="right"
+      onClose={onDrawerClose}
+      visible={isOneTimeSvcDrawerVisible}
+    >
+      {selectedService ? (
+        <Card hoverable className={styles.card} {...cardProps} key="addservice">
           <Card.Meta
-            title={
+            description={
               <Fragment>
-                {!isSmallDevice
-                  ? formatMessage({
-                      id: 'core.AppliedOneTimeFees',
-                      defaultMessage: 'Applied one-time fees',
-                    })
-                  : null}
-                <PlusCircleOutlined
+                <h3>Назначить услугу:</h3>
+                <h2
                   style={{
-                    marginLeft: '1em',
-                    display: 'inline-flex',
-                    cursor: 'pointer',
                     color: settings.primaryColor,
+                    marginTop: '1em',
+                    marginBottom: '1.5em',
                   }}
-                  onClick={() => setIsRatesDrawerVisible(true)}
-                />
+                >
+                  {selectedService?.name}
+                  <br />
+                  {`  Стоимость: ${numeral(selectedService?.rate)
+                    .format('0,0.00')
+                    .replace(/,/g, ' ')} руб/ед.`}
+                </h2>
+                <Form
+                  form={form}
+                  name="horizontal_login"
+                  layout="inline"
+                  onFinish={handleSubmit}
+                  initialValues={{ quantity: 1, feedate: today }}
+                >
+                  <Form.Item
+                    name="quantity"
+                    label={
+                      <span>
+                        {formatMessage({ id: 'core.Quantity', defaultMessage: 'Quantity' })}
+                      </span>
+                    }
+                  >
+                    <InputNumber min={1} max={10000} />
+                  </Form.Item>
 
-                <HeaderSearch
-                  className={`${gh_styles.action} ${gh_styles.search}`}
-                  style={{
-                    marginLeft: '1em',
-                    display: 'inline-flex',
-                    color: settings.primaryColor,
-                  }}
-                  onSearch={(value) => {
-                    console.log('input', value);
-                  }}
-                  onChange={onSearchChange}
-                />
-                <p style={{ float: 'right', display: 'inline-flex' }}>
-                  {!isSmallDevice
-                    ? `${formatMessage({
-                        id: 'core.pagination',
-                        defaultMessage: 'pagination',
-                      })}: `
-                    : null}
-                  <Switch
-                    style={{ marginLeft: '1em', marginTop: '0.4em' }}
-                    checked={!!isPaginated}
-                    onChange={handlePagination}
-                    size="small"
-                  />
-                </p>
+                  <Form.Item
+                    name="feedate"
+                    label={
+                      <span>
+                        {formatMessage({ id: 'core.FeeDate', defaultMessage: 'Fee date' })}
+                      </span>
+                    }
+                  >
+                    <DatePicker
+                      format="DD.MM.YYYY"
+                      style={{ marginLeft: '1em', display: 'inline-flex' }}
+                      disabledDate={(current) => {
+                        return createdFrom >= current || createdTo <= current;
+                      }}
+                    />
+                  </Form.Item>
+
+                  <Form.Item shouldUpdate>
+                    {() => (
+                      <Button type="primary" htmlType="submit">
+                        {formatMessage({ id: 'core.AddFee', defaultMessage: 'Add fee' })}
+                      </Button>
+                    )}
+                  </Form.Item>
+                  <Form.Item>
+                    <Button type="primary" onClick={handleReset}>
+                      {formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+                    </Button>
+                  </Form.Item>
+                </Form>
               </Fragment>
             }
-            description={
-              <Table
-                dataSource={dataSource}
-                columns={columns}
-                pagination={isPaginated}
-                loading={dataSourceLoading}
-                size="small"
-                rowKey={(record) => record.id}
-                expandable={{ expandedRowRender }}
-              />
-            }
-          />
-          <RatesDrawer
-            onServiceSelect={onServiceSelect}
-            onRatesDrawerClose={onRatesDrawerClose}
-            isRatesDrawerVisible={isRatesDrawerVisible}
           />
         </Card>
-      </Drawer>
-    </>
+      ) : null}
+      <Card hoverable className={styles.card} {...cardProps} key="appliedfees">
+        <Card.Meta
+          title={
+            <Fragment>
+              {!isSmallDevice
+                ? formatMessage({
+                    id: 'core.AppliedOneTimeFees',
+                    defaultMessage: 'Applied one-time fees',
+                  })
+                : null}
+              <PlusCircleOutlined
+                style={{
+                  marginLeft: '1em',
+                  display: 'inline-flex',
+                  cursor: 'pointer',
+                  color: settings.primaryColor,
+                }}
+                onClick={() => setIsRatesDrawerVisible(true)}
+              />
+
+              <HeaderSearch
+                className={`${gh_styles.action} ${gh_styles.search}`}
+                style={{
+                  marginLeft: '1em',
+                  display: 'inline-flex',
+                  color: settings.primaryColor,
+                }}
+                onSearch={(value) => {
+                  console.log('input', value);
+                }}
+                onChange={onSearchChange}
+              />
+              <p style={{ float: 'right', display: 'inline-flex' }}>
+                {!isSmallDevice
+                  ? `${formatMessage({
+                      id: 'core.pagination',
+                      defaultMessage: 'pagination',
+                    })}: `
+                  : null}
+                <Switch
+                  style={{ marginLeft: '1em', marginTop: '0.4em' }}
+                  checked={!!isPaginated}
+                  onChange={handlePagination}
+                  size="small"
+                />
+              </p>
+            </Fragment>
+          }
+          description={
+            <Table
+              dataSource={dataSource}
+              columns={columns}
+              pagination={isPaginated}
+              loading={dataSourceLoading}
+              size="small"
+              rowKey={(record) => record.id}
+              expandable={{ expandedRowRender }}
+            />
+          }
+        />
+        <RatesDrawer
+          onServiceSelect={onServiceSelect}
+          onRatesDrawerClose={onRatesDrawerClose}
+          isRatesDrawerVisible={isRatesDrawerVisible}
+        />
+      </Card>
+    </Drawer>
   );
 };
 
-export default connect(({ settings, kz_account, child_account, brt_child_account }) => ({
+// export default connect(({ settings, kz_account, child_account, brt_child_account }) => ({
+
+OneTimeSvcDrawer = connect(({ settings, kz_account, child_account, brt_child_account }) => ({
   settings,
   kz_account,
   child_account,
   brt_child_account,
 }))(OneTimeSvcDrawer);
+
+export default React.forwardRef((props, ref) => <OneTimeSvcDrawer {...props} refInstance={ref} />);
