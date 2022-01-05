@@ -26,7 +26,7 @@ const ContainerDrawer = (props) => {
 
   useEffect(() => {
     console.log('Inside useEffect selectedContainer', selectedContainer);
-    if (kz_account.data) {
+    if (kz_account.data && selectedContainerId) {
       console.log('Inside useEffect 2');
 
       zbrtContainer({
