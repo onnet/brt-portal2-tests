@@ -106,7 +106,7 @@ const Invoices = (props) => {
       key: 'download_proforma_invoice',
       align: 'center',
       render: (text, record) => (
-        <DownloadAPPIDoc account_id={kz_account.data.id} doc_id={record.id} />
+        <DownloadAPPIDoc account_id={kz_account?.data?.id} doc_id={record?.id} />
       ),
     },
   ];

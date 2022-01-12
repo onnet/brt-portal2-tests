@@ -173,6 +173,23 @@ const ServicesProvided = (props) => {
           />
         ) : null,
     },
+    {
+      title: formatMessage({
+        id: 'core.OtherServicesRegistry',
+        defaultMessage: 'Other services registry',
+      }),
+      dataIndex: 'other_services_registry',
+      key: 'other_services_registry',
+      align: 'center',
+      render: (text, record) =>
+        record?.docs_attached?.other_services_registry ? (
+          <DownloadDailyFeeDoc
+            account_id={kz_account?.data?.id}
+            doc_id={record?.id}
+            filename={record?.docs_attached?.other_services_registry?.doc_id}
+          />
+        ) : null,
+    },
   ];
 
   const expandedRowRender = (record) => {
