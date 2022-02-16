@@ -29,10 +29,10 @@ let OneTimeSvcDrawer = (props) => {
   const [isRatesDrawerVisible, setIsRatesDrawerVisible] = useState(false);
   const [selectedService, setSelectedService] = useState(false);
   const [ledgersBag, setLedgersBag] = useState([]);
-  const [createdFrom] = useState(moment().subtract(7, 'days').startOf('day'));
-  const [today] = useState(moment().endOf('day'));
-  const [createdTo] = useState(moment().add(22, 'days').endOf('day'));
-  //  const [createdTo] = useState(moment().add(1, 'month').endOf('day'));
+  //  const [createdFrom] = useState(moment().subtract(7, 'days').startOf('day'));
+  //  const [today] = useState(moment().endOf('day'));
+  //  const [createdTo] = useState(moment().add(22, 'days').endOf('day'));
+  ////  const [createdTo] = useState(moment().add(1, 'month').endOf('day'));
 
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
   const [dataSource, setDataSource] = useState([]);
@@ -47,6 +47,9 @@ let OneTimeSvcDrawer = (props) => {
     SetSalesState,
     isOneTimeSvcDrawerVisible,
     refInstance,
+    createdFrom,
+    createdTo,
+    today,
   } = props;
 
   const [form] = Form.useForm();
@@ -59,16 +62,23 @@ let OneTimeSvcDrawer = (props) => {
       console.log('Inside useEffect 2');
       if (child_account.data) setLedgersState();
     }
-  }, [kz_account, brt_child_account, child_account]);
+    }, [kz_account, brt_child_account, child_account, createdFrom, createdTo, today,]);
+//  }, [kz_account, brt_child_account, child_account]);
 
-  function setLedgersState() {
+  function setLedgersState(crfrom, crto) {
+    console.log(`Inside setLedgersState(${crfrom}, ${crto})`);
     setLedgersBag([]);
+    setSelectedService(false);
     setDataSourceLoading(true);
     ledgers_by_source({
       account_id: child_account.data.id,
       ledgers_source: 'manual_addons',
-      created_from: dateToGregorian(createdFrom.add(3, 'hours').toDate()),
-      created_to: dateToGregorian(createdTo.add(3, 'hours').toDate()),
+      created_from: crfrom ? crfrom : dateToGregorian(createdFrom.toDate()),
+      created_to: crto ? crto : dateToGregorian(createdTo.toDate()),
+   //   created_from: crfrom ? crfrom : dateToGregorian(createdFrom.add(3, 'hours').toDate()),
+   //   created_to: crto ? crto : dateToGregorian(createdTo.add(3, 'hours').toDate()),
+      //    created_from: dateToGregorian(createdFrom.add(3, 'hours').toDate()),
+      //    created_to: dateToGregorian(createdTo.add(3, 'hours').toDate()),
       method: 'GET',
     })
       .then((resp) => {
@@ -86,12 +96,14 @@ let OneTimeSvcDrawer = (props) => {
   refInstance.current = setLedgersState;
 
   const onServiceSelect = (record) => {
+    form.resetFields();
     setIsRatesDrawerVisible(false);
     console.log('onServiceSelect record: ', record);
     setSelectedService(record);
   };
 
   const onRatesDrawerClose = () => {
+    console.log('onRatesDrawerClose!!!!!');
     setIsRatesDrawerVisible(false);
     //    setSelectedService(false);
   };

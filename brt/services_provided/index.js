@@ -49,6 +49,12 @@ const ServicesProvided = (props) => {
   const [dailyFeeDocId, setDailyFeeDocId] = useState('');
   const [dailyFeeDocDate, setDailyFeeDocDate] = useState('');
 
+  const [otsdCreatedFrom, setOtsdCreatedFrom] = useState(
+    moment().subtract(2, 'days').startOf('day'),
+  );
+  const [otsdCreatedTo, setOtsdCreatedTo] = useState(moment().add(27, 'days').endOf('day'));
+  const [otsdToday, setOtsdToday] = useState(moment().endOf('day'));
+
   const { dispatch, settings, kz_account, child_account, brt_child_account, authority } = props;
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
@@ -93,9 +99,9 @@ const ServicesProvided = (props) => {
       .catch(() => console.log('Oops zbrtsDailyFee errors!'));
   }
 
-  const setOneTimeSvcDrawerLedgersState = () => {
+  const setOneTimeSvcDrawerLedgersState = (crfrom, crto) => {
     if (childFnRef?.current) {
-      childFnRef.current();
+      childFnRef.current(crfrom, crto);
     }
   };
 
@@ -386,7 +392,7 @@ const ServicesProvided = (props) => {
   };
 
   const expandedRowRender = (record) => {
-    console.log('expandedRowTable record: ', record?.fees);
+    console.log(`expandedRowTable ${record?.id} record: `, record?.fees);
     console.log('expandedRowTable record: ', record?.id);
     const cols_base = [
       {
@@ -421,6 +427,38 @@ const ServicesProvided = (props) => {
                       setDailyFeeDocDate(record?.doc_date);
                       setIsRatesDrawerEditDailyServices(true);
                       console.log('Add service clicked: ', record?.id);
+                    }}
+                  />
+                </Tooltip>
+                <Tooltip
+                  placement="bottom"
+                  title={formatMessage({
+                    id: 'core.edit_services_btn',
+                    defaultMessage: 'edit services',
+                  })}
+                  arrowPointAtCenter
+                  color={settings.primaryColor}
+                >
+                  <Button
+                    danger
+                    type="link"
+                    size="small"
+                    icon={<EditOutlined style={{ color: settings.primaryColor }} />}
+                    onClick={() => {
+                      setDailyFeeDocId(record?.id);
+                      setDailyFeeDocDate(record?.doc_date);
+                      const crfrom = moment(gregorianToDate(record?.doc_date)).clone().startOf('day');
+                      const crto = moment(gregorianToDate(record?.doc_date)).clone().endOf('day');
+                      const crtoday = moment(gregorianToDate(record?.doc_date)).clone();
+                      setOtsdCreatedFrom(crfrom);
+                      setOtsdCreatedTo(crto);
+                      setOtsdToday(crtoday);
+                 //     setOneTimeSvcDrawerLedgersState(
+                 //       dateToGregorian(crfrom.toDate()),
+                 //       dateToGregorian(crto.toDate()),
+                 //     );
+                      setIsOneTimeSvcDrawerVisible(true);
+                      console.log('Edit dailyfee services clicked: ', record?.id);
                     }}
                   />
                 </Tooltip>
@@ -680,8 +718,8 @@ const ServicesProvided = (props) => {
                   <Tooltip
                     placement="bottom"
                     title={formatMessage({
-                      id: 'core.add_edit_service_btn',
-                      defaultMessage: 'add service',
+                      id: 'core.edit_services_btn',
+                      defaultMessage: 'edit services',
                     })}
                     arrowPointAtCenter
                     color={settings.primaryColor}
@@ -693,7 +731,20 @@ const ServicesProvided = (props) => {
                         cursor: 'pointer',
                         color: settings.primaryColor,
                       }}
-                      onClick={() => setIsOneTimeSvcDrawerVisible(true)}
+                      onClick={() => {
+                      const crfrom = moment().clone().subtract(2, 'days').startOf('day');
+                      const crto = moment().clone().add(27, 'days').endOf('day');
+                      setOtsdCreatedFrom(crfrom);
+                      setOtsdCreatedTo(crto);
+                    //    setOtsdCreatedFrom(createdFrom);
+                    //    setOtsdCreatedTo(createdTo);
+                        setOtsdToday(moment().endOf('day'));
+                     //   setOneTimeSvcDrawerLedgersState(
+                     //     dateToGregorian(createdFrom.toDate()),
+                     //     dateToGregorian(createdTo.toDate()),
+                     //   );
+                        setIsOneTimeSvcDrawerVisible(true);
+                      }}
                     />
                   </Tooltip>
                   {!isSmallDevice ? (
@@ -746,6 +797,9 @@ const ServicesProvided = (props) => {
             onDrawerClose={onDrawerClose}
             SetSalesState={SetSalesState}
             ref={childFnRef}
+            createdFrom={otsdCreatedFrom}
+            createdTo={otsdCreatedTo}
+            today={otsdToday}
           />
           <RatesDrawerEditDailyServices
             onRatesDrawerClose={onRatesDrawerClose}
