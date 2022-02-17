@@ -283,6 +283,8 @@ let OneTimeSvcDrawer = (props) => {
                   setLedgersState={setLedgersState}
                   SetSalesState={SetSalesState}
                   setSelectedService={setSelectedService}
+                  createdFrom={createdFrom}
+                  createdTo={createdTo}
                 />
               </Fragment>
             }

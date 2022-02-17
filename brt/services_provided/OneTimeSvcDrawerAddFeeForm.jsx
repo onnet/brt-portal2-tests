@@ -33,6 +33,8 @@ let OneTimeSvcDrawerAddFeeForm = (props) => {
     setLedgersState,
     SetSalesState,
     setSelectedService,
+    createdFrom,
+    createdTo,
   } = props;
 
   const [form] = Form.useForm();

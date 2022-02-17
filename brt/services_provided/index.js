@@ -32,7 +32,6 @@ import { gregorianToDate, dateToGregorian } from 'onnet-portal/core/utils/subrou
 import DownloadDailyFeeDoc from '../components/DownloadDailyFeeDoc';
 import BRTChildrenTable from '../components/BRTChildrenTable';
 import OneTimeSvcDrawer from './OneTimeSvcDrawer';
-import RatesDrawerEditDailyServices from './RatesDrawerEditDailyServices';
 
 const { RangePicker } = DatePicker;
 
@@ -45,7 +44,6 @@ const ServicesProvided = (props) => {
   const [createdFrom, setCreatedFrom] = useState(moment().subtract(1, 'weeks').startOf('day'));
   const [createdTo, setCreatedTo] = useState(moment().endOf('day'));
   const [isOneTimeSvcDrawerVisible, setIsOneTimeSvcDrawerVisible] = useState(false);
-  const [isRatesDrawerEditDailyServices, setIsRatesDrawerEditDailyServices] = useState(false);
   const [dailyFeeDocId, setDailyFeeDocId] = useState('');
   const [dailyFeeDocDate, setDailyFeeDocDate] = useState('');
 
@@ -411,28 +409,6 @@ const ServicesProvided = (props) => {
                 <Tooltip
                   placement="bottom"
                   title={formatMessage({
-                    id: 'core.add_service_btn',
-                    defaultMessage: 'add service',
-                  })}
-                  arrowPointAtCenter
-                  color={settings.primaryColor}
-                >
-                  <Button
-                    danger
-                    type="link"
-                    size="small"
-                    icon={<PlusCircleOutlined style={{ color: settings.primaryColor }} />}
-                    onClick={() => {
-                      setDailyFeeDocId(record?.id);
-                      setDailyFeeDocDate(record?.doc_date);
-                      setIsRatesDrawerEditDailyServices(true);
-                      console.log('Add service clicked: ', record?.id);
-                    }}
-                  />
-                </Tooltip>
-                <Tooltip
-                  placement="bottom"
-                  title={formatMessage({
                     id: 'core.edit_services_btn',
                     defaultMessage: 'edit services',
                   })}
@@ -689,10 +665,6 @@ const ServicesProvided = (props) => {
     setIsOneTimeSvcDrawerVisible(false);
   };
 
-  const onRatesDrawerClose = () => {
-    setIsRatesDrawerEditDailyServices(false);
-  };
-
   if (!brt_child_account) return null;
 
   return (
@@ -802,17 +774,6 @@ const ServicesProvided = (props) => {
             createdFrom={otsdCreatedFrom}
             createdTo={otsdCreatedTo}
             today={otsdToday}
-          />
-          <RatesDrawerEditDailyServices
-            onRatesDrawerClose={onRatesDrawerClose}
-            isRatesDrawerVisible={isRatesDrawerEditDailyServices}
-            dailyFeeDocId={dailyFeeDocId}
-            dailyFeeDocDate={dailyFeeDocDate}
-            createdFrom={createdFrom}
-            createdTo={createdTo}
-            setSalesState={SetSalesState}
-            setExpDataSourceLoading={setExpDataSourceLoading}
-            setIsRatesDrawerEditDailyServices={setIsRatesDrawerEditDailyServices}
           />
         </Fragment>
       ) : (
