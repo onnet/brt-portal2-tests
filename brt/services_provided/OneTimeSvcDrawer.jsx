@@ -5,17 +5,7 @@ import { useMediaQuery } from 'react-responsive';
 import { useIntl, connect } from 'umi';
 import moment from 'moment';
 import numeral from 'numeral';
-import {
-  DatePicker,
-  Drawer,
-  Card,
-  Table,
-  Button,
-  Form,
-  InputNumber,
-  Switch,
-  Popconfirm,
-} from 'antd';
+import { DatePicker, Drawer, Card, Table, Button, InputNumber, Switch, Popconfirm } from 'antd';
 import { PlusCircleOutlined, DeleteOutlined } from '@ant-design/icons';
 import { gregorianToDate, dateToGregorian } from 'onnet-portal/core/utils/subroutine';
 import { ledgers_by_source, zbrtLedgersDebit, zbrtLedgers } from '@/pages/brt-portal/services/zbrt';
@@ -24,15 +14,12 @@ import styles from 'onnet-portal/core/style.less';
 import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
 import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
 import RatesDrawer from './RatesDrawer';
+import OneTimeSvcDrawerAddFeeForm from './OneTimeSvcDrawerAddFeeForm';
 
 let OneTimeSvcDrawer = (props) => {
   const [isRatesDrawerVisible, setIsRatesDrawerVisible] = useState(false);
   const [selectedService, setSelectedService] = useState(false);
   const [ledgersBag, setLedgersBag] = useState([]);
-  //  const [createdFrom] = useState(moment().subtract(7, 'days').startOf('day'));
-  //  const [today] = useState(moment().endOf('day'));
-  //  const [createdTo] = useState(moment().add(22, 'days').endOf('day'));
-  ////  const [createdTo] = useState(moment().add(1, 'month').endOf('day'));
 
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
   const [dataSource, setDataSource] = useState([]);
@@ -52,8 +39,6 @@ let OneTimeSvcDrawer = (props) => {
     today,
   } = props;
 
-  const [form] = Form.useForm();
-
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
   const { formatMessage } = useIntl();
 
@@ -62,11 +47,9 @@ let OneTimeSvcDrawer = (props) => {
       console.log('Inside useEffect 2');
       if (child_account.data) setLedgersState();
     }
-    }, [kz_account, brt_child_account, child_account, createdFrom, createdTo, today,]);
-//  }, [kz_account, brt_child_account, child_account]);
+  }, [kz_account, brt_child_account, child_account, createdFrom, createdTo, today]);
 
   function setLedgersState(crfrom, crto) {
-    console.log(`Inside setLedgersState(${crfrom}, ${crto})`);
     setLedgersBag([]);
     setSelectedService(false);
     setDataSourceLoading(true);
@@ -75,10 +58,6 @@ let OneTimeSvcDrawer = (props) => {
       ledgers_source: 'manual_addons',
       created_from: crfrom ? crfrom : dateToGregorian(createdFrom.toDate()),
       created_to: crto ? crto : dateToGregorian(createdTo.toDate()),
-   //   created_from: crfrom ? crfrom : dateToGregorian(createdFrom.add(3, 'hours').toDate()),
-   //   created_to: crto ? crto : dateToGregorian(createdTo.add(3, 'hours').toDate()),
-      //    created_from: dateToGregorian(createdFrom.add(3, 'hours').toDate()),
-      //    created_to: dateToGregorian(createdTo.add(3, 'hours').toDate()),
       method: 'GET',
     })
       .then((resp) => {
@@ -96,7 +75,6 @@ let OneTimeSvcDrawer = (props) => {
   refInstance.current = setLedgersState;
 
   const onServiceSelect = (record) => {
-    form.resetFields();
     setIsRatesDrawerVisible(false);
     console.log('onServiceSelect record: ', record);
     setSelectedService(record);
@@ -105,54 +83,6 @@ let OneTimeSvcDrawer = (props) => {
   const onRatesDrawerClose = () => {
     console.log('onRatesDrawerClose!!!!!');
     setIsRatesDrawerVisible(false);
-    //    setSelectedService(false);
-  };
-
-  //  const onInfoDrawerClose = () => {
-  //    setIsInfoDrawerVisible(false);
-  //    //    setSelectedService(false);
-  //  };
-
-  const handleSubmit = (values) => {
-    console.log('Submit values: ', values);
-    setDataSourceLoading(true);
-    zbrtLedgersDebit({
-      method: 'PUT',
-      account_id: child_account.data?.id,
-      data: {
-        amount: selectedService.rate * values.quantity,
-        description: selectedService.nomenclature_key,
-        metadata: {
-          rate_jobj: selectedService,
-          //        rate_path: selectedService.nomenclature_key,
-        },
-        source: {
-          service: 'manual_addons',
-          id: selectedService.nomenclature_key,
-        },
-        usage: {
-          type: 'manual_addon',
-          quantity: values.quantity,
-          unit: 'unit',
-        },
-        period: {
-          //        start: dateToGregorian(new Date()),
-          start: dateToGregorian(values.feedate.toDate()),
-        },
-      },
-    }).then((res) => {
-      console.log('zberLedgersDebit res: ', res);
-      setLedgersState();
-      SetSalesState();
-      setDataSourceLoading(false);
-    });
-    form.resetFields();
-    setSelectedService(false);
-  };
-
-  const handleReset = () => {
-    form.resetFields();
-    setSelectedService(false);
   };
 
   const onSearchChange = (value) => {
@@ -346,54 +276,14 @@ let OneTimeSvcDrawer = (props) => {
                     .format('0,0.00')
                     .replace(/,/g, ' ')} руб/ед.`}
                 </h2>
-                <Form
-                  form={form}
-                  name="horizontal_login"
-                  layout="inline"
-                  onFinish={handleSubmit}
-                  initialValues={{ quantity: 1, feedate: today }}
-                >
-                  <Form.Item
-                    name="quantity"
-                    label={
-                      <span>
-                        {formatMessage({ id: 'core.Quantity', defaultMessage: 'Quantity' })}
-                      </span>
-                    }
-                  >
-                    <InputNumber min={1} max={10000} />
-                  </Form.Item>
-
-                  <Form.Item
-                    name="feedate"
-                    label={
-                      <span>
-                        {formatMessage({ id: 'core.FeeDate', defaultMessage: 'Fee date' })}
-                      </span>
-                    }
-                  >
-                    <DatePicker
-                      format="DD.MM.YYYY"
-                      style={{ marginLeft: '1em', display: 'inline-flex' }}
-                      disabledDate={(current) => {
-                        return createdFrom >= current || createdTo <= current;
-                      }}
-                    />
-                  </Form.Item>
-
-                  <Form.Item shouldUpdate>
-                    {() => (
-                      <Button type="primary" htmlType="submit">
-                        {formatMessage({ id: 'core.AddFee', defaultMessage: 'Add fee' })}
-                      </Button>
-                    )}
-                  </Form.Item>
-                  <Form.Item>
-                    <Button type="primary" onClick={handleReset}>
-                      {formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
-                    </Button>
-                  </Form.Item>
-                </Form>
+                <OneTimeSvcDrawerAddFeeForm
+                  today={today}
+                  setDataSourceLoading={setDataSourceLoading}
+                  selectedService={selectedService}
+                  setLedgersState={setLedgersState}
+                  SetSalesState={SetSalesState}
+                  setSelectedService={setSelectedService}
+                />
               </Fragment>
             }
           />
@@ -468,8 +358,6 @@ let OneTimeSvcDrawer = (props) => {
     </Drawer>
   );
 };
-
-// export default connect(({ settings, kz_account, child_account, brt_child_account }) => ({
 
 OneTimeSvcDrawer = connect(({ settings, kz_account, child_account, brt_child_account }) => ({
   settings,

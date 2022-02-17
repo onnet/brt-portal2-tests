@@ -447,16 +447,18 @@ const ServicesProvided = (props) => {
                     onClick={() => {
                       setDailyFeeDocId(record?.id);
                       setDailyFeeDocDate(record?.doc_date);
-                      const crfrom = moment(gregorianToDate(record?.doc_date)).clone().startOf('day');
+                      const crfrom = moment(gregorianToDate(record?.doc_date))
+                        .clone()
+                        .startOf('day');
                       const crto = moment(gregorianToDate(record?.doc_date)).clone().endOf('day');
                       const crtoday = moment(gregorianToDate(record?.doc_date)).clone();
                       setOtsdCreatedFrom(crfrom);
                       setOtsdCreatedTo(crto);
                       setOtsdToday(crtoday);
-                 //     setOneTimeSvcDrawerLedgersState(
-                 //       dateToGregorian(crfrom.toDate()),
-                 //       dateToGregorian(crto.toDate()),
-                 //     );
+                      //     setOneTimeSvcDrawerLedgersState(
+                      //       dateToGregorian(crfrom.toDate()),
+                      //       dateToGregorian(crto.toDate()),
+                      //     );
                       setIsOneTimeSvcDrawerVisible(true);
                       console.log('Edit dailyfee services clicked: ', record?.id);
                     }}
@@ -732,17 +734,17 @@ const ServicesProvided = (props) => {
                         color: settings.primaryColor,
                       }}
                       onClick={() => {
-                      const crfrom = moment().clone().subtract(2, 'days').startOf('day');
-                      const crto = moment().clone().add(27, 'days').endOf('day');
-                      setOtsdCreatedFrom(crfrom);
-                      setOtsdCreatedTo(crto);
-                    //    setOtsdCreatedFrom(createdFrom);
-                    //    setOtsdCreatedTo(createdTo);
+                        const crfrom = moment().clone().subtract(2, 'days').startOf('day');
+                        const crto = moment().clone().add(27, 'days').endOf('day');
+                        setOtsdCreatedFrom(crfrom);
+                        setOtsdCreatedTo(crto);
+                        //    setOtsdCreatedFrom(createdFrom);
+                        //    setOtsdCreatedTo(createdTo);
                         setOtsdToday(moment().endOf('day'));
-                     //   setOneTimeSvcDrawerLedgersState(
-                     //     dateToGregorian(createdFrom.toDate()),
-                     //     dateToGregorian(createdTo.toDate()),
-                     //   );
+                        //   setOneTimeSvcDrawerLedgersState(
+                        //     dateToGregorian(createdFrom.toDate()),
+                        //     dateToGregorian(createdTo.toDate()),
+                        //   );
                         setIsOneTimeSvcDrawerVisible(true);
                       }}
                     />
