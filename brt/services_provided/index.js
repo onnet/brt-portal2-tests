@@ -44,8 +44,8 @@ const ServicesProvided = (props) => {
   const [createdFrom, setCreatedFrom] = useState(moment().subtract(1, 'weeks').startOf('day'));
   const [createdTo, setCreatedTo] = useState(moment().endOf('day'));
   const [isOneTimeSvcDrawerVisible, setIsOneTimeSvcDrawerVisible] = useState(false);
-  const [dailyFeeDocId, setDailyFeeDocId] = useState('');
-  const [dailyFeeDocDate, setDailyFeeDocDate] = useState('');
+  const [dailyFeeDocId, setDailyFeeDocId] = useState(false);
+  const [dailyFeeDocDate, setDailyFeeDocDate] = useState(false);
 
   const [otsdCreatedFrom, setOtsdCreatedFrom] = useState(
     moment().subtract(2, 'days').startOf('day'),
@@ -706,6 +706,8 @@ const ServicesProvided = (props) => {
                         color: settings.primaryColor,
                       }}
                       onClick={() => {
+                        setDailyFeeDocId(false);
+                        setDailyFeeDocDate(false);
                         const crfrom = moment().clone().subtract(2, 'days').startOf('day');
                         const crto = moment().clone().add(27, 'days').endOf('day');
                         setOtsdCreatedFrom(crfrom);
@@ -774,6 +776,8 @@ const ServicesProvided = (props) => {
             createdFrom={otsdCreatedFrom}
             createdTo={otsdCreatedTo}
             today={otsdToday}
+            dailyFeeDocId={dailyFeeDocId}
+            dailyFeeDocDate={dailyFeeDocDate}
           />
         </Fragment>
       ) : (

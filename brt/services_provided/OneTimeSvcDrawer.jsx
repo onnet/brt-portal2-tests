@@ -37,6 +37,8 @@ let OneTimeSvcDrawer = (props) => {
     createdFrom,
     createdTo,
     today,
+    dailyFeeDocId,
+    dailyFeeDocDate,
   } = props;
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
@@ -245,6 +247,15 @@ let OneTimeSvcDrawer = (props) => {
     );
   };
 
+  const dailyFeeDateNotice = dailyFeeDocDate ? (
+    <span>
+      Начислить услугу за
+      <Moment format="DD MMMM YYYY">{gregorianToDate(dailyFeeDocDate)}</Moment>:
+    </span>
+  ) : (
+    'Назначить услугу:'
+  );
+
   return (
     <Drawer
       title={
@@ -262,7 +273,7 @@ let OneTimeSvcDrawer = (props) => {
           <Card.Meta
             description={
               <Fragment>
-                <h3>Назначить услугу:</h3>
+                <h3>{dailyFeeDateNotice}</h3>
                 <h2
                   style={{
                     color: settings.primaryColor,
@@ -285,6 +296,8 @@ let OneTimeSvcDrawer = (props) => {
                   setSelectedService={setSelectedService}
                   createdFrom={createdFrom}
                   createdTo={createdTo}
+                  dailyFeeDocId={dailyFeeDocId}
+                  dailyFeeDocDate={dailyFeeDocDate}
                 />
               </Fragment>
             }

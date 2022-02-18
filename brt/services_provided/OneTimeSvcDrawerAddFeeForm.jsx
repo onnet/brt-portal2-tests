@@ -35,6 +35,8 @@ let OneTimeSvcDrawerAddFeeForm = (props) => {
     setSelectedService,
     createdFrom,
     createdTo,
+    dailyFeeDocId,
+    dailyFeeDocDate,
   } = props;
 
   const [form] = Form.useForm();
@@ -109,6 +111,7 @@ let OneTimeSvcDrawerAddFeeForm = (props) => {
         <DatePicker
           format="DD.MM.YYYY"
           style={{ marginLeft: '1em', display: 'inline-flex' }}
+          disabled={dailyFeeDocId ? true : false}
           disabledDate={(current) => {
             return createdFrom >= current || createdTo <= current;
           }}
