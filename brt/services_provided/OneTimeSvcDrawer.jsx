@@ -249,8 +249,7 @@ let OneTimeSvcDrawer = (props) => {
 
   const dailyFeeDateNotice = dailyFeeDocDate ? (
     <span>
-      Начислить услугу за
-      <Moment format="DD MMMM YYYY">{gregorianToDate(dailyFeeDocDate)}</Moment>:
+      Начислить услугу за <Moment format="DD MMMM YYYY">{gregorianToDate(dailyFeeDocDate)}</Moment>:
     </span>
   ) : (
     'Назначить услугу:'

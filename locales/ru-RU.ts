@@ -74,6 +74,12 @@ export default {
   'core.StorageServices': 'Хранение контейнеров',
   'core.OnArrival': 'По прибытию',
   'core.OnDeparture': 'По отправлению',
+  'core.OnContainerTrainArrival': 'По прибытию, в составе контейнерного поезда',
+  'core.OnContainerTrainDeparture': 'По отправлению, в составе контейнерного поезда',
+  'core.OnWagonGroupArrival': 'По прибытию, вагонов группами (на фитинговых платформах)',
+  'core.OnWagonGroupDeparture': 'По отправлению, вагонов группами',
+  'core.OnlyAutomobileServicePack':
+    'Поступающих и убывающих на авто (не связанное с прибытием и отправкой по ж/д)',
   'core.CraneOperations': 'Погрузо разгрузочные работы',
   'core.CustomsStorageServices': 'Услуги склада временного хранения (СВХ)',
   'core.TransportationServices': 'Транспортные услуги',

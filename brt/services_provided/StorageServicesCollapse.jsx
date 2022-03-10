@@ -20,8 +20,8 @@ const StorageServicesCollapse = (props) => {
   useEffect(() => {
     setOnArrivalGeneral(branchEndObjects(stRates?.arrival?.general_cnt, []).slice());
     setOnArrivalSpecial(branchEndObjects(stRates?.arrival?.special_cnt, []).slice());
-    setOnDepartureGeneral(branchEndObjects(stRates.departure?.general_cnt, []).slice());
-    setOnDepartureSpecial(branchEndObjects(stRates.departure?.special_cnt, []).slice());
+    setOnDepartureGeneral(branchEndObjects(stRates?.departure?.general_cnt, []).slice());
+    setOnDepartureSpecial(branchEndObjects(stRates?.departure?.special_cnt, []).slice());
   }, [stRates]);
 
   return (
