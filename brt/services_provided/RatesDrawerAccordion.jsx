@@ -8,17 +8,20 @@ import styles from 'onnet-portal/core/style.less';
 import { branchEndObjects } from '@/pages/onnet-portal/core/utils/subroutine';
 import ServicesPackCollapse from './ServicesPackCollapse';
 import StorageServicesCollapse from './StorageServicesCollapse';
+import LoadDischargeOperationsCollapse from './LoadDischargeOperationsCollapse';
 
 const { Panel } = Collapse;
 
 const RatesDrawerAccordion = (props) => {
   const [rates, setRates] = useState(false);
   const [craneOperations, setCraneOperations] = useState([]);
+  const [loadDischargeOperations, setLoadDischargeOperations] = useState([]);
   const [customsStorageServices, setCustomsStorageServices] = useState([]);
   const [transportationServices, setTransportationServices] = useState([]);
   const [otherServices, setOtherServices] = useState([]);
   const [waggonTerminalParkingServices, setWaggonTerminalParkingServices] = useState([]);
   const [contrailersServices, setContrailersServices] = useState([]);
+  const [repairServices, setRepairServices] = useState([]);
 
   const { kz_account, child_account, brt_child_account, onServiceSelect, rowCN } = props;
 
@@ -37,6 +40,7 @@ const RatesDrawerAccordion = (props) => {
             console.log('zbrts resp: ', resp);
             setRates(resp.data);
             setCraneOperations(branchEndObjects(resp.data?.crane_operations, []).slice());
+            setLoadDischargeOperations(branchEndObjects(resp.data?.load_discharge_prr, []).slice());
             setCustomsStorageServices(branchEndObjects(resp.data?.svh_services, []).slice());
             setTransportationServices(
               branchEndObjects(resp.data?.transportation_services, []).slice(),
@@ -46,6 +50,7 @@ const RatesDrawerAccordion = (props) => {
               branchEndObjects(resp.data?.waggon_terminal_parking, []).slice(),
             );
             setContrailersServices(branchEndObjects(resp.data?.contrailers, []).slice());
+            setRepairServices(branchEndObjects(resp.data?.repair_operations_service, []).slice());
           })
           .catch(() => console.log('Oops errors!'));
       }
@@ -122,12 +127,32 @@ const RatesDrawerAccordion = (props) => {
       </Panel>
       <Panel
         header={`3. ${formatMessage({
-          id: 'core.StorageServices',
-          defaultMessage: 'Storage services',
+          id: 'core.LoadDischargeOperations',
+          defaultMessage: 'Loading and unloading operations',
         })}`}
         key="3"
       >
-        <Card hoverable className={styles.card} {...cardProps} key="cntservices">
+        <Card hoverable className={styles.card} {...cardProps} key="loaddischargeoperations">
+          <Card.Meta
+            description={
+              <LoadDischargeOperationsCollapse
+                stRates={rates?.load_discharge_prr}
+                columns={columns}
+                onServiceSelect={onServiceSelect}
+                rowCN={rowCN}
+              />
+            }
+          />
+        </Card>
+      </Panel>
+      <Panel
+        header={`4. ${formatMessage({
+          id: 'core.StorageServices',
+          defaultMessage: 'Storage services',
+        })}`}
+        key="4"
+      >
+        <Card hoverable className={styles.card} {...cardProps} key="cntstorservices">
           <Card.Meta
             description={
               <StorageServicesCollapse
@@ -141,11 +166,11 @@ const RatesDrawerAccordion = (props) => {
         </Card>
       </Panel>
       <Panel
-        header={`4. ${formatMessage({
+        header={`5. ${formatMessage({
           id: 'core.CustomsStorageServices',
           defaultMessage: 'Customs storage services',
         })}`}
-        key="4"
+        key="5"
       >
         <Card hoverable className={styles.card} {...cardProps} key="customsstorageservices">
           <Card.Meta
@@ -171,11 +196,11 @@ const RatesDrawerAccordion = (props) => {
         </Card>
       </Panel>
       <Panel
-        header={`5. ${formatMessage({
+        header={`6. ${formatMessage({
           id: 'core.TransportationServices',
           defaultMessage: 'Transportation services',
         })}`}
-        key="5"
+        key="6"
       >
         <Card hoverable className={styles.card} {...cardProps} key="transportationservices">
           <Card.Meta
@@ -201,11 +226,11 @@ const RatesDrawerAccordion = (props) => {
         </Card>
       </Panel>
       <Panel
-        header={`6. ${formatMessage({
+        header={`7. ${formatMessage({
           id: 'core.OtherServices',
           defaultMessage: 'Other services',
         })}`}
-        key="6"
+        key="7"
       >
         <Card hoverable className={styles.card} {...cardProps} key="otherservices">
           <Card.Meta
@@ -231,11 +256,11 @@ const RatesDrawerAccordion = (props) => {
         </Card>
       </Panel>
       <Panel
-        header={`7. ${formatMessage({
+        header={`8. ${formatMessage({
           id: 'core.WaggonTerminalParkingServices',
           defaultMessage: 'Waggon Terminal Parkin gServices',
         })}`}
-        key="7"
+        key="8"
       >
         <Card hoverable className={styles.card} {...cardProps} key="waggon_terminal_parking">
           <Card.Meta
@@ -261,11 +286,11 @@ const RatesDrawerAccordion = (props) => {
         </Card>
       </Panel>
       <Panel
-        header={`8. ${formatMessage({
+        header={`9. ${formatMessage({
           id: 'core.ContrailersServices',
           defaultMessage: 'Contrailers',
         })}`}
-        key="8"
+        key="9"
       >
         <Card hoverable className={styles.card} {...cardProps} key="contrailers">
           <Card.Meta
@@ -273,6 +298,36 @@ const RatesDrawerAccordion = (props) => {
               <Table
                 rowKey={(record) => record.nomenclature_key}
                 dataSource={contrailersServices}
+                columns={columns}
+                pagination={false}
+                showHeader
+                size="small"
+                onRow={(record) => {
+                  return {
+                    onClick: () => {
+                      onServiceSelect(record);
+                    },
+                  };
+                }}
+                rowClassName={rowCN === 'cursorpointer' ? () => styles.cursorpointer : null}
+              />
+            }
+          />
+        </Card>
+      </Panel>
+      <Panel
+        header={`10. ${formatMessage({
+          id: 'core.RepairServices',
+          defaultMessage: 'Repair services',
+        })}`}
+        key="10"
+      >
+        <Card hoverable className={styles.card} {...cardProps} key="contrailers">
+          <Card.Meta
+            description={
+              <Table
+                rowKey={(record) => record.nomenclature_key}
+                dataSource={repairServices}
                 columns={columns}
                 pagination={false}
                 showHeader

@@ -80,10 +80,15 @@ export default {
   'core.OnWagonGroupDeparture': 'По отправлению, вагонов группами',
   'core.OnlyAutomobileServicePack':
     'Поступающих и убывающих на авто (не связанное с прибытием и отправкой по ж/д)',
-  'core.CraneOperations': 'Погрузо разгрузочные работы',
+  'core.CraneOperations': 'Крановые операции',
   'core.CustomsStorageServices': 'Услуги склада временного хранения (СВХ)',
   'core.TransportationServices': 'Транспортные услуги',
+  'core.LoadDischargeOperations': 'ПРР (Погрузо-разгрузочные работы) Ручные и механизированные',
+  'core.RepairServices': 'Ремонт',
   'core.OtherServices': 'Прочие услуги',
+  'core.WeightCalculationMethod': 'При весовом способе расчета, цена за 1тн.',
+  'core.VolumeCalculationMethod': 'При объемном способе расчета, цена за 1 м3.',
+  'core.SharePercentageCalculation': 'При долевом/процентном способе расчета',
   'core.WaggonTerminalParkingServices':
     'Размещение вагонов/фитинговых платформ на путях станции терминала',
   'core.ContrailersServices': 'Контрейлеры',
