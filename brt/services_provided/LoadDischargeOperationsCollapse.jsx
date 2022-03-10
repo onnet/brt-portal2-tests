@@ -19,7 +19,9 @@ const LoadDischargeOperationsCollapse = (props) => {
   useEffect(() => {
     setOnWeightCalculation(branchEndObjects(stRates?.weight_calculation, []).slice());
     setOnVolumetricCalculation(branchEndObjects(stRates?.volume_calculation, []).slice());
-    setOnSharePercentageCalculation(branchEndObjects(stRates?.share_percentage_calculation, []).slice());
+    setOnSharePercentageCalculation(
+      branchEndObjects(stRates?.share_percentage_calculation, []).slice(),
+    );
   }, [stRates]);
 
   return (

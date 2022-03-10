@@ -92,6 +92,7 @@ export default {
   'core.LoadDischargeOperations': 'Loading and unloading operations',
   'core.RepairServices': 'Repair services',
   'core.OtherServices': 'Other services',
+  'core.AutoOnly': 'Auto only',
   'core.WeightCalculationMethod': 'Weight calculation method',
   'core.VolumeCalculationMethod': 'Volume calculation method',
   'core.SharePercentageCalculation': 'Share percentage calculation method',

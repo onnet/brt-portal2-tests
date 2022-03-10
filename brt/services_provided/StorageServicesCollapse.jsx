@@ -14,6 +14,7 @@ const StorageServicesCollapse = (props) => {
   const [onArrivalSpecial, setOnArrivalSpecial] = useState([]);
   const [onDepartureGeneral, setOnDepartureGeneral] = useState([]);
   const [onDepartureSpecial, setOnDepartureSpecial] = useState([]);
+  const [onAutoOnly, setOnAutoOnly] = useState([]);
 
   const { formatMessage } = useIntl();
 
@@ -22,6 +23,7 @@ const StorageServicesCollapse = (props) => {
     setOnArrivalSpecial(branchEndObjects(stRates?.arrival?.special_cnt, []).slice());
     setOnDepartureGeneral(branchEndObjects(stRates?.departure?.general_cnt, []).slice());
     setOnDepartureSpecial(branchEndObjects(stRates?.departure?.special_cnt, []).slice());
+    setOnAutoOnly(branchEndObjects(stRates?.only_automobile, []).slice());
   }, [stRates]);
 
   return (
@@ -193,6 +195,36 @@ const StorageServicesCollapse = (props) => {
                   </Card>
                 </Panel>
               </Collapse>
+            }
+          />
+        </Card>
+      </Panel>
+      <Panel
+        header={formatMessage({
+          id: 'core.AutoOnly',
+          defaultMessage: 'Auto only',
+        })}
+        key="123"
+      >
+        <Card hoverable className={styles.card} {...cardProps} key="autoonlypanel">
+          <Card.Meta
+            description={
+              <Table
+                rowKey={(record) => record.nomenclature_key}
+                dataSource={onAutoOnly}
+                columns={columns}
+                pagination={false}
+                showHeader
+                size="small"
+                onRow={(record) => {
+                  return {
+                    onClick: () => {
+                      onServiceSelect(record);
+                    },
+                  };
+                }}
+                rowClassName={rowCN === 'cursorpointer' ? () => styles.cursorpointer : null}
+              />
             }
           />
         </Card>

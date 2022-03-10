@@ -86,6 +86,7 @@ export default {
   'core.LoadDischargeOperations': 'ПРР (Погрузо-разгрузочные работы) Ручные и механизированные',
   'core.RepairServices': 'Ремонт',
   'core.OtherServices': 'Прочие услуги',
+  'core.AutoOnly': 'По прибытию/отправлению авто',
   'core.WeightCalculationMethod': 'При весовом способе расчета, цена за 1тн.',
   'core.VolumeCalculationMethod': 'При объемном способе расчета, цена за 1 м3.',
   'core.SharePercentageCalculation': 'При долевом/процентном способе расчета',

@@ -159,7 +159,7 @@ const ServicesProvided = (props) => {
           />
         ) : null,
     },
-    {
+    /*    {
       title: formatMessage({ id: 'core.StorageRegistry', defaultMessage: 'Storage registry' }),
       dataIndex: 'storage_registry',
       key: 'storage_registry',
@@ -172,7 +172,7 @@ const ServicesProvided = (props) => {
             filename={record.docs_attached?.cnts_storage_registry?.doc_id}
           />
         ) : null,
-    },
+    }, */
     {
       title: formatMessage({
         id: 'core.OtherServicesRegistry',
