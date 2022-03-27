@@ -155,8 +155,8 @@ const RatesDrawerEditDailyServices = (props) => {
       title={
         <b style={{ color: settings.primaryColor }}>
           {formatMessage({
-            id: 'core.SelectService',
-            defaultMessage: 'Select service',
+            id: 'core.SelectService2',
+            defaultMessage: 'Select service2',
           })}
         </b>
       }
