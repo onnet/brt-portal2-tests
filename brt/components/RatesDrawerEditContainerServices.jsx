@@ -211,7 +211,7 @@ const RatesDrawerEditContainerServices = (props) => {
       ) : null}
 
       {rates && !selectedService ? (
-      <RatesDrawerAccordion onServiceSelect={onServiceSelect} rowCN={'cursorpointer'} />
+        <RatesDrawerAccordion onServiceSelect={onServiceSelect} rowCN={'cursorpointer'} />
       ) : null}
     </Drawer>
   );

@@ -271,13 +271,25 @@ const ServicesProvided = (props) => {
                 placement="left"
                 title={formatMessage({ id: 'core.send_btn', defaultMessage: 'send' })}
                 arrowPointAtCenter
-                color={settings.primaryColor}
+                color={
+                  record?.dv_account_services_report_sent_ts
+                    ? settings.secondaryColor
+                    : settings.primaryColor
+                }
               >
                 <Button
                   danger
                   type="link"
                   size="small"
-                  icon={<SendOutlined style={{ color: settings.primaryColor }} />}
+                  icon={
+                    <SendOutlined
+                      style={{
+                        color: record?.dv_account_services_report_sent_ts
+                          ? settings.secondaryColor
+                          : settings.primaryColor,
+                      }}
+                    />
+                  }
                 />
               </Tooltip>
             </Popconfirm>
@@ -319,13 +331,25 @@ const ServicesProvided = (props) => {
                 placement="bottom"
                 title={formatMessage({ id: 'core.send_btn', defaultMessage: 'send' })}
                 arrowPointAtCenter
-                color={settings.primaryColor}
+                color={
+                  record?.send_fees_to_bp1c_attempt
+                    ? settings.secondaryColor
+                    : settings.primaryColor
+                }
               >
                 <Button
                   danger
                   type="link"
                   size="small"
-                  icon={<SendOutlined style={{ color: settings.primaryColor }} />}
+                  icon={
+                    <SendOutlined
+                      style={{
+                        color: record?.send_fees_to_bp1c_attempt
+                          ? settings.secondaryColor
+                          : settings.primaryColor,
+                      }}
+                    />
+                  }
                 />
               </Tooltip>
             </Popconfirm>
