@@ -85,7 +85,9 @@ const ServicesPackSubCollapse = (props) => {
                           onRow={(record) => {
                             return {
                               onClick: () => {
-                                onServiceSelect(record);
+                                if (typeof onServiceSelect === 'function') {
+                                  onServiceSelect(record);
+                                }
                               },
                             };
                           }}
@@ -117,7 +119,9 @@ const ServicesPackSubCollapse = (props) => {
                           onRow={(record) => {
                             return {
                               onClick: () => {
-                                onServiceSelect(record);
+                                if (typeof onServiceSelect === 'function') {
+                                  onServiceSelect(record);
+                                }
                               },
                             };
                           }}
@@ -170,7 +174,9 @@ const ServicesPackSubCollapse = (props) => {
                           onRow={(record) => {
                             return {
                               onClick: () => {
-                                onServiceSelect(record);
+                                if (typeof onServiceSelect === 'function') {
+                                  onServiceSelect(record);
+                                }
                               },
                             };
                           }}
@@ -207,7 +213,9 @@ const ServicesPackSubCollapse = (props) => {
                           onRow={(record) => {
                             return {
                               onClick: () => {
-                                onServiceSelect(record);
+                                if (typeof onServiceSelect === 'function') {
+                                  onServiceSelect(record);
+                                }
                               },
                             };
                           }}
@@ -261,7 +269,9 @@ const ServicesPackSubCollapse = (props) => {
                           onRow={(record) => {
                             return {
                               onClick: () => {
-                                onServiceSelect(record);
+                                if (typeof onServiceSelect === 'function') {
+                                  onServiceSelect(record);
+                                }
                               },
                             };
                           }}
@@ -298,7 +308,9 @@ const ServicesPackSubCollapse = (props) => {
                           onRow={(record) => {
                             return {
                               onClick: () => {
-                                onServiceSelect(record);
+                                if (typeof onServiceSelect === 'function') {
+                                  onServiceSelect(record);
+                                }
                               },
                             };
                           }}
@@ -351,7 +363,9 @@ const ServicesPackSubCollapse = (props) => {
                           onRow={(record) => {
                             return {
                               onClick: () => {
-                                onServiceSelect(record);
+                                if (typeof onServiceSelect === 'function') {
+                                  onServiceSelect(record);
+                                }
                               },
                             };
                           }}
@@ -388,7 +402,9 @@ const ServicesPackSubCollapse = (props) => {
                           onRow={(record) => {
                             return {
                               onClick: () => {
-                                onServiceSelect(record);
+                                if (typeof onServiceSelect === 'function') {
+                                  onServiceSelect(record);
+                                }
                               },
                             };
                           }}
@@ -437,7 +453,9 @@ const ServicesPackSubCollapse = (props) => {
                           onRow={(record) => {
                             return {
                               onClick: () => {
-                                onServiceSelect(record);
+                                if (typeof onServiceSelect === 'function') {
+                                  onServiceSelect(record);
+                                }
                               },
                             };
                           }}
@@ -469,7 +487,9 @@ const ServicesPackSubCollapse = (props) => {
                           onRow={(record) => {
                             return {
                               onClick: () => {
-                                onServiceSelect(record);
+                                if (typeof onServiceSelect === 'function') {
+                                  onServiceSelect(record);
+                                }
                               },
                             };
                           }}
