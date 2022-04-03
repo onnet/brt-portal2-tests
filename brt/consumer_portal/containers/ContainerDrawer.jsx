@@ -85,6 +85,16 @@ const ContainerDrawer = (props) => {
         _.get(record, 'metadata.rate_jobj.name', record.metadata.rate_path.join(' --> ')),
     },
     {
+      title: formatMessage({ id: 'core.Date', defaultMessage: 'Date' }),
+      dataIndex: 'date',
+      key: 'date',
+      align: 'center',
+      render: (text, record) =>
+          <Moment format="DD.MM.YYYY">
+              {gregorianToDate(record.period?.start)}
+          </Moment>,
+    },
+    {
       title: formatMessage({ id: 'core.Rate', defaultMessage: 'Rate' }),
       dataIndex: 'rate',
       key: 'rate',
