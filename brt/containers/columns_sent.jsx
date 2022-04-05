@@ -39,8 +39,11 @@ export const columns = (onDrawerOpen, formatMessage) => [
     dataIndex: 'created',
     key: 'created',
     align: 'center',
-    render: (text) => <Moment format="DD.MM.YYYY HH:mm">{gregorianToDate(text)}</Moment>,
-    sorter: (a, b) => a.created - b.created,
+    render: (text, record) =>
+       record.created ?
+         <Moment format="DD.MM.YYYY HH:mm">{gregorianToDate(text)}</Moment>
+         : "no_date",
+    sorter: (a, b) => (a.created || 0) - (b.created || 0),
   },
   {
     title: formatMessage({ id: 'core.DepartureDate', defaultMessage: 'Departure date' }),
