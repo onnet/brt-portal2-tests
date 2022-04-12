@@ -264,6 +264,7 @@ export default {
   'core.Reason': 'Основание',
   'core.VAT': 'НДС',
   'core.Contracts': 'Договоры',
+  'core.Contract': 'Договор',
   'core.Contract_period': 'Срок действия',
   'core.Contract_date': 'Начало действия',
   'core.Contacts': 'Контакты',
@@ -439,4 +440,5 @@ export default {
   'menu.accounting.statistics': 'Статистика',
   'core.bill_manually_added_services_only': 'учитывать только назначенные вручную',
   'core.change_to': 'Изменить на',
+  'core.number_sign': '№',
 };

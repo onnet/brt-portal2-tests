@@ -227,9 +227,9 @@ const StorageServicesCollapse = (props) => {
                 onRow={(record) => {
                   return {
                     onClick: () => {
-                                if (typeof onServiceSelect === 'function') {
-                                  onServiceSelect(record);
-                                }
+                      if (typeof onServiceSelect === 'function') {
+                        onServiceSelect(record);
+                      }
                     },
                   };
                 }}

@@ -89,10 +89,9 @@ const ContainerDrawer = (props) => {
       dataIndex: 'date',
       key: 'date',
       align: 'center',
-      render: (text, record) =>
-          <Moment format="DD.MM.YYYY">
-              {gregorianToDate(record.period?.start)}
-          </Moment>,
+      render: (text, record) => (
+        <Moment format="DD.MM.YYYY">{gregorianToDate(record.period?.start)}</Moment>
+      ),
     },
     {
       title: formatMessage({ id: 'core.Rate', defaultMessage: 'Rate' }),

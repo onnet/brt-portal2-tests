@@ -241,6 +241,7 @@ export default {
   'core.AssignService': 'Assign service',
   'core.RegistryNumber': 'Registry number',
   'core.Contracts': 'Contracts',
+  'core.Contract': 'Contract',
   'core.Contacts': 'Contacts',
   'core.Contract_period': 'Contract period',
   'core.Contract_date': 'Contract date',
@@ -506,4 +507,5 @@ export default {
   'menu.accounting.statistics': 'Statistics',
   'core.bill_manually_added_services_only': 'bill manually added services only',
   'core.change_to': 'Change to',
+  'core.number_sign': '#',
 };

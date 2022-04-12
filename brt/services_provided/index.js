@@ -143,6 +143,13 @@ const ServicesProvided = (props) => {
         ),
     },
     {
+      title: formatMessage({ id: 'core.Contract', defaultMessage: 'Contract' }),
+      dataIndex: 'doc_contract',
+      key: 'doc_contract',
+      render: (text, record) =>
+        record?.doc_contract ? <span>{record?.doc_contract.name}</span> : null,
+    },
+    {
       title: formatMessage({ id: 'core.Amount', defaultMessage: 'Amount' }),
       dataIndex: 'summ_money',
       key: 'summ_money',
@@ -170,11 +177,15 @@ const ServicesProvided = (props) => {
       align: 'center',
       render: (text, record) =>
         record?.docs_attached?.account_services_report ? (
-          <DownloadDailyFeeDoc
-            account_id={child_account?.data?.id}
-            doc_id={record?.id}
-            filename={record?.docs_attached?.account_services_report.doc_id}
-          />
+          <span>
+            {formatMessage({ id: 'core.number_sign', defaultMessage: '#' })}{' '}
+            {record?.docs_attached?.account_services_report.doc_number}
+            <DownloadDailyFeeDoc
+              account_id={child_account?.data?.id}
+              doc_id={record?.id}
+              filename={record?.docs_attached?.account_services_report.doc_id}
+            />
+          </span>
         ) : null,
     },
     {
@@ -184,11 +195,15 @@ const ServicesProvided = (props) => {
       align: 'center',
       render: (text, record) =>
         record?.docs_attached?.cnts_departure_registry ? (
-          <DownloadDailyFeeDoc
-            account_id={child_account?.data?.id}
-            doc_id={record?.id}
-            filename={record?.docs_attached?.cnts_departure_registry.doc_id}
-          />
+          <span>
+            {formatMessage({ id: 'core.number_sign', defaultMessage: '#' })}{' '}
+            {record?.docs_attached?.cnts_departure_registry.doc_number}
+            <DownloadDailyFeeDoc
+              account_id={child_account?.data?.id}
+              doc_id={record?.id}
+              filename={record?.docs_attached?.cnts_departure_registry.doc_id}
+            />
+          </span>
         ) : null,
     },
     {
@@ -198,11 +213,15 @@ const ServicesProvided = (props) => {
       align: 'center',
       render: (text, record) =>
         record?.docs_attached?.cnts_arrival_registry ? (
-          <DownloadDailyFeeDoc
-            account_id={child_account?.data?.id}
-            doc_id={record?.id}
-            filename={record?.docs_attached?.cnts_arrival_registry.doc_id}
-          />
+          <span>
+            {formatMessage({ id: 'core.number_sign', defaultMessage: '#' })}{' '}
+            {record?.docs_attached?.cnts_arrival_registry.doc_number}
+            <DownloadDailyFeeDoc
+              account_id={child_account?.data?.id}
+              doc_id={record?.id}
+              filename={record?.docs_attached?.cnts_arrival_registry.doc_id}
+            />
+          </span>
         ) : null,
     },
     {
@@ -212,11 +231,15 @@ const ServicesProvided = (props) => {
       align: 'center',
       render: (text, record) =>
         record?.docs_attached?.cnts_storage_registry ? (
-          <DownloadDailyFeeDoc
-            account_id={child_account?.data?.id}
-            doc_id={record?.id}
-            filename={record?.docs_attached?.cnts_storage_registry?.doc_id}
-          />
+          <span>
+            {formatMessage({ id: 'core.number_sign', defaultMessage: '#' })}{' '}
+            {record?.docs_attached?.cnts_storage_registry.doc_number}
+            <DownloadDailyFeeDoc
+              account_id={child_account?.data?.id}
+              doc_id={record?.id}
+              filename={record?.docs_attached?.cnts_storage_registry?.doc_id}
+            />
+          </span>
         ) : null,
     },
     {
@@ -229,11 +252,15 @@ const ServicesProvided = (props) => {
       align: 'center',
       render: (text, record) =>
         record?.docs_attached?.other_services_registry ? (
-          <DownloadDailyFeeDoc
-            account_id={child_account?.data?.id}
-            doc_id={record?.id}
-            filename={record?.docs_attached?.other_services_registry?.doc_id}
-          />
+          <span>
+            {formatMessage({ id: 'core.number_sign', defaultMessage: '#' })}{' '}
+            {record?.docs_attached?.other_services_registry.doc_number}
+            <DownloadDailyFeeDoc
+              account_id={child_account?.data?.id}
+              doc_id={record?.id}
+              filename={record?.docs_attached?.other_services_registry?.doc_id}
+            />
+          </span>
         ) : null,
     },
     {
