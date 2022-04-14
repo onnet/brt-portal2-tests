@@ -211,6 +211,16 @@ export function zbrtsDailyFeeDoc(params) {
   });
 }
 
+export function zbrtsDailyFeeCsv(params) {
+  const url = `${accountsUrl(params)}/zbrts/daily_fee/${params.doc_id}?accept=csv&registry_type=${
+    params.registry_type
+  }&filename=${params.filename}&page_size=100000`;
+  return request(url, {
+    method: 'GET',
+    headers: CSV_HEADERS(),
+  });
+}
+
 export function zbrtDailyFeeToDv(params: FormDataTyp): Promise<any> {
   return kzRequest(
     `${accountsUrl(params)}/zbrts/daily_fee/${params.daily_fee_doc_id}/send_to_dv`,

@@ -30,6 +30,7 @@ import styles from 'onnet-portal/core/style.less';
 import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
 import { gregorianToDate, dateToGregorian } from 'onnet-portal/core/utils/subroutine';
 import DownloadDailyFeeDoc from '../components/DownloadDailyFeeDoc';
+import DownloadDailyFeeCSV from '../components/DownloadDailyFeeCSV';
 import BRTChildrenTable from '../components/BRTChildrenTable';
 import OneTimeSvcDrawer from './OneTimeSvcDrawer';
 
@@ -196,6 +197,14 @@ const ServicesProvided = (props) => {
       render: (text, record) =>
         record?.docs_attached?.cnts_departure_registry ? (
           <span>
+            {record?.docs_attached?.cnts_departure_registry?.csv_ledgers ? (
+              <DownloadDailyFeeCSV
+                account_id={child_account?.data?.id}
+                doc_id={record?.id}
+                registry_type="cnts_departure_registry"
+                filename="cnts_departure_registry.csv"
+              />
+            ) : null}
             {formatMessage({ id: 'core.number_sign', defaultMessage: '#' })}{' '}
             {record?.docs_attached?.cnts_departure_registry.doc_number}
             <DownloadDailyFeeDoc
@@ -214,6 +223,14 @@ const ServicesProvided = (props) => {
       render: (text, record) =>
         record?.docs_attached?.cnts_arrival_registry ? (
           <span>
+            {record?.docs_attached?.cnts_arrival_registry?.csv_ledgers ? (
+              <DownloadDailyFeeCSV
+                account_id={child_account?.data?.id}
+                doc_id={record?.id}
+                registry_type="cnts_arrival_registry"
+                filename="cnts_arrival_registry.csv"
+              />
+            ) : null}
             {formatMessage({ id: 'core.number_sign', defaultMessage: '#' })}{' '}
             {record?.docs_attached?.cnts_arrival_registry.doc_number}
             <DownloadDailyFeeDoc
