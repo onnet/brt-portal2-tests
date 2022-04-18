@@ -64,7 +64,7 @@ const ResellerChildrenTable = (props) => {
     {
       dataIndex: 'tags',
       key: 'tags',
-      width: '5%',
+      width: '7%',
       align: 'center',
       sorter: (a, b) => {
         if (a.tags && b.tags) {
@@ -95,7 +95,7 @@ const ResellerChildrenTable = (props) => {
       title: formatMessage({ id: 'reseller_portal.account_name', defaultMessage: 'Account name' }),
       dataIndex: 'name',
       key: 'name',
-      width: '25%',
+      width: '45%',
       ellipsis: true,
       render: (text, record) => (
         <Button
@@ -127,55 +127,55 @@ const ResellerChildrenTable = (props) => {
         return result;
       },
     },
-    {
-      title: formatMessage({ id: 'reseller_portal.contract', defaultMessage: 'Contract' }),
-      dataIndex: 'contract',
-      key: 'contract',
-      align: 'left',
-      render: (text, record) => <>{record.contract_name}</>,
-      responsive: ['md'],
-    },
-    {
-      title: formatMessage({ id: 'core.date', defaultMessage: 'Date' }),
-      dataIndex: 'date',
-      key: 'date',
-      align: 'center',
-      sorter: (a, b) => {
-        if (a.contract_ts && b.contract_ts) {
-          return a.contract_ts - b.contract_ts;
-        }
-        if (a.contract_ts) {
-          return 1;
-        }
-        if (b.contract_ts) {
-          return -1;
-        }
-        return 0;
-      },
-      render: (text, record) => {
-        if (record.contract_ts) {
-          return <Moment format="DD-MM-YYYY">{gregorianToDate(record.contract_ts)}</Moment>;
-        }
-        return null;
-      },
-      filters: [
-        {
-          text: '2020',
-          value: '2020',
-        },
-        {
-          text: '2021',
-          value: '2021',
-        },
-      ],
-      onFilter: (value, record) => {
-        const yearBegin = dateToGregorian(new Date(`${value}-01-01`));
-        const yearEnd = dateToGregorian(new Date(`${value}-12-31`));
-        const result = record.contract_ts > yearBegin && record.contract_ts < yearEnd;
-        return result;
-      },
-      responsive: ['md'],
-    },
+//    {
+//      title: formatMessage({ id: 'reseller_portal.contract', defaultMessage: 'Contract' }),
+//      dataIndex: 'contract',
+//      key: 'contract',
+//      align: 'left',
+//      render: (text, record) => <>{record.contract_name}</>,
+//      responsive: ['lg'],
+//    },
+//    {
+//      title: formatMessage({ id: 'core.date', defaultMessage: 'Date' }),
+//      dataIndex: 'date',
+//      key: 'date',
+//      align: 'center',
+//      sorter: (a, b) => {
+//        if (a.contract_ts && b.contract_ts) {
+//          return a.contract_ts - b.contract_ts;
+//        }
+//        if (a.contract_ts) {
+//          return 1;
+//        }
+//        if (b.contract_ts) {
+//          return -1;
+//        }
+//        return 0;
+//      },
+//      render: (text, record) => {
+//        if (record.contract_ts) {
+//          return <Moment format="DD-MM-YYYY">{gregorianToDate(record.contract_ts)}</Moment>;
+//        }
+//        return null;
+//      },
+//      filters: [
+//        {
+//          text: '2020',
+//          value: '2020',
+//        },
+//        {
+//          text: '2021',
+//          value: '2021',
+//        },
+//      ],
+//      onFilter: (value, record) => {
+//        const yearBegin = dateToGregorian(new Date(`${value}-01-01`));
+//        const yearEnd = dateToGregorian(new Date(`${value}-12-31`));
+//        const result = record.contract_ts > yearBegin && record.contract_ts < yearEnd;
+//        return result;
+//      },
+//      responsive: ['lg'],
+//    },
     {
       title: <>{formatMessage({ id: 'reseller_portal.sale', defaultMessage: 'Sale' })}</>,
       dataIndex: 'sale',
@@ -223,7 +223,6 @@ const ResellerChildrenTable = (props) => {
           {formatMessage({ id: 'reseller_portal.rub_short', defaultMessage: 'rub' })})
         </Button>
       ),
-      responsive: ['lg'],
     },
     {
       title: formatMessage({ id: 'reseller_portal.Comment', defaultMessage: 'Comment' }),
@@ -250,7 +249,7 @@ const ResellerChildrenTable = (props) => {
           />
         </Tooltip>
       ),
-      responsive: ['md'],
+      responsive: ['lg'],
     },
     //  ];
     //  const cols_plus = [
@@ -271,7 +270,7 @@ const ResellerChildrenTable = (props) => {
           }}
         />
       ),
-      responsive: ['md'],
+//      responsive: ['lg'],
     },
   ];
 
