@@ -37,12 +37,17 @@ import OneTimeSvcDrawer from './OneTimeSvcDrawer';
 const { RangePicker } = DatePicker;
 
 const ServicesProvided = (props) => {
-  const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
+  const [isPaginated, setIsPaginated] = useState({
+    position: 'bottom',
+    defaultPageSize: 14,
+    showSizeChanger: true,
+    pageSizeOptions: ['14', '21', '31'],
+  });
   const [dataSource, setDataSource] = useState([]);
   const [dataSales, setDataSales] = useState([]);
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
   const [expDataSourceLoading, setExpDataSourceLoading] = useState(false);
-  const [createdFrom, setCreatedFrom] = useState(moment().subtract(1, 'weeks').startOf('day'));
+  const [createdFrom, setCreatedFrom] = useState(moment().subtract(1, 'months').startOf('day'));
   const [createdTo, setCreatedTo] = useState(moment().endOf('day'));
   const [isOneTimeSvcDrawerVisible, setIsOneTimeSvcDrawerVisible] = useState(false);
   const [dailyFeeDocId, setDailyFeeDocId] = useState(false);
