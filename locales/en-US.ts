@@ -347,6 +347,7 @@ export default {
   'menu.dbsync.portal_mdm': 'Portal - MDM',
   'menu.dbsync.tos_mdm': 'TOS - MDM',
   'menu.dbsync.containers': 'Containers',
+  'menu.dbsync.late_rebuilds': 'Late rebuilds',
   'menu.isugdp': 'IS UGDP',
   'menu.isugdp.isugdptest': 'Test',
   'menu.isugdp.catalogs': 'Catalogs',

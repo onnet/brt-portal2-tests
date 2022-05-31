@@ -28,6 +28,10 @@ export default [
         path: '/ext/request',
         component: './ext/request',
       },
+      {
+        path: '/ext/anticorr',
+        component: './ext/anticorr',
+      },
     ],
   },
 
@@ -140,6 +144,11 @@ export default [
             path: '/int/dbsync/containers',
             name: 'containers',
             component: './brt-portal/reseller/dbsync/containers_sync',
+          },
+          {
+            path: '/int/dbsync/laterebuilds',
+            name: 'late_rebuilds',
+            component: './brt-portal/reseller/dbsync/late_rebuilds',
           },
         ],
       },

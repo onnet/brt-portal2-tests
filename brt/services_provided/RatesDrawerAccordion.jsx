@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import numeral from 'numeral';
 import { useIntl, connect } from 'umi';
-import { Collapse, Card, Table } from 'antd';
+import { Collapse, Card, Table, Spin } from 'antd';
 import { zbrts } from '@/pages/brt-portal/services/zbrt';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from 'onnet-portal/core/style.less';
@@ -25,121 +25,120 @@ const RatesDrawerAccordion = (props) => {
   const [contrailersServices, setContrailersServices] = useState([]);
   const [repairServices, setRepairServices] = useState([]);
 
-  const { kz_account, child_account, brt_child_account, onServiceSelect, rowCN } = props;
+  const { kz_account, child_account, brt_child_account, onServiceSelect, rowCN, show_all_rates } =
+    props;
 
   const { formatMessage } = useIntl();
 
   useEffect(() => {
     if (kz_account.data) {
-      if (child_account.data) {
-        setRates(false);
-        zbrts({
-          account_id: child_account.data.id,
-          doc_id: 'zbrt_rates',
-          method: 'GET',
+      //   if (child_account.data) {
+      setRates(false);
+      zbrts({
+        account_id: child_account?.data?.id ? child_account.data.id : kz_account.data.id,
+        doc_id: 'zbrt_rates',
+        method: 'GET',
+      })
+        .then((resp) => {
+          console.log('zbrts ERATES resp: ', resp);
+          setRates(resp.data);
+          if (window.location.pathname.includes('cnts') || show_all_rates) {
+            setServicesPack(branchEndObjects(resp.data?.services_pack, []).slice());
+          } else {
+            setServicesPack(
+              branchEndObjects(resp.data?.services_pack, [])
+                .slice()
+                .filter((serv_obj) => serv_obj.not_ktk_service),
+            );
+          }
+          if (window.location.pathname.includes('cnts') || show_all_rates) {
+            setCraneOperations(branchEndObjects(resp.data?.crane_operations, []).slice());
+          } else {
+            setCraneOperations(
+              branchEndObjects(resp.data?.crane_operations, [])
+                .slice()
+                .filter((serv_obj) => serv_obj.not_ktk_service),
+            );
+          }
+          if (window.location.pathname.includes('cnts') || show_all_rates) {
+            setLoadDischargeOperations(branchEndObjects(resp.data?.load_discharge_prr, []).slice());
+          } else {
+            setLoadDischargeOperations(
+              branchEndObjects(resp.data?.load_discharge_prr, [])
+                .slice()
+                .filter((serv_obj) => serv_obj.not_ktk_service),
+            );
+          }
+          if (window.location.pathname.includes('cnts') || show_all_rates) {
+            setTerminalStorageServices(branchEndObjects(resp.data?.storage_services, []).slice());
+          } else {
+            setTerminalStorageServices(
+              branchEndObjects(resp.data?.storage_services, [])
+                .slice()
+                .filter((serv_obj) => serv_obj.not_ktk_service),
+            );
+          }
+          if (window.location.pathname.includes('cnts') || show_all_rates) {
+            setCustomsStorageServices(branchEndObjects(resp.data?.svh_services, []).slice());
+          } else {
+            setCustomsStorageServices(
+              branchEndObjects(resp.data?.svh_services, [])
+                .slice()
+                .filter((serv_obj) => serv_obj.not_ktk_service),
+            );
+          }
+          if (window.location.pathname.includes('cnts') || show_all_rates) {
+            setTransportationServices(
+              branchEndObjects(resp.data?.transportation_services, []).slice(),
+            );
+          } else {
+            setTransportationServices(
+              branchEndObjects(resp.data?.transportation_services, [])
+                .slice()
+                .filter((serv_obj) => serv_obj.not_ktk_service),
+            );
+          }
+          if (window.location.pathname.includes('cnts') || show_all_rates) {
+            setOtherServices(branchEndObjects(resp.data?.other_services, []).slice());
+          } else {
+            setOtherServices(
+              branchEndObjects(resp.data?.other_services, [])
+                .slice()
+                .filter((serv_obj) => serv_obj.not_ktk_service),
+            );
+          }
+          if (window.location.pathname.includes('cnts') || show_all_rates) {
+            setWaggonTerminalParkingServices(
+              branchEndObjects(resp.data?.waggon_terminal_parking, []).slice(),
+            );
+          } else {
+            setWaggonTerminalParkingServices(
+              branchEndObjects(resp.data?.waggon_terminal_parking, [])
+                .slice()
+                .filter((serv_obj) => serv_obj.not_ktk_service),
+            );
+          }
+          if (window.location.pathname.includes('cnts') || show_all_rates) {
+            setContrailersServices(branchEndObjects(resp.data?.contrailers, []).slice());
+          } else {
+            setContrailersServices(
+              branchEndObjects(resp.data?.contrailers, [])
+                .slice()
+                .filter((serv_obj) => serv_obj.not_ktk_service),
+            );
+          }
+          if (window.location.pathname.includes('cnts') || show_all_rates) {
+            setRepairServices(branchEndObjects(resp.data?.repair_operations_service, []).slice());
+          } else {
+            setRepairServices(
+              branchEndObjects(resp.data?.repair_operations_service, [])
+                .slice()
+                .filter((serv_obj) => serv_obj.not_ktk_service),
+            );
+          }
         })
-          .then((resp) => {
-            console.log('zbrts resp: ', resp);
-            setRates(resp.data);
-            if (window.location.pathname.includes('cnts')) {
-              setServicesPack(branchEndObjects(resp.data?.services_pack, []).slice());
-            } else {
-              setServicesPack(
-                branchEndObjects(resp.data?.services_pack, [])
-                  .slice()
-                  .filter((serv_obj) => serv_obj.not_ktk_service),
-              );
-            }
-            if (window.location.pathname.includes('cnts')) {
-              setCraneOperations(branchEndObjects(resp.data?.crane_operations, []).slice());
-            } else {
-              setCraneOperations(
-                branchEndObjects(resp.data?.crane_operations, [])
-                  .slice()
-                  .filter((serv_obj) => serv_obj.not_ktk_service),
-              );
-            }
-            if (window.location.pathname.includes('cnts')) {
-              setLoadDischargeOperations(
-                branchEndObjects(resp.data?.load_discharge_prr, []).slice(),
-              );
-            } else {
-              setLoadDischargeOperations(
-                branchEndObjects(resp.data?.load_discharge_prr, [])
-                  .slice()
-                  .filter((serv_obj) => serv_obj.not_ktk_service),
-              );
-            }
-            if (window.location.pathname.includes('cnts')) {
-              setTerminalStorageServices(branchEndObjects(resp.data?.storage_services, []).slice());
-            } else {
-              setTerminalStorageServices(
-                branchEndObjects(resp.data?.storage_services, [])
-                  .slice()
-                  .filter((serv_obj) => serv_obj.not_ktk_service),
-              );
-            }
-            if (window.location.pathname.includes('cnts')) {
-              setCustomsStorageServices(branchEndObjects(resp.data?.svh_services, []).slice());
-            } else {
-              setCustomsStorageServices(
-                branchEndObjects(resp.data?.svh_services, [])
-                  .slice()
-                  .filter((serv_obj) => serv_obj.not_ktk_service),
-              );
-            }
-            if (window.location.pathname.includes('cnts')) {
-              setTransportationServices(
-                branchEndObjects(resp.data?.transportation_services, []).slice(),
-              );
-            } else {
-              setTransportationServices(
-                branchEndObjects(resp.data?.transportation_services, [])
-                  .slice()
-                  .filter((serv_obj) => serv_obj.not_ktk_service),
-              );
-            }
-            if (window.location.pathname.includes('cnts')) {
-              setOtherServices(branchEndObjects(resp.data?.other_services, []).slice());
-            } else {
-              setOtherServices(
-                branchEndObjects(resp.data?.other_services, [])
-                  .slice()
-                  .filter((serv_obj) => serv_obj.not_ktk_service),
-              );
-            }
-            if (window.location.pathname.includes('cnts')) {
-              setWaggonTerminalParkingServices(
-                branchEndObjects(resp.data?.waggon_terminal_parking, []).slice(),
-              );
-            } else {
-              setWaggonTerminalParkingServices(
-                branchEndObjects(resp.data?.waggon_terminal_parking, [])
-                  .slice()
-                  .filter((serv_obj) => serv_obj.not_ktk_service),
-              );
-            }
-            if (window.location.pathname.includes('cnts')) {
-              setContrailersServices(branchEndObjects(resp.data?.contrailers, []).slice());
-            } else {
-              setContrailersServices(
-                branchEndObjects(resp.data?.contrailers, [])
-                  .slice()
-                  .filter((serv_obj) => serv_obj.not_ktk_service),
-              );
-            }
-            if (window.location.pathname.includes('cnts')) {
-              setRepairServices(branchEndObjects(resp.data?.repair_operations_service, []).slice());
-            } else {
-              setRepairServices(
-                branchEndObjects(resp.data?.repair_operations_service, [])
-                  .slice()
-                  .filter((serv_obj) => serv_obj.not_ktk_service),
-              );
-            }
-          })
-          .catch(() => console.log('Oops errors!'));
-      }
+        .catch(() => console.log('Oops errors!'));
+      //    }
     }
   }, [kz_account, brt_child_account, child_account]);
 
@@ -452,7 +451,11 @@ const RatesDrawerAccordion = (props) => {
         </Panel>
       ) : null}
     </Collapse>
-  ) : null;
+  ) : (
+    <div className="centerspin">
+      <Spin size="large" />
+    </div>
+  );
 };
 
 export default connect(({ kz_account, child_account, brt_child_account }) => ({

@@ -320,6 +320,7 @@ export default {
   'menu.dbsync.portal_mdm': 'Портал - МДМ',
   'menu.dbsync.tos_mdm': 'ТОС - МДМ',
   'menu.dbsync.containers': 'Контейнеры',
+  'menu.dbsync.late_rebuilds': 'Перерасчеты',
   'menu.isugdp': 'ИС УЖДП',
   'menu.isugdp.isugdptest': 'Test',
   'menu.isugdp.catalogs': 'Справочники',

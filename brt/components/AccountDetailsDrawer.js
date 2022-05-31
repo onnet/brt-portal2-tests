@@ -74,6 +74,7 @@ const AccountDetailsDrawer = (props) => {
                 description={
                   <RatesDrawerAccordion
                     onServiceSelect={() => console.log('RatesDrawerAccordion onServiceSelect')}
+                    show_all_rates
                   />
                 }
               />
