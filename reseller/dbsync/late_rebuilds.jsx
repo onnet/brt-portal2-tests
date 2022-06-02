@@ -77,72 +77,72 @@ const DFRebuilds = (props) => {
 
   //  const cols_base = [
   const columns = [
+    {
+      title: formatMessage({ id: 'core.rebuild_date', defaultMessage: 'Rebuild date' }),
+      dataIndex: 'modified',
+      key: 'modified',
+      align: 'center',
+      sorter: (a, b) => {
+        if (a.modified && b.modified) {
+          return a.modified - b.modified;
+        }
+        if (a.modified) {
+          return 1;
+        }
+        if (b.modified) {
+          return -1;
+        }
+        return 0;
+      },
+      render: (text, record) => {
+        if (record.modified) {
+          return <Moment format="DD-MM-YYYY">{gregorianToDate(record.modified)}</Moment>;
+        }
+        return null;
+      },
+      responsive: ['lg'],
+    },
+    {
+      title: formatMessage({ id: 'core.doc_date', defaultMessage: 'Doc date' }),
+      dataIndex: 'doc_date_ts',
+      key: 'doc_date_ts',
+      align: 'center',
+      sorter: (a, b) => {
+        if (a.doc_date_ts && b.doc_date_ts) {
+          return a.doc_date_ts - b.doc_date_ts;
+        }
+        if (a.doc_date_ts) {
+          return 1;
+        }
+        if (b.doc_date_ts) {
+          return -1;
+        }
+        return 0;
+      },
+      render: (text, record) => {
+        if (record.doc_date_ts) {
+          return <Moment format="DD-MM-YYYY">{gregorianToDate(record.doc_date_ts)}</Moment>;
+        }
+        return null;
+      },
+      filters: [
         {
-          title: formatMessage({ id: 'core.rebuild_date', defaultMessage: 'Rebuild date' }),
-          dataIndex: 'modified',
-          key: 'modified',
-          align: 'center',
-          sorter: (a, b) => {
-            if (a.modified && b.modified) {
-              return a.modified - b.modified;
-            }
-            if (a.modified) {
-              return 1;
-            }
-            if (b.modified) {
-              return -1;
-            }
-            return 0;
-          },
-          render: (text, record) => {
-            if (record.modified) {
-              return <Moment format="DD-MM-YYYY">{gregorianToDate(record.modified)}</Moment>;
-            }
-            return null;
-          },
-          responsive: ['lg'],
+          text: '2020',
+          value: '2020',
         },
         {
-          title: formatMessage({ id: 'core.doc_date', defaultMessage: 'Doc date' }),
-          dataIndex: 'doc_date_ts',
-          key: 'doc_date_ts',
-          align: 'center',
-          sorter: (a, b) => {
-            if (a.doc_date_ts && b.doc_date_ts) {
-              return a.doc_date_ts - b.doc_date_ts;
-            }
-            if (a.doc_date_ts) {
-              return 1;
-            }
-            if (b.doc_date_ts) {
-              return -1;
-            }
-            return 0;
-          },
-          render: (text, record) => {
-            if (record.doc_date_ts) {
-              return <Moment format="DD-MM-YYYY">{gregorianToDate(record.doc_date_ts)}</Moment>;
-            }
-            return null;
-          },
-          filters: [
-            {
-              text: '2020',
-              value: '2020',
-            },
-            {
-              text: '2021',
-              value: '2021',
-            },
-          ],
-          onFilter: (value, record) => {
-            const yearBegin = dateToGregorian(new Date(`${value}-01-01`));
-            const yearEnd = dateToGregorian(new Date(`${value}-12-31`));
-            const result = record.doc_date_ts > yearBegin && record.doc_date_ts < yearEnd;
-            return result;
-          },
-          responsive: ['lg'],
+          text: '2021',
+          value: '2021',
         },
+      ],
+      onFilter: (value, record) => {
+        const yearBegin = dateToGregorian(new Date(`${value}-01-01`));
+        const yearEnd = dateToGregorian(new Date(`${value}-12-31`));
+        const result = record.doc_date_ts > yearBegin && record.doc_date_ts < yearEnd;
+        return result;
+      },
+      responsive: ['lg'],
+    },
     {
       title: formatMessage({ id: 'reseller_portal.account_name', defaultMessage: 'Account name' }),
       dataIndex: 'stakeholder_name',
@@ -179,22 +179,24 @@ const DFRebuilds = (props) => {
         return result;
       },
     },
-        {
-          title: formatMessage({ id: 'reseller_portal.contract', defaultMessage: 'Contract' }),
-          dataIndex: 'contract_name',
-          key: 'contract_name',
-          align: 'left',
-          render: (text, record) => <>{record.contract_name}</>,
-          responsive: ['lg'],
-        },
-        {
-          title: formatMessage({ id: 'reseller_portal.processed', defaultMessage: 'Processed' }),
-          dataIndex: 'is_dirty',
-          key: 'is_dirty',
-          align: 'center',
-          render: (text, record) => <>{!record.is_dirty ? <CheckOutlined style={{ color: settings.primaryColor }} /> : null }</>,
-          responsive: ['lg'],
-        },
+    {
+      title: formatMessage({ id: 'reseller_portal.contract', defaultMessage: 'Contract' }),
+      dataIndex: 'contract_name',
+      key: 'contract_name',
+      align: 'left',
+      render: (text, record) => <>{record.contract_name}</>,
+      responsive: ['lg'],
+    },
+    {
+      title: formatMessage({ id: 'reseller_portal.processed', defaultMessage: 'Processed' }),
+      dataIndex: 'is_dirty',
+      key: 'is_dirty',
+      align: 'center',
+      render: (text, record) => (
+        <>{!record.is_dirty ? <CheckOutlined style={{ color: settings.primaryColor }} /> : null}</>
+      ),
+      responsive: ['lg'],
+    },
     {
       dataIndex: 'id',
       width: '3%',
@@ -212,7 +214,6 @@ const DFRebuilds = (props) => {
         />
       ),
     },
-
   ];
 
   const onDetailsDrawerClose = () => {
