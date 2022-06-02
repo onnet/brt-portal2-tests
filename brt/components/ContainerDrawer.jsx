@@ -398,34 +398,31 @@ const ContainerDrawer = (props) => {
               />
             </Card>
           </Panel>
-          {/*         ) : null  */}
-          {cntLedgers && cntLedgers.length > 0 ? (
-            <Panel
-              header={formatMessage({
-                id: 'core.Container_services',
-                defaultMessage: 'Container services',
-              })}
-              key="3"
-            >
-              <Card hoverable className={styles.card} {...cardProps} key="cntservices">
-                <Card.Meta
-                  description={
-                    <Table
-                      rowKey={(record) =>
-                        record.source?.id + record.metadata?.rate_jobj?.nomenclature_key
-                      }
-                      dataSource={cntLedgers}
-                      loading={servicesLoading}
-                      columns={columns}
-                      pagination={false}
-                      showHeader
-                      size="small"
-                    />
-                  }
-                />
-              </Card>
-            </Panel>
-          ) : null}
+          <Panel
+            header={formatMessage({
+              id: 'core.Container_services',
+              defaultMessage: 'Container services',
+            })}
+            key="3"
+          >
+            <Card hoverable className={styles.card} {...cardProps} key="cntservices">
+              <Card.Meta
+                description={
+                  <Table
+                    rowKey={(record) =>
+                      record.source?.id + record.metadata?.rate_jobj?.nomenclature_key
+                    }
+                    dataSource={cntLedgers}
+                    loading={servicesLoading}
+                    columns={columns}
+                    pagination={false}
+                    showHeader
+                    size="small"
+                  />
+                }
+              />
+            </Card>
+          </Panel>
         </Collapse>
       </Drawer>
     </>
