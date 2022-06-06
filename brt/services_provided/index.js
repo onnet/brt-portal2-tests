@@ -339,9 +339,10 @@ const ServicesProvided = (props) => {
                   icon={
                     <SendOutlined
                       style={{
-                        color: record?.dv_account_services_report_sent_ts
-                          ? settings.secondaryColor
-                          : settings.primaryColor,
+                        color:
+                          record?.dv_account_services_report_sent_ts || record?.dv_docs_pack_sent_ts
+                            ? settings.secondaryColor
+                            : settings.primaryColor,
                       }}
                     />
                   }
