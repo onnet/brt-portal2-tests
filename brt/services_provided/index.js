@@ -293,11 +293,17 @@ const ServicesProvided = (props) => {
       render: (text, record) =>
         record?.docs_attached?.account_services_report ? (
           record?.docs_attached?.account_services_report?.pvt_modified <
-          record?.dv_account_services_report_sent_ts ? (
+            record?.dv_account_services_report_sent_ts ||
+          record?.docs_attached?.account_services_report?.pvt_modified <
+            record?.dv_docs_pack_sent_ts ? (
             <Tooltip
               placement="bottom"
               title=<Moment format="YYYY-MM-DD HH:mm">
-                {gregorianToDate(record?.dv_account_services_report_sent_ts)}
+                {gregorianToDate(
+                  record?.dv_account_services_report_sent_ts
+                    ? record?.dv_account_services_report_sent_ts
+                    : record?.dv_docs_pack_sent_ts,
+                )}
               </Moment>
               arrowPointAtCenter
               color={settings.primaryColor}
