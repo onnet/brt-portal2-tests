@@ -413,6 +413,7 @@ export default {
   'core.Rebuild_document': 'Rebuild document',
   'core.Docsvision': 'Docsvision',
   'core.DeleteServiceLine': 'Do you want to delete this service',
+  'core.1c_approved': 'Approved',
   'core.SendTo1C': 'Send daily services to 1C',
   'core.SendToDv': 'Send reports to Docsvision',
   'core.ProformaInvoice': 'Proforma invoice',
