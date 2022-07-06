@@ -150,6 +150,11 @@ export default [
             name: 'late_rebuilds',
             component: './brt-portal/reseller/dbsync/late_rebuilds',
           },
+          {
+            path: '/int/dbsync/nataly_dreams',
+            name: 'nataly_dreams',
+            component: './brt-portal/brt/nataly_dreams',
+          },
         ],
       },
 
