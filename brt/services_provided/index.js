@@ -39,16 +39,18 @@ const { RangePicker } = DatePicker;
 const ServicesProvided = (props) => {
   const [isPaginated, setIsPaginated] = useState({
     position: 'bottom',
-    defaultPageSize: 14,
+    defaultPageSize: 31,
     showSizeChanger: true,
-    pageSizeOptions: ['14', '21', '31'],
+    pageSizeOptions: ['31', '62', '100'],
   });
   const [dataSource, setDataSource] = useState([]);
   const [dataSales, setDataSales] = useState([]);
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
   const [expDataSourceLoading, setExpDataSourceLoading] = useState(false);
-  const [createdFrom, setCreatedFrom] = useState(moment().subtract(1, 'months').startOf('day'));
-  const [createdTo, setCreatedTo] = useState(moment().endOf('day'));
+  const [createdFrom, setCreatedFrom] = useState(moment().subtract(1, 'months').startOf('quarter'));
+  const [createdTo, setCreatedTo] = useState(moment().subtract(1, 'months').endOf('quarter'));
+  //  const [createdFrom, setCreatedFrom] = useState(moment().subtract(1, 'months').startOf('day'));
+  //  const [createdTo, setCreatedTo] = useState(moment().endOf('day'));
   const [isOneTimeSvcDrawerVisible, setIsOneTimeSvcDrawerVisible] = useState(false);
   const [dailyFeeDocId, setDailyFeeDocId] = useState(false);
   const [dailyFeeDocDate, setDailyFeeDocDate] = useState(false);
@@ -86,6 +88,10 @@ const ServicesProvided = (props) => {
     setDataSourceLoading(true);
     //    setDataSales([]);
     //    setDataSource([]);
+    console.log('SetSalesState createdFrom: ', createdFrom);
+    console.log("SetSalesState createdFrom.add(3, 'hours'): ", createdFrom.add(3, 'hours'));
+    console.log('SetSalesState createdTo: ', createdTo);
+    console.log("SetSalesState createdTo.add(3, 'hours'): ", createdTo.add(3, 'hours'));
     zbrtsDailyFee({
       account_id: child_account?.data?.id,
       created_from: dateToGregorian(createdFrom.add(3, 'hours').toDate()),
@@ -129,12 +135,34 @@ const ServicesProvided = (props) => {
     }
   };
 
-  function onRangeChange(value) {
+  function onMonthChange(value) {
     if (value) {
-      setCreatedFrom(value[0].startOf('day'));
-      setCreatedTo(value[1].endOf('day'));
+      console.log('onMonthChange value: ~p', value);
+      console.log('onMonthChange startOf: ~p', value.startOf('month'));
+      console.log('onMonthChange endOf: ~p', value.endOf('month'));
+      console.log('onMonthChange startOf: ~p', value.startOf('month'));
+      console.log('onMonthChange endOf: ~p', value.endOf('month'));
+      setCreatedFrom(value.clone().startOf('month'));
+      setCreatedTo(value.clone().endOf('month'));
     }
   }
+
+  function onQuarterChange(value) {
+    if (value) {
+      console.log('onQuarterChange value: ~p', value);
+      console.log('onQuarterChange startOf: ~p', value.startOf('quarter'));
+      console.log('onQuarterChange endOf: ~p', value.endOf('quarter'));
+      setCreatedFrom(value.clone().startOf('quarter'));
+      setCreatedTo(value.clone().endOf('quarter'));
+    }
+  }
+
+  //  function onRangeChange(value) {
+  //    if (value) {
+  //      setCreatedFrom(value[0].clone().startOf('day'));
+  //      setCreatedTo(value[1].clone().endOf('day'));
+  //    }
+  //  }
 
   const columns = [
     {
@@ -804,13 +832,29 @@ const ServicesProvided = (props) => {
                     />
                   </Tooltip>
                   {!isSmallDevice ? (
-                    <RangePicker
-                      format="DD.MM.YYYY"
-                      style={{ marginLeft: '1em', display: 'inline-flex' }}
-                      onChange={onRangeChange}
-                      defaultValue={[createdFrom, createdTo]}
-                    />
-                  ) : null}
+                    <>
+                      <DatePicker
+                        style={{ marginLeft: '1em' }}
+                        onChange={onQuarterChange}
+                        picker="quarter"
+                        defaultValue={createdFrom}
+                      />
+                      <DatePicker
+                        style={{ marginLeft: '1em' }}
+                        onChange={onMonthChange}
+                        picker="month"
+                        defaultValue={createdTo}
+                      />
+                    </>
+                  ) : //                    <RangePicker
+                  //                      picker="month"
+                  //                      format="DD.MM.YYYY"
+                  //                      style={{ marginLeft: '1em', display: 'inline-flex' }}
+                  //                      onChange={onRangeChange}
+                  //                      defaultValue={[createdFrom, createdTo]}
+                  //                    />
+                  null}
+
                   <HeaderSearch
                     className={`${gh_styles.action} ${gh_styles.search}`}
                     style={{ marginLeft: '1em', display: 'inline-flex' }}

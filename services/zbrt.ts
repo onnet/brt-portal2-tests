@@ -193,7 +193,10 @@ export function zbrtLedgersByCnt(params: FormDataTyp): Promise<any> {
 }
 
 export function zbrtsDailyFee(params: FormDataTyp): Promise<any> {
-  return kzRequest(`${accountsUrl(params)}/zbrts/daily_fee${timeRange(params)}`, params);
+  return kzRequest(
+    `${accountsUrl(params)}/zbrts/daily_fee${timeRange(params)}&paginate=false`,
+    params,
+  );
 }
 
 export function zbrtsDailyFeeDoc(params) {
