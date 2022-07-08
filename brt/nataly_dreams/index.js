@@ -1,14 +1,19 @@
 import React, { useState, useEffect, Fragment } from 'react';
 import Masonry from 'react-masonry-css';
 import { PageHeaderWrapper } from '@ant-design/pro-layout';
-import { zbrtDailyFeesState } from '@/pages/brt-portal/services/zbrt';
+import {
+  zbrtDailyFeesState,
+  zbrtDailyFeeToDv,
+  zbrtDailyFeeTo1C,
+} from '@/pages/brt-portal/services/zbrt';
 import { masonryBreakpointCols } from 'onnet-portal/core/utils/props';
 import Moment from 'react-moment';
+import moment from 'moment';
 import * as _ from 'lodash';
 import numeral from 'numeral';
 import { useIntl, connect, getDvaApp, history } from 'umi';
 import { InfoCircleOutlined, EditOutlined, SendOutlined, CheckOutlined } from '@ant-design/icons';
-import { Card, Button, Table, Switch, Tooltip, Tag, Popconfirm } from 'antd';
+import { DatePicker, Card, Button, Table, Switch, Tooltip, Tag, Popconfirm } from 'antd';
 import { useMediaQuery } from 'react-responsive';
 import { gregorianToDate, dateToGregorian } from 'onnet-portal/core/utils/subroutine';
 import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
@@ -21,29 +26,44 @@ const NatalyDreams = (props) => {
 
   const { formatMessage } = useIntl();
 
-  const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
+  //  const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
+  const [isPaginated, setIsPaginated] = useState({
+    position: 'bottom',
+    defaultPageSize: 50,
+    showSizeChanger: true,
+    pageSizeOptions: ['50', '100', '500'],
+  });
+
   const [dataSource, setDataSource] = useState([]);
   const [dataSales, setDataSales] = useState([]);
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
   const [isAccountDetailsDrawerIdVisible, setIsAccountDetailsDrawerIdVisible] = useState(false);
   const [selectedAccountId, setSelectedAccountId] = useState(false);
+  const [createdFrom, setCreatedFrom] = useState(moment().subtract(1, 'months').startOf('quarter'));
+  const [createdTo, setCreatedTo] = useState(moment().subtract(1, 'months').endOf('quarter'));
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
 
   useEffect(() => {
-    if (kz_account.data) {
-      setDataSourceLoading(true);
-      zbrtDailyFeesState({ account_id: kz_account.data?.id, method: 'GET' })
-        .then((resp) => {
-          console.log('zbrtDailyFeesState: ', resp);
-          setDataSales(resp.data);
-          setDataSource(resp.data);
-        })
-        .catch(() => console.log('Oops errors!'));
-      setDataSourceLoading(false);
-    }
-  }, [kz_account, authority]);
+    if (kz_account.data) SetSalesState();
+  }, [kz_account, authority, createdFrom, createdTo]);
 
+  function SetSalesState() {
+    setDataSourceLoading(true);
+    zbrtDailyFeesState({
+      account_id: kz_account.data?.id,
+      method: 'GET',
+      created_from: dateToGregorian(createdFrom.add(3, 'hours').toDate()),
+      created_to: dateToGregorian(createdTo.add(3, 'hours').toDate()),
+    })
+      .then((resp) => {
+        console.log('zbrtDailyFeesState: ', resp);
+        setDataSales(resp.data);
+        setDataSource(resp.data);
+        setDataSourceLoading(false);
+      })
+      .catch(() => console.log('Oops errors!'));
+  }
   const onSearchChange = (value) => {
     console.log('Value: ', value);
     if (value.length > 1) {
@@ -58,10 +78,65 @@ const NatalyDreams = (props) => {
 
   const handlePagination = (e) => {
     if (e) {
-      setIsPaginated({ position: 'bottom' });
+      setIsPaginated({
+        position: 'bottom',
+        defaultPageSize: 50,
+        showSizeChanger: true,
+        pageSizeOptions: ['50', '100', '500'],
+      });
     } else {
       setIsPaginated(false);
     }
+  };
+
+  function onMonthChange(value) {
+    if (value) {
+      console.log('onMonthChange value: ~p', value);
+      console.log('onMonthChange startOf: ~p', value.startOf('month'));
+      console.log('onMonthChange endOf: ~p', value.endOf('month'));
+      console.log('onMonthChange startOf: ~p', value.startOf('month'));
+      console.log('onMonthChange endOf: ~p', value.endOf('month'));
+      setCreatedFrom(value.clone().startOf('month'));
+      setCreatedTo(value.clone().endOf('month'));
+    }
+  }
+
+  function onQuarterChange(value) {
+    if (value) {
+      console.log('onQuarterChange value: ~p', value);
+      console.log('onQuarterChange startOf: ~p', value.startOf('quarter'));
+      console.log('onQuarterChange endOf: ~p', value.endOf('quarter'));
+      setCreatedFrom(value.clone().startOf('quarter'));
+      setCreatedTo(value.clone().endOf('quarter'));
+    }
+  }
+
+  const btn_dv_clicked = (acc_id, df_doc_id) => {
+    console.log('btn_dv_clicked Daily fee acc_id: ', acc_id);
+    console.log('btn_dv_clicked Daily fee doc id: ', df_doc_id);
+    zbrtDailyFeeToDv({
+      account_id: acc_id,
+      daily_fee_doc_id: df_doc_id,
+      method: 'GET',
+    })
+      .then(() => {
+        SetSalesState();
+      })
+      .catch(() => console.log('Oops zbrtDailyFeeToDv errors!'));
+  };
+
+  const btn_1c_clicked = (acc_id, df_doc_id) => {
+    console.log('btn_1c_clicked Daily fee acc_id: ', acc_id);
+    console.log('btn_1c_clicked Daily fee doc id: ', df_doc_id);
+    zbrtDailyFeeTo1C({
+      account_id: acc_id,
+      daily_fee_doc_id: df_doc_id,
+      method: 'GET',
+    })
+      .then(() => {
+        SetSalesState();
+      })
+      .catch(() => console.log('Oops zbrtDailyFeeTo1C errors!'));
   };
 
   const tags_filters = brt_account.data?.available_tags.map((tag) => ({ text: tag, value: tag }));
@@ -104,11 +179,11 @@ const NatalyDreams = (props) => {
           onClick={() => {
             getDvaApp()._store.dispatch({
               type: 'child_account/refresh',
-              payload: { account_id: record.id },
+              payload: { account_id: record.account_id },
             });
             getDvaApp()._store.dispatch({
               type: 'brt_child_account/refresh',
-              payload: { account_id: record.id },
+              payload: { account_id: record.account_id },
             });
             history.push('/int/brt/general_info');
             window.scrollTo({
@@ -139,10 +214,31 @@ const NatalyDreams = (props) => {
       key: 'summ_money',
       align: 'right',
       render: (text, record) => (
-        <span>
-          {numeral(record.summ_money).format('0,0.00').replace(/,/g, ' ')}
-          {formatMessage({ id: 'reseller_portal.rub_short', defaultMessage: 'rub' })}
-        </span>
+        <Button
+          size="small"
+          type="link"
+          onClick={() => {
+            getDvaApp()._store.dispatch({
+              type: 'child_account/refresh',
+              payload: { account_id: record.account_id },
+            });
+            getDvaApp()._store.dispatch({
+              type: 'brt_child_account/refresh',
+              payload: { account_id: record.account_id },
+            });
+            history.push('/int/brt/services_provided');
+            window.scrollTo({
+              top: 0,
+              left: 0,
+              behavior: 'smooth',
+            });
+          }}
+        >
+          <span>
+            {numeral(record.summ_money).format('0,0.00').replace(/,/g, ' ')}
+            {formatMessage({ id: 'reseller_portal.rub_short', defaultMessage: 'rub' })}
+          </span>
+        </Button>
       ),
     },
     {
@@ -178,7 +274,7 @@ const NatalyDreams = (props) => {
               okText={formatMessage({ id: 'core.Send_btn', defaultMessage: 'Send' })}
               cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
               onConfirm={() => {
-                btn_dv_clicked(record?.id);
+                btn_dv_clicked(record?.account_id, record?.id);
               }}
             >
               <Tooltip
@@ -239,7 +335,7 @@ const NatalyDreams = (props) => {
               okText={formatMessage({ id: 'core.Send_btn', defaultMessage: 'Send' })}
               cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
               onConfirm={() => {
-                btn_1c_clicked(record?.id);
+                btn_1c_clicked(record?.account_id, record?.id);
               }}
             >
               <Tooltip
@@ -281,6 +377,30 @@ const NatalyDreams = (props) => {
         record?.paymentwriteoff_doc_status === 'Подписан' ? (
           <CheckOutlined style={{ color: settings.primaryColor }} />
         ) : null,
+
+      filters: [
+        {
+          text: 'Проведен',
+          value: true,
+        },
+        {
+          text: 'Не проведен',
+          value: false,
+        },
+      ],
+      onFilter: (value, record) => {
+        if (value) {
+          return (
+            record?.paymentwriteoff_held === 'true' ||
+            record?.paymentwriteoff_doc_status === 'Подписан'
+          );
+        } else {
+          return !(
+            record?.paymentwriteoff_held === 'true' ||
+            record?.paymentwriteoff_doc_status === 'Подписан'
+          );
+        }
+      },
     },
   ];
 
@@ -295,6 +415,22 @@ const NatalyDreams = (props) => {
           <Card.Meta
             title={
               <Fragment>
+                {!isSmallDevice ? (
+                  <>
+                    <DatePicker
+                      style={{ marginLeft: '1em' }}
+                      onChange={onQuarterChange}
+                      picker="quarter"
+                      //      defaultValue={createdFrom}
+                    />
+                    <DatePicker
+                      style={{ marginLeft: '1em' }}
+                      onChange={onMonthChange}
+                      picker="month"
+                    />
+                  </>
+                ) : null}
+
                 <HeaderSearch
                   className={`${gh_styles.action} ${gh_styles.search}`}
                   style={{ marginLeft: '1em', display: 'inline-flex' }}

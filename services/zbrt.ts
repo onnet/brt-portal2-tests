@@ -303,5 +303,8 @@ export function zbrtLateDailyFeeRebilds(params: FormDataTyp): Promise<any> {
 }
 
 export function zbrtDailyFeesState(params: FormDataTyp): Promise<any> {
-  return kzRequest(`${accountsUrl(params)}/zbrt_aux_modb/daily_fee?paginate=false`, params);
+  return kzRequest(
+    `${accountsUrl(params)}/zbrt_aux_modb/daily_fee${timeRange(params)}&paginate=false`,
+    params,
+  );
 }

@@ -157,13 +157,6 @@ const ServicesProvided = (props) => {
     }
   }
 
-  //  function onRangeChange(value) {
-  //    if (value) {
-  //      setCreatedFrom(value[0].clone().startOf('day'));
-  //      setCreatedTo(value[1].clone().endOf('day'));
-  //    }
-  //  }
-
   const columns = [
     {
       title: formatMessage({ id: 'core.Date', defaultMessage: 'Date' }),
@@ -837,23 +830,16 @@ const ServicesProvided = (props) => {
                         style={{ marginLeft: '1em' }}
                         onChange={onQuarterChange}
                         picker="quarter"
-                        defaultValue={createdFrom}
+                        //          defaultValue={createdFrom}
                       />
                       <DatePicker
                         style={{ marginLeft: '1em' }}
                         onChange={onMonthChange}
                         picker="month"
-                        defaultValue={createdTo}
+                        //            defaultValue={createdTo}
                       />
                     </>
-                  ) : //                    <RangePicker
-                  //                      picker="month"
-                  //                      format="DD.MM.YYYY"
-                  //                      style={{ marginLeft: '1em', display: 'inline-flex' }}
-                  //                      onChange={onRangeChange}
-                  //                      defaultValue={[createdFrom, createdTo]}
-                  //                    />
-                  null}
+                  ) : null}
 
                   <HeaderSearch
                     className={`${gh_styles.action} ${gh_styles.search}`}
