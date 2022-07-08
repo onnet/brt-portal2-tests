@@ -246,66 +246,76 @@ const NatalyDreams = (props) => {
       dataIndex: 'btn_dv',
       key: 'btn_dv',
       align: 'center',
-      render: (text, record) =>
-        record?.account_services_report ? (
-          record?.account_services_report?.pvt_modified <
-            record?.dv_account_services_report_sent_ts ||
-          record?.account_services_report?.pvt_modified < record?.dv_docs_pack_sent_ts ? (
-            <Tooltip
-              placement="bottom"
-              title=<Moment format="YYYY-MM-DD HH:mm">
-                {gregorianToDate(
-                  record?.dv_account_services_report_sent_ts
-                    ? record?.dv_account_services_report_sent_ts
-                    : record?.dv_docs_pack_sent_ts,
-                )}
-              </Moment>
-              arrowPointAtCenter
-              color={settings.primaryColor}
-            >
-              <CheckOutlined style={{ color: settings.primaryColor }} />
-            </Tooltip>
-          ) : authority?.currentAuthority?.includes('send_registry_outside') ? (
-            <Popconfirm
-              title={`${formatMessage({
-                id: 'core.SendToDv',
-                defaultMessage: 'Send reports to Docsvision',
-              })}?`}
-              okText={formatMessage({ id: 'core.Send_btn', defaultMessage: 'Send' })}
-              cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
-              onConfirm={() => {
-                btn_dv_clicked(record?.account_id, record?.id);
-              }}
-            >
-              <Tooltip
-                placement="left"
-                title={formatMessage({ id: 'core.send_btn', defaultMessage: 'send' })}
-                arrowPointAtCenter
-                color={
-                  record?.dv_account_services_report_sent_ts
-                    ? settings.secondaryColor
-                    : settings.primaryColor
-                }
-              >
-                <Button
-                  danger
-                  type="link"
-                  size="small"
-                  icon={
-                    <SendOutlined
+      render: (text, record) => {
+        if (record?.account_services_report) {
+          return (
+            <Fragment>
+              {record?.account_services_report?.pvt_modified <
+                record?.dv_account_services_report_sent_ts ||
+              record?.account_services_report?.pvt_modified < record?.dv_docs_pack_sent_ts ? (
+                <Tooltip
+                  placement="bottom"
+                  title=<Moment format="YYYY-MM-DD HH:mm">
+                    {gregorianToDate(
+                      record?.dv_account_services_report_sent_ts
+                        ? record?.dv_account_services_report_sent_ts
+                        : record?.dv_docs_pack_sent_ts,
+                    )}
+                  </Moment>
+                  arrowPointAtCenter
+                  color={settings.primaryColor}
+                >
+                  <CheckOutlined style={{ color: settings.primaryColor }} />
+                </Tooltip>
+              ) : null}
+              {authority?.currentAuthority?.includes('send_registry_outside') ? (
+                <Popconfirm
+                  title={`${formatMessage({
+                    id: 'core.SendToDv',
+                    defaultMessage: 'Send reports to Docsvision',
+                  })}?`}
+                  okText={formatMessage({ id: 'core.Send_btn', defaultMessage: 'Send' })}
+                  cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+                  onConfirm={() => {
+                    btn_dv_clicked(record?.account_id, record?.id);
+                  }}
+                >
+                  <Tooltip
+                    placement="left"
+                    title={formatMessage({ id: 'core.send_btn', defaultMessage: 'send' })}
+                    arrowPointAtCenter
+                    color={
+                      record?.dv_account_services_report_sent_ts
+                        ? settings.secondaryColor
+                        : settings.primaryColor
+                    }
+                  >
+                    <Button
                       style={{
-                        color:
-                          record?.dv_account_services_report_sent_ts || record?.dv_docs_pack_sent_ts
-                            ? settings.secondaryColor
-                            : settings.primaryColor,
+                        marginLeft: '1em',
                       }}
+                      danger
+                      type="link"
+                      size="small"
+                      icon={
+                        <SendOutlined
+                          style={{
+                            color:
+                              record?.dv_account_services_report_sent_ts ||
+                              record?.dv_docs_pack_sent_ts
+                                ? settings.secondaryColor
+                                : settings.primaryColor,
+                          }}
+                        />
+                      }
                     />
-                  }
-                />
-              </Tooltip>
-            </Popconfirm>
-          ) : null
-        ) : null,
+                  </Tooltip>
+                </Popconfirm>
+              ) : null}
+            </Fragment>
+          );
+        }
+      },
     },
 
     {
@@ -313,59 +323,69 @@ const NatalyDreams = (props) => {
       dataIndex: 'btn_1c',
       key: 'btn_1c',
       align: 'center',
-      render: (text, record) =>
-        record?.account_services_report ? (
-          record?.account_services_report?.pvt_modified < record?.send_fees_to_bp1c_attempt ? (
-            <Tooltip
-              placement="bottom"
-              title=<Moment format="YYYY-MM-DD HH:mm">
-                {gregorianToDate(record?.send_fees_to_bp1c_attempt)}
-              </Moment>
-              arrowPointAtCenter
-              color={settings.primaryColor}
-            >
-              <CheckOutlined style={{ color: settings.primaryColor }} />
-            </Tooltip>
-          ) : authority?.currentAuthority?.includes('send_registry_outside') ? (
-            <Popconfirm
-              title={`${formatMessage({
-                id: 'core.SendTo1C',
-                defaultMessage: 'Send daily services to 1C',
-              })}?`}
-              okText={formatMessage({ id: 'core.Send_btn', defaultMessage: 'Send' })}
-              cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
-              onConfirm={() => {
-                btn_1c_clicked(record?.account_id, record?.id);
-              }}
-            >
-              <Tooltip
-                placement="bottom"
-                title={formatMessage({ id: 'core.send_btn', defaultMessage: 'send' })}
-                arrowPointAtCenter
-                color={
-                  record?.send_fees_to_bp1c_attempt
-                    ? settings.secondaryColor
-                    : settings.primaryColor
-                }
-              >
-                <Button
-                  danger
-                  type="link"
-                  size="small"
-                  icon={
-                    <SendOutlined
+      render: (text, record) => {
+        if (record?.account_services_report) {
+          return (
+            <Fragment>
+              {record?.send_fees_to_bp1c_attempt ? (
+                <Tooltip
+                  placement="bottom"
+                  title=<Moment format="YYYY-MM-DD HH:mm">
+                    {gregorianToDate(record?.send_fees_to_bp1c_attempt)}
+                  </Moment>
+                  arrowPointAtCenter
+                  color={settings.primaryColor}
+                >
+                  <CheckOutlined style={{ color: settings.primaryColor }} />
+                </Tooltip>
+              ) : null}
+
+              {authority?.currentAuthority?.includes('send_registry_outside') ? (
+                <Popconfirm
+                  title={`${formatMessage({
+                    id: 'core.SendTo1C',
+                    defaultMessage: 'Send daily services to 1C',
+                  })}?`}
+                  okText={formatMessage({ id: 'core.Send_btn', defaultMessage: 'Send' })}
+                  cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+                  onConfirm={() => {
+                    btn_1c_clicked(record?.account_id, record?.id);
+                  }}
+                >
+                  <Tooltip
+                    placement="bottom"
+                    title={formatMessage({ id: 'core.send_btn', defaultMessage: 'send' })}
+                    arrowPointAtCenter
+                    color={
+                      record?.send_fees_to_bp1c_attempt
+                        ? settings.secondaryColor
+                        : settings.primaryColor
+                    }
+                  >
+                    <Button
                       style={{
-                        color: record?.send_fees_to_bp1c_attempt
-                          ? settings.secondaryColor
-                          : settings.primaryColor,
+                        marginLeft: '1em',
                       }}
+                      danger
+                      type="link"
+                      size="small"
+                      icon={
+                        <SendOutlined
+                          style={{
+                            color: record?.send_fees_to_bp1c_attempt
+                              ? settings.secondaryColor
+                              : settings.primaryColor,
+                          }}
+                        />
+                      }
                     />
-                  }
-                />
-              </Tooltip>
-            </Popconfirm>
-          ) : null
-        ) : null,
+                  </Tooltip>
+                </Popconfirm>
+              ) : null}
+            </Fragment>
+          );
+        }
+      },
     },
     {
       title: formatMessage({ id: 'core.1c_approved', defaultMessage: '1C approved' }),
