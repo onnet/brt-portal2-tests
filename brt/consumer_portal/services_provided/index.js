@@ -20,12 +20,19 @@ import BRTChildrenTable from '../../components/BRTChildrenTable';
 const { RangePicker } = DatePicker;
 
 const ServicesProvided = (props) => {
-  const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
+  const [isPaginated, setIsPaginated] = useState({
+    position: 'bottom',
+    defaultPageSize: 31,
+    showSizeChanger: true,
+    pageSizeOptions: ['31', '62', '100'],
+  });
   const [dataSource, setDataSource] = useState([]);
   const [dataSales, setDataSales] = useState([]);
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
-  const [createdFrom, setCreatedFrom] = useState(moment().subtract(1, 'weeks').startOf('day'));
-  const [createdTo, setCreatedTo] = useState(moment().endOf('day'));
+  const [createdFrom, setCreatedFrom] = useState(moment().subtract(1, 'months').startOf('quarter'));
+  const [createdTo, setCreatedTo] = useState(moment().subtract(1, 'months').endOf('quarter'));
+  //  const [createdFrom, setCreatedFrom] = useState(moment().subtract(1, 'weeks').startOf('day'));
+  //  const [createdTo, setCreatedTo] = useState(moment().endOf('day'));
 
   const { kz_account, brt_account } = props;
 
@@ -81,6 +88,16 @@ const ServicesProvided = (props) => {
     if (value) {
       setCreatedFrom(value[0].startOf('day'));
       setCreatedTo(value[1].endOf('day'));
+    }
+  }
+
+  function onQuarterChange(value) {
+    if (value) {
+      console.log('onQuarterChange value: ~p', value);
+      console.log('onQuarterChange startOf: ~p', value.startOf('quarter'));
+      console.log('onQuarterChange endOf: ~p', value.endOf('quarter'));
+      setCreatedFrom(value.clone().startOf('quarter'));
+      setCreatedTo(value.clone().endOf('quarter'));
     }
   }
 
@@ -258,11 +275,10 @@ const ServicesProvided = (props) => {
                       id: 'core.Daily_services',
                       defaultMessage: 'Daily services',
                     })}{' '}
-                    <RangePicker
-                      format="DD.MM.YYYY"
-                      style={{ marginLeft: '1em', display: 'inline-flex' }}
-                      onChange={onRangeChange}
-                      defaultValue={[createdFrom, createdTo]}
+                    <DatePicker
+                      style={{ marginLeft: '1em' }}
+                      onChange={onQuarterChange}
+                      picker="quarter"
                     />
                   </>
                 ) : null}

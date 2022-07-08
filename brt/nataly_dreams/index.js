@@ -25,6 +25,7 @@ const NatalyDreams = (props) => {
   const { settings, kz_account, brt_account, authority } = props;
 
   const { formatMessage } = useIntl();
+  const { RangePicker } = DatePicker;
 
   //  const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
   const [isPaginated, setIsPaginated] = useState({
@@ -88,6 +89,13 @@ const NatalyDreams = (props) => {
       setIsPaginated(false);
     }
   };
+
+  function onRangeChange(value) {
+    if (value) {
+      setCreatedFrom(value[0].startOf('day'));
+      setCreatedTo(value[1].endOf('day'));
+    }
+  }
 
   function onMonthChange(value) {
     if (value) {
@@ -437,6 +445,12 @@ const NatalyDreams = (props) => {
               <Fragment>
                 {!isSmallDevice ? (
                   <>
+                    <RangePicker
+                      format="DD.MM.YYYY"
+                      style={{ marginLeft: '1em', display: 'inline-flex' }}
+                      onChange={onRangeChange}
+                      defaultValue={[createdFrom, createdTo]}
+                    />
                     <DatePicker
                       style={{ marginLeft: '1em' }}
                       onChange={onQuarterChange}
