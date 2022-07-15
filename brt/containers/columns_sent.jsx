@@ -40,11 +40,14 @@ export const columns = (onDrawerOpen, formatMessage) => [
     key: 'created',
     align: 'center',
     render: (text, record) =>
-      record.created ? (
-        <Moment format="DD.MM.YYYY HH:mm">{gregorianToDate(text)}</Moment>
-      ) : (
-        'no_date'
-      ),
+      record.discharge_event_timestamp ?
+          <Moment format="DD.MM.YYYY HH:mm">{gregorianToDate(record.discharge_event_timestamp)}</Moment>
+            :
+          (record.created ? (
+            <Moment format="DD.MM.YYYY HH:mm">{gregorianToDate(text)}</Moment>
+            ) : (
+            'no_date'
+          )),
     sorter: (a, b) => (a.created || 0) - (b.created || 0),
   },
   {
