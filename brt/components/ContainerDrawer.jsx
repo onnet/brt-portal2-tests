@@ -1,10 +1,29 @@
 import React, { useState, useEffect, Fragment } from 'react';
 import * as _ from 'lodash';
 import Moment from 'react-moment';
+import moment from 'moment';
 import { useMediaQuery } from 'react-responsive';
 import { useIntl, connect } from 'umi';
-import { Drawer, Timeline, Collapse, Card, Table, Tooltip, Button, Popconfirm, Switch } from 'antd';
-import { PlusCircleOutlined, DeleteOutlined, CheckOutlined } from '@ant-design/icons';
+import {
+  DatePicker,
+  Drawer,
+  Timeline,
+  Collapse,
+  Card,
+  Table,
+  Tooltip,
+  Button,
+  Popconfirm,
+  Switch,
+} from 'antd';
+import {
+  CloseOutlined,
+  EditOutlined,
+  SaveOutlined,
+  PlusCircleOutlined,
+  DeleteOutlined,
+  CheckOutlined,
+} from '@ant-design/icons';
 
 import { gregorianToDate } from 'onnet-portal/core/utils/subroutine';
 import {
@@ -19,6 +38,7 @@ import ContainerActionDrawer from './ContainerActionDrawer';
 import RatesDrawerEditContainerServices from './RatesDrawerEditContainerServices';
 
 const { Panel } = Collapse;
+const dateFormat = 'YYYY-MM-DD';
 
 const ContainerDrawer = (props) => {
   const [isActionDrawerVisible, setIsActionDrawerVisible] = useState(false);
@@ -29,6 +49,8 @@ const ContainerDrawer = (props) => {
   const [selectedAction, setSelectedAction] = useState(false);
   const [cntLedgers, setCntLedgers] = useState([]);
   const [selectedContainer, setSelectedContainer] = useState(false);
+
+  const [startPermitEditable, setStartPermitEditable] = useState(false);
 
   const {
     settings,
@@ -369,34 +391,54 @@ const ContainerDrawer = (props) => {
             </Fragment>
             key="2"
           >
-            <Card hoverable className={styles.card} {...cardProps} key="cntmanualservices">
-              <Card.Meta
-                description={
-                  <Fragment>
-                    <Table
-                      rowKey={(record) => record.id + record.nomenclature_key}
-                      dataSource={manservs}
-                      loading={servicesLoading}
-                      columns={columns_manual_services}
-                      pagination={false}
-                      showHeader
-                      size="small"
-                    />
+            <Fragment>
+              <Card hoverable className={styles.card} {...cardProps} key="cntmanualservices">
+                <Card.Meta
+                  description={
+                    <Fragment>
+                      <Table
+                        rowKey={(record) => record.id + record.nomenclature_key}
+                        dataSource={manservs}
+                        loading={servicesLoading}
+                        columns={columns_manual_services}
+                        pagination={false}
+                        showHeader
+                        size="small"
+                      />
 
-                    <RatesDrawerEditContainerServices
-                      onRatesDrawerClose={onRatesDrawerClose}
-                      isRatesDrawerVisible={isRatesDrawerEditContainerServices}
-                      setExpDataSourceLoading={setExpDataSourceLoading}
-                      setServicesLoading={setServicesLoading}
-                      setIsRatesDrawerEditContainerServices={setIsRatesDrawerEditContainerServices}
-                      selectedContainer={selectedContainer}
-                      setSelectedContainer={setSelectedContainer}
-                      setContainerState={setContainerState}
-                    />
-                  </Fragment>
-                }
-              />
-            </Card>
+                      <RatesDrawerEditContainerServices
+                        onRatesDrawerClose={onRatesDrawerClose}
+                        isRatesDrawerVisible={isRatesDrawerEditContainerServices}
+                        setExpDataSourceLoading={setExpDataSourceLoading}
+                        setServicesLoading={setServicesLoading}
+                        setIsRatesDrawerEditContainerServices={
+                          setIsRatesDrawerEditContainerServices
+                        }
+                        selectedContainer={selectedContainer}
+                        setSelectedContainer={setSelectedContainer}
+                        setContainerState={setContainerState}
+                      />
+                    </Fragment>
+                  }
+                />
+              </Card>
+              <Card hoverable className={styles.card} {...cardProps} key="cntmanualoverrides">
+                <Card.Meta
+                  description={
+                    <Fragment>
+                      <span>РАЗРЕШЕНИЕ ПОМЕЩЕНИЯ НА ВХ: {selectedContainer?.latest_event_ts}</span>
+                      {selectedContainer?.latest_event_ts ? (
+                        <DeleteOutlined style={{ marginLeft: '1em' }} />
+                      ) : null}
+                      <br />
+                      <span>Изменить дату разрешения </span>
+                      <DatePicker />
+                      <SaveOutlined style={{ marginLeft: '1em' }} />
+                    </Fragment>
+                  }
+                />
+              </Card>
+            </Fragment>
           </Panel>
           <Panel
             header={formatMessage({
