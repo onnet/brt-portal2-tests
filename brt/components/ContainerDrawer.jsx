@@ -15,6 +15,7 @@ import {
   Button,
   Popconfirm,
   Switch,
+  message,
 } from 'antd';
 import {
   CloseOutlined,
@@ -53,6 +54,7 @@ const ContainerDrawer = (props) => {
   const [selectedContainer, setSelectedContainer] = useState(false);
 
   const [startPermitDate, setStartPermitDate] = useState(false);
+  const [svhIsOverDate, setSvhIsOverDate] = useState(false);
 
   const {
     settings,
@@ -117,7 +119,19 @@ const ContainerDrawer = (props) => {
     }
   }
 
+  function onManualSvhIsOverChange(value) {
+    if (value) {
+      console.log('onManualSvhIsOverChange value: ~p', value);
+      setSvhIsOverDate(value.clone().set({ h: 9, m: 0 }));
+      console.log(
+        'onManualSvhIsOverChange value.clone().set({h: 9, m: 0}): ~p',
+        value.clone().set({ h: 9, m: 0 }),
+      );
+    }
+  }
+
   function setManualStartPermit() {
+    if (!startPermitDate) return;
     console.log('setManualStartPermit startPermitDate: ', startPermitDate);
     console.log('setManualStartPermit selectedContainerId: ', selectedContainerId);
     zbrtContainerManualStartPermit({
@@ -130,10 +144,36 @@ const ContainerDrawer = (props) => {
     })
       .then((res) => {
         console.log('zbrtContainerManualStartPermit res: ', res);
+        if (!(res.status == 'success')) message.error('Something went wrong!');
         setContainerState();
       })
       .catch(() => {
         console.log('Oops zbrtContainerManualStartPermit errors!');
+        message.error('Something went wrong!');
+      });
+  }
+
+  function setManualSvhIsOver() {
+    if (!svhIsOverDate) return;
+    console.log('setManualSvhIsOver svhIsOverDate: ', svhIsOverDate);
+    console.log('setManualSvhIsOver selectedContainerId: ', selectedContainerId);
+    zbrtContainerManualSvhIsOver({
+      method: 'POST',
+      account_id: child_account.data?.id,
+      cnt_id: selectedContainerId,
+      data: {
+        manual_svh_is_over_ts: dateToGregorian(svhIsOverDate.toDate()),
+      },
+    })
+      .then((res) => {
+        console.log('zbrtContainerManualSvhIsOver res: ', res);
+        console.log('zbrtContainerManualSvhIsOver res.ok: ', res.ok);
+        console.log('zbrtContainerManualSvhIsOver res.status: ', res.status);
+        if (!(res.status == 'success')) message.error('Something went wrong!');
+        setContainerState();
+      })
+      .catch(() => {
+        console.log('Oops zbrtContainerManualSvhIsOver errors!');
         message.error('Something went wrong!');
       });
   }
@@ -147,10 +187,29 @@ const ContainerDrawer = (props) => {
     })
       .then((res) => {
         console.log('zbrtContainerManualStartPermit res: ', res);
+        if (!(res.status == 'success')) message.error('Something went wrong!');
         setContainerState();
       })
       .catch(() => {
         console.log('Oops zbrtContainerManualStartPermit errors!');
+        message.error('Something went wrong!');
+      });
+  }
+
+  function deleteManualSvhIsOver() {
+    console.log('deleteManualSvhIsOver selectedContainerId: ', selectedContainerId);
+    zbrtContainerManualSvhIsOver({
+      method: 'DELETE',
+      account_id: child_account.data?.id,
+      cnt_id: selectedContainerId,
+    })
+      .then((res) => {
+        console.log('zbrtContainerManualSvhIsOver res: ', res);
+        if (!(res.status == 'success')) message.error('Something went wrong!');
+        setContainerState();
+      })
+      .catch(() => {
+        console.log('Oops zbrtContainerManualSvhIsOver errors!');
         message.error('Something went wrong!');
       });
   }
@@ -477,31 +536,68 @@ const ContainerDrawer = (props) => {
                 <Card.Meta
                   description={
                     <Fragment>
-                      <span>РАЗРЕШЕНИЕ ПОМЕЩЕНИЯ НА ВХ:</span>
-                      <span style={{ marginLeft: '0.7em', color: settings.primaryColor }}>
+                      <div>
+                        <span>РАЗРЕШЕНИЕ ПОМЕЩЕНИЯ НА ВХ:</span>
+                        <span style={{ marginLeft: '0.7em', color: settings.primaryColor }}>
+                          {selectedContainer?.manual_start_permit_ts ? (
+                            <Moment format="YYYY-MM-DD">
+                              {gregorianToDate(selectedContainer?.manual_start_permit_ts)}
+                            </Moment>
+                          ) : null}
+                        </span>
                         {selectedContainer?.manual_start_permit_ts ? (
-                          <Moment format="YYYY-MM-DD">
-                            {gregorianToDate(selectedContainer?.manual_start_permit_ts)}
-                          </Moment>
+                          <DeleteOutlined
+                            style={{ marginLeft: '1em' }}
+                            onClick={() => {
+                              deleteManualStartPermit();
+                            }}
+                          />
                         ) : null}
-                      </span>
-                      {selectedContainer?.latest_event_ts ? (
-                        <DeleteOutlined
+                        <br />
+                        <span>Изменить дату разрешения </span>
+                        <DatePicker onChange={onManualStartPermitChange} />
+                        <SaveOutlined
                           style={{ marginLeft: '1em' }}
                           onClick={() => {
-                            deleteManualStartPermit();
+                            setManualStartPermit();
                           }}
                         />
-                      ) : null}
-                      <br />
-                      <span>Изменить дату разрешения </span>
-                      <DatePicker onChange={onManualStartPermitChange} />
-                      <SaveOutlined
-                        style={{ marginLeft: '1em' }}
-                        onClick={() => {
-                          setManualStartPermit();
-                        }}
-                      />
+                      </div>
+                    </Fragment>
+                  }
+                />
+              </Card>
+              <Card hoverable className={styles.card} {...cardProps} key="cntmanualoverrides2">
+                <Card.Meta
+                  description={
+                    <Fragment>
+                      <div>
+                        <span>ВЫПУСК ПОСЛЕДНЕЙ ПАРТИИ ТОВАРА:</span>
+                        <span style={{ marginLeft: '0.7em', color: settings.primaryColor }}>
+                          {selectedContainer?.manual_svh_is_over_ts ? (
+                            <Moment format="YYYY-MM-DD">
+                              {gregorianToDate(selectedContainer?.manual_svh_is_over_ts)}
+                            </Moment>
+                          ) : null}
+                        </span>
+                        {selectedContainer?.manual_svh_is_over_ts ? (
+                          <DeleteOutlined
+                            style={{ marginLeft: '1em' }}
+                            onClick={() => {
+                              deleteManualSvhIsOver();
+                            }}
+                          />
+                        ) : null}
+                        <br />
+                        <span>Изменить дату разрешения </span>
+                        <DatePicker onChange={onManualSvhIsOverChange} />
+                        <SaveOutlined
+                          style={{ marginLeft: '1em' }}
+                          onClick={() => {
+                            setManualSvhIsOver();
+                          }}
+                        />
+                      </div>
                     </Fragment>
                   }
                 />
