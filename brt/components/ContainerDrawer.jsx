@@ -109,14 +109,17 @@ const ContainerDrawer = (props) => {
   function onManualStartPermitChange(value) {
     if (value) {
       console.log('onManualStartPermitChange value: ~p', value);
-      setStartPermitDate(value.clone().set({h: 9, m: 0}));
-      console.log('onManualStartPermitChange value.clone().set({h: 9, m: 0}): ~p', value.clone().set({h: 9, m: 0}));
+      setStartPermitDate(value.clone().set({ h: 9, m: 0 }));
+      console.log(
+        'onManualStartPermitChange value.clone().set({h: 9, m: 0}): ~p',
+        value.clone().set({ h: 9, m: 0 }),
+      );
     }
   }
 
   function setManualStartPermit() {
-    console.log("setManualStartPermit startPermitDate: ", startPermitDate);
-    console.log("setManualStartPermit selectedContainerId: ", selectedContainerId);
+    console.log('setManualStartPermit startPermitDate: ', startPermitDate);
+    console.log('setManualStartPermit selectedContainerId: ', selectedContainerId);
     zbrtContainerManualStartPermit({
       method: 'POST',
       account_id: child_account.data?.id,
@@ -136,7 +139,7 @@ const ContainerDrawer = (props) => {
   }
 
   function deleteManualStartPermit() {
-    console.log("setManualStartPermit selectedContainerId: ", selectedContainerId);
+    console.log('setManualStartPermit selectedContainerId: ', selectedContainerId);
     zbrtContainerManualStartPermit({
       method: 'DELETE',
       account_id: child_account.data?.id,
@@ -474,25 +477,30 @@ const ContainerDrawer = (props) => {
                 <Card.Meta
                   description={
                     <Fragment>
-                      <span>РАЗРЕШЕНИЕ ПОМЕЩЕНИЯ НА ВХ: {selectedContainer?.latest_event_ts}</span>
+                      <span>РАЗРЕШЕНИЕ ПОМЕЩЕНИЯ НА ВХ:</span>
+                      <span style={{ marginLeft: '0.7em', color: settings.primaryColor }}>
+                        {selectedContainer?.manual_start_permit_ts ? (
+                          <Moment format="YYYY-MM-DD">
+                            {gregorianToDate(selectedContainer?.manual_start_permit_ts)}
+                          </Moment>
+                        ) : null}
+                      </span>
                       {selectedContainer?.latest_event_ts ? (
                         <DeleteOutlined
-                         style={{ marginLeft: '1em' }}
-          onClick={() => {
-   deleteManualStartPermit();
-          }}
+                          style={{ marginLeft: '1em' }}
+                          onClick={() => {
+                            deleteManualStartPermit();
+                          }}
                         />
                       ) : null}
                       <br />
                       <span>Изменить дату разрешения </span>
-                      <DatePicker
-                        onChange={onManualStartPermitChange}
-                       />
+                      <DatePicker onChange={onManualStartPermitChange} />
                       <SaveOutlined
                         style={{ marginLeft: '1em' }}
-          onClick={() => {
-   setManualStartPermit();
-          }}
+                        onClick={() => {
+                          setManualStartPermit();
+                        }}
                       />
                     </Fragment>
                   }
