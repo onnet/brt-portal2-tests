@@ -25,12 +25,14 @@ import {
   CheckOutlined,
 } from '@ant-design/icons';
 
-import { gregorianToDate } from 'onnet-portal/core/utils/subroutine';
+import { gregorianToDate, dateToGregorian } from 'onnet-portal/core/utils/subroutine';
 import {
   zbrtLedgersByCnt,
   zbrtContainer,
   zbrtContainerManualService,
   zbrtContainerManualServicesOnly,
+  zbrtContainerManualStartPermit,
+  zbrtContainerManualSvhIsOver,
 } from '@/pages/brt-portal/services/zbrt';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from 'onnet-portal/core/style.less';
@@ -50,7 +52,7 @@ const ContainerDrawer = (props) => {
   const [cntLedgers, setCntLedgers] = useState([]);
   const [selectedContainer, setSelectedContainer] = useState(false);
 
-  const [startPermitEditable, setStartPermitEditable] = useState(false);
+  const [startPermitDate, setStartPermitDate] = useState(false);
 
   const {
     settings,
@@ -102,6 +104,52 @@ const ContainerDrawer = (props) => {
         setCntLedgers(resp.data);
       })
       .catch(() => console.log('Oops errors!'));
+  }
+
+  function onManualStartPermitChange(value) {
+    if (value) {
+      console.log('onManualStartPermitChange value: ~p', value);
+      setStartPermitDate(value.clone().set({h: 9, m: 0}));
+      console.log('onManualStartPermitChange value.clone().set({h: 9, m: 0}): ~p', value.clone().set({h: 9, m: 0}));
+    }
+  }
+
+  function setManualStartPermit() {
+    console.log("setManualStartPermit startPermitDate: ", startPermitDate);
+    console.log("setManualStartPermit selectedContainerId: ", selectedContainerId);
+    zbrtContainerManualStartPermit({
+      method: 'POST',
+      account_id: child_account.data?.id,
+      cnt_id: selectedContainerId,
+      data: {
+        manual_start_permit_ts: dateToGregorian(startPermitDate.toDate()),
+      },
+    })
+      .then((res) => {
+        console.log('zbrtContainerManualStartPermit res: ', res);
+        setContainerState();
+      })
+      .catch(() => {
+        console.log('Oops zbrtContainerManualStartPermit errors!');
+        message.error('Something went wrong!');
+      });
+  }
+
+  function deleteManualStartPermit() {
+    console.log("setManualStartPermit selectedContainerId: ", selectedContainerId);
+    zbrtContainerManualStartPermit({
+      method: 'DELETE',
+      account_id: child_account.data?.id,
+      cnt_id: selectedContainerId,
+    })
+      .then((res) => {
+        console.log('zbrtContainerManualStartPermit res: ', res);
+        setContainerState();
+      })
+      .catch(() => {
+        console.log('Oops zbrtContainerManualStartPermit errors!');
+        message.error('Something went wrong!');
+      });
   }
 
   const items = _.keys(selectedContainer?.events_history)
@@ -428,12 +476,24 @@ const ContainerDrawer = (props) => {
                     <Fragment>
                       <span>РАЗРЕШЕНИЕ ПОМЕЩЕНИЯ НА ВХ: {selectedContainer?.latest_event_ts}</span>
                       {selectedContainer?.latest_event_ts ? (
-                        <DeleteOutlined style={{ marginLeft: '1em' }} />
+                        <DeleteOutlined
+                         style={{ marginLeft: '1em' }}
+          onClick={() => {
+   deleteManualStartPermit();
+          }}
+                        />
                       ) : null}
                       <br />
                       <span>Изменить дату разрешения </span>
-                      <DatePicker />
-                      <SaveOutlined style={{ marginLeft: '1em' }} />
+                      <DatePicker
+                        onChange={onManualStartPermitChange}
+                       />
+                      <SaveOutlined
+                        style={{ marginLeft: '1em' }}
+          onClick={() => {
+   setManualStartPermit();
+          }}
+                      />
                     </Fragment>
                   }
                 />

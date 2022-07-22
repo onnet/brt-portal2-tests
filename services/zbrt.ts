@@ -181,6 +181,20 @@ export function zbrtContainerManualServicesOnly(params: FormDataTyp): Promise<an
   );
 }
 
+export function zbrtContainerManualStartPermit(params: FormDataTyp): Promise<any> {
+  return kzRequest(
+    `${accountsUrl(params)}/zbrt_containers/${params.cnt_id}/manual_start_permit`,
+    params,
+  );
+}
+
+export function zbrtContainerManualSvhIsOver(params: FormDataTyp): Promise<any> {
+  return kzRequest(
+    `${accountsUrl(params)}/zbrt_containers/${params.cnt_id}/manual_svh_is_over`,
+    params,
+  );
+}
+
 export function zbrts(params: FormDataTyp): Promise<any> {
   if (params.doc_id) {
     return kzRequest(`${accountsUrl(params)}/zbrts/${params.doc_id}`, params);
