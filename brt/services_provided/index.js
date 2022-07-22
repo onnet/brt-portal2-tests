@@ -47,8 +47,8 @@ const ServicesProvided = (props) => {
   const [dataSales, setDataSales] = useState([]);
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
   const [expDataSourceLoading, setExpDataSourceLoading] = useState(false);
-  const [createdFrom, setCreatedFrom] = useState(moment().subtract(1, 'months').startOf('quarter'));
-  const [createdTo, setCreatedTo] = useState(moment().subtract(1, 'months').endOf('quarter'));
+  const [createdFrom, setCreatedFrom] = useState(moment().subtract(7, 'days').startOf('quarter'));
+  const [createdTo, setCreatedTo] = useState(moment().subtract(7, 'days').endOf('quarter'));
   //  const [createdFrom, setCreatedFrom] = useState(moment().subtract(1, 'months').startOf('day'));
   //  const [createdTo, setCreatedTo] = useState(moment().endOf('day'));
   const [isOneTimeSvcDrawerVisible, setIsOneTimeSvcDrawerVisible] = useState(false);
