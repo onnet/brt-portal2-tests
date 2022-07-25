@@ -460,73 +460,16 @@ const ContainerDrawer = (props) => {
             })}
             key="1"
           >
-            <Card hoverable className={styles.card} {...cardProps} key="cntoperations">
-              <Card.Meta
-                description={
-                  <Fragment>
-                    <Timeline style={{ marginTop: '1em' }}>{items}</Timeline>
-                    <ContainerActionDrawer
-                      selectedAction={selectedAction}
-                      onActionDrawerClose={onActionDrawerClose}
-                      isActionDrawerVisible={isActionDrawerVisible}
-                    />
-                  </Fragment>
-                }
-              />
-            </Card>
-          </Panel>
-          {/*  !(cntLedgers?.length > 0) && selectedContainer?.id?.startsWith('cnt-') ? (  */}
-          <Panel
-            header=<Fragment>
-              {formatMessage({
-                id: 'core.Manually_added_services',
-                defaultMessage: 'Manually added services',
-              })}
-              <span style={{ float: 'right', display: 'inline-flex' }}>
-                {!isSmallDevice
-                  ? `${formatMessage({
-                      id: 'core.bill_manually_added_services_only',
-                      defaultMessage: 'bill manually added services only',
-                    })}: `
-                  : null}
-                <Switch
-                  key={`switch${selectedContainer?.id}`}
-                  checked={selectedContainer?.manual_services_only}
-                  onChange={(checked, event) => onManualServicesOnlyChange(checked, event)}
-                  loading={expDataSourceLoading}
-                  style={{ marginLeft: '0.5em', marginTop: '0.2em' }}
-                  size="small"
-                />
-              </span>
-            </Fragment>
-            key="2"
-          >
             <Fragment>
-              <Card hoverable className={styles.card} {...cardProps} key="cntmanualservices">
+              <Card hoverable className={styles.card} {...cardProps} key="cntoperations">
                 <Card.Meta
                   description={
                     <Fragment>
-                      <Table
-                        rowKey={(record) => record.id + record.nomenclature_key}
-                        dataSource={manservs}
-                        loading={servicesLoading}
-                        columns={columns_manual_services}
-                        pagination={false}
-                        showHeader
-                        size="small"
-                      />
-
-                      <RatesDrawerEditContainerServices
-                        onRatesDrawerClose={onRatesDrawerClose}
-                        isRatesDrawerVisible={isRatesDrawerEditContainerServices}
-                        setExpDataSourceLoading={setExpDataSourceLoading}
-                        setServicesLoading={setServicesLoading}
-                        setIsRatesDrawerEditContainerServices={
-                          setIsRatesDrawerEditContainerServices
-                        }
-                        selectedContainer={selectedContainer}
-                        setSelectedContainer={setSelectedContainer}
-                        setContainerState={setContainerState}
+                      <Timeline style={{ marginTop: '1em' }}>{items}</Timeline>
+                      <ContainerActionDrawer
+                        selectedAction={selectedAction}
+                        onActionDrawerClose={onActionDrawerClose}
+                        isActionDrawerVisible={isActionDrawerVisible}
                       />
                     </Fragment>
                   }
@@ -536,33 +479,31 @@ const ContainerDrawer = (props) => {
                 <Card.Meta
                   description={
                     <Fragment>
-                      <div>
-                        <span>РАЗРЕШЕНИЕ ПОМЕЩЕНИЯ НА ВХ:</span>
-                        <span style={{ marginLeft: '0.7em', color: settings.primaryColor }}>
-                          {selectedContainer?.manual_start_permit_ts ? (
-                            <Moment format="YYYY-MM-DD">
-                              {gregorianToDate(selectedContainer?.manual_start_permit_ts)}
-                            </Moment>
-                          ) : null}
-                        </span>
+                      <span>РАЗРЕШЕНИЕ ПОМЕЩЕНИЯ НА ВХ:</span>
+                      <span style={{ marginLeft: '0.7em', color: settings.primaryColor }}>
                         {selectedContainer?.manual_start_permit_ts ? (
-                          <DeleteOutlined
-                            style={{ marginLeft: '1em' }}
-                            onClick={() => {
-                              deleteManualStartPermit();
-                            }}
-                          />
+                          <Moment format="YYYY-MM-DD">
+                            {gregorianToDate(selectedContainer?.manual_start_permit_ts)}
+                          </Moment>
                         ) : null}
-                        <br />
-                        <span>Изменить дату разрешения </span>
-                        <DatePicker onChange={onManualStartPermitChange} />
-                        <SaveOutlined
+                      </span>
+                      {selectedContainer?.manual_start_permit_ts ? (
+                        <DeleteOutlined
                           style={{ marginLeft: '1em' }}
                           onClick={() => {
-                            setManualStartPermit();
+                            deleteManualStartPermit();
                           }}
                         />
-                      </div>
+                      ) : null}
+                      <br />
+                      <span>Изменить дату </span>
+                      <DatePicker onChange={onManualStartPermitChange} />
+                      <SaveOutlined
+                        style={{ marginLeft: '1em' }}
+                        onClick={() => {
+                          setManualStartPermit();
+                        }}
+                      />
                     </Fragment>
                   }
                 />
@@ -571,38 +512,89 @@ const ContainerDrawer = (props) => {
                 <Card.Meta
                   description={
                     <Fragment>
-                      <div>
-                        <span>ВЫПУСК ПОСЛЕДНЕЙ ПАРТИИ ТОВАРА:</span>
-                        <span style={{ marginLeft: '0.7em', color: settings.primaryColor }}>
-                          {selectedContainer?.manual_svh_is_over_ts ? (
-                            <Moment format="YYYY-MM-DD">
-                              {gregorianToDate(selectedContainer?.manual_svh_is_over_ts)}
-                            </Moment>
-                          ) : null}
-                        </span>
+                      <span>ВЫПУСК ПОСЛЕДНЕЙ ПАРТИИ ТОВАРА:</span>
+                      <span style={{ marginLeft: '0.7em', color: settings.primaryColor }}>
                         {selectedContainer?.manual_svh_is_over_ts ? (
-                          <DeleteOutlined
-                            style={{ marginLeft: '1em' }}
-                            onClick={() => {
-                              deleteManualSvhIsOver();
-                            }}
-                          />
+                          <Moment format="YYYY-MM-DD">
+                            {gregorianToDate(selectedContainer?.manual_svh_is_over_ts)}
+                          </Moment>
                         ) : null}
-                        <br />
-                        <span>Изменить дату разрешения </span>
-                        <DatePicker onChange={onManualSvhIsOverChange} />
-                        <SaveOutlined
+                      </span>
+                      {selectedContainer?.manual_svh_is_over_ts ? (
+                        <DeleteOutlined
                           style={{ marginLeft: '1em' }}
                           onClick={() => {
-                            setManualSvhIsOver();
+                            deleteManualSvhIsOver();
                           }}
                         />
-                      </div>
+                      ) : null}
+                      <br />
+                      <span>Изменить дату </span>
+                      <DatePicker onChange={onManualSvhIsOverChange} />
+                      <SaveOutlined
+                        style={{ marginLeft: '1em' }}
+                        onClick={() => {
+                          setManualSvhIsOver();
+                        }}
+                      />
                     </Fragment>
                   }
                 />
               </Card>
             </Fragment>
+          </Panel>
+          {/*  !(cntLedgers?.length > 0) && selectedContainer?.id?.startsWith('cnt-') ? (  */}
+          <Panel
+            header={formatMessage({
+              id: 'core.Manually_added_services',
+              defaultMessage: 'Manually added services',
+            })}
+            extra=<span style={{ float: 'right', display: 'inline-flex' }}>
+              {!isSmallDevice
+                ? `${formatMessage({
+                    id: 'core.bill_manually_added_services_only',
+                    defaultMessage: 'bill manually added services only',
+                  })}: `
+                : null}
+              <Switch
+                key={`switch${selectedContainer?.id}`}
+                checked={selectedContainer?.manual_services_only}
+                onChange={(checked, event) => onManualServicesOnlyChange(checked, event)}
+                loading={expDataSourceLoading}
+                style={{ marginLeft: '0.5em', marginTop: '0.2em' }}
+                size="small"
+              />
+            </span>
+            key="2"
+          >
+            <Card hoverable className={styles.card} {...cardProps} key="cntmanualservices">
+              <Card.Meta
+                description={
+                  <Fragment>
+                    <Table
+                      rowKey={(record) => record.id + record.nomenclature_key}
+                      dataSource={manservs}
+                      loading={servicesLoading}
+                      columns={columns_manual_services}
+                      pagination={false}
+                      showHeader
+                      size="small"
+                    />
+
+                    <RatesDrawerEditContainerServices
+                      onRatesDrawerClose={onRatesDrawerClose}
+                      isRatesDrawerVisible={isRatesDrawerEditContainerServices}
+                      setExpDataSourceLoading={setExpDataSourceLoading}
+                      setServicesLoading={setServicesLoading}
+                      setIsRatesDrawerEditContainerServices={setIsRatesDrawerEditContainerServices}
+                      selectedContainer={selectedContainer}
+                      setSelectedContainer={setSelectedContainer}
+                      setContainerState={setContainerState}
+                    />
+                  </Fragment>
+                }
+              />
+            </Card>
           </Panel>
           <Panel
             header={formatMessage({

@@ -40,8 +40,8 @@ const NatalyDreams = (props) => {
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
   const [isAccountDetailsDrawerIdVisible, setIsAccountDetailsDrawerIdVisible] = useState(false);
   const [selectedAccountId, setSelectedAccountId] = useState(false);
-  const [createdFrom, setCreatedFrom] = useState(moment().subtract(1, 'months').startOf('quarter'));
-  const [createdTo, setCreatedTo] = useState(moment().subtract(1, 'months').endOf('quarter'));
+  const [createdFrom, setCreatedFrom] = useState(moment().subtract(7, 'days').startOf('quarter'));
+  const [createdTo, setCreatedTo] = useState(moment().subtract(7, 'days').endOf('quarter'));
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
 
