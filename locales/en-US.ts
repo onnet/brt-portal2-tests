@@ -142,6 +142,7 @@ export default {
   'brt.weighting_done': 'ВЫПОЛНЕНИЕ ЗАЯВОК НА ВЗВЕШИВАНИЕ',
   'brt.move_int': 'ПЕРЕМЕЩЕНИЕ КОНТЕЙНЕРА',
   'brt.svh_start_permit': 'РАЗРЕШЕНИЕ ПОМЕЩЕНИЯ НА ВХ',
+  'brt.svh_start_permit_alert': 'УВЕДОМЛЕНИЕ О ЗАВЕРШЕНИИ ДОСТАВКИ',
   'brt.svh_isover': 'ВЫПУСК ПОСЛЕДНЕЙ ПАРТИИ ТОВАРА',
   'brt.nominee_order_confirm': 'НОМИНАЦИЯ КОНТЕЙНЕРА',
   'menu.home': 'Home',
