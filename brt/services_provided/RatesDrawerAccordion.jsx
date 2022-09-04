@@ -41,6 +41,7 @@ const RatesDrawerAccordion = (props) => {
       })
         .then((resp) => {
           console.log('zbrts ERATES resp: ', resp);
+          console.log('zbrts ERATES branch: ', branchEndObjects(resp.data?.services_pack, []).slice());
           setRates(resp.data);
           if (window.location.pathname.includes('cnts') || show_all_rates) {
             setServicesPack(branchEndObjects(resp.data?.services_pack, []).slice());

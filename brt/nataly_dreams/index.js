@@ -493,6 +493,7 @@ const NatalyDreams = (props) => {
               <Table
                 dataSource={dataSource}
                 rowKey="id"
+                showSorterTooltip={false}
                 columns={columns}
                 bordered
                 pagination={isPaginated}

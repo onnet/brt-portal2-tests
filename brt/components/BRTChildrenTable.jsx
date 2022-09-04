@@ -317,6 +317,7 @@ const ResellerChildrenTable = (props) => {
               dataSource={dataSource}
               rowKey="id"
               columns={columns}
+              showSorterTooltip={false}
               bordered
               pagination={isPaginated}
               loading={dataSourceLoading}
