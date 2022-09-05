@@ -34,6 +34,8 @@ import {
   zbrtContainerManualServicesOnly,
   zbrtContainerManualStartPermit,
   zbrtContainerManualSvhIsOver,
+  zbrtContainerManualLatestEvent,
+  zbrtContainerManualDischargeEvent,
 } from '@/pages/brt-portal/services/zbrt';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from 'onnet-portal/core/style.less';
@@ -55,6 +57,8 @@ const ContainerDrawer = (props) => {
 
   const [startPermitDate, setStartPermitDate] = useState(false);
   const [svhIsOverDate, setSvhIsOverDate] = useState(false);
+  const [latestEventDate, setLatestEventDate] = useState(false);
+  const [dischargeEventDate, setDischargeEventDate] = useState(false);
 
   const {
     settings,
@@ -130,6 +134,28 @@ const ContainerDrawer = (props) => {
     }
   }
 
+  function onManualLatestEventChange(value) {
+    if (value) {
+      console.log('onManualLatestEventChange value: ~p', value);
+      setLatestEventDate(value.clone().set({ h: 9, m: 0 }));
+      console.log(
+        'onManualLatestEventChange value.clone().set({h: 9, m: 0}): ~p',
+        value.clone().set({ h: 9, m: 0 }),
+      );
+    }
+  }
+
+  function onManualDischargeEventChange(value) {
+    if (value) {
+      console.log('onManualDischargeEventChange value: ~p', value);
+      setDischargeEventDate(value.clone().set({ h: 9, m: 0 }));
+      console.log(
+        'onManualDischargeEventChange value.clone().set({h: 9, m: 0}): ~p',
+        value.clone().set({ h: 9, m: 0 }),
+      );
+    }
+  }
+
   function setManualStartPermit() {
     if (!startPermitDate) return;
     console.log('setManualStartPermit startPermitDate: ', startPermitDate);
@@ -178,6 +204,56 @@ const ContainerDrawer = (props) => {
       });
   }
 
+  function setManualLatestEvent() {
+    if (!latestEventDate) return;
+    console.log('setManualLatestEvent latestEventDate: ', latestEventDate);
+    console.log('setManualLatestEvent selectedContainerId: ', selectedContainerId);
+    zbrtContainerManualLatestEvent({
+      method: 'POST',
+      account_id: child_account.data?.id,
+      cnt_id: selectedContainerId,
+      data: {
+        manual_latest_event_ts: dateToGregorian(latestEventDate.toDate()),
+      },
+    })
+      .then((res) => {
+        console.log('zbrtContainerManualLatestEvent res: ', res);
+        console.log('zbrtContainerManualLatestEvent res.ok: ', res.ok);
+        console.log('zbrtContainerManualLatestEvent res.status: ', res.status);
+        if (!(res.status == 'success')) message.error('Something went wrong!');
+        setContainerState();
+      })
+      .catch(() => {
+        console.log('Oops zbrtContainerManualLatestEvent errors!');
+        message.error('Something went wrong!');
+      });
+  }
+
+  function setManualDischargeEvent() {
+    if (!dischargeEventDate) return;
+    console.log('setManualDischargeEvent dischargeEventDate: ', dischargeEventDate);
+    console.log('setManualDischargeEvent selectedContainerId: ', selectedContainerId);
+    zbrtContainerManualDischargeEvent({
+      method: 'POST',
+      account_id: child_account.data?.id,
+      cnt_id: selectedContainerId,
+      data: {
+        manual_discharge_event_ts: dateToGregorian(dischargeEventDate.toDate()),
+      },
+    })
+      .then((res) => {
+        console.log('zbrtContainerManualDischargeEvent res: ', res);
+        console.log('zbrtContainerManualDischargeEvent res.ok: ', res.ok);
+        console.log('zbrtContainerManualDischargeEvent res.status: ', res.status);
+        if (!(res.status == 'success')) message.error('Something went wrong!');
+        setContainerState();
+      })
+      .catch(() => {
+        console.log('Oops zbrtContainerManualDischargeEvent errors!');
+        message.error('Something went wrong!');
+      });
+  }
+
   function deleteManualStartPermit() {
     console.log('setManualStartPermit selectedContainerId: ', selectedContainerId);
     zbrtContainerManualStartPermit({
@@ -210,6 +286,42 @@ const ContainerDrawer = (props) => {
       })
       .catch(() => {
         console.log('Oops zbrtContainerManualSvhIsOver errors!');
+        message.error('Something went wrong!');
+      });
+  }
+
+  function deleteManualLatestEvent() {
+    console.log('deleteManualLatestEvent selectedContainerId: ', selectedContainerId);
+    zbrtContainerManualLatestEvent({
+      method: 'DELETE',
+      account_id: child_account.data?.id,
+      cnt_id: selectedContainerId,
+    })
+      .then((res) => {
+        console.log('zbrtContainerManualLatestEvent res: ', res);
+        if (!(res.status == 'success')) message.error('Something went wrong!');
+        setContainerState();
+      })
+      .catch(() => {
+        console.log('Oops zbrtContainerManualLatestEvent errors!');
+        message.error('Something went wrong!');
+      });
+  }
+
+  function deleteManualDischargeEvent() {
+    console.log('deleteManualDischargeEvent selectedContainerId: ', selectedContainerId);
+    zbrtContainerManualDischargeEvent({
+      method: 'DELETE',
+      account_id: child_account.data?.id,
+      cnt_id: selectedContainerId,
+    })
+      .then((res) => {
+        console.log('zbrtContainerManualDischargeEvent res: ', res);
+        if (!(res.status == 'success')) message.error('Something went wrong!');
+        setContainerState();
+      })
+      .catch(() => {
+        console.log('Oops zbrtContainerManualDischargeEvent errors!');
         message.error('Something went wrong!');
       });
   }
@@ -535,6 +647,72 @@ const ContainerDrawer = (props) => {
                         style={{ marginLeft: '1em' }}
                         onClick={() => {
                           setManualSvhIsOver();
+                        }}
+                      />
+                    </Fragment>
+                  }
+                />
+              </Card>
+              <Card hoverable className={styles.card} {...cardProps} key="cntmanualoverrides3">
+                <Card.Meta
+                  description={
+                    <Fragment>
+                      <span>НАЧАЛО ОБРАБОТКИ КТК:</span>
+                      <span style={{ marginLeft: '0.7em', color: settings.primaryColor }}>
+                        {selectedContainer?.manual_discharge_event_ts ? (
+                          <Moment format="YYYY-MM-DD">
+                            {gregorianToDate(selectedContainer?.manual_discharge_event_ts)}
+                          </Moment>
+                        ) : null}
+                      </span>
+                      {selectedContainer?.manual_discharge_event_ts ? (
+                        <DeleteOutlined
+                          style={{ marginLeft: '1em' }}
+                          onClick={() => {
+                            deleteManualDischargeEvent();
+                          }}
+                        />
+                      ) : null}
+                      <br />
+                      <span>Изменить дату </span>
+                      <DatePicker onChange={onManualDischargeEventChange} />
+                      <SaveOutlined
+                        style={{ marginLeft: '1em' }}
+                        onClick={() => {
+                          setManualDischargeEvent();
+                        }}
+                      />
+                    </Fragment>
+                  }
+                />
+              </Card>
+              <Card hoverable className={styles.card} {...cardProps} key="cntmanualoverrides4">
+                <Card.Meta
+                  description={
+                    <Fragment>
+                      <span>ЗАВЕРШЕНИЕ ОБРАБОТКИ КТК:</span>
+                      <span style={{ marginLeft: '0.7em', color: settings.primaryColor }}>
+                        {selectedContainer?.manual_latest_event_ts ? (
+                          <Moment format="YYYY-MM-DD">
+                            {gregorianToDate(selectedContainer?.manual_latest_event_ts)}
+                          </Moment>
+                        ) : null}
+                      </span>
+                      {selectedContainer?.manual_latest_event_ts ? (
+                        <DeleteOutlined
+                          style={{ marginLeft: '1em' }}
+                          onClick={() => {
+                            deleteManualLatestEvent();
+                          }}
+                        />
+                      ) : null}
+                      <br />
+                      <span>Изменить дату </span>
+                      <DatePicker onChange={onManualLatestEventChange} />
+                      <SaveOutlined
+                        style={{ marginLeft: '1em' }}
+                        onClick={() => {
+                          setManualLatestEvent();
                         }}
                       />
                     </Fragment>

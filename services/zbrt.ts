@@ -195,6 +195,20 @@ export function zbrtContainerManualSvhIsOver(params: FormDataTyp): Promise<any> 
   );
 }
 
+export function zbrtContainerManualLatestEvent(params: FormDataTyp): Promise<any> {
+  return kzRequest(
+    `${accountsUrl(params)}/zbrt_containers/${params.cnt_id}/manual_latest_event`,
+    params,
+  );
+}
+
+export function zbrtContainerManualDischargeEvent(params: FormDataTyp): Promise<any> {
+  return kzRequest(
+    `${accountsUrl(params)}/zbrt_containers/${params.cnt_id}/manual_discharge_event`,
+    params,
+  );
+}
+
 export function zbrts(params: FormDataTyp): Promise<any> {
   if (params.doc_id) {
     return kzRequest(`${accountsUrl(params)}/zbrts/${params.doc_id}`, params);
