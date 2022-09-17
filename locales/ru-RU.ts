@@ -327,6 +327,7 @@ export default {
   'menu.dbsync.containers': 'Контейнеры',
   'menu.dbsync.late_rebuilds': 'Перерасчеты',
   'menu.dbsync.nataly_dreams': 'Шпаргалка',
+  'menu.dbsync.containers_lookup': 'Поиск контейнера',
   'menu.isugdp': 'ИС УЖДП',
   'menu.isugdp.isugdptest': 'Test',
   'menu.isugdp.catalogs': 'Справочники',
