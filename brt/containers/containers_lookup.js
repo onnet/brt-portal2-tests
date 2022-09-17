@@ -133,20 +133,9 @@ const BRTContainers = (props) => {
     <PageHeaderWrapper
       breadcrumb={false}
       title={formatMessage({
-        id: 'menu.dbsync.containers_lookup',
+        id: 'menu.containers_lookup',
         defaultMessage: 'Containers lookup',
       })}
-      subTitle={
-        brt_child_account.data ? (
-          <>
-            {formatMessage({
-              id: 'brt.Sent_containers',
-              defaultMessage: 'Sent containers',
-            })}{' '}
-            ({dataCntsQty})
-          </>
-        ) : null
-      }
       key="pagewrapper"
     >
       <Fragment>

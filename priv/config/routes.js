@@ -124,7 +124,7 @@ export default [
         ],
       },
       {
-        name: 'containers',
+        name: 'containers_lookup',
         icon: 'user',
         path: '/int/containers_lookup',
         component: './brt-portal/brt/containers/containers_lookup',
@@ -160,11 +160,6 @@ export default [
             path: '/int/dbsync/nataly_dreams',
             name: 'nataly_dreams',
             component: './brt-portal/brt/nataly_dreams',
-          },
-          {
-            path: '/int/dbsync/containers_lookup',
-            name: 'containers_lookup',
-            component: './brt-portal/brt/containers/containers_lookup',
           },
         ],
       },
