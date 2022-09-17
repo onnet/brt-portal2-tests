@@ -64,6 +64,7 @@ const ContainerDrawer = (props) => {
     settings,
     kz_account,
     child_account,
+    maybe_account_id,
     brt_child_account,
     selectedContainerId,
     onDrawerClose,
@@ -83,14 +84,18 @@ const ContainerDrawer = (props) => {
 
   function setContainerState() {
     zbrtContainer({
-      account_id: child_account.data.id,
+      account_id: child_account.data?.id ? child_account.data?.id : maybe_account_id,
       cnt_id: selectedContainerId,
       method: 'GET',
     })
       .then((cnt_resp) => {
         console.log('zbrtContainer resp: ', cnt_resp);
         setSelectedContainer(cnt_resp.data);
-        if (child_account.data && selectedContainerId) setLedgersState();
+        if (
+          (child_account.data?.id ? child_account.data?.id : maybe_account_id) &&
+          selectedContainerId
+        )
+          setLedgersState();
       })
       .catch(() => {
         console.log('Oops errors!');
@@ -101,7 +106,7 @@ const ContainerDrawer = (props) => {
   function setLedgersState() {
     setCntLedgers([]);
     zbrtLedgersByCnt({
-      account_id: child_account.data.id,
+      account_id: child_account.data?.id ? child_account.data?.id : maybe_account_id,
       cnt_id: selectedContainerId,
       method: 'GET',
     })
@@ -162,7 +167,7 @@ const ContainerDrawer = (props) => {
     console.log('setManualStartPermit selectedContainerId: ', selectedContainerId);
     zbrtContainerManualStartPermit({
       method: 'POST',
-      account_id: child_account.data?.id,
+      account_id: child_account.data?.id ? child_account.data?.id : maybe_account_id,
       cnt_id: selectedContainerId,
       data: {
         manual_start_permit_ts: dateToGregorian(startPermitDate.toDate()),
@@ -185,7 +190,7 @@ const ContainerDrawer = (props) => {
     console.log('setManualSvhIsOver selectedContainerId: ', selectedContainerId);
     zbrtContainerManualSvhIsOver({
       method: 'POST',
-      account_id: child_account.data?.id,
+      account_id: child_account.data?.id ? child_account.data?.id : maybe_account_id,
       cnt_id: selectedContainerId,
       data: {
         manual_svh_is_over_ts: dateToGregorian(svhIsOverDate.toDate()),
@@ -210,7 +215,7 @@ const ContainerDrawer = (props) => {
     console.log('setManualLatestEvent selectedContainerId: ', selectedContainerId);
     zbrtContainerManualLatestEvent({
       method: 'POST',
-      account_id: child_account.data?.id,
+      account_id: child_account.data?.id ? child_account.data?.id : maybe_account_id,
       cnt_id: selectedContainerId,
       data: {
         manual_latest_event_ts: dateToGregorian(latestEventDate.toDate()),
@@ -235,7 +240,7 @@ const ContainerDrawer = (props) => {
     console.log('setManualDischargeEvent selectedContainerId: ', selectedContainerId);
     zbrtContainerManualDischargeEvent({
       method: 'POST',
-      account_id: child_account.data?.id,
+      account_id: child_account.data?.id ? child_account.data?.id : maybe_account_id,
       cnt_id: selectedContainerId,
       data: {
         manual_discharge_event_ts: dateToGregorian(dischargeEventDate.toDate()),
@@ -258,7 +263,7 @@ const ContainerDrawer = (props) => {
     console.log('setManualStartPermit selectedContainerId: ', selectedContainerId);
     zbrtContainerManualStartPermit({
       method: 'DELETE',
-      account_id: child_account.data?.id,
+      account_id: child_account.data?.id ? child_account.data?.id : maybe_account_id,
       cnt_id: selectedContainerId,
     })
       .then((res) => {
@@ -276,7 +281,7 @@ const ContainerDrawer = (props) => {
     console.log('deleteManualSvhIsOver selectedContainerId: ', selectedContainerId);
     zbrtContainerManualSvhIsOver({
       method: 'DELETE',
-      account_id: child_account.data?.id,
+      account_id: child_account.data?.id ? child_account.data?.id : maybe_account_id,
       cnt_id: selectedContainerId,
     })
       .then((res) => {
@@ -294,7 +299,7 @@ const ContainerDrawer = (props) => {
     console.log('deleteManualLatestEvent selectedContainerId: ', selectedContainerId);
     zbrtContainerManualLatestEvent({
       method: 'DELETE',
-      account_id: child_account.data?.id,
+      account_id: child_account.data?.id ? child_account.data?.id : maybe_account_id,
       cnt_id: selectedContainerId,
     })
       .then((res) => {
@@ -312,7 +317,7 @@ const ContainerDrawer = (props) => {
     console.log('deleteManualDischargeEvent selectedContainerId: ', selectedContainerId);
     zbrtContainerManualDischargeEvent({
       method: 'DELETE',
-      account_id: child_account.data?.id,
+      account_id: child_account.data?.id ? child_account.data?.id : maybe_account_id,
       cnt_id: selectedContainerId,
     })
       .then((res) => {
@@ -371,7 +376,7 @@ const ContainerDrawer = (props) => {
     setServicesLoading(true);
     zbrtContainerManualServicesOnly({
       method: 'POST',
-      account_id: child_account.data?.id,
+      account_id: child_account.data?.id ? child_account.data?.id : maybe_account_id,
       cnt_id: selectedContainerId,
       data: {
         manual_services_only: checked,
@@ -488,7 +493,7 @@ const ContainerDrawer = (props) => {
     setServicesLoading(true);
     zbrtContainerManualService({
       method: 'DELETE',
-      account_id: child_account.data?.id,
+      account_id: child_account.data?.id ? child_account.data?.id : maybe_account_id,
       cnt_id: selectedContainerId,
       service_id: value.nomenclature_key,
     })
