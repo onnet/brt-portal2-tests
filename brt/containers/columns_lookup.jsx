@@ -73,15 +73,15 @@ export const columns = (onDrawerOpen, formatMessage) => [
     dataIndex: 'latest_event_ts',
     key: 'latest_event_ts',
     width: '25%',
-    render: (text, record) =>
+    render: (text, record) => (
       <span>
-          {formatMessage({
-            id: `brt.${record.latest_event_name}`,
-            defaultMessage: record.latest_event_name,
-          })}
-        {' '}
+        {formatMessage({
+          id: `brt.${record.latest_event_name}`,
+          defaultMessage: record.latest_event_name,
+        })}{' '}
         ({text ? <Moment format="DD.MM.YYYY HH:mm">{gregorianToDate(text)}</Moment> : null})
-      </span>,
+      </span>
+    ),
   },
   {
     title: formatMessage({ id: 'reseller_portal.account_name', defaultMessage: 'Account name' }),
