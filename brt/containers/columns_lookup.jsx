@@ -41,7 +41,15 @@ export const columns = (onDrawerOpen, formatMessage) => [
       `${record.container.cnt_length}"\n
          ${record.container.cnt_type} /\n
          ${record.container.iso_code}`,
-    sorter: (a, b) => a.container.cnt_length - b.container.cnt_length,
+  },
+  {
+    title: formatMessage({ id: 'core.EmptyLoaded', defaultMessage: 'Empty/Loaded' }),
+    key: 'empty_loaded',
+    align: 'center',
+    render: (text, record) =>
+      record.container.cnt_cargo_type === 'E'
+        ? formatMessage({ id: 'core.Empty', defaultMessage: 'Empty' })
+        : formatMessage({ id: 'core.Loaded', defaultMessage: 'Loaded' }),
   },
   {
     title: formatMessage({ id: 'core.AdmissionDate', defaultMessage: 'Admission date' }),
@@ -61,38 +69,25 @@ export const columns = (onDrawerOpen, formatMessage) => [
     sorter: (a, b) => (a.created || 0) - (b.created || 0),
   },
   {
-    title: formatMessage({ id: 'core.DepartureDate', defaultMessage: 'Departure date' }),
-    dataIndex: 'latest_event',
-    key: 'latest_event',
-    render: (text) =>
-      text ? <Moment format="DD.MM.YYYY HH:mm">{gregorianToDate(text)}</Moment> : null,
-    sorter: (a, b) => a.modified - b.modified,
-  },
-  {
-    title: formatMessage({ id: 'core.EmptyLoaded', defaultMessage: 'Empty/Loaded' }),
-    key: 'empty_loaded',
-    align: 'center',
+    title: formatMessage({ id: 'core.LatestEvent', defaultMessage: 'Latest event' }),
+    dataIndex: 'latest_event_ts',
+    key: 'latest_event_ts',
+    width: '25%',
     render: (text, record) =>
-      record.container.cnt_cargo_type === 'E'
-        ? formatMessage({ id: 'core.Empty', defaultMessage: 'Empty' })
-        : formatMessage({ id: 'core.Loaded', defaultMessage: 'Loaded' }),
-    filters: [
-      {
-        text: formatMessage({ id: 'core.Loaded', defaultMessage: 'Loaded' }),
-        value: 'F',
-      },
-      {
-        text: formatMessage({ id: 'core.Empty', defaultMessage: 'Empty' }),
-        value: 'E',
-      },
-    ],
-    onFilter: (value, record) => record.container.cnt_cargo_type.indexOf(value) === 0,
+      <span>
+          {formatMessage({
+            id: `brt.${record.latest_event_name}`,
+            defaultMessage: record.latest_event_name,
+          })}
+        {' '}
+        ({text ? <Moment format="DD.MM.YYYY HH:mm">{gregorianToDate(text)}</Moment> : null})
+      </span>,
   },
   {
     title: formatMessage({ id: 'reseller_portal.account_name', defaultMessage: 'Account name' }),
     dataIndex: 'forwarder_name',
     key: 'forwarder_name',
-    width: '45%',
+    width: '25%',
     ellipsis: true,
     render: (text, record) => (
       <Button

@@ -167,28 +167,6 @@ const BRTContainers = (props) => {
                     </Form>
                   </>
                 ) : null}
-                <HeaderSearch
-                  className={`${gh_styles.action} ${gh_styles.search}`}
-                  style={{ marginLeft: '1em', display: 'inline-flex' }}
-                  onSearch={(value) => {
-                    console.log('input', value);
-                  }}
-                  onChange={onSearchChange}
-                />
-                <p style={{ float: 'right', display: 'inline-flex' }}>
-                  {!isSmallDevice
-                    ? `${formatMessage({
-                        id: 'core.pagination',
-                        defaultMessage: 'pagination',
-                      })}: `
-                    : null}
-                  <Switch
-                    style={{ marginLeft: '1em', marginTop: '0.4em' }}
-                    checked={!!isPaginated}
-                    onChange={handlePagination}
-                    size="small"
-                  />
-                </p>
               </Fragment>
             }
             description={

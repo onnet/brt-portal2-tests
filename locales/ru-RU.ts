@@ -59,6 +59,7 @@ export default {
   'core.ArrivalDate': 'Дата завоза',
   'core.AdmissionDate': 'Дата приёма',
   'core.DepartureDate': 'Дата отправки',
+  'core.LatestEvent': 'Последнее событие',
   'core.LastOperation': 'Последняя операция',
   'core.LastReplier': 'Последний ответивший',
   'core.LastActivity': 'Изменено',
