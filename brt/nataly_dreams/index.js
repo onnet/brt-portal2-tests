@@ -147,7 +147,9 @@ const NatalyDreams = (props) => {
       .catch(() => console.log('Oops zbrtDailyFeeTo1C errors!'));
   };
 
-  const tags_filters = brt_account.data?.available_tags.map((tag) => ({ text: tag, value: tag }));
+  const stakeholder_filters = [
+    ...new Map(dataSource.map((item) => [item['stakeholder_name'], item])).values(),
+  ].map((rec) => ({ text: rec.stakeholder_name, value: rec.stakeholder_name }));
 
   const columns = [
     {
@@ -204,11 +206,11 @@ const NatalyDreams = (props) => {
           {text}
         </Button>
       ),
-      filters: tags_filters,
-      onFilter: (value, record) => {
-        const result = record.tags?.includes(value);
-        return result;
-      },
+
+      filters: stakeholder_filters,
+      //    filterMode: 'tree',
+      filterSearch: true,
+      onFilter: (value, record) => !record.stakeholder_name.includes(value),
     },
     {
       title: formatMessage({ id: 'core.Contract', defaultMessage: 'Contract' }),
