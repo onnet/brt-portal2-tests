@@ -260,7 +260,7 @@ const NatalyDreams = (props) => {
       ],
       onFilter: (value, record) => {
         if (value) {
-          return (record.summ_money > 0.0);
+          return record.summ_money > 0.0;
         } else {
           return !(record.summ_money > 0.0);
         }
