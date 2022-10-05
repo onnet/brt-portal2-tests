@@ -248,6 +248,23 @@ const NatalyDreams = (props) => {
           </span>
         </Button>
       ),
+      filters: [
+        {
+          text: 'Ненулевые',
+          value: true,
+        },
+        {
+          text: 'Нулевые',
+          value: false,
+        },
+      ],
+      onFilter: (value, record) => {
+        if (value) {
+          return (record.summ_money > 0.0);
+        } else {
+          return !(record.summ_money > 0.0);
+        }
+      },
     },
     {
       title: formatMessage({ id: 'core.Docsvision', defaultMessage: 'Docsvision' }),
