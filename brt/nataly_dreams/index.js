@@ -148,7 +148,7 @@ const NatalyDreams = (props) => {
   };
 
   const stakeholder_filters = [
-    ...new Map(dataSource.map((item) => [item['stakeholder_name'], item])).values(),
+    ...new Map(dataSource?.map((item) => [item['stakeholder_name'], item])).values(),
   ].map((rec) => ({ text: rec.stakeholder_name, value: rec.stakeholder_name }));
 
   const columns = [
@@ -246,6 +246,7 @@ const NatalyDreams = (props) => {
         >
           <span>
             {numeral(record.summ_money).format('0,0.00').replace(/,/g, ' ')}
+            {' '}
             {formatMessage({ id: 'reseller_portal.rub_short', defaultMessage: 'rub' })}
           </span>
         </Button>
@@ -408,6 +409,15 @@ const NatalyDreams = (props) => {
                     />
                   </Tooltip>
                 </Popconfirm>
+              ) : null}
+              {record?.paymentwriteoff_total ? (
+                record.paymentwriteoff_total != record.summ_money ?
+                <span>
+            ({numeral(record.paymentwriteoff_total).format('0,0.00').replace(/,/g, ' ')}
+              {' '}
+            {formatMessage({ id: 'reseller_portal.rub_short', defaultMessage: 'rub' })})
+
+</span> : null 
               ) : null}
             </Fragment>
           );
