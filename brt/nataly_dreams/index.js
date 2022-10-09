@@ -245,8 +245,7 @@ const NatalyDreams = (props) => {
           }}
         >
           <span>
-            {numeral(record.summ_money).format('0,0.00').replace(/,/g, ' ')}
-            {' '}
+            {numeral(record.summ_money).format('0,0.00').replace(/,/g, ' ')}{' '}
             {formatMessage({ id: 'reseller_portal.rub_short', defaultMessage: 'rub' })}
           </span>
         </Button>
@@ -260,9 +259,17 @@ const NatalyDreams = (props) => {
           text: 'Нулевые',
           value: false,
         },
+        {
+          text: 'Несовпадение',
+          value: 'mismatch',
+        },
       ],
       onFilter: (value, record) => {
-        if (value) {
+        if (value == 'mismatch') {
+          return record.paymentwriteoff_total
+            ? record.paymentwriteoff_total != record.summ_money
+            : false;
+        } else if (value) {
           return record.summ_money > 0.0;
         } else {
           return !(record.summ_money > 0.0);
@@ -351,9 +358,10 @@ const NatalyDreams = (props) => {
       dataIndex: 'btn_1c',
       key: 'btn_1c',
       align: 'center',
-      render: (text, record) => {
-        if (record?.account_services_report) {
-          return (
+      render: (text, record) => (
+        <Fragment>
+          {' '}
+          {record?.account_services_report ? (
             <Fragment>
               {record?.send_fees_to_bp1c_attempt ? (
                 <Tooltip
@@ -410,19 +418,19 @@ const NatalyDreams = (props) => {
                   </Tooltip>
                 </Popconfirm>
               ) : null}
-              {record?.paymentwriteoff_total ? (
-                record.paymentwriteoff_total != record.summ_money ?
-                <span>
-            ({numeral(record.paymentwriteoff_total).format('0,0.00').replace(/,/g, ' ')}
-              {' '}
-            {formatMessage({ id: 'reseller_portal.rub_short', defaultMessage: 'rub' })})
-
-</span> : null 
-              ) : null}
             </Fragment>
-          );
-        }
-      },
+          ) : null}
+          {record?.paymentwriteoff_total ? (
+            record.paymentwriteoff_total != record.summ_money ? (
+              <span>
+                ({numeral(record.paymentwriteoff_total).format('0,0.00').replace(/,/g, ' ')}{' '}
+                {formatMessage({ id: 'reseller_portal.rub_short', defaultMessage: 'rub' })})
+              </span>
+            ) : null
+          ) : null}
+        </Fragment>
+      ),
+      //      },
     },
     {
       title: formatMessage({ id: 'core.1c_approved', defaultMessage: '1C approved' }),
