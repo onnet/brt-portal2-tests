@@ -266,7 +266,9 @@ const NatalyDreams = (props) => {
       ],
       onFilter: (value, record) => {
         if (value == 'mismatch') {
-          return record.paymentwriteoff_total
+          return record?.summ_money == 0.0 && record?.paymentwriteoff_delete_flag == 'true'
+            ? false
+            : record.paymentwriteoff_total
             ? record.paymentwriteoff_total != record.summ_money
             : false;
         } else if (value) {
