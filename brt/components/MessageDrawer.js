@@ -277,7 +277,7 @@ const MessageDrawer = (props) => {
         <Collapse accordion defaultActiveKey={['0']}>
           {comments_ts.map((cmt_ts) => (
             <Panel
-              header=<Fragment>
+              header={<Fragment>
                 <Moment format="YYYY-MM-DD HH:mm:ss">{gregorianToDate(cmt_ts)}</Moment>{' '}
                 <small>
                   (
@@ -298,12 +298,12 @@ const MessageDrawer = (props) => {
                     <FileOutlined />
                   </b>
                 ) : null}
-              </Fragment>
+              </Fragment>}
               key={`msg_drawer_panel_key_${cmt_ts}`}
             >
               <Card hoverable className={styles.card} {...cardProps} key="cntoperations">
                 <Card.Meta
-                  description=<Fragment>
+                  description={<Fragment>
                     <span style={{ color: '#2a2f49', paddingBottom: '2em' }}>
                       {ReactHtmlParser(message?.comments[cmt_ts].comment_txt)}
                     </span>
@@ -408,7 +408,7 @@ const MessageDrawer = (props) => {
                         />
                       </Fragment>
                     ) : null}
-                  </Fragment>
+                  </Fragment>}
                 />
               </Card>
             </Panel>

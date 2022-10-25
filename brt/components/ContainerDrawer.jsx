@@ -732,7 +732,7 @@ const ContainerDrawer = (props) => {
               id: 'core.Manually_added_services',
               defaultMessage: 'Manually added services',
             })}
-            extra=<span style={{ float: 'right', display: 'inline-flex' }}>
+            extra={<span style={{ float: 'right', display: 'inline-flex' }}>
               {!isSmallDevice
                 ? `${formatMessage({
                     id: 'core.bill_manually_added_services_only',
@@ -747,7 +747,7 @@ const ContainerDrawer = (props) => {
                 style={{ marginLeft: '0.5em', marginTop: '0.2em' }}
                 size="small"
               />
-            </span>
+            </span>}
             key="2"
           >
             <Card hoverable className={styles.card} {...cardProps} key="cntmanualservices">
