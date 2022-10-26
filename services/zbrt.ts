@@ -80,7 +80,7 @@ export function zbrtMessages(params: FormDataTyp): Promise<any> {
   console.log('zbrtMessages params.data: ', params.data);
   console.log('zbrtMessages params.headers: ', params.headers);
   if (params.method === 'PUT' || params.method === 'POST' || params.method === 'DELETE') {
-    const url = `${accountsUrl(params)}/zbrt_messages`;
+    const url = `${accountsUrl(params)}/ztickets`;
     return request(url, {
       // mode: 'no-cors',
       method: params.method,
@@ -89,19 +89,19 @@ export function zbrtMessages(params: FormDataTyp): Promise<any> {
     });
   }
   if (params.doc_id) {
-    return kzRequest(`${accountsUrl(params)}/zbrt_messages/${params.doc_id}`, params);
+    return kzRequest(`${accountsUrl(params)}/ztickets/${params.doc_id}`, params);
   }
-  return kzRequest(`${accountsUrl(params)}/zbrt_messages?paginate=false`, params);
+  return kzRequest(`${accountsUrl(params)}/ztickets?paginate=false`, params);
 }
 
 export function zbrtMessagesComments(params: FormDataTyp): Promise<any> {
-  return kzRequest(`${accountsUrl(params)}/zbrt_messages/${params.doc_id}/msg_comments`, params);
+  return kzRequest(`${accountsUrl(params)}/ztickets/${params.doc_id}/msg_comments`, params);
 }
 
 export function zbrtMessagesAtt(params: FormDataTyp): Promise<any> {
   if (params.method === 'PUT' || params.method === 'POST' || params.method === 'DELETE') {
-    //    const url = `${accountsUrl(params)}/zbrt_messages/${params.doc_id}/attachments?filename=${params.filename}`;
-    const url = `${accountsUrl(params)}/zbrt_messages/${params.doc_id}/attachments`;
+    //    const url = `${accountsUrl(params)}/ztickets/${params.doc_id}/attachments?filename=${params.filename}`;
+    const url = `${accountsUrl(params)}/ztickets/${params.doc_id}/attachments`;
     //    console.log('ANY_HEADERS(params): ', ANY_HEADERS(params));
     return request(url, {
       //     mode: 'no-cors',
@@ -110,7 +110,7 @@ export function zbrtMessagesAtt(params: FormDataTyp): Promise<any> {
       data: params.data,
     });
   }
-  const url = `${accountsUrl(params)}/zbrt_messages/${params.doc_id}/attachments?attachment_id=${
+  const url = `${accountsUrl(params)}/ztickets/${params.doc_id}/attachments?attachment_id=${
     params.attachment_id
   }&comment_id=${params.comment_id}`;
   console.log('ANY_HEADERS(params): ', ANY_HEADERS(params));

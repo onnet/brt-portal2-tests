@@ -37,7 +37,7 @@ const ResellerChildrenTable = (props) => {
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
   const [dataSource, setDataSource] = useState([]);
   const [dataSales, setDataSales] = useState([]);
-  const [dataSourceLoading, setDataSourceLoading] = useState(true);
+  const [dataSourceLoading, setDataSourceLoading] = useState(false);
   const [isMessageDrawerVisible, setIsMessageDrawerVisible] = useState(false);
   const [selectedMessageId, setSelectedMessageId] = useState(false);
   const [selectedAccountId, setSelectedAccountId] = useState(false);
@@ -76,6 +76,7 @@ const ResellerChildrenTable = (props) => {
         console.log('zbrtMessages: ', resp);
         setDataSales(resp.data);
         setDataSource(resp.data);
+        setDataSourceLoading(false);
       })
       .catch(() => console.log('Oops errors!'));
 
@@ -87,7 +88,6 @@ const ResellerChildrenTable = (props) => {
       type: 'brt_children/refresh',
       payload: { account_id: kz_account.data?.id, method: 'GET' },
     });
-    setDataSourceLoading(false);
   }
 
   const onSearchChange = (value) => {
@@ -253,14 +253,7 @@ const ResellerChildrenTable = (props) => {
 
   const handleEditorSubmit = (e) => {
     console.log('handleEditorSubmit: ', e);
-    console.log(
-      'handleEditorSubmit broadcast_message_approve.checked: ',
-      broadcast_message_approve.checked,
-    );
-    console.log(
-      'handleEditorSubmit broadcast_message_approve.value: ',
-      broadcast_message_approve.value,
-    );
+    console.log('handleEditorSubmit checkBroadcast: ', checkBroadcast);
     console.log('handleEditorSubmit subjectValue: ', subjectValue);
     console.log('handleEditorSubmit textAreaValue: ', textAreaValue);
     console.log('handleEditorSubmit uplFile: ', uplFile);
@@ -274,7 +267,7 @@ const ResellerChildrenTable = (props) => {
           //     comment_txt: textAreaValue.replace(/<p><br><\/p>/g, ''),
           comment_txt: textAreaValue,
           subj_txt: subjectValue,
-          broadcast_message_approve: broadcast_message_approve.checked,
+          broadcast_message_approve: checkBroadcast,
         },
       }),
     );
