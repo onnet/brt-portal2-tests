@@ -81,6 +81,9 @@ export default {
   'core.OnWagonGroupDeparture': 'По отправлению, вагонов группами',
   'core.OnlyAutomobileServicePack':
     'Поступающих и убывающих на авто (не связанное с прибытием и отправкой по ж/д)',
+  'core.WagonExportDepartureServicePack':
+    'По отправлению в составе контейнерного поезда на экспорт/реэкспорт',
+  'core.WagonPreAgreedArrival': 'По прибытию, по предварительно согласованной заявке',
   'core.CraneOperations': 'Крановые операции',
   'core.CustomsStorageServices': 'Услуги склада временного хранения (СВХ)',
   'core.TransportationServices': 'Транспортные услуги',

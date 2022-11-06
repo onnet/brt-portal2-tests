@@ -87,6 +87,8 @@ export default {
   'core.OnWagonGroupArrival': 'On wagon group arrival',
   'core.OnWagonGroupDeparture': 'On wagon group departure',
   'core.OnlyAutomobileServicePack': 'Automobile only service pack',
+  'core.WagonExportDepartureServicePack': 'On departure abroad',
+  'core.WagonPreAgreedArrival': 'On preagreed arrival',
   'core.CraneOperations': 'Crane operations',
   'core.CustomsStorageServices': 'Customs storage services',
   'core.TransportationServices': 'Transportation services',

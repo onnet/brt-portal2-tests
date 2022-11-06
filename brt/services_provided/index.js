@@ -319,13 +319,15 @@ const ServicesProvided = (props) => {
             record?.dv_docs_pack_sent_ts ? (
             <Tooltip
               placement="bottom"
-              title={<Moment format="YYYY-MM-DD HH:mm">
-                {gregorianToDate(
-                  record?.dv_account_services_report_sent_ts
-                    ? record?.dv_account_services_report_sent_ts
-                    : record?.dv_docs_pack_sent_ts,
-                )}
-              </Moment>}
+              title={
+                <Moment format="YYYY-MM-DD HH:mm">
+                  {gregorianToDate(
+                    record?.dv_account_services_report_sent_ts
+                      ? record?.dv_account_services_report_sent_ts
+                      : record?.dv_docs_pack_sent_ts,
+                  )}
+                </Moment>
+              }
               arrowPointAtCenter
               color={settings.primaryColor}
             >
@@ -384,9 +386,11 @@ const ServicesProvided = (props) => {
           record?.send_fees_to_bp1c_attempt ? (
             <Tooltip
               placement="bottom"
-              title={<Moment format="YYYY-MM-DD HH:mm">
-                {gregorianToDate(record?.send_fees_to_bp1c_attempt)}
-              </Moment>}
+              title={
+                <Moment format="YYYY-MM-DD HH:mm">
+                  {gregorianToDate(record?.send_fees_to_bp1c_attempt)}
+                </Moment>
+              }
               arrowPointAtCenter
               color={settings.primaryColor}
             >

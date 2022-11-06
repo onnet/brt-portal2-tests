@@ -5,25 +5,39 @@ export default (api: IApi) => {
     return $;
   });
 
-  api.addHTMLMetas(() => [{ name: 'viewport',
-		            content: 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0' }]);
-  api.addHTMLMetas(() => [{ name: 'keywords',
-		            content: 'Комплекс терминальных услуг,Крановые операции,Хранение контейнеров,Услуги склада временного хранения (СВХ),Транспортные услуги' }]);
-  api.addHTMLMetas(() => [{ name: 'description',
-		            content: 'ТЛЦ Белый Раст – современный железнодорожный терминал с таможенной инфраструктурой.' }]);
+  api.addHTMLMetas(() => [
+    {
+      name: 'viewport',
+      content: 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0',
+    },
+  ]);
+  api.addHTMLMetas(() => [
+    {
+      name: 'keywords',
+      content:
+        'Комплекс терминальных услуг,Крановые операции,Хранение контейнеров,Услуги склада временного хранения (СВХ),Транспортные услуги',
+    },
+  ]);
+  api.addHTMLMetas(() => [
+    {
+      name: 'description',
+      content:
+        'ТЛЦ Белый Раст – современный железнодорожный терминал с таможенной инфраструктурой.',
+    },
+  ]);
   api.addHTMLLinks(() => [{ rel: 'foo', content: 'bar' }]);
-  api.addHTMLLinks(() => [{ rel: "stylesheet", type: "text/css", href: "/brtp/css/fonts.css" }]);
-  api.addHTMLLinks(() => [{ rel: "stylesheet", type: "text/css", href: "/brtp/css/base.css?3" }]);
-  api.addHTMLLinks(() => [{ rel: "stylesheet", type: "text/css", href: "/brtp/css/adaptive.css" }]);
-  api.addHTMLLinks(() => [{ rel: "icon", type: "image/x-icon", href: "/brtp/favicon.png" }]);
+  api.addHTMLLinks(() => [{ rel: 'stylesheet', type: 'text/css', href: '/brtp/css/fonts.css' }]);
+  api.addHTMLLinks(() => [{ rel: 'stylesheet', type: 'text/css', href: '/brtp/css/base.css?3' }]);
+  api.addHTMLLinks(() => [{ rel: 'stylesheet', type: 'text/css', href: '/brtp/css/adaptive.css' }]);
+  api.addHTMLLinks(() => [{ rel: 'icon', type: 'image/x-icon', href: '/brtp/favicon.png' }]);
 
   api.modifyHTML(($, { path }) => {
     $('#root').addClass('root-maybe-short-page');
     return $;
-  })
+  });
 
-
-  api.addHTMLStyles(() => [`
+  api.addHTMLStyles(() => [
+    `
 
       .my-masonry-grid {
         display: -webkit-box;
@@ -40,10 +54,11 @@ export default (api: IApi) => {
         margin-bottom: 30px;
         background: white;
       }
- `]);
+ `,
+  ]);
 
-
-  api.addHTMLStyles(() => [`
+  api.addHTMLStyles(() => [
+    `
        .root-maybe-short-page {
         display: flex;
         flex-direction: column;
@@ -61,17 +76,18 @@ export default (api: IApi) => {
         min-height: 10em;
       }
 
- `]);
+ `,
+  ]);
 
-
-  api.addHTMLStyles(() => [`
+  api.addHTMLStyles(() => [
+    `
 
       .ql-container {
         min-height: 10em;
       }
 
- `]);
-
+ `,
+  ]);
 
   api.addHTMLHeadScripts(() => [`console.log('hello world from head')`]);
   api.addHTMLScripts(() => [`console.log('hello world')`]);

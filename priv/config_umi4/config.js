@@ -9,8 +9,7 @@ const { REACT_APP_ENV } = process.env;
 
 export default defineConfig({
   hash: true,
-  dva: {
-  },
+  dva: {},
 
   // targets: {
   //   ie: 11,
@@ -20,7 +19,7 @@ export default defineConfig({
     'root-entry-name': 'variable',
   },
   ignoreMomentLocale: true,
-//  proxy: proxy[REACT_APP_ENV || 'dev'],
+  //  proxy: proxy[REACT_APP_ENV || 'dev'],
   fastRefresh: true,
   model: {},
   initialState: {},
@@ -46,7 +45,6 @@ export default defineConfig({
         },
       },
     ],
-     'transform-remove-console',
+    'transform-remove-console',
   ],
-
 });

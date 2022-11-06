@@ -23,6 +23,15 @@ const ServicesPackSubCollapse = (props) => {
   const [onlyAutoGeneral, setOnlyAutoGeneral] = useState([]);
   const [onlyAutoSpecial, setOnlyAutoSpecial] = useState([]);
 
+  const [wagonExportDdepartureGeneral, setWagonExportDdepartureGeneral] = useState([]);
+  const [wagonExportDdepartureSpecial, setWagonExportDdepartureSpecial] = useState([]);
+
+  const [wagonPreAgreedArrivalGeneral, setWagonPreAgreedArrivalGeneral] = useState([]);
+  const [wagonPreAgreedArrivalSpecial, setWagonPreAgreedArrivalSpecial] = useState([]);
+
+  const [wagonNonAgreedArrivalGeneral, setWagonNonAgreedArrivalGeneral] = useState([]);
+  const [wagonNonAgreedArrivalSpecial, setWagonNonAgreedArrivalSpecial] = useState([]);
+
   const [other, setOther] = useState([]);
 
   const { formatMessage } = useIntl();
@@ -48,6 +57,27 @@ const ServicesPackSubCollapse = (props) => {
 
     setOnlyAutoGeneral(branchEndObjects(spRates?.only_automobile?.general_cnt, []).slice());
     setOnlyAutoSpecial(branchEndObjects(spRates?.only_automobile?.special_cnt, []).slice());
+
+    setWagonExportDdepartureGeneral(
+      branchEndObjects(spRates?.wagon_export_departure?.general_cnt, []).slice(),
+    );
+    setWagonExportDdepartureSpecial(
+      branchEndObjects(spRates?.wagon_export_departure?.special_cnt, []).slice(),
+    );
+
+    setWagonPreAgreedArrivalGeneral(
+      branchEndObjects(spRates?.wagon_pre_agreed_arrival?.general_cnt, []).slice(),
+    );
+    setWagonPreAgreedArrivalSpecial(
+      branchEndObjects(spRates?.wagon_pre_agreed_arrival?.special_cnt, []).slice(),
+    );
+
+    setWagonNonAgreedArrivalGeneral(
+      branchEndObjects(spRates?.wagon_non_agreed_arrival?.general_cnt, []).slice(),
+    );
+    setWagonNonAgreedArrivalSpecial(
+      branchEndObjects(spRates?.wagon_non_agreed_arrival?.special_cnt, []).slice(),
+    );
 
     setOther(branchEndObjects(spRates.other, []).slice());
   }, [spRates]);
@@ -480,6 +510,196 @@ const ServicesPackSubCollapse = (props) => {
                         <Table
                           rowKey={(record) => record.nomenclature_key}
                           dataSource={onlyAutoSpecial}
+                          columns={columns}
+                          pagination={false}
+                          showHeader
+                          size="small"
+                          onRow={(record) => {
+                            return {
+                              onClick: () => {
+                                if (typeof onServiceSelect === 'function') {
+                                  onServiceSelect(record);
+                                }
+                              },
+                            };
+                          }}
+                          rowClassName={
+                            rowCN === 'cursorpointer' ? () => styles.cursorpointer : null
+                          }
+                        />
+                      }
+                    />
+                  </Card>
+                </Panel>
+              </Collapse>
+            }
+          />
+        </Card>
+      </Panel>
+
+      <Panel
+        header={formatMessage({
+          id: 'core.WagonExportDepartureServicePack',
+          defaultMessage: 'По отправлению в составе контейнерного поезда на экспорт/реэкспорт',
+        })}
+        key="5"
+      >
+        <Card hoverable className={styles.card} {...cardProps} key="wagonexportdeparture">
+          <Card.Meta
+            description={
+              <Collapse accordion>
+                <Panel
+                  header={formatMessage({
+                    id: 'core.General-purposeCnts',
+                    defaultMessage: 'General-purpose containers',
+                  })}
+                  key="41"
+                >
+                  <Card
+                    hoverable
+                    className={styles.card}
+                    {...cardProps}
+                    key="wagonexportdeparturegeneralcnt"
+                  >
+                    <Card.Meta
+                      description={
+                        <Table
+                          rowKey={(record) => record.nomenclature_key}
+                          dataSource={wagonExportDdepartureGeneral}
+                          columns={columns}
+                          pagination={false}
+                          showHeader
+                          size="small"
+                          onRow={(record) => {
+                            return {
+                              onClick: () => {
+                                if (typeof onServiceSelect === 'function') {
+                                  onServiceSelect(record);
+                                }
+                              },
+                            };
+                          }}
+                          rowClassName={
+                            rowCN === 'cursorpointer' ? () => styles.cursorpointer : null
+                          }
+                        />
+                      }
+                    />
+                  </Card>
+                </Panel>
+                <Panel
+                  header={formatMessage({
+                    id: 'core.SpecializedCnts',
+                    defaultMessage: 'Specialized containers',
+                  })}
+                  key="42"
+                >
+                  <Card
+                    hoverable
+                    className={styles.card}
+                    {...cardProps}
+                    key="wagonexportdeparturespecialcnt"
+                  >
+                    <Card.Meta
+                      description={
+                        <Table
+                          rowKey={(record) => record.nomenclature_key}
+                          dataSource={wagonExportDdepartureSpecial}
+                          columns={columns}
+                          pagination={false}
+                          showHeader
+                          size="small"
+                          onRow={(record) => {
+                            return {
+                              onClick: () => {
+                                if (typeof onServiceSelect === 'function') {
+                                  onServiceSelect(record);
+                                }
+                              },
+                            };
+                          }}
+                          rowClassName={
+                            rowCN === 'cursorpointer' ? () => styles.cursorpointer : null
+                          }
+                        />
+                      }
+                    />
+                  </Card>
+                </Panel>
+              </Collapse>
+            }
+          />
+        </Card>
+      </Panel>
+
+      <Panel
+        header={formatMessage({
+          id: 'core.WagonPreAgreedArrival',
+          defaultMessage: 'По прибытию, по предварительно согласованной заявке',
+        })}
+        key="5"
+      >
+        <Card hoverable className={styles.card} {...cardProps} key="wagonpreagreedarrivalservices">
+          <Card.Meta
+            description={
+              <Collapse accordion>
+                <Panel
+                  header={formatMessage({
+                    id: 'core.General-purposeCnts',
+                    defaultMessage: 'General-purpose containers',
+                  })}
+                  key="41"
+                >
+                  <Card
+                    hoverable
+                    className={styles.card}
+                    {...cardProps}
+                    key="wagonpreagreedarrivalservicesgeneralcnt"
+                  >
+                    <Card.Meta
+                      description={
+                        <Table
+                          rowKey={(record) => record.nomenclature_key}
+                          dataSource={wagonPreAgreedArrivalGeneral}
+                          columns={columns}
+                          pagination={false}
+                          showHeader
+                          size="small"
+                          onRow={(record) => {
+                            return {
+                              onClick: () => {
+                                if (typeof onServiceSelect === 'function') {
+                                  onServiceSelect(record);
+                                }
+                              },
+                            };
+                          }}
+                          rowClassName={
+                            rowCN === 'cursorpointer' ? () => styles.cursorpointer : null
+                          }
+                        />
+                      }
+                    />
+                  </Card>
+                </Panel>
+                <Panel
+                  header={formatMessage({
+                    id: 'core.SpecializedCnts',
+                    defaultMessage: 'Specialized containers',
+                  })}
+                  key="42"
+                >
+                  <Card
+                    hoverable
+                    className={styles.card}
+                    {...cardProps}
+                    key="wagonpreagreedarrivalservicesspecialcnt"
+                  >
+                    <Card.Meta
+                      description={
+                        <Table
+                          rowKey={(record) => record.nomenclature_key}
+                          dataSource={wagonPreAgreedArrivalSpecial}
                           columns={columns}
                           pagination={false}
                           showHeader
