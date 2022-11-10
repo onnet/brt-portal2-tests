@@ -443,8 +443,7 @@ const ServicesProvided = (props) => {
       key: 'btn_1c_approved',
       align: 'center',
       render: (text, record) =>
-        record?.paymentwriteoff_held === 'true' ||
-        record?.paymentwriteoff_doc_status === 'Подписан' ? (
+        record?.held?.toString() === 'true' ? (
           <CheckOutlined style={{ color: settings.primaryColor }} />
         ) : null,
 
@@ -461,12 +460,12 @@ const ServicesProvided = (props) => {
       //      onFilter: (value, record) => {
       //        if (value) {
       //          return (
-      //            record?.paymentwriteoff_held === 'true' ||
+      //            record?.held === 'true' ||
       //            record?.paymentwriteoff_doc_status === 'Подписан'
       //          );
       //        } else {
       //          return !(
-      //            record?.paymentwriteoff_held === 'true' ||
+      //            record?.held === 'true' ||
       //            record?.paymentwriteoff_doc_status === 'Подписан'
       //          );
       //        }
@@ -537,8 +536,7 @@ const ServicesProvided = (props) => {
         title: (
           <Fragment>
             <>{formatMessage({ id: 'core.Reason', defaultMessage: 'Reason' })}</>
-            {record.held.toString() === 'true' ||
-            record.paymentwriteoff_doc_status === 'Подписан' ? (
+            {record.held?.toString() === 'true' ? (
               <Button
                 danger
                 type="link"
@@ -694,10 +692,7 @@ const ServicesProvided = (props) => {
         key: 'delete_col',
         align: 'center',
         render: (text, recordx) => {
-          if (
-            record.held.toString() === 'true' ||
-            record.paymentwriteoff_doc_status === 'Подписан'
-          ) {
+          if (record.held?.toString() === 'true') {
             console.log(' 1 ');
             return <CheckOutlined style={{ color: settings.primaryColor }} />;
           }

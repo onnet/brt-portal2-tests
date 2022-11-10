@@ -444,8 +444,7 @@ const NatalyDreams = (props) => {
       key: 'btn_1c_approved',
       align: 'center',
       render: (text, record) =>
-        record?.paymentwriteoff_held === 'true' ||
-        record?.paymentwriteoff_doc_status === 'Подписан' ? (
+        record?.paymentwriteoff_held === 'true' ? (
           <CheckOutlined style={{ color: settings.primaryColor }} />
         ) : null,
 
@@ -461,15 +460,9 @@ const NatalyDreams = (props) => {
       ],
       onFilter: (value, record) => {
         if (value) {
-          return (
-            record?.paymentwriteoff_held === 'true' ||
-            record?.paymentwriteoff_doc_status === 'Подписан'
-          );
+          return record?.paymentwriteoff_held === 'true';
         } else {
-          return !(
-            record?.paymentwriteoff_held === 'true' ||
-            record?.paymentwriteoff_doc_status === 'Подписан'
-          );
+          return !(record?.paymentwriteoff_held === 'true');
         }
       },
     },
