@@ -316,6 +316,7 @@ const ServicesProvided = (props) => {
                 size="small"
                 rowKey={(record) => record.id}
                 expandable={{ expandedRowRender }}
+                rowExpandable={(record) => !record.hide_from_customers}
               />
             }
           />
