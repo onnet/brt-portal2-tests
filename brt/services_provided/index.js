@@ -642,10 +642,16 @@ const ServicesProvided = (props) => {
                   </Tooltip>
                 </Popconfirm>
                 <Popconfirm
-                  title={`${formatMessage({
-                    id: 'core.HideShow_to_customer',
-                    defaultMessage: 'Hide/Show to customer',
-                  })}?`}
+                  title={formatMessage({
+                    id: `${
+                      record.hide_from_customers
+                        ? 'core.Show_to_customer'
+                        : 'core.Hide_from_customer'
+                    }`,
+                    defaultMessage: `${
+                      record.hide_from_customers ? 'Show to customer' : 'Hide from customer'
+                    }`,
+                  })}
                   okText={
                     record.hide_from_customers
                       ? formatMessage({ id: 'core.Show_btn', defaultMessage: 'Show' })
@@ -660,8 +666,14 @@ const ServicesProvided = (props) => {
                   <Tooltip
                     placement="bottom"
                     title={formatMessage({
-                      id: 'core.hide_from_customer',
-                      defaultMessage: 'hide from customer',
+                      id: `${
+                        record.hide_from_customers
+                          ? 'core.show_to_customer'
+                          : 'core.hide_from_customer'
+                      }`,
+                      defaultMessage: `${
+                        record.hide_from_customers ? 'show to customer' : 'hide from customer'
+                      }`,
                     })}
                     arrowPointAtCenter
                     color={settings.primaryColor}
