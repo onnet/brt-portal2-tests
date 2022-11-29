@@ -118,7 +118,8 @@ const ServicesProvided = (props) => {
       dataIndex: 'summ_money',
       key: 'summ_money',
       align: 'center',
-      render: (text) => numeral(text).format('0,0.00').replace(/,/g, ' '),
+      render: (text, record) =>
+        !record.hide_from_customers ? numeral(text).format('0,0.00').replace(/,/g, ' ') : 'xxx',
     },
     /*  {
       title: formatMessage({ id: 'core.ProformaInvoice', defaultMessage: 'Proforma invoice' }),
@@ -140,7 +141,7 @@ const ServicesProvided = (props) => {
       key: 'account_services_report',
       align: 'center',
       render: (text, record) =>
-        record.docs_attached?.account_services_report ? (
+        record.docs_attached?.account_services_report && !record.hide_from_customers ? (
           <DownloadDailyFeeDoc
             account_id={kz_account?.data?.id}
             doc_id={record?.id}
@@ -154,7 +155,7 @@ const ServicesProvided = (props) => {
       key: 'departure_registry',
       align: 'center',
       render: (text, record) =>
-        record.docs_attached?.cnts_departure_registry ? (
+        record.docs_attached?.cnts_departure_registry && !record.hide_from_customers ? (
           <DownloadDailyFeeDoc
             account_id={kz_account?.data?.id}
             doc_id={record?.id}
@@ -168,7 +169,7 @@ const ServicesProvided = (props) => {
       key: 'arrival_registry',
       align: 'center',
       render: (text, record) =>
-        record.docs_attached?.cnts_arrival_registry ? (
+        record.docs_attached?.cnts_arrival_registry && !record.hide_from_customers ? (
           <DownloadDailyFeeDoc
             account_id={kz_account?.data?.id}
             doc_id={record?.id}
@@ -182,7 +183,7 @@ const ServicesProvided = (props) => {
       key: 'storage_registry',
       align: 'center',
       render: (text, record) =>
-        record.docs_attached?.cnts_storage_registry ? (
+        record.docs_attached?.cnts_storage_registry && !record.hide_from_customers ? (
           <DownloadDailyFeeDoc
             account_id={kz_account?.data?.id}
             doc_id={record?.id}
@@ -199,7 +200,7 @@ const ServicesProvided = (props) => {
       key: 'other_services_registry',
       align: 'center',
       render: (text, record) =>
-        record?.docs_attached?.other_services_registry ? (
+        record?.docs_attached?.other_services_registry && !record.hide_from_customers ? (
           <DownloadDailyFeeDoc
             account_id={kz_account?.data?.id}
             doc_id={record?.id}

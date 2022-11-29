@@ -9,6 +9,8 @@ import {
   PlusCircleOutlined,
   ReloadOutlined,
   ClearOutlined,
+  EyeOutlined,
+  EyeInvisibleOutlined,
 } from '@ant-design/icons';
 import { useMediaQuery } from 'react-responsive';
 import Moment from 'react-moment';
@@ -23,6 +25,7 @@ import {
   zbrtDailyFeeManualServicesOnly,
   zbrtDailyFeeToDv,
   zbrtDailyFeeTo1C,
+  zbrtDailyFeeHideFromCustomers,
 } from '@/pages/brt-portal/services/zbrt';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
@@ -638,6 +641,46 @@ const ServicesProvided = (props) => {
                     />
                   </Tooltip>
                 </Popconfirm>
+                <Popconfirm
+                  title={`${formatMessage({
+                    id: 'core.HideShow_to_customer',
+                    defaultMessage: 'Hide/Show to customer',
+                  })}?`}
+                  okText={
+                    record.hide_from_customers
+                      ? formatMessage({ id: 'core.Show_btn', defaultMessage: 'Show' })
+                      : formatMessage({ id: 'core.Hide_btn', defaultMessage: 'Hide' })
+                  }
+                  cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+                  onConfirm={() => {
+                    console.log('Hide from customers clicked: ', record?.id);
+                    btn_hide_from_customers_clicked(!record?.hide_from_customers, record?.id);
+                  }}
+                >
+                  <Tooltip
+                    placement="bottom"
+                    title={formatMessage({
+                      id: 'core.hide_from_customer',
+                      defaultMessage: 'hide from customer',
+                    })}
+                    arrowPointAtCenter
+                    color={settings.primaryColor}
+                  >
+                    <Button
+                      danger
+                      type="link"
+                      size="small"
+                      icon={
+                        record.hide_from_customers ? (
+                          <EyeOutlined style={{ color: settings.primaryColor }} />
+                        ) : (
+                          <EyeInvisibleOutlined style={{ color: settings.primaryColor }} />
+                        )
+                      }
+                      //       onClick={() => { }}
+                    />
+                  </Tooltip>
+                </Popconfirm>
               </Fragment>
             )}
             <span style={{ float: 'right', display: 'inline-flex' }}>
@@ -768,6 +811,37 @@ const ServicesProvided = (props) => {
         SetSalesState();
       });
   }
+
+  const btn_hide_from_customers_clicked = (value, daily_fee_doc_id) => {
+    console.log('btn_hide_from_customers_clicked value: ', value);
+    console.log('btn_hide_from_customers_clicked daily_fee_doc_id: ', daily_fee_doc_id);
+    setExpDataSourceLoading(true);
+    zbrtDailyFeeHideFromCustomers({
+      method: 'POST',
+      account_id: child_account.data?.id,
+      daily_fee_doc_id,
+      data: {
+        hide_from_customers: value,
+      },
+    })
+      .then((res) => {
+        console.log('zbrtsDailyFeeDoc res: ', res);
+        console.log('zbrtsDailyFeeDoc res.ok: ', res.ok);
+        console.log('zbrtsDailyFeeDoc res.status: ', res.status);
+        if (res.status === 'success') {
+          //     setTimeout(SetSalesState(), 3000);
+          SetSalesState();
+        } else {
+          message.error('Something went wrong!');
+          SetSalesState();
+        }
+      })
+      .catch(() => {
+        console.log('Oops btn_hide_from_customers_clicked errors!');
+        message.error('Something went wrong!');
+        setExpDataSourceLoading(false);
+      });
+  };
 
   const btn_delete_service_line_clicked = (value, daily_fee_doc_id) => {
     console.log('btn_delete_service_line_clicked value: ', value);
@@ -911,6 +985,9 @@ const ServicesProvided = (props) => {
                   loading={dataSourceLoading}
                   size="small"
                   rowKey={(record) => record?.id}
+                  rowClassName={(record, index) =>
+                    record.hide_from_customers ? 'table-row-dark' : null
+                  }
                   expandable={{ expandedRowRender }}
                 />
               }
