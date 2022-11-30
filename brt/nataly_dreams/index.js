@@ -536,6 +536,7 @@ const NatalyDreams = (props) => {
                 loading={dataSourceLoading}
                 size="small"
                 style={{ backgroundColor: 'white' }}
+                rowClassName={(record) => (record.hide_from_customers ? 'table-row-dark' : null)}
               />
             }
           />
