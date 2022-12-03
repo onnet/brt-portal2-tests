@@ -517,7 +517,28 @@ const ContainerDrawer = (props) => {
       dataIndex: 'name',
       key: 'name',
       width: '50%',
-      render: (text, record) => record.metadata.rate_jobj.name,
+      render: (text, record) => {
+        if (
+          record?.metadata?.rate_jobj?.date_start_ts &&
+          record?.metadata?.rate_jobj?.date_end_ts
+        ) {
+          return (
+            <span>
+              {record?.metadata?.rate_jobj?.name} (
+              <Moment format="DD.MM.YYYY">
+                {gregorianToDate(record?.metadata?.rate_jobj?.date_start_ts)}
+              </Moment>{' '}
+              -{' '}
+              <Moment format="DD.MM.YYYY">
+                {gregorianToDate(record?.metadata?.rate_jobj?.date_end_ts)}
+              </Moment>
+              ) {record?.metadata?.rate_jobj?.plan_data?.ratedeck_name}{' '}
+            </span>
+          );
+        } else {
+          return `${record?.metadata?.rate_jobj?.name} ${record?.metadata?.rate_jobj?.plan_data?.ratedeck_name}`;
+        }
+      },
     },
     {
       title: formatMessage({ id: 'core.Date', defaultMessage: 'Date' }),
