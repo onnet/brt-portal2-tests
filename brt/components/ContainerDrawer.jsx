@@ -547,7 +547,12 @@ const ContainerDrawer = (props) => {
             </span>
           );
         } else {
-          return `${record?.metadata?.rate_jobj?.name} ${record?.metadata?.rate_jobj?.plan_data?.ratedeck_name}`;
+          return (
+            <span>
+              {record?.metadata?.rate_jobj?.name}{' '}
+              {record?.metadata?.rate_jobj?.plan_data?.ratedeck_name}
+            </span>
+          );
         }
       },
     },
