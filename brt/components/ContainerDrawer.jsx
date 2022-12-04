@@ -112,7 +112,18 @@ const ContainerDrawer = (props) => {
     })
       .then((resp) => {
         console.log('zbrtLedgersByCnt resp: ', resp);
-        setCntLedgers(resp.data);
+        setCntLedgers(
+          resp.data.sort(function (a, b) {
+            return (
+              (a.metadata?.rate_jobj?.date_start_ts
+                ? a.metadata?.rate_jobj?.date_start_ts
+                : a.period?.start) -
+              (b.metadata?.rate_jobj?.date_start_ts
+                ? b.metadata?.rate_jobj?.date_start_ts
+                : b.period?.start)
+            );
+          }),
+        );
       })
       .catch(() => console.log('Oops errors!'));
   }
