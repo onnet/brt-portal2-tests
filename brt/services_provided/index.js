@@ -719,6 +719,14 @@ const ServicesProvided = (props) => {
         key: 'name',
         align: 'left',
         width: '70%',
+        render: (text, record) =>
+          record?.ratedeck_name ? (
+            <span>
+              {record?.name} ({record?.ratedeck_name})
+            </span>
+          ) : (
+            <span>{record?.name}</span>
+          ),
       },
       {
         title: formatMessage({ id: 'core.Price', defaultMessage: 'Price' }),
