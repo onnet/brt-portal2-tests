@@ -720,9 +720,9 @@ const ServicesProvided = (props) => {
         align: 'left',
         width: '70%',
         render: (text, record) =>
-          record?.ratedeck_name ? (
+          record?.ratedeck_webname ? (
             <span>
-              {record?.name} ({record?.ratedeck_name})
+              {record?.name} ({record?.ratedeck_webname})
             </span>
           ) : (
             <span>{record?.name}</span>
