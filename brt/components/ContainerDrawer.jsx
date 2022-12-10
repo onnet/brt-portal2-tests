@@ -543,13 +543,13 @@ const ContainerDrawer = (props) => {
               <Moment format="DD.MM.YYYY">
                 {gregorianToDate(record?.metadata?.rate_jobj?.date_end_ts)}
               </Moment>
-              ) {record?.metadata?.rate_jobj?.plan_data?.ratedeck_webname}{' '}
+              ). {record?.metadata?.rate_jobj?.plan_data?.ratedeck_webname}{' '}
             </span>
           );
         } else {
           return (
             <span>
-              {record?.metadata?.rate_jobj?.name}{' '}
+              {record?.metadata?.rate_jobj?.name}.{' '}
               {record?.metadata?.rate_jobj?.plan_data?.ratedeck_webname}
             </span>
           );
