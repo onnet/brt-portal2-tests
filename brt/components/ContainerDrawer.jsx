@@ -76,6 +76,7 @@ const ContainerDrawer = (props) => {
 
   useEffect(() => {
     console.log('Inside useEffect selectedContainer', selectedContainer);
+    console.log('Inside useEffect selectedContainerId', selectedContainerId);
     if (kz_account.data && selectedContainerId) {
       console.log('Inside useEffect 2');
       setContainerState();
@@ -83,13 +84,14 @@ const ContainerDrawer = (props) => {
   }, [kz_account, brt_child_account, child_account, selectedContainerId]);
 
   function setContainerState() {
+    console.log('Inside setContainerState selectedContainerId:', selectedContainerId);
     zbrtContainer({
       account_id: child_account.data?.id ? child_account.data?.id : maybe_account_id,
       cnt_id: selectedContainerId,
       method: 'GET',
     })
       .then((cnt_resp) => {
-        console.log('zbrtContainer resp: ', cnt_resp);
+        console.log('setContainerState zbrtContainer resp: ', cnt_resp);
         setSelectedContainer(cnt_resp.data);
         if (
           (child_account.data?.id ? child_account.data?.id : maybe_account_id) &&
@@ -599,7 +601,9 @@ const ContainerDrawer = (props) => {
                 {`${selectedContainer?.container?.cnt_name} (${selectedContainer?.container?.iso_code})`}
               </b>
             </>
-          ) : null
+          ) : (
+            <span>null</span>
+          )
         }
         width={isSmallDevice ? '100%' : '50%'}
         placement="right"

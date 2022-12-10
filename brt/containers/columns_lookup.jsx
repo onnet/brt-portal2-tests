@@ -111,7 +111,7 @@ export const columns = (onDrawerOpen, formatMessage) => [
           });
         }}
       >
-        {text}
+        {record.forwarder_name ? record.forwarder_name : record.account_id}
       </Button>
     ),
   },
