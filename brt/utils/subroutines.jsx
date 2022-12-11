@@ -40,9 +40,16 @@ export function mk_seals(record, index, RRegEx) {
 }
 
 export function id_to_uuid(id_string_inbound) {
-  var id_string = id_string_inbound.replace('zuser-', '');
-  var correct_string = 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'.replace(/[x]/g, function (c, p) {
-    return id_string[p % id_string.length];
-  });
+  var i = id_string_inbound.replace('zuser-', '');
+  var correct_string =
+    i.substr(0, 8) +
+    '-' +
+    i.substr(8, 4) +
+    '-' +
+    i.substr(12, 4) +
+    '-' +
+    i.substr(16, 4) +
+    '-' +
+    i.substr(20);
   return correct_string;
 }
