@@ -46,7 +46,11 @@ const RatesDrawerAccordion = (props) => {
             branchEndObjects(resp.data?.services_pack, []).slice(),
           );
           setRates(resp.data);
-          if (window.location.pathname.includes('cnts') || show_all_rates) {
+          if (
+            window.location.pathname.includes('cnts') ||
+            window.location.pathname.includes('containers_lookup') ||
+            show_all_rates
+          ) {
             setServicesPack(branchEndObjects(resp.data?.services_pack, []).slice());
           } else {
             setServicesPack(
@@ -55,7 +59,11 @@ const RatesDrawerAccordion = (props) => {
                 .filter((serv_obj) => serv_obj.not_ktk_service),
             );
           }
-          if (window.location.pathname.includes('cnts') || show_all_rates) {
+          if (
+            window.location.pathname.includes('cnts') ||
+            window.location.pathname.includes('containers_lookup') ||
+            show_all_rates
+          ) {
             setCraneOperations(branchEndObjects(resp.data?.crane_operations, []).slice());
           } else {
             setCraneOperations(
@@ -64,7 +72,11 @@ const RatesDrawerAccordion = (props) => {
                 .filter((serv_obj) => serv_obj.not_ktk_service),
             );
           }
-          if (window.location.pathname.includes('cnts') || show_all_rates) {
+          if (
+            window.location.pathname.includes('cnts') ||
+            window.location.pathname.includes('containers_lookup') ||
+            show_all_rates
+          ) {
             setLoadDischargeOperations(branchEndObjects(resp.data?.load_discharge_prr, []).slice());
           } else {
             setLoadDischargeOperations(
@@ -73,7 +85,11 @@ const RatesDrawerAccordion = (props) => {
                 .filter((serv_obj) => serv_obj.not_ktk_service),
             );
           }
-          if (window.location.pathname.includes('cnts') || show_all_rates) {
+          if (
+            window.location.pathname.includes('cnts') ||
+            window.location.pathname.includes('containers_lookup') ||
+            show_all_rates
+          ) {
             setTerminalStorageServices(branchEndObjects(resp.data?.storage_services, []).slice());
           } else {
             setTerminalStorageServices(
@@ -82,7 +98,11 @@ const RatesDrawerAccordion = (props) => {
                 .filter((serv_obj) => serv_obj.not_ktk_service),
             );
           }
-          if (window.location.pathname.includes('cnts') || show_all_rates) {
+          if (
+            window.location.pathname.includes('cnts') ||
+            window.location.pathname.includes('containers_lookup') ||
+            show_all_rates
+          ) {
             setCustomsStorageServices(branchEndObjects(resp.data?.svh_services, []).slice());
           } else {
             setCustomsStorageServices(
@@ -91,7 +111,11 @@ const RatesDrawerAccordion = (props) => {
                 .filter((serv_obj) => serv_obj.not_ktk_service),
             );
           }
-          if (window.location.pathname.includes('cnts') || show_all_rates) {
+          if (
+            window.location.pathname.includes('cnts') ||
+            window.location.pathname.includes('containers_lookup') ||
+            show_all_rates
+          ) {
             setTransportationServices(
               branchEndObjects(resp.data?.transportation_services, []).slice(),
             );
@@ -102,7 +126,11 @@ const RatesDrawerAccordion = (props) => {
                 .filter((serv_obj) => serv_obj.not_ktk_service),
             );
           }
-          if (window.location.pathname.includes('cnts') || show_all_rates) {
+          if (
+            window.location.pathname.includes('cnts') ||
+            window.location.pathname.includes('containers_lookup') ||
+            show_all_rates
+          ) {
             setOtherServices(branchEndObjects(resp.data?.other_services, []).slice());
           } else {
             setOtherServices(
@@ -111,7 +139,11 @@ const RatesDrawerAccordion = (props) => {
                 .filter((serv_obj) => serv_obj.not_ktk_service),
             );
           }
-          if (window.location.pathname.includes('cnts') || show_all_rates) {
+          if (
+            window.location.pathname.includes('cnts') ||
+            window.location.pathname.includes('containers_lookup') ||
+            show_all_rates
+          ) {
             setWaggonTerminalParkingServices(
               branchEndObjects(resp.data?.waggon_terminal_parking, []).slice(),
             );
@@ -122,7 +154,11 @@ const RatesDrawerAccordion = (props) => {
                 .filter((serv_obj) => serv_obj.not_ktk_service),
             );
           }
-          if (window.location.pathname.includes('cnts') || show_all_rates) {
+          if (
+            window.location.pathname.includes('cnts') ||
+            window.location.pathname.includes('containers_lookup') ||
+            show_all_rates
+          ) {
             setContrailersServices(branchEndObjects(resp.data?.contrailers, []).slice());
           } else {
             setContrailersServices(
@@ -131,7 +167,11 @@ const RatesDrawerAccordion = (props) => {
                 .filter((serv_obj) => serv_obj.not_ktk_service),
             );
           }
-          if (window.location.pathname.includes('cnts') || show_all_rates) {
+          if (
+            window.location.pathname.includes('cnts') ||
+            window.location.pathname.includes('containers_lookup') ||
+            show_all_rates
+          ) {
             setRepairServices(branchEndObjects(resp.data?.repair_operations_service, []).slice());
           } else {
             setRepairServices(

@@ -209,6 +209,13 @@ export function zbrtContainerManualDischargeEvent(params: FormDataTyp): Promise<
   );
 }
 
+export function zbrtContainerManualMaybeGondolaCnt(params: FormDataTyp): Promise<any> {
+  return kzRequest(
+    `${accountsUrl(params)}/zbrt_containers/${params.cnt_id}/manual_inv_plan_car_type_code`,
+    params,
+  );
+}
+
 export function zbrtContainerLookupByName(params: FormDataTyp): Promise<any> {
   return kzRequest(
     `${accountsUrl(params)}/zbrt_containers/lookup_by_name/${params.cnt_name}`,

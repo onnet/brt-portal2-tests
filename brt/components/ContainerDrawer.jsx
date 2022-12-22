@@ -41,6 +41,7 @@ import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from 'onnet-portal/core/style.less';
 import ContainerActionDrawer from './ContainerActionDrawer';
 import RatesDrawerEditContainerServices from './RatesDrawerEditContainerServices';
+import MaybeGondolaSelector from './MaybeGondolaSelector';
 
 const { Panel } = Collapse;
 const dateFormat = 'YYYY-MM-DD';
@@ -633,6 +634,16 @@ const ContainerDrawer = (props) => {
                   }
                 />
               </Card>
+            </Fragment>
+          </Panel>
+          <Panel
+            header={formatMessage({
+              id: 'core.Overrides',
+              defaultMessage: 'Overrides',
+            })}
+            key="10"
+          >
+            <Fragment>
               <Card hoverable className={styles.card} {...cardProps} key="cntmanualoverrides">
                 <Card.Meta
                   description={
@@ -762,6 +773,17 @@ const ContainerDrawer = (props) => {
                         }}
                       />
                     </Fragment>
+                  }
+                />
+              </Card>
+              <Card hoverable className={styles.card} {...cardProps} key="cntmanualoverrides5">
+                <Card.Meta
+                  description={
+                    <MaybeGondolaSelector
+                      selectedContainer={selectedContainer}
+                      setContainerState={setContainerState}
+                      maybe_account_id={maybe_account_id}
+                    />
                   }
                 />
               </Card>

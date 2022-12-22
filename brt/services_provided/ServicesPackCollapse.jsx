@@ -468,7 +468,7 @@ const ServicesPackSubCollapse = (props) => {
                     id: 'core.General-purposeCnts',
                     defaultMessage: 'General-purpose containers',
                   })}
-                  key="41"
+                  key="51"
                 >
                   <Card hoverable className={styles.card} {...cardProps} key="onlyautogeneralcnt">
                     <Card.Meta
@@ -502,7 +502,7 @@ const ServicesPackSubCollapse = (props) => {
                     id: 'core.SpecializedCnts',
                     defaultMessage: 'Specialized containers',
                   })}
-                  key="42"
+                  key="52"
                 >
                   <Card hoverable className={styles.card} {...cardProps} key="onlyautospecialcnt">
                     <Card.Meta
@@ -542,7 +542,7 @@ const ServicesPackSubCollapse = (props) => {
           id: 'core.WagonExportDepartureServicePack',
           defaultMessage: 'По отправлению в составе контейнерного поезда на экспорт/реэкспорт',
         })}
-        key="5"
+        key="6"
       >
         <Card hoverable className={styles.card} {...cardProps} key="wagonexportdeparture">
           <Card.Meta
@@ -553,7 +553,7 @@ const ServicesPackSubCollapse = (props) => {
                     id: 'core.General-purposeCnts',
                     defaultMessage: 'General-purpose containers',
                   })}
-                  key="41"
+                  key="61"
                 >
                   <Card
                     hoverable
@@ -592,7 +592,7 @@ const ServicesPackSubCollapse = (props) => {
                     id: 'core.SpecializedCnts',
                     defaultMessage: 'Specialized containers',
                   })}
-                  key="42"
+                  key="62"
                 >
                   <Card
                     hoverable
@@ -637,7 +637,7 @@ const ServicesPackSubCollapse = (props) => {
           id: 'core.WagonPreAgreedArrival',
           defaultMessage: 'По прибытию, по предварительно согласованной заявке',
         })}
-        key="5"
+        key="7"
       >
         <Card hoverable className={styles.card} {...cardProps} key="wagonpreagreedarrivalservices">
           <Card.Meta
@@ -648,7 +648,7 @@ const ServicesPackSubCollapse = (props) => {
                     id: 'core.General-purposeCnts',
                     defaultMessage: 'General-purpose containers',
                   })}
-                  key="41"
+                  key="71"
                 >
                   <Card
                     hoverable
@@ -687,7 +687,7 @@ const ServicesPackSubCollapse = (props) => {
                     id: 'core.SpecializedCnts',
                     defaultMessage: 'Specialized containers',
                   })}
-                  key="42"
+                  key="72"
                 >
                   <Card
                     hoverable

@@ -122,6 +122,7 @@ export default {
   'core.Rates_table': 'Тарифная таблица',
   'core.Balance': 'Сальдо',
   'core.Messages': 'Сообщения',
+  'core.Overrides': 'Корректировки',
   'brt.truck_vizit_discharge_container': 'ВЫГРУЗКА КОНТЕЙНЕРА С АВТОТРАНСПОРТА',
   'brt.waggon_discharge_container': 'ВЫГРУЗКА КОНТЕЙНЕРА С ЖД ПЛАТФОРМЫ',
   'brt.truck_vizit_load_container': 'ФАКТ УБЫТИЯ НА АВТОТРАНСПОРТЕ',
