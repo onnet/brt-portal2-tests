@@ -1,4 +1,4 @@
-import React, {Fragment} from 'react';
+import React, { Fragment } from 'react';
 import { connect, useIntl } from 'umi';
 import { DownOutlined } from '@ant-design/icons';
 import { Modal, Dropdown, Menu } from 'antd';
@@ -52,20 +52,20 @@ const MaybeContTrainSelector = (props) => {
   }
 
   return (
-                    <Fragment>
-                      <span>КОНТЕЙНЕРНЫЙ ПОЕЗД / ВАГОНЫ ГРУППАМИ</span>
-<br />
-    <Dropdown overlay={menuContTrainSelector} trigger={['click']}>
-      <a className="ant-dropdown-link" href="#">
-        {selectedContainer?.manual_is_cont_train == 'f'
-          ? 'wagon group'
-          : selectedContainer?.manual_is_cont_train == 't'
-          ? 'container train'
-          : 'not set'}{' '}
-        <DownOutlined />
-      </a>
-    </Dropdown>
-                    </Fragment>
+    <Fragment>
+      <span>КОНТЕЙНЕРНЫЙ ПОЕЗД / ВАГОНЫ ГРУППАМИ</span>
+      <br />
+      <Dropdown overlay={menuContTrainSelector} trigger={['click']}>
+        <a className="ant-dropdown-link" href="#">
+          {selectedContainer?.manual_is_cont_train == 'f'
+            ? 'wagon group'
+            : selectedContainer?.manual_is_cont_train == 't'
+            ? 'container train'
+            : 'not set'}{' '}
+          <DownOutlined />
+        </a>
+      </Dropdown>
+    </Fragment>
   );
 };
 

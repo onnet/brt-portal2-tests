@@ -1,4 +1,4 @@
-import React, {Fragment} from 'react';
+import React, { Fragment } from 'react';
 import { connect, useIntl } from 'umi';
 import { DownOutlined } from '@ant-design/icons';
 import { Modal, Dropdown, Menu } from 'antd';
@@ -53,17 +53,19 @@ const ManualPartiAmountSelector = (props) => {
   }
 
   return (
-                    <Fragment>
-                      <span>КОЛИЧЕСТВО ВЫПУЩЕННЫХ ПАРТИЙ</span>
-<br />
+    <Fragment>
+      <span>КОЛИЧЕСТВО ВЫПУЩЕННЫХ ПАРТИЙ</span>
+      <br />
 
-    <Dropdown overlay={menuPartiAmountSelector} trigger={['click']}>
-      <a className="ant-dropdown-link" href="#">
-        {selectedContainer?.manual_amount_parti ? selectedContainer?.manual_amount_parti : 'not set'}{' '}
-        <DownOutlined />
-      </a>
-    </Dropdown>
-                    </Fragment>
+      <Dropdown overlay={menuPartiAmountSelector} trigger={['click']}>
+        <a className="ant-dropdown-link" href="#">
+          {selectedContainer?.manual_amount_parti
+            ? selectedContainer?.manual_amount_parti
+            : 'not set'}{' '}
+          <DownOutlined />
+        </a>
+      </Dropdown>
+    </Fragment>
   );
 };
 
