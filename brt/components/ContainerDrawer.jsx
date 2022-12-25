@@ -42,6 +42,8 @@ import styles from 'onnet-portal/core/style.less';
 import ContainerActionDrawer from './ContainerActionDrawer';
 import RatesDrawerEditContainerServices from './RatesDrawerEditContainerServices';
 import MaybeGondolaSelector from './MaybeGondolaSelector';
+import MaybeContTrainSelector from './MaybeContTrainSelector';
+import ManualPartiAmountSelector from './ManualPartiAmountSelector';
 
 const { Panel } = Collapse;
 const dateFormat = 'YYYY-MM-DD';
@@ -780,6 +782,28 @@ const ContainerDrawer = (props) => {
                 <Card.Meta
                   description={
                     <MaybeGondolaSelector
+                      selectedContainer={selectedContainer}
+                      setContainerState={setContainerState}
+                      maybe_account_id={maybe_account_id}
+                    />
+                  }
+                />
+              </Card>
+              <Card hoverable className={styles.card} {...cardProps} key="cntmanualoverrides6">
+                <Card.Meta
+                  description={
+                    <MaybeContTrainSelector
+                      selectedContainer={selectedContainer}
+                      setContainerState={setContainerState}
+                      maybe_account_id={maybe_account_id}
+                    />
+                  }
+                />
+              </Card>
+              <Card hoverable className={styles.card} {...cardProps} key="cntmanualoverrides7">
+                <Card.Meta
+                  description={
+                    <ManualPartiAmountSelector
                       selectedContainer={selectedContainer}
                       setContainerState={setContainerState}
                       maybe_account_id={maybe_account_id}

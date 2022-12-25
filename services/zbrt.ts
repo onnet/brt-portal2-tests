@@ -183,35 +183,49 @@ export function zbrtContainerManualServicesOnly(params: FormDataTyp): Promise<an
 
 export function zbrtContainerManualStartPermit(params: FormDataTyp): Promise<any> {
   return kzRequest(
-    `${accountsUrl(params)}/zbrt_containers/${params.cnt_id}/manual_start_permit`,
+    `${accountsUrl(params)}/zbrt_container_models/${params.cnt_id}/manual_start_permit`,
     params,
   );
 }
 
 export function zbrtContainerManualSvhIsOver(params: FormDataTyp): Promise<any> {
   return kzRequest(
-    `${accountsUrl(params)}/zbrt_containers/${params.cnt_id}/manual_svh_is_over`,
+    `${accountsUrl(params)}/zbrt_container_models/${params.cnt_id}/manual_svh_is_over`,
     params,
   );
 }
 
 export function zbrtContainerManualLatestEvent(params: FormDataTyp): Promise<any> {
   return kzRequest(
-    `${accountsUrl(params)}/zbrt_containers/${params.cnt_id}/manual_latest_event`,
+    `${accountsUrl(params)}/zbrt_container_models/${params.cnt_id}/manual_latest_event`,
     params,
   );
 }
 
 export function zbrtContainerManualDischargeEvent(params: FormDataTyp): Promise<any> {
   return kzRequest(
-    `${accountsUrl(params)}/zbrt_containers/${params.cnt_id}/manual_discharge_event`,
+    `${accountsUrl(params)}/zbrt_container_models/${params.cnt_id}/manual_discharge_event`,
     params,
   );
 }
 
 export function zbrtContainerManualMaybeGondolaCnt(params: FormDataTyp): Promise<any> {
   return kzRequest(
-    `${accountsUrl(params)}/zbrt_containers/${params.cnt_id}/manual_inv_plan_car_type_code`,
+    `${accountsUrl(params)}/zbrt_container_models/${params.cnt_id}/manual_inv_plan_car_type_code`,
+    params,
+  );
+}
+
+export function zbrtContainerManualMaybeContTrainCnt(params: FormDataTyp): Promise<any> {
+  return kzRequest(
+    `${accountsUrl(params)}/zbrt_container_models/${params.cnt_id}/manual_is_cont_train`,
+    params,
+  );
+}
+
+export function zbrtContainerManualPartiAmount(params: FormDataTyp): Promise<any> {
+  return kzRequest(
+    `${accountsUrl(params)}/zbrt_container_models/${params.cnt_id}/manual_amount_parti`,
     params,
   );
 }
