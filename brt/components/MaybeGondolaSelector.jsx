@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {Fragment} from 'react';
 import { connect, useIntl } from 'umi';
 import { DownOutlined } from '@ant-design/icons';
 import { Modal, Dropdown, Menu } from 'antd';
@@ -52,6 +52,10 @@ const MaybeGondolaSelector = (props) => {
   }
 
   return (
+                    <Fragment>
+                      <span>КОНТЕЙНЕР / ПОЛУВАГОН</span>
+<br />
+
     <Dropdown overlay={menuGondolaSelector} trigger={['click']}>
       <a className="ant-dropdown-link" href="#">
         {selectedContainer?.manual_inv_plan_car_type_code == '60'
@@ -62,6 +66,7 @@ const MaybeGondolaSelector = (props) => {
         <DownOutlined />
       </a>
     </Dropdown>
+                    </Fragment>
   );
 };
 
