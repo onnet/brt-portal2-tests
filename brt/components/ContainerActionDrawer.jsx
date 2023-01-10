@@ -15,6 +15,7 @@ const ContainerActionDrawer = (props) => {
     kz_account,
     child_account,
     brt_child_account,
+    eventName,
     selectedAction,
     onActionDrawerClose,
     isActionDrawerVisible,
@@ -51,8 +52,8 @@ const ContainerActionDrawer = (props) => {
             <b style={{ color: settings.primaryColor }}>
               {`${_.get(actionData, 'container.cnt_name')}: `}
               {formatMessage({
-                id: `brt.${selectedAction.event_name}`,
-                defaultMessage: selectedAction.event_name,
+                id: `brt.${eventName}`,
+                defaultMessage: eventName,
               })}
             </b>
           </>

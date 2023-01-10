@@ -347,6 +347,14 @@ const ContainerDrawer = (props) => {
       });
   }
 
+  function checkEventName(cntDoc, eventName) {
+    if (eventName == 'waggon_discharge_container' && cntDoc?.container?.is_danger == '1') {
+      return 'waggon_arrival_dangerous_container';
+    } else {
+      return eventName;
+    }
+  }
+
   const items = _.keys(selectedContainer?.events_history)
     .sort()
     .map((key) => (
@@ -361,12 +369,15 @@ const ContainerDrawer = (props) => {
           }}
         >
           {formatMessage({
-            id: `brt.${selectedContainer.events_history[key].event_name}`,
-            defaultMessage: selectedContainer.events_history[key].event_name,
+            id: `brt.${checkEventName(
+              selectedContainer,
+              selectedContainer.events_history[key].event_name,
+            )}`,
+            defaultMessage: checkEventName(
+              selectedContainer,
+              selectedContainer.events_history[key].event_name,
+            ),
           })}
-          {selectedContainer.events_history[key].from_wh
-            ? ` (${selectedContainer.events_history[key].from_wh} -> ${selectedContainer.events_history[key].to_wh})`
-            : null}
         </span>
       </Timeline.Item>
     ));
@@ -628,6 +639,7 @@ const ContainerDrawer = (props) => {
                     <Fragment>
                       <Timeline style={{ marginTop: '1em' }}>{items}</Timeline>
                       <ContainerActionDrawer
+                        eventName={checkEventName(selectedContainer, selectedAction.event_name)}
                         selectedAction={selectedAction}
                         onActionDrawerClose={onActionDrawerClose}
                         isActionDrawerVisible={isActionDrawerVisible}

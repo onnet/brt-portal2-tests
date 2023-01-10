@@ -127,6 +127,7 @@ export default {
   'core.Balance': 'Balance',
   'core.Messages': 'Messages',
   'core.Overrides': 'Overrides',
+  'brt.waggon_arrival_dangerous_container': 'ПРИБЫТИЕ КОНТЕЙНЕРА С ОПАСНЫМ ГРУЗОМ ПО ЖД',
   'brt.truck_vizit_discharge_container': 'ВЫГРУЗКА КОНТЕЙНЕРА С АВТОТРАНСПОРТА',
   'brt.waggon_discharge_container': 'ВЫГРУЗКА КОНТЕЙНЕРА С ЖД ПЛАТФОРМЫ',
   'brt.truck_vizit_load_container': 'ФАКТ УБЫТИЯ НА АВТОТРАНСПОРТЕ',
