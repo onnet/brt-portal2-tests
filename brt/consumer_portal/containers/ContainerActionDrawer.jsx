@@ -10,8 +10,14 @@ import { reactJsonProps } from 'onnet-portal/core/utils/props';
 const ContainerActionDrawer = (props) => {
   const [actionData, setActionData] = useState({});
 
-  const { settings, kz_account, selectedAction, onActionDrawerClose, isActionDrawerVisible } =
-    props;
+  const {
+    settings,
+    kz_account,
+    selectedAction,
+    onActionDrawerClose,
+    isActionDrawerVisible,
+    eventName,
+  } = props;
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
   const { formatMessage } = useIntl();
@@ -42,8 +48,8 @@ const ContainerActionDrawer = (props) => {
             <b style={{ color: settings.primaryColor }}>
               {`${_.get(actionData, 'container.cnt_name')}: `}
               {formatMessage({
-                id: `brt.${selectedAction.event_name}`,
-                defaultMessage: selectedAction.event_name,
+                id: `brt.${eventName}`,
+                defaultMessage: eventName,
               })}
             </b>
           </>
