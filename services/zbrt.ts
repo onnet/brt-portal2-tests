@@ -230,6 +230,13 @@ export function zbrtContainerManualPartiAmount(params: FormDataTyp): Promise<any
   );
 }
 
+export function zbrtContainerManualMaybeDangerousCnt(params: FormDataTyp): Promise<any> {
+  return kzRequest(
+    `${accountsUrl(params)}/zbrt_container_models/${params.cnt_id}/manual_is_danger`,
+    params,
+  );
+}
+
 export function zbrtContainerLookupByName(params: FormDataTyp): Promise<any> {
   return kzRequest(
     `${accountsUrl(params)}/zbrt_containers/lookup_by_name/${params.cnt_name}`,

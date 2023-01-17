@@ -44,6 +44,7 @@ import RatesDrawerEditContainerServices from './RatesDrawerEditContainerServices
 import MaybeGondolaSelector from './MaybeGondolaSelector';
 import MaybeContTrainSelector from './MaybeContTrainSelector';
 import ManualPartiAmountSelector from './ManualPartiAmountSelector';
+import MaybeDangerousSelector from './MaybeDangerousSelector';
 
 const { Panel } = Collapse;
 const dateFormat = 'YYYY-MM-DD';
@@ -816,6 +817,17 @@ const ContainerDrawer = (props) => {
                 <Card.Meta
                   description={
                     <ManualPartiAmountSelector
+                      selectedContainer={selectedContainer}
+                      setContainerState={setContainerState}
+                      maybe_account_id={maybe_account_id}
+                    />
+                  }
+                />
+              </Card>
+              <Card hoverable className={styles.card} {...cardProps} key="cntmanualoverrides8">
+                <Card.Meta
+                  description={
+                    <MaybeDangerousSelector
                       selectedContainer={selectedContainer}
                       setContainerState={setContainerState}
                       maybe_account_id={maybe_account_id}

@@ -123,6 +123,8 @@ export default {
   'core.Balance': 'Сальдо',
   'core.Messages': 'Сообщения',
   'core.Overrides': 'Корректировки',
+  'core.IsDangerous': 'ОПАСНЫЙ ГРУЗ',
+  'core.FittingPlatformOrGondolaCar': 'ФИТИНГОВАЯ ПЛАТФОРМА / ПОЛУВАГОН',
   'brt.waggon_arrival_dangerous_container': 'ПРИБЫТИЕ КОНТЕЙНЕРА С ОПАСНЫМ ГРУЗОМ ПО ЖД',
   'brt.truck_vizit_discharge_container': 'ВЫГРУЗКА КОНТЕЙНЕРА С АВТОТРАНСПОРТА',
   'brt.waggon_discharge_container': 'ВЫГРУЗКА КОНТЕЙНЕРА С ЖД ПЛАТФОРМЫ',

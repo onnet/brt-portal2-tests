@@ -53,7 +53,12 @@ const MaybeGondolaSelector = (props) => {
 
   return (
     <Fragment>
-      <span>КОНТЕЙНЕР / ПОЛУВАГОН</span>
+      <span>
+        {formatMessage({
+          id: 'core.FittingPlatformOrGondolaCar',
+          defaultMessage: 'Fitting platform / Gondola rail car',
+        })}
+      </span>
       <br />
 
       <Dropdown overlay={menuGondolaSelector} trigger={['click']}>
