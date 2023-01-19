@@ -12,7 +12,13 @@ import moment from 'moment';
 import * as _ from 'lodash';
 import numeral from 'numeral';
 import { useIntl, connect, getDvaApp, history } from 'umi';
-import { WarningOutlined, InfoCircleOutlined, EditOutlined, SendOutlined, CheckOutlined } from '@ant-design/icons';
+import {
+  WarningOutlined,
+  InfoCircleOutlined,
+  EditOutlined,
+  SendOutlined,
+  CheckOutlined,
+} from '@ant-design/icons';
 import { DatePicker, Card, Button, Table, Switch, Tooltip, Tag, Popconfirm } from 'antd';
 import { useMediaQuery } from 'react-responsive';
 import { gregorianToDate, dateToGregorian } from 'onnet-portal/core/utils/subroutine';
@@ -426,17 +432,16 @@ const NatalyDreams = (props) => {
               ) : null}
             </Fragment>
           ) : null}
-              {record?.paymentwriteoff_status_msg ? (
-                <Tooltip
-                  placement="bottom"
-                  title={record?.paymentwriteoff_status_msg?.paymentwriteoff_status?.error}
-                  arrowPointAtCenter
-                  color={settings.primaryColor}
-                >
-                  <WarningOutlined style={{ color: settings.primaryColor, marginLeft: '5px' }} />
-                </Tooltip>
-              ) : null}
-
+          {record?.paymentwriteoff_status_msg ? (
+            <Tooltip
+              placement="bottom"
+              title={record?.paymentwriteoff_status_msg?.paymentwriteoff_status?.error}
+              arrowPointAtCenter
+              color={settings.primaryColor}
+            >
+              <WarningOutlined style={{ color: settings.primaryColor, marginLeft: '5px' }} />
+            </Tooltip>
+          ) : null}
           {record?.paymentwriteoff_total && record?.paymentwriteoff_delete_flag === 'false' ? (
             record.paymentwriteoff_total != record.summ_money ? (
               <span>

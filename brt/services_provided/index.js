@@ -422,43 +422,43 @@ const ServicesProvided = (props) => {
             </Fragment>
           ) : authority?.currentAuthority?.includes('send_registry_outside') ? (
             <Fragment>
-            <Popconfirm
-              title={`${formatMessage({
-                id: 'core.SendTo1C',
-                defaultMessage: 'Send daily services to 1C',
-              })}?`}
-              okText={formatMessage({ id: 'core.Send_btn', defaultMessage: 'Send' })}
-              cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
-              onConfirm={() => {
-                btn_1c_clicked(record?.id);
-              }}
-            >
-              <Tooltip
-                placement="bottom"
-                title={formatMessage({ id: 'core.send_btn', defaultMessage: 'send' })}
-                arrowPointAtCenter
-                color={
-                  record?.send_fees_to_bp1c_attempt
-                    ? settings.secondaryColor
-                    : settings.primaryColor
-                }
+              <Popconfirm
+                title={`${formatMessage({
+                  id: 'core.SendTo1C',
+                  defaultMessage: 'Send daily services to 1C',
+                })}?`}
+                okText={formatMessage({ id: 'core.Send_btn', defaultMessage: 'Send' })}
+                cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+                onConfirm={() => {
+                  btn_1c_clicked(record?.id);
+                }}
               >
-                <Button
-                  danger
-                  type="link"
-                  size="small"
-                  icon={
-                    <SendOutlined
-                      style={{
-                        color: record?.send_fees_to_bp1c_attempt
-                          ? settings.secondaryColor
-                          : settings.primaryColor,
-                      }}
-                    />
+                <Tooltip
+                  placement="bottom"
+                  title={formatMessage({ id: 'core.send_btn', defaultMessage: 'send' })}
+                  arrowPointAtCenter
+                  color={
+                    record?.send_fees_to_bp1c_attempt
+                      ? settings.secondaryColor
+                      : settings.primaryColor
                   }
-                />
-              </Tooltip>
-            </Popconfirm>
+                >
+                  <Button
+                    danger
+                    type="link"
+                    size="small"
+                    icon={
+                      <SendOutlined
+                        style={{
+                          color: record?.send_fees_to_bp1c_attempt
+                            ? settings.secondaryColor
+                            : settings.primaryColor,
+                        }}
+                      />
+                    }
+                  />
+                </Tooltip>
+              </Popconfirm>
               {record?.paymentwriteoff_total && record?.paymentwriteoff_delete_flag === 'false' ? (
                 record.paymentwriteoff_total != record.summ_money ? (
                   <span>
