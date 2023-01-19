@@ -421,6 +421,7 @@ const ServicesProvided = (props) => {
               ) : null}
             </Fragment>
           ) : authority?.currentAuthority?.includes('send_registry_outside') ? (
+            <Fragment>
             <Popconfirm
               title={`${formatMessage({
                 id: 'core.SendTo1C',
@@ -458,6 +459,15 @@ const ServicesProvided = (props) => {
                 />
               </Tooltip>
             </Popconfirm>
+              {record?.paymentwriteoff_total && record?.paymentwriteoff_delete_flag === 'false' ? (
+                record.paymentwriteoff_total != record.summ_money ? (
+                  <span>
+                    ({numeral(record.paymentwriteoff_total).format('0,0.00').replace(/,/g, ' ')}{' '}
+                    {formatMessage({ id: 'reseller_portal.rub_short', defaultMessage: 'rub' })})
+                  </span>
+                ) : null
+              ) : null}
+            </Fragment>
           ) : null
         ) : null,
     },
