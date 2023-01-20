@@ -432,7 +432,7 @@ const NatalyDreams = (props) => {
               ) : null}
             </Fragment>
           ) : null}
-          {record?.paymentwriteoff_status_msg ? (
+          {record?.paymentwriteoff_status_msg?.paymentwriteoff_status ? (
             <Tooltip
               placement="bottom"
               title={record?.paymentwriteoff_status_msg?.paymentwriteoff_status?.error}

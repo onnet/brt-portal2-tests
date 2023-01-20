@@ -401,7 +401,7 @@ const ServicesProvided = (props) => {
               >
                 <CheckOutlined style={{ color: settings.primaryColor }} />
               </Tooltip>
-              {record?.paymentwriteoff_status_msg ? (
+              {record?.paymentwriteoff_status_msg?.paymentwriteoff_status ? (
                 <Tooltip
                   placement="bottom"
                   title={record?.paymentwriteoff_status_msg?.paymentwriteoff_status?.error}
