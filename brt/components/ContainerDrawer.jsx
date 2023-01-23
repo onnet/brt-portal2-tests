@@ -356,6 +356,9 @@ const ContainerDrawer = (props) => {
       method: 'PUT',
       account_id: child_account.data?.id ? child_account.data?.id : maybe_account_id,
       cnt_id: selectedContainerId,
+      data: {
+        cnt_id: selectedContainerId,
+      },
     })
       .then((res) => {
         console.log('zbrtSyncContainerWithTOS res: ', res);

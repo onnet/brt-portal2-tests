@@ -237,6 +237,13 @@ export function zbrtContainerManualMaybeDangerousCnt(params: FormDataTyp): Promi
   );
 }
 
+export function zbrtSyncContainerWithTOS(params: FormDataTyp): Promise<any> {
+  return kzRequest(
+    `${accountsUrl(params)}/zbrt_container_models/${params.cnt_id}/tos_sync_cnt`,
+    params,
+  );
+}
+
 export function zbrtContainerLookupByName(params: FormDataTyp): Promise<any> {
   return kzRequest(
     `${accountsUrl(params)}/zbrt_containers/lookup_by_name/${params.cnt_name}`,
@@ -304,13 +311,6 @@ export function zbrtDailyFeeTo1C(params: FormDataTyp): Promise<any> {
 export function zbrtDailyFeeManualServicesOnly(params: FormDataTyp): Promise<any> {
   return kzRequest(
     `${accountsUrl(params)}/zbrts/daily_fee/${params.daily_fee_doc_id}/manual_services_only`,
-    params,
-  );
-}
-
-export function zbrtSyncContainerWithTOS(params: FormDataTyp): Promise<any> {
-  return kzRequest(
-    `${accountsUrl(params)}/zbrts/sync_cnt/${params.cnt_id}`,
     params,
   );
 }
