@@ -124,6 +124,8 @@ export default {
   'core.Messages': 'Сообщения',
   'core.Overrides': 'Корректировки',
   'core.IsDangerous': 'ОПАСНЫЙ ГРУЗ',
+  'core.Syncronise': 'Синхронизировать',
+  'core.sync_container_with_tos': 'синхронизировать контейнер с ТОС',
   'core.FittingPlatformOrGondolaCar': 'ФИТИНГОВАЯ ПЛАТФОРМА / ПОЛУВАГОН',
   'brt.waggon_arrival_dangerous_container': 'ПРИБЫТИЕ КОНТЕЙНЕРА С ОПАСНЫМ ГРУЗОМ ПО ЖД',
   'brt.truck_vizit_discharge_container': 'ВЫГРУЗКА КОНТЕЙНЕРА С АВТОТРАНСПОРТА',

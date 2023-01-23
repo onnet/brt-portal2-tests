@@ -308,6 +308,13 @@ export function zbrtDailyFeeManualServicesOnly(params: FormDataTyp): Promise<any
   );
 }
 
+export function zbrtSyncContainerWithTOS(params: FormDataTyp): Promise<any> {
+  return kzRequest(
+    `${accountsUrl(params)}/zbrts/sync_cnt/${params.cnt_id}`,
+    params,
+  );
+}
+
 export function zbrtDailyFeeHideFromCustomers(params: FormDataTyp): Promise<any> {
   return kzRequest(
     `${accountsUrl(params)}/zbrts/daily_fee/${params.daily_fee_doc_id}/hide_from_customers`,

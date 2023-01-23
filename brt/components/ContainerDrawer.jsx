@@ -24,6 +24,7 @@ import {
   PlusCircleOutlined,
   DeleteOutlined,
   CheckOutlined,
+  CloudDownloadOutlined,
 } from '@ant-design/icons';
 
 import { gregorianToDate, dateToGregorian } from 'onnet-portal/core/utils/subroutine';
@@ -36,6 +37,7 @@ import {
   zbrtContainerManualSvhIsOver,
   zbrtContainerManualLatestEvent,
   zbrtContainerManualDischargeEvent,
+  zbrtSyncContainerWithTOS,
 } from '@/pages/brt-portal/services/zbrt';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from 'onnet-portal/core/style.less';
@@ -348,6 +350,24 @@ const ContainerDrawer = (props) => {
       });
   }
 
+  function btn_sync_container_with_tos() {
+    console.log('btn_sync_container_with_tos selectedContainerId: ', selectedContainerId);
+    zbrtSyncContainerWithTOS({
+      method: 'PUT',
+      account_id: child_account.data?.id ? child_account.data?.id : maybe_account_id,
+      cnt_id: selectedContainerId,
+    })
+      .then((res) => {
+        console.log('zbrtSyncContainerWithTOS res: ', res);
+        if (!(res.status == 'success')) message.error('Something went wrong!');
+        setContainerState();
+      })
+      .catch(() => {
+        console.log('Oops zbrtSyncContainerWithTOS errors!');
+        message.error('Something went wrong!');
+      });
+  }
+
   function checkEventName(cntDoc, eventName) {
     if (eventName == 'waggon_discharge_container' && cntDoc?.container?.is_danger == '1') {
       return 'waggon_arrival_dangerous_container';
@@ -631,6 +651,40 @@ const ContainerDrawer = (props) => {
               id: 'core.Container_operations',
               defaultMessage: 'Container operations',
             })}
+            extra={
+              <span onClick={e => e.stopPropagation()} style={{ float: 'right', display: 'inline-flex' }}>
+                <Popconfirm
+                  title={`${formatMessage({
+                    id: 'core.sync_container_with_tos',
+                    defaultMessage: 'sync container with tos',
+                  })}?`}
+                  okText={formatMessage({ id: 'core.Syncronise', defaultMessage: 'Syncronise' })}
+                  cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+                  onConfirm={() => {
+                    console.log('Syncronise container clicked: ', selectedContainer?.id);
+                    console.log('Syncronise container clicked2: ', selectedContainerId);
+                    btn_sync_container_with_tos();
+                  }}
+                >
+                  <Tooltip
+                    placement="bottom"
+                    title={formatMessage({
+                      id: 'core.sync_container_with_tos',
+                      defaultMessage: 'sync container with tos',
+                    })}
+                    arrowPointAtCenter
+                    color={settings.primaryColor}
+                  >
+                    <Button
+                      danger
+                      type="link"
+                      size="small"
+                      icon={<CloudDownloadOutlined style={{ color: settings.primaryColor }} />}
+                    />
+                  </Tooltip>
+                </Popconfirm>
+              </span>
+            }
             key="1"
           >
             <Fragment>
@@ -844,7 +898,7 @@ const ContainerDrawer = (props) => {
               defaultMessage: 'Manually added services',
             })}
             extra={
-              <span style={{ float: 'right', display: 'inline-flex' }}>
+              <span onClick={e => e.stopPropagation()} style={{ float: 'right', display: 'inline-flex' }}>
                 {!isSmallDevice
                   ? `${formatMessage({
                       id: 'core.bill_manually_added_services_only',

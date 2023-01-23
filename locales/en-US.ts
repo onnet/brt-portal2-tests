@@ -128,6 +128,8 @@ export default {
   'core.Messages': 'Messages',
   'core.Overrides': 'Overrides',
   'core.IsDangerous': 'DANGEROUS GOODS',
+  'core.Syncronise': 'Syncronise',
+  'core.sync_container_with_tos': 'syncronise container with TOS',
   'core.FittingPlatformOrGondolaCar': 'FITTING PLATFORM / GONDOLA RAIL CAR',
   'brt.waggon_arrival_dangerous_container': 'ПРИБЫТИЕ КОНТЕЙНЕРА С ОПАСНЫМ ГРУЗОМ ПО ЖД',
   'brt.truck_vizit_discharge_container': 'ВЫГРУЗКА КОНТЕЙНЕРА С АВТОТРАНСПОРТА',
