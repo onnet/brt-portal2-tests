@@ -16,7 +16,7 @@ const MaybeGondolaSelector = (props) => {
   const menuGondolaSelector = (
     <Menu selectedKeys={[]} onClick={onUserPrivilegeSelect}>
       <Menu.Item key="60">gondola</Menu.Item>
-      <Menu.Item key="96">container</Menu.Item>
+      <Menu.Item key="96">platform</Menu.Item>
       <Menu.Item key="empty">not set</Menu.Item>
     </Menu>
   );
