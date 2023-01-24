@@ -655,7 +655,10 @@ const ContainerDrawer = (props) => {
               defaultMessage: 'Container operations',
             })}
             extra={
-              <span onClick={e => e.stopPropagation()} style={{ float: 'right', display: 'inline-flex' }}>
+              <span
+                onClick={(e) => e.stopPropagation()}
+                style={{ float: 'right', display: 'inline-flex' }}
+              >
                 <Popconfirm
                   title={`${formatMessage({
                     id: 'core.sync_container_with_tos',
@@ -901,7 +904,10 @@ const ContainerDrawer = (props) => {
               defaultMessage: 'Manually added services',
             })}
             extra={
-              <span onClick={e => e.stopPropagation()} style={{ float: 'right', display: 'inline-flex' }}>
+              <span
+                onClick={(e) => e.stopPropagation()}
+                style={{ float: 'right', display: 'inline-flex' }}
+              >
                 {!isSmallDevice
                   ? `${formatMessage({
                       id: 'core.bill_manually_added_services_only',
