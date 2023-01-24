@@ -15,6 +15,7 @@ const StorageServicesCollapse = (props) => {
   const [onDepartureGeneral, setOnDepartureGeneral] = useState([]);
   const [onDepartureSpecial, setOnDepartureSpecial] = useState([]);
   const [onAutoOnly, setOnAutoOnly] = useState([]);
+  const [onAnyDirection, setOnAnyDirection] = useState([]);
 
   const { formatMessage } = useIntl();
 
@@ -24,6 +25,7 @@ const StorageServicesCollapse = (props) => {
     setOnDepartureGeneral(branchEndObjects(stRates?.departure?.general_cnt, []).slice());
     setOnDepartureSpecial(branchEndObjects(stRates?.departure?.special_cnt, []).slice());
     setOnAutoOnly(branchEndObjects(stRates?.only_automobile, []).slice());
+    setOnAnyDirection(branchEndObjects(stRates?.any_direction, []).slice());
   }, [stRates]);
 
   return (
@@ -212,7 +214,7 @@ const StorageServicesCollapse = (props) => {
           id: 'core.AutoOnly',
           defaultMessage: 'Auto only',
         })}
-        key="123"
+        key="333"
       >
         <Card hoverable className={styles.card} {...cardProps} key="autoonlypanel">
           <Card.Meta
@@ -220,6 +222,38 @@ const StorageServicesCollapse = (props) => {
               <Table
                 rowKey={(record) => record.nomenclature_key}
                 dataSource={onAutoOnly}
+                columns={columns}
+                pagination={false}
+                showHeader
+                size="small"
+                onRow={(record) => {
+                  return {
+                    onClick: () => {
+                      if (typeof onServiceSelect === 'function') {
+                        onServiceSelect(record);
+                      }
+                    },
+                  };
+                }}
+                rowClassName={rowCN === 'cursorpointer' ? () => styles.cursorpointer : null}
+              />
+            }
+          />
+        </Card>
+      </Panel>
+      <Panel
+        header={formatMessage({
+          id: 'core.AnyDirection',
+          defaultMessage: 'Any Direction',
+        })}
+        key="444"
+      >
+        <Card hoverable className={styles.card} {...cardProps} key="anydirectionpanel">
+          <Card.Meta
+            description={
+              <Table
+                rowKey={(record) => record.nomenclature_key}
+                dataSource={onAnyDirection}
                 columns={columns}
                 pagination={false}
                 showHeader
