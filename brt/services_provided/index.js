@@ -384,92 +384,97 @@ const ServicesProvided = (props) => {
       dataIndex: 'btn_1c',
       key: 'btn_1c',
       align: 'center',
-      render: (text, record) =>
-        record?.docs_attached?.account_services_report ? (
-          record?.docs_attached?.account_services_report?.pvt_modified <
-          record?.send_fees_to_bp1c_attempt ? (
-            <Fragment>
-              <Tooltip
-                placement="bottom"
-                title={
-                  <Moment format="YYYY-MM-DD HH:mm">
-                    {gregorianToDate(record?.send_fees_to_bp1c_attempt)}
-                  </Moment>
-                }
-                arrowPointAtCenter
-                color={settings.primaryColor}
-              >
-                <CheckOutlined style={{ color: settings.primaryColor }} />
-              </Tooltip>
-              {record?.paymentwriteoff_status_msg?.paymentwriteoff_status ? (
+      render: (text, record) => (
+        <Fragment>
+          {record?.docs_attached?.account_services_report ? (
+            record?.docs_attached?.account_services_report?.pvt_modified <
+            record?.send_fees_to_bp1c_attempt ? (
+              <Fragment>
                 <Tooltip
                   placement="bottom"
-                  title={record?.paymentwriteoff_status_msg?.paymentwriteoff_status?.error}
+                  title={
+                    <Moment format="YYYY-MM-DD HH:mm">
+                      {gregorianToDate(record?.send_fees_to_bp1c_attempt)}
+                    </Moment>
+                  }
                   arrowPointAtCenter
                   color={settings.primaryColor}
                 >
-                  <WarningOutlined style={{ color: settings.primaryColor, marginLeft: '5px' }} />
+                  <CheckOutlined style={{ color: settings.primaryColor }} />
                 </Tooltip>
-              ) : null}
-              {record?.paymentwriteoff_total && record?.paymentwriteoff_delete_flag === 'false' ? (
-                record.paymentwriteoff_total != record.summ_money ? (
-                  <span>
-                    ({numeral(record.paymentwriteoff_total).format('0,0.00').replace(/,/g, ' ')}{' '}
-                    {formatMessage({ id: 'reseller_portal.rub_short', defaultMessage: 'rub' })})
-                  </span>
-                ) : null
-              ) : null}
-            </Fragment>
-          ) : authority?.currentAuthority?.includes('send_registry_outside') ? (
-            <Fragment>
-              <Popconfirm
-                title={`${formatMessage({
-                  id: 'core.SendTo1C',
-                  defaultMessage: 'Send daily services to 1C',
-                })}?`}
-                okText={formatMessage({ id: 'core.Send_btn', defaultMessage: 'Send' })}
-                cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
-                onConfirm={() => {
-                  btn_1c_clicked(record?.id);
-                }}
-              >
-                <Tooltip
-                  placement="bottom"
-                  title={formatMessage({ id: 'core.send_btn', defaultMessage: 'send' })}
-                  arrowPointAtCenter
-                  color={
-                    record?.send_fees_to_bp1c_attempt
-                      ? settings.secondaryColor
-                      : settings.primaryColor
-                  }
+                {record?.paymentwriteoff_total &&
+                record?.paymentwriteoff_delete_flag === 'false' ? (
+                  record.paymentwriteoff_total != record.summ_money ? (
+                    <span>
+                      ({numeral(record.paymentwriteoff_total).format('0,0.00').replace(/,/g, ' ')}{' '}
+                      {formatMessage({ id: 'reseller_portal.rub_short', defaultMessage: 'rub' })})
+                    </span>
+                  ) : null
+                ) : null}
+              </Fragment>
+            ) : authority?.currentAuthority?.includes('send_registry_outside') ? (
+              <Fragment>
+                <Popconfirm
+                  title={`${formatMessage({
+                    id: 'core.SendTo1C',
+                    defaultMessage: 'Send daily services to 1C',
+                  })}?`}
+                  okText={formatMessage({ id: 'core.Send_btn', defaultMessage: 'Send' })}
+                  cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+                  onConfirm={() => {
+                    btn_1c_clicked(record?.id);
+                  }}
                 >
-                  <Button
-                    danger
-                    type="link"
-                    size="small"
-                    icon={
-                      <SendOutlined
-                        style={{
-                          color: record?.send_fees_to_bp1c_attempt
-                            ? settings.secondaryColor
-                            : settings.primaryColor,
-                        }}
-                      />
+                  <Tooltip
+                    placement="bottom"
+                    title={formatMessage({ id: 'core.send_btn', defaultMessage: 'send' })}
+                    arrowPointAtCenter
+                    color={
+                      record?.send_fees_to_bp1c_attempt
+                        ? settings.secondaryColor
+                        : settings.primaryColor
                     }
-                  />
-                </Tooltip>
-              </Popconfirm>
-              {record?.paymentwriteoff_total && record?.paymentwriteoff_delete_flag === 'false' ? (
-                record.paymentwriteoff_total != record.summ_money ? (
-                  <span>
-                    ({numeral(record.paymentwriteoff_total).format('0,0.00').replace(/,/g, ' ')}{' '}
-                    {formatMessage({ id: 'reseller_portal.rub_short', defaultMessage: 'rub' })})
-                  </span>
-                ) : null
-              ) : null}
-            </Fragment>
-          ) : null
-        ) : null,
+                  >
+                    <Button
+                      danger
+                      type="link"
+                      size="small"
+                      icon={
+                        <SendOutlined
+                          style={{
+                            color: record?.send_fees_to_bp1c_attempt
+                              ? settings.secondaryColor
+                              : settings.primaryColor,
+                          }}
+                        />
+                      }
+                    />
+                  </Tooltip>
+                </Popconfirm>
+                {record?.paymentwriteoff_total &&
+                record?.paymentwriteoff_delete_flag === 'false' ? (
+                  record.paymentwriteoff_total != record.summ_money ? (
+                    <span>
+                      ({numeral(record.paymentwriteoff_total).format('0,0.00').replace(/,/g, ' ')}{' '}
+                      {formatMessage({ id: 'reseller_portal.rub_short', defaultMessage: 'rub' })})
+                    </span>
+                  ) : null
+                ) : null}
+              </Fragment>
+            ) : null
+          ) : null}
+          {record?.paymentwriteoff_status_msg?.paymentwriteoff_status ? (
+            <Tooltip
+              placement="bottom"
+              title={record?.paymentwriteoff_status_msg?.paymentwriteoff_status?.error}
+              arrowPointAtCenter
+              color={settings.primaryColor}
+            >
+              <WarningOutlined style={{ color: settings.primaryColor, marginLeft: '5px' }} />
+            </Tooltip>
+          ) : null}
+        </Fragment>
+      ),
     },
     {
       title: formatMessage({ id: 'core.1c_approved', defaultMessage: '1C approved' }),
