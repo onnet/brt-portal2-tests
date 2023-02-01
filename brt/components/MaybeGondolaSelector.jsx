@@ -66,7 +66,7 @@ const MaybeGondolaSelector = (props) => {
           {selectedContainer?.manual_inv_plan_car_type_code == '60'
             ? 'gondola'
             : selectedContainer?.manual_inv_plan_car_type_code == '96'
-            ? 'container'
+            ? 'platform'
             : 'not set'}{' '}
           <DownOutlined />
         </a>
