@@ -18,7 +18,12 @@ import {
 } from 'antd';
 import { PlusCircleOutlined, DeleteOutlined } from '@ant-design/icons';
 import { gregorianToDate, dateToGregorian } from 'onnet-portal/core/utils/subroutine';
-import { ledgers_by_source, zbrtLedgersDebit, zbrtLedgers, zbrtDailyFeeManualService } from '@/pages/brt-portal/services/zbrt';
+import {
+  ledgers_by_source,
+  zbrtLedgersDebit,
+  zbrtLedgers,
+  zbrtDailyFeeManualService,
+} from '@/pages/brt-portal/services/zbrt';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from 'onnet-portal/core/style.less';
 import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
@@ -62,38 +67,37 @@ let OneTimeSvcDrawerAddFeeForm = (props) => {
         rate_jobj: selectedService,
       },
     })
-
-//    zbrtLedgersDebit({
-//      method: 'PUT',
-//      account_id: child_account.data?.id,
-//      data: {
-//        amount: selectedService.rate * values.quantity,
-//        description: selectedService.nomenclature_key,
-//        metadata: {
-//          rate_jobj: selectedService,
-//        },
-//        source: {
-//          service: 'manual_addons',
-//          id: selectedService.nomenclature_key,
-//        },
-//        usage: {
-//          type: 'manual_addon',
-//          quantity: values.quantity,
-//          unit: 'unit',
-//        },
-//        period: {
-//          start: dateToGregorian(values.feedate.toDate()),
-//        },
-//      },
-//    })
+      //    zbrtLedgersDebit({
+      //      method: 'PUT',
+      //      account_id: child_account.data?.id,
+      //      data: {
+      //        amount: selectedService.rate * values.quantity,
+      //        description: selectedService.nomenclature_key,
+      //        metadata: {
+      //          rate_jobj: selectedService,
+      //        },
+      //        source: {
+      //          service: 'manual_addons',
+      //          id: selectedService.nomenclature_key,
+      //        },
+      //        usage: {
+      //          type: 'manual_addon',
+      //          quantity: values.quantity,
+      //          unit: 'unit',
+      //        },
+      //        period: {
+      //          start: dateToGregorian(values.feedate.toDate()),
+      //        },
+      //      },
+      //    })
       .then((res) => {
-//      console.log('zberLedgersDebit res: ', res);
-      console.log('zbrtDailyFeeManualService res: ', res);
-      setLedgersState();
-      SetSalesState();
-      setDataSourceLoading(false);
-      form.resetFields();
-    });
+        //      console.log('zberLedgersDebit res: ', res);
+        console.log('zbrtDailyFeeManualService res: ', res);
+        setLedgersState();
+        SetSalesState();
+        setDataSourceLoading(false);
+        form.resetFields();
+      });
     form.resetFields();
     setSelectedService(false);
   };

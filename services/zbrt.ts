@@ -317,7 +317,9 @@ export function zbrtDailyFeeManualServicesOnly(params: FormDataTyp): Promise<any
 
 export function zbrtDailyFeeManualService(params: FormDataTyp): Promise<any> {
   return kzRequest(
-    `${accountsUrl(params)}/zbrts/daily_fee/${params.daily_fee_doc_id}/manual_services/${params.nomenclature_key}`,
+    `${accountsUrl(params)}/zbrts/daily_fee/${params.daily_fee_doc_id}/manual_services/${
+      params.nomenclature_key
+    }`,
     params,
   );
 }
