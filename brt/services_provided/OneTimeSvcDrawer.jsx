@@ -8,7 +8,7 @@ import numeral from 'numeral';
 import { DatePicker, Drawer, Card, Table, Button, InputNumber, Switch, Popconfirm } from 'antd';
 import { PlusCircleOutlined, DeleteOutlined } from '@ant-design/icons';
 import { gregorianToDate, dateToGregorian } from 'onnet-portal/core/utils/subroutine';
-import { ledgers_by_source, zbrtLedgersDebit, zbrtLedgers } from '@/pages/brt-portal/services/zbrt';
+import { ledgers_by_source, zbrtLedgersDebit, zbrtLedgers, zbrtDailyFeeManualService } from '@/pages/brt-portal/services/zbrt';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from 'onnet-portal/core/style.less';
 import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
@@ -186,11 +186,21 @@ let OneTimeSvcDrawer = (props) => {
           cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
           onConfirm={() => {
             setDataSourceLoading(true);
-            zbrtLedgers({
-              method: 'DELETE',
-              account_id: child_account.data?.id,
-              ledger_id: record.id,
-            }).then((res) => {
+
+    zbrtDailyFeeManualService({
+      method: 'DELETE',
+      account_id: child_account.data?.id,
+      daily_fee_doc_id: dailyFeeDocId,
+      nomenclature_key: record.metadata.rate_jobj.nomenclature_key,
+    })
+
+
+    //        zbrtLedgers({
+    //          method: 'DELETE',
+    //          account_id: child_account.data?.id,
+    //          ledger_id: record.id,
+    //        })
+              .then((res) => {
               console.log('zbrtLedgers DELETE res: ', res);
               setLedgersState();
               SetSalesState();
@@ -214,7 +224,13 @@ let OneTimeSvcDrawer = (props) => {
         title: formatMessage({ id: 'core.Manager', defaultMessage: 'Manager' }),
         dataIndex: 'expfull_name',
         key: 'expfull_name',
-        render: (text, rec) => rec?.audit?.agent?.full_name,
+        render: (text, rec) =>
+            { var firstName = rec?.metadata?.request_log?.first_name ? rec?.metadata?.request_log?.first_name + ' ' : '';
+              var lastName = rec?.metadata?.request_log?.last_name ? rec?.metadata?.request_log?.last_name : '';
+              console.log("firstName: ", firstName);
+              console.log("lastName: ", lastName);
+              return firstName + lastName;
+            },
         align: 'center',
       },
       {
@@ -223,14 +239,14 @@ let OneTimeSvcDrawer = (props) => {
         key: 'expdate',
         align: 'center',
         render: (text, rec) => (
-          <Moment format="YYYY-MM-DD H:m">{gregorianToDate(rec?.period?.start)}</Moment>
+          <Moment format="YYYY-MM-DD HH:mm">{gregorianToDate(rec?.period?.start)}</Moment>
         ),
       },
       {
         title: formatMessage({ id: 'core.IpAddress', defaultMessage: 'IP address' }),
         dataIndex: 'expipaddress',
         key: 'expipaddress',
-        render: (text, rec) => rec?.audit?.request?.client_ip,
+        render: (text, rec) => rec?.metadata?.request_log?.client_ip,
         align: 'center',
       },
     ];
