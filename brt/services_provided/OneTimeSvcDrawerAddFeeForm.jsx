@@ -55,11 +55,12 @@ let OneTimeSvcDrawerAddFeeForm = (props) => {
 
   const handleSubmit = (values) => {
     console.log('Submit values: ', values);
+    console.log('Submit blank df doc id: ', `${values.feedate.format("YYYYMMDD")}-dailyfee-00000000000000000000000000000000`);
     setDataSourceLoading(true);
     zbrtDailyFeeManualService({
       method: 'POST',
       account_id: child_account.data?.id,
-      daily_fee_doc_id: dailyFeeDocId,
+      daily_fee_doc_id: dailyFeeDocId ? dailyFeeDocId : `${values.feedate.format("YYYYMMDD")}-dailyfee-00000000000000000000000000000000`,
       nomenclature_key: selectedService.nomenclature_key,
       data: {
         nomenclature_key: selectedService.nomenclature_key,
