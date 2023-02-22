@@ -191,24 +191,34 @@ let OneTimeSvcDrawer = (props) => {
           cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
           onConfirm={() => {
             setDataSourceLoading(true);
-
+         if (record?.id?.includes("dailyfee")) {
             zbrtDailyFeeManualService({
               method: 'DELETE',
               account_id: child_account.data?.id,
               daily_fee_doc_id: dailyFeeDocId,
               nomenclature_key: record.metadata.rate_jobj.nomenclature_key,
             })
-              //        zbrtLedgers({
-              //          method: 'DELETE',
-              //          account_id: child_account.data?.id,
-              //          ledger_id: record.id,
-              //        })
               .then((res) => {
                 console.log('zbrtLedgers DELETE res: ', res);
                 setLedgersState();
                 SetSalesState();
                 setDataSourceLoading(false);
               });
+            } else {
+
+                      zbrtLedgers({
+                       method: 'DELETE',
+                        account_id: child_account.data?.id,
+                        ledger_id: record.id,
+                      })
+              .then((res) => {
+                console.log('zbrtLedgers DELETE res: ', res);
+                setLedgersState();
+                SetSalesState();
+                setDataSourceLoading(false);
+              });
+
+}
           }}
         >
           <Button type="link">
