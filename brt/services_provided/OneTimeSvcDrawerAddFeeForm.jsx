@@ -145,7 +145,7 @@ let OneTimeSvcDrawerAddFeeForm = (props) => {
       <Form.Item shouldUpdate>
         {() => (
           <Button type="primary" htmlType="submit">
-            {formatMessage({ id: 'core.AddFee2', defaultMessage: 'Add fee2' })}
+            {formatMessage({ id: 'core.AddFee', defaultMessage: 'Add fee' })}
           </Button>
         )}
       </Form.Item>

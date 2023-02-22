@@ -224,7 +224,7 @@ const RatesDrawerEditDailyServices = (props) => {
                   <Form.Item shouldUpdate>
                     {() => (
                       <Button type="primary" htmlType="submit">
-                        {formatMessage({ id: 'core.AddFee3', defaultMessage: 'Add fee3' })}
+                        {formatMessage({ id: 'core.AddFee', defaultMessage: 'Add fee' })}
                       </Button>
                     )}
                   </Form.Item>
