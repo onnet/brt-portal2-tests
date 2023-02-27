@@ -477,14 +477,24 @@ const ContainerDrawer = (props) => {
       dataIndex: 'name',
       key: 'name',
       width: '50%',
-      render: (text, record) => record.name,
+      render: (text, record) => record.rate_jobj?.name,
+    },
+    {
+      title: formatMessage({ id: 'core.Rate', defaultMessage: 'Rate' }),
+      dataIndex: 'service_ts',
+      key: 'service_ts',
+      align: 'center',
+      render: (text, record) =>
+        record?.service_ts ? (
+          <Moment format="DD.MM.YYYY">{gregorianToDate(record?.service_ts)}</Moment>
+        ) : null,
     },
     {
       title: formatMessage({ id: 'core.Rate', defaultMessage: 'Rate' }),
       dataIndex: 'rate',
       key: 'rate',
       align: 'center',
-      render: (text, record) => record.rate,
+      render: (text, record) => record?.rate_jobj?.rate,
     },
     {
       title: formatMessage({ id: 'core.Quantity', defaultMessage: 'Quantity' }),
@@ -498,7 +508,7 @@ const ContainerDrawer = (props) => {
       dataIndex: 'amount',
       key: 'amount',
       align: 'center',
-      render: (text, record) => Math.abs(record.rate * record.quantity),
+      render: (text, record) => Math.abs(record.rate_jobj?.rate * record.quantity),
     },
     {
       title: formatMessage({ id: 'core.Delete', defaultMessage: 'Delete' }),
@@ -515,7 +525,10 @@ const ContainerDrawer = (props) => {
           cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
           onConfirm={() => {
             console.log('Confirmed delete record: ', record);
-            console.log('Confirmed delete record.nomenclature_key', record.nomenclature_key);
+            console.log(
+              'Confirmed delete record.rate_jobj.nomenclature_key',
+              record.rate_jobj?.nomenclature_key,
+            );
             btn_delete_manual_service_line_clicked(record);
           }}
         >
@@ -534,7 +547,7 @@ const ContainerDrawer = (props) => {
     console.log('btn_delete_manual_service_line_clicked value: ', value);
     console.log(
       'btn_delete_manual_service_line_clicked value.nomenclature_key: ',
-      value.nomenclature_key,
+      value.rate_jobj?.nomenclature_key,
     );
     console.log(
       'btn_delete_manual_service_line_clicked selectedContainerId: ',
@@ -546,7 +559,7 @@ const ContainerDrawer = (props) => {
       method: 'DELETE',
       account_id: child_account.data?.id ? child_account.data?.id : maybe_account_id,
       cnt_id: selectedContainerId,
-      service_id: value.nomenclature_key,
+      service_id: value.rate_jobj?.nomenclature_key,
     })
       .then((res) => {
         console.log('zbrtsDailyFeeDoc res: ', res);
@@ -601,9 +614,12 @@ const ContainerDrawer = (props) => {
       dataIndex: 'date',
       key: 'date',
       align: 'center',
-      render: (text, record) => (
-        <Moment format="DD.MM.YYYY">{gregorianToDate(record.period?.start)}</Moment>
-      ),
+      render: (text, record) =>
+        record?.metadata?.service_ts ? (
+          <Moment format="DD.MM.YYYY">{gregorianToDate(record.metadata?.service_ts)}</Moment>
+        ) : (
+          <Moment format="DD.MM.YYYY">{gregorianToDate(record.period?.start)}</Moment>
+        ),
     },
     {
       title: formatMessage({ id: 'core.Rate', defaultMessage: 'Rate' }),

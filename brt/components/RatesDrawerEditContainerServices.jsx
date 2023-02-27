@@ -1,12 +1,28 @@
 import React, { useState, useEffect, Fragment } from 'react';
 import { useMediaQuery } from 'react-responsive';
 import numeral from 'numeral';
+import moment from 'moment';
 import { useIntl, connect } from 'umi';
-import { Drawer, Collapse, Card, Table, Input, InputNumber, Form, Button, message } from 'antd';
+import {
+  Drawer,
+  Collapse,
+  Card,
+  Table,
+  Input,
+  InputNumber,
+  Form,
+  Button,
+  message,
+  DatePicker,
+} from 'antd';
 import { zbrts, zbrtContainerManualServices } from '@/pages/brt-portal/services/zbrt';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from 'onnet-portal/core/style.less';
-import { branchEndObjects, dateToGregorian } from '@/pages/onnet-portal/core/utils/subroutine';
+import {
+  branchEndObjects,
+  dateToGregorian,
+  gregorianToDate,
+} from '@/pages/onnet-portal/core/utils/subroutine';
 import ServicesPackCollapse from '../services_provided/ServicesPackCollapse';
 import StorageServicesCollapse from '../services_provided/StorageServicesCollapse';
 import RatesDrawerAccordion from '../services_provided/RatesDrawerAccordion';
@@ -89,6 +105,7 @@ const RatesDrawerEditContainerServices = (props) => {
       data: {
         nomenclature_key: selectedService.nomenclature_key,
         quantity: values.quantity,
+        service_ts: values.feedate ? dateToGregorian(values.feedate.toDate()) : null,
       },
     })
       .then((res) => {
@@ -191,6 +208,35 @@ const RatesDrawerEditContainerServices = (props) => {
                   >
                     <InputNumber min={1} max={10000} />
                   </Form.Item>
+
+                  <Form.Item
+                    name="feedate"
+                    label={
+                      <span>
+                        {formatMessage({ id: 'core.FeeDate', defaultMessage: 'Fee date' })}
+                      </span>
+                    }
+                  >
+                    <DatePicker
+                      format="DD.MM.YYYY"
+                      style={{ marginLeft: '1em', display: 'inline-flex' }}
+                      //    disabled={dailyFeeDocId ? true : false}
+                      disabledDate={(current) => {
+                        console.log('current: ', current);
+                        console.log('selectedContainer: ', selectedContainer);
+                        return (
+                          current &&
+                          (moment(
+                            gregorianToDate(selectedContainer.discharge_event_timestamp),
+                          ).subtract(1, 'days') >= current ||
+                            moment(
+                              gregorianToDate(selectedContainer.discharge_event_timestamp),
+                            ).add(30, 'days') <= current)
+                        );
+                      }}
+                    />
+                  </Form.Item>
+
                   <Form.Item shouldUpdate>
                     {() => (
                       <Button type="primary" htmlType="submit">
