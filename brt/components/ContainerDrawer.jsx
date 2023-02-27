@@ -480,7 +480,7 @@ const ContainerDrawer = (props) => {
       render: (text, record) => record.rate_jobj?.name,
     },
     {
-      title: formatMessage({ id: 'core.Rate', defaultMessage: 'Rate' }),
+      title: formatMessage({ id: 'core.Date', defaultMessage: 'Date' }),
       dataIndex: 'service_ts',
       key: 'service_ts',
       align: 'center',
