@@ -166,6 +166,7 @@ const NatalyDreams = (props) => {
       },
     })
       .then(() => {
+        setSelectedRowKeys([]);
         SetSalesState();
       })
       .catch(() => console.log('Oops zbrtDailyFeeBatchToDv errors!'));
@@ -181,6 +182,7 @@ const NatalyDreams = (props) => {
       },
     })
       .then(() => {
+        setSelectedRowKeys([]);
         SetSalesState();
       })
       .catch(() => console.log('Oops zbrtDailyFeeBatchTo1C errors!'));
@@ -562,24 +564,45 @@ const NatalyDreams = (props) => {
                   ) : null
                 ) : (
                   <>
-                    <Button
-                      style={{ marginLeft: '1em' }}
-                      onClick={() => {
+                    <Popconfirm
+                      title={`${formatMessage({
+                        id: 'core.SendToDv',
+                        defaultMessage: 'Send reports to Docsvision',
+                      })}?`}
+                      okText={formatMessage({ id: 'core.Send_btn', defaultMessage: 'Send' })}
+                      cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+                      onConfirm={() => {
                         console.log('Clicked Send selection to DV button: ', selectedRowKeys);
                         btn_batch_dv_clicked();
                       }}
                     >
-                      Send selection to DV
-                    </Button>
-                    <Button
-                      style={{ marginLeft: '1em' }}
-                      onClick={() => {
+                      <Button style={{ marginLeft: '1em' }}>
+                        {`${formatMessage({
+                          id: 'core.SendToDv',
+                          defaultMessage: 'Send selection to Docsvision',
+                        })}`}
+                      </Button>
+                    </Popconfirm>
+
+                    <Popconfirm
+                      title={`${formatMessage({
+                        id: 'core.SendTo1C',
+                        defaultMessage: 'Send daily services to 1C',
+                      })}?`}
+                      okText={formatMessage({ id: 'core.Send_btn', defaultMessage: 'Send' })}
+                      cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+                      onConfirm={() => {
                         console.log('Clicked Send selection to 1C button: ', selectedRowKeys);
                         btn_batch_1c_clicked();
                       }}
                     >
-                      Send selection to 1C
-                    </Button>
+                      <Button style={{ marginLeft: '1em' }}>
+                        {`${formatMessage({
+                          id: 'core.SendTo1C',
+                          defaultMessage: 'Send selection to 1C',
+                        })}`}
+                      </Button>
+                    </Popconfirm>
                   </>
                 )}
 
