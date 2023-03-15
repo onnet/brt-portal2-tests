@@ -5,6 +5,8 @@ import {
   zbrtDailyFeesState,
   zbrtDailyFeeToDv,
   zbrtDailyFeeTo1C,
+  zbrtDailyFeeBatchToDv,
+  zbrtDailyFeeBatchTo1C,
 } from '@/pages/brt-portal/services/zbrt';
 import { masonryBreakpointCols } from 'onnet-portal/core/utils/props';
 import Moment from 'react-moment';
@@ -48,6 +50,7 @@ const NatalyDreams = (props) => {
   const [selectedAccountId, setSelectedAccountId] = useState(false);
   const [createdFrom, setCreatedFrom] = useState(moment().subtract(7, 'days').startOf('quarter'));
   const [createdTo, setCreatedTo] = useState(moment().subtract(7, 'days').endOf('quarter'));
+  const [selectedRowKeys, setSelectedRowKeys] = useState([]);
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
 
@@ -151,6 +154,36 @@ const NatalyDreams = (props) => {
         SetSalesState();
       })
       .catch(() => console.log('Oops zbrtDailyFeeTo1C errors!'));
+  };
+
+  const btn_batch_dv_clicked = () => {
+    console.log('btn_batch_dv_clicked docs_list to send : ', selectedRowKeys);
+    zbrtDailyFeeBatchToDv({
+      account_id: kz_account.data?.id,
+      method: 'PUT',
+      data: {
+        daily_fee_doc_ids_list: selectedRowKeys,
+      },
+    })
+      .then(() => {
+        SetSalesState();
+      })
+      .catch(() => console.log('Oops zbrtDailyFeeBatchToDv errors!'));
+  };
+
+  const btn_batch_1c_clicked = () => {
+    console.log('btn_batch_1c_clicked docs_list to send : ', selectedRowKeys);
+    zbrtDailyFeeBatchTo1C({
+      account_id: kz_account.data?.id,
+      method: 'PUT',
+      data: {
+        daily_fee_doc_ids_list: selectedRowKeys,
+      },
+    })
+      .then(() => {
+        SetSalesState();
+      })
+      .catch(() => console.log('Oops zbrtDailyFeeBatchTo1C errors!'));
   };
 
   const stakeholder_filters = [
@@ -484,6 +517,16 @@ const NatalyDreams = (props) => {
     },
   ];
 
+  const onSelectChange = (newSelectedRowKeys) => {
+    console.log('selectedRowKeys changed: ', newSelectedRowKeys);
+    setSelectedRowKeys(newSelectedRowKeys);
+  };
+  const rowSelection = {
+    selectedRowKeys,
+    onChange: onSelectChange,
+  };
+  const hasSelected = selectedRowKeys.length > 0;
+
   return (
     <PageHeaderWrapper
       breadcrumb={false}
@@ -495,27 +538,50 @@ const NatalyDreams = (props) => {
           <Card.Meta
             title={
               <Fragment>
-                {!isSmallDevice ? (
+                {!hasSelected ? (
+                  !isSmallDevice ? (
+                    <>
+                      <RangePicker
+                        format="DD.MM.YYYY"
+                        style={{ marginLeft: '1em', display: 'inline-flex' }}
+                        onChange={onRangeChange}
+                        defaultValue={[createdFrom, createdTo]}
+                      />
+                      <DatePicker
+                        style={{ marginLeft: '1em' }}
+                        onChange={onQuarterChange}
+                        picker="quarter"
+                        //      defaultValue={createdFrom}
+                      />
+                      <DatePicker
+                        style={{ marginLeft: '1em' }}
+                        onChange={onMonthChange}
+                        picker="month"
+                      />
+                    </>
+                  ) : null
+                ) : (
                   <>
-                    <RangePicker
-                      format="DD.MM.YYYY"
-                      style={{ marginLeft: '1em', display: 'inline-flex' }}
-                      onChange={onRangeChange}
-                      defaultValue={[createdFrom, createdTo]}
-                    />
-                    <DatePicker
+                    <Button
                       style={{ marginLeft: '1em' }}
-                      onChange={onQuarterChange}
-                      picker="quarter"
-                      //      defaultValue={createdFrom}
-                    />
-                    <DatePicker
+                      onClick={() => {
+                        console.log('Clicked Send selection to DV button: ', selectedRowKeys);
+                        btn_batch_dv_clicked();
+                      }}
+                    >
+                      Send selection to DV
+                    </Button>
+                    <Button
                       style={{ marginLeft: '1em' }}
-                      onChange={onMonthChange}
-                      picker="month"
-                    />
+                      onClick={() => {
+                        console.log('Clicked Send selection to 1C button: ', selectedRowKeys);
+                        btn_batch_1c_clicked();
+                      }}
+                    >
+                      Send selection to 1C
+                    </Button>
                   </>
-                ) : null}
+                )}
 
                 <HeaderSearch
                   className={`${gh_styles.action} ${gh_styles.search}`}
@@ -543,6 +609,7 @@ const NatalyDreams = (props) => {
             }
             description={
               <Table
+                rowSelection={rowSelection}
                 dataSource={dataSource}
                 rowKey="id"
                 showSorterTooltip={false}

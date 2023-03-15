@@ -264,17 +264,17 @@ export function zbrtLedgersByCnt(params: FormDataTyp): Promise<any> {
 
 export function zbrtsDailyFee(params: FormDataTyp): Promise<any> {
   return kzRequest(
-    `${accountsUrl(params)}/zbrts/daily_fee${timeRange(params)}&paginate=false`,
+    `${accountsUrl(params)}/zbrt_daily_fee${timeRange(params)}&paginate=false`,
     params,
   );
 }
 
 export function zbrtsDailyFeeDoc(params) {
   if (params.method === 'PUT' || params.method === 'POST' || params.method === 'DELETE') {
-    const url = `${accountsUrl(params)}/zbrts/daily_fee/${params.doc_id}`;
+    const url = `${accountsUrl(params)}/zbrt_daily_fee/${params.doc_id}`;
     return kzRequest(url, params);
   }
-  const url = `${accountsUrl(params)}/zbrts/daily_fee/${params.doc_id}?accept=pdf&filename=${
+  const url = `${accountsUrl(params)}/zbrt_daily_fee/${params.doc_id}?accept=pdf&filename=${
     params.filename
   }`;
   return request(url, {
@@ -285,7 +285,7 @@ export function zbrtsDailyFeeDoc(params) {
 }
 
 export function zbrtsDailyFeeCsv(params) {
-  const url = `${accountsUrl(params)}/zbrts/daily_fee/${params.doc_id}?accept=csv&registry_type=${
+  const url = `${accountsUrl(params)}/zbrt_daily_fee/${params.doc_id}?accept=csv&registry_type=${
     params.registry_type
   }&filename=${params.filename}&page_size=100000`;
   return request(url, {
@@ -296,28 +296,36 @@ export function zbrtsDailyFeeCsv(params) {
 
 export function zbrtDailyFeeToDv(params: FormDataTyp): Promise<any> {
   return kzRequest(
-    `${accountsUrl(params)}/zbrts/daily_fee/${params.daily_fee_doc_id}/send_to_dv`,
+    `${accountsUrl(params)}/zbrt_daily_fee/${params.daily_fee_doc_id}/send_to_dv`,
     params,
   );
+}
+
+export function zbrtDailyFeeBatchToDv(params: FormDataTyp): Promise<any> {
+  return kzRequest(`${accountsUrl(params)}/zbrt_daily_fee/send_to_dv`, params);
 }
 
 export function zbrtDailyFeeTo1C(params: FormDataTyp): Promise<any> {
   return kzRequest(
-    `${accountsUrl(params)}/zbrts/daily_fee/${params.daily_fee_doc_id}/send_to_bp1c`,
+    `${accountsUrl(params)}/zbrt_daily_fee/${params.daily_fee_doc_id}/send_to_bp1c`,
     params,
   );
 }
 
+export function zbrtDailyFeeBatchTo1C(params: FormDataTyp): Promise<any> {
+  return kzRequest(`${accountsUrl(params)}/zbrt_daily_fee/send_to_bp1c`, params);
+}
+
 export function zbrtDailyFeeManualServicesOnly(params: FormDataTyp): Promise<any> {
   return kzRequest(
-    `${accountsUrl(params)}/zbrts/daily_fee/${params.daily_fee_doc_id}/manual_services_only`,
+    `${accountsUrl(params)}/zbrt_daily_fee/${params.daily_fee_doc_id}/manual_services_only`,
     params,
   );
 }
 
 export function zbrtDailyFeeManualService(params: FormDataTyp): Promise<any> {
   return kzRequest(
-    `${accountsUrl(params)}/zbrts/daily_fee/${params.daily_fee_doc_id}/manual_services/${
+    `${accountsUrl(params)}/zbrt_daily_fee/${params.daily_fee_doc_id}/manual_services/${
       params.nomenclature_key
     }`,
     params,
@@ -326,7 +334,7 @@ export function zbrtDailyFeeManualService(params: FormDataTyp): Promise<any> {
 
 export function zbrtDailyFeeHideFromCustomers(params: FormDataTyp): Promise<any> {
   return kzRequest(
-    `${accountsUrl(params)}/zbrts/daily_fee/${params.daily_fee_doc_id}/hide_from_customers`,
+    `${accountsUrl(params)}/zbrt_daily_fee/${params.daily_fee_doc_id}/hide_from_customers`,
     params,
   );
 }
