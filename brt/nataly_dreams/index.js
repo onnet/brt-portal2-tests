@@ -251,7 +251,7 @@ const NatalyDreams = (props) => {
       filters: stakeholder_filters,
       //    filterMode: 'tree',
       filterSearch: true,
-      onFilter: (value, record) => !record.stakeholder_name.includes(value),
+      onFilter: (value, record) => record.stakeholder_name.includes(value),
     },
     {
       title: formatMessage({ id: 'core.Contract', defaultMessage: 'Contract' }),
