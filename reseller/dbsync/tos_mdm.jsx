@@ -1,10 +1,13 @@
 import React, { useState, useEffect, Fragment } from 'react';
-import { connect } from 'umi';
+import { connect, useIntl } from 'umi';
+import { PageHeaderWrapper } from '@ant-design/pro-layout';
 import { zbrt_system_monitor } from '@/pages/brt-portal/services/zbrt';
 import TOS_Stakeholders from './TOS_Stakeholders';
 
 const DSSyncTOS = (props) => {
   const [syncInfo, setSyncInfo] = useState(false);
+
+  const { formatMessage } = useIntl();
 
   const { kz_account } = props;
 
@@ -29,9 +32,18 @@ const DSSyncTOS = (props) => {
   }
 
   return syncInfo ? (
+    <PageHeaderWrapper
+      breadcrumb={false}
+      title={formatMessage({
+        id: 'menu.dbsync.tos_mdm',
+        defaultMessage: 'TOS - MDM',
+      })}
+      key="pagewrapperaappp"
+    >
     <Fragment>
       <TOS_Stakeholders syncInfo={syncInfo} />
     </Fragment>
+    </PageHeaderWrapper>
   ) : null;
 };
 

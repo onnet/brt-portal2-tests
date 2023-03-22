@@ -367,6 +367,7 @@ export default {
   'menu.dbsync.containers': 'Containers',
   'menu.dbsync.late_rebuilds': 'Late rebuilds',
   'menu.dbsync.nataly_dreams': 'Cheat sheet',
+  'menu.dbsync.new_stakeholder_applications': 'Applications',
   'menu.isugdp': 'IS UGDP',
   'menu.isugdp.isugdptest': 'Test',
   'menu.isugdp.catalogs': 'Catalogs',

@@ -402,3 +402,12 @@ export function zbrtDailyFeesState(params: FormDataTyp): Promise<any> {
     params,
   );
 }
+
+export function zbrtNewStakeholderApplications(params: FormDataTyp): Promise<any> {
+  return kzRequest(
+    `${accountsUrl(params)}/zbrt_aux_modb/new_stakeholder_applications${timeRange(
+      params,
+    )}&paginate=false`,
+    params,
+  );
+}

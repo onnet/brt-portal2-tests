@@ -1,5 +1,6 @@
 import React, { useState, useEffect, Fragment } from 'react';
-import { connect } from 'umi';
+import { connect, useIntl } from 'umi';
+import { PageHeaderWrapper } from '@ant-design/pro-layout';
 import { Card } from 'antd';
 //import ContainerDrawer from '@/pages/brt-portal/brt/components/ContainerDrawer';
 import ContainerDrawer from './LostContainerDrawer';
@@ -9,6 +10,8 @@ const DSSyncPortal = (props) => {
   const [syncInfo, setSyncInfo] = useState(false);
   const [selectedContainerId, setSelectedContainerId] = useState(false);
   const [isCntDrawerVisible, setIsCntDrawerVisible] = useState(false);
+
+  const { formatMessage } = useIntl();
 
   const { kz_account } = props;
 
@@ -43,6 +46,14 @@ const DSSyncPortal = (props) => {
   };
 
   return syncInfo ? (
+    <PageHeaderWrapper
+      breadcrumb={false}
+      title={formatMessage({
+        id: 'menu.dbsync.containers',
+        defaultMessage: 'Containers',
+      })}
+      key="pagewrapperaappp"
+    >
     <Fragment>
       <Card title={`Uniq in TOS (${syncInfo?.uniq_in_tos_amount}):`}>
         {syncInfo?.uniq_in_tos.map((cnt) => (
@@ -72,6 +83,7 @@ const DSSyncPortal = (props) => {
         isCntDrawerVisible={isCntDrawerVisible}
       />
     </Fragment>
+    </PageHeaderWrapper>
   ) : null;
 };
 

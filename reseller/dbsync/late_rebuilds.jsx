@@ -3,6 +3,7 @@ import Moment from 'react-moment';
 import * as _ from 'lodash';
 import numeral from 'numeral';
 import { useIntl, connect, getDvaApp, history } from 'umi';
+import { PageHeaderWrapper } from '@ant-design/pro-layout';
 import { InfoCircleOutlined, EditOutlined, CheckOutlined } from '@ant-design/icons';
 import { Card, Button, Table, Switch, Tooltip, Tag } from 'antd';
 import { useMediaQuery } from 'react-responsive';
@@ -32,14 +33,13 @@ const DFRebuilds = (props) => {
 
   useEffect(() => {
     if (kz_account.data?.is_reseller) {
-      setDataSourceLoading(true);
       getFreshRebuilds();
-      setDataSourceLoading(false);
     }
   }, [kz_account, authority]);
 
   function getFreshRebuilds() {
     setRebuilds(false);
+      setDataSourceLoading(true);
     zbrtLateDailyFeeRebilds({
       account_id: kz_account.data.id,
       method: 'GET',
@@ -49,6 +49,7 @@ const DFRebuilds = (props) => {
         setRebuilds(resp.data);
         setDataSales(resp.data);
         setDataSource(resp.data);
+      setDataSourceLoading(false);
       })
       .catch(() => console.log('Oops errors!'));
   }
@@ -221,60 +222,66 @@ const DFRebuilds = (props) => {
   };
 
   return (
-    <Fragment>
-      <Card hoverable className={styles.card} {...cardProps}>
-        <Card.Meta
-          title={
-            <Fragment>
-              <HeaderSearch
-                className={`${gh_styles.action} ${gh_styles.search}`}
-                style={{ marginLeft: '1em', display: 'inline-flex' }}
-                onSearch={(value) => {
-                  console.log('input', value);
-                }}
-                onChange={onSearchChange}
-              />
-              <p style={{ float: 'right', display: 'inline-flex' }}>
-                {!isSmallDevice
-                  ? `${formatMessage({
-                      id: 'core.pagination',
-                      defaultMessage: 'pagination',
-                    })}: `
-                  : null}
-                <Switch
-                  style={{ marginLeft: '1em', marginTop: '0.4em' }}
-                  checked={!!isPaginated}
-                  onChange={handlePagination}
-                  size="small"
+    <PageHeaderWrapper
+      breadcrumb={false}
+      title={formatMessage({ id: 'menu.dbsync.late_rebuilds', defaultMessage: 'Late rebuilds' })}
+      key="pagewrapperaappp"
+    >
+      <Fragment>
+        <Card hoverable className={styles.card} {...cardProps}>
+          <Card.Meta
+            title={
+              <Fragment>
+                <HeaderSearch
+                  className={`${gh_styles.action} ${gh_styles.search}`}
+                  style={{ marginLeft: '1em', display: 'inline-flex' }}
+                  onSearch={(value) => {
+                    console.log('input', value);
+                  }}
+                  onChange={onSearchChange}
                 />
-              </p>
-            </Fragment>
-          }
-          description={
-            <Table
-              dataSource={dataSource}
-              rowKey="id"
-              columns={columns}
-              bordered
-              pagination={isPaginated}
-              loading={dataSourceLoading}
-              size="small"
-              style={{ backgroundColor: 'white' }}
-              rowClassName={(record) =>
-                record.roles && !record.roles?.includes('consumer_services_provided')
-                  ? table_styles.no_csprole
-                  : null
-              }
-            />
-          }
+                <p style={{ float: 'right', display: 'inline-flex' }}>
+                  {!isSmallDevice
+                    ? `${formatMessage({
+                        id: 'core.pagination',
+                        defaultMessage: 'pagination',
+                      })}: `
+                    : null}
+                  <Switch
+                    style={{ marginLeft: '1em', marginTop: '0.4em' }}
+                    checked={!!isPaginated}
+                    onChange={handlePagination}
+                    size="small"
+                  />
+                </p>
+              </Fragment>
+            }
+            description={
+              <Table
+                dataSource={dataSource}
+                rowKey="id"
+                columns={columns}
+                bordered
+                pagination={isPaginated}
+                loading={dataSourceLoading}
+                size="small"
+                style={{ backgroundColor: 'white' }}
+                rowClassName={(record) =>
+                  record.roles && !record.roles?.includes('consumer_services_provided')
+                    ? table_styles.no_csprole
+                    : null
+                }
+              />
+            }
+          />
+        </Card>
+        <DetailsDrawer
+          isDetailsDrawerVisible={isDetailsDrawerVisible}
+          onDetailsDrawerClose={onDetailsDrawerClose}
+          details={selectedRecord}
         />
-      </Card>
-      <DetailsDrawer
-        isDetailsDrawerVisible={isDetailsDrawerVisible}
-        onDetailsDrawerClose={onDetailsDrawerClose}
-        details={selectedRecord}
-      />
-    </Fragment>
+      </Fragment>
+    </PageHeaderWrapper>
   );
 };
 

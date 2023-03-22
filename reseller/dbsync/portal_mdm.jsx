@@ -1,10 +1,13 @@
 import React, { useState, useEffect, Fragment } from 'react';
-import { connect } from 'umi';
+import { connect, useIntl } from 'umi';
+import { PageHeaderWrapper } from '@ant-design/pro-layout';
 import { zbrt_system_monitor } from '@/pages/brt-portal/services/zbrt';
 import PortalStakeholders from './PortalStakeholders';
 
 const DSSyncPortal = (props) => {
   const [syncInfo, setSyncInfo] = useState(false);
+
+  const { formatMessage } = useIntl();
 
   const { kz_account } = props;
 
@@ -29,9 +32,18 @@ const DSSyncPortal = (props) => {
   }
 
   return syncInfo ? (
+    <PageHeaderWrapper
+      breadcrumb={false}
+      title={formatMessage({
+        id: 'menu.dbsync.portal_mdm',
+        defaultMessage: 'Portal - MDM',
+      })}
+      key="pagewrapperaappp"
+    >
     <Fragment>
       <PortalStakeholders syncInfo={syncInfo} />
     </Fragment>
+    </PageHeaderWrapper>
   ) : null;
 };
 

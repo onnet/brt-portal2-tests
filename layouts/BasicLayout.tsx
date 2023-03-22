@@ -29,6 +29,8 @@ const BasicLayout: React.FC = (props) => {
   const { formatMessage } = useIntl();
   const [isEditUserDrawerVisible, setIsEditUserDrawerVisible] = useState(false);
 
+  console.log('Layout props: ', props);
+
   useEffect(() => {
     if (kz_login.data) {
       if (dispatch) {
@@ -204,18 +206,22 @@ const BasicLayout: React.FC = (props) => {
 
   const extraResellerContent = kz_account?.data?.is_reseller ? (
     <div className={styles.extraContent}>
-      <div className={styles.statItem_reseller} style={transform_style}>
-        <BRTChildFlush key="extraFlush" />
-      </div>
-      <div
-        className={styles.statItem_reseller}
-        style={{ transform: `translateY(-50%)`, marginRight: '1.5em' }}
-      >
-        <BRTMaskDropDown key="extraMask" />
-      </div>
-      <div className={styles.statItem_reseller} style={{ transform: `translateY(-45%)` }}>
-        <BRTChildSearch key="extraSearch" />
-      </div>
+      {props.location?.pathname.includes('int/brt') ? (
+        <>
+          <div className={styles.statItem_reseller} style={transform_style}>
+            <BRTChildFlush key="extraFlush" />
+          </div>
+          <div
+            className={styles.statItem_reseller}
+            style={{ transform: `translateY(-50%)`, marginRight: '1.5em' }}
+          >
+            <BRTMaskDropDown key="extraMask" />
+          </div>
+          <div className={styles.statItem_reseller} style={{ transform: `translateY(-45%)` }}>
+            <BRTChildSearch key="extraSearch" />
+          </div>
+        </>
+      ) : null}
       <div className={styles.statItem}>
         <p>
           {kz_user.data?.first_name ? `${kz_user.data.first_name} ` : ' '}

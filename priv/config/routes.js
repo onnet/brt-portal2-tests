@@ -161,6 +161,11 @@ export default [
             name: 'nataly_dreams',
             component: './brt-portal/brt/nataly_dreams',
           },
+          {
+            path: '/int/dbsync/new_stakeholder_applications',
+            name: 'new_stakeholder_applications',
+            component: './brt-portal/reseller/dbsync/new_stakeholder_applications',
+          },
         ],
       },
 
