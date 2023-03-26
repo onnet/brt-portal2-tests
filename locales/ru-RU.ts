@@ -25,6 +25,7 @@ export default {
   'brt.Full_name': 'Полное название организации',
   'brt.INN': 'ИНН',
   'brt.KPP': 'КПП',
+  'brt.application_date': 'Дата заявки',
   'brt.Containers_at_terminal': 'Контейнеры на терминале',
   'brt.Sent_containers': 'Отправленные контейнеры',
   'brt.Arrived_containers': 'Завезенные контейнеры',

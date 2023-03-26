@@ -95,7 +95,7 @@ const NewStakeholdersApplications = (props) => {
   //  const cols_base = [
   const columns = [
     {
-      title: formatMessage({ id: 'core.application_date', defaultMessage: 'Application date' }),
+      title: formatMessage({ id: 'brt.application_date', defaultMessage: 'Application date' }),
       dataIndex: 'created',
       key: 'created',
       align: 'center',
@@ -120,7 +120,7 @@ const NewStakeholdersApplications = (props) => {
       responsive: ['lg'],
     },
     {
-      title: formatMessage({ id: 'core.INN', defaultMessage: 'INN' }),
+      title: formatMessage({ id: 'brt.INN', defaultMessage: 'INN' }),
       dataIndex: 'inn',
       key: 'inn',
       align: 'center',
@@ -128,7 +128,7 @@ const NewStakeholdersApplications = (props) => {
       responsive: ['lg'],
     },
     {
-      title: formatMessage({ id: 'core.KPP', defaultMessage: 'KPP' }),
+      title: formatMessage({ id: 'brt.KPP', defaultMessage: 'KPP' }),
       dataIndex: 'kpp',
       key: 'kpp',
       align: 'center',

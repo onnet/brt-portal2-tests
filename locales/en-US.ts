@@ -31,6 +31,7 @@ export default {
   'brt.Full_name': 'Full company name',
   'brt.INN': 'INN',
   'brt.KPP': 'KPP',
+  'brt.application_date': 'Application date',
   'brt.Containers_at_terminal': 'Containers at terminal',
   'brt.Sent_containers': 'Sent containers',
   'brt.Arrived_containers': 'Arrived containers',
