@@ -31,7 +31,7 @@ const AccountRatesDrawer = (props) => {
       width={isSmallDevice ? '100%' : '70%'}
       placement="right"
       onClose={onAccountRatesDrawerClose}
-      visible={isAccountRatesDrawerVisible}
+      open={isAccountRatesDrawerVisible}
     >
       <RatesDrawerAccordion
         onServiceSelect={() => console.log('RatesDrawerAccordion onServiceSelect')}

@@ -146,7 +146,7 @@ const ContainerDrawer = (props) => {
         width={isSmallDevice ? '100%' : '50%'}
         placement="right"
         onClose={onDrawerClose}
-        visible={isCntDrawerVisible}
+        open={isCntDrawerVisible}
       >
         <Collapse defaultActiveKey={['1']} accordion>
           <Panel

@@ -58,7 +58,7 @@ const AccountDetailsDrawer = (props) => {
       width={isSmallDevice ? '100%' : '70%'}
       placement="right"
       onClose={onAccountDetailsDrawerClose}
-      visible={isAccountDetailsDrawerVisible}
+      open={isAccountDetailsDrawerVisible}
     >
       {rates ? (
         <Collapse accordion>
