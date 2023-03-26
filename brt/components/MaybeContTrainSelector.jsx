@@ -28,9 +28,12 @@ const MaybeContTrainSelector = (props) => {
     },
   ];
 
-  function onContTrainSelect(event) {
-    console.log('onContTrainSelect event: ', event);
-    const { key: eventKey } = event;
+  function onContTrainSelect({ key: eventKey }) {
+    console.log('onContTrainSelect eventKay: ', eventKey);
+    console.log(
+      'onContTrainSelect obj by key: ',
+      menuContTrainItems.find(({ key }) => key === eventKey),
+    );
     confirm({
       title: formatMessage({
         id: 'core.TrainType',
