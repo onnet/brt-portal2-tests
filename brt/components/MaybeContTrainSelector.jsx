@@ -13,36 +13,41 @@ const MaybeContTrainSelector = (props) => {
   console.log('MaybeContTrainSelector maybe_account_id: ', maybe_account_id);
   const { formatMessage } = useIntl();
 
-  const menuContTrainSelector = (
-    <Menu selectedKeys={[]} onClick={onContTrainSelect}>
-      <Menu.Item key="f">wagon group</Menu.Item>
-      <Menu.Item key="t">container train</Menu.Item>
-      <Menu.Item key="empty">not set</Menu.Item>
-    </Menu>
-  );
-
-  const menuGondolaItems = [
+  const menuContTrainItems = [
     {
-      label: '3rd menu item',
-      key: '3',
+      label: 'wagon group',
+      key: 'f',
+    },
+    {
+      label: 'container train',
+      key: 't',
+    },
+    {
+      label: 'not set',
+      key: 'empty',
     },
   ];
 
+//  const getLabet = (key) => {
+//    if (key === 'f') return 
+//  };
+
   function onContTrainSelect(event) {
     console.log('onContTrainSelect event: ', event);
-    const { key } = event;
+//    const { key } = event;
+    const { key: eventKey } = event;
     confirm({
       title: formatMessage({
-        id: 'core.MaybeContTrain',
-        defaultMessage: 'MaybeContTrain',
+        id: 'core.TrainType',
+        defaultMessage: 'Train type',
       }),
-      content: <span style={{ paddingLeft: '6em' }}>{key}</span>,
+      content: <span style={{ paddingLeft: '6em' }}>{menuContTrainItems.find(({key}) => key === eventKey).label} ({eventKey})</span>,
       onOk() {
         zbrtContainerManualMaybeContTrainCnt({
-          method: key == 'empty' ? 'DELETE' : 'POST',
+          method: eventKey == 'empty' ? 'DELETE' : 'POST',
           account_id: child_account.data?.id ? child_account.data?.id : maybe_account_id,
           cnt_id: selectedContainer?.id,
-          data: { manual_is_cont_train: key },
+          data: { manual_is_cont_train: eventKey },
         }).then(() => {
           setContainerState();
         });
@@ -55,7 +60,7 @@ const MaybeContTrainSelector = (props) => {
     <Fragment>
       <span>КОНТЕЙНЕРНЫЙ ПОЕЗД / ВАГОНЫ ГРУППАМИ</span>
       <br />
-      <Dropdown overlay={menuContTrainSelector} trigger={['click']}>
+      <Dropdown menu={{ onClick: onContTrainSelect, items: menuContTrainItems, }} trigger={['click']}>
         <a className="ant-dropdown-link" href="#">
           {selectedContainer?.manual_is_cont_train == 'f'
             ? 'wagon group'

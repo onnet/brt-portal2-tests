@@ -103,6 +103,10 @@ export default {
   'core.SharePercentageCalculation': 'При долевом/процентном способе расчета',
   'core.WaggonTerminalParkingServices':
     'Размещение вагонов/фитинговых платформ на путях станции терминала',
+  'core.WagonType': 'Тип вагона',
+  'core.MaybeDangerous': 'Опасный груз',
+  'core.TrainType': 'Тип поезда',
+  'core.PartiAmount': 'Кол-во партий товара',
   'core.ContrailersServices': 'Контрейлеры',
   'core.SelectService': 'Выберите услугу',
   'core.AddFee': 'Назначить услугу',

@@ -13,21 +13,8 @@ const ManualPartiAmountSelector = (props) => {
   console.log('ManualPartiAmountSelector maybe_account_id: ', maybe_account_id);
   const { formatMessage } = useIntl();
 
-  const menuPartiAmountSelector = (
-    <Menu selectedKeys={[]} onClick={onPartiAmountSelect}>
-      <Menu.Item key="0">0</Menu.Item>
-      <Menu.Item key="1">1</Menu.Item>
-      <Menu.Item key="2">2</Menu.Item>
-      <Menu.Item key="3">3</Menu.Item>
-      <Menu.Item key="4">4</Menu.Item>
-      <Menu.Item key="5">5</Menu.Item>
-      <Menu.Item key="6">6</Menu.Item>
-      <Menu.Item key="7">7</Menu.Item>
-      <Menu.Item key="8">8</Menu.Item>
-      <Menu.Item key="9">9</Menu.Item>
-      <Menu.Item key="empty">not set</Menu.Item>
-    </Menu>
-  );
+  const menuPartiAmountItems = new Array(10).fill().map((e,i) => { return {key: i.toString(), label: i.toString()}});
+  menuPartiAmountItems.push({ label: 'not set', key: 'empty' });
 
   function onPartiAmountSelect(event) {
     console.log('on Parti Amount Select event: ', event);
@@ -57,7 +44,7 @@ const ManualPartiAmountSelector = (props) => {
       <span>КОЛИЧЕСТВО ВЫПУЩЕННЫХ ПАРТИЙ</span>
       <br />
 
-      <Dropdown overlay={menuPartiAmountSelector} trigger={['click']}>
+      <Dropdown menu={{ onClick: onPartiAmountSelect, items: menuPartiAmountItems, }} trigger={['click']}>
         <a className="ant-dropdown-link" href="#">
           {selectedContainer?.manual_amount_parti
             ? selectedContainer?.manual_amount_parti

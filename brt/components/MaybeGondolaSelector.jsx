@@ -13,36 +13,37 @@ const MaybeGondolaSelector = (props) => {
   console.log('MaybeGondolaSelector maybe_account_id: ', maybe_account_id);
   const { formatMessage } = useIntl();
 
-  const menuGondolaSelector = (
-    <Menu selectedKeys={[]} onClick={onUserPrivilegeSelect}>
-      <Menu.Item key="60">gondola</Menu.Item>
-      <Menu.Item key="96">platform</Menu.Item>
-      <Menu.Item key="empty">not set</Menu.Item>
-    </Menu>
-  );
-
   const menuGondolaItems = [
     {
-      label: '3rd menu item',
-      key: '3',
+      label: 'gondola',
+      key: '60',
+    },
+    {
+      label: 'platform',
+      key: '96',
+    },
+    {
+      label: 'not set',
+      key: 'empty',
     },
   ];
 
   function onUserPrivilegeSelect(event) {
     console.log('onUserPrivilegeSelect event: ', event);
-    const { key } = event;
+    const { key: eventKey } = event;
     confirm({
       title: formatMessage({
-        id: 'core.MaybeGondola',
-        defaultMessage: 'MaybeGondola',
+        id: 'core.WagonType',
+        defaultMessage: 'Wagon type',
       }),
-      content: <span style={{ paddingLeft: '6em' }}>{key}</span>,
+      content: <span style={{ paddingLeft: '6em' }}>{menuGondolaItems.find(({key}) => key === eventKey).label} ({eventKey})</span>,
+
       onOk() {
         zbrtContainerManualMaybeGondolaCnt({
-          method: key == 'empty' ? 'DELETE' : 'POST',
+          method: eventKey == 'empty' ? 'DELETE' : 'POST',
           account_id: child_account.data?.id ? child_account.data?.id : maybe_account_id,
           cnt_id: selectedContainer?.id,
-          data: { manual_inv_plan_car_type_code: key },
+          data: { manual_inv_plan_car_type_code: eventKey },
         }).then(() => {
           setContainerState();
         });
@@ -61,7 +62,7 @@ const MaybeGondolaSelector = (props) => {
       </span>
       <br />
 
-      <Dropdown overlay={menuGondolaSelector} trigger={['click']}>
+      <Dropdown menu={{ onClick: onUserPrivilegeSelect, items: menuGondolaItems, }} trigger={['click']}>
         <a className="ant-dropdown-link" href="#">
           {selectedContainer?.manual_inv_plan_car_type_code == '60'
             ? 'gondola'

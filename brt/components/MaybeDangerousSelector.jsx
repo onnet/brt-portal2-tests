@@ -13,29 +13,38 @@ const MaybeDangerousSelector = (props) => {
   console.log('MaybeDangerousSelector maybe_account_id: ', maybe_account_id);
   const { formatMessage } = useIntl();
 
-  const menuDangerousSelector = (
-    <Menu selectedKeys={[]} onClick={onUserPrivilegeSelect}>
-      <Menu.Item key="0">ordinary</Menu.Item>
-      <Menu.Item key="1">dangerous</Menu.Item>
-      <Menu.Item key="empty">not set</Menu.Item>
-    </Menu>
-  );
+  const menuDangerousItems = [
+    {
+      label: 'ordinary',
+      key: '0',
+    },
+    {
+      label: 'dangerous',
+      key: '1',
+    },
+    {
+      label: 'not set',
+      key: 'empty',
+    },
+  ];
 
-  function onUserPrivilegeSelect(event) {
-    console.log('onUserPrivilegeSelect event: ', event);
-    const { key } = event;
+  function onDangerousSelect(event) {
+    console.log('onDangerousSelect event: ', event);
+    const { key: eventKey } = event;
+
     confirm({
       title: formatMessage({
         id: 'core.MaybeDangerous',
         defaultMessage: 'MaybeDangerous',
       }),
-      content: <span style={{ paddingLeft: '6em' }}>{key}</span>,
+      content: <span style={{ paddingLeft: '6em' }}>{menuDangerousItems.find(({key}) => key === eventKey).label} ({eventKey})</span>,
+
       onOk() {
         zbrtContainerManualMaybeDangerousCnt({
-          method: key == 'empty' ? 'DELETE' : 'POST',
+          method: eventKey == 'empty' ? 'DELETE' : 'POST',
           account_id: child_account.data?.id ? child_account.data?.id : maybe_account_id,
           cnt_id: selectedContainer?.id,
-          data: { manual_is_danger: key },
+          data: { manual_is_danger: eventKey },
         }).then(() => {
           setContainerState();
         });
@@ -49,7 +58,7 @@ const MaybeDangerousSelector = (props) => {
       <span>{formatMessage({ id: 'core.IsDangerous', defaultMessage: 'Dangerous goods' })}</span>
       <br />
 
-      <Dropdown overlay={menuDangerousSelector} trigger={['click']}>
+      <Dropdown menu={{ onClick: onDangerousSelect, items: menuDangerousItems, }} trigger={['click']}>
         <a className="ant-dropdown-link" href="#">
           {selectedContainer?.manual_is_danger == '0'
             ? 'ordinary'
