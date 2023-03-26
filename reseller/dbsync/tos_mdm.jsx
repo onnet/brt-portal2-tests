@@ -40,9 +40,9 @@ const DSSyncTOS = (props) => {
       })}
       key="pagewrapperaappp"
     >
-    <Fragment>
-      <TOS_Stakeholders syncInfo={syncInfo} />
-    </Fragment>
+      <Fragment>
+        <TOS_Stakeholders syncInfo={syncInfo} />
+      </Fragment>
     </PageHeaderWrapper>
   ) : null;
 };

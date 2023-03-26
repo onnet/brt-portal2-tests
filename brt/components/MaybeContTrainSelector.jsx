@@ -28,20 +28,19 @@ const MaybeContTrainSelector = (props) => {
     },
   ];
 
-//  const getLabet = (key) => {
-//    if (key === 'f') return 
-//  };
-
   function onContTrainSelect(event) {
     console.log('onContTrainSelect event: ', event);
-//    const { key } = event;
     const { key: eventKey } = event;
     confirm({
       title: formatMessage({
         id: 'core.TrainType',
         defaultMessage: 'Train type',
       }),
-      content: <span style={{ paddingLeft: '6em' }}>{menuContTrainItems.find(({key}) => key === eventKey).label} ({eventKey})</span>,
+      content: (
+        <span style={{ paddingLeft: '6em' }}>
+          {menuContTrainItems.find(({ key }) => key === eventKey).label} ({eventKey})
+        </span>
+      ),
       onOk() {
         zbrtContainerManualMaybeContTrainCnt({
           method: eventKey == 'empty' ? 'DELETE' : 'POST',
@@ -60,7 +59,10 @@ const MaybeContTrainSelector = (props) => {
     <Fragment>
       <span>КОНТЕЙНЕРНЫЙ ПОЕЗД / ВАГОНЫ ГРУППАМИ</span>
       <br />
-      <Dropdown menu={{ onClick: onContTrainSelect, items: menuContTrainItems, }} trigger={['click']}>
+      <Dropdown
+        menu={{ onClick: onContTrainSelect, items: menuContTrainItems }}
+        trigger={['click']}
+      >
         <a className="ant-dropdown-link" href="#">
           {selectedContainer?.manual_is_cont_train == 'f'
             ? 'wagon group'

@@ -36,7 +36,11 @@ const MaybeGondolaSelector = (props) => {
         id: 'core.WagonType',
         defaultMessage: 'Wagon type',
       }),
-      content: <span style={{ paddingLeft: '6em' }}>{menuGondolaItems.find(({key}) => key === eventKey).label} ({eventKey})</span>,
+      content: (
+        <span style={{ paddingLeft: '6em' }}>
+          {menuGondolaItems.find(({ key }) => key === eventKey).label} ({eventKey})
+        </span>
+      ),
 
       onOk() {
         zbrtContainerManualMaybeGondolaCnt({
@@ -62,7 +66,10 @@ const MaybeGondolaSelector = (props) => {
       </span>
       <br />
 
-      <Dropdown menu={{ onClick: onUserPrivilegeSelect, items: menuGondolaItems, }} trigger={['click']}>
+      <Dropdown
+        menu={{ onClick: onUserPrivilegeSelect, items: menuGondolaItems }}
+        trigger={['click']}
+      >
         <a className="ant-dropdown-link" href="#">
           {selectedContainer?.manual_inv_plan_car_type_code == '60'
             ? 'gondola'

@@ -40,9 +40,9 @@ const DSSyncPortal = (props) => {
       })}
       key="pagewrapperaappp"
     >
-    <Fragment>
-      <PortalStakeholders syncInfo={syncInfo} />
-    </Fragment>
+      <Fragment>
+        <PortalStakeholders syncInfo={syncInfo} />
+      </Fragment>
     </PageHeaderWrapper>
   ) : null;
 };

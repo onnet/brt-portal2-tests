@@ -54,35 +54,35 @@ const DSSyncPortal = (props) => {
       })}
       key="pagewrapperaappp"
     >
-    <Fragment>
-      <Card title={`Uniq in TOS (${syncInfo?.uniq_in_tos_amount}):`}>
-        {syncInfo?.uniq_in_tos.map((cnt) => (
-          <Card.Grid style={gridStyle} key={cnt}>
-            {cnt}
-          </Card.Grid>
-        ))}
-      </Card>
-      <Card title={`Uniq in Portal (${syncInfo?.uniq_in_portal_amount}):`}>
-        {syncInfo?.uniq_in_portal.map((cnt) => (
-          <Card.Grid
-            style={gridStyle}
-            onClick={() => {
-              console.log('onClick cnt: ', cnt);
-              setSelectedContainerId(cnt);
-              setIsCntDrawerVisible(true);
-            }}
-            key={cnt}
-          >
-            {cnt}
-          </Card.Grid>
-        ))}
-      </Card>
-      <ContainerDrawer
-        selectedContainerId={selectedContainerId}
-        onDrawerClose={onDrawerClose}
-        isCntDrawerVisible={isCntDrawerVisible}
-      />
-    </Fragment>
+      <Fragment>
+        <Card title={`Uniq in TOS (${syncInfo?.uniq_in_tos_amount}):`}>
+          {syncInfo?.uniq_in_tos.map((cnt) => (
+            <Card.Grid style={gridStyle} key={cnt}>
+              {cnt}
+            </Card.Grid>
+          ))}
+        </Card>
+        <Card title={`Uniq in Portal (${syncInfo?.uniq_in_portal_amount}):`}>
+          {syncInfo?.uniq_in_portal.map((cnt) => (
+            <Card.Grid
+              style={gridStyle}
+              onClick={() => {
+                console.log('onClick cnt: ', cnt);
+                setSelectedContainerId(cnt);
+                setIsCntDrawerVisible(true);
+              }}
+              key={cnt}
+            >
+              {cnt}
+            </Card.Grid>
+          ))}
+        </Card>
+        <ContainerDrawer
+          selectedContainerId={selectedContainerId}
+          onDrawerClose={onDrawerClose}
+          isCntDrawerVisible={isCntDrawerVisible}
+        />
+      </Fragment>
     </PageHeaderWrapper>
   ) : null;
 };

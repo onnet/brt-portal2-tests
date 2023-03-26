@@ -13,7 +13,9 @@ const ManualPartiAmountSelector = (props) => {
   console.log('ManualPartiAmountSelector maybe_account_id: ', maybe_account_id);
   const { formatMessage } = useIntl();
 
-  const menuPartiAmountItems = new Array(10).fill().map((e,i) => { return {key: i.toString(), label: i.toString()}});
+  const menuPartiAmountItems = new Array(10).fill().map((e, i) => {
+    return { key: i.toString(), label: i.toString() };
+  });
   menuPartiAmountItems.push({ label: 'not set', key: 'empty' });
 
   function onPartiAmountSelect(event) {
@@ -44,7 +46,10 @@ const ManualPartiAmountSelector = (props) => {
       <span>КОЛИЧЕСТВО ВЫПУЩЕННЫХ ПАРТИЙ</span>
       <br />
 
-      <Dropdown menu={{ onClick: onPartiAmountSelect, items: menuPartiAmountItems, }} trigger={['click']}>
+      <Dropdown
+        menu={{ onClick: onPartiAmountSelect, items: menuPartiAmountItems }}
+        trigger={['click']}
+      >
         <a className="ant-dropdown-link" href="#">
           {selectedContainer?.manual_amount_parti
             ? selectedContainer?.manual_amount_parti

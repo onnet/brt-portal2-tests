@@ -37,7 +37,11 @@ const MaybeDangerousSelector = (props) => {
         id: 'core.MaybeDangerous',
         defaultMessage: 'MaybeDangerous',
       }),
-      content: <span style={{ paddingLeft: '6em' }}>{menuDangerousItems.find(({key}) => key === eventKey).label} ({eventKey})</span>,
+      content: (
+        <span style={{ paddingLeft: '6em' }}>
+          {menuDangerousItems.find(({ key }) => key === eventKey).label} ({eventKey})
+        </span>
+      ),
 
       onOk() {
         zbrtContainerManualMaybeDangerousCnt({
@@ -58,7 +62,10 @@ const MaybeDangerousSelector = (props) => {
       <span>{formatMessage({ id: 'core.IsDangerous', defaultMessage: 'Dangerous goods' })}</span>
       <br />
 
-      <Dropdown menu={{ onClick: onDangerousSelect, items: menuDangerousItems, }} trigger={['click']}>
+      <Dropdown
+        menu={{ onClick: onDangerousSelect, items: menuDangerousItems }}
+        trigger={['click']}
+      >
         <a className="ant-dropdown-link" href="#">
           {selectedContainer?.manual_is_danger == '0'
             ? 'ordinary'

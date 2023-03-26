@@ -39,7 +39,7 @@ const DFRebuilds = (props) => {
 
   function getFreshRebuilds() {
     setRebuilds(false);
-      setDataSourceLoading(true);
+    setDataSourceLoading(true);
     zbrtLateDailyFeeRebilds({
       account_id: kz_account.data.id,
       method: 'GET',
@@ -49,7 +49,7 @@ const DFRebuilds = (props) => {
         setRebuilds(resp.data);
         setDataSales(resp.data);
         setDataSource(resp.data);
-      setDataSourceLoading(false);
+        setDataSourceLoading(false);
       })
       .catch(() => console.log('Oops errors!'));
   }
