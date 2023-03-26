@@ -164,7 +164,7 @@ const RatesDrawerEditContainerServices = (props) => {
       width={isSmallDevice ? '100%' : '50%'}
       placement="right"
       onClose={onRatesDrawerClose}
-      visible={isRatesDrawerVisible}
+      open={isRatesDrawerVisible}
     >
       {selectedService ? (
         <Card hoverable className={styles.card} {...cardProps} key="addservice">

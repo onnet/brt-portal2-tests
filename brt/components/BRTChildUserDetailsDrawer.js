@@ -113,7 +113,7 @@ const BRTChildUserDetailsDrawer = (props) => {
       width={isSmallDevice ? '100%' : '70%'}
       placement="right"
       onClose={onBRTChildUserDetailsDrawerClose}
-      visible={isBRTChildUserDetailsDrawerVisible}
+      open={isBRTChildUserDetailsDrawerVisible}
     >
       <Collapse accordion>
         {selectedUser.contact?.brt_www === 'true' ? (

@@ -62,7 +62,7 @@ const ContainerActionDrawer = (props) => {
       width={isSmallDevice ? '100%' : '50%'}
       placement="right"
       onClose={onActionDrawerClose}
-      visible={isActionDrawerVisible}
+      open={isActionDrawerVisible}
     >
       <ReactJson src={actionData} {...reactJsonProps} />
     </Drawer>

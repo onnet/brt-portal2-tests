@@ -299,7 +299,7 @@ let OneTimeSvcDrawer = (props) => {
       width={isSmallDevice ? '100%' : '70%'}
       placement="right"
       onClose={onDrawerClose}
-      visible={isOneTimeSvcDrawerVisible}
+      open={isOneTimeSvcDrawerVisible}
     >
       {selectedService ? (
         <Card hoverable className={styles.card} {...cardProps} key="addservice">

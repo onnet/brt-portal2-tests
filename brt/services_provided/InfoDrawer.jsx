@@ -22,7 +22,7 @@ const InfoDrawer = (props) => {
       width={isSmallDevice ? '100%' : '70%'}
       placement="right"
       onClose={onInfoDrawerClose}
-      visible={isInfoDrawerVisible}
+      open={isInfoDrawerVisible}
     >
       <Card hoverable className={styles.card} {...cardProps} key="manualledgerdetails">
         <Card.Meta

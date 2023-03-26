@@ -23,7 +23,7 @@ const RatesDrawer = (props) => {
       width={isSmallDevice ? '100%' : '70%'}
       placement="right"
       onClose={onRatesDrawerClose}
-      visible={isRatesDrawerVisible}
+      open={isRatesDrawerVisible}
     >
       <RatesDrawerAccordion onServiceSelect={onServiceSelect} rowCN={'cursorpointer'} />
     </Drawer>

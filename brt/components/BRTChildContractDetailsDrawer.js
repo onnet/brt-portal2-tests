@@ -27,7 +27,7 @@ const BRTChildContractDetailsDrawer = (props) => {
       width={isSmallDevice ? '100%' : '70%'}
       placement="right"
       onClose={onBRTChildContractDetailsDrawerClose}
-      visible={isBRTChildContractDetailsDrawerVisible}
+      open={isBRTChildContractDetailsDrawerVisible}
     >
       <Card hoverable className={styles.card} {...cardProps} key="zbrtjsonvars">
         <Card.Meta description={<ReactJson src={selectedContract} {...reactJsonProps} />} />

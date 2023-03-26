@@ -37,7 +37,7 @@ const InvoiceDrawer = (props) => {
       width={isSmallDevice ? '100%' : '50%'}
       placement="right"
       onClose={onDrawerClose}
-      visible={isDrawerVisible}
+      open={isDrawerVisible}
     >
       <ReactJson src={data} {...reactJsonProps} />
     </Drawer>

@@ -271,7 +271,7 @@ const MessageDrawer = (props) => {
       width={isSmallDevice ? '100%' : '70%'}
       placement="right"
       onClose={onMessageDrawerClose}
-      visible={isMessageDrawerVisible}
+      open={isMessageDrawerVisible}
     >
       <Fragment>
         <Collapse accordion defaultActiveKey={['0']}>

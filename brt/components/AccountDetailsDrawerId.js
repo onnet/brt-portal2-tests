@@ -55,7 +55,7 @@ const AccountDetailsDrawerId = (props) => {
       width={isSmallDevice ? '100%' : '70%'}
       placement="right"
       onClose={onAccountDetailsDrawerIdClose}
-      visible={isAccountDetailsDrawerIdVisible}
+      open={isAccountDetailsDrawerIdVisible}
     >
       <Collapse accordion>
         <Panel
