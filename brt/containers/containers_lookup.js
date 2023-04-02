@@ -6,7 +6,7 @@ import moment from 'moment';
 import * as _ from 'lodash';
 import { dateToGregorian } from 'onnet-portal/core/utils/subroutine';
 
-import { PageHeaderWrapper } from '@ant-design/pro-layout';
+import { PageContainer } from '@ant-design/pro-components';
 import { zbrtContainers, zbrtContainerLookupByName } from '@/pages/brt-portal/services/zbrt';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from 'onnet-portal/core/style.less';
@@ -130,7 +130,7 @@ const BRTContainers = (props) => {
   if (!brt_child_account) return null;
 
   return (
-    <PageHeaderWrapper
+    <PageContainer
       breadcrumb={false}
       title={formatMessage({
         id: 'menu.containers_lookup',
@@ -188,7 +188,7 @@ const BRTContainers = (props) => {
           isCntDrawerVisible={isCntDrawerVisible}
         />
       </Fragment>
-    </PageHeaderWrapper>
+    </PageContainer>
   );
 };
 

@@ -1,7 +1,7 @@
 import React, { Fragment } from 'react';
 import { useIntl, connect } from 'umi';
 
-import { PageHeaderWrapper } from '@ant-design/pro-layout';
+import { PageContainer } from '@ant-design/pro-components';
 import Payments from './Payments';
 import Refunds from './Refunds';
 import BRTChildrenTable from '../components/BRTChildrenTable';
@@ -12,7 +12,7 @@ const BRTPaymentsRefunds = (props) => {
   const { formatMessage } = useIntl();
 
   return (
-    <PageHeaderWrapper
+    <PageContainer
       breadcrumb={false}
       title={
         brt_child_account.data
@@ -29,7 +29,7 @@ const BRTPaymentsRefunds = (props) => {
       ) : (
         <BRTChildrenTable />
       )}
-    </PageHeaderWrapper>
+    </PageContainer>
   );
 };
 

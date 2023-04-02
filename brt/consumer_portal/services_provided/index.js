@@ -7,7 +7,7 @@ import moment from 'moment';
 import * as _ from 'lodash';
 import numeral from 'numeral';
 
-import { PageHeaderWrapper } from '@ant-design/pro-layout';
+import { PageContainer } from '@ant-design/pro-components';
 import { zbrtsDailyFee } from '@/pages/brt-portal/services/zbrt';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
@@ -256,7 +256,7 @@ const ServicesProvided = (props) => {
   if (!brt_account) return null;
 
   return (
-    <PageHeaderWrapper
+    <PageContainer
       breadcrumb={false}
       title={
         brt_account.data
@@ -324,7 +324,7 @@ const ServicesProvided = (props) => {
       ) : (
         <BRTChildrenTable />
       )}
-    </PageHeaderWrapper>
+    </PageContainer>
   );
 };
 

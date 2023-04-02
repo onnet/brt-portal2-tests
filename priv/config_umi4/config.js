@@ -1,28 +1,33 @@
-// https://umijs.org/config/
 import { defineConfig } from '@umijs/max';
 import { join } from 'path';
 import defaultSettings from './defaultSettings';
-//import proxy from './proxy';
 import routes from './routes';
 
 const { REACT_APP_ENV } = process.env;
 
 export default defineConfig({
   hash: true,
-  dva: {},
+  dva: {
+    hmr: true,
+  },
 
-  // targets: {
-  //   ie: 11,
-  // },
   routes,
   theme: {
-    'root-entry-name': 'variable',
+    'root-entry-name': 'default',
   },
   ignoreMomentLocale: true,
-  //  proxy: proxy[REACT_APP_ENV || 'dev'],
   fastRefresh: true,
   model: {},
+
   initialState: {},
+  layout: {
+    locale: true,
+    ...defaultSettings,
+  },
+//  moment2dayjs: {
+//    preset: 'antd',
+//    plugins: ['duration'],
+//  },
   locale: {
     // default zh-CN
     default: 'zh-CN',
@@ -33,8 +38,11 @@ export default defineConfig({
   antd: {},
   request: {},
   access: {},
+//  headScripts: [
+//    { src: '/scripts/loading.js', async: true },
+//  ],
   presets: ['umi-presets-pro'],
-  extraBabelPlugins: [
+ extraBabelPlugins: [
     [
       'module-resolver',
       {
@@ -45,6 +53,11 @@ export default defineConfig({
         },
       },
     ],
-    'transform-remove-console',
+   // 'transform-remove-console',
   ],
+
+  mfsu: {
+    strategy: 'normal',
+  },
+  requestRecord: {},
 });

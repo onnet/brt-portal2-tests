@@ -19,7 +19,7 @@ import moment from 'moment';
 import * as _ from 'lodash';
 import numeral from 'numeral';
 
-import { PageHeaderWrapper } from '@ant-design/pro-layout';
+import { PageContainer } from '@ant-design/pro-components';
 import {
   zbrtsDailyFee,
   zbrtsDailyFeeDoc,
@@ -937,7 +937,7 @@ const ServicesProvided = (props) => {
   if (!brt_child_account) return null;
 
   return (
-    <PageHeaderWrapper
+    <PageContainer
       breadcrumb={false}
       title={
         brt_child_account.data
@@ -1064,7 +1064,7 @@ const ServicesProvided = (props) => {
       ) : (
         <BRTChildrenTable />
       )}
-    </PageHeaderWrapper>
+    </PageContainer>
   );
 };
 

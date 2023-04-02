@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { connect } from 'umi';
 import Masonry from 'react-masonry-css';
-import { PageHeaderWrapper } from '@ant-design/pro-layout';
+import { PageContainer } from '@ant-design/pro-components';
 import { masonryBreakpointCols } from 'onnet-portal/core/utils/props';
 import AccountDetails from './AccountDetails';
 import AccountContracts from './AccountContracts';
@@ -22,7 +22,7 @@ const BRTPortal = (props) => {
   if (!brt_account) return null;
 
   return (
-    <PageHeaderWrapper
+    <PageContainer
       breadcrumb={false}
       title={brt_account.data?.mdm_stakeholder?.name || null}
       key="pagewrapper"
@@ -38,7 +38,7 @@ const BRTPortal = (props) => {
           <AccountContracts key="AccountContracts" />
         </Masonry>
       ) : null}
-    </PageHeaderWrapper>
+    </PageContainer>
   );
 };
 

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useIntl, connect } from 'umi';
 import { Table } from 'antd';
-import { PageHeaderWrapper } from '@ant-design/pro-layout';
+import { PageContainer } from '@ant-design/pro-components';
 import { listOrders } from './services/deltrans';
 
 const DtsOrdersList = (props) => {
@@ -58,7 +58,7 @@ const DtsOrdersList = (props) => {
   ];
 
   return (
-    <PageHeaderWrapper>
+    <PageContainer>
       <Table
         dataSource={dataSource}
         rowKey="id"
@@ -68,7 +68,7 @@ const DtsOrdersList = (props) => {
         loading={dataSourceLoading}
         style={{ backgroundColor: 'white' }}
       />
-    </PageHeaderWrapper>
+    </PageContainer>
   );
 };
 

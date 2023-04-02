@@ -1,7 +1,7 @@
 import ProLayout, { MenuDataItem } from '@ant-design/pro-layout';
 import React, { useEffect, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
-import { history, Link, connect, useIntl, FormattedMessage } from 'umi';
+import { history, Link, connect, useIntl, FormattedMessage, Outlet } from 'umi';
 import MenuSelectLang from '@/pages/onnet-portal/core/components/MenuSelectLang';
 import { Popconfirm } from 'antd';
 import Authorized from '../utils/Authorized';
@@ -24,7 +24,7 @@ import logo_collapsed from '../assets/logo_collapsed.png';
 const footerRender = () => <span />;
 
 const BasicLayout: React.FC = (props) => {
-  const { dispatch, children, collapsed, settings, kz_login, kz_account, kz_user, authority } =
+  const { dispatch, collapsed, settings, kz_login, kz_account, kz_user, authority } =
     props;
   const { formatMessage } = useIntl();
   const [isEditUserDrawerVisible, setIsEditUserDrawerVisible] = useState(false);
@@ -105,11 +105,19 @@ const BasicLayout: React.FC = (props) => {
     styleToApply = { marginTop: '1.2em', textAlign: 'center' };
   }
 
-  const menuDataRender = (menuList) =>
-    menuList.map((item) => {
-      const localItem = { ...item, children: item.children ? menuDataRender(item.children) : [] };
-      return Authorized.check(item.authority, localItem, null) as MenuDataItem;
-    });
+//  const menuDataRender = (menuList) =>
+//    menuList.map((item) => {
+//      const localItem = { ...item, children: item.children ? menuDataRender(item.children) : [] };
+//      return Authorized.check(item.authority, localItem, null) as MenuDataItem;
+//    });
+
+  const menuDataRender = (menuList) => {
+      console.log("IAMIAM2 menuList: ", menuList);
+      return menuList.map((item) => {
+          const localItem = { ...item, children: item.children ? menuDataRender(item.children) : [] };
+          return Authorized.check(item.authority, localItem, null) as MenuDataItem;
+      });
+  };
 
   const onEditUserDrawerClose = () => {
     setIsEditUserDrawerVisible(false);
@@ -269,7 +277,7 @@ const BasicLayout: React.FC = (props) => {
         {...props}
         {...settings}
       >
-        {children}
+        <Outlet />
       </ProLayout>
       <EditUserDrawer
         selectedUser={kz_user.data?.id}

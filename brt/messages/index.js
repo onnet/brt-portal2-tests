@@ -1,6 +1,6 @@
 import React from 'react';
 import { useIntl, connect } from 'umi';
-import { PageHeaderWrapper } from '@ant-design/pro-layout';
+import { PageContainer } from '@ant-design/pro-components';
 import AllMessagesTable from './AllMessagesTable';
 
 const BRTPortal = (props) => {
@@ -10,7 +10,7 @@ const BRTPortal = (props) => {
   if (!brt_child_account) return null;
 
   return (
-    <PageHeaderWrapper
+    <PageContainer
       breadcrumb={false}
       title={
         brt_child_account.data
@@ -26,7 +26,7 @@ const BRTPortal = (props) => {
     >
       {/* brt_child_account.data ? <ChildMessagesTable /> : <AllMessagesTable /> */}
       <AllMessagesTable />
-    </PageHeaderWrapper>
+    </PageContainer>
   );
 };
 

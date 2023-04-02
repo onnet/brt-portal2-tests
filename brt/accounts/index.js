@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { useIntl, connect } from 'umi';
 import Masonry from 'react-masonry-css';
-import { PageHeaderWrapper } from '@ant-design/pro-layout';
+import { PageContainer } from '@ant-design/pro-components';
 import { zbrtContainers } from '@/pages/brt-portal/services/zbrt';
 import { masonryBreakpointCols } from 'onnet-portal/core/utils/props';
 import AccountDetails from './AccountDetails';
@@ -33,7 +33,7 @@ const BRTPortal = (props) => {
   if (!brt_child_account) return null;
 
   return (
-    <PageHeaderWrapper
+    <PageContainer
       breadcrumb={false}
       title={
         brt_child_account.data
@@ -60,7 +60,7 @@ const BRTPortal = (props) => {
       ) : (
         <BRTChildrenTable />
       )}
-    </PageHeaderWrapper>
+    </PageContainer>
   );
 };
 

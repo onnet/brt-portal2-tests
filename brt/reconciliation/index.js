@@ -8,7 +8,7 @@ import * as _ from 'lodash';
 
 import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
 import { CloseOutlined, CheckOutlined } from '@ant-design/icons';
-import { PageHeaderWrapper } from '@ant-design/pro-layout';
+import { PageContainer } from '@ant-design/pro-components';
 import { bp1cReconciliation } from '@/pages/brt-portal/services/zbrt';
 import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from 'onnet-portal/core/style.less';
@@ -165,7 +165,7 @@ const BRTContainers = (props) => {
   if (!brt_child_account) return null;
 
   return (
-    <PageHeaderWrapper
+    <PageContainer
       breadcrumb={false}
       title={
         brt_child_account.data
@@ -231,7 +231,7 @@ const BRTContainers = (props) => {
       ) : (
         <BRTChildrenTable />
       )}
-    </PageHeaderWrapper>
+    </PageContainer>
   );
 };
 

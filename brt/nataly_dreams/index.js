@@ -1,6 +1,6 @@
 import React, { useState, useEffect, Fragment } from 'react';
 import Masonry from 'react-masonry-css';
-import { PageHeaderWrapper } from '@ant-design/pro-layout';
+import { PageContainer } from '@ant-design/pro-components';
 import {
   zbrtDailyFeesState,
   zbrtDailyFeeToDv,
@@ -530,7 +530,7 @@ const NatalyDreams = (props) => {
   const hasSelected = selectedRowKeys.length > 0;
 
   return (
-    <PageHeaderWrapper
+    <PageContainer
       breadcrumb={false}
       title={formatMessage({ id: 'menu.dbsync.nataly_dreams', defaultMessage: 'Cheat sheet' })}
       key="pagewrapper"
@@ -648,7 +648,7 @@ const NatalyDreams = (props) => {
           />
         </Card>
       </Fragment>
-    </PageHeaderWrapper>
+    </PageContainer>
   );
 };
 
