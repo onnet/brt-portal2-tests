@@ -1,8 +1,10 @@
 import { zbrtUserTOS } from '@/pages/brt-portal/services/zbrt';
-import { connect, history } from 'umi';
+import { connect } from 'umi';
+import { useNavigate } from 'react-router-dom';
 
 const BRTPaymentsRefunds = (props) => {
   const { kz_user, kz_account } = props;
+  const navigate = useNavigate();
 
   if (!kz_user) return null;
 
@@ -17,9 +19,9 @@ const BRTPaymentsRefunds = (props) => {
       `https://tosweb.brterminal.ru:8443/webbrt/sso?token=${resp.data.data.token}`,
     );
     window.open(`https://tosweb.brterminal.ru:8443/webbrt/sso?token=${resp.data.data.token}`);
+    navigate(-1);
   });
 
-  history.goBack();
   return null;
 };
 
