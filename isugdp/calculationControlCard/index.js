@@ -1,4 +1,4 @@
-import { PageHeaderWrapper } from '@ant-design/pro-layout';
+import { PageContainer } from '@ant-design/pro-components';
 import { Button, Card, Switch, Table } from 'antd';
 import * as _ from 'lodash';
 import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';

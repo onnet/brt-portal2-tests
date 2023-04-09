@@ -1,5 +1,5 @@
 import { InfoCircleOutlined } from '@ant-design/icons';
-import { PageHeaderWrapper } from '@ant-design/pro-layout';
+import { PageContainer } from '@ant-design/pro-components';
 import { Table } from 'antd';
 import moment from 'moment';
 import info_details_fun from 'onnet-portal/core/components/info_details';

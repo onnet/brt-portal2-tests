@@ -1,4 +1,4 @@
-import { PageHeaderWrapper } from '@ant-design/pro-layout';
+import { PageContainer } from '@ant-design/pro-components';
 import { Card, Select, Switch, Table } from 'antd';
 import * as _ from 'lodash';
 import moment from 'moment';

@@ -1,5 +1,5 @@
 import { zbrt_system_monitor } from '@/pages/brt-portal/services/zbrt';
-import { PageHeaderWrapper } from '@ant-design/pro-layout';
+import { PageContainer } from '@ant-design/pro-components';
 import { Fragment, useEffect, useState } from 'react';
 import { connect, useIntl } from 'umi';
 import PortalStakeholders from './PortalStakeholders';

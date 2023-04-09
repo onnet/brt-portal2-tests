@@ -1,6 +1,6 @@
 import { zbrtNewStakeholderApplications } from '@/pages/brt-portal/services/zbrt';
 import { InfoCircleOutlined } from '@ant-design/icons';
-import { PageHeaderWrapper } from '@ant-design/pro-layout';
+import { PageContainer } from '@ant-design/pro-components';
 import { Card, Switch, Table } from 'antd';
 import * as _ from 'lodash';
 import moment from 'moment';

@@ -1,6 +1,6 @@
 import { zbrtLateDailyFeeRebilds } from '@/pages/brt-portal/services/zbrt';
 import { CheckOutlined, InfoCircleOutlined } from '@ant-design/icons';
-import { PageHeaderWrapper } from '@ant-design/pro-layout';
+import { PageContainer } from '@ant-design/pro-components';
 import { Button, Card, Switch, Table } from 'antd';
 import * as _ from 'lodash';
 import DetailsDrawer from 'onnet-portal/core/components/DetailsDrawer';
