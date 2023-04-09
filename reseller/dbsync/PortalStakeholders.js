@@ -3,7 +3,7 @@ import { Fragment, useState } from 'react';
 import Moment from 'react-moment';
 import { connect, useIntl } from 'umi';
 
-import { id_to_uuid } from '@/pages/brt-portal/brt/utils/subroutines.jsx';
+import { id_to_uuid } from '@/pages/brt-portal/brt/utils/subroutines';
 import { CheckOutlined, CloseOutlined } from '@ant-design/icons';
 import styles from 'onnet-portal/core/style.less';
 import { cardProps } from 'onnet-portal/core/utils/props';

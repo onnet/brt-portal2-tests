@@ -10,7 +10,7 @@ import { connect, FormattedMessage, history, Link, Outlet, useIntl } from 'umi';
 import BRTChildFlush from '../brt/components/BRTChildFlush';
 import BRTChildSearch from '../brt/components/BRTChildSearch';
 import BRTMaskDropDown from '../brt/components/BRTMaskDropDown';
-import RsDemaskBtn from '../brt/components/RsDemaskBtn.jsx';
+import RsDemaskBtn from '../brt/components/RsDemaskBtn';
 import Authorized from '../utils/Authorized';
 
 import logo_collapsed from '../assets/logo_collapsed.png';

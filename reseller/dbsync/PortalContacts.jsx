@@ -2,7 +2,7 @@ import { Table } from 'antd';
 import { useState } from 'react';
 import { useIntl } from 'umi';
 
-import { id_to_uuid } from '@/pages/brt-portal/brt/utils/subroutines.jsx';
+import { id_to_uuid } from '@/pages/brt-portal/brt/utils/subroutines';
 import { CheckOutlined, CloseOutlined } from '@ant-design/icons';
 
 const PortalContacts = (props) => {
