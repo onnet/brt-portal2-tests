@@ -1,7 +1,7 @@
 import { Fragment } from 'react';
 import { connect, useIntl } from 'umi';
 
-import { PageHeaderWrapper } from '@ant-design/pro-layout';
+import { PageContainer } from '@ant-design/pro-components';
 import Invoices from './Invoices';
 import Payments from './Payments';
 import Refunds from './Refunds';
