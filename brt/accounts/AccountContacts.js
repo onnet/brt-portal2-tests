@@ -2,7 +2,7 @@ import { zbrtContacts } from '@/pages/brt-portal/services/zbrt';
 import { CheckOutlined, CloseOutlined } from '@ant-design/icons';
 import { Card, Table, Tag } from 'antd';
 import { findPhoneNumbersInText } from 'libphonenumber-js';
-import { cardProps } from 'onnet-portal/core/utils/props';
+import { cardProps } from '@/pages/onnet-portal/core/utils/props';
 import { Fragment, useEffect, useState } from 'react';
 import { connect, useIntl } from 'umi';
 import BRTChildUserDetailsDrawer from '../components/BRTChildUserDetailsDrawer';

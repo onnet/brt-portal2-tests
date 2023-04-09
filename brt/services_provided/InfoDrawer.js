@@ -1,6 +1,6 @@
 import { Card, Drawer } from 'antd';
-import styles from 'onnet-portal/core/style.less';
-import { cardProps, reactJsonProps } from 'onnet-portal/core/utils/props';
+import styles from '@/pages/onnet-portal/core/style.less';
+import { cardProps, reactJsonProps } from '@/pages/onnet-portal/core/utils/props';
 import ReactJson from 'react-json-view';
 import { useMediaQuery } from 'react-responsive';
 import { connect } from 'umi';

@@ -2,8 +2,8 @@ import { zbrtUserBRT, zbrtUserVariables } from '@/pages/brt-portal/services/zbrt
 import { RedoOutlined } from '@ant-design/icons';
 import { Button, Card, Collapse, Drawer, message, Popconfirm, Switch } from 'antd';
 import * as _ from 'lodash';
-import styles from 'onnet-portal/core/style.less';
-import { cardProps, reactJsonProps } from 'onnet-portal/core/utils/props';
+import styles from '@/pages/onnet-portal/core/style.less';
+import { cardProps, reactJsonProps } from '@/pages/onnet-portal/core/utils/props';
 import { useEffect, useState } from 'react';
 import ReactJson from 'react-json-view';
 import { useMediaQuery } from 'react-responsive';

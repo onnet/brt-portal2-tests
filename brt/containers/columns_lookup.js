@@ -1,5 +1,5 @@
 import { Button } from 'antd';
-import { gregorianToDate } from 'onnet-portal/core/utils/subroutine';
+import { gregorianToDate } from '@/pages/onnet-portal/core/utils/subroutine';
 import Moment from 'react-moment';
 import { getDvaApp, history } from 'umi';
 

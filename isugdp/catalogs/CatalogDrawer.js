@@ -1,5 +1,5 @@
 import { Drawer } from 'antd';
-import { reactJsonProps } from 'onnet-portal/core/utils/props';
+import { reactJsonProps } from '@/pages/onnet-portal/core/utils/props';
 import { useEffect, useState } from 'react';
 import ReactJson from 'react-json-view';
 import { useMediaQuery } from 'react-responsive';

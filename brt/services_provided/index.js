@@ -27,11 +27,11 @@ import {
   zbrtsDailyFeeDoc,
 } from '@/pages/brt-portal/services/zbrt';
 import { PageContainer } from '@ant-design/pro-components';
-import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
-import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
-import styles from 'onnet-portal/core/style.less';
-import { cardProps } from 'onnet-portal/core/utils/props';
-import { dateToGregorian, gregorianToDate } from 'onnet-portal/core/utils/subroutine';
+import HeaderSearch from '@/pages/onnet-portal/core/components/HeaderSearch';
+import gh_styles from '@/pages/onnet-portal/core/components/HeaderSearch/globhead.less';
+import styles from '@/pages/onnet-portal/core/style.less';
+import { cardProps } from '@/pages/onnet-portal/core/utils/props';
+import { dateToGregorian, gregorianToDate } from '@/pages/onnet-portal/core/utils/subroutine';
 import BRTChildrenTable from '../components/BRTChildrenTable';
 import DownloadDailyFeeCSV from '../components/DownloadDailyFeeCSV';
 import DownloadDailyFeeDoc from '../components/DownloadDailyFeeDoc';

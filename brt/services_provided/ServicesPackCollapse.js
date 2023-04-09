@@ -1,7 +1,7 @@
 import { branchEndObjects } from '@/pages/onnet-portal/core/utils/subroutine';
 import { Card, Collapse, Table } from 'antd';
-import styles from 'onnet-portal/core/style.less';
-import { cardProps } from 'onnet-portal/core/utils/props';
+import styles from '@/pages/onnet-portal/core/style.less';
+import { cardProps } from '@/pages/onnet-portal/core/utils/props';
 import { useEffect, useState } from 'react';
 import { useIntl } from 'umi';
 

@@ -1,15 +1,15 @@
 import { Button, Card, DatePicker, Form, Input, Table } from 'antd';
 import * as _ from 'lodash';
 import moment from 'moment';
-import { dateToGregorian } from 'onnet-portal/core/utils/subroutine';
+import { dateToGregorian } from '@/pages/onnet-portal/core/utils/subroutine';
 import { Fragment, useEffect, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
 
 import { zbrtContainerLookupByName, zbrtContainers } from '@/pages/brt-portal/services/zbrt';
 import { PageContainer } from '@ant-design/pro-components';
-import styles from 'onnet-portal/core/style.less';
-import { cardProps } from 'onnet-portal/core/utils/props';
+import styles from '@/pages/onnet-portal/core/style.less';
+import { cardProps } from '@/pages/onnet-portal/core/utils/props';
 import ContainerDrawer from '../components/ContainerDrawer';
 import { columns } from './columns_lookup';
 

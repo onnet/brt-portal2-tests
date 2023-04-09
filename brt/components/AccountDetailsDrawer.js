@@ -1,8 +1,8 @@
 import { zbrts } from '@/pages/brt-portal/services/zbrt';
 import { Card, Collapse, Drawer } from 'antd';
 import * as _ from 'lodash';
-import styles from 'onnet-portal/core/style.less';
-import { cardProps, reactJsonProps } from 'onnet-portal/core/utils/props';
+import styles from '@/pages/onnet-portal/core/style.less';
+import { cardProps, reactJsonProps } from '@/pages/onnet-portal/core/utils/props';
 import { useEffect, useState } from 'react';
 import ReactJson from 'react-json-view';
 import { useMediaQuery } from 'react-responsive';

@@ -2,7 +2,7 @@ import { zbrtContracts } from '@/pages/brt-portal/services/zbrt';
 import { Card, Table } from 'antd';
 import * as _ from 'lodash';
 import numeral from 'numeral';
-import { cardProps } from 'onnet-portal/core/utils/props';
+import { cardProps } from '@/pages/onnet-portal/core/utils/props';
 import { Fragment, useEffect, useState } from 'react';
 import Moment from 'react-moment';
 import { connect, useIntl } from 'umi';

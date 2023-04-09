@@ -1,8 +1,8 @@
 import { zbrts } from '@/pages/brt-portal/services/zbrt';
 import { SaveOutlined, UndoOutlined } from '@ant-design/icons';
 import { Button, Card, Table } from 'antd';
-import styles from 'onnet-portal/core/style.less';
-import { cardProps } from 'onnet-portal/core/utils/props';
+import styles from '@/pages/onnet-portal/core/style.less';
+import { cardProps } from '@/pages/onnet-portal/core/utils/props';
 import { Fragment, useEffect, useState } from 'react';
 import { connect, useIntl } from 'umi';
 

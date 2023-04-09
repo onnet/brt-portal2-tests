@@ -1,6 +1,6 @@
 import { Card, Table } from 'antd';
 import * as _ from 'lodash';
-import { cardProps } from 'onnet-portal/core/utils/props';
+import { cardProps } from '@/pages/onnet-portal/core/utils/props';
 import { connect, useIntl } from 'umi';
 import styles from './style.less';
 

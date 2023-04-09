@@ -34,9 +34,9 @@ import {
   zbrtLedgersByCnt,
   zbrtSyncContainerWithTOS,
 } from '@/pages/brt-portal/services/zbrt';
-import styles from 'onnet-portal/core/style.less';
-import { cardProps } from 'onnet-portal/core/utils/props';
-import { dateToGregorian, gregorianToDate } from 'onnet-portal/core/utils/subroutine';
+import styles from '@/pages/onnet-portal/core/style.less';
+import { cardProps } from '@/pages/onnet-portal/core/utils/props';
+import { dateToGregorian, gregorianToDate } from '@/pages/onnet-portal/core/utils/subroutine';
 import ContainerActionDrawer from './ContainerActionDrawer';
 import ManualPartiAmountSelector from './ManualPartiAmountSelector';
 import MaybeContTrainSelector from './MaybeContTrainSelector';

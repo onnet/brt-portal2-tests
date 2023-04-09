@@ -7,8 +7,8 @@ import {
 import { Button, Card, Collapse, DatePicker, Drawer, Form, InputNumber, message } from 'antd';
 import moment from 'moment';
 import numeral from 'numeral';
-import styles from 'onnet-portal/core/style.less';
-import { cardProps } from 'onnet-portal/core/utils/props';
+import styles from '@/pages/onnet-portal/core/style.less';
+import { cardProps } from '@/pages/onnet-portal/core/utils/props';
 import { Fragment, useEffect, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';

@@ -1,10 +1,10 @@
 import { PageContainer } from '@ant-design/pro-components';
 import { Button, Card, Switch, Table } from 'antd';
 import * as _ from 'lodash';
-import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
-import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
-import styles from 'onnet-portal/core/style.less';
-import { cardProps } from 'onnet-portal/core/utils/props';
+import HeaderSearch from '@/pages/onnet-portal/core/components/HeaderSearch';
+import gh_styles from '@/pages/onnet-portal/core/components/HeaderSearch/globhead.less';
+import styles from '@/pages/onnet-portal/core/style.less';
+import { cardProps } from '@/pages/onnet-portal/core/utils/props';
 import { Fragment, useEffect, useState } from 'react';
 import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';

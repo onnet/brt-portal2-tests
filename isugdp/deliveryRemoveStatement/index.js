@@ -2,7 +2,7 @@ import { InfoCircleOutlined } from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
 import { Table } from 'antd';
 import moment from 'moment';
-import info_details_fun from 'onnet-portal/core/components/info_details';
+import info_details_fun from '@/pages/onnet-portal/core/components/info_details';
 import { useEffect, useState } from 'react';
 import Moment from 'react-moment';
 import { connect, useIntl } from 'umi';

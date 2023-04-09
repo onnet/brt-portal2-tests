@@ -1,5 +1,5 @@
 import { PageContainer } from '@ant-design/pro-components';
-import { masonryBreakpointCols } from 'onnet-portal/core/utils/props';
+import { masonryBreakpointCols } from '@/pages/onnet-portal/core/utils/props';
 import { useEffect } from 'react';
 import Masonry from 'react-masonry-css';
 import { connect } from 'umi';

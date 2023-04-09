@@ -11,11 +11,11 @@ import { Button, Card, DatePicker, Popconfirm, Switch, Table, Tooltip } from 'an
 import * as _ from 'lodash';
 import moment from 'moment';
 import numeral from 'numeral';
-import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
-import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
-import styles from 'onnet-portal/core/style.less';
-import { cardProps } from 'onnet-portal/core/utils/props';
-import { dateToGregorian, gregorianToDate } from 'onnet-portal/core/utils/subroutine';
+import HeaderSearch from '@/pages/onnet-portal/core/components/HeaderSearch';
+import gh_styles from '@/pages/onnet-portal/core/components/HeaderSearch/globhead.less';
+import styles from '@/pages/onnet-portal/core/style.less';
+import { cardProps } from '@/pages/onnet-portal/core/utils/props';
+import { dateToGregorian, gregorianToDate } from '@/pages/onnet-portal/core/utils/subroutine';
 import { Fragment, useEffect, useState } from 'react';
 import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
