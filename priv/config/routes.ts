@@ -2,6 +2,7 @@ export default [
   { path: '/', redirect: '/ext/main' },
   {
     path: '/ext',
+    layout: false,
     component: '../pages/ext/layouts/BRTRULayout',
     routes: [
       {
@@ -36,12 +37,12 @@ export default [
   },
 
   { path: '/dashboard', redirect: '/int/brt/general_info' },
-  {
-    path: '/int',
-    component: '@/pages/brt-portal/layouts/BasicLayout',
-    Routes: ['@/pages/brt-portal/layouts/Authorized'],
-    authority: ['admin', 'user', 'reseller', 'faceless_sub_sub'],
-    routes: [
+//  {
+//    path: '/int',
+//    component: '@/pages/brt-portal/layouts/BasicLayout',
+//    Routes: ['@/pages/brt-portal/layouts/Authorized'],
+//    authority: ['admin', 'user', 'reseller', 'faceless_sub_sub'],
+//    routes: [
       {
         path: '/int/reseller_portal',
         name: 'reseller_portal',
@@ -64,7 +65,7 @@ export default [
       {
         path: '/int/brt',
         name: 'accounts',
-        icon: 'usergroup-add',
+        icon: 'UserSwitchOutlined',
         authority: ['reseller'],
         //     authority: ['354c50fb268bf2da40e317dee90f7de3', 'acff8fd6047d4c81dfeb0d4719342484'],
         routes: [
@@ -178,7 +179,7 @@ export default [
       },
       {
         name: 'accounting',
-        icon: 'account-book',
+        icon: 'AccountBookOutlined',
         path: '/int/fins',
         authority: ['consumer'],
         routes: [
@@ -235,8 +236,8 @@ export default [
         component: './brt-portal/brt/messages',
         icon: 'message',
       },
-    ],
-  },
+//    ],
+//  },
   {
     component: './brt-portal/404',
   },

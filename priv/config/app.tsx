@@ -1,0 +1,269 @@
+import { LogoutOutlined, UserOutlined } from '@ant-design/icons';
+import { history, useIntl } from '@umijs/max';
+import { Popconfirm } from 'antd';
+import { useEffect, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { FormattedMessage } from 'umi';
+import defaultSettings from '../config/defaultSettings';
+import logo from './pages/onnet-portal/core/assets/logo.svg';
+import MenuSelectLang from './pages/onnet-portal/core/components/MenuSelectLang';
+import EditUserDrawer from './pages/onnet-portal/core/components/UsersList/EditUserDrawer';
+import { errorConfig } from './requestErrorConfig';
+const isDev = process.env.NODE_ENV === 'development';
+const loginPath = '/login';
+const onnetLoginPath = '/onnetlogin';
+
+import ResellerChildFlush from './pages/onnet-portal/reseller/portal/components/ResellerChildFlush';
+import ResellerChildSearch from './pages/onnet-portal/reseller/portal/components/ResellerChildSearch';
+import ResellerCreateChild from './pages/onnet-portal/reseller/portal/components/ResellerCreateChild';
+import RsDemaskBtn from './pages/onnet-portal/reseller/portal/components/RsDemaskBtn';
+
+import styles from './pages/onnet-portal/core/style.less';
+import Authorized from './pages/onnet-portal/core/utils/Authorized';
+
+export async function getInitialState() {
+  console.log('Inside app.tsx getInitialState');
+  return {
+    settings: defaultSettings,
+  };
+}
+
+export const layout = ({ initialState, refresh, setInitialState }) => {
+  const [isEditUserDrawerVisible, setIsEditUserDrawerVisible] = useState(false);
+
+  const { formatMessage } = useIntl();
+
+  console.log('app.tsx layout initialState: ', initialState);
+  const kz_login = useSelector((state) => state.kz_login);
+  const kz_account = useSelector((state) => state.kz_account);
+  const kz_user = useSelector((state) => state.kz_user);
+  const authority = useSelector((state) => state.authority);
+  const lb_account = useSelector((state) => state.lb_account);
+  const global = useSelector((state) => state.global);
+  const dispatch = useDispatch();
+
+  console.log('wwwwww app.tsx layout authority: ', authority);
+
+  useEffect(() => {
+    console.log('wwwwww zzzzzz Inside useEffect !!!authority!!! layout app.tsx');
+    refresh();
+  }, [authority]);
+
+  useEffect(() => {
+    console.log('wwwwww Inside useEffect layout app.tsx');
+
+    if (kz_login?.data) {
+      if (dispatch) {
+        if (!kz_account.data) {
+          dispatch({
+            type: 'kz_account/refresh',
+            payload: { account_id: kz_login.data?.account_id },
+          });
+          dispatch({
+            type: 'brt_account/refresh',
+            payload: { account_id: kz_login.data?.account_id },
+          });
+        }
+        if (!kz_user?.data) {
+          dispatch({
+            type: 'kz_user/refresh',
+            payload: {
+              account_id: kz_login.data?.account_id,
+              owner_id: kz_login.data?.owner_id,
+            },
+          });
+        }
+        dispatch({
+          type: 'brt_user/debouncedRefresh',
+        });
+      }
+      const interval = setInterval(() => {
+        console.log('wwwwww app.tsx tick');
+        dispatch({
+          type: 'kz_login/check_auth',
+        });
+      }, 10000);
+      return () => {
+        console.log('wwwwww app.tsx Unticking it!');
+        dispatch({
+          type: 'kz_login/check_auth',
+        });
+        clearInterval(interval);
+      };
+    }
+    return () => {
+      console.log('wwwwww app.tsx kz_login.data yet...');
+      history.push('/ext/login');
+    };
+  }, [kz_account, kz_user, authority]);
+
+  const menuDataRender = (menuList) =>
+    menuList.map((item) => {
+      console.log('wwwwww IAM25 menuDataRender item: ', item);
+      const localItem = { ...item, children: item.children ? menuDataRender(item.children) : [] };
+      console.log('wwwwww IAM25 menuDataRender localItem: ', localItem);
+      return Authorized.check(item.authority, localItem, null);
+    });
+
+  const onEditUserDrawerClose = () => {
+    setIsEditUserDrawerVisible(false);
+  };
+
+  const onLogoutConfirmed = () => {
+    dispatch({
+      type: 'kz_login/logout',
+    });
+  };
+
+  const handleMenuCollapse = (payload) => {
+    console.log('app.tsx layout handleMenuCollapse payload: ', payload);
+    dispatch &&
+      dispatch({
+        type: 'global/changeLayoutCollapsed',
+        payload,
+      });
+  };
+
+  const transform_style = { transform: `translateY(-50%)` };
+
+  const extraConsumerContent = (
+    <div className={styles.extraContent}>
+      <div className={styles.statItem}>
+        <p>
+          {formatMessage({
+            id: 'reseller_portal.Account_status',
+            defaultMessage: 'Account status',
+          })}
+        </p>
+        <p>Active</p>
+      </div>
+      <div className={styles.statItem}>
+        <p>
+          {formatMessage({
+            id: 'reseller_portal.Current_balance',
+            defaultMessage: 'Current balance',
+          })}
+        </p>
+        {lb_account.data ? (
+          <NumberFormat
+            value={lb_account.data.account_balance}
+            displayType="text"
+            thousandSeparator=" "
+            decimalScale={2}
+            renderText={(value) => <div>{value} руб.</div>}
+          />
+        ) : null}
+      </div>
+      <div className={styles.statItem}>
+        <p>
+          {kz_user.data?.first_name ? `${kz_user.data.first_name} ` : ' '}
+          {kz_user.data?.last_name ? kz_user.data.last_name : ' '}
+        </p>
+        <p>{kz_account.data?.name ? `${kz_account.data?.name}` : ' '}</p>
+      </div>
+      {kz_account.data && kz_account.data.id !== kz_login.data?.account_id ? (
+        <div className={styles.statItem} style={transform_style}>
+          <RsDemaskBtn />
+        </div>
+      ) : null}
+    </div>
+  );
+
+  const extraResellerContent = kz_account?.data?.is_reseller ? (
+    [
+      <ResellerChildFlush key="extraFlush" />,
+      <ResellerChildSearch key="extraSearch" />,
+      <ResellerCreateChild key="extraCreate" />,
+    ]
+  ) : kz_account.data ? (
+    kz_account.data.id !== kz_login.data?.account_id ? (
+      <RsDemaskBtn />
+    ) : null
+  ) : null;
+
+  return {
+    menu: {
+      params: authority,
+      request: async (params, defaultMenuData) => {
+        console.log('wwwwww IAM25 Inside menu request params: ', params);
+        console.log('wwwwww IAM25 Inside menu request defaultMenuData: ', defaultMenuData);
+        //    return defaultMenuData;
+
+        var result = menuDataRender(defaultMenuData);
+
+        console.log('wwwwww IAM25 Inside menu request result: ', result);
+
+        return result;
+      },
+    },
+    actionsRender: () => [],
+ //   actionsRender: () => [<Question key="doc" />, <SelectLang key="SelectLang" />],
+    onPageChange: () => {
+      const { location } = history;
+      if (!kz_login?.data?.owner_id && location.pathname !== loginPath) {
+        console.log('app.tsx layout about to push to login kz_login: ', kz_login);
+        history.push(loginPath);
+      }
+    },
+
+//    extra: () => {
+//  //    kz_account?.data?.is_reseller ? extraResellerContent : extraConsumerContent;
+//      kz_account?.data?.is_reseller ? extraResellerContent : <span>Hello!!</span>;
+//    },
+
+    links: [
+      <span key="profile_link_key" onClick={() => setIsEditUserDrawerVisible(true)}>
+        <UserOutlined />
+        {!global.collapsed ? (
+          <span style={{ marginLeft: '10px' }}>
+            <FormattedMessage id="menu.account_portal.profile" defaultMessage="Profile" />
+          </span>
+        ) : null}
+      </span>,
+      <MenuSelectLang key="menu_select_lang_link_key" />,
+
+      <Popconfirm
+        key="logout+link_key"
+        title={`${formatMessage({
+          id: 'menu.account.logout',
+          defaultMessage: 'Logout',
+        })}?`}
+        okText={formatMessage({ id: 'core.Confirm', defaultMessage: 'Confirm' })}
+        cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+        onConfirm={() => {
+          onLogoutConfirmed();
+        }}
+      >
+        <LogoutOutlined />
+        {!global.collapsed ? (
+          <span style={{ marginLeft: '13px' }}>
+            <FormattedMessage id="menu.account.logout" defaultMessage="logout" />
+          </span>
+        ) : null}
+      </Popconfirm>,
+    ],
+    menuHeaderRender: undefined,
+
+    logo: logo,
+    onCollapse: (payload) => handleMenuCollapse,
+
+    childrenRender: (children) => {
+      return (
+        <>
+          {children}
+          <EditUserDrawer
+            selectedUser={kz_user.data?.id}
+            onDrawerClose={onEditUserDrawerClose}
+            isDrawerVisible={isEditUserDrawerVisible}
+          />
+        </>
+      );
+    },
+    ...initialState?.settings,
+    //    ...settings,
+  };
+};
+
+export const request = {
+  ...errorConfig,
+};
