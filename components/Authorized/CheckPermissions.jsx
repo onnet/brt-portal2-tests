@@ -1,5 +1,4 @@
 import { getDvaApp } from 'umi';
-import React from 'react';
 // eslint-disable-next-line import/no-cycle
 import PromiseRender from './PromiseRender';
 

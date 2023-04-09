@@ -1,52 +1,48 @@
-import React, { useState, useEffect, Fragment } from 'react';
-import * as _ from 'lodash';
-import Moment from 'react-moment';
-import moment from 'moment';
-import { useMediaQuery } from 'react-responsive';
-import { useIntl, connect } from 'umi';
 import {
+  CloudDownloadOutlined,
+  DeleteOutlined,
+  PlusCircleOutlined,
+  SaveOutlined,
+} from '@ant-design/icons';
+import {
+  Button,
+  Card,
+  Collapse,
   DatePicker,
   Drawer,
-  Timeline,
-  Collapse,
-  Card,
-  Table,
-  Tooltip,
-  Button,
+  message,
   Popconfirm,
   Switch,
-  message,
+  Table,
+  Timeline,
+  Tooltip,
 } from 'antd';
-import {
-  CloseOutlined,
-  EditOutlined,
-  SaveOutlined,
-  PlusCircleOutlined,
-  DeleteOutlined,
-  CheckOutlined,
-  CloudDownloadOutlined,
-} from '@ant-design/icons';
+import * as _ from 'lodash';
+import { Fragment, useEffect, useState } from 'react';
+import Moment from 'react-moment';
+import { useMediaQuery } from 'react-responsive';
+import { connect, useIntl } from 'umi';
 
-import { gregorianToDate, dateToGregorian } from 'onnet-portal/core/utils/subroutine';
 import {
-  zbrtLedgersByCnt,
   zbrtContainer,
+  zbrtContainerManualDischargeEvent,
+  zbrtContainerManualLatestEvent,
   zbrtContainerManualService,
   zbrtContainerManualServicesOnly,
   zbrtContainerManualStartPermit,
   zbrtContainerManualSvhIsOver,
-  zbrtContainerManualLatestEvent,
-  zbrtContainerManualDischargeEvent,
+  zbrtLedgersByCnt,
   zbrtSyncContainerWithTOS,
 } from '@/pages/brt-portal/services/zbrt';
-import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from 'onnet-portal/core/style.less';
+import { cardProps } from 'onnet-portal/core/utils/props';
+import { dateToGregorian, gregorianToDate } from 'onnet-portal/core/utils/subroutine';
 import ContainerActionDrawer from './ContainerActionDrawer';
-import RatesDrawerEditContainerServices from './RatesDrawerEditContainerServices';
-import MaybeGondolaSelector from './MaybeGondolaSelector';
-import MaybeContTrainSelector from './MaybeContTrainSelector';
 import ManualPartiAmountSelector from './ManualPartiAmountSelector';
+import MaybeContTrainSelector from './MaybeContTrainSelector';
 import MaybeDangerousSelector from './MaybeDangerousSelector';
+import MaybeGondolaSelector from './MaybeGondolaSelector';
+import RatesDrawerEditContainerServices from './RatesDrawerEditContainerServices';
 
 const { Panel } = Collapse;
 const dateFormat = 'YYYY-MM-DD';

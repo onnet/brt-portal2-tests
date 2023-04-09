@@ -1,9 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import { Drawer } from 'antd';
+import { reactJsonProps } from 'onnet-portal/core/utils/props';
+import { useEffect, useState } from 'react';
 import ReactJson from 'react-json-view';
 import { useMediaQuery } from 'react-responsive';
 import { connect } from 'umi';
-import { Drawer } from 'antd';
-import { reactJsonProps } from 'onnet-portal/core/utils/props';
 
 const CatalogDrawer = (props) => {
   const [data, setData] = useState({});

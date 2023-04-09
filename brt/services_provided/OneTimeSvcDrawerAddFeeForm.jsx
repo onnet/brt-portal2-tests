@@ -1,33 +1,8 @@
-import React, { useState, useEffect, Fragment, forwardRef } from 'react';
-import * as _ from 'lodash';
-import Moment from 'react-moment';
+import { zbrtDailyFeeManualService } from '@/pages/brt-portal/services/zbrt';
+import { Button, DatePicker, Form, InputNumber } from 'antd';
+import { useEffect } from 'react';
 import { useMediaQuery } from 'react-responsive';
-import { useIntl, connect } from 'umi';
-import moment from 'moment';
-import numeral from 'numeral';
-import {
-  DatePicker,
-  Drawer,
-  Card,
-  Table,
-  Button,
-  Form,
-  InputNumber,
-  Switch,
-  Popconfirm,
-} from 'antd';
-import { PlusCircleOutlined, DeleteOutlined } from '@ant-design/icons';
-import { gregorianToDate, dateToGregorian } from 'onnet-portal/core/utils/subroutine';
-import {
-  ledgers_by_source,
-  zbrtLedgersDebit,
-  zbrtLedgers,
-  zbrtDailyFeeManualService,
-} from '@/pages/brt-portal/services/zbrt';
-import { cardProps } from 'onnet-portal/core/utils/props';
-import styles from 'onnet-portal/core/style.less';
-import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
-import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
+import { connect, useIntl } from 'umi';
 
 let OneTimeSvcDrawerAddFeeForm = (props) => {
   const {

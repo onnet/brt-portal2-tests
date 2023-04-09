@@ -1,10 +1,10 @@
-import React, { useState, useEffect, Fragment } from 'react';
-import { connect, useIntl } from 'umi';
 import { PageHeaderWrapper } from '@ant-design/pro-layout';
 import { Card } from 'antd';
+import { Fragment, useEffect, useState } from 'react';
+import { connect, useIntl } from 'umi';
 //import ContainerDrawer from '@/pages/brt-portal/brt/components/ContainerDrawer';
-import ContainerDrawer from './LostContainerDrawer';
 import { zbrt_system_monitor } from '@/pages/brt-portal/services/zbrt';
+import ContainerDrawer from './LostContainerDrawer';
 
 const DSSyncPortal = (props) => {
   const [syncInfo, setSyncInfo] = useState(false);

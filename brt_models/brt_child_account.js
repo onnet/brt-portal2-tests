@@ -1,5 +1,5 @@
-import { getDvaApp } from 'umi';
 import { zbrtVariables } from '@/pages/brt-portal/services/zbrt';
+import { getDvaApp } from 'umi';
 
 const Model = {
   namespace: 'brt_child_account',

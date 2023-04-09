@@ -1,8 +1,7 @@
-import React from 'react';
+import { Card, Table } from 'antd';
 import * as _ from 'lodash';
-import { useIntl, connect } from 'umi';
-import { Table, Card } from 'antd';
 import { cardProps } from 'onnet-portal/core/utils/props';
+import { connect, useIntl } from 'umi';
 import styles from './style.less';
 
 const AccountDetails = (props) => {

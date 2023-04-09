@@ -1,11 +1,11 @@
-import React, { useEffect } from 'react';
-import { connect } from 'umi';
-import Masonry from 'react-masonry-css';
 import { PageContainer } from '@ant-design/pro-components';
 import { masonryBreakpointCols } from 'onnet-portal/core/utils/props';
-import AccountDetails from './AccountDetails';
-import AccountContracts from './AccountContracts';
+import { useEffect } from 'react';
+import Masonry from 'react-masonry-css';
+import { connect } from 'umi';
 import AccountContacts from './AccountContacts';
+import AccountContracts from './AccountContracts';
+import AccountDetails from './AccountDetails';
 
 const BRTPortal = (props) => {
   const { dispatch, kz_account, brt_account } = props;

@@ -1,10 +1,10 @@
-import React, { Fragment } from 'react';
-import { useIntl, connect } from 'umi';
+import { Fragment } from 'react';
+import { connect, useIntl } from 'umi';
 
 import { PageContainer } from '@ant-design/pro-components';
+import BRTChildrenTable from '../components/BRTChildrenTable';
 import Payments from './Payments';
 import Refunds from './Refunds';
-import BRTChildrenTable from '../components/BRTChildrenTable';
 
 const BRTPaymentsRefunds = (props) => {
   const { brt_child_account } = props;

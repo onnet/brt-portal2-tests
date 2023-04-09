@@ -1,21 +1,20 @@
-import React, { useEffect, useState, Fragment } from 'react';
-import Moment from 'react-moment';
-import moment from 'moment';
-import * as _ from 'lodash';
-import numeral from 'numeral';
+import { zbrtNewStakeholderApplications } from '@/pages/brt-portal/services/zbrt';
+import { InfoCircleOutlined } from '@ant-design/icons';
 import { PageHeaderWrapper } from '@ant-design/pro-layout';
-import { useIntl, connect, getDvaApp, history } from 'umi';
-import { InfoCircleOutlined, EditOutlined, CheckOutlined } from '@ant-design/icons';
-import { Card, Button, Table, Switch, Tooltip, Tag } from 'antd';
-import { useMediaQuery } from 'react-responsive';
-import { gregorianToDate, dateToGregorian } from 'onnet-portal/core/utils/subroutine';
+import { Card, Switch, Table } from 'antd';
+import * as _ from 'lodash';
+import moment from 'moment';
+import DetailsDrawer from 'onnet-portal/core/components/DetailsDrawer';
+import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
 import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
 import styles from 'onnet-portal/core/style.less';
-import table_styles from '../../brt/components/BRTChildrenTable.less';
 import { cardProps } from 'onnet-portal/core/utils/props';
-import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
-import DetailsDrawer from 'onnet-portal/core/components/DetailsDrawer';
-import { zbrtNewStakeholderApplications } from '@/pages/brt-portal/services/zbrt';
+import { dateToGregorian, gregorianToDate } from 'onnet-portal/core/utils/subroutine';
+import { Fragment, useEffect, useState } from 'react';
+import Moment from 'react-moment';
+import { useMediaQuery } from 'react-responsive';
+import { connect, useIntl } from 'umi';
+import table_styles from '../../brt/components/BRTChildrenTable.less';
 
 const NewStakeholdersApplications = (props) => {
   const { settings, kz_account, brt_children, brt_account, authority } = props;

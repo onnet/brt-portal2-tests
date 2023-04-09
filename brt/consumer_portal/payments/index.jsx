@@ -1,5 +1,5 @@
-import React, { Fragment } from 'react';
-import { useIntl, connect } from 'umi';
+import { Fragment } from 'react';
+import { connect, useIntl } from 'umi';
 
 import { PageHeaderWrapper } from '@ant-design/pro-layout';
 import Invoices from './Invoices';

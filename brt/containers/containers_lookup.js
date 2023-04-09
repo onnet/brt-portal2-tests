@@ -1,22 +1,17 @@
-import React, { useState, useEffect, Fragment } from 'react';
-import { useIntl, connect } from 'umi';
-import { Card, Switch, Table, DatePicker, Form, Input, Button } from 'antd';
-import { useMediaQuery } from 'react-responsive';
-import moment from 'moment';
+import { Button, Card, DatePicker, Form, Input, Table } from 'antd';
 import * as _ from 'lodash';
+import moment from 'moment';
 import { dateToGregorian } from 'onnet-portal/core/utils/subroutine';
+import { Fragment, useEffect, useState } from 'react';
+import { useMediaQuery } from 'react-responsive';
+import { connect, useIntl } from 'umi';
 
+import { zbrtContainerLookupByName, zbrtContainers } from '@/pages/brt-portal/services/zbrt';
 import { PageContainer } from '@ant-design/pro-components';
-import { zbrtContainers, zbrtContainerLookupByName } from '@/pages/brt-portal/services/zbrt';
-import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from 'onnet-portal/core/style.less';
-import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
-import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
+import { cardProps } from 'onnet-portal/core/utils/props';
 import ContainerDrawer from '../components/ContainerDrawer';
-import BRTChildrenTable from '../components/BRTChildrenTable';
 import { columns } from './columns_lookup';
-import DownloadCntListPDF from '../components/DownloadCntListPDF';
-import DownloadCntListCSV from '../components/DownloadCntListCSV';
 
 const { RangePicker } = DatePicker;
 

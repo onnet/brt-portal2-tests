@@ -1,7 +1,7 @@
 import { getDvaApp } from 'umi';
 import { zbrtVariables } from '@/pages/brt-portal/services/zbrt';
 
-const Model = {
+const BRTAccountModel = {
   namespace: 'brt_account',
 
   state: {},
@@ -32,4 +32,4 @@ const Model = {
   },
 };
 
-export default Model;
+export default BRTAccountModel;

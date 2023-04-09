@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
-import * as _ from 'lodash';
-import { getDvaApp, useIntl, connect } from 'umi';
 import { Select } from 'antd';
+import * as _ from 'lodash';
+import { useState } from 'react';
+import { connect, getDvaApp, useIntl } from 'umi';
 
 const { Option } = Select;
 

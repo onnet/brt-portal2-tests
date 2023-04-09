@@ -1,7 +1,6 @@
-import React from 'react';
+import { Space, Tag } from 'antd';
 import * as _ from 'lodash';
 import { getDvaApp } from 'umi';
-import { Tag, Space } from 'antd';
 
 const redux_state = getDvaApp()._store.getState();
 

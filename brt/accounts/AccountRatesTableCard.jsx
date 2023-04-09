@@ -1,10 +1,10 @@
-import React, { useState, useEffect, Fragment } from 'react';
-import { useIntl, connect } from 'umi';
-import { Card, Button, Table } from 'antd';
-import { UndoOutlined, SaveOutlined } from '@ant-design/icons';
 import { zbrts } from '@/pages/brt-portal/services/zbrt';
-import { cardProps } from 'onnet-portal/core/utils/props';
+import { SaveOutlined, UndoOutlined } from '@ant-design/icons';
+import { Button, Card, Table } from 'antd';
 import styles from 'onnet-portal/core/style.less';
+import { cardProps } from 'onnet-portal/core/utils/props';
+import { Fragment, useEffect, useState } from 'react';
+import { connect, useIntl } from 'umi';
 
 const AccountRatesCard = (props) => {
   const [rates, setRates] = useState(false);

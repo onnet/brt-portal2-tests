@@ -1,20 +1,20 @@
+import MenuSelectLang from '@/pages/onnet-portal/core/components/MenuSelectLang';
+import EditUserDrawer from '@/pages/onnet-portal/core/components/UsersList/EditUserDrawer';
+import styles from '@/pages/onnet-portal/core/style.less';
+import { LinkOutlined, LogoutOutlined, UserOutlined } from '@ant-design/icons';
 import ProLayout, { MenuDataItem } from '@ant-design/pro-layout';
+import { Popconfirm } from 'antd';
 import React, { useEffect, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
-import { history, Link, connect, useIntl, FormattedMessage, Outlet } from 'umi';
-import MenuSelectLang from '@/pages/onnet-portal/core/components/MenuSelectLang';
-import { Popconfirm } from 'antd';
-import Authorized from '../utils/Authorized';
+import { connect, FormattedMessage, history, Link, Outlet, useIntl } from 'umi';
 import BRTChildFlush from '../brt/components/BRTChildFlush';
 import BRTChildSearch from '../brt/components/BRTChildSearch';
 import BRTMaskDropDown from '../brt/components/BRTMaskDropDown';
-import { LinkOutlined, LogoutOutlined, UserOutlined } from '@ant-design/icons';
-import EditUserDrawer from '@/pages/onnet-portal/core/components/UsersList/EditUserDrawer';
 import RsDemaskBtn from '../brt/components/RsDemaskBtn.jsx';
-import styles from '@/pages/onnet-portal/core/style.less';
+import Authorized from '../utils/Authorized';
 
-import logo from '../assets/logo_w2.png';
 import logo_collapsed from '../assets/logo_collapsed.png';
+import logo from '../assets/logo_w2.png';
 // import logo_collapsed_b from '../assets/logo_collapsed_b.png';
 
 /**
@@ -24,8 +24,7 @@ import logo_collapsed from '../assets/logo_collapsed.png';
 const footerRender = () => <span />;
 
 const BasicLayout: React.FC = (props) => {
-  const { dispatch, collapsed, settings, kz_login, kz_account, kz_user, authority } =
-    props;
+  const { dispatch, collapsed, settings, kz_login, kz_account, kz_user, authority } = props;
   const { formatMessage } = useIntl();
   const [isEditUserDrawerVisible, setIsEditUserDrawerVisible] = useState(false);
 
@@ -105,18 +104,18 @@ const BasicLayout: React.FC = (props) => {
     styleToApply = { marginTop: '1.2em', textAlign: 'center' };
   }
 
-//  const menuDataRender = (menuList) =>
-//    menuList.map((item) => {
-//      const localItem = { ...item, children: item.children ? menuDataRender(item.children) : [] };
-//      return Authorized.check(item.authority, localItem, null) as MenuDataItem;
-//    });
+  //  const menuDataRender = (menuList) =>
+  //    menuList.map((item) => {
+  //      const localItem = { ...item, children: item.children ? menuDataRender(item.children) : [] };
+  //      return Authorized.check(item.authority, localItem, null) as MenuDataItem;
+  //    });
 
   const menuDataRender = (menuList) => {
-      console.log("IAMIAM2 menuList: ", menuList);
-      return menuList.map((item) => {
-          const localItem = { ...item, children: item.children ? menuDataRender(item.children) : [] };
-          return Authorized.check(item.authority, localItem, null) as MenuDataItem;
-      });
+    console.log('IAMIAM2 menuList: ', menuList);
+    return menuList.map((item) => {
+      const localItem = { ...item, children: item.children ? menuDataRender(item.children) : [] };
+      return Authorized.check(item.authority, localItem, null) as MenuDataItem;
+    });
   };
 
   const onEditUserDrawerClose = () => {

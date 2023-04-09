@@ -1,8 +1,7 @@
-import React from 'react';
-import * as _ from 'lodash';
 import { DownOutlined, UserOutlined } from '@ant-design/icons';
-import { Menu, Dropdown, Button, message } from 'antd';
-import { useIntl, connect, history } from 'umi';
+import { Button, Dropdown, message } from 'antd';
+import * as _ from 'lodash';
+import { connect, history, useIntl } from 'umi';
 
 const BRTMaskDropDown = (props) => {
   const { dispatch, brt_child_account, child_account, child_brief_users } = props;

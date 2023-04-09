@@ -1,12 +1,12 @@
-import React, { useEffect, useState, Fragment } from 'react';
-import * as _ from 'lodash';
-import { useIntl, connect } from 'umi';
 import { InfoCircleOutlined } from '@ant-design/icons';
-import { Table, Button, Card, Tag } from 'antd';
+import { Button, Card, Table, Tag } from 'antd';
+import * as _ from 'lodash';
+import { Fragment, useEffect, useState } from 'react';
+import { connect, useIntl } from 'umi';
 
 import { cardProps } from 'onnet-portal/core/utils/props';
-import styles from './style.less';
 import AccountDetailsDrawer from '../components/AccountDetailsDrawer';
+import styles from './style.less';
 
 const AccountDetails = (props) => {
   const { dispatch, kz_account, child_account, brt_child_account } = props;

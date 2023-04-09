@@ -1,7 +1,6 @@
-import React from 'react';
-import { useMediaQuery } from 'react-responsive';
-import { useIntl, connect } from 'umi';
 import { Drawer } from 'antd';
+import { useMediaQuery } from 'react-responsive';
+import { connect, useIntl } from 'umi';
 import RatesDrawerAccordion from './RatesDrawerAccordion';
 
 const RatesDrawer = (props) => {

@@ -1,16 +1,16 @@
-import React, { useEffect, useState, Fragment } from 'react';
-import * as _ from 'lodash';
-import { useIntl, connect } from 'umi';
-import { useMediaQuery } from 'react-responsive';
-import { Table, Card, Switch, Button } from 'antd';
 import { PageHeaderWrapper } from '@ant-design/pro-layout';
-import Moment from 'react-moment';
-import { cardProps } from 'onnet-portal/core/utils/props';
-import styles from 'onnet-portal/core/style.less';
+import { Button, Card, Switch, Table } from 'antd';
+import * as _ from 'lodash';
 import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
 import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
-import ControlCardDrawer from './ControlCardDrawer';
+import styles from 'onnet-portal/core/style.less';
+import { cardProps } from 'onnet-portal/core/utils/props';
+import { Fragment, useEffect, useState } from 'react';
+import Moment from 'react-moment';
+import { useMediaQuery } from 'react-responsive';
+import { connect, useIntl } from 'umi';
 import { isugdpCalculationControlCardList } from '../services/brt';
+import ControlCardDrawer from './ControlCardDrawer';
 
 const CalculationControlCardList = (props) => {
   const { kz_account } = props;

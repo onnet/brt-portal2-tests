@@ -1,7 +1,6 @@
-import React from 'react';
-import { connect } from 'dva';
 import { UserDeleteOutlined } from '@ant-design/icons';
 import { Button } from 'antd';
+import { connect } from 'dva';
 
 const BRTChildFlush = (props) => {
   const { dispatch, brt_child_account } = props;

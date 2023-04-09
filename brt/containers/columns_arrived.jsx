@@ -1,7 +1,6 @@
-import React from 'react';
-import { getDvaApp } from 'umi';
-import Moment from 'react-moment';
 import { gregorianToDate } from 'onnet-portal/core/utils/subroutine';
+import Moment from 'react-moment';
+import { getDvaApp } from 'umi';
 import { mk_seals } from '../utils/subroutines';
 
 const redux_state = getDvaApp()._store.getState();

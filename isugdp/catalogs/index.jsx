@@ -1,15 +1,15 @@
-import React, { useEffect, useState, Fragment } from 'react';
-import * as _ from 'lodash';
-import { useIntl, connect } from 'umi';
-import { Card, Switch, Select, Table } from 'antd';
 import { PageHeaderWrapper } from '@ant-design/pro-layout';
-import Moment from 'react-moment';
+import { Card, Select, Switch, Table } from 'antd';
+import * as _ from 'lodash';
 import moment from 'moment';
-import { useMediaQuery } from 'react-responsive';
 import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
 import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
 import styles from 'onnet-portal/core/style.less';
 import { cardProps } from 'onnet-portal/core/utils/props';
+import { Fragment, useEffect, useState } from 'react';
+import Moment from 'react-moment';
+import { useMediaQuery } from 'react-responsive';
+import { connect, useIntl } from 'umi';
 import { isugdpNsi, isugdpNsiMeta } from '../services/brt';
 import CatalogDrawer from './CatalogDrawer';
 

@@ -1,8 +1,7 @@
-import React from 'react';
-import { getDvaApp } from 'umi';
-import { Modal, Input } from 'antd';
 import { zbrtVariables } from '@/pages/brt-portal/services/zbrt';
+import { Input, Modal } from 'antd';
 import * as _ from 'lodash';
+import { getDvaApp } from 'umi';
 
 const { TextArea } = Input;
 

@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
-import { useIntl } from 'umi';
 import { Table } from 'antd';
+import { useState } from 'react';
+import { useIntl } from 'umi';
 
 import { id_to_uuid } from '@/pages/brt-portal/brt/utils/subroutines.jsx';
 import { CheckOutlined, CloseOutlined } from '@ant-design/icons';

@@ -1,19 +1,19 @@
-import React, { useEffect, useState, Fragment } from 'react';
-import Moment from 'react-moment';
+import { EditOutlined, InfoCircleOutlined } from '@ant-design/icons';
+import { Button, Card, Switch, Table, Tag, Tooltip } from 'antd';
 import * as _ from 'lodash';
 import numeral from 'numeral';
-import { useIntl, connect, getDvaApp, history } from 'umi';
-import { InfoCircleOutlined, EditOutlined } from '@ant-design/icons';
-import { Card, Button, Table, Switch, Tooltip, Tag } from 'antd';
-import { useMediaQuery } from 'react-responsive';
-import { gregorianToDate, dateToGregorian } from 'onnet-portal/core/utils/subroutine';
+import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
 import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
 import styles from 'onnet-portal/core/style.less';
-import table_styles from './BRTChildrenTable.less';
 import { cardProps } from 'onnet-portal/core/utils/props';
-import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
+import { gregorianToDate } from 'onnet-portal/core/utils/subroutine';
+import { Fragment, useEffect, useState } from 'react';
+import Moment from 'react-moment';
+import { useMediaQuery } from 'react-responsive';
+import { connect, getDvaApp, history, useIntl } from 'umi';
 import brtChildDocCommentModal from '../components/brtChildDocCommentModal';
 import AccountDetailsDrawerId from './AccountDetailsDrawerId';
+import table_styles from './BRTChildrenTable.less';
 
 const ResellerChildrenTable = (props) => {
   const { settings, kz_account, brt_children, brt_account, authority } = props;

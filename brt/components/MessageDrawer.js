@@ -1,32 +1,31 @@
-import React, { useState, useEffect, Fragment } from 'react';
+import {
+  zbrtMessages,
+  zbrtMessagesAtt,
+  zbrtMessagesComments,
+} from '@/pages/brt-portal/services/zbrt';
+import { FileOutlined, PlusCircleOutlined, UploadOutlined } from '@ant-design/icons';
+import {
+  Button,
+  Card,
+  Collapse,
+  Drawer,
+  Form,
+  List,
+  message as ant_message,
+  Tooltip,
+  Upload,
+} from 'antd';
+import styles from 'onnet-portal/core/style.less';
+import { cardProps, reactJsonProps } from 'onnet-portal/core/utils/props';
+import { gregorianToDate } from 'onnet-portal/core/utils/subroutine';
+import { Fragment, useEffect, useState } from 'react';
+import ReactHtmlParser from 'react-html-parser';
 import ReactJson from 'react-json-view';
-import { useMediaQuery } from 'react-responsive';
 import Moment from 'react-moment';
 import ReactQuill, { Quill } from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
-import ReactHtmlParser from 'react-html-parser';
-import { useIntl, connect } from 'umi';
-import {
-  Drawer,
-  Collapse,
-  Card,
-  Tooltip,
-  List,
-  Upload,
-  message as ant_message,
-  Button,
-  Form,
-} from 'antd';
-import { FileOutlined, UploadOutlined, PlusCircleOutlined } from '@ant-design/icons';
-import {
-  zbrtMessages,
-  zbrtMessagesComments,
-  zbrtMessagesAtt,
-} from '@/pages/brt-portal/services/zbrt';
-import { reactJsonProps } from 'onnet-portal/core/utils/props';
-import { gregorianToDate } from 'onnet-portal/core/utils/subroutine';
-import { cardProps } from 'onnet-portal/core/utils/props';
-import styles from 'onnet-portal/core/style.less';
+import { useMediaQuery } from 'react-responsive';
+import { connect, useIntl } from 'umi';
 import DownloadMsgAtt from './DownloadMsgAtt';
 
 const { Panel } = Collapse;

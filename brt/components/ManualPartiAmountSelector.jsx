@@ -1,7 +1,7 @@
-import React, { Fragment } from 'react';
-import { connect, useIntl } from 'umi';
 import { DownOutlined } from '@ant-design/icons';
-import { Modal, Dropdown, Menu } from 'antd';
+import { Dropdown, Modal } from 'antd';
+import { Fragment } from 'react';
+import { connect, useIntl } from 'umi';
 
 import { zbrtContainerManualPartiAmount } from '@/pages/brt-portal/services/zbrt';
 

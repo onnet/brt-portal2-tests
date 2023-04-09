@@ -1,6 +1,6 @@
 import { zbrtChildren } from '@/pages/brt-portal/services/zbrt';
 
-const Model = {
+const BRTChildrenModel = {
   namespace: 'brt_children',
 
   state: {},
@@ -28,4 +28,4 @@ const Model = {
   },
 };
 
-export default Model;
+export default BRTChildrenModel;

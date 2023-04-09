@@ -1,6 +1,6 @@
-import { getDvaApp } from 'umi';
-import { saga } from 'dva';
 import { zbrtUser } from '@/pages/brt-portal/services/zbrt';
+import { saga } from 'dva';
+import { getDvaApp } from 'umi';
 
 const BRTUserModel = {
   namespace: 'brt_user',

@@ -1,5 +1,4 @@
 import { defineConfig } from '@umijs/max';
-import { join } from 'path';
 import defaultSettings from './defaultSettings';
 import routes from './routes';
 
@@ -24,10 +23,10 @@ export default defineConfig({
     locale: true,
     ...defaultSettings,
   },
-//  moment2dayjs: {
-//    preset: 'antd',
-//    plugins: ['duration'],
-//  },
+  //  moment2dayjs: {
+  //    preset: 'antd',
+  //    plugins: ['duration'],
+  //  },
   locale: {
     // default zh-CN
     default: 'zh-CN',
@@ -38,11 +37,11 @@ export default defineConfig({
   antd: {},
   request: {},
   access: {},
-//  headScripts: [
-//    { src: '/scripts/loading.js', async: true },
-//  ],
+  //  headScripts: [
+  //    { src: '/scripts/loading.js', async: true },
+  //  ],
   presets: ['umi-presets-pro'],
- extraBabelPlugins: [
+  extraBabelPlugins: [
     [
       'module-resolver',
       {
@@ -53,7 +52,7 @@ export default defineConfig({
         },
       },
     ],
-   // 'transform-remove-console',
+    // 'transform-remove-console',
   ],
 
   mfsu: {

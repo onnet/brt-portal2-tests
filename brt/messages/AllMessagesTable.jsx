@@ -1,31 +1,31 @@
-import React, { useEffect, useState, Fragment } from 'react';
-import Moment from 'react-moment';
-import * as _ from 'lodash';
-import ReactQuill, { Quill } from 'react-quill';
-import 'react-quill/dist/quill.snow.css';
-import { useIntl, connect, history } from 'umi';
-import { UploadOutlined, PlusCircleOutlined } from '@ant-design/icons';
+import { zbrtMessages } from '@/pages/brt-portal/services/zbrt';
+import { PlusCircleOutlined, UploadOutlined } from '@ant-design/icons';
 import {
-  Card,
+  Alert,
   Button,
-  Table,
-  Switch,
-  Tooltip,
+  Card,
+  Checkbox,
   Form,
   Input,
   message as ant_message,
+  Switch,
+  Table,
+  Tooltip,
   Upload,
-  Alert,
-  Checkbox,
 } from 'antd';
-import { useMediaQuery } from 'react-responsive';
-import { gregorianToDate } from 'onnet-portal/core/utils/subroutine';
-import { zbrtMessages } from '@/pages/brt-portal/services/zbrt';
+import * as _ from 'lodash';
+import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
 import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
 import styles from 'onnet-portal/core/style.less';
-import table_styles from '../components/BRTChildrenTable.less';
 import { cardProps } from 'onnet-portal/core/utils/props';
-import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
+import { gregorianToDate } from 'onnet-portal/core/utils/subroutine';
+import { Fragment, useEffect, useState } from 'react';
+import Moment from 'react-moment';
+import ReactQuill, { Quill } from 'react-quill';
+import 'react-quill/dist/quill.snow.css';
+import { useMediaQuery } from 'react-responsive';
+import { connect, history, useIntl } from 'umi';
+import table_styles from '../components/BRTChildrenTable.less';
 import MessageDrawer from '../components/MessageDrawer';
 
 const ResellerChildrenTable = (props) => {

@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
-import download from 'downloadjs';
-import { Button } from 'antd';
-import { DownloadOutlined } from '@ant-design/icons';
 import { zbrtMessagesAtt } from '@/pages/brt-portal/services/zbrt';
+import { DownloadOutlined } from '@ant-design/icons';
+import { Button } from 'antd';
+import download from 'downloadjs';
+import { useState } from 'react';
 
 const DownloadMsgAtt = (props) => {
   const [isLoading, setIsLoading] = useState(false);

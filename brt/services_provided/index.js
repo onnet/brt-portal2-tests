@@ -1,41 +1,40 @@
-import React, { useState, useEffect, Fragment, useRef } from 'react';
-import { useIntl, connect } from 'umi';
-import { Card, Switch, Table, DatePicker, Button, Popconfirm, Tooltip, message } from 'antd';
 import {
-  SendOutlined,
-  EditOutlined,
   CheckOutlined,
-  DeleteOutlined,
-  PlusCircleOutlined,
-  ReloadOutlined,
   ClearOutlined,
-  EyeOutlined,
+  DeleteOutlined,
+  EditOutlined,
   EyeInvisibleOutlined,
+  EyeOutlined,
+  ReloadOutlined,
+  SendOutlined,
   WarningOutlined,
 } from '@ant-design/icons';
-import { useMediaQuery } from 'react-responsive';
-import Moment from 'react-moment';
-import moment from 'moment';
+import { Button, Card, DatePicker, message, Popconfirm, Switch, Table, Tooltip } from 'antd';
 import * as _ from 'lodash';
+import moment from 'moment';
 import numeral from 'numeral';
+import { Fragment, useEffect, useRef, useState } from 'react';
+import Moment from 'react-moment';
+import { useMediaQuery } from 'react-responsive';
+import { connect, useIntl } from 'umi';
 
-import { PageContainer } from '@ant-design/pro-components';
 import {
+  zbrtDailyFeeHideFromCustomers,
+  zbrtDailyFeeManualServicesOnly,
+  zbrtDailyFeeTo1C,
+  zbrtDailyFeeToDv,
   zbrtsDailyFee,
   zbrtsDailyFeeDoc,
-  zbrtDailyFeeManualServicesOnly,
-  zbrtDailyFeeToDv,
-  zbrtDailyFeeTo1C,
-  zbrtDailyFeeHideFromCustomers,
 } from '@/pages/brt-portal/services/zbrt';
-import { cardProps } from 'onnet-portal/core/utils/props';
+import { PageContainer } from '@ant-design/pro-components';
+import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
 import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
 import styles from 'onnet-portal/core/style.less';
-import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
-import { gregorianToDate, dateToGregorian } from 'onnet-portal/core/utils/subroutine';
-import DownloadDailyFeeDoc from '../components/DownloadDailyFeeDoc';
-import DownloadDailyFeeCSV from '../components/DownloadDailyFeeCSV';
+import { cardProps } from 'onnet-portal/core/utils/props';
+import { dateToGregorian, gregorianToDate } from 'onnet-portal/core/utils/subroutine';
 import BRTChildrenTable from '../components/BRTChildrenTable';
+import DownloadDailyFeeCSV from '../components/DownloadDailyFeeCSV';
+import DownloadDailyFeeDoc from '../components/DownloadDailyFeeDoc';
 import OneTimeSvcDrawer from './OneTimeSvcDrawer';
 
 const { RangePicker } = DatePicker;

@@ -1,11 +1,9 @@
-import React from 'react';
+import { Card, Drawer } from 'antd';
+import styles from 'onnet-portal/core/style.less';
+import { cardProps, reactJsonProps } from 'onnet-portal/core/utils/props';
 import ReactJson from 'react-json-view';
 import { useMediaQuery } from 'react-responsive';
 import { connect } from 'umi';
-import { Drawer, Card } from 'antd';
-import { reactJsonProps } from 'onnet-portal/core/utils/props';
-import { cardProps } from 'onnet-portal/core/utils/props';
-import styles from 'onnet-portal/core/style.less';
 
 const BRTChildContractDetailsDrawer = (props) => {
   const {

@@ -1,6 +1,5 @@
-import React from 'react';
-import { history, connect } from 'umi';
 import { Button } from 'antd';
+import { connect, history } from 'umi';
 
 const RsDemaskBtn = (props) => {
   const { dispatch } = props;

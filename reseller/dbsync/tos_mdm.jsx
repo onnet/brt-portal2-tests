@@ -1,7 +1,7 @@
-import React, { useState, useEffect, Fragment } from 'react';
-import { connect, useIntl } from 'umi';
-import { PageHeaderWrapper } from '@ant-design/pro-layout';
 import { zbrt_system_monitor } from '@/pages/brt-portal/services/zbrt';
+import { PageHeaderWrapper } from '@ant-design/pro-layout';
+import { Fragment, useEffect, useState } from 'react';
+import { connect, useIntl } from 'umi';
 import TOS_Stakeholders from './TOS_Stakeholders';
 
 const DSSyncTOS = (props) => {

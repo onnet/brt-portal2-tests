@@ -1,11 +1,11 @@
-import React, { Fragment } from 'react';
-import { useIntl, connect } from 'umi';
-import { Card, Table } from 'antd';
-import Moment from 'react-moment';
 import { CheckOutlined, CloseOutlined } from '@ant-design/icons';
+import { Card, Table } from 'antd';
+import { Fragment } from 'react';
+import Moment from 'react-moment';
+import { connect, useIntl } from 'umi';
 
-import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from 'onnet-portal/core/style.less';
+import { cardProps } from 'onnet-portal/core/utils/props';
 import { gregorianToDate } from 'onnet-portal/core/utils/subroutine';
 
 const TOS_Stakeholders = (props) => {

@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
-import download from 'downloadjs';
-import { Button } from 'antd';
 import { DownloadOutlined } from '@ant-design/icons';
+import { Button } from 'antd';
+import download from 'downloadjs';
+import { useState } from 'react';
 import { bp1cAttachment } from '../../services/zbrt';
 
 const DownloadDoc = (props) => {

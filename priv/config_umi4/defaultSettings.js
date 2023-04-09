@@ -1,5 +1,5 @@
 const Settings = {
-//  navTheme: 'dark',
+  //  navTheme: 'dark',
 
   colorPrimary: '#e30613',
   colorSecondary: '#2a2f49',

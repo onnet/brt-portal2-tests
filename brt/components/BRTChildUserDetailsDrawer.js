@@ -1,14 +1,13 @@
-import React, { useState, useEffect, Fragment } from 'react';
-import ReactJson from 'react-json-view';
-import * as _ from 'lodash';
-import { useMediaQuery } from 'react-responsive';
-import { useIntl, connect } from 'umi';
-import { Button, Drawer, Collapse, Card, Switch, Popconfirm, message } from 'antd';
+import { zbrtUserBRT, zbrtUserVariables } from '@/pages/brt-portal/services/zbrt';
 import { RedoOutlined } from '@ant-design/icons';
-import { zbrtUserVariables, zbrtUserBRT } from '@/pages/brt-portal/services/zbrt';
-import { reactJsonProps } from 'onnet-portal/core/utils/props';
-import { cardProps } from 'onnet-portal/core/utils/props';
+import { Button, Card, Collapse, Drawer, message, Popconfirm, Switch } from 'antd';
+import * as _ from 'lodash';
 import styles from 'onnet-portal/core/style.less';
+import { cardProps, reactJsonProps } from 'onnet-portal/core/utils/props';
+import { useEffect, useState } from 'react';
+import ReactJson from 'react-json-view';
+import { useMediaQuery } from 'react-responsive';
+import { connect, useIntl } from 'umi';
 
 const { Panel } = Collapse;
 

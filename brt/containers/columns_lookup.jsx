@@ -1,9 +1,7 @@
-import React from 'react';
-import { getDvaApp, history } from 'umi';
 import { Button } from 'antd';
-import Moment from 'react-moment';
 import { gregorianToDate } from 'onnet-portal/core/utils/subroutine';
-import { mk_seals } from '../utils/subroutines';
+import Moment from 'react-moment';
+import { getDvaApp, history } from 'umi';
 
 const redux_state = getDvaApp()._store.getState();
 

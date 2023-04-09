@@ -1,6 +1,6 @@
-import React from 'react';
-import { Redirect, connect } from 'umi';
 import pathToRegexp from 'path-to-regexp';
+import React from 'react';
+import { connect, Redirect } from 'umi';
 import Authorized from '../utils/Authorized';
 
 const getRouteAuthority = (path: string, routeData) => {

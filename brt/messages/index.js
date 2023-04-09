@@ -1,6 +1,5 @@
-import React from 'react';
-import { useIntl, connect } from 'umi';
 import { PageContainer } from '@ant-design/pro-components';
+import { connect, useIntl } from 'umi';
 import AllMessagesTable from './AllMessagesTable';
 
 const BRTPortal = (props) => {

@@ -1,8 +1,8 @@
-import React, { Fragment, useState, useEffect } from 'react';
-import * as _ from 'lodash';
-import { connect } from 'umi';
-import { Card, Switch } from 'antd';
 import { zbrtVariables } from '@/pages/brt-portal/services/zbrt';
+import { Card, Switch } from 'antd';
+import * as _ from 'lodash';
+import { useEffect, useState } from 'react';
+import { connect } from 'umi';
 
 const ResellerAccountIdRoles = (props) => {
   const [isLoading, setIsLoading] = useState({});

@@ -1,12 +1,12 @@
-import React, { useState, useEffect, Fragment } from 'react';
-import { useIntl, connect } from 'umi';
-import { findPhoneNumbersInText } from 'libphonenumber-js';
-import { Table, Card, Tag } from 'antd';
-import { CheckOutlined, CloseOutlined } from '@ant-design/icons';
-import { cardProps } from 'onnet-portal/core/utils/props';
 import { zbrtContacts } from '@/pages/brt-portal/services/zbrt';
-import styles from './style.less';
+import { CheckOutlined, CloseOutlined } from '@ant-design/icons';
+import { Card, Table, Tag } from 'antd';
+import { findPhoneNumbersInText } from 'libphonenumber-js';
+import { cardProps } from 'onnet-portal/core/utils/props';
+import { Fragment, useEffect, useState } from 'react';
+import { connect, useIntl } from 'umi';
 import BRTChildUserDetailsDrawer from '../components/BRTChildUserDetailsDrawer';
+import styles from './style.less';
 
 const AccountContacts = (props) => {
   const [dataSource, setDataSource] = useState([]);

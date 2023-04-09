@@ -1,21 +1,21 @@
-import React, { useState, useEffect, Fragment } from 'react';
-import { useIntl, connect } from 'umi';
 import { Card, Switch, Table } from 'antd';
-import { useMediaQuery } from 'react-responsive';
 import * as _ from 'lodash';
 import moment from 'moment';
+import { Fragment, useEffect, useState } from 'react';
+import { useMediaQuery } from 'react-responsive';
+import { connect, useIntl } from 'umi';
 
-import { PageHeaderWrapper } from '@ant-design/pro-layout';
 import { zbrtContainers } from '@/pages/brt-portal/services/zbrt';
-import { cardProps } from 'onnet-portal/core/utils/props';
-import styles from 'onnet-portal/core/style.less';
+import { PageHeaderWrapper } from '@ant-design/pro-layout';
 import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
 import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
-import ContainerDrawer from './ContainerDrawer';
-import { columns } from '../../containers/columns_at_terminal';
-import DownloadCntListPDF from '../../components/DownloadCntListPDF';
-import DownloadCntListCSV from '../../components/DownloadCntListCSV';
+import styles from 'onnet-portal/core/style.less';
+import { cardProps } from 'onnet-portal/core/utils/props';
 import { dateToGregorian } from 'onnet-portal/core/utils/subroutine';
+import DownloadCntListCSV from '../../components/DownloadCntListCSV';
+import DownloadCntListPDF from '../../components/DownloadCntListPDF';
+import { columns } from '../../containers/columns_at_terminal';
+import ContainerDrawer from './ContainerDrawer';
 
 const BRTContainers = (props) => {
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });

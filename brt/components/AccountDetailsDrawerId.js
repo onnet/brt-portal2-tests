@@ -1,15 +1,14 @@
-import React, { useState, useEffect } from 'react';
-import ReactJson from 'react-json-view';
+import { zbrtVariables } from '@/pages/brt-portal/services/zbrt';
+import { Card, Collapse, Drawer } from 'antd';
 import * as _ from 'lodash';
-import { useMediaQuery } from 'react-responsive';
-import { useIntl, connect } from 'umi';
-import { Drawer, Collapse, Card } from 'antd';
-import { reactJsonProps } from 'onnet-portal/core/utils/props';
-import { cardProps } from 'onnet-portal/core/utils/props';
 import styles from 'onnet-portal/core/style.less';
+import { cardProps, reactJsonProps } from 'onnet-portal/core/utils/props';
+import { useEffect, useState } from 'react';
+import ReactJson from 'react-json-view';
+import { useMediaQuery } from 'react-responsive';
+import { connect, useIntl } from 'umi';
 import ResellerAccountIdRoles from './ResellerAccountIdRoles';
 import ResellerAccountIdTags from './ResellerAccountIdTags';
-import { zbrtVariables } from '@/pages/brt-portal/services/zbrt';
 
 const { Panel } = Collapse;
 

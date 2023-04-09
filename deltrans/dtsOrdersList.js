@@ -1,7 +1,7 @@
-import React, { useEffect, useState } from 'react';
-import { useIntl, connect } from 'umi';
-import { Table } from 'antd';
 import { PageContainer } from '@ant-design/pro-components';
+import { Table } from 'antd';
+import { useEffect, useState } from 'react';
+import { connect, useIntl } from 'umi';
 import { listOrders } from './services/deltrans';
 
 const DtsOrdersList = (props) => {

@@ -1,33 +1,25 @@
-import React, { useState, useEffect, Fragment } from 'react';
-import Masonry from 'react-masonry-css';
-import { PageContainer } from '@ant-design/pro-components';
 import {
-  zbrtDailyFeesState,
-  zbrtDailyFeeToDv,
-  zbrtDailyFeeTo1C,
-  zbrtDailyFeeBatchToDv,
   zbrtDailyFeeBatchTo1C,
+  zbrtDailyFeeBatchToDv,
+  zbrtDailyFeesState,
+  zbrtDailyFeeTo1C,
+  zbrtDailyFeeToDv,
 } from '@/pages/brt-portal/services/zbrt';
-import { masonryBreakpointCols } from 'onnet-portal/core/utils/props';
-import Moment from 'react-moment';
-import moment from 'moment';
+import { CheckOutlined, SendOutlined, WarningOutlined } from '@ant-design/icons';
+import { PageContainer } from '@ant-design/pro-components';
+import { Button, Card, DatePicker, Popconfirm, Switch, Table, Tooltip } from 'antd';
 import * as _ from 'lodash';
+import moment from 'moment';
 import numeral from 'numeral';
-import { useIntl, connect, getDvaApp, history } from 'umi';
-import {
-  WarningOutlined,
-  InfoCircleOutlined,
-  EditOutlined,
-  SendOutlined,
-  CheckOutlined,
-} from '@ant-design/icons';
-import { DatePicker, Card, Button, Table, Switch, Tooltip, Tag, Popconfirm } from 'antd';
-import { useMediaQuery } from 'react-responsive';
-import { gregorianToDate, dateToGregorian } from 'onnet-portal/core/utils/subroutine';
+import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
 import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
 import styles from 'onnet-portal/core/style.less';
 import { cardProps } from 'onnet-portal/core/utils/props';
-import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
+import { dateToGregorian, gregorianToDate } from 'onnet-portal/core/utils/subroutine';
+import { Fragment, useEffect, useState } from 'react';
+import Moment from 'react-moment';
+import { useMediaQuery } from 'react-responsive';
+import { connect, getDvaApp, history, useIntl } from 'umi';
 
 const NatalyDreams = (props) => {
   const { settings, kz_account, brt_account, authority } = props;

@@ -1,30 +1,17 @@
-import React, { useState, useEffect, Fragment } from 'react';
-import { useMediaQuery } from 'react-responsive';
-import numeral from 'numeral';
-import moment from 'moment';
-import { useIntl, connect } from 'umi';
-import {
-  Drawer,
-  Collapse,
-  Card,
-  Table,
-  Input,
-  InputNumber,
-  Form,
-  Button,
-  message,
-  DatePicker,
-} from 'antd';
-import { zbrts, zbrtContainerManualServices } from '@/pages/brt-portal/services/zbrt';
-import { cardProps } from 'onnet-portal/core/utils/props';
-import styles from 'onnet-portal/core/style.less';
+import { zbrtContainerManualServices, zbrts } from '@/pages/brt-portal/services/zbrt';
 import {
   branchEndObjects,
   dateToGregorian,
   gregorianToDate,
 } from '@/pages/onnet-portal/core/utils/subroutine';
-import ServicesPackCollapse from '../services_provided/ServicesPackCollapse';
-import StorageServicesCollapse from '../services_provided/StorageServicesCollapse';
+import { Button, Card, Collapse, DatePicker, Drawer, Form, InputNumber, message } from 'antd';
+import moment from 'moment';
+import numeral from 'numeral';
+import styles from 'onnet-portal/core/style.less';
+import { cardProps } from 'onnet-portal/core/utils/props';
+import { Fragment, useEffect, useState } from 'react';
+import { useMediaQuery } from 'react-responsive';
+import { connect, useIntl } from 'umi';
 import RatesDrawerAccordion from '../services_provided/RatesDrawerAccordion';
 
 const { Panel } = Collapse;

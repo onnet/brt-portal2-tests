@@ -1,5 +1,5 @@
-import { connect, history } from 'umi';
 import { zbrtUserTOS } from '@/pages/brt-portal/services/zbrt';
+import { connect, history } from 'umi';
 
 const BRTPaymentsRefunds = (props) => {
   const { kz_user, kz_account } = props;

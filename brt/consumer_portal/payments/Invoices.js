@@ -1,20 +1,20 @@
-import React, { useState, useEffect, Fragment } from 'react';
-import { useIntl, connect } from 'umi';
 import { Card, Switch, Table } from 'antd';
-import { useMediaQuery } from 'react-responsive';
-import Moment from 'react-moment';
+import * as _ from 'lodash';
 import moment from 'moment';
 import numeral from 'numeral';
-import * as _ from 'lodash';
+import { Fragment, useEffect, useState } from 'react';
+import Moment from 'react-moment';
+import { useMediaQuery } from 'react-responsive';
+import { connect, useIntl } from 'umi';
 
 import { zbrtsAPPI } from '@/pages/brt-portal/services/zbrt';
-import { cardProps } from 'onnet-portal/core/utils/props';
-import styles from 'onnet-portal/core/style.less';
 import HeaderSearch from 'onnet-portal/core/components/HeaderSearch';
+import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
+import styles from 'onnet-portal/core/style.less';
+import { cardProps } from 'onnet-portal/core/utils/props';
+import { dateToGregorian, gregorianToDate } from 'onnet-portal/core/utils/subroutine';
 import AddInvoice from './AddInvoice';
 import DownloadAPPIDoc from './DownloadAPPIDoc';
-import gh_styles from 'onnet-portal/core/components/HeaderSearch/globhead.less';
-import { gregorianToDate, dateToGregorian } from 'onnet-portal/core/utils/subroutine';
 
 const Invoices = (props) => {
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
