@@ -46,7 +46,7 @@ const DSSyncPortal = (props) => {
   };
 
   return syncInfo ? (
-    <PageHeaderWrapper
+    <PageContainer
       breadcrumb={false}
       title={formatMessage({
         id: 'menu.dbsync.containers',
@@ -83,7 +83,7 @@ const DSSyncPortal = (props) => {
           isCntDrawerVisible={isCntDrawerVisible}
         />
       </Fragment>
-    </PageHeaderWrapper>
+    </PageContainer>
   ) : null;
 };
 

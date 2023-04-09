@@ -95,7 +95,7 @@ const DeliveryRemoveStatement = (props) => {
   ];
 
   return (
-    <PageHeaderWrapper>
+    <PageContainer>
       <Table
         dataSource={dataSource}
         rowKey="id"
@@ -105,7 +105,7 @@ const DeliveryRemoveStatement = (props) => {
         loading={dataSourceLoading}
         style={{ backgroundColor: 'white' }}
       />
-    </PageHeaderWrapper>
+    </PageContainer>
   );
 };
 

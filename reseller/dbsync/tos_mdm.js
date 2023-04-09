@@ -32,7 +32,7 @@ const DSSyncTOS = (props) => {
   }
 
   return syncInfo ? (
-    <PageHeaderWrapper
+    <PageContainer
       breadcrumb={false}
       title={formatMessage({
         id: 'menu.dbsync.tos_mdm',
@@ -43,7 +43,7 @@ const DSSyncTOS = (props) => {
       <Fragment>
         <TOS_Stakeholders syncInfo={syncInfo} />
       </Fragment>
-    </PageHeaderWrapper>
+    </PageContainer>
   ) : null;
 };
 

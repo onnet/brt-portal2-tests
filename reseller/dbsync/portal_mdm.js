@@ -32,7 +32,7 @@ const DSSyncPortal = (props) => {
   }
 
   return syncInfo ? (
-    <PageHeaderWrapper
+    <PageContainer
       breadcrumb={false}
       title={formatMessage({
         id: 'menu.dbsync.portal_mdm',
@@ -43,7 +43,7 @@ const DSSyncPortal = (props) => {
       <Fragment>
         <PortalStakeholders syncInfo={syncInfo} />
       </Fragment>
-    </PageHeaderWrapper>
+    </PageContainer>
   ) : null;
 };
 

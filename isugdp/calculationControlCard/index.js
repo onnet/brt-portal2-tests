@@ -103,7 +103,7 @@ const CalculationControlCardList = (props) => {
   };
 
   return (
-    <PageHeaderWrapper
+    <PageContainer
       title={formatMessage({
         id: 'core.calculation-control',
         defaultMessage: 'Calculation control',
@@ -159,7 +159,7 @@ const CalculationControlCardList = (props) => {
           isDrawerVisible={isDrawerVisible}
         />
       </Fragment>
-    </PageHeaderWrapper>
+    </PageContainer>
   );
 };
 

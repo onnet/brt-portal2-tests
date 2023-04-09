@@ -221,7 +221,7 @@ const DFRebuilds = (props) => {
   };
 
   return (
-    <PageHeaderWrapper
+    <PageContainer
       breadcrumb={false}
       title={formatMessage({ id: 'menu.dbsync.late_rebuilds', defaultMessage: 'Late rebuilds' })}
       key="pagewrapperaappp"
@@ -280,7 +280,7 @@ const DFRebuilds = (props) => {
           details={selectedRecord}
         />
       </Fragment>
-    </PageHeaderWrapper>
+    </PageContainer>
   );
 };
 

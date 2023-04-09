@@ -89,7 +89,7 @@ const BRTContainers = (props) => {
   if (!brt_account) return null;
 
   return (
-    <PageHeaderWrapper
+    <PageContainer
       breadcrumb={false}
       title={
         brt_account.data
@@ -175,7 +175,7 @@ const BRTContainers = (props) => {
           />
         </Fragment>
       ) : null}
-    </PageHeaderWrapper>
+    </PageContainer>
   );
 };
 

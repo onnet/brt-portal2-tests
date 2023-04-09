@@ -166,7 +166,7 @@ const NewStakeholdersApplications = (props) => {
   };
 
   return (
-    <PageHeaderWrapper
+    <PageContainer
       breadcrumb={false}
       title={formatMessage({
         id: 'menu.dbsync.new_stakeholder_applications',
@@ -228,7 +228,7 @@ const NewStakeholdersApplications = (props) => {
           details={selectedRecord}
         />
       </Fragment>
-    </PageHeaderWrapper>
+    </PageContainer>
   );
 };
 

@@ -126,7 +126,7 @@ const ISUGDPCatalog = (props) => {
   };
 
   return (
-    <PageHeaderWrapper
+    <PageContainer
       title="Справочники ИС УЖДП"
       extra={[
         <Select
@@ -213,7 +213,7 @@ const ISUGDPCatalog = (props) => {
         onDrawerClose={onDrawerClose}
         isDrawerVisible={isDrawerVisible}
       />
-    </PageHeaderWrapper>
+    </PageContainer>
   );
 };
 

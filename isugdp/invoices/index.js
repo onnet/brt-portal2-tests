@@ -146,7 +146,7 @@ const InvoiceList = (props) => {
   };
 
   return (
-    <PageHeaderWrapper
+    <PageContainer
       title={formatMessage({
         id: 'core.calculation-control',
         defaultMessage: 'Calculation control',
@@ -202,7 +202,7 @@ const InvoiceList = (props) => {
           isDrawerVisible={isDrawerVisible}
         />
       </Fragment>
-    </PageHeaderWrapper>
+    </PageContainer>
   );
 };
 

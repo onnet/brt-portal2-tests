@@ -14,7 +14,7 @@ const BRTPaymentsRefunds = (props) => {
   if (!brt_account) return null;
 
   return (
-    <PageHeaderWrapper
+    <PageContainer
       breadcrumb={false}
       title={
         brt_account.data
@@ -30,7 +30,7 @@ const BRTPaymentsRefunds = (props) => {
           <Refunds />
         </Fragment>
       ) : null}
-    </PageHeaderWrapper>
+    </PageContainer>
   );
 };
 
