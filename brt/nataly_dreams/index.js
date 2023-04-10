@@ -10,7 +10,6 @@ import { PageContainer } from '@ant-design/pro-components';
 import { Button, Card, DatePicker, Popconfirm, Switch, Table, Tooltip } from 'antd';
 import * as _ from 'lodash';
 import dayjs from 'dayjs';
-import moment from 'moment';
 import numeral from 'numeral';
 import HeaderSearch from '@/pages/onnet-portal/core/components/HeaderSearch';
 import gh_styles from '@/pages/onnet-portal/core/components/HeaderSearch/globhead.less';

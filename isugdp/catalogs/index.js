@@ -1,7 +1,7 @@
 import { PageContainer } from '@ant-design/pro-components';
 import { Card, Select, Switch, Table } from 'antd';
 import * as _ from 'lodash';
-import moment from 'moment';
+import dayjs from 'dayjs';
 import HeaderSearch from '@/pages/onnet-portal/core/components/HeaderSearch';
 import gh_styles from '@/pages/onnet-portal/core/components/HeaderSearch/globhead.less';
 import styles from '@/pages/onnet-portal/core/style.less';
@@ -93,7 +93,7 @@ const ISUGDPCatalog = (props) => {
       render: (text) => (
         <Moment
           format="LL"
-          style={moment().isBefore(text) ? { color: settings.primaryColor } : { color: 'yellow' }}
+          style={dayjs().isBefore(text) ? { color: settings.primaryColor } : { color: 'yellow' }}
         >
           {text}
         </Moment>

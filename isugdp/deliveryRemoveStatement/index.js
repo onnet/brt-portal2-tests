@@ -1,7 +1,7 @@
 import { InfoCircleOutlined } from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
 import { Table } from 'antd';
-import moment from 'moment';
+import dayjs from 'dayjs';
 import info_details_fun from '@/pages/onnet-portal/core/components/info_details';
 import { useEffect, useState } from 'react';
 import Moment from 'react-moment';
@@ -71,7 +71,7 @@ const DeliveryRemoveStatement = (props) => {
       render: (text) => (
         <Moment
           format="LL"
-          style={moment().isBefore(text) ? { color: settings.primaryColor } : { color: 'yellow' }}
+          style={dayjs().isBefore(text) ? { color: settings.primaryColor } : { color: 'yellow' }}
         >
           {text}
         </Moment>

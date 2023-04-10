@@ -1,6 +1,6 @@
 import { Card, DatePicker, Switch, Table } from 'antd';
 import * as _ from 'lodash';
-import moment from 'moment';
+import dayjs from 'dayjs';
 import { dateToGregorian } from '@/pages/onnet-portal/core/utils/subroutine';
 import { Fragment, useEffect, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
@@ -26,8 +26,8 @@ const BRTContainers = (props) => {
   const [dataSource, setDataSource] = useState([]);
   const [dataCnts, setDataCnts] = useState([]);
   const [dataCntsQty, setDataCntsQty] = useState(0);
-  const [createdFrom, setCreatedFrom] = useState(moment().startOf('day'));
-  const [createdTo, setCreatedTo] = useState(moment().endOf('day'));
+  const [createdFrom, setCreatedFrom] = useState(dayjs().startOf('day'));
+  const [createdTo, setCreatedTo] = useState(dayjs().endOf('day'));
   const [isCntDrawerVisible, setIsCntDrawerVisible] = useState(false);
   const [selectedContainer, setSelectedContainer] = useState(false);
   const [dataSourceLoading, setDataSourceLoading] = useState(false);

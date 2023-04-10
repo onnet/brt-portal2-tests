@@ -1,7 +1,7 @@
 import { bp1cRefunds } from '@/pages/brt-portal/services/zbrt';
 import { Card, Switch, Table } from 'antd';
 import * as _ from 'lodash';
-import moment from 'moment';
+import dayjs from 'dayjs';
 import HeaderSearch from '@/pages/onnet-portal/core/components/HeaderSearch';
 import gh_styles from '@/pages/onnet-portal/core/components/HeaderSearch/globhead.less';
 import styles from '@/pages/onnet-portal/core/style.less';
@@ -34,8 +34,8 @@ const Refunds = (props) => {
     bp1cRefunds({
       account_id: kz_account.data.id,
       method: 'GET',
-      created_from: dateToGregorian(moment().year(2015).month(1).date(1).toDate()),
-      created_to: dateToGregorian(moment().toDate()),
+      created_from: dateToGregorian(dayjs().year(2015).month(1).date(1).toDate()),
+      created_to: dateToGregorian(dayjs().toDate()),
     })
       .then((resp) => {
         console.log('bp1cRefunds resp: ', resp);
@@ -76,7 +76,7 @@ const Refunds = (props) => {
       defaultSortOrder: 'descend',
       sorter: (a, b) => {
         if (a.date && b.date) {
-          return moment(a.date).unix() - moment(b.date).unix();
+          return dayjs(a.date).unix() - dayjs(b.date).unix();
         }
         if (a.date) {
           return 1;

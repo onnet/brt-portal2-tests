@@ -1,6 +1,6 @@
 import { Card, Switch, Table } from 'antd';
 import * as _ from 'lodash';
-import moment from 'moment';
+import dayjs from 'dayjs';
 import { Fragment, useEffect, useState } from 'react';
 import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
@@ -45,8 +45,8 @@ const Payments = (props) => {
     bp1cPayments({
       account_id: child_account.data.id,
       method: 'GET',
-      created_from: dateToGregorian(moment().year(2015).month(1).date(1).toDate()),
-      created_to: dateToGregorian(moment().toDate()),
+      created_from: dateToGregorian(dayjs().year(2015).month(1).date(1).toDate()),
+      created_to: dateToGregorian(dayjs().toDate()),
     })
       .then((resp) => {
         console.log('bp1cPayments resp: ', resp);
@@ -87,7 +87,7 @@ const Payments = (props) => {
       defaultSortOrder: 'descend',
       sorter: (a, b) => {
         if (a.date && b.date) {
-          return moment(a.date).unix() - moment(b.date).unix();
+          return dayjs(a.date).unix() - dayjs(b.date).unix();
         }
         if (a.date) {
           return 1;

@@ -1,6 +1,6 @@
 import { Card, Switch, Table } from 'antd';
 import * as _ from 'lodash';
-import moment from 'moment';
+import dayjs from 'dayjs';
 import { Fragment, useEffect, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
@@ -44,8 +44,8 @@ const BRTContainers = (props) => {
       account_id: kz_account.data.id,
       cnt_lookup_key: 'at_terminal',
       method: 'GET',
-      created_from: dateToGregorian(moment().year(2015).month(1).date(1).toDate()),
-      created_to: dateToGregorian(moment().toDate()),
+      created_from: dateToGregorian(dayjs().year(2015).month(1).date(1).toDate()),
+      created_to: dateToGregorian(dayjs().toDate()),
     })
       .then((resp) => {
         console.log('zbrtContainers resp: ', resp);
@@ -120,16 +120,16 @@ const BRTContainers = (props) => {
                     account_id={kz_account?.data?.id}
                     cnt_lookup_key="at_terminal"
                     filename="at_terminal.csv"
-                    created_from={dateToGregorian(moment().year(2015).month(1).date(1).toDate())}
-                    created_to={dateToGregorian(moment().toDate())}
+                    created_from={dateToGregorian(dayjs().year(2015).month(1).date(1).toDate())}
+                    created_to={dateToGregorian(dayjs().toDate())}
                   />
                   <DownloadCntListPDF
                     style={{ cursor: 'pointer' }}
                     account_id={kz_account?.data?.id}
                     cnt_lookup_key="at_terminal"
                     filename="at_terminal.pdf"
-                    created_from={dateToGregorian(moment().year(2015).month(1).date(1).toDate())}
-                    created_to={dateToGregorian(moment().toDate())}
+                    created_from={dateToGregorian(dayjs().year(2015).month(1).date(1).toDate())}
+                    created_to={dateToGregorian(dayjs().toDate())}
                   />
                   <HeaderSearch
                     className={`${gh_styles.action} ${gh_styles.search}`}

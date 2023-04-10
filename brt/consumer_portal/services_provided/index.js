@@ -1,6 +1,6 @@
 import { Card, DatePicker, Switch, Table } from 'antd';
 import * as _ from 'lodash';
-import moment from 'moment';
+import dayjs from 'dayjs';
 import numeral from 'numeral';
 import { Fragment, useEffect, useState } from 'react';
 import Moment from 'react-moment';
@@ -29,10 +29,10 @@ const ServicesProvided = (props) => {
   const [dataSource, setDataSource] = useState([]);
   const [dataSales, setDataSales] = useState([]);
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
-  const [createdFrom, setCreatedFrom] = useState(moment().subtract(1, 'months').startOf('quarter'));
-  const [createdTo, setCreatedTo] = useState(moment().subtract(1, 'months').endOf('quarter'));
-  //  const [createdFrom, setCreatedFrom] = useState(moment().subtract(1, 'weeks').startOf('day'));
-  //  const [createdTo, setCreatedTo] = useState(moment().endOf('day'));
+  const [createdFrom, setCreatedFrom] = useState(dayjs().subtract(1, 'months').startOf('quarter'));
+  const [createdTo, setCreatedTo] = useState(dayjs().subtract(1, 'months').endOf('quarter'));
+  //  const [createdFrom, setCreatedFrom] = useState(dayjs().subtract(1, 'weeks').startOf('day'));
+  //  const [createdTo, setCreatedTo] = useState(dayjs().endOf('day'));
 
   const { kz_account, brt_account } = props;
 

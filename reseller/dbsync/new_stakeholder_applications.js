@@ -3,7 +3,7 @@ import { InfoCircleOutlined } from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
 import { Card, Switch, Table } from 'antd';
 import * as _ from 'lodash';
-import moment from 'moment';
+import dayjs from 'dayjs';
 import DetailsDrawer from '@/pages/onnet-portal/core/components/DetailsDrawer';
 import HeaderSearch from '@/pages/onnet-portal/core/components/HeaderSearch';
 import gh_styles from '@/pages/onnet-portal/core/components/HeaderSearch/globhead.less';
@@ -32,8 +32,8 @@ const NewStakeholdersApplications = (props) => {
   const [isDetailsDrawerVisible, setIsDetailsDrawerVisible] = useState(false);
   const [selectedRecord, setSelectedRecord] = useState(false);
 
-  const [createdFrom, setCreatedFrom] = useState(moment().subtract(3, 'months').startOf('day'));
-  const [createdTo, setCreatedTo] = useState(moment().endOf('month'));
+  const [createdFrom, setCreatedFrom] = useState(dayjs().subtract(3, 'months').startOf('day'));
+  const [createdTo, setCreatedTo] = useState(dayjs().endOf('month'));
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
 

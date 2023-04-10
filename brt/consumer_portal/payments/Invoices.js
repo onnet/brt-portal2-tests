@@ -1,6 +1,6 @@
 import { Card, Switch, Table } from 'antd';
 import * as _ from 'lodash';
-import moment from 'moment';
+import dayjs from 'dayjs';
 import numeral from 'numeral';
 import { Fragment, useEffect, useState } from 'react';
 import Moment from 'react-moment';
@@ -21,8 +21,8 @@ const Invoices = (props) => {
   const [dataSource, setDataSource] = useState([]);
   const [dataInvoices, setDataInvoices] = useState([]);
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
-  const [createdFrom] = useState(moment().subtract(1, 'weeks').startOf('day'));
-  const [createdTo] = useState(moment().endOf('day'));
+  const [createdFrom] = useState(dayjs().subtract(1, 'weeks').startOf('day'));
+  const [createdTo] = useState(dayjs().endOf('day'));
 
   const { kz_account, brt_account } = props;
 

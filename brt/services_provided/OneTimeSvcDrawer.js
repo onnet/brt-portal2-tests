@@ -179,7 +179,7 @@ let OneTimeSvcDrawer = (props) => {
       key: 'delete',
       align: 'center',
       render: (text, record) => (
-        //    moment(gregorianToDate(record?.period?.start)).isSame(new Date(), 'day') ? (
+        //    dayjs(gregorianToDate(record?.period?.start)).isSame(new Date(), 'day') ? (
         <Popconfirm
           title={`${formatMessage({
             id: 'core.DeleteThisLedger',

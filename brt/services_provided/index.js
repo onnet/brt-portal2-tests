@@ -11,7 +11,7 @@ import {
 } from '@ant-design/icons';
 import { Button, Card, DatePicker, message, Popconfirm, Switch, Table, Tooltip } from 'antd';
 import * as _ from 'lodash';
-import moment from 'moment';
+import dayjs from 'dayjs';
 import numeral from 'numeral';
 import { Fragment, useEffect, useRef, useState } from 'react';
 import Moment from 'react-moment';
@@ -50,19 +50,19 @@ const ServicesProvided = (props) => {
   const [dataSales, setDataSales] = useState([]);
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
   const [expDataSourceLoading, setExpDataSourceLoading] = useState(false);
-  const [createdFrom, setCreatedFrom] = useState(moment().subtract(7, 'days').startOf('quarter'));
-  const [createdTo, setCreatedTo] = useState(moment().subtract(7, 'days').endOf('quarter'));
-  //  const [createdFrom, setCreatedFrom] = useState(moment().subtract(1, 'months').startOf('day'));
-  //  const [createdTo, setCreatedTo] = useState(moment().endOf('day'));
+  const [createdFrom, setCreatedFrom] = useState(dayjs().subtract(7, 'days').startOf('quarter'));
+  const [createdTo, setCreatedTo] = useState(dayjs().subtract(7, 'days').endOf('quarter'));
+  //  const [createdFrom, setCreatedFrom] = useState(dayjs().subtract(1, 'months').startOf('day'));
+  //  const [createdTo, setCreatedTo] = useState(dayjs().endOf('day'));
   const [isOneTimeSvcDrawerVisible, setIsOneTimeSvcDrawerVisible] = useState(false);
   const [dailyFeeDocId, setDailyFeeDocId] = useState(false);
   const [dailyFeeDocDate, setDailyFeeDocDate] = useState(false);
 
   const [otsdCreatedFrom, setOtsdCreatedFrom] = useState(
-    moment().subtract(2, 'days').startOf('day'),
+    dayjs().subtract(2, 'days').startOf('day'),
   );
-  const [otsdCreatedTo, setOtsdCreatedTo] = useState(moment().add(27, 'days').endOf('day'));
-  const [otsdToday, setOtsdToday] = useState(moment().endOf('day'));
+  const [otsdCreatedTo, setOtsdCreatedTo] = useState(dayjs().add(27, 'days').endOf('day'));
+  const [otsdToday, setOtsdToday] = useState(dayjs().endOf('day'));
 
   const { dispatch, settings, kz_account, child_account, brt_child_account, authority } = props;
 
@@ -600,11 +600,11 @@ const ServicesProvided = (props) => {
                     onClick={() => {
                       setDailyFeeDocId(record?.id);
                       setDailyFeeDocDate(record?.doc_date);
-                      const crfrom = moment(gregorianToDate(record?.doc_date))
+                      const crfrom = dayjs(gregorianToDate(record?.doc_date))
                         .clone()
                         .startOf('day');
-                      const crto = moment(gregorianToDate(record?.doc_date)).clone().endOf('day');
-                      const crtoday = moment(gregorianToDate(record?.doc_date)).clone();
+                      const crto = dayjs(gregorianToDate(record?.doc_date)).clone().endOf('day');
+                      const crtoday = dayjs(gregorianToDate(record?.doc_date)).clone();
                       setOtsdCreatedFrom(crfrom);
                       setOtsdCreatedTo(crto);
                       setOtsdToday(crtoday);
@@ -976,13 +976,13 @@ const ServicesProvided = (props) => {
                       onClick={() => {
                         setDailyFeeDocId(false);
                         setDailyFeeDocDate(false);
-                        const crfrom = moment().clone().subtract(2, 'days').startOf('day');
-                        const crto = moment().clone().add(27, 'days').endOf('day');
+                        const crfrom = dayjs().clone().subtract(2, 'days').startOf('day');
+                        const crto = dayjs().clone().add(27, 'days').endOf('day');
                         setOtsdCreatedFrom(crfrom);
                         setOtsdCreatedTo(crto);
                         //    setOtsdCreatedFrom(createdFrom);
                         //    setOtsdCreatedTo(createdTo);
-                        setOtsdToday(moment().endOf('day'));
+                        setOtsdToday(dayjs().endOf('day'));
                         //   setOneTimeSvcDrawerLedgersState(
                         //     dateToGregorian(createdFrom.toDate()),
                         //     dateToGregorian(createdTo.toDate()),
