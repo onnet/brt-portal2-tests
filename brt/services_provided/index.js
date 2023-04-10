@@ -331,7 +331,7 @@ const ServicesProvided = (props) => {
                   )}
                 </Moment>
               }
-              arrowPointAtCenter
+              arrow={{ pointAtCenter: true }}
               color={settings.primaryColor}
             >
               <CheckOutlined style={{ color: settings.primaryColor }} />
@@ -351,7 +351,7 @@ const ServicesProvided = (props) => {
               <Tooltip
                 placement="left"
                 title={formatMessage({ id: 'core.send_btn', defaultMessage: 'send' })}
-                arrowPointAtCenter
+                arrow={{ pointAtCenter: true }}
                 color={
                   record?.dv_account_services_report_sent_ts
                     ? settings.secondaryColor
@@ -396,7 +396,7 @@ const ServicesProvided = (props) => {
                       {gregorianToDate(record?.send_fees_to_bp1c_attempt)}
                     </Moment>
                   }
-                  arrowPointAtCenter
+                  arrow={{ pointAtCenter: true }}
                   color={settings.primaryColor}
                 >
                   <CheckOutlined style={{ color: settings.primaryColor }} />
@@ -427,7 +427,7 @@ const ServicesProvided = (props) => {
                   <Tooltip
                     placement="bottom"
                     title={formatMessage({ id: 'core.send_btn', defaultMessage: 'send' })}
-                    arrowPointAtCenter
+                    arrow={{ pointAtCenter: true }}
                     color={
                       record?.send_fees_to_bp1c_attempt
                         ? settings.secondaryColor
@@ -466,7 +466,7 @@ const ServicesProvided = (props) => {
             <Tooltip
               placement="bottom"
               title={record?.paymentwriteoff_status_msg?.paymentwriteoff_status?.error}
-              arrowPointAtCenter
+              arrow={{ pointAtCenter: true }}
               color={settings.primaryColor}
             >
               <WarningOutlined style={{ color: settings.primaryColor, marginLeft: '5px' }} />
@@ -589,7 +589,7 @@ const ServicesProvided = (props) => {
                     id: 'core.edit_services_btn',
                     defaultMessage: 'edit services',
                   })}
-                  arrowPointAtCenter
+                  arrow={{ pointAtCenter: true }}
                   color={settings.primaryColor}
                 >
                   <Button
@@ -635,7 +635,7 @@ const ServicesProvided = (props) => {
                       id: 'core.rebuild_doc_btn',
                       defaultMessage: 'rebuild document',
                     })}
-                    arrowPointAtCenter
+                    arrow={{ pointAtCenter: true }}
                     color={settings.primaryColor}
                   >
                     <Button
@@ -664,7 +664,7 @@ const ServicesProvided = (props) => {
                       id: 'core.remove_all_btn',
                       defaultMessage: 'remove all services',
                     })}
-                    arrowPointAtCenter
+                    arrow={{ pointAtCenter: true }}
                     color={settings.primaryColor}
                   >
                     <Button
@@ -710,7 +710,7 @@ const ServicesProvided = (props) => {
                         record.hide_from_customers ? 'show to customer' : 'hide from customer'
                       }`,
                     })}
-                    arrowPointAtCenter
+                    arrow={{ pointAtCenter: true }}
                     color={settings.primaryColor}
                   >
                     <Button
@@ -963,7 +963,7 @@ const ServicesProvided = (props) => {
                       id: 'core.edit_services_btn',
                       defaultMessage: 'edit services',
                     })}
-                    arrowPointAtCenter
+                    arrow={{ pointAtCenter: true }}
                     color={settings.primaryColor}
                   >
                     <EditOutlined

@@ -454,7 +454,7 @@ const ContainerDrawer = (props) => {
               id: 'core.add_service_btn',
               defaultMessage: 'add service',
             })}
-            arrowPointAtCenter
+            arrow={{ pointAtCenter: true }}
             color={settings.primaryColor}
           >
             <Button
@@ -690,7 +690,7 @@ const ContainerDrawer = (props) => {
                       id: 'core.sync_container_with_tos',
                       defaultMessage: 'sync container with tos',
                     })}
-                    arrowPointAtCenter
+                    arrow={{ pointAtCenter: true }}
                     color={settings.primaryColor}
                   >
                     <Button

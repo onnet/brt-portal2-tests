@@ -234,7 +234,7 @@ const ResellerChildrenTable = (props) => {
         <Tooltip
           placement="bottom"
           title={record?.comment}
-          arrowPointAtCenter
+          arrow={{ pointAtCenter: true }}
           color={settings.primaryColor}
         >
           {record?.comment?.substring(0, 13)}

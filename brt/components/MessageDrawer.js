@@ -208,7 +208,7 @@ const MessageDrawer = (props) => {
                   id: 'core.add_comment_btn',
                   defaultMessage: 'add comment',
                 })}
-                arrowPointAtCenter
+                arrow={{ pointAtCenter: true }}
                 color={settings.primaryColor}
               >
                 <Button
@@ -384,7 +384,7 @@ const MessageDrawer = (props) => {
                                             id: 'core.add_document',
                                             defaultMessage: 'add document',
                                           })}
-                                          arrowPointAtCenter
+                                          arrow={{ pointAtCenter: true }}
                                           color={settings.primaryColor}
                                         >
                                           <Button

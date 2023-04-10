@@ -334,7 +334,7 @@ const NatalyDreams = (props) => {
                       )}
                     </Moment>
                   }
-                  arrowPointAtCenter
+                  arrow={{ pointAtCenter: true }}
                   color={settings.primaryColor}
                 >
                   <CheckOutlined style={{ color: settings.primaryColor }} />
@@ -355,7 +355,7 @@ const NatalyDreams = (props) => {
                   <Tooltip
                     placement="left"
                     title={formatMessage({ id: 'core.send_btn', defaultMessage: 'send' })}
-                    arrowPointAtCenter
+                    arrow={{ pointAtCenter: true }}
                     color={
                       record?.dv_account_services_report_sent_ts
                         ? settings.secondaryColor
@@ -408,7 +408,7 @@ const NatalyDreams = (props) => {
                       {gregorianToDate(record?.send_fees_to_bp1c_attempt)}
                     </Moment>
                   }
-                  arrowPointAtCenter
+                  arrow={{ pointAtCenter: true }}
                   color={settings.primaryColor}
                 >
                   <CheckOutlined style={{ color: settings.primaryColor }} />
@@ -430,7 +430,7 @@ const NatalyDreams = (props) => {
                   <Tooltip
                     placement="bottom"
                     title={formatMessage({ id: 'core.send_btn', defaultMessage: 'send' })}
-                    arrowPointAtCenter
+                    arrow={{ pointAtCenter: true }}
                     color={
                       record?.send_fees_to_bp1c_attempt
                         ? settings.secondaryColor
@@ -463,7 +463,7 @@ const NatalyDreams = (props) => {
             <Tooltip
               placement="bottom"
               title={record?.paymentwriteoff_status_msg?.paymentwriteoff_status?.error}
-              arrowPointAtCenter
+              arrow={{ pointAtCenter: true }}
               color={settings.primaryColor}
             >
               <WarningOutlined style={{ color: settings.primaryColor, marginLeft: '5px' }} />

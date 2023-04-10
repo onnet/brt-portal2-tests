@@ -348,7 +348,7 @@ const ResellerChildrenTable = (props) => {
                     id: 'core.add_message_btn',
                     defaultMessage: 'add message',
                   })}
-                  arrowPointAtCenter
+                  arrow={{ pointAtCenter: true }}
                   color={settings.primaryColor}
                 >
                   <Button
