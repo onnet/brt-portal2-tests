@@ -9,6 +9,7 @@ import { CheckOutlined, SendOutlined, WarningOutlined } from '@ant-design/icons'
 import { PageContainer } from '@ant-design/pro-components';
 import { Button, Card, DatePicker, Popconfirm, Switch, Table, Tooltip } from 'antd';
 import * as _ from 'lodash';
+import dayjs from 'dayjs';
 import moment from 'moment';
 import numeral from 'numeral';
 import HeaderSearch from '@/pages/onnet-portal/core/components/HeaderSearch';
@@ -40,8 +41,8 @@ const NatalyDreams = (props) => {
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
   const [isAccountDetailsDrawerIdVisible, setIsAccountDetailsDrawerIdVisible] = useState(false);
   const [selectedAccountId, setSelectedAccountId] = useState(false);
-  const [createdFrom, setCreatedFrom] = useState(moment().subtract(7, 'days').startOf('quarter'));
-  const [createdTo, setCreatedTo] = useState(moment().subtract(7, 'days').endOf('quarter'));
+  const [createdFrom, setCreatedFrom] = useState(dayjs().subtract(7, 'days').startOf('quarter'));
+  const [createdTo, setCreatedTo] = useState(dayjs().subtract(7, 'days').endOf('quarter'));
   const [selectedRowKeys, setSelectedRowKeys] = useState([]);
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
