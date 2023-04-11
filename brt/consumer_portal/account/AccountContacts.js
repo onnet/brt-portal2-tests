@@ -1,7 +1,7 @@
 import { zbrtContacts } from '@/pages/brt-portal/services/zbrt';
+import { cardProps } from '@/pages/onnet-portal/core/utils/props';
 import { Card, Table, Tag } from 'antd';
 import { findPhoneNumbersInText } from 'libphonenumber-js';
-import { cardProps } from '@/pages/onnet-portal/core/utils/props';
 import { useEffect, useState } from 'react';
 import { connect, useIntl } from 'umi';
 import styles from './style.less';

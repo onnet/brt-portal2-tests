@@ -1,10 +1,10 @@
 import { zbrtContainers } from '@/pages/brt-portal/services/zbrt';
-import { PageContainer } from '@ant-design/pro-components';
 import { masonryBreakpointCols } from '@/pages/onnet-portal/core/utils/props';
+import { PageContainer } from '@ant-design/pro-components';
+import { useIntl } from '@umijs/max';
+import { connect } from 'dva';
 import { useEffect } from 'react';
 import Masonry from 'react-masonry-css';
-import { history, useIntl } from '@umijs/max';
-import { connect } from 'dva';
 import BRTChildrenTable from '../components/BRTChildrenTable';
 import AccountContacts from './AccountContacts';
 import AccountContracts from './AccountContracts';

@@ -1,16 +1,17 @@
-import { Button, Card, DatePicker, Form, Input, Table } from 'antd';
-import * as _ from 'lodash';
-import dayjs from 'dayjs';
 import { dateToGregorian } from '@/pages/onnet-portal/core/utils/subroutine';
+import { Button, Card, DatePicker, Form, Input, Table } from 'antd';
+import dayjs from 'dayjs';
+import * as _ from 'lodash';
 import { Fragment, useEffect, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
 
 import { zbrtContainerLookupByName, zbrtContainers } from '@/pages/brt-portal/services/zbrt';
-import { PageContainer } from '@ant-design/pro-components';
 import styles from '@/pages/onnet-portal/core/style.less';
 import { cardProps } from '@/pages/onnet-portal/core/utils/props';
+import { PageContainer } from '@ant-design/pro-components';
 import ContainerDrawer from '../components/ContainerDrawer';
+import PageContainerExtra from '../components/PageContainerExtra';
 import { columns } from './columns_lookup';
 
 const { RangePicker } = DatePicker;
@@ -131,6 +132,7 @@ const BRTContainers = (props) => {
         id: 'menu.containers_lookup',
         defaultMessage: 'Containers lookup',
       })}
+      extra={<PageContainerExtra />}
       key="pagewrapper"
     >
       <Fragment>

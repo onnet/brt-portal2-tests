@@ -1,6 +1,6 @@
 import { Card, Switch, Table } from 'antd';
-import * as _ from 'lodash';
 import dayjs from 'dayjs';
+import * as _ from 'lodash';
 import { Fragment, useEffect, useState } from 'react';
 import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
@@ -8,13 +8,13 @@ import { connect, useIntl } from 'umi';
 import PageContainerExtra from '../components/PageContainerExtra';
 
 import { bp1cReconciliation } from '@/pages/brt-portal/services/zbrt';
-import { CheckOutlined, CloseOutlined } from '@ant-design/icons';
-import { PageContainer } from '@ant-design/pro-components';
 import HeaderSearch from '@/pages/onnet-portal/core/components/HeaderSearch';
 import gh_styles from '@/pages/onnet-portal/core/components/HeaderSearch/globhead.less';
 import styles from '@/pages/onnet-portal/core/style.less';
 import { cardProps } from '@/pages/onnet-portal/core/utils/props';
 import { dateToGregorian } from '@/pages/onnet-portal/core/utils/subroutine';
+import { CheckOutlined, CloseOutlined } from '@ant-design/icons';
+import { PageContainer } from '@ant-design/pro-components';
 import BRTChildrenTable from '../components/BRTChildrenTable';
 import ContainerDrawer from '../components/ContainerDrawer';
 import DownloadBP1CDoc from '../components/DownloadBP1CDoc';

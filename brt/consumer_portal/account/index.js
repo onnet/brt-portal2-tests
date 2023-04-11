@@ -1,10 +1,10 @@
-import { PageContainer } from '@ant-design/pro-components';
+import styles from '@/pages/onnet-portal/core/style.less';
 import { masonryBreakpointCols } from '@/pages/onnet-portal/core/utils/props';
+import { PageContainer } from '@ant-design/pro-components';
+import { useIntl } from '@umijs/max';
+import { connect } from 'dva';
 import { useEffect } from 'react';
 import Masonry from 'react-masonry-css';
-import { history, useIntl } from '@umijs/max';
-import { connect } from 'dva';
-import styles from '@/pages/onnet-portal/core/style.less';
 import AccountContacts from './AccountContacts';
 import AccountContracts from './AccountContracts';
 import AccountDetails from './AccountDetails';

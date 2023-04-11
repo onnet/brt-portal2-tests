@@ -1,6 +1,5 @@
-import { useDispatch, useSelector } from 'react-redux';
-import { useEffect } from 'react';
-import { history, useIntl } from '@umijs/max';
+import { history } from '@umijs/max';
+import { useSelector } from 'react-redux';
 
 import styles from '@/pages/onnet-portal/core/style.less';
 
@@ -10,8 +9,7 @@ import BRTMaskDropDown from './BRTMaskDropDown';
 import RsDemaskBtn from './RsDemaskBtn';
 
 const PageContainerExtra = (props) => {
-
-//  const { kz_account, kz_user } = props;
+  //  const { kz_account, kz_user } = props;
 
   const kz_login = useSelector((state) => state.kz_login);
   const kz_account = useSelector((state) => state.kz_account);
@@ -36,7 +34,7 @@ const PageContainerExtra = (props) => {
             <BRTChildSearch key="extraSearch" />
           </div>
         </>
-      ) : <span>null</span>}
+      ) : null}
       <div className={styles.statItem}>
         <p>
           {kz_user.data?.first_name ? `${kz_user.data.first_name} ` : ' '}

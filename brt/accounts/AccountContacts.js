@@ -1,8 +1,8 @@
 import { zbrtContacts } from '@/pages/brt-portal/services/zbrt';
+import { cardProps } from '@/pages/onnet-portal/core/utils/props';
 import { CheckOutlined, CloseOutlined } from '@ant-design/icons';
 import { Card, Table, Tag } from 'antd';
 import { findPhoneNumbersInText } from 'libphonenumber-js';
-import { cardProps } from '@/pages/onnet-portal/core/utils/props';
 import { Fragment, useEffect, useState } from 'react';
 import { connect, useIntl } from 'umi';
 import BRTChildUserDetailsDrawer from '../components/BRTChildUserDetailsDrawer';
@@ -156,6 +156,7 @@ const AccountContacts = (props) => {
               pagination={false}
               showHeader
               size="small"
+              scroll={{ x: true }}
             />
           }
         />

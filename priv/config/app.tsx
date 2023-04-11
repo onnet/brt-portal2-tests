@@ -197,7 +197,7 @@ export const layout = ({ initialState, refresh, setInitialState }) => {
       },
     },
     actionsRender: () => [],
- //   actionsRender: () => [<Question key="doc" />, <SelectLang key="SelectLang" />],
+    //   actionsRender: () => [<Question key="doc" />, <SelectLang key="SelectLang" />],
     onPageChange: () => {
       const { location } = history;
       if (!kz_login?.data?.owner_id && location.pathname !== loginPath) {
@@ -206,10 +206,10 @@ export const layout = ({ initialState, refresh, setInitialState }) => {
       }
     },
 
-//    extra: () => {
-//  //    kz_account?.data?.is_reseller ? extraResellerContent : extraConsumerContent;
-//      kz_account?.data?.is_reseller ? extraResellerContent : <span>Hello!!</span>;
-//    },
+    //    extra: () => {
+    //  //    kz_account?.data?.is_reseller ? extraResellerContent : extraConsumerContent;
+    //      kz_account?.data?.is_reseller ? extraResellerContent : <span>Hello!!</span>;
+    //    },
 
     links: [
       <span key="profile_link_key" onClick={() => setIsEditUserDrawerVisible(true)}>

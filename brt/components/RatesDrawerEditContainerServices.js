@@ -1,4 +1,6 @@
 import { zbrtContainerManualServices, zbrts } from '@/pages/brt-portal/services/zbrt';
+import styles from '@/pages/onnet-portal/core/style.less';
+import { cardProps } from '@/pages/onnet-portal/core/utils/props';
 import {
   branchEndObjects,
   dateToGregorian,
@@ -7,8 +9,6 @@ import {
 import { Button, Card, Collapse, DatePicker, Drawer, Form, InputNumber, message } from 'antd';
 import dayjs from 'dayjs';
 import numeral from 'numeral';
-import styles from '@/pages/onnet-portal/core/style.less';
-import { cardProps } from '@/pages/onnet-portal/core/utils/props';
 import { Fragment, useEffect, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
@@ -216,9 +216,10 @@ const RatesDrawerEditContainerServices = (props) => {
                           (dayjs(
                             gregorianToDate(selectedContainer.discharge_event_timestamp),
                           ).subtract(1, 'days') >= current ||
-                            dayjs(
-                              gregorianToDate(selectedContainer.discharge_event_timestamp),
-                            ).add(30, 'days') <= current)
+                            dayjs(gregorianToDate(selectedContainer.discharge_event_timestamp)).add(
+                              30,
+                              'days',
+                            ) <= current)
                         );
                       }}
                     />

@@ -2,6 +2,7 @@ import { zbrt_system_monitor } from '@/pages/brt-portal/services/zbrt';
 import { PageContainer } from '@ant-design/pro-components';
 import { Fragment, useEffect, useState } from 'react';
 import { connect, useIntl } from 'umi';
+import PageContainerExtra from '../../brt/components/PageContainerExtra';
 import TOS_Stakeholders from './TOS_Stakeholders';
 
 const DSSyncTOS = (props) => {
@@ -38,6 +39,7 @@ const DSSyncTOS = (props) => {
         id: 'menu.dbsync.tos_mdm',
         defaultMessage: 'TOS - MDM',
       })}
+      extra={<PageContainerExtra />}
       key="pagewrapperaappp"
     >
       <Fragment>

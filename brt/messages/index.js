@@ -1,4 +1,6 @@
 import { PageContainer } from '@ant-design/pro-components';
+import PageContainerExtra from '../components/PageContainerExtra';
+
 import { connect, useIntl } from 'umi';
 import AllMessagesTable from './AllMessagesTable';
 
@@ -21,6 +23,7 @@ const BRTPortal = (props) => {
           <>({brt_children?.page_size})</>
         ) : null
       }
+      extra={<PageContainerExtra />}
       key="pagewrapper"
     >
       {/* brt_child_account.data ? <ChildMessagesTable /> : <AllMessagesTable /> */}

@@ -6,12 +6,12 @@ import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
 
 import { bp1cReconciliation } from '@/pages/brt-portal/services/zbrt';
-import { CheckOutlined, CloseOutlined } from '@ant-design/icons';
-import { PageContainer } from '@ant-design/pro-components';
 import HeaderSearch from '@/pages/onnet-portal/core/components/HeaderSearch';
 import gh_styles from '@/pages/onnet-portal/core/components/HeaderSearch/globhead.less';
 import styles from '@/pages/onnet-portal/core/style.less';
 import { cardProps } from '@/pages/onnet-portal/core/utils/props';
+import { CheckOutlined, CloseOutlined } from '@ant-design/icons';
+import { PageContainer } from '@ant-design/pro-components';
 import ContainerDrawer from '../../components/ContainerDrawer';
 import DownloadBP1CDoc from '../../components/DownloadBP1CDoc';
 

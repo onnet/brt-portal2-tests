@@ -149,6 +149,7 @@ const AccountDetails = (props) => {
               pagination={false}
               showHeader={false}
               size="small"
+              scroll={{ x: true }}
             />
             <AccountDetailsDrawer
               isAccountDetailsDrawerVisible={isAccountDetailsDrawerVisible}

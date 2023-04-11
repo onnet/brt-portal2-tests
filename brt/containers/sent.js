@@ -1,13 +1,15 @@
-import { Card, DatePicker, Switch, Table } from 'antd';
-import * as _ from 'lodash';
-import dayjs from 'dayjs';
 import { dateToGregorian } from '@/pages/onnet-portal/core/utils/subroutine';
+import { Card, DatePicker, Switch, Table } from 'antd';
+import dayjs from 'dayjs';
+import * as _ from 'lodash';
 import { Fragment, useEffect, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
 
 import { zbrtContainers } from '@/pages/brt-portal/services/zbrt';
 import { PageContainer } from '@ant-design/pro-components';
+import PageContainerExtra from '../components/PageContainerExtra';
+
 import HeaderSearch from '@/pages/onnet-portal/core/components/HeaderSearch';
 import gh_styles from '@/pages/onnet-portal/core/components/HeaderSearch/globhead.less';
 import styles from '@/pages/onnet-portal/core/style.less';
@@ -66,7 +68,7 @@ const BRTContainers = (props) => {
       .then((resp) => {
         console.log('zbrtContainers resp: ', resp);
         setDataCnts(resp.data);
-        setDataCntsQty(resp.page_size);
+        setDataCntsQty(resp.data.length);
         setDataSource(resp.data);
         setDataSourceLoading(false);
       })
@@ -132,6 +134,7 @@ const BRTContainers = (props) => {
           </>
         ) : null
       }
+      extra={<PageContainerExtra />}
       key="pagewrapper"
     >
       {brt_child_account.data ? (
@@ -206,6 +209,7 @@ const BRTContainers = (props) => {
                   loading={dataSourceLoading}
                   size="small"
                   rowKey={(record) => record.id}
+                  scroll={{ x: true }}
                 />
               }
             />

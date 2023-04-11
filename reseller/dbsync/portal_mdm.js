@@ -2,6 +2,7 @@ import { zbrt_system_monitor } from '@/pages/brt-portal/services/zbrt';
 import { PageContainer } from '@ant-design/pro-components';
 import { Fragment, useEffect, useState } from 'react';
 import { connect, useIntl } from 'umi';
+import PageContainerExtra from '../../brt/components/PageContainerExtra';
 import PortalStakeholders from './PortalStakeholders';
 
 const DSSyncPortal = (props) => {
@@ -38,6 +39,7 @@ const DSSyncPortal = (props) => {
         id: 'menu.dbsync.portal_mdm',
         defaultMessage: 'Portal - MDM',
       })}
+      extra={<PageContainerExtra />}
       key="pagewrapperaappp"
     >
       <Fragment>

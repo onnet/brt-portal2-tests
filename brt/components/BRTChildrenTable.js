@@ -1,12 +1,12 @@
-import { EditOutlined, InfoCircleOutlined } from '@ant-design/icons';
-import { Button, Card, Switch, Table, Tag, Tooltip } from 'antd';
-import * as _ from 'lodash';
-import numeral from 'numeral';
 import HeaderSearch from '@/pages/onnet-portal/core/components/HeaderSearch';
 import gh_styles from '@/pages/onnet-portal/core/components/HeaderSearch/globhead.less';
 import styles from '@/pages/onnet-portal/core/style.less';
 import { cardProps } from '@/pages/onnet-portal/core/utils/props';
 import { gregorianToDate } from '@/pages/onnet-portal/core/utils/subroutine';
+import { EditOutlined, InfoCircleOutlined } from '@ant-design/icons';
+import { Button, Card, Switch, Table, Tag, Tooltip } from 'antd';
+import * as _ from 'lodash';
+import numeral from 'numeral';
 import { Fragment, useEffect, useState } from 'react';
 import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
@@ -328,6 +328,7 @@ const ResellerChildrenTable = (props) => {
                   ? table_styles.no_csprole
                   : null
               }
+              scroll={{ x: true }}
             />
           }
         />

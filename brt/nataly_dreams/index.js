@@ -5,21 +5,22 @@ import {
   zbrtDailyFeeTo1C,
   zbrtDailyFeeToDv,
 } from '@/pages/brt-portal/services/zbrt';
-import { CheckOutlined, SendOutlined, WarningOutlined } from '@ant-design/icons';
-import { PageContainer } from '@ant-design/pro-components';
-import { Button, Card, DatePicker, Popconfirm, Switch, Table, Tooltip } from 'antd';
-import * as _ from 'lodash';
-import dayjs from 'dayjs';
-import numeral from 'numeral';
 import HeaderSearch from '@/pages/onnet-portal/core/components/HeaderSearch';
 import gh_styles from '@/pages/onnet-portal/core/components/HeaderSearch/globhead.less';
 import styles from '@/pages/onnet-portal/core/style.less';
 import { cardProps } from '@/pages/onnet-portal/core/utils/props';
 import { dateToGregorian, gregorianToDate } from '@/pages/onnet-portal/core/utils/subroutine';
+import { CheckOutlined, SendOutlined, WarningOutlined } from '@ant-design/icons';
+import { PageContainer } from '@ant-design/pro-components';
+import { Button, Card, DatePicker, Popconfirm, Switch, Table, Tooltip } from 'antd';
+import dayjs from 'dayjs';
+import * as _ from 'lodash';
+import numeral from 'numeral';
 import { Fragment, useEffect, useState } from 'react';
 import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
 import { connect, getDvaApp, history, useIntl } from 'umi';
+import PageContainerExtra from '../components/PageContainerExtra';
 
 const NatalyDreams = (props) => {
   const { settings, kz_account, brt_account, authority } = props;
@@ -525,6 +526,7 @@ const NatalyDreams = (props) => {
     <PageContainer
       breadcrumb={false}
       title={formatMessage({ id: 'menu.dbsync.nataly_dreams', defaultMessage: 'Cheat sheet' })}
+      extra={<PageContainerExtra />}
       key="pagewrapper"
     >
       <Fragment>

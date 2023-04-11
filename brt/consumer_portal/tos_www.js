@@ -1,6 +1,6 @@
 import { zbrtUserTOS } from '@/pages/brt-portal/services/zbrt';
-import { connect } from 'umi';
 import { useNavigate } from 'react-router-dom';
+import { connect } from 'umi';
 
 const BRTPaymentsRefunds = (props) => {
   const { kz_user, kz_account } = props;

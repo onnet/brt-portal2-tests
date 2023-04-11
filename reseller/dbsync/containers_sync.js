@@ -2,6 +2,7 @@ import { PageContainer } from '@ant-design/pro-components';
 import { Card } from 'antd';
 import { Fragment, useEffect, useState } from 'react';
 import { connect, useIntl } from 'umi';
+import PageContainerExtra from '../../brt/components/PageContainerExtra';
 //import ContainerDrawer from '@/pages/brt-portal/brt/components/ContainerDrawer';
 import { zbrt_system_monitor } from '@/pages/brt-portal/services/zbrt';
 import ContainerDrawer from './LostContainerDrawer';
@@ -52,6 +53,7 @@ const DSSyncPortal = (props) => {
         id: 'menu.dbsync.containers',
         defaultMessage: 'Containers',
       })}
+      extra={<PageContainerExtra />}
       key="pagewrapperaappp"
     >
       <Fragment>

@@ -1,19 +1,20 @@
 import { zbrtLateDailyFeeRebilds } from '@/pages/brt-portal/services/zbrt';
-import { CheckOutlined, InfoCircleOutlined } from '@ant-design/icons';
-import { PageContainer } from '@ant-design/pro-components';
-import { Button, Card, Switch, Table } from 'antd';
-import * as _ from 'lodash';
 import DetailsDrawer from '@/pages/onnet-portal/core/components/DetailsDrawer';
 import HeaderSearch from '@/pages/onnet-portal/core/components/HeaderSearch';
 import gh_styles from '@/pages/onnet-portal/core/components/HeaderSearch/globhead.less';
 import styles from '@/pages/onnet-portal/core/style.less';
 import { cardProps } from '@/pages/onnet-portal/core/utils/props';
 import { dateToGregorian, gregorianToDate } from '@/pages/onnet-portal/core/utils/subroutine';
+import { CheckOutlined, InfoCircleOutlined } from '@ant-design/icons';
+import { PageContainer } from '@ant-design/pro-components';
+import { Button, Card, Switch, Table } from 'antd';
+import * as _ from 'lodash';
 import { Fragment, useEffect, useState } from 'react';
 import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
 import { connect, getDvaApp, history, useIntl } from 'umi';
 import table_styles from '../../brt/components/BRTChildrenTable.less';
+import PageContainerExtra from '../../brt/components/PageContainerExtra';
 
 const DFRebuilds = (props) => {
   const { settings, kz_account, brt_children, brt_account, authority } = props;
@@ -224,6 +225,7 @@ const DFRebuilds = (props) => {
     <PageContainer
       breadcrumb={false}
       title={formatMessage({ id: 'menu.dbsync.late_rebuilds', defaultMessage: 'Late rebuilds' })}
+      extra={<PageContainerExtra />}
       key="pagewrapperaappp"
     >
       <Fragment>

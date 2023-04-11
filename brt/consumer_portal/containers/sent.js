@@ -1,17 +1,17 @@
-import { Card, DatePicker, Switch, Table } from 'antd';
-import * as _ from 'lodash';
-import dayjs from 'dayjs';
 import { dateToGregorian } from '@/pages/onnet-portal/core/utils/subroutine';
+import { Card, DatePicker, Switch, Table } from 'antd';
+import dayjs from 'dayjs';
+import * as _ from 'lodash';
 import { Fragment, useEffect, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
 
 import { zbrtContainers } from '@/pages/brt-portal/services/zbrt';
-import { PageContainer } from '@ant-design/pro-components';
 import HeaderSearch from '@/pages/onnet-portal/core/components/HeaderSearch';
 import gh_styles from '@/pages/onnet-portal/core/components/HeaderSearch/globhead.less';
 import styles from '@/pages/onnet-portal/core/style.less';
 import { cardProps } from '@/pages/onnet-portal/core/utils/props';
+import { PageContainer } from '@ant-design/pro-components';
 import DownloadCntListCSV from '../../components/DownloadCntListCSV';
 import DownloadCntListPDF from '../../components/DownloadCntListPDF';
 import { columns } from '../../containers/columns_sent';

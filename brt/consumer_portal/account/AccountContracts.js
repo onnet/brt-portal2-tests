@@ -1,9 +1,9 @@
 import { zbrtContracts } from '@/pages/brt-portal/services/zbrt';
+import { cardProps } from '@/pages/onnet-portal/core/utils/props';
 import { InfoCircleOutlined } from '@ant-design/icons';
 import { Button, Card, Table } from 'antd';
 import * as _ from 'lodash';
 import numeral from 'numeral';
-import { cardProps } from '@/pages/onnet-portal/core/utils/props';
 import { Fragment, useEffect, useState } from 'react';
 import Moment from 'react-moment';
 import { connect, useIntl } from 'umi';
