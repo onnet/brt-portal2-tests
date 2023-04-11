@@ -17,6 +17,7 @@ import { Fragment, useEffect, useRef, useState } from 'react';
 import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
+import PageContainerExtra from '../components/PageContainerExtra';
 
 import {
   zbrtDailyFeeHideFromCustomers,
@@ -943,6 +944,7 @@ const ServicesProvided = (props) => {
           ? brt_child_account?.data?.mdm_stakeholder.name
           : formatMessage({ id: 'core.Services_provided', defaultMessage: 'Services provided' })
       }
+      extra={<PageContainerExtra />}
       key="pagewrapper"
     >
       {brt_child_account.data ? (

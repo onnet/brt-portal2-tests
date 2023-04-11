@@ -5,6 +5,7 @@ import { Fragment, useEffect, useState } from 'react';
 import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
+import PageContainerExtra from '../components/PageContainerExtra';
 
 import { bp1cReconciliation } from '@/pages/brt-portal/services/zbrt';
 import { CheckOutlined, CloseOutlined } from '@ant-design/icons';
@@ -172,6 +173,7 @@ const BRTContainers = (props) => {
           ? brt_child_account.data.mdm_stakeholder.name
           : formatMessage({ id: 'core.Reconciliation', defaultMessage: 'Reconciliation' })
       }
+      extra={<PageContainerExtra />}
       key="pagewrapper"
     >
       {brt_child_account.data ? (
