@@ -1,6 +1,7 @@
 import { Card, Switch, Table } from 'antd';
 import * as _ from 'lodash';
 import { Fragment, useEffect, useState } from 'react';
+import dayjs from 'dayjs';
 import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
@@ -10,6 +11,7 @@ import HeaderSearch from '@/pages/onnet-portal/core/components/HeaderSearch';
 import gh_styles from '@/pages/onnet-portal/core/components/HeaderSearch/globhead.less';
 import styles from '@/pages/onnet-portal/core/style.less';
 import { cardProps } from '@/pages/onnet-portal/core/utils/props';
+import { dateToGregorian } from '@/pages/onnet-portal/core/utils/subroutine';
 import { CheckOutlined, CloseOutlined } from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
 import ContainerDrawer from '../../components/ContainerDrawer';
@@ -36,6 +38,8 @@ const BRTContainers = (props) => {
     bp1cReconciliation({
       account_id: kz_account.data.id,
       method: 'GET',
+      created_from: dateToGregorian(dayjs().year(2015).month(1).date(1).toDate()),
+      created_to: dateToGregorian(dayjs().toDate()),
     })
       .then((resp) => {
         console.log('bp1cReconciliation resp: ', resp);
