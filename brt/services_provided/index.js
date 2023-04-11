@@ -1047,6 +1047,7 @@ const ServicesProvided = (props) => {
                     record.hide_from_customers ? 'table-row-dark' : null
                   }
                   expandable={{ expandedRowRender }}
+                  scroll={{ x: true }}
                 />
               }
             />
