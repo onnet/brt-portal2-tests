@@ -1,15 +1,13 @@
-import styles from '@/pages/onnet-portal/core/style.less';
 import { masonryBreakpointCols } from '@/pages/onnet-portal/core/utils/props';
 import { PageContainer } from '@ant-design/pro-components';
 import { useIntl } from '@umijs/max';
 import { connect } from 'dva';
 import { useEffect } from 'react';
 import Masonry from 'react-masonry-css';
+import PageContainerExtra from '../../components/PageContainerExtra';
 import AccountContacts from './AccountContacts';
 import AccountContracts from './AccountContracts';
 import AccountDetails from './AccountDetails';
-
-import RsDemaskBtn from '../../components/RsDemaskBtn';
 
 const BRTPortal = (props) => {
   const { dispatch, kz_account, brt_account, kz_user, kz_login } = props;
@@ -26,39 +24,11 @@ const BRTPortal = (props) => {
 
   if (!brt_account) return null;
 
-  const transform_style = { transform: `translateY(-50%)` };
-
-  const extraConsumerContent = (
-    <div className={styles.extraContent}>
-      <div className={styles.statItem}>
-        <p>
-          {formatMessage({
-            id: 'reseller_portal.Account_status',
-            defaultMessage: 'Account status',
-          })}
-        </p>
-        <p>Active</p>
-      </div>
-      <div className={styles.statItem}>
-        <p>
-          {kz_user.data?.first_name ? `${kz_user.data.first_name} ` : ' '}
-          {kz_user.data?.last_name ? kz_user.data.last_name : ' '}
-        </p>
-        <p>{kz_account.data?.name ? `${kz_account.data?.name}` : ' '}</p>
-      </div>
-      {kz_account.data && kz_account.data.id !== kz_login.data?.account_id ? (
-        <div className={styles.statItem} style={transform_style}>
-          <RsDemaskBtn />
-        </div>
-      ) : null}
-    </div>
-  );
-
   return (
     <PageContainer
       breadcrumb={false}
       title={brt_account.data?.mdm_stakeholder?.name || null}
-      extra={extraConsumerContent}
+      extra={<PageContainerExtra />}
       key="pagewrapper"
     >
       {brt_account.data ? (

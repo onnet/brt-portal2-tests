@@ -14,6 +14,7 @@ import { CheckOutlined, CloseOutlined } from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
 import ContainerDrawer from '../../components/ContainerDrawer';
 import DownloadBP1CDoc from '../../components/DownloadBP1CDoc';
+import PageContainerExtra from '../../components/PageContainerExtra';
 
 const BRTContainers = (props) => {
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
@@ -145,6 +146,7 @@ const BRTContainers = (props) => {
           ? brt_account.data.mdm_stakeholder.name
           : formatMessage({ id: 'core.Reconciliation', defaultMessage: 'Reconciliation' })
       }
+      extra={<PageContainerExtra />}
       key="pagewrapper"
     >
       {brt_account.data ? (

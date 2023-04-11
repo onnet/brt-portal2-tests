@@ -1,4 +1,4 @@
-import { history } from '@umijs/max';
+import { history, useIntl } from '@umijs/max';
 import { useSelector } from 'react-redux';
 
 import styles from '@/pages/onnet-portal/core/style.less';
@@ -15,7 +15,35 @@ const PageContainerExtra = (props) => {
   const kz_account = useSelector((state) => state.kz_account);
   const kz_user = useSelector((state) => state.kz_user);
 
+  const { formatMessage } = useIntl();
+
   const transform_style = { transform: `translateY(-50%)` };
+
+  const extraConsumerContent = (
+    <div className={styles.extraContent}>
+      <div className={styles.statItem}>
+        <p>
+          {formatMessage({
+            id: 'reseller_portal.Account_status',
+            defaultMessage: 'Account status',
+          })}
+        </p>
+        <p>Active</p>
+      </div>
+      <div className={styles.statItem}>
+        <p>
+          {kz_user.data?.first_name ? `${kz_user.data.first_name} ` : ' '}
+          {kz_user.data?.last_name ? kz_user.data.last_name : ' '}
+        </p>
+        <p>{kz_account.data?.name ? `${kz_account.data?.name}` : ' '}</p>
+      </div>
+      {kz_account.data && kz_account.data.id !== kz_login.data?.account_id ? (
+        <div className={styles.statItem} style={transform_style}>
+          <RsDemaskBtn />
+        </div>
+      ) : null}
+    </div>
+  );
 
   const extraResellerContent = kz_account?.data?.is_reseller ? (
     <div className={styles.extraContent}>
@@ -49,7 +77,7 @@ const PageContainerExtra = (props) => {
     ) : null
   ) : null;
 
-  return extraResellerContent;
+  return kz_account?.data?.is_reseller ? extraResellerContent : extraConsumerContent;
 };
 
 export default PageContainerExtra;

@@ -2,6 +2,8 @@ import { Fragment } from 'react';
 import { connect, useIntl } from 'umi';
 
 import { PageContainer } from '@ant-design/pro-components';
+import PageContainerExtra from '../../components/PageContainerExtra';
+
 import Invoices from './Invoices';
 import Payments from './Payments';
 import Refunds from './Refunds';
@@ -21,6 +23,7 @@ const BRTPaymentsRefunds = (props) => {
           ? brt_account.data.mdm_stakeholder.name
           : formatMessage({ id: 'menu.billing.accounts', defaultMessage: 'Accounts' })
       }
+      extra={<PageContainerExtra />}
       key="pagewrapper"
     >
       {brt_account.data ? (

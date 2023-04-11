@@ -14,6 +14,7 @@ import { dateToGregorian } from '@/pages/onnet-portal/core/utils/subroutine';
 import { PageContainer } from '@ant-design/pro-components';
 import DownloadCntListCSV from '../../components/DownloadCntListCSV';
 import DownloadCntListPDF from '../../components/DownloadCntListPDF';
+import PageContainerExtra from '../../components/PageContainerExtra';
 import { columns } from '../../containers/columns_at_terminal';
 import ContainerDrawer from './ContainerDrawer';
 
@@ -50,7 +51,7 @@ const BRTContainers = (props) => {
       .then((resp) => {
         console.log('zbrtContainers resp: ', resp);
         setDataCnts(resp.data);
-        setDataCntsQty(resp.page_size);
+        setDataCntsQty(resp.data.length);
         setDataSource(resp.data);
         setDataSourceLoading(false);
       })
@@ -107,6 +108,7 @@ const BRTContainers = (props) => {
           </>
         ) : null
       }
+      extra={<PageContainerExtra />}
       key="pagewrapper"
     >
       {brt_account.data ? (
