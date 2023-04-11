@@ -168,6 +168,7 @@ const Refunds = (props) => {
         footer={() => <p />}
         bordered
         style={{ margin: '2em' }}
+        scroll={{ x: true }}
       />
     );
   };

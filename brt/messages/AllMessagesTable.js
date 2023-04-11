@@ -149,7 +149,7 @@ const ResellerChildrenTable = (props) => {
       title: formatMessage({ id: 'core.date', defaultMessage: 'Date' }),
       dataIndex: 'date',
       key: 'date',
-      // width: '9%',
+      width: '15%',
       align: 'center',
       defaultSortOrder: 'descend',
       sorter: (a, b) => {
@@ -217,7 +217,7 @@ const ResellerChildrenTable = (props) => {
       title: formatMessage({ id: 'core.Replies', defaultMessage: 'Replies' }),
       dataIndex: 'comments_amount',
       key: 'comments_amount',
-      // width: '9%',
+      width: '9%',
       align: 'center',
     },
     {
@@ -225,7 +225,7 @@ const ResellerChildrenTable = (props) => {
       dataIndex: 'last_activity',
       key: 'last_activity',
       align: 'center',
-      // width: '9%',
+      width: '10%',
       render: (text, record) => {
         if (record.modified) {
           return <Moment fromNow>{gregorianToDate(record.modified)}</Moment>;

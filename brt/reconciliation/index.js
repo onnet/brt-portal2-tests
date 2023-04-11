@@ -220,6 +220,7 @@ const BRTContainers = (props) => {
                   loading={dataSourceLoading}
                   size="small"
                   rowKey={(record) => record.id}
+                  scroll={{ x: true }}
                 />
               }
             />
