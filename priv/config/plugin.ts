@@ -70,11 +70,6 @@ export default (api: IApi) => {
         flex: 1;
         flex-direction: column;
       }
-    </style>
-    <style>
-      .ql-container {
-        min-height: 10em;
-      }
 
  `,
   ]);
@@ -85,6 +80,67 @@ export default (api: IApi) => {
       .ql-container {
         min-height: 10em;
       }
+
+ `,
+  ]);
+
+
+  api.addHTMLStyles(() => [
+    `
+
+.ant-pro-sider {
+  background-color: #e30613!important;
+}
+
+
+.ant-btn-link, .ant-btn-link:hover {
+  color: #e30613!important;
+}
+
+.ant-menu-inline.ant-menu-sub {
+  color: #fff!important;
+  background: #2a2f49!important;
+}
+
+
+//.ant-menu-title-content {
+//  color: green!important;
+//}
+
+//.ant-pro-base-menu-item-text {
+//  color: blue!important;
+//}
+
+//.ant-menu {
+//  color: #fff!important;
+//}
+
+//.ant-menu-light > .ant-menu {
+//  color: #fff!important;
+//}
+//
+//.ant-menu-light .ant-menu-item-selected {
+//  color: #fff!important;
+//}
+
+.ant-menu,
+.ant-menu-item-active,
+.ant-menu-item:hover,
+.ant-menu-submenu-active,
+.ant-menu-submenu-open,
+.ant-menu-submenu-selected,
+.ant-menu-submenu-title,
+.ant-menu-submenu-title:hover {
+  color: #fff!important;
+}
+
+.ant-menu-item,
+.ant-menu-item-group-title,
+.ant-menu-item > a,
+.ant-menu-item > span > a {
+  color: #fff!important;
+}
+
 
  `,
   ]);

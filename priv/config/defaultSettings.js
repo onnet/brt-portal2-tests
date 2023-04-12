@@ -1,5 +1,6 @@
 const Settings = {
   navTheme: 'dark',
+  //  navTheme: 'default',
   primaryColor: '#e30613',
   secondaryColor: '#2a2f49',
   layoutHeaderBackground: '#e30613',
