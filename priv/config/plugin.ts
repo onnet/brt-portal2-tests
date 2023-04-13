@@ -88,6 +88,10 @@ export default (api: IApi) => {
   api.addHTMLStyles(() => [
     `
 
+.ant-layout-sider-children {
+  padding-inline: 0!important;
+}
+
 .ant-pro-sider {
   background-color: #e30613!important;
 }
@@ -118,10 +122,16 @@ export default (api: IApi) => {
 //.ant-menu-light > .ant-menu {
 //  color: #fff!important;
 //}
-//
-//.ant-menu-light .ant-menu-item-selected {
-//  color: #fff!important;
-//}
+
+.ant-pro-sider {
+  max-width: 208px!important;
+  min-width: 48px!important;
+//  width: 208px!important;
+}
+
+.ant-menu-item-selected {
+  background-color: #e30613!important;
+}
 
 .ant-menu,
 .ant-menu-item-active,
@@ -132,6 +142,7 @@ export default (api: IApi) => {
 .ant-menu-submenu-title,
 .ant-menu-submenu-title:hover {
   color: #fff!important;
+  background-color: #e30613!important;
 }
 
 .ant-menu-item,
