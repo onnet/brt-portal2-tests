@@ -82,11 +82,30 @@ export default defineConfig({
    */
   antd: {
     theme: {
+      //    token: {
+      //      colorPrimary: defaultSettings.primaryColor,
+      //    },
       token: {
-        colorPrimary: defaultSettings.primaryColor,
+        colorPrimary: '#e30613',
+        borderRadius: 0,
+        wireframe: false,
       },
+ //     algorithm: [null, null],
     },
   },
+
+  //{
+  //  "token": {
+  //    "colorPrimary": "#e30613",
+  //    "borderRadius": 0,
+  //    "wireframe": false
+  //  },
+  //  "algorithm": [
+  //    null,
+  //    null
+  //  ]
+  //}
+
   /**
    * @doc https://umijs.org/docs/max/request
    */

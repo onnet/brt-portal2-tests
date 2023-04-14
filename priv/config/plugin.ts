@@ -84,7 +84,6 @@ export default (api: IApi) => {
  `,
   ]);
 
-
   api.addHTMLStyles(() => [
     `
 
@@ -100,12 +99,6 @@ export default (api: IApi) => {
 .ant-btn-link, .ant-btn-link:hover {
   color: #e30613!important;
 }
-
-.ant-menu-inline.ant-menu-sub {
-  color: #fff!important;
-  background: #2a2f49!important;
-}
-
 
 //.ant-menu-title-content {
 //  color: green!important;
@@ -129,8 +122,17 @@ export default (api: IApi) => {
 //  width: 208px!important;
 }
 
+.ant-menu-submenu-popup .ant-menu-item-selected,
+.ant-menu-submenu-popup .ant-menu-item-selected .ant-pro-base-menu-item-title-collapsed,
+.ant-menu-submenu-popup .ant-menu-item-selected .ant-pro-base-menu-item-title-collapsed > .ant-pro-base-menu-item-text,
 .ant-menu-item-selected {
   background-color: #e30613!important;
+}
+
+.ant-menu-submenu-popup :not(.ant-menu-item-selected),
+.ant-menu-inline.ant-menu-sub {
+  color: #fff!important;
+  background-color: #2a2f49!important;
 }
 
 .ant-menu,
@@ -143,6 +145,7 @@ export default (api: IApi) => {
 .ant-menu-submenu-title:hover {
   color: #fff!important;
   background-color: #e30613!important;
+  border-radius: 0px!important;
 }
 
 .ant-menu-item,
@@ -150,8 +153,21 @@ export default (api: IApi) => {
 .ant-menu-item > a,
 .ant-menu-item > span > a {
   color: #fff!important;
+  border-radius: 0px!important;
 }
 
+//.ant-table,
+//.ant-table-wrapper,
+//.ant-table-container,
+//.ant-select-selector,
+//.ant-dropdown-menu,
+//.ant-btn,
+//.ant-input,
+//.ant-card,
+//*.ant-collapse,
+//.ant-menu-item {
+//  border-radius: 0px!important;
+//}
 
  `,
   ]);
