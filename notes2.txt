@@ -29,3 +29,4 @@ ln -s ../pages/ext/ext_models ext_models
 cd ../../
 rm -rf config
 ln -s src/pages/brt-portal/priv/config config
+ln -s src/pages/brt-portal/priv/config/plugin.ts plugin.ts
