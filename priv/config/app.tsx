@@ -116,7 +116,7 @@ export const layout = ({ initialState, refresh, setInitialState }) => {
   };
 
   const handleMenuCollapse = (payload) => {
-    console.log('app.tsx layout handleMenuCollapse payload: ', payload);
+    console.log('app.tsx layout useEffect handleMenuCollapse payload: ', payload);
     dispatch &&
       dispatch({
         type: 'global/changeLayoutCollapsed',
@@ -182,6 +182,13 @@ export const layout = ({ initialState, refresh, setInitialState }) => {
   ) : null;
 
   return {
+    onCollapse: (payload) => {
+      dispatch &&
+        dispatch({
+          type: 'global/changeLayoutCollapsed',
+          payload,
+        });
+    },
     menu: {
       params: authority,
       request: async (params, defaultMenuData) => {
@@ -245,7 +252,6 @@ export const layout = ({ initialState, refresh, setInitialState }) => {
     menuHeaderRender: undefined,
 
     logo: logo,
-    onCollapse: (payload) => handleMenuCollapse,
 
     childrenRender: (children) => {
       return (
