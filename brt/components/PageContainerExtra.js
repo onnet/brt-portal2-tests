@@ -14,6 +14,7 @@ const PageContainerExtra = (props) => {
   const kz_login = useSelector((state) => state.kz_login);
   const kz_account = useSelector((state) => state.kz_account);
   const kz_user = useSelector((state) => state.kz_user);
+  const settings = useSelector((state) => state.settings);
 
   const { formatMessage } = useIntl();
 
@@ -28,14 +29,16 @@ const PageContainerExtra = (props) => {
             defaultMessage: 'Account status',
           })}
         </p>
-        <p>Active</p>
+        <p style={{ color: settings.primaryColor }}>Active</p>
       </div>
       <div className={styles.statItem}>
         <p>
           {kz_user.data?.first_name ? `${kz_user.data.first_name} ` : ' '}
           {kz_user.data?.last_name ? kz_user.data.last_name : ' '}
         </p>
-        <p>{kz_account.data?.name ? `${kz_account.data?.name}` : ' '}</p>
+        <p style={{ color: settings.primaryColor }}>
+          {kz_account.data?.name ? `${kz_account.data?.name}` : ' '}
+        </p>
       </div>
       {kz_account.data && kz_account.data.id !== kz_login.data?.account_id ? (
         <div className={styles.statItem} style={transform_style}>
@@ -68,7 +71,9 @@ const PageContainerExtra = (props) => {
           {kz_user.data?.first_name ? `${kz_user.data.first_name} ` : ' '}
           {kz_user.data?.last_name ? kz_user.data.last_name : ' '}
         </p>
-        <p>{kz_account.data?.name ? `${kz_account.data?.name}` : ' '}</p>
+        <p style={{ color: settings.primaryColor }}>
+          {kz_account.data?.name ? `${kz_account.data?.name}` : ' '}
+        </p>
       </div>
     </div>
   ) : kz_account.data ? (

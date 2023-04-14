@@ -90,7 +90,7 @@ export default defineConfig({
         borderRadius: 0,
         wireframe: false,
       },
- //     algorithm: [null, null],
+      //     algorithm: [null, null],
     },
   },
 

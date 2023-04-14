@@ -16,6 +16,7 @@ import { dateToGregorian, gregorianToDate } from '@/pages/onnet-portal/core/util
 import { PageContainer } from '@ant-design/pro-components';
 import BRTChildrenTable from '../../components/BRTChildrenTable';
 import DownloadDailyFeeDoc from '../../components/DownloadDailyFeeDoc';
+import PageContainerExtra from '../../components/PageContainerExtra';
 
 const { RangePicker } = DatePicker;
 
@@ -263,6 +264,7 @@ const ServicesProvided = (props) => {
           ? brt_account?.data?.mdm_stakeholder?.name
           : formatMessage({ id: 'core.Services_provided', defaultMessage: 'Services provided' })
       }
+      extra={<PageContainerExtra />}
       key="pagewrapper"
     >
       {brt_account.data ? (
