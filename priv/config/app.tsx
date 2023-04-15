@@ -189,6 +189,7 @@ export const layout = ({ initialState, refresh, setInitialState }) => {
           payload,
         });
     },
+    siderWidth: 208,
     menu: {
       params: authority,
       request: async (params, defaultMenuData) => {
