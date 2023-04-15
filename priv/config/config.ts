@@ -4,6 +4,10 @@ import defaultSettings from './defaultSettings';
 //import proxy from './proxy';
 import routes from './routes';
 
+/// https://umijs.org/docs/max/antd#configprovider
+// https://procomponents.ant.design/components/layout
+// https://ant.design/docs/react/customize-theme-cn
+
 const { REACT_APP_ENV = 'dev' } = process.env;
 
 export default defineConfig({
@@ -21,6 +25,28 @@ export default defineConfig({
   // umi routes: https://umijs.org/docs/routing
   routes,
   /**
+   * @doc https://umijs.org/docs/max/antd#antd
+   */
+  antd: {
+    theme: {
+      //    token: {
+      //      colorPrimary: defaultSettings.primaryColor,
+      //    },
+      token: {
+        colorPrimary: '#e30613',
+        borderRadius: 0,
+        wireframe: false,
+        sider: {
+          colorBgMenuItemHover: 'orange',
+          colorTextMenuSelected: 'yellow',
+          colorPrimary: 'green',
+          borderRadius: 0,
+        },
+      },
+      //     algorithm: [null, null],
+    },
+  },
+  /**
    * @doc antd的主题设置 https://ant.design/docs/react/customize-theme-cn
    * @doc umi 的theme 配置 https://umijs.org/docs/api/config#theme
    */
@@ -28,6 +54,14 @@ export default defineConfig({
     // 如果不想要 configProvide 动态设置主题需要把这个设置为 default
     // 只有设置为 variable， 才能使用 configProvide 动态设置主色调
     'root-entry-name': 'variable',
+    token: {
+      sider: {
+        colorBgMenuItemHover: 'orange',
+        colorTextMenuSelected: 'yellow',
+        colorPrimary: 'green',
+        borderRadius: 0,
+      },
+    },
   },
   /**
    * @doc https://umijs.org/docs/api/config#ignoremomentlocale
@@ -77,23 +111,6 @@ export default defineConfig({
     // default true, when it is true, will use `navigator.language` overwrite default
     baseNavigator: true,
   },
-  /**
-   * @doc https://umijs.org/docs/max/antd#antd
-   */
-  antd: {
-    theme: {
-      //    token: {
-      //      colorPrimary: defaultSettings.primaryColor,
-      //    },
-      token: {
-        colorPrimary: '#e30613',
-        borderRadius: 0,
-        wireframe: false,
-      },
-      //     algorithm: [null, null],
-    },
-  },
-
   //{
   //  "token": {
   //    "colorPrimary": "#e30613",
