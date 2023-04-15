@@ -100,28 +100,6 @@ export default (api: IApi) => {
   color: #e30613!important;
 }
 
-//.ant-menu-title-content {
-//  color: green!important;
-//}
-
-//.ant-pro-base-menu-item-text {
-//  color: blue!important;
-//}
-
-//.ant-menu {
-//  color: #fff!important;
-//}
-
-//.ant-menu-light > .ant-menu {
-//  color: #fff!important;
-//}
-
-.ant-pro-sider {
-  max-width: 208px!important;
-  min-width: 48px!important;
-//  width: 208px!important;
-}
-
 .ant-menu-submenu-popup .ant-menu-item-selected,
 .ant-menu-submenu-popup .ant-menu-item-selected .ant-pro-base-menu-item-title-collapsed,
 .ant-menu-submenu-popup .ant-menu-item-selected .ant-pro-base-menu-item-title-collapsed > .ant-pro-base-menu-item-text,
@@ -156,18 +134,11 @@ export default (api: IApi) => {
   border-radius: 0px!important;
 }
 
-//.ant-table,
-//.ant-table-wrapper,
-//.ant-table-container,
-//.ant-select-selector,
-//.ant-dropdown-menu,
-//.ant-btn,
-//.ant-input,
-//.ant-card,
-//*.ant-collapse,
-//.ant-menu-item {
-//  border-radius: 0px!important;
-//}
+.ant-card-meta-title,
+.ant-table-thead > tr > th,
+.ant-table-thead > tr > td {
+  font-weight: 500!important;
+}
 
  `,
   ]);
