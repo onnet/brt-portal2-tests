@@ -15,10 +15,6 @@ git clone git@github.com:onnet/brt-ext2.git ext
 git clone git@github.com:onnet/brt-portal2.git brt-portal
 cp -r ext/priv/brtp ../../public/
 cp onnet-portal/core/assets/* ../../public/icons/
-cp brt-portal/priv/config/plugin.ts ../../
-cp brt-portal/priv/config/app.tsx ../
-cp brt-portal/priv/config/access.ts ../
-cp brt-portal/priv/config/requestErrorConfig.ts ../
 
 cd ../models
 
@@ -30,3 +26,8 @@ cd ../../
 rm -rf config
 ln -s src/pages/brt-portal/priv/config config
 ln -s src/pages/brt-portal/priv/config/plugin.ts plugin.ts
+
+cd src/
+ln -s pages/brt-portal/priv/config/app.tsx
+ln -s pages/brt-portal/priv/config/access.ts
+ln -s pages/brt-portal/priv/config/requestErrorConfig.ts
