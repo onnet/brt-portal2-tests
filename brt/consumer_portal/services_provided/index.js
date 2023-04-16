@@ -1,5 +1,6 @@
 import { Card, DatePicker, Switch, Table } from 'antd';
 import dayjs from 'dayjs';
+import quarterOfYear from 'dayjs/plugin/quarterOfYear';
 import * as _ from 'lodash';
 import numeral from 'numeral';
 import { Fragment, useEffect, useState } from 'react';
@@ -19,6 +20,7 @@ import DownloadDailyFeeDoc from '../../components/DownloadDailyFeeDoc';
 import PageContainerExtra from '../../components/PageContainerExtra';
 
 const { RangePicker } = DatePicker;
+dayjs.extend(quarterOfYear);
 
 const ServicesProvided = (props) => {
   const [isPaginated, setIsPaginated] = useState({
@@ -30,8 +32,10 @@ const ServicesProvided = (props) => {
   const [dataSource, setDataSource] = useState([]);
   const [dataSales, setDataSales] = useState([]);
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
-  const [createdFrom, setCreatedFrom] = useState(dayjs().subtract(1, 'months').startOf('quarter'));
-  const [createdTo, setCreatedTo] = useState(dayjs().subtract(1, 'months').endOf('quarter'));
+  const [createdFrom, setCreatedFrom] = useState(dayjs().subtract(7, 'days').startOf('quarter'));
+  const [createdTo, setCreatedTo] = useState(dayjs().subtract(7, 'days').endOf('quarter'));
+  // const [createdFrom, setCreatedFrom] = useState(dayjs().subtract(1, 'months').startOf('quarter'));
+  // const [createdTo, setCreatedTo] = useState(dayjs().subtract(1, 'months').endOf('quarter'));
   //  const [createdFrom, setCreatedFrom] = useState(dayjs().subtract(1, 'weeks').startOf('day'));
   //  const [createdTo, setCreatedTo] = useState(dayjs().endOf('day'));
 
