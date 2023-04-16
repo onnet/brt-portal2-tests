@@ -11,6 +11,7 @@ import {
 } from '@ant-design/icons';
 import { Button, Card, DatePicker, message, Popconfirm, Switch, Table, Tooltip } from 'antd';
 import dayjs from 'dayjs';
+import quarterOfYear from 'dayjs/plugin/quarterOfYear';
 import * as _ from 'lodash';
 import numeral from 'numeral';
 import { Fragment, useEffect, useRef, useState } from 'react';
@@ -39,6 +40,7 @@ import DownloadDailyFeeDoc from '../components/DownloadDailyFeeDoc';
 import OneTimeSvcDrawer from './OneTimeSvcDrawer';
 
 const { RangePicker } = DatePicker;
+dayjs.extend(quarterOfYear);
 
 const ServicesProvided = (props) => {
   const paginationJObj = {

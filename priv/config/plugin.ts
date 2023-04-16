@@ -140,13 +140,22 @@ export default (api: IApi) => {
   font-weight: 500!important;
 }
 
+.ant-pro-sider-logo {
+  display: initial!important;
+}
+
+.ant-pro-sider-logo > a > img {
+  height: 32px!important;
+}
+
  `,
   ]);
 
-  api.addHTMLHeadScripts(() => [`console.log('hello world from head')`]);
-  api.addHTMLScripts(() => [`console.log('hello world')`]);
-  api.addEntryCodeAhead(() => [`console.log('entry code ahead')`]);
-  api.addEntryCode(() => [`console.log('entry code')`]);
+  //  api.addHTMLHeadScripts(() => [`console.log('hello world from head')`]);
+  //  api.addHTMLScripts(() => [`console.log('hello world')`]);
+  //  api.addEntryCodeAhead(() => [`console.log('entry code ahead')`]);
+  //  api.addEntryCode(() => [`console.log('entry code')`]);
+
   api.onDevCompileDone((opts) => {
     opts;
     // console.log('> onDevCompileDone', opts.isFirstCompile);

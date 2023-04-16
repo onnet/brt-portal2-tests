@@ -239,6 +239,8 @@ export default [
   //    ],
   //  },
   {
+    path: '*',
+    layout: false,
     component: './brt-portal/404',
   },
 ];

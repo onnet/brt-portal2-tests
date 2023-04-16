@@ -1,4 +1,3 @@
-import logo from '@/pages/onnet-portal/core/assets/logo.svg';
 import MenuSelectLang from '@/pages/onnet-portal/core/components/MenuSelectLang';
 import EditUserDrawer from '@/pages/onnet-portal/core/components/UsersList/EditUserDrawer';
 import { errorConfig } from '@/requestErrorConfig';
@@ -7,11 +6,15 @@ import { history, useIntl } from '@umijs/max';
 import { Popconfirm } from 'antd';
 import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import { useMediaQuery } from 'react-responsive';
 import { FormattedMessage } from 'umi';
 import defaultSettings from '../config/defaultSettings';
 const isDev = process.env.NODE_ENV === 'development';
 const loginPath = '/login';
 const onnetLoginPath = '/onnetlogin';
+
+import logo_collapsed from '@/pages/brt-portal/assets/logo_collapsed.png';
+import logo from '@/pages/brt-portal/assets/logo_w2.png';
 
 import ResellerChildFlush from '@/pages/onnet-portal/reseller/portal/components/ResellerChildFlush';
 import ResellerChildSearch from '@/pages/onnet-portal/reseller/portal/components/ResellerChildSearch';
@@ -181,6 +184,27 @@ export const layout = ({ initialState, refresh, setInitialState }) => {
     ) : null
   ) : null;
 
+  const isPhone = useMediaQuery({ maxWidth: 480 });
+  const isPhoneH = useMediaQuery({ maxHeight: 480 });
+
+  let logoToShow;
+  let styleToApply;
+
+  if (isPhone && global.collapsed) {
+    //    logoToShow = logo_collapsed_b;
+    logoToShow = logo_collapsed;
+    styleToApply = { textAlign: 'center' };
+  } else if (isPhone && !global.collapsed) {
+    logoToShow = logo;
+    styleToApply = { marginTop: '1.2em', textAlign: 'center' };
+  } else if (global.collapsed) {
+    logoToShow = logo_collapsed;
+    styleToApply = { marginTop: '1.2em', textAlign: 'center' };
+  } else {
+    logoToShow = logo;
+    styleToApply = { marginTop: '1.2em', textAlign: 'center' };
+  }
+
   return {
     onCollapse: (payload) => {
       dispatch &&
@@ -252,7 +276,7 @@ export const layout = ({ initialState, refresh, setInitialState }) => {
     ],
     menuHeaderRender: undefined,
 
-    logo: logo,
+    logo: logoToShow,
 
     childrenRender: (children) => {
       return (

@@ -4,7 +4,6 @@ import defaultSettings from './defaultSettings';
 //import proxy from './proxy';
 import routes from './routes';
 
-
 const { REACT_APP_ENV = 'dev' } = process.env;
 
 export default defineConfig({
@@ -25,10 +24,10 @@ export default defineConfig({
    * @doc https://umijs.org/docs/max/antd#antd
    */
 
-/// https://umijs.org/docs/max/antd#configprovider
-// https://procomponents.ant.design/components/layout
-// https://ant.design/docs/react/customize-theme-cn
-// node_modules/@ant-design/pro-provider/es/typing/layoutToken.d.ts
+  /// https://umijs.org/docs/max/antd#configprovider
+  // https://procomponents.ant.design/components/layout
+  // https://ant.design/docs/react/customize-theme-cn
+  // node_modules/@ant-design/pro-provider/es/typing/layoutToken.d.ts
   antd: {
     theme: {
       token: {
@@ -61,6 +60,11 @@ export default defineConfig({
     // 如果不想要 configProvide 动态设置主题需要把这个设置为 default
     // 只有设置为 variable， 才能使用 configProvide 动态设置主色调
     'root-entry-name': 'variable',
+
+    'primary-color': defaultSettings.primaryColor,
+    'secondary-color': defaultSettings.secondaryColor,
+    'layout-header-background': defaultSettings.layoutHeaderBackground,
+    'menu-dark-inline-submenu-bg': defaultSettings.menuDarkInlineSubmenuBg,
   },
   /**
    * @doc https://umijs.org/docs/api/config#ignoremomentlocale
@@ -110,17 +114,6 @@ export default defineConfig({
     // default true, when it is true, will use `navigator.language` overwrite default
     baseNavigator: true,
   },
-  //{
-  //  "token": {
-  //    "colorPrimary": "#e30613",
-  //    "borderRadius": 0,
-  //    "wireframe": false
-  //  },
-  //  "algorithm": [
-  //    null,
-  //    null
-  //  ]
-  //}
 
   /**
    * @doc https://umijs.org/docs/max/request
@@ -140,4 +133,18 @@ export default defineConfig({
     strategy: 'normal',
   },
   requestRecord: {},
+  exportStatic: {},
+  extraBabelPlugins: [
+    [
+      'module-resolver',
+      {
+        root: ['.'],
+        alias: {
+          //   "@/*": "./src/*",
+          'onnet-portal': './src/pages/onnet-portal',
+        },
+      },
+    ],
+    'transform-remove-console',
+  ],
 });

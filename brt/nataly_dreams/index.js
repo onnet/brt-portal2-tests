@@ -14,6 +14,7 @@ import { CheckOutlined, SendOutlined, WarningOutlined } from '@ant-design/icons'
 import { PageContainer } from '@ant-design/pro-components';
 import { Button, Card, DatePicker, Popconfirm, Switch, Table, Tooltip } from 'antd';
 import dayjs from 'dayjs';
+import quarterOfYear from 'dayjs/plugin/quarterOfYear';
 import * as _ from 'lodash';
 import numeral from 'numeral';
 import { Fragment, useEffect, useState } from 'react';
@@ -28,7 +29,8 @@ const NatalyDreams = (props) => {
   const { formatMessage } = useIntl();
   const { RangePicker } = DatePicker;
 
-  //  const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
+  dayjs.extend(quarterOfYear);
+
   const [isPaginated, setIsPaginated] = useState({
     position: 'bottom',
     defaultPageSize: 50,
@@ -101,11 +103,11 @@ const NatalyDreams = (props) => {
 
   function onMonthChange(value) {
     if (value) {
-      console.log('onMonthChange value: ~p', value);
-      console.log('onMonthChange startOf: ~p', value.startOf('month'));
-      console.log('onMonthChange endOf: ~p', value.endOf('month'));
-      console.log('onMonthChange startOf: ~p', value.startOf('month'));
-      console.log('onMonthChange endOf: ~p', value.endOf('month'));
+      console.log('onMonthChange value: ', value);
+      console.log('onMonthChange startOf: ', value.startOf('month'));
+      console.log('onMonthChange endOf: ', value.endOf('month'));
+      console.log('onMonthChange startOf: ', value.startOf('month'));
+      console.log('onMonthChange endOf: ', value.endOf('month'));
       setCreatedFrom(value.clone().startOf('month'));
       setCreatedTo(value.clone().endOf('month'));
     }
