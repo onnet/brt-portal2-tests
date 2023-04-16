@@ -2,8 +2,8 @@
  * @see https://umijs.org/zh-CN/plugins/plugin-access
  * */
 
-import check from './pages/onnet-portal/core/components/Authorized/CheckPermissions.js';
-import { getAuthority } from './pages/onnet-portal/core/utils/authority';
+import check from '@/pages/onnet-portal/core/components/Authorized/CheckPermissions.js';
+import { getAuthority } from '@/pages/onnet-portal/core/utils/authority';
 
 export default function access(initialState: { currentUser?: API.CurrentUser } | undefined) {
   //  console.log("access initialState: ", initialState);

@@ -26,7 +26,6 @@ const BRTContainers = (props) => {
   const { dispatch, kz_account, child_account, brt_child_account } = props;
   const { formatMessage } = useIntl();
 
-  const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
   const [dataSource, setDataSource] = useState([]);
   const [dataCnts, setDataCnts] = useState([]);
   const [dataCntsQty, setDataCntsQty] = useState(0);
@@ -86,9 +85,16 @@ const BRTContainers = (props) => {
     }
   };
 
+  const paginationJObj = {
+    position: 'bottom',
+    defaultPageSize: 15,
+    showSizeChanger: true,
+    pageSizeOptions: ['15', '30', '60'],
+  };
+  const [isPaginated, setIsPaginated] = useState(paginationJObj);
   const handlePagination = (e) => {
     if (e) {
-      setIsPaginated({ position: 'bottom' });
+      setIsPaginated(paginationJObj);
     } else {
       setIsPaginated(false);
     }

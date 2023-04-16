@@ -19,7 +19,15 @@ const ResellerChildrenTable = (props) => {
   const { settings, kz_account, brt_children, brt_account, authority } = props;
   const { formatMessage } = useIntl();
 
-  const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
+  const paginationJObj = {
+    position: 'bottom',
+    defaultPageSize: 15,
+    showSizeChanger: true,
+    pageSizeOptions: ['15', '30', '60'],
+  };
+
+  const [isPaginated, setIsPaginated] = useState(paginationJObj);
+
   const [dataSource, setDataSource] = useState([]);
   const [dataSales, setDataSales] = useState([]);
   const [dataSourceLoading, setDataSourceLoading] = useState(true);
@@ -51,7 +59,7 @@ const ResellerChildrenTable = (props) => {
 
   const handlePagination = (e) => {
     if (e) {
-      setIsPaginated({ position: 'bottom' });
+      setIsPaginated(paginationJObj);
     } else {
       setIsPaginated(false);
     }

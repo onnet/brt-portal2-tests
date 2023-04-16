@@ -1,3 +1,7 @@
+import logo from '@/pages/onnet-portal/core/assets/logo.svg';
+import MenuSelectLang from '@/pages/onnet-portal/core/components/MenuSelectLang';
+import EditUserDrawer from '@/pages/onnet-portal/core/components/UsersList/EditUserDrawer';
+import { errorConfig } from '@/requestErrorConfig';
 import { LogoutOutlined, UserOutlined } from '@ant-design/icons';
 import { history, useIntl } from '@umijs/max';
 import { Popconfirm } from 'antd';
@@ -5,21 +9,17 @@ import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { FormattedMessage } from 'umi';
 import defaultSettings from '../config/defaultSettings';
-import logo from './pages/onnet-portal/core/assets/logo.svg';
-import MenuSelectLang from './pages/onnet-portal/core/components/MenuSelectLang';
-import EditUserDrawer from './pages/onnet-portal/core/components/UsersList/EditUserDrawer';
-import { errorConfig } from './requestErrorConfig';
 const isDev = process.env.NODE_ENV === 'development';
 const loginPath = '/login';
 const onnetLoginPath = '/onnetlogin';
 
-import ResellerChildFlush from './pages/onnet-portal/reseller/portal/components/ResellerChildFlush';
-import ResellerChildSearch from './pages/onnet-portal/reseller/portal/components/ResellerChildSearch';
-import ResellerCreateChild from './pages/onnet-portal/reseller/portal/components/ResellerCreateChild';
-import RsDemaskBtn from './pages/onnet-portal/reseller/portal/components/RsDemaskBtn';
+import ResellerChildFlush from '@/pages/onnet-portal/reseller/portal/components/ResellerChildFlush';
+import ResellerChildSearch from '@/pages/onnet-portal/reseller/portal/components/ResellerChildSearch';
+import ResellerCreateChild from '@/pages/onnet-portal/reseller/portal/components/ResellerCreateChild';
+import RsDemaskBtn from '@/pages/onnet-portal/reseller/portal/components/RsDemaskBtn';
 
-import styles from './pages/onnet-portal/core/style.less';
-import Authorized from './pages/onnet-portal/core/utils/Authorized';
+import styles from '@/pages/onnet-portal/core/style.less';
+import Authorized from '@/pages/onnet-portal/core/utils/Authorized';
 
 export async function getInitialState() {
   console.log('Inside app.tsx getInitialState');

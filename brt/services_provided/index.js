@@ -41,12 +41,13 @@ import OneTimeSvcDrawer from './OneTimeSvcDrawer';
 const { RangePicker } = DatePicker;
 
 const ServicesProvided = (props) => {
-  const [isPaginated, setIsPaginated] = useState({
+  const paginationJObj = {
     position: 'bottom',
     defaultPageSize: 31,
     showSizeChanger: true,
     pageSizeOptions: ['31', '62', '100'],
-  });
+  };
+  const [isPaginated, setIsPaginated] = useState(paginationJObj);
   const [dataSource, setDataSource] = useState([]);
   const [dataSales, setDataSales] = useState([]);
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
@@ -133,7 +134,7 @@ const ServicesProvided = (props) => {
 
   const handlePagination = (e) => {
     if (e) {
-      setIsPaginated({ position: 'bottom' });
+      setIsPaginated(paginationJObj);
     } else {
       setIsPaginated(false);
     }
