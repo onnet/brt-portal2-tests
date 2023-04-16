@@ -34,7 +34,15 @@ const ResellerChildrenTable = (props) => {
   const { formatMessage } = useIntl();
   const [form] = Form.useForm();
 
-  const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
+  const paginationJObj = {
+    position: 'bottom',
+    defaultPageSize: 15,
+    showSizeChanger: true,
+    pageSizeOptions: ['15', '30', '60'],
+  };
+
+  const [isPaginated, setIsPaginated] = useState(paginationJObj);
+
   const [dataSource, setDataSource] = useState([]);
   const [dataSales, setDataSales] = useState([]);
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
@@ -104,7 +112,7 @@ const ResellerChildrenTable = (props) => {
 
   const handlePagination = (e) => {
     if (e) {
-      setIsPaginated({ position: 'bottom' });
+      setIsPaginated(paginationJObj);
     } else {
       setIsPaginated(false);
     }

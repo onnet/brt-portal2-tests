@@ -21,12 +21,15 @@ const NewStakeholdersApplications = (props) => {
   const { settings, kz_account, brt_children, brt_account, authority } = props;
   const { formatMessage } = useIntl();
 
-  const [isPaginated, setIsPaginated] = useState({
+  const paginationJObj = {
     position: 'bottom',
-    defaultPageSize: 10,
+    defaultPageSize: 15,
     showSizeChanger: true,
-    pageSizeOptions: ['10', '30', '100'],
-  });
+    pageSizeOptions: ['15', '30', '60'],
+  };
+
+  const [isPaginated, setIsPaginated] = useState(paginationJObj);
+
   const [dataSource, setDataSource] = useState([]);
   const [dataSales, setDataSales] = useState([]);
   const [dataSourceLoading, setDataSourceLoading] = useState(true);
@@ -79,12 +82,7 @@ const NewStakeholdersApplications = (props) => {
 
   const handlePagination = (e) => {
     if (e) {
-      setIsPaginated({
-        position: 'bottom',
-        defaultPageSize: 10,
-        showSizeChanger: true,
-        pageSizeOptions: ['10', '30', '100'],
-      });
+      setIsPaginated(paginationJObj);
     } else {
       setIsPaginated(false);
     }

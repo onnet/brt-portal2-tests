@@ -4,9 +4,6 @@ import defaultSettings from './defaultSettings';
 //import proxy from './proxy';
 import routes from './routes';
 
-/// https://umijs.org/docs/max/antd#configprovider
-// https://procomponents.ant.design/components/layout
-// https://ant.design/docs/react/customize-theme-cn
 
 const { REACT_APP_ENV = 'dev' } = process.env;
 
@@ -27,23 +24,33 @@ export default defineConfig({
   /**
    * @doc https://umijs.org/docs/max/antd#antd
    */
+
+/// https://umijs.org/docs/max/antd#configprovider
+// https://procomponents.ant.design/components/layout
+// https://ant.design/docs/react/customize-theme-cn
+// node_modules/@ant-design/pro-provider/es/typing/layoutToken.d.ts
   antd: {
     theme: {
-      //    token: {
-      //      colorPrimary: defaultSettings.primaryColor,
-      //    },
       token: {
-        colorPrimary: '#e30613',
+        colorPrimary: defaultSettings.primaryColor,
         borderRadius: 0,
-        wireframe: false,
         sider: {
-          colorBgMenuItemHover: 'orange',
-          colorTextMenuSelected: 'yellow',
-          colorPrimary: 'green',
-          borderRadius: 0,
+          colorBgMenuItemHover: '#bf6b0b',
+          colorTextMenuSelected: '#cf17bc',
+          colorPrimary: '#0b7abf',
+        },
+        components: {
+          Header: {
+            colorPrimary: '#bf6b0b',
+          },
+          Footer: {
+            colorPrimary: '#cf17bc',
+          },
+          Drawer: {
+            colorPrimary: '#0b7abf',
+          },
         },
       },
-      //     algorithm: [null, null],
     },
   },
   /**
@@ -54,14 +61,6 @@ export default defineConfig({
     // 如果不想要 configProvide 动态设置主题需要把这个设置为 default
     // 只有设置为 variable， 才能使用 configProvide 动态设置主色调
     'root-entry-name': 'variable',
-    token: {
-      sider: {
-        colorBgMenuItemHover: 'orange',
-        colorTextMenuSelected: 'yellow',
-        colorPrimary: 'green',
-        borderRadius: 0,
-      },
-    },
   },
   /**
    * @doc https://umijs.org/docs/api/config#ignoremomentlocale

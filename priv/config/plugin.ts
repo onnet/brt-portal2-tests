@@ -91,54 +91,54 @@ export default (api: IApi) => {
   padding-inline: 0!important;
 }
 
-//.ant-pro-sider {
-//  background-color: #e30613!important;
-//}
+.ant-pro-sider {
+  background-color: #e30613!important;
+}
 
 
-//.ant-btn-link, .ant-btn-link:hover {
-//  color: #e30613!important;
-//}
+.ant-btn-link, .ant-btn-link:hover {
+  color: #e30613!important;
+}
 
-//.ant-menu-submenu-popup .ant-menu-item-selected,
-//.ant-menu-submenu-popup .ant-menu-item-selected .ant-pro-base-menu-item-title-collapsed,
-//.ant-menu-submenu-popup .ant-menu-item-selected .ant-pro-base-menu-item-title-collapsed > .ant-pro-base-menu-item-text,
-//.ant-menu-item-selected {
-//  background-color: #e30613!important;
-//}
+.ant-menu-submenu-popup .ant-menu-item-selected,
+.ant-menu-submenu-popup .ant-menu-item-selected .ant-pro-base-menu-item-title-collapsed,
+.ant-menu-submenu-popup .ant-menu-item-selected .ant-pro-base-menu-item-title-collapsed > .ant-pro-base-menu-item-text,
+.ant-menu-item-selected {
+  background-color: #e30613!important;
+}
 
-//.ant-menu-submenu-popup :not(.ant-menu-item-selected),
-//.ant-menu-inline.ant-menu-sub {
-//  color: #fff!important;
-//  background-color: #2a2f49!important;
-//}
+.ant-menu-submenu-popup :not(.ant-menu-item-selected),
+.ant-menu-inline.ant-menu-sub {
+  color: #fff!important;
+  background-color: #2a2f49!important;
+}
 
-//.ant-menu,
-//.ant-menu-item-active,
-//.ant-menu-item:hover,
-//.ant-menu-submenu-active,
-//.ant-menu-submenu-open,
-//.ant-menu-submenu-selected,
-//.ant-menu-submenu-title,
-//.ant-menu-submenu-title:hover {
-//  color: #fff!important;
-//  background-color: #e30613!important;
-//  border-radius: 0px!important;
-//}
+.ant-menu,
+.ant-menu-item-active,
+.ant-menu-item:hover,
+.ant-menu-submenu-active,
+.ant-menu-submenu-open,
+.ant-menu-submenu-selected,
+.ant-menu-submenu-title,
+.ant-menu-submenu-title:hover {
+  color: #fff!important;
+  background-color: #e30613!important;
+  border-radius: 0px!important;
+}
 
-//.ant-menu-item,
-//.ant-menu-item-group-title,
-//.ant-menu-item > a,
-//.ant-menu-item > span > a {
-//  color: #fff!important;
-//  border-radius: 0px!important;
-//}
+.ant-menu-item,
+.ant-menu-item-group-title,
+.ant-menu-item > a,
+.ant-menu-item > span > a {
+  color: #fff!important;
+  border-radius: 0px!important;
+}
 
-//.ant-card-meta-title,
-//.ant-table-thead > tr > th,
-//.ant-table-thead > tr > td {
-//  font-weight: 500!important;
-//}
+.ant-card-meta-title,
+.ant-table-thead > tr > th,
+.ant-table-thead > tr > td {
+  font-weight: 500!important;
+}
 
  `,
   ]);
