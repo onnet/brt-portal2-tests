@@ -418,9 +418,10 @@ export function zbrtNewStakeholderApplications(params) {
 
 export function zbrtNewStakeholderAttachment(params) {
   const url = `${accountsUrl(params)}/zbrt_aux_modb/new_stakeholder_applications/${params.doc_id}/power_of_attorney_file`;
+  console.log('ANY_HEADERS(params): ', ANY_HEADERS(params));
   return request(url, {
     method: 'GET',
-    headers: PDF_HEADERS(),
+    headers: ANY_HEADERS(params),
     responseType: 'blob',
   });
 }
