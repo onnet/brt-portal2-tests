@@ -415,3 +415,13 @@ export function zbrtNewStakeholderApplications(params) {
     params,
   );
 }
+
+export function zbrtNewStakeholderAttachment(params) {
+  const url = `${accountsUrl(params)}/zbrt_aux_modb/new_stakeholder_applications/${params.doc_id}/power_of_attorney_file`;
+  return request(url, {
+    method: 'GET',
+    headers: PDF_HEADERS(),
+    responseType: 'blob',
+  });
+}
+
