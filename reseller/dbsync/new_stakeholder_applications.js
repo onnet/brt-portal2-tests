@@ -16,6 +16,8 @@ import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
 import table_styles from '../../brt/components/BRTChildrenTable.less';
 import PageContainerExtra from '../../brt/components/PageContainerExtra';
+import DownloadNewExtApp from '../../brt/components/DownloadNewExtApp';
+
 
 const NewStakeholdersApplications = (props) => {
   const { settings, kz_account, brt_children, brt_account, authority } = props;
@@ -140,6 +142,22 @@ const NewStakeholdersApplications = (props) => {
       align: 'left',
       render: (text, record) => <>{record.request_date.short_companyname}</>,
       responsive: ['lg'],
+    },
+    {
+      dataIndex: 'maybe_download',
+      width: '3%',
+      key: 'maybe_download',
+      align: 'center',
+      render: (text, record) => (
+        <DownloadNewExtApp
+          style={{ color: settings.primaryColor }}
+          account_id={kz_account?.data?.id}
+          doc_id={record.id}
+          filename={record?.request_date?.power_of_attorney_file?.filename}
+          attachment_id="power_of_attorney_file"
+          content_type={record?.request_date?.power_of_attorney_file?.content_type}
+        />
+      ),
     },
     {
       dataIndex: 'id',
