@@ -1,8 +1,8 @@
 import MenuSelectLang from '@/pages/onnet-portal/core/components/MenuSelectLang';
 import EditUserDrawer from '@/pages/onnet-portal/core/components/UsersList/EditUserDrawer';
 import { errorConfig } from '@/requestErrorConfig';
-import { LogoutOutlined, UserOutlined } from '@ant-design/icons';
-import { history, useIntl } from '@umijs/max';
+import { LogoutOutlined, UserOutlined, LinkOutlined } from '@ant-design/icons';
+import { history, useIntl, Link } from '@umijs/max';
 import { Popconfirm } from 'antd';
 import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
@@ -127,6 +127,56 @@ export const layout = ({ initialState, refresh, setInitialState }) => {
       });
   };
 
+  const link_help =
+    !isPhone && !isPhoneH
+      ? [
+          <a
+            key="link_to_help_drive_key"
+            href="https://drive.google.com/drive/folders/1ysQYXou49fvCHubIoMSmaq9NlGAtlhF8?usp=sharing"
+            target="_blank"
+          >
+            <LinkOutlined />
+            <span>{formatMessage({ id: 'core.Help', defaultMessage: 'Help' })}</span>
+          </a>,
+        ]
+      : [];
+
+  const link_profile =
+    !isPhone && !isPhoneH
+      ? [
+          <span key="profile_drawer_span_link_key" onClick={() => setIsEditUserDrawerVisible(true)}>
+            <UserOutlined />
+              <span style={{ marginLeft: '10px' }}>
+                <FormattedMessage id="menu.account_portal.profile" defaultMessage="Profile" />
+              </span>
+          </span>,
+        ]
+      : [];
+
+  const link_select_lang = [<MenuSelectLang key="menu_select_lang_link" />];
+
+  const link_logout = [
+    <Popconfirm
+      key="link_logout_key"
+      title={`${formatMessage({
+        id: 'menu.account.logout',
+        defaultMessage: 'Logout',
+      })}?`}
+      okText={formatMessage({ id: 'core.Confirm', defaultMessage: 'Confirm' })}
+      cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+      onConfirm={() => {
+        onLogoutConfirmed();
+      }}
+    >
+      <LogoutOutlined />
+        <span style={{ marginLeft: '13px' }}>
+          <FormattedMessage id="menu.account.logout" defaultMessage="logout" />
+        </span>
+    </Popconfirm>,
+  ];
+
+  const all_links = [...link_help, ...link_profile, ...link_select_lang, ...link_logout];
+
   const transform_style = { transform: `translateY(-50%)` };
 
   const extraConsumerContent = (
@@ -191,7 +241,6 @@ export const layout = ({ initialState, refresh, setInitialState }) => {
   let styleToApply;
 
   if (isPhone && global.collapsed) {
-    //    logoToShow = logo_collapsed_b;
     logoToShow = logo_collapsed;
     styleToApply = { textAlign: 'center' };
   } else if (isPhone && !global.collapsed) {
@@ -238,42 +287,8 @@ export const layout = ({ initialState, refresh, setInitialState }) => {
       }
     },
 
-    //    extra: () => {
-    //  //    kz_account?.data?.is_reseller ? extraResellerContent : extraConsumerContent;
-    //      kz_account?.data?.is_reseller ? extraResellerContent : <span>Hello!!</span>;
-    //    },
+    links: all_links,
 
-    links: [
-      <span key="profile_link_key" onClick={() => setIsEditUserDrawerVisible(true)}>
-        <UserOutlined />
-        {!global.collapsed ? (
-          <span style={{ marginLeft: '10px' }}>
-            <FormattedMessage id="menu.account_portal.profile" defaultMessage="Profile" />
-          </span>
-        ) : null}
-      </span>,
-      <MenuSelectLang key="menu_select_lang_link_key" />,
-
-      <Popconfirm
-        key="logout+link_key"
-        title={`${formatMessage({
-          id: 'menu.account.logout',
-          defaultMessage: 'Logout',
-        })}?`}
-        okText={formatMessage({ id: 'core.Confirm', defaultMessage: 'Confirm' })}
-        cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
-        onConfirm={() => {
-          onLogoutConfirmed();
-        }}
-      >
-        <LogoutOutlined />
-        {!global.collapsed ? (
-          <span style={{ marginLeft: '13px' }}>
-            <FormattedMessage id="menu.account.logout" defaultMessage="logout" />
-          </span>
-        ) : null}
-      </Popconfirm>,
-    ],
     menuHeaderRender: undefined,
 
     logo: logoToShow,
