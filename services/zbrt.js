@@ -407,6 +407,27 @@ export function zbrtDailyFeesState(params) {
   );
 }
 
+export function zbrtDailyFeesStatePdf(params) {
+  const url = `${accountsUrl(params)}/zbrt_aux_modb/daily_fee${timeRange(
+    params,
+  )}&accept=pdf&filename=${params.filename}&page_size=100000`;
+  return request(url, {
+    method: 'GET',
+    headers: PDF_HEADERS(),
+    responseType: 'blob',
+  });
+}
+
+export function zbrtDailyFeesStateCsv(params) {
+  const url = `${accountsUrl(params)}/zbrt_aux_modb/daily_fee${timeRange(
+    params,
+  )}&accept=csv&filename=${params.filename}&page_size=100000`;
+  return request(url, {
+    method: 'GET',
+    headers: CSV_HEADERS(),
+  });
+}
+
 export function zbrtNewStakeholderApplications(params) {
   return kzRequest(
     `${accountsUrl(params)}/zbrt_aux_modb/new_stakeholder_applications${timeRange(
@@ -417,7 +438,9 @@ export function zbrtNewStakeholderApplications(params) {
 }
 
 export function zbrtNewStakeholderAttachment(params) {
-  const url = `${accountsUrl(params)}/zbrt_aux_modb/new_stakeholder_application/${params.doc_id}/power_of_attorney_file`;
+  const url = `${accountsUrl(params)}/zbrt_aux_modb/new_stakeholder_application/${
+    params.doc_id
+  }/power_of_attorney_file`;
   console.log('ANY_HEADERS(params): ', ANY_HEADERS(params));
   return request(url, {
     method: 'GET',
@@ -425,4 +448,3 @@ export function zbrtNewStakeholderAttachment(params) {
     responseType: 'blob',
   });
 }
-

@@ -15,9 +15,8 @@ import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
 import table_styles from '../../brt/components/BRTChildrenTable.less';
-import PageContainerExtra from '../../brt/components/PageContainerExtra';
 import DownloadNewExtApp from '../../brt/components/DownloadNewExtApp';
-
+import PageContainerExtra from '../../brt/components/PageContainerExtra';
 
 const NewStakeholdersApplications = (props) => {
   const { settings, kz_account, brt_children, brt_account, authority } = props;

@@ -28,17 +28,15 @@ const DownloadNewExtApp = (props) => {
       });
   };
 
-  return (
-    filename ?
-      <Button
-        type="link"
-        shape="circle"
-        icon={<DownloadOutlined />}
-        loading={isLoading}
-        onClick={() => downloadDoc()}
-      />
-    : null
-  );
+  return filename ? (
+    <Button
+      type="link"
+      shape="circle"
+      icon={<DownloadOutlined />}
+      loading={isLoading}
+      onClick={() => downloadDoc()}
+    />
+  ) : null;
 };
 
 export default DownloadNewExtApp;

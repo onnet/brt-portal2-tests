@@ -21,6 +21,7 @@ import { Fragment, useEffect, useState } from 'react';
 import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
 import { connect, getDvaApp, history, useIntl } from 'umi';
+import DownloadDailyFeesStatePDF from '../components/DownloadDailyFeesStatePDF';
 import PageContainerExtra from '../components/PageContainerExtra';
 
 const NatalyDreams = (props) => {
@@ -539,6 +540,14 @@ const NatalyDreams = (props) => {
                 {!hasSelected ? (
                   !isSmallDevice ? (
                     <>
+                      <DownloadDailyFeesStatePDF
+                        style={{ cursor: 'pointer' }}
+                        account_id={kz_account.data?.id}
+                        created_to={dateToGregorian(createdTo.toDate())}
+                        created_from={dateToGregorian(createdFrom.toDate())}
+                        filename="aux_fees_report.pdf"
+                      />
+
                       <RangePicker
                         format="DD.MM.YYYY"
                         style={{ marginLeft: '1em', display: 'inline-flex' }}
