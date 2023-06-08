@@ -348,6 +348,7 @@ export default {
   'menu.dbsync.tos_mdm': 'ТОС - МДМ',
   'menu.dbsync.containers': 'Контейнеры',
   'menu.dbsync.late_rebuilds': 'Перерасчеты',
+  'menu.dbsync.customs_storage': 'СВХ',
   'menu.dbsync.nataly_dreams': 'Шпаргалка',
   'menu.dbsync.new_stakeholder_applications': 'Заявки',
   'menu.isugdp': 'ИС УЖДП',

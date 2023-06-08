@@ -371,6 +371,7 @@ export default {
   'menu.dbsync.tos_mdm': 'TOS - MDM',
   'menu.dbsync.containers': 'Containers',
   'menu.dbsync.late_rebuilds': 'Late rebuilds',
+  'menu.dbsync.customs_storage': 'Customs storage',
   'menu.dbsync.nataly_dreams': 'Cheat sheet',
   'menu.dbsync.new_stakeholder_applications': 'Applications',
   'menu.isugdp': 'IS UGDP',

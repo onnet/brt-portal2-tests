@@ -1,8 +1,8 @@
 import MenuSelectLang from '@/pages/onnet-portal/core/components/MenuSelectLang';
 import EditUserDrawer from '@/pages/onnet-portal/core/components/UsersList/EditUserDrawer';
 import { errorConfig } from '@/requestErrorConfig';
-import { LogoutOutlined, UserOutlined, LinkOutlined } from '@ant-design/icons';
-import { history, useIntl, Link } from '@umijs/max';
+import { LinkOutlined, LogoutOutlined, UserOutlined } from '@ant-design/icons';
+import { history, useIntl } from '@umijs/max';
 import { Popconfirm } from 'antd';
 import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
@@ -146,9 +146,9 @@ export const layout = ({ initialState, refresh, setInitialState }) => {
       ? [
           <span key="profile_drawer_span_link_key" onClick={() => setIsEditUserDrawerVisible(true)}>
             <UserOutlined />
-              <span style={{ marginLeft: '10px' }}>
-                <FormattedMessage id="menu.account_portal.profile" defaultMessage="Profile" />
-              </span>
+            <span style={{ marginLeft: '10px' }}>
+              <FormattedMessage id="menu.account_portal.profile" defaultMessage="Profile" />
+            </span>
           </span>,
         ]
       : [];
@@ -169,9 +169,9 @@ export const layout = ({ initialState, refresh, setInitialState }) => {
       }}
     >
       <LogoutOutlined />
-        <span style={{ marginLeft: '13px' }}>
-          <FormattedMessage id="menu.account.logout" defaultMessage="logout" />
-        </span>
+      <span style={{ marginLeft: '13px' }}>
+        <FormattedMessage id="menu.account.logout" defaultMessage="logout" />
+      </span>
     </Popconfirm>,
   ];
 

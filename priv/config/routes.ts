@@ -167,6 +167,11 @@ export default [
         name: 'new_stakeholder_applications',
         component: './brt-portal/reseller/dbsync/new_stakeholder_applications',
       },
+      {
+        path: '/int/dbsync/customs_storage',
+        name: 'customs_storage',
+        component: './brt-portal/reseller/dbsync/customs_storage',
+      },
     ],
   },
 

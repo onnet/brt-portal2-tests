@@ -400,6 +400,10 @@ export function zbrtLateDailyFeeRebilds(params) {
   return kzRequest(`${accountsUrl(params)}/zbrt_aux/daily_fee?paginate=false`, params);
 }
 
+export function zbrtCustomsInside(params) {
+  return kzRequest(`${accountsUrl(params)}/customs/inside?paginate=false`, params);
+}
+
 export function zbrtDailyFeesState(params) {
   return kzRequest(
     `${accountsUrl(params)}/zbrt_aux_modb/daily_fee${timeRange(params)}&paginate=false`,
