@@ -22,9 +22,9 @@ const CustomsStorage = (props) => {
 
   const paginationJObj = {
     position: 'bottom',
-    defaultPageSize: 18,
+    defaultPageSize: 20,
     showSizeChanger: true,
-    pageSizeOptions: ['18', '50', '100'],
+    pageSizeOptions: ['20', '50', '100'],
   };
 
   const [isPaginated, setIsPaginated] = useState(paginationJObj);
@@ -83,28 +83,27 @@ const CustomsStorage = (props) => {
 
   const tags_filters = brt_account.data?.available_tags.map((tag) => ({ text: tag, value: tag }));
 
-  //  const cols_base = [
   const columns = [
     {
       title: formatMessage({ id: 'reseller_portal.contract', defaultMessage: 'Contract' }),
       dataIndex: 'id',
       key: 'id',
-      align: 'left',
+      align: 'center',
       render: (text, record) => <>{record.id}</>,
-      //      responsive: ['lg'],
+      // responsive: ['lg'],
     },
     {
       title: formatMessage({ id: 'reseller_portal.contract', defaultMessage: 'Contract' }),
       dataIndex: 'name',
       key: 'name',
-      align: 'left',
+      align: 'center',
       render: (text, record) => <>{record.name}</>,
     },
     {
       title: formatMessage({ id: 'reseller_portal.contract', defaultMessage: 'Contract' }),
       dataIndex: 'departure_point_name',
       key: 'departure_point_name',
-      align: 'left',
+      align: 'center',
       render: (text, record) => <>{record.departure_point_name}</>,
     },
     {
@@ -258,7 +257,7 @@ const CustomsStorage = (props) => {
       title: formatMessage({ id: 'reseller_portal.account_name', defaultMessage: 'Account name' }),
       dataIndex: 'forwarder',
       key: 'forwarder',
-      width: '45%',
+      width: '25%',
       ellipsis: true,
       render: (text, record) => text,
       filters: tags_filters,
@@ -287,7 +286,7 @@ const CustomsStorage = (props) => {
     },
     {
       dataIndex: 'id',
-      width: '3%',
+      width: '5%',
       key: 'id',
       align: 'center',
       render: (text, record) => (
@@ -349,9 +348,13 @@ const CustomsStorage = (props) => {
             }
             description={
               <Table
-                dataSource={dataSource}
                 rowKey="id"
                 columns={columns}
+                dataSource={dataSource}
+                scroll={{
+                  x: 1500,
+                  y: 550,
+                }}
                 bordered
                 pagination={isPaginated}
                 loading={dataSourceLoading}

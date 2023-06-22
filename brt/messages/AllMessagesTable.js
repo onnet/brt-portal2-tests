@@ -29,8 +29,16 @@ import table_styles from '../components/BRTChildrenTable.less';
 import MessageDrawer from '../components/MessageDrawer';
 
 const ResellerChildrenTable = (props) => {
-  const { dispatch, settings, kz_account, kz_login, child_account, brt_child_account, brt_user } =
-    props;
+  const {
+    dispatch,
+    settings,
+    kz_account,
+    kz_login,
+    child_account,
+    brt_child_account,
+    brt_user,
+    authority,
+  } = props;
   const { formatMessage } = useIntl();
   const [form] = Form.useForm();
 
@@ -349,7 +357,8 @@ const ResellerChildrenTable = (props) => {
               {(child_account.data?.id ||
                 !kz_login?.data?.is_reseller ||
                 brt_user?.roles?.includes('broadcast_messaging')) &&
-              addMessageHidden ? (
+              addMessageHidden &&
+              authority?.currentAuthority?.includes('allow_update_requests') ? (
                 <Tooltip
                   placement="bottom"
                   title={formatMessage({
@@ -520,12 +529,13 @@ const ResellerChildrenTable = (props) => {
 };
 
 export default connect(
-  ({ settings, kz_account, kz_login, child_account, brt_child_account, brt_user }) => ({
+  ({ settings, kz_account, kz_login, child_account, brt_child_account, brt_user, authority }) => ({
     settings,
     kz_account,
     kz_login,
     child_account,
     brt_child_account,
     brt_user,
+    authority,
   }),
 )(ResellerChildrenTable);

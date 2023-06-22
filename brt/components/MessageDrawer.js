@@ -202,28 +202,30 @@ const MessageDrawer = (props) => {
               <b style={{ color: settings.primaryColor, marginRight: '0.5em' }}>
                 {message?.subj_txt}
               </b>
-              <Tooltip
-                placement="bottom"
-                title={formatMessage({
-                  id: 'core.add_comment_btn',
-                  defaultMessage: 'add comment',
-                })}
-                arrow={{ pointAtCenter: true }}
-                color={settings.primaryColor}
-              >
-                <Button
-                  danger
-                  type="link"
-                  size="small"
-                  icon={<PlusCircleOutlined style={{ color: settings.primaryColor }} />}
-                  onClick={() => {
-                    //          setDailyFeeDocId(record?.id);
-                    //          setIsRatesDrawerEditDailyServices(true);
-                    console.log('Add comment clicked: ', selectedMessageId);
-                    setAddCommentHidden(false);
-                  }}
-                />
-              </Tooltip>
+              {authority?.currentAuthority?.includes('allow_update_requests') ? (
+                <Tooltip
+                  placement="bottom"
+                  title={formatMessage({
+                    id: 'core.add_comment_btn',
+                    defaultMessage: 'add comment',
+                  })}
+                  arrow={{ pointAtCenter: true }}
+                  color={settings.primaryColor}
+                >
+                  <Button
+                    danger
+                    type="link"
+                    size="small"
+                    icon={<PlusCircleOutlined style={{ color: settings.primaryColor }} />}
+                    onClick={() => {
+                      //          setDailyFeeDocId(record?.id);
+                      //          setIsRatesDrawerEditDailyServices(true);
+                      console.log('Add comment clicked: ', selectedMessageId);
+                      setAddCommentHidden(false);
+                    }}
+                  />
+                </Tooltip>
+              ) : null}
             </Fragment>
           ) : (
             <Fragment>
