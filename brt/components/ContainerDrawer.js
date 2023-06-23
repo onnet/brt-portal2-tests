@@ -68,6 +68,7 @@ const ContainerDrawer = (props) => {
     child_account,
     maybe_account_id,
     brt_child_account,
+    authority,
     selectedContainerId,
     onDrawerClose,
     isCntDrawerVisible,
@@ -743,23 +744,27 @@ const ContainerDrawer = (props) => {
                           </Moment>
                         ) : null}
                       </span>
-                      {selectedContainer?.manual_start_permit_ts ? (
-                        <DeleteOutlined
-                          style={{ marginLeft: '1em' }}
-                          onClick={() => {
-                            deleteManualStartPermit();
-                          }}
-                        />
+                      {authority?.currentAuthority?.includes('allow_update_requests') ? (
+                        <span>
+                          {selectedContainer?.manual_start_permit_ts ? (
+                            <DeleteOutlined
+                              style={{ marginLeft: '1em' }}
+                              onClick={() => {
+                                deleteManualStartPermit();
+                              }}
+                            />
+                          ) : null}
+                          <br />
+                          <span>Изменить дату </span>
+                          <DatePicker onChange={onManualStartPermitChange} />
+                          <SaveOutlined
+                            style={{ marginLeft: '1em' }}
+                            onClick={() => {
+                              setManualStartPermit();
+                            }}
+                          />
+                        </span>
                       ) : null}
-                      <br />
-                      <span>Изменить дату </span>
-                      <DatePicker onChange={onManualStartPermitChange} />
-                      <SaveOutlined
-                        style={{ marginLeft: '1em' }}
-                        onClick={() => {
-                          setManualStartPermit();
-                        }}
-                      />
                     </Fragment>
                   }
                 />
@@ -776,23 +781,27 @@ const ContainerDrawer = (props) => {
                           </Moment>
                         ) : null}
                       </span>
-                      {selectedContainer?.manual_svh_is_over_ts ? (
-                        <DeleteOutlined
-                          style={{ marginLeft: '1em' }}
-                          onClick={() => {
-                            deleteManualSvhIsOver();
-                          }}
-                        />
+                      {authority?.currentAuthority?.includes('allow_update_requests') ? (
+                        <span>
+                          {selectedContainer?.manual_svh_is_over_ts ? (
+                            <DeleteOutlined
+                              style={{ marginLeft: '1em' }}
+                              onClick={() => {
+                                deleteManualSvhIsOver();
+                              }}
+                            />
+                          ) : null}
+                          <br />
+                          <span>Изменить дату </span>
+                          <DatePicker onChange={onManualSvhIsOverChange} />
+                          <SaveOutlined
+                            style={{ marginLeft: '1em' }}
+                            onClick={() => {
+                              setManualSvhIsOver();
+                            }}
+                          />
+                        </span>
                       ) : null}
-                      <br />
-                      <span>Изменить дату </span>
-                      <DatePicker onChange={onManualSvhIsOverChange} />
-                      <SaveOutlined
-                        style={{ marginLeft: '1em' }}
-                        onClick={() => {
-                          setManualSvhIsOver();
-                        }}
-                      />
                     </Fragment>
                   }
                 />
@@ -809,23 +818,27 @@ const ContainerDrawer = (props) => {
                           </Moment>
                         ) : null}
                       </span>
-                      {selectedContainer?.manual_discharge_event_ts ? (
-                        <DeleteOutlined
-                          style={{ marginLeft: '1em' }}
-                          onClick={() => {
-                            deleteManualDischargeEvent();
-                          }}
-                        />
+                      {authority?.currentAuthority?.includes('allow_update_requests') ? (
+                        <span>
+                          {selectedContainer?.manual_discharge_event_ts ? (
+                            <DeleteOutlined
+                              style={{ marginLeft: '1em' }}
+                              onClick={() => {
+                                deleteManualDischargeEvent();
+                              }}
+                            />
+                          ) : null}
+                          <br />
+                          <span>Изменить дату </span>
+                          <DatePicker onChange={onManualDischargeEventChange} />
+                          <SaveOutlined
+                            style={{ marginLeft: '1em' }}
+                            onClick={() => {
+                              setManualDischargeEvent();
+                            }}
+                          />
+                        </span>
                       ) : null}
-                      <br />
-                      <span>Изменить дату </span>
-                      <DatePicker onChange={onManualDischargeEventChange} />
-                      <SaveOutlined
-                        style={{ marginLeft: '1em' }}
-                        onClick={() => {
-                          setManualDischargeEvent();
-                        }}
-                      />
                     </Fragment>
                   }
                 />
@@ -842,23 +855,27 @@ const ContainerDrawer = (props) => {
                           </Moment>
                         ) : null}
                       </span>
-                      {selectedContainer?.manual_latest_event_ts ? (
-                        <DeleteOutlined
-                          style={{ marginLeft: '1em' }}
-                          onClick={() => {
-                            deleteManualLatestEvent();
-                          }}
-                        />
+                      {authority?.currentAuthority?.includes('allow_update_requests') ? (
+                        <span>
+                          {selectedContainer?.manual_latest_event_ts ? (
+                            <DeleteOutlined
+                              style={{ marginLeft: '1em' }}
+                              onClick={() => {
+                                deleteManualLatestEvent();
+                              }}
+                            />
+                          ) : null}
+                          <br />
+                          <span>Изменить дату </span>
+                          <DatePicker onChange={onManualLatestEventChange} />
+                          <SaveOutlined
+                            style={{ marginLeft: '1em' }}
+                            onClick={() => {
+                              setManualLatestEvent();
+                            }}
+                          />
+                        </span>
                       ) : null}
-                      <br />
-                      <span>Изменить дату </span>
-                      <DatePicker onChange={onManualLatestEventChange} />
-                      <SaveOutlined
-                        style={{ marginLeft: '1em' }}
-                        onClick={() => {
-                          setManualLatestEvent();
-                        }}
-                      />
                     </Fragment>
                   }
                 />
@@ -933,6 +950,7 @@ const ContainerDrawer = (props) => {
                   loading={expDataSourceLoading}
                   style={{ marginLeft: '0.5em', marginTop: '0.2em' }}
                   size="small"
+                  disabled={!authority?.currentAuthority?.includes('allow_update_requests')}
                 />
               </span>
             }
@@ -998,9 +1016,10 @@ const ContainerDrawer = (props) => {
   );
 };
 
-export default connect(({ settings, kz_account, child_account, brt_child_account }) => ({
+export default connect(({ settings, kz_account, child_account, brt_child_account, authority }) => ({
   settings,
   kz_account,
   child_account,
   brt_child_account,
+  authority,
 }))(ContainerDrawer);
