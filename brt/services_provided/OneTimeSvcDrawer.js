@@ -33,6 +33,7 @@ let OneTimeSvcDrawer = (props) => {
     kz_account,
     child_account,
     brt_child_account,
+    authority,
     onDrawerClose,
     SetSalesState,
     isOneTimeSvcDrawerVisible,
@@ -345,15 +346,17 @@ let OneTimeSvcDrawer = (props) => {
                     defaultMessage: 'Applied one-time fees',
                   })
                 : null}
-              <PlusCircleOutlined
-                style={{
-                  marginLeft: '1em',
-                  display: 'inline-flex',
-                  cursor: 'pointer',
-                  color: settings.primaryColor,
-                }}
-                onClick={() => setIsRatesDrawerVisible(true)}
-              />
+              {authority?.currentAuthority?.includes('allow_update_requests') ? (
+                <PlusCircleOutlined
+                  style={{
+                    marginLeft: '1em',
+                    display: 'inline-flex',
+                    cursor: 'pointer',
+                    color: settings.primaryColor,
+                  }}
+                  onClick={() => setIsRatesDrawerVisible(true)}
+                />
+              ) : null}
 
               <HeaderSearch
                 className={`${gh_styles.action} ${gh_styles.search}`}
@@ -405,11 +408,14 @@ let OneTimeSvcDrawer = (props) => {
   );
 };
 
-OneTimeSvcDrawer = connect(({ settings, kz_account, child_account, brt_child_account }) => ({
-  settings,
-  kz_account,
-  child_account,
-  brt_child_account,
-}))(OneTimeSvcDrawer);
+OneTimeSvcDrawer = connect(
+  ({ settings, kz_account, child_account, brt_child_account, authority }) => ({
+    settings,
+    kz_account,
+    child_account,
+    brt_child_account,
+    authority,
+  }),
+)(OneTimeSvcDrawer);
 
 export default React.forwardRef((props, ref) => <OneTimeSvcDrawer {...props} refInstance={ref} />);

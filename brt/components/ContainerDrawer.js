@@ -449,26 +449,28 @@ const ContainerDrawer = (props) => {
       title: (
         <Fragment>
           <>{formatMessage({ id: 'core.Service_name', defaultMessage: 'Service' })}</>
-          <Tooltip
-            placement="bottom"
-            title={formatMessage({
-              id: 'core.add_service_btn',
-              defaultMessage: 'add service',
-            })}
-            arrow={{ pointAtCenter: true }}
-            color={settings.primaryColor}
-          >
-            <Button
-              danger
-              type="link"
-              size="small"
-              icon={<PlusCircleOutlined style={{ color: settings.primaryColor }} />}
-              onClick={() => {
-                setIsRatesDrawerEditContainerServices(true);
-                console.log('Add service clicked: ', selectedContainer);
-              }}
-            />
-          </Tooltip>
+          {authority?.currentAuthority?.includes('allow_update_requests') ? (
+            <Tooltip
+              placement="bottom"
+              title={formatMessage({
+                id: 'core.add_service_btn',
+                defaultMessage: 'add service',
+              })}
+              arrow={{ pointAtCenter: true }}
+              color={settings.primaryColor}
+            >
+              <Button
+                danger
+                type="link"
+                size="small"
+                icon={<PlusCircleOutlined style={{ color: settings.primaryColor }} />}
+                onClick={() => {
+                  setIsRatesDrawerEditContainerServices(true);
+                  console.log('Add service clicked: ', selectedContainer);
+                }}
+              />
+            </Tooltip>
+          ) : null}
         </Fragment>
       ),
       dataIndex: 'name',

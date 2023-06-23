@@ -585,7 +585,7 @@ const ServicesProvided = (props) => {
                 size="small"
                 icon={<CheckOutlined style={{ color: settings.primaryColor }} />}
               />
-            ) : (
+            ) : authority?.currentAuthority?.includes('allow_update_requests') ? (
               <Fragment>
                 <Tooltip
                   placement="bottom"
@@ -733,7 +733,7 @@ const ServicesProvided = (props) => {
                   </Tooltip>
                 </Popconfirm>
               </Fragment>
-            )}
+            ) : null}
             <span style={{ float: 'right', display: 'inline-flex' }}>
               {!isSmallDevice
                 ? `${formatMessage({
@@ -750,6 +750,7 @@ const ServicesProvided = (props) => {
                 loading={expDataSourceLoading}
                 style={{ marginLeft: '0.5em', marginTop: '0.2em' }}
                 size="small"
+                disabled={!authority?.currentAuthority?.includes('allow_update_requests')}
               />
             </span>
           </Fragment>
