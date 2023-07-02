@@ -13,6 +13,7 @@ import {
   Form,
   Input,
   message as ant_message,
+  Radio,
   Switch,
   Table,
   Tooltip,
@@ -63,6 +64,8 @@ const ResellerChildrenTable = (props) => {
   const [addMessageHidden, setAddMessageHidden] = useState(true);
   const [uplFile, setUplFile] = useState(false);
   const [checkBroadcast, setCheckBroadcast] = useState(false);
+  const [maybeBillingOnly, setMaybeBillingOnly] = useState('all_accounts');
+  const [maybePortalUsers, setMaybePortalUsers] = useState('mailing_matrix');
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
 
@@ -284,6 +287,8 @@ const ResellerChildrenTable = (props) => {
           comment_txt: textAreaValue,
           subj_txt: subjectValue,
           broadcast_message_approve: checkBroadcast,
+          maybe_billing_only: maybeBillingOnly,
+          maybe_portal_users: maybePortalUsers,
         },
       }),
     );
@@ -432,14 +437,41 @@ const ResellerChildrenTable = (props) => {
                 {!child_account.data?.id &&
                 kz_login?.data?.is_reseller &&
                 brt_user?.roles?.includes('broadcast_messaging') ? (
-                  <Form.Item name="broadcast_message_approve">
-                    <Checkbox checked={checkBroadcast} onChange={onBroadcastCheckboxChange}>
-                      {formatMessage({
-                        id: 'core.ApproveBroadcastMessage',
-                        defaultMessage: 'Approve broadcast message',
-                      })}
-                    </Checkbox>
-                  </Form.Item>
+                  <>
+                    <Form.Item name="broadcast_message_approve">
+                      <Checkbox checked={checkBroadcast} onChange={onBroadcastCheckboxChange}>
+                        {formatMessage({
+                          id: 'core.ApproveBroadcastMessage',
+                          defaultMessage: 'Approve broadcast message',
+                        })}
+                      </Checkbox>
+                    </Form.Item>
+
+                    <Radio.Group
+                      name="maybe_billing_only"
+                      defaultValue="all_accounts"
+                      size="small"
+                      style={{ marginBottom: 24 }}
+                      onChange={(e) =>
+                        setMaybeBillingOnly(e.target.value ? e.target.value : 'all_accounts')
+                      }
+                    >
+                      <Radio.Button value="all_accounts">All accounts</Radio.Button>
+                      <Radio.Button value="auto_billing_only">Auto billing only</Radio.Button>
+                    </Radio.Group>
+                    <Radio.Group
+                      name="maybe_portal_users"
+                      defaultValue="mailing_matrix"
+                      size="small"
+                      style={{ marginLeft: 16, marginBottom: 24 }}
+                      onChange={(e) =>
+                        setMaybePortalUsers(e.target.value ? e.target.value : 'mailing_matrix')
+                      }
+                    >
+                      <Radio.Button value="mailing_matrix">mailing matrix</Radio.Button>
+                      <Radio.Button value="portal_users">portal users</Radio.Button>
+                    </Radio.Group>
+                  </>
                 ) : null}
                 <Form.Item
                   label={formatMessage({

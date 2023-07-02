@@ -16,9 +16,9 @@ const BRTPaymentsRefunds = (props) => {
   zbrtUserTOS(reqPayload).then((resp) => {
     console.log(
       'zbrtUserTOS resp: ',
-      `https://tosweb.brterminal.ru:8443/webbrt/sso?token=${resp.data.data.token}`,
+      `https://tosweb.brterminal.ru:8443/webbrt/sso?token=${resp?.data?.data?.token}`,
     );
-    window.open(`https://tosweb.brterminal.ru:8443/webbrt/sso?token=${resp.data.data.token}`);
+    window.open(`https://tosweb.brterminal.ru:8443/webbrt/sso?token=${resp?.data?.data?.token}`);
     navigate(-1);
   });
 
