@@ -1,22 +1,26 @@
-import { zbrtCustomsInside } from '@/pages/brt-portal/services/zbrt';
+import {zbrtCustomsInside} from '@/pages/brt-portal/services/zbrt';
 import DetailsDrawer from '@/pages/onnet-portal/core/components/DetailsDrawer';
 import HeaderSearch from '@/pages/onnet-portal/core/components/HeaderSearch';
 import gh_styles from '@/pages/onnet-portal/core/components/HeaderSearch/globhead.less';
 import styles from '@/pages/onnet-portal/core/style.less';
-import { cardProps } from '@/pages/onnet-portal/core/utils/props';
-import { gregorianToDate } from '@/pages/onnet-portal/core/utils/subroutine';
-import { PageContainer } from '@ant-design/pro-components';
-import { Card, Checkbox, Col, Collapse, Row, Table } from 'antd';
+import {cardProps} from '@/pages/onnet-portal/core/utils/props';
+import {gregorianToDate} from '@/pages/onnet-portal/core/utils/subroutine';
+import {PageContainer} from '@ant-design/pro-components';
+import {Card, Table, Select, Checkbox, Collapse, Row, Col} from 'antd';
 import * as _ from 'lodash';
-import { Fragment, useEffect, useState } from 'react';
+import {Fragment, useEffect, useState} from 'react';
 import Moment from 'react-moment';
-import { connect, useIntl } from 'umi';
+import {connect, useIntl} from 'umi';
 import table_styles from '../../brt/components/BRTChildrenTable.less';
 import PageContainerExtra from '../../brt/components/PageContainerExtra';
+import moment from "moment";
+import {MinusCircleTwoTone, CheckCircleTwoTone} from '@ant-design/icons';
+import {Space} from 'antd';
+
 
 const CustomsStorage = (props) => {
-  const { kz_account, authority } = props;
-  const { formatMessage } = useIntl();
+  const {kz_account, authority} = props;
+  const {formatMessage} = useIntl();
 
   const paginationJObj = {
     position: 'bottom',
@@ -71,63 +75,14 @@ const CustomsStorage = (props) => {
 
   const columns = [
     {
-      title: formatMessage({ id: 'reseller_portal.number', defaultMessage: 'Number' }),
+      title: formatMessage({id: 'reseller_portal.number', defaultMessage: 'Number'}),
       dataIndex: 'name',
       key: 'name',
       align: 'center',
+      width: 150
     },
     {
-      title: formatMessage({ id: 'reseller_portal.arrival_date', defaultMessage: 'Arrival date' }),
-      dataIndex: 'customs_delivery_date', // arrive? прибытие?
-      key: 'customs_delivery_date',
-      align: 'center',
-      width: 170,
-      sorter: (a, b) => {
-        if (a.customs_delivery_date && b.customs_delivery_date) {
-          return a.customs_delivery_date - b.customs_delivery_date;
-        }
-        if (a.customs_delivery_date) {
-          return 1;
-        }
-        if (b.customs_delivery_date) {
-          return -1;
-        }
-        return 0;
-      },
-
-      render: (text, record) => {
-        if (record.customs_delivery_date) {
-          return (
-            <Moment format="DD-MM-YYYY | HH:mm:ss">
-              {gregorianToDate(record.customs_delivery_date)}
-            </Moment>
-          );
-        }
-        return null;
-      },
-    },
-    {
-      title: formatMessage({ id: 'reseller_portal.arrival_type', defaultMessage: 'Arrival type' }),
-      dataIndex: 'visit_type', // тип прибытия?
-      key: 'visit_type',
-      align: 'center',
-      width: 100,
-    },
-    {
-      title: formatMessage({
-        id: 'reseller_portal.number_of_carriage',
-        defaultMessage: 'Number of carriage',
-      }),
-      dataIndex: 'train_waggon',
-      key: 'train_waggon',
-      align: 'center',
-      width: 100,
-    },
-    {
-      title: formatMessage({
-        id: 'reseller_portal.transit_closing_date',
-        defaultMessage: 'Transit closing date',
-      }),
+      title: formatMessage({id: 'reseller_portal.arrival_date', defaultMessage: 'Arrival date'}),
       dataIndex: 'term_in_date',
       key: 'term_in_date',
       align: 'center',
@@ -147,9 +102,54 @@ const CustomsStorage = (props) => {
 
       render: (text, record) => {
         if (record.term_in_date) {
-          return (
-            <Moment format="DD-MM-YYYY | HH:mm:ss">{gregorianToDate(record.term_in_date)}</Moment>
-          );
+          const date = gregorianToDate(text);
+          const dateWithOffset = moment(date).subtract(3, 'hours');
+          return <Moment format="DD-MM-YYYY | HH:mm">{dateWithOffset}</Moment>;
+        }
+        return null;
+      },
+    },
+    {
+      title: formatMessage({id: 'reseller_portal.arrival_type', defaultMessage: 'Arrival type'}),
+      dataIndex: 'visit_type',
+      key: 'visit_type',
+      align: 'center',
+      width: 100,
+      render: (text) => {
+        return text === 'R' ? 'Ж/Д' : text;
+      },
+    },
+    {
+      title: formatMessage({id: 'reseller_portal.number_of_carriage', defaultMessage: 'Number of carriage'}),
+      dataIndex: 'train_waggon',
+      key: 'train_waggon',
+      align: 'center',
+      width: 100,
+    },
+    {
+      title: formatMessage({id: 'reseller_portal.transit_closing_date', defaultMessage: 'Transit closing date'}),
+      dataIndex: 'customs_delivery_date',
+      key: 'customs_delivery_date',
+      align: 'center',
+      width: 170,
+      sorter: (a, b) => {
+        if (a.customs_delivery_date && b.customs_delivery_date) {
+          return a.customs_delivery_date - b.customs_delivery_date;
+        }
+        if (a.customs_delivery_date) {
+          return 1;
+        }
+        if (b.customs_delivery_date) {
+          return -1;
+        }
+        return 0;
+      },
+
+      render: (text, record) => {
+        if (record.customs_delivery_date) {
+          const date = gregorianToDate(text);
+          const dateWithOffset = moment(date).subtract(3, 'hours');
+          return <Moment format="DD-MM-YYYY | HH:mm">{dateWithOffset}</Moment>;
         }
         return null;
       },
@@ -157,136 +157,255 @@ const CustomsStorage = (props) => {
     {
       title: formatMessage({
         id: 'reseller_portal.date_of_placement_on_tsw',
-        defaultMessage: 'Date of placement on TSW',
+        defaultMessage: 'Date of placement on TSW'
       }),
-      dataIndex: '?',
-      key: '?',
+      dataIndex: 'customs_delivery_rcv_date',
+      key: 'customs_delivery_rcv_date',
       align: 'center',
+      width: 170,
+      sorter: (a, b) => {
+        if (a.customs_delivery_rcv_date && b.customs_delivery_rcv_date) {
+          return a.customs_delivery_rcv_date - b.customs_delivery_rcv_date;
+        }
+        if (a.customs_delivery_rcv_date) {
+          return 1;
+        }
+        if (b.customs_delivery_rcv_date) {
+          return -1;
+        }
+        return 0;
+      },
+
+      render: (text, record) => {
+        if (record.customs_delivery_rcv_date) {
+          const date = gregorianToDate(text);
+          const dateWithOffset = moment(date).subtract(3, 'hours');
+          return <Moment format="DD-MM-YYYY | HH:mm">{dateWithOffset}</Moment>;
+        }
+        return null;
+      },
     },
     {
-      title: formatMessage({ id: 'reseller_portal.date_do1', defaultMessage: 'Date DO-1' }),
-      dataIndex: '?',
-      key: '?',
+      title: formatMessage({id: 'reseller_portal.date_do1', defaultMessage: 'Date DO-1'}),
+      dataIndex: 'customs_registry_date',
+      key: 'customs_registry_date',
       align: 'center',
-      // render: correctDate,
+      width: 170,
+      sorter: (a, b) => {
+        if (a.customs_registry_date && b.customs_registry_date) {
+          return a.customs_registry_date - b.customs_registry_date;
+        }
+        if (a.customs_registry_date) {
+          return 1;
+        }
+        if (b.customs_registry_date) {
+          return -1;
+        }
+        return 0;
+      },
+      render: (text, record) => {
+        if (record.customs_registry_date) {
+          const date = gregorianToDate(text);
+          const dateWithOffset = moment(date).subtract(3, 'hours');
+          return <Moment format="DD-MM-YYYY | HH:mm">{dateWithOffset}</Moment>;
+        }
+        return null;
+      },
     },
     {
       title: formatMessage({
         id: 'reseller_portal.total_weight_zdn',
-        defaultMessage: 'Total weight of the goods according to the railway tax',
-      }),
-      dataIndex: '?',
-      key: '?',
-      align: 'center',
-    },
-    {
-      title: formatMessage({
-        id: 'reseller_portal.total_weight_do1',
-        defaultMessage: 'Total weight of goods according to DO-1',
+        defaultMessage: 'Total weight of the goods according to the railway tax'
       }),
       dataIndex: 'cnt_tare_weight_doc1',
       key: 'cnt_tare_weight_doc1',
       align: 'center',
+      width: 150
     },
     {
       title: formatMessage({
-        id: 'reseller_portal.departure_allowed',
-        defaultMessage: 'Departure allowed',
+        id: 'reseller_portal.total_weight_do1',
+        defaultMessage: 'Total weight of goods according to DO-1'
       }),
-      dataIndex: '?',
-      key: '?',
+      dataIndex: 'cnt_tare_weight_doc2',
+      key: 'cnt_tare_weight_doc2',
       align: 'center',
+      width: 150
+    },
+    {
+      title: formatMessage({id: 'reseller_portal.departure_allowed', defaultMessage: 'Departure allowed'}),
+      dataIndex: 'doc_date',
+      key: 'doc_date',
+      align: 'center',
+      width: 170,
+      sorter: (a, b) => {
+        if (a.doc_date && b.doc_date) {
+          return a.doc_date - b.doc_date;
+        }
+        if (a.doc_date) {
+          return 1;
+        }
+        if (b.doc_date) {
+          return -1;
+        }
+        return 0;
+      },
+
+      render: (text, record) => {
+        if (record.doc_date) {
+          const date = gregorianToDate(text);
+          const dateWithOffset = moment(date).subtract(3, 'hours');
+          return <Moment format="DD-MM-YYYY | HH:mm">{dateWithOffset}</Moment>
+        }
+        return null;
+      },
     },
     {
       title: formatMessage({
         id: 'reseller_portal.date_from_tsw',
-        defaultMessage: 'Date of removal of the container from TSW',
+        defaultMessage: 'Date of removal of the container from TSW'
       }),
-      dataIndex: '?',
-      key: '?',
+      dataIndex: 'export_date',
+      key: 'export_date',
       align: 'center',
-      // render: correctDate,
+      width: 170,
+      sorter: (a, b) => {
+        if (a.export_date && b.export_date) {
+          return a.export_date - b.export_date;
+        }
+        if (a.export_date) {
+          return 1;
+        }
+        if (b.export_date) {
+          return -1;
+        }
+        return 0;
+      },
+
+      render: (text, record) => {
+        if (record.export_date) {
+          const date = gregorianToDate(text);
+          const dateWithOffset = moment(date).subtract(3, 'hours');
+          return <Moment format="DD-MM-YYYY | HH:mm">{dateWithOffset}</Moment>;
+        }
+        return null;
+      },
     },
     {
-      title: formatMessage({ id: 'reseller_portal.train', defaultMessage: 'Train' }),
-      dataIndex: 'train',
-      key: 'train',
+      title: formatMessage({id: 'reseller_portal.train', defaultMessage: 'Train'}),
+      dataIndex: 'train_number',
+      key: 'train_number',
       align: 'center',
+      width: 150
     },
     {
-      title: formatMessage({
-        id: 'reseller_portal.departure_station',
-        defaultMessage: 'Departure station',
-      }),
+      title: formatMessage({id: 'reseller_portal.departure_station', defaultMessage: 'Departure station'}),
       dataIndex: 'departure_point_name',
       key: 'departure_point_name',
       align: 'center',
+      width: 200
     },
     {
-      title: formatMessage({ id: 'reseller_portal.forwarder', defaultMessage: 'Forwarder' }),
+      title: formatMessage({id: 'reseller_portal.forwarder', defaultMessage: 'Forwarder'}),
       dataIndex: 'forwarder',
       key: 'forwarder',
       align: 'center',
-      width: 200,
+      width: 200
     },
     {
-      title: formatMessage({
-        id: 'reseller_portal.transit_closed',
-        defaultMessage: 'Transit closed',
-      }),
-      dataIndex: '?',
-      key: '?',
+      title: formatMessage({id: 'reseller_portal.transit_closed', defaultMessage: 'Transit closed'}),
+      dataIndex: 'customs_delivery_flag',
+      key: 'customs_delivery_flag',
       align: 'center',
+      width: 150,
+      render: (value) => value === "t"
+        ? <Space><CheckCircleTwoTone twoToneColor="#52c41a"/></Space>
+        : <MinusCircleTwoTone twoToneColor="red"/>
     },
     {
       title: formatMessage({
         id: 'reseller_portal.phyto_vet_documents',
-        defaultMessage: 'Phytosanitary-veterinary documents',
+        defaultMessage: 'Phytosanitary-veterinary documents'
       }),
       dataIndex: 'fit_vet',
       key: 'fit_vet',
       align: 'center',
       width: 100,
+      render: (value) => value === "t"
+        ? <Space><CheckCircleTwoTone twoToneColor="#52c41a"/></Space>
+        : <MinusCircleTwoTone twoToneColor="red"/>
     },
     {
-      title: formatMessage({ id: 'reseller_portal.customs_tare', defaultMessage: 'Customs tare' }),
-      dataIndex: '?',
-      key: '?',
+      title: formatMessage({id: 'reseller_portal.customs_tare', defaultMessage: 'Customs tare'}),
+      dataIndex: 'customs_tare',
+      key: 'customs_tare',
       align: 'center',
+      width: 100,
+      render: (value) => value === "t"
+        ? <Space><CheckCircleTwoTone twoToneColor="#52c41a"/></Space>
+        : <MinusCircleTwoTone twoToneColor="red"/>
     },
     {
-      title: formatMessage({ id: 'reseller_portal.ptd', defaultMessage: 'PTD' }),
-      dataIndex: '?',
-      key: '?',
+      title: formatMessage({id: 'reseller_portal.ptd', defaultMessage: 'PTD'}),
+      dataIndex: 'has_pre_customs_perm',
+      key: 'has_pre_customs_perm',
       align: 'center',
+      width: 150,
+      render: (value) => value === "t"
+        ? <Space><CheckCircleTwoTone twoToneColor="#52c41a"/></Space>
+        : <MinusCircleTwoTone twoToneColor="red"/>
     },
     {
-      title: formatMessage({
-        id: 'reseller_portal.dt_submission_date',
-        defaultMessage: 'DT submission date',
-      }),
-      dataIndex: '?',
-      key: '?',
+      title: formatMessage({id: 'reseller_portal.dt_submission_date', defaultMessage: 'DT submission date'}),
+      dataIndex: 'registration_dt_date',
+      key: 'registration_dt_date',
       align: 'center',
+      width: 170,
+      sorter: (a, b) => {
+        if (a.registration_dt_date && b.registration_dt_date) {
+          return a.registration_dt_date - b.registration_dt_date;
+        }
+        if (a.registration_dt_date) {
+          return 1;
+        }
+        if (b.registration_dt_date) {
+          return -1;
+        }
+        return 0;
+      },
+
+      render: (text, record) => {
+        if (record.registration_dt_date) {
+          const date = gregorianToDate(text);
+          const dateWithOffset = moment(date).subtract(3, 'hours');
+          return <Moment format="DD-MM-YYYY | HH:mm">{dateWithOffset}</Moment>;
+        }
+        return null;
+      },
     },
     {
       title: formatMessage({
         id: 'reseller_portal.application_for_inspection',
-        defaultMessage: 'Application for inspection',
+        defaultMessage: 'Application for inspection'
       }),
-      dataIndex: '?',
-      key: '?',
+      dataIndex: 'is_inspection_req',
+      key: 'is_inspection_req',
       align: 'center',
+      width: 150,
+      render: (value) => value === "t"
+        ? <Space><CheckCircleTwoTone twoToneColor="#52c41a"/></Space>
+        : <MinusCircleTwoTone twoToneColor="red"/>
     },
     {
-      title: formatMessage({ id: 'reseller_portal.dt_number', defaultMessage: 'DT number' }),
-      dataIndex: '?',
-      key: '?',
+      title: formatMessage({id: 'reseller_portal.dt_number', defaultMessage: 'DT number'}),
+      dataIndex: 'cnt_dt_number',
+      key: 'cnt_dt_number',
       align: 'center',
-    },
-  ];
+      width: 150
+    }
+  ]
 
-  const [visibleColumns, setVisibleColumns] = useState(columns.map((column) => column.title));
+  const [visibleColumns, setVisibleColumns] = useState(columns.map((column) => column.title))
 
   const handleChange = (checkedValues) => {
     setVisibleColumns(checkedValues);
@@ -298,8 +417,6 @@ const CustomsStorage = (props) => {
     setIsDetailsDrawerVisible(false);
   };
 
-  const totalWidth = columns.reduce((acc, column) => acc + (column.width || 150), 0);
-
   return (
     <PageContainer
       breadcrumb={false}
@@ -307,18 +424,19 @@ const CustomsStorage = (props) => {
         id: 'menu.dbsync.customs_storage',
         defaultMessage: 'Customs storage',
       })}
-      extra={<PageContainerExtra />}
+      extra={<PageContainerExtra/>}
       key="pagewrapperaappp"
     >
       <Fragment>
         <Card hoverable className={styles.card} {...cardProps}>
           <Card.Meta
+
             title={
               <Row justify="space-between" align="baseline">
                 <Col>
                   <HeaderSearch
                     className={`${gh_styles.action} ${gh_styles.search}`}
-                    style={{ marginLeft: '1em', display: 'inline-flex' }}
+                    style={{marginLeft: '1em', display: 'inline-flex'}}
                     onSearch={(value) => {
                       console.log('input', value);
                     }}
@@ -327,21 +445,14 @@ const CustomsStorage = (props) => {
                 </Col>
                 <Col>
                   <Collapse bordered={false}>
-                    <Collapse.Panel
-                      style={{ margin: '-0.5em' }}
-                      header={formatMessage({
-                        id: 'reseller_portal.select_column',
-                        defaultMessage: 'Select column',
-                      })}
-                      key="1"
-                    >
-                      <Checkbox.Group
-                        style={{ width: '15%' }}
-                        value={visibleColumns}
-                        onChange={handleChange}
-                      >
+                    <Collapse.Panel style={{margin: '-0.5em'}} header={formatMessage({
+                      id: 'reseller_portal.select_column',
+                      defaultMessage: 'Select column'
+                    })} key="1">
+                      <Checkbox.Group style={{width: '15%'}} value={visibleColumns} onChange={handleChange}>
                         {columns.map((column) => (
-                          <Checkbox key={column.title} value={column.title}>
+
+                          <Checkbox key={column.key} value={column.title}>
                             {column.title}
                           </Checkbox>
                         ))}
@@ -357,14 +468,14 @@ const CustomsStorage = (props) => {
                 columns={allColumns}
                 dataSource={dataSource}
                 scroll={{
-                  x: totalWidth,
+                  x: 200,
                   y: 550,
                 }}
                 bordered
                 pagination={isPaginated}
                 loading={dataSourceLoading}
                 size="small"
-                style={{ backgroundColor: 'white' }}
+                style={{backgroundColor: 'white'}}
                 rowClassName={(record) =>
                   record.roles && !record.roles?.includes('consumer_services_provided')
                     ? table_styles.no_csprole
@@ -384,7 +495,7 @@ const CustomsStorage = (props) => {
   );
 };
 
-export default connect(({ settings, kz_account, brt_children, brt_account, authority }) => ({
+export default connect(({settings, kz_account, brt_children, brt_account, authority}) => ({
   settings,
   kz_account,
   brt_children,
