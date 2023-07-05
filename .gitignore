@@ -12,3 +12,4 @@ tests/
 .prettierrc.js
 .stylelintrc.js
 
+.idea
