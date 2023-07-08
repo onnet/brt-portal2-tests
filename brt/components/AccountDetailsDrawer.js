@@ -8,6 +8,7 @@ import ReactJson from 'react-json-view';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
 import RatesDrawerAccordion from '../services_provided/RatesDrawerAccordion';
+import SMTPLogsDrawerAccordion from '../services_provided/SMTPLogsDrawerAccordion';
 import ResellerAccountIdRoles from './ResellerAccountIdRoles';
 import ResellerAccountIdTags from './ResellerAccountIdTags';
 
@@ -122,6 +123,24 @@ const AccountDetailsDrawer = (props) => {
               </Card>
             </Panel>
           ) : null}
+          <Panel
+            header={`${formatMessage({
+              id: 'core.SMTPLogs',
+              defaultMessage: 'SMTP logs',
+            })}`}
+            key="5"
+          >
+            <Card hoverable className={styles.card} {...cardProps} key="cntoperations">
+              <Card.Meta
+                description={
+                  <SMTPLogsDrawerAccordion
+                    onServiceSelect={() => console.log('SMTPLogsDrawerAccordion onServiceSelect')}
+                    show_all_rates
+                  />
+                }
+              />
+            </Card>
+          </Panel>
         </Collapse>
       ) : null}
     </Drawer>
