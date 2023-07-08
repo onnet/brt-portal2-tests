@@ -1,12 +1,10 @@
 import { AccountSMTPLog } from '@/pages/onnet-portal/core/services/kazoo';
-import styles from '@/pages/onnet-portal/core/style.less';
-import { cardProps, reactJsonProps } from '@/pages/onnet-portal/core/utils/props';
 import { gregorianToDate } from '@/pages/onnet-portal/core/utils/subroutine';
-import { Card, Collapse, Spin } from 'antd';
+import { Collapse, Spin } from 'antd';
 import { useEffect, useState } from 'react';
-import ReactJson from 'react-json-view';
 import Moment from 'react-moment';
 import { connect, useIntl } from 'umi';
+import SMTPLogByIdCard from './SMTPLogByIdCard';
 
 const { Panel } = Collapse;
 
@@ -29,7 +27,6 @@ const SMTPLogsDrawerAccordion = (props) => {
           setLogs(resp.data);
         })
         .catch(() => console.log('Oops errors!'));
-      //    }
     }
   }, [kz_account, brt_child_account, child_account]);
 
@@ -47,14 +44,7 @@ const SMTPLogsDrawerAccordion = (props) => {
           }
           key={`panel_${message.created}_${message.template_id}`}
         >
-          <Card
-            hoverable
-            className={styles.card}
-            {...cardProps}
-            key={`card_${message.created}_${message.template_id}`}
-          >
-            <Card.Meta description={<ReactJson src={message} {...reactJsonProps} />} />
-          </Card>
+          <SMTPLogByIdCard smtp_log_id={message.id} />
         </Panel>
       ))}
     </Collapse>
