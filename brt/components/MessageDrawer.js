@@ -40,9 +40,11 @@ const MessageDrawer = (props) => {
   const [addCommentHidden, setAddCommentHidden] = useState(true);
 
   const {
+    dispatch,
     settings,
     selectedAccountId,
     selectedMessageId,
+    selectedMessageWasNotRead,
     kz_account,
     kz_login,
     authority,
@@ -76,6 +78,11 @@ const MessageDrawer = (props) => {
         .then((resp) => {
           console.log('zbrtMessages resp: ', resp);
           setMessage(resp.data);
+          if (selectedMessageWasNotRead) {
+            console.log('About to start messagesRefresh because of selectedMessageWasNotRead.');
+            messagesRefresh();
+            dispatch({ type: 'brt_unread_messages/debouncedRefresh', payload: {} });
+          }
         })
         .catch(() => console.log('zbrtMessages errors!'));
     }

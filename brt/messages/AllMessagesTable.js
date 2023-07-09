@@ -66,6 +66,7 @@ const ResellerChildrenTable = (props) => {
   const [checkBroadcast, setCheckBroadcast] = useState(false);
   const [maybeBillingOnly, setMaybeBillingOnly] = useState('all_accounts');
   const [maybePortalUsers, setMaybePortalUsers] = useState('mailing_matrix');
+  const [selectedMessageWasNotRead, setSelectedMessageWasNotRead] = useState(false);
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
 
@@ -145,10 +146,15 @@ const ResellerChildrenTable = (props) => {
             console.log('record.id: ', record.id);
             setSelectedMessageId(record.id);
             setSelectedAccountId(record.account_id);
+            setSelectedMessageWasNotRead(record.msg_has_fresh_update);
             setIsMessageDrawerVisible(true);
           }}
         >
-          {text}
+          {record.msg_has_fresh_update ? (
+            <strong>{text}</strong>
+          ) : (
+            <span style={{ fontWeight: 'normal' }}>{text}</span>
+          )}
         </Button>
       ),
     },
@@ -554,6 +560,7 @@ const ResellerChildrenTable = (props) => {
         onMessageDrawerClose={onMessageDrawerClose}
         selectedMessageId={selectedMessageId}
         selectedAccountId={selectedAccountId}
+        selectedMessageWasNotRead={selectedMessageWasNotRead}
         messagesRefresh={RefreshState}
       />
     </Fragment>

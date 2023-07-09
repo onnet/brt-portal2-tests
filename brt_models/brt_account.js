@@ -15,6 +15,7 @@ const BRTAccountModel = {
       });
       getDvaApp()._store.dispatch({ type: 'authority/refresh', payload: {} });
       getDvaApp()._store.dispatch({ type: 'brt_user/debouncedRefresh', payload: {} });
+      getDvaApp()._store.dispatch({ type: 'brt_unread_messages/debouncedRefresh', payload: {} });
     },
     *flush(_, { put }) {
       yield put({

@@ -1,7 +1,9 @@
-import { history, useIntl } from '@umijs/max';
-import { useSelector } from 'react-redux';
-
 import styles from '@/pages/onnet-portal/core/style.less';
+import { BellOutlined } from '@ant-design/icons';
+import { history, useIntl } from '@umijs/max';
+import { Badge } from 'antd';
+import { useSelector } from 'react-redux';
+import { connect } from 'umi';
 
 import BRTChildFlush from './BRTChildFlush';
 import BRTChildSearch from './BRTChildSearch';
@@ -9,7 +11,7 @@ import BRTMaskDropDown from './BRTMaskDropDown';
 import RsDemaskBtn from './RsDemaskBtn';
 
 const PageContainerExtra = (props) => {
-  //  const { kz_account, kz_user } = props;
+  const { brt_unread_messages } = props;
 
   const kz_login = useSelector((state) => state.kz_login);
   const kz_account = useSelector((state) => state.kz_account);
@@ -22,6 +24,34 @@ const PageContainerExtra = (props) => {
 
   const extraConsumerContent = (
     <div className={styles.extraContent}>
+      {brt_unread_messages && brt_unread_messages.page_size > 0 ? (
+        <div className={styles.statItem}>
+          <p>
+            {formatMessage({
+              id: 'core.New_messages',
+              defaultMessage: 'New messages',
+            })}
+          </p>
+          <p>
+            <Badge
+              count={brt_unread_messages.page_size}
+              onClick={() => {
+                history.push('/int/brt/messages');
+                window.scrollTo({
+                  top: 0,
+                  left: 0,
+                  behavior: 'smooth',
+                });
+              }}
+              style={{ cursor: 'pointer' }}
+            >
+              <BellOutlined
+                style={{ cursor: 'pointer', color: settings.primaryColor, fontSize: '100%' }}
+              />
+            </Badge>
+          </p>
+        </div>
+      ) : null}
       <div className={styles.statItem}>
         <p>
           {formatMessage({
@@ -85,4 +115,6 @@ const PageContainerExtra = (props) => {
   return kz_account?.data?.is_reseller ? extraResellerContent : extraConsumerContent;
 };
 
-export default PageContainerExtra;
+export default connect(({ brt_unread_messages }) => ({
+  brt_unread_messages,
+}))(PageContainerExtra);
