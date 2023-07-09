@@ -10,9 +10,9 @@ export function mk_seals(record, index, RRegEx) {
   if (_.isArray(seals)) {
     return seals.map((seal) =>
       RegExp(RRegEx).test(seal) ? (
-        <Space key={`${index}spacekey${seal.replace(/[^A-Za-z0-9]/g, '')}`}>
+        <Space key={`${index}spacekey${String(seal).replace(/[^A-Za-z0-9]/g, '')}`}>
           <Tag
-            key={`${index}tagkey${seal.replace(/[^A-Za-z0-9]/g, '')}`}
+            key={`${index}tagkey${String(seal).replace(/[^A-Za-z0-9]/g, '')}`}
             color1={redux_state.settings.primaryColor}
             style={{ marginRight: '0.5em' }}
           >
