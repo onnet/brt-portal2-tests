@@ -92,10 +92,13 @@ export function zbrtMessages(params) {
       data: params.data,
     });
   }
+  if (params.doc_id === 'msg_has_fresh_update' ) {
+    return kzRequest(`${accountsUrl(params)}/ztickets/${params.doc_id}?user_id=${params.user_id}`, params);
+  }
   if (params.doc_id) {
     return kzRequest(`${accountsUrl(params)}/ztickets/${params.doc_id}`, params);
   }
-  return kzRequest(`${accountsUrl(params)}/ztickets?paginate=false`, params);
+  return kzRequest(`${accountsUrl(params)}/ztickets?paginate=false&user_id=${params.user_id}`, params);
 }
 
 export function zbrtMessagesComments(params) {

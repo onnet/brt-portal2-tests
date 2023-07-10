@@ -25,6 +25,7 @@ const BRTUnreadMessagesModel = {
       if (!redux_state?.kz_account?.data?.id) return;
       const payload = {
         account_id: redux_state?.kz_account?.data?.id,
+        user_id: redux_state?.kz_user?.data?.id,
         doc_id: 'msg_has_fresh_update',
         method: 'GET',
       };
