@@ -570,7 +570,16 @@ const ResellerChildrenTable = (props) => {
 };
 
 export default connect(
-  ({ settings, kz_account, kz_user, kz_login, child_account, brt_child_account, brt_user, authority }) => ({
+  ({
+    settings,
+    kz_account,
+    kz_user,
+    kz_login,
+    child_account,
+    brt_child_account,
+    brt_user,
+    authority,
+  }) => ({
     settings,
     kz_account,
     kz_user,
