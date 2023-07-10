@@ -16,6 +16,7 @@ import { connect, useIntl } from 'umi';
 import table_styles from '../../brt/components/BRTChildrenTable.less';
 import PageContainerExtra from '../../brt/components/PageContainerExtra';
 
+
 const CustomsStorage = (props) => {
   const { kz_account, authority } = props;
   const { formatMessage } = useIntl();
@@ -218,7 +219,7 @@ const CustomsStorage = (props) => {
     {
       title: formatMessage({
         id: 'reseller_portal.total_weight_zdn',
-        defaultMessage: 'Total weight of the goods according to the railway tax',
+        defaultMessage: 'Total weight to the railway tax',
       }),
       dataIndex: 'cnt_tare_weight_doc1',
       key: 'cnt_tare_weight_doc1',
@@ -228,7 +229,7 @@ const CustomsStorage = (props) => {
     {
       title: formatMessage({
         id: 'reseller_portal.total_weight_do1',
-        defaultMessage: 'Total weight of goods according to DO-1',
+        defaultMessage: 'Total weight according to DO-1',
       }),
       dataIndex: 'cnt_tare_weight_doc2',
       key: 'cnt_tare_weight_doc2',
@@ -483,23 +484,23 @@ const CustomsStorage = (props) => {
                   />
                 </Col>
                 <Col>
-                  <Collapse bordered={false}>
+                  <Collapse bordered={false} >
                     <Collapse.Panel
-                      style={{ margin: '-0.5em' }}
-                      header={formatMessage({
+                      style={{ margin: '-0.5em', width: '20em', position: 'relative'}}
+                      header={<div style={{ textAlign: 'center' }}>{formatMessage({
                         id: 'reseller_portal.select_column',
                         defaultMessage: 'Select column',
-                      })}
+                      })}</div>}
                       key="1"
                     >
                       <Checkbox.Group
-                        style={{ width: '15%' }}
+                        style={{ width: '7%' }}
                         value={visibleColumns}
                         onChange={handleChange}
                       >
                         {columns.map((column) => (
                           <Checkbox key={column.key} value={column.title}>
-                            {column.title}
+                              {column.title}
                           </Checkbox>
                         ))}
                       </Checkbox.Group>
@@ -515,9 +516,6 @@ const CustomsStorage = (props) => {
                 dataSource={dataSource}
                 scroll={{
                   x: 'max-content',
-                  //     y: 'max-content',
-                  //  x: 200,
-                  //  y: 550,
                 }}
                 bordered
                 pagination={paginationJObj}
@@ -540,6 +538,7 @@ const CustomsStorage = (props) => {
         />
       </Fragment>
     </PageContainer>
+
   );
 };
 
