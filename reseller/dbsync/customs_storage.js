@@ -16,7 +16,6 @@ import { connect, useIntl } from 'umi';
 import table_styles from '../../brt/components/BRTChildrenTable.less';
 import PageContainerExtra from '../../brt/components/PageContainerExtra';
 
-
 const CustomsStorage = (props) => {
   const { kz_account, authority } = props;
   const { formatMessage } = useIntl();
@@ -484,13 +483,17 @@ const CustomsStorage = (props) => {
                   />
                 </Col>
                 <Col>
-                  <Collapse bordered={false} >
+                  <Collapse bordered={false}>
                     <Collapse.Panel
-                      style={{ margin: '-0.5em', width: '20em', position: 'relative'}}
-                      header={<div style={{ textAlign: 'center' }}>{formatMessage({
-                        id: 'reseller_portal.select_column',
-                        defaultMessage: 'Select column',
-                      })}</div>}
+                      style={{ margin: '-0.5em', width: '20em', position: 'relative' }}
+                      header={
+                        <div style={{ textAlign: 'center' }}>
+                          {formatMessage({
+                            id: 'reseller_portal.select_column',
+                            defaultMessage: 'Select column',
+                          })}
+                        </div>
+                      }
                       key="1"
                     >
                       <Checkbox.Group
@@ -500,7 +503,7 @@ const CustomsStorage = (props) => {
                       >
                         {columns.map((column) => (
                           <Checkbox key={column.key} value={column.title}>
-                              {column.title}
+                            {column.title}
                           </Checkbox>
                         ))}
                       </Checkbox.Group>
@@ -538,7 +541,6 @@ const CustomsStorage = (props) => {
         />
       </Fragment>
     </PageContainer>
-
   );
 };
 
