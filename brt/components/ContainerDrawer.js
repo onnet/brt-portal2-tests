@@ -61,6 +61,8 @@ const ContainerDrawer = (props) => {
   const [svhIsOverDate, setSvhIsOverDate] = useState(false);
   const [latestEventDate, setLatestEventDate] = useState(false);
   const [dischargeEventDate, setDischargeEventDate] = useState(false);
+  const [startStorageDate, setStartStorageDate] = useState(false);
+  const [storageIsOverDate, setStorageIsOverDate] = useState(false);
 
   const {
     settings,
@@ -177,6 +179,28 @@ const ContainerDrawer = (props) => {
     }
   }
 
+  function onManualStartStorageChange(value) {
+    if (value) {
+      console.log('onManualStartStorageChange value: ~p', value);
+      setStartStorageDate(value.clone().set({ h: 9, m: 0 }));
+      console.log(
+        'onManualStartStorageChange value.clone().set({h: 9, m: 0}): ~p',
+        value.clone().set({ h: 9, m: 0 }),
+      );
+    }
+  }
+
+  function onManualStorageIsOverChange(value) {
+    if (value) {
+      console.log('onManualStorageIsOverChange value: ~p', value);
+      setStorageIsOverDate(value.clone().set({ h: 9, m: 0 }));
+      console.log(
+        'onManualStorageIsOverChange value.clone().set({h: 9, m: 0}): ~p',
+        value.clone().set({ h: 9, m: 0 }),
+      );
+    }
+  }
+
   function setManualStartPermit() {
     if (!startPermitDate) return;
     console.log('setManualStartPermit startPermitDate: ', startPermitDate);
@@ -271,6 +295,52 @@ const ContainerDrawer = (props) => {
       })
       .catch(() => {
         console.log('Oops zbrtContainerManualDischargeEvent errors!');
+        message.error('Something went wrong!');
+      });
+  }
+
+  function setManualStartStorage() {
+    if (!startStorageDate) return;
+    console.log('setManualStartStorage startStorageDate: ', startStorageDate);
+    console.log('setManualStartStorage selectedContainerId: ', selectedContainerId);
+    zbrtContainerManualStartStorage({
+      method: 'POST',
+      account_id: child_account.data?.id ? child_account.data?.id : maybe_account_id,
+      cnt_id: selectedContainerId,
+      data: {
+        manual_start_storage_ts: dateToGregorian(startStorageDate.toDate()),
+      },
+    })
+      .then((res) => {
+        console.log('zbrtContainerManualStartStorage res: ', res);
+        if (!(res.status == 'success')) message.error('Something went wrong!');
+        setContainerState();
+      })
+      .catch(() => {
+        console.log('Oops zbrtContainerManualStartStorage errors!');
+        message.error('Something went wrong!');
+      });
+  }
+
+  function setManualStorageIsOver() {
+    if (!storageIsOverDate) return;
+    console.log('setManualStorageIsOver storageIsOverDate: ', storageIsOverDate);
+    console.log('setManualStorageIsOver selectedContainerId: ', selectedContainerId);
+    zbrtContainerManualStorageIsOver({
+      method: 'POST',
+      account_id: child_account.data?.id ? child_account.data?.id : maybe_account_id,
+      cnt_id: selectedContainerId,
+      data: {
+        manual_storage_is_over: dateToGregorian(storageIsOverDate.toDate()),
+      },
+    })
+      .then((res) => {
+        console.log('zbrtContainerManualStorageIsOver res: ', res);
+        if (!(res.status == 'success')) message.error('Something went wrong!');
+        setContainerState();
+      })
+      .catch(() => {
+        console.log('Oops zbrtContainerManualStorageIsOver errors!');
         message.error('Something went wrong!');
       });
   }
@@ -882,6 +952,87 @@ const ContainerDrawer = (props) => {
                   }
                 />
               </Card>
+
+              <Card hoverable className={styles.card} {...cardProps} key="cntmanualoverrides5">
+                <Card.Meta
+                  description={
+                    <Fragment>
+                      <span>НАЧАЛО ХРАНЕНИЯ КТК:</span>
+                      <span style={{ marginLeft: '0.7em', color: settings.primaryColor }}>
+                        {selectedContainer?.manual_start_storage_ts ? (
+                          <Moment format="YYYY-MM-DD">
+                            {gregorianToDate(selectedContainer?.manual_start_storage_ts)}
+                          </Moment>
+                        ) : null}
+                      </span>
+                      {authority?.currentAuthority?.includes('allow_update_requests') ? (
+                        <span>
+                          {selectedContainer?.manual_start_storage_ts ? (
+                            <DeleteOutlined
+                              style={{ marginLeft: '1em' }}
+                              onClick={() => {
+                                deleteManualStartStorage();
+                              }}
+                            />
+                          ) : null}
+                          <br />
+                          <span>Изменить дату </span>
+                          <DatePicker onChange={onManualStartStorageChange} />
+                          <SaveOutlined
+                            style={{ marginLeft: '1em' }}
+                            onClick={() => {
+                              setManualStartStorage();
+                            }}
+                          />
+                        </span>
+                      ) : null}
+                    </Fragment>
+                  }
+                />
+              </Card>
+              <Card hoverable className={styles.card} {...cardProps} key="cntmanualoverrides6">
+                <Card.Meta
+                  description={
+                    <Fragment>
+                      <span>ЗАВЕРШЕНИЕ ХРАНЕНИЯ КТК:</span>
+                      <span style={{ marginLeft: '0.7em', color: settings.primaryColor }}>
+                        {selectedContainer?.manual_storage_is_over ? (
+                          <Moment format="YYYY-MM-DD">
+                            {gregorianToDate(selectedContainer?.manual_storage_is_over)}
+                          </Moment>
+                        ) : null}
+                      </span>
+                      {authority?.currentAuthority?.includes('allow_update_requests') ? (
+                        <span>
+                          {selectedContainer?.manual_storage_is_over ? (
+                            <DeleteOutlined
+                              style={{ marginLeft: '1em' }}
+                              onClick={() => {
+                                deleteManualStorageIsOver();
+                              }}
+                            />
+                          ) : null}
+                          <br />
+                          <span>Изменить дату </span>
+                          <DatePicker onChange={onManualStorageIsOverChange} />
+                          <SaveOutlined
+                            style={{ marginLeft: '1em' }}
+                            onClick={() => {
+                              setManualStorageIsOver();
+                            }}
+                          />
+                        </span>
+                      ) : null}
+                    </Fragment>
+                  }
+                />
+              </Card>
+
+
+
+
+
+
               <Card hoverable className={styles.card} {...cardProps} key="cntmanualoverrides5">
                 <Card.Meta
                   description={
