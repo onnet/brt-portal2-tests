@@ -7,11 +7,13 @@ import {
 import {
   Button,
   Card,
+  Col,
   Collapse,
   DatePicker,
   Drawer,
   message,
   Popconfirm,
+  Row,
   Switch,
   Table,
   Timeline,
@@ -842,274 +844,303 @@ const ContainerDrawer = (props) => {
             key="10"
           >
             <Fragment>
-              <Card hoverable className={styles.card} {...cardProps} key="cntmanualoverrides">
-                <Card.Meta
-                  description={
-                    <Fragment>
-                      <span>РАЗРЕШЕНИЕ ПОМЕЩЕНИЯ НА ВХ:</span>
-                      <span style={{ marginLeft: '0.7em', color: settings.primaryColor }}>
-                        {selectedContainer?.manual_start_permit_ts ? (
-                          <Moment format="YYYY-MM-DD">
-                            {gregorianToDate(selectedContainer?.manual_start_permit_ts)}
-                          </Moment>
-                        ) : null}
-                      </span>
-                      {authority?.currentAuthority?.includes('allow_update_requests') ? (
-                        <span>
-                          {selectedContainer?.manual_start_permit_ts ? (
-                            <DeleteOutlined
-                              style={{ marginLeft: '1em' }}
-                              onClick={() => {
-                                deleteManualStartPermit();
-                              }}
-                            />
+              <Row gutter={16}>
+                <Col span={12}>
+                  <Card hoverable className={styles.card} {...cardProps} key="cntmanualoverrides3">
+                    <Card.Meta
+                      description={
+                        <Fragment>
+                          <span>НАЧАЛО ОБРАБОТКИ КТК:</span>
+                          <span style={{ marginLeft: '0.7em', color: settings.primaryColor }}>
+                            {selectedContainer?.manual_discharge_event_ts ? (
+                              <Moment format="YYYY-MM-DD">
+                                {gregorianToDate(selectedContainer?.manual_discharge_event_ts)}
+                              </Moment>
+                            ) : null}
+                          </span>
+                          {authority?.currentAuthority?.includes('allow_update_requests') ? (
+                            <span>
+                              {selectedContainer?.manual_discharge_event_ts ? (
+                                <DeleteOutlined
+                                  style={{ marginLeft: '1em' }}
+                                  onClick={() => {
+                                    deleteManualDischargeEvent();
+                                  }}
+                                />
+                              ) : null}
+                              <br />
+                              <span>Изменить дату </span>
+                              <DatePicker onChange={onManualDischargeEventChange} />
+                              <SaveOutlined
+                                style={{ marginLeft: '1em' }}
+                                onClick={() => {
+                                  setManualDischargeEvent();
+                                }}
+                              />
+                            </span>
                           ) : null}
-                          <br />
-                          <span>Изменить дату </span>
-                          <DatePicker onChange={onManualStartPermitChange} />
-                          <SaveOutlined
-                            style={{ marginLeft: '1em' }}
-                            onClick={() => {
-                              setManualStartPermit();
-                            }}
-                          />
-                        </span>
-                      ) : null}
-                    </Fragment>
-                  }
-                />
-              </Card>
-              <Card hoverable className={styles.card} {...cardProps} key="cntmanualoverrides2">
-                <Card.Meta
-                  description={
-                    <Fragment>
-                      <span>ВЫПУСК ПОСЛЕДНЕЙ ПАРТИИ ТОВАРА:</span>
-                      <span style={{ marginLeft: '0.7em', color: settings.primaryColor }}>
-                        {selectedContainer?.manual_svh_is_over_ts ? (
-                          <Moment format="YYYY-MM-DD">
-                            {gregorianToDate(selectedContainer?.manual_svh_is_over_ts)}
-                          </Moment>
-                        ) : null}
-                      </span>
-                      {authority?.currentAuthority?.includes('allow_update_requests') ? (
-                        <span>
-                          {selectedContainer?.manual_svh_is_over_ts ? (
-                            <DeleteOutlined
-                              style={{ marginLeft: '1em' }}
-                              onClick={() => {
-                                deleteManualSvhIsOver();
-                              }}
-                            />
+                        </Fragment>
+                      }
+                    />
+                  </Card>
+                </Col>
+                <Col span={12}>
+                  <Card hoverable className={styles.card} {...cardProps} key="cntmanualoverrides4">
+                    <Card.Meta
+                      description={
+                        <Fragment>
+                          <span>ЗАВЕРШЕНИЕ ОБРАБОТКИ КТК:</span>
+                          <span style={{ marginLeft: '0.7em', color: settings.primaryColor }}>
+                            {selectedContainer?.manual_latest_event_ts ? (
+                              <Moment format="YYYY-MM-DD">
+                                {gregorianToDate(selectedContainer?.manual_latest_event_ts)}
+                              </Moment>
+                            ) : null}
+                          </span>
+                          {authority?.currentAuthority?.includes('allow_update_requests') ? (
+                            <span>
+                              {selectedContainer?.manual_latest_event_ts ? (
+                                <DeleteOutlined
+                                  style={{ marginLeft: '1em' }}
+                                  onClick={() => {
+                                    deleteManualLatestEvent();
+                                  }}
+                                />
+                              ) : null}
+                              <br />
+                              <span>Изменить дату </span>
+                              <DatePicker onChange={onManualLatestEventChange} />
+                              <SaveOutlined
+                                style={{ marginLeft: '1em' }}
+                                onClick={() => {
+                                  setManualLatestEvent();
+                                }}
+                              />
+                            </span>
                           ) : null}
-                          <br />
-                          <span>Изменить дату </span>
-                          <DatePicker onChange={onManualSvhIsOverChange} />
-                          <SaveOutlined
-                            style={{ marginLeft: '1em' }}
-                            onClick={() => {
-                              setManualSvhIsOver();
-                            }}
-                          />
-                        </span>
-                      ) : null}
-                    </Fragment>
-                  }
-                />
-              </Card>
-              <Card hoverable className={styles.card} {...cardProps} key="cntmanualoverrides3">
-                <Card.Meta
-                  description={
-                    <Fragment>
-                      <span>НАЧАЛО ОБРАБОТКИ КТК:</span>
-                      <span style={{ marginLeft: '0.7em', color: settings.primaryColor }}>
-                        {selectedContainer?.manual_discharge_event_ts ? (
-                          <Moment format="YYYY-MM-DD">
-                            {gregorianToDate(selectedContainer?.manual_discharge_event_ts)}
-                          </Moment>
-                        ) : null}
-                      </span>
-                      {authority?.currentAuthority?.includes('allow_update_requests') ? (
-                        <span>
-                          {selectedContainer?.manual_discharge_event_ts ? (
-                            <DeleteOutlined
-                              style={{ marginLeft: '1em' }}
-                              onClick={() => {
-                                deleteManualDischargeEvent();
-                              }}
-                            />
+                        </Fragment>
+                      }
+                    />
+                  </Card>
+                </Col>
+              </Row>
+              <Row gutter={16}>
+                <Col span={12}>
+                  <Card hoverable className={styles.card} {...cardProps} key="cntmanualoverrides">
+                    <Card.Meta
+                      description={
+                        <Fragment>
+                          <span>РАЗРЕШЕНИЕ ПОМЕЩЕНИЯ НА ВХ:</span>
+                          <span style={{ marginLeft: '0.7em', color: settings.primaryColor }}>
+                            {selectedContainer?.manual_start_permit_ts ? (
+                              <Moment format="YYYY-MM-DD">
+                                {gregorianToDate(selectedContainer?.manual_start_permit_ts)}
+                              </Moment>
+                            ) : null}
+                          </span>
+                          {authority?.currentAuthority?.includes('allow_update_requests') ? (
+                            <span>
+                              {selectedContainer?.manual_start_permit_ts ? (
+                                <DeleteOutlined
+                                  style={{ marginLeft: '1em' }}
+                                  onClick={() => {
+                                    deleteManualStartPermit();
+                                  }}
+                                />
+                              ) : null}
+                              <br />
+                              <span>Изменить дату </span>
+                              <DatePicker onChange={onManualStartPermitChange} />
+                              <SaveOutlined
+                                style={{ marginLeft: '1em' }}
+                                onClick={() => {
+                                  setManualStartPermit();
+                                }}
+                              />
+                            </span>
                           ) : null}
-                          <br />
-                          <span>Изменить дату </span>
-                          <DatePicker onChange={onManualDischargeEventChange} />
-                          <SaveOutlined
-                            style={{ marginLeft: '1em' }}
-                            onClick={() => {
-                              setManualDischargeEvent();
-                            }}
-                          />
-                        </span>
-                      ) : null}
-                    </Fragment>
-                  }
-                />
-              </Card>
-              <Card hoverable className={styles.card} {...cardProps} key="cntmanualoverrides4">
-                <Card.Meta
-                  description={
-                    <Fragment>
-                      <span>ЗАВЕРШЕНИЕ ОБРАБОТКИ КТК:</span>
-                      <span style={{ marginLeft: '0.7em', color: settings.primaryColor }}>
-                        {selectedContainer?.manual_latest_event_ts ? (
-                          <Moment format="YYYY-MM-DD">
-                            {gregorianToDate(selectedContainer?.manual_latest_event_ts)}
-                          </Moment>
-                        ) : null}
-                      </span>
-                      {authority?.currentAuthority?.includes('allow_update_requests') ? (
-                        <span>
-                          {selectedContainer?.manual_latest_event_ts ? (
-                            <DeleteOutlined
-                              style={{ marginLeft: '1em' }}
-                              onClick={() => {
-                                deleteManualLatestEvent();
-                              }}
-                            />
+                        </Fragment>
+                      }
+                    />
+                  </Card>
+                </Col>
+                <Col span={12}>
+                  <Card hoverable className={styles.card} {...cardProps} key="cntmanualoverrides2">
+                    <Card.Meta
+                      description={
+                        <Fragment>
+                          <span>ВЫПУСК ПОСЛЕДНЕЙ ПАРТИИ ТОВАРА:</span>
+                          <span style={{ marginLeft: '0.7em', color: settings.primaryColor }}>
+                            {selectedContainer?.manual_svh_is_over_ts ? (
+                              <Moment format="YYYY-MM-DD">
+                                {gregorianToDate(selectedContainer?.manual_svh_is_over_ts)}
+                              </Moment>
+                            ) : null}
+                          </span>
+                          {authority?.currentAuthority?.includes('allow_update_requests') ? (
+                            <span>
+                              {selectedContainer?.manual_svh_is_over_ts ? (
+                                <DeleteOutlined
+                                  style={{ marginLeft: '1em' }}
+                                  onClick={() => {
+                                    deleteManualSvhIsOver();
+                                  }}
+                                />
+                              ) : null}
+                              <br />
+                              <span>Изменить дату </span>
+                              <DatePicker onChange={onManualSvhIsOverChange} />
+                              <SaveOutlined
+                                style={{ marginLeft: '1em' }}
+                                onClick={() => {
+                                  setManualSvhIsOver();
+                                }}
+                              />
+                            </span>
                           ) : null}
-                          <br />
-                          <span>Изменить дату </span>
-                          <DatePicker onChange={onManualLatestEventChange} />
-                          <SaveOutlined
-                            style={{ marginLeft: '1em' }}
-                            onClick={() => {
-                              setManualLatestEvent();
-                            }}
-                          />
-                        </span>
-                      ) : null}
-                    </Fragment>
-                  }
-                />
-              </Card>
+                        </Fragment>
+                      }
+                    />
+                  </Card>
+                </Col>
+              </Row>
+              <Row gutter={16}>
+                <Col span={12}>
+                  <Card hoverable className={styles.card} {...cardProps} key="cntmanualoverrides5">
+                    <Card.Meta
+                      description={
+                        <Fragment>
+                          <span>НАЧАЛО ХРАНЕНИЯ КТК:</span>
+                          <span style={{ marginLeft: '0.7em', color: settings.primaryColor }}>
+                            {selectedContainer?.manual_start_storage_ts ? (
+                              <Moment format="YYYY-MM-DD">
+                                {gregorianToDate(selectedContainer?.manual_start_storage_ts)}
+                              </Moment>
+                            ) : null}
+                          </span>
+                          {authority?.currentAuthority?.includes('allow_update_requests') ? (
+                            <span>
+                              {selectedContainer?.manual_start_storage_ts ? (
+                                <DeleteOutlined
+                                  style={{ marginLeft: '1em' }}
+                                  onClick={() => {
+                                    deleteManualStartStorage();
+                                  }}
+                                />
+                              ) : null}
+                              <br />
+                              <span>Изменить дату </span>
+                              <DatePicker onChange={onManualStartStorageChange} />
+                              <SaveOutlined
+                                style={{ marginLeft: '1em' }}
+                                onClick={() => {
+                                  setManualStartStorage();
+                                }}
+                              />
+                            </span>
+                          ) : null}
+                        </Fragment>
+                      }
+                    />
+                  </Card>
+                </Col>
+                <Col span={12}>
+                  <Card hoverable className={styles.card} {...cardProps} key="cntmanualoverrides6">
+                    <Card.Meta
+                      description={
+                        <Fragment>
+                          <span>ЗАВЕРШЕНИЕ ХРАНЕНИЯ КТК:</span>
+                          <span style={{ marginLeft: '0.7em', color: settings.primaryColor }}>
+                            {selectedContainer?.manual_storage_is_over_ts ? (
+                              <Moment format="YYYY-MM-DD">
+                                {gregorianToDate(selectedContainer?.manual_storage_is_over_ts)}
+                              </Moment>
+                            ) : null}
+                          </span>
+                          {authority?.currentAuthority?.includes('allow_update_requests') ? (
+                            <span>
+                              {selectedContainer?.manual_storage_is_over_ts ? (
+                                <DeleteOutlined
+                                  style={{ marginLeft: '1em' }}
+                                  onClick={() => {
+                                    deleteManualStorageIsOver();
+                                  }}
+                                />
+                              ) : null}
+                              <br />
+                              <span>Изменить дату </span>
+                              <DatePicker onChange={onManualStorageIsOverChange} />
+                              <SaveOutlined
+                                style={{ marginLeft: '1em' }}
+                                onClick={() => {
+                                  setManualStorageIsOver();
+                                }}
+                              />
+                            </span>
+                          ) : null}
+                        </Fragment>
+                      }
+                    />
+                  </Card>
+                </Col>
+              </Row>
 
-              <Card hoverable className={styles.card} {...cardProps} key="cntmanualoverrides5">
-                <Card.Meta
-                  description={
-                    <Fragment>
-                      <span>НАЧАЛО ХРАНЕНИЯ КТК:</span>
-                      <span style={{ marginLeft: '0.7em', color: settings.primaryColor }}>
-                        {selectedContainer?.manual_start_storage_ts ? (
-                          <Moment format="YYYY-MM-DD">
-                            {gregorianToDate(selectedContainer?.manual_start_storage_ts)}
-                          </Moment>
-                        ) : null}
-                      </span>
-                      {authority?.currentAuthority?.includes('allow_update_requests') ? (
-                        <span>
-                          {selectedContainer?.manual_start_storage_ts ? (
-                            <DeleteOutlined
-                              style={{ marginLeft: '1em' }}
-                              onClick={() => {
-                                deleteManualStartStorage();
-                              }}
-                            />
-                          ) : null}
-                          <br />
-                          <span>Изменить дату </span>
-                          <DatePicker onChange={onManualStartStorageChange} />
-                          <SaveOutlined
-                            style={{ marginLeft: '1em' }}
-                            onClick={() => {
-                              setManualStartStorage();
-                            }}
-                          />
-                        </span>
-                      ) : null}
-                    </Fragment>
-                  }
-                />
-              </Card>
-              <Card hoverable className={styles.card} {...cardProps} key="cntmanualoverrides6">
-                <Card.Meta
-                  description={
-                    <Fragment>
-                      <span>ЗАВЕРШЕНИЕ ХРАНЕНИЯ КТК:</span>
-                      <span style={{ marginLeft: '0.7em', color: settings.primaryColor }}>
-                        {selectedContainer?.manual_storage_is_over_ts ? (
-                          <Moment format="YYYY-MM-DD">
-                            {gregorianToDate(selectedContainer?.manual_storage_is_over_ts)}
-                          </Moment>
-                        ) : null}
-                      </span>
-                      {authority?.currentAuthority?.includes('allow_update_requests') ? (
-                        <span>
-                          {selectedContainer?.manual_storage_is_over_ts ? (
-                            <DeleteOutlined
-                              style={{ marginLeft: '1em' }}
-                              onClick={() => {
-                                deleteManualStorageIsOver();
-                              }}
-                            />
-                          ) : null}
-                          <br />
-                          <span>Изменить дату </span>
-                          <DatePicker onChange={onManualStorageIsOverChange} />
-                          <SaveOutlined
-                            style={{ marginLeft: '1em' }}
-                            onClick={() => {
-                              setManualStorageIsOver();
-                            }}
-                          />
-                        </span>
-                      ) : null}
-                    </Fragment>
-                  }
-                />
-              </Card>
-
-              <Card hoverable className={styles.card} {...cardProps} key="cntmanualoverrides5">
-                <Card.Meta
-                  description={
-                    <MaybeGondolaSelector
-                      selectedContainer={selectedContainer}
-                      setContainerState={setContainerState}
-                      maybe_account_id={maybe_account_id}
+              <Row gutter={16}>
+                <Col span={12}>
+                  <Card hoverable className={styles.card} {...cardProps} key="cntmanualoverrides7">
+                    <Card.Meta
+                      description={
+                        <MaybeGondolaSelector
+                          selectedContainer={selectedContainer}
+                          setContainerState={setContainerState}
+                          maybe_account_id={maybe_account_id}
+                        />
+                      }
                     />
-                  }
-                />
-              </Card>
-              <Card hoverable className={styles.card} {...cardProps} key="cntmanualoverrides6">
-                <Card.Meta
-                  description={
-                    <MaybeContTrainSelector
-                      selectedContainer={selectedContainer}
-                      setContainerState={setContainerState}
-                      maybe_account_id={maybe_account_id}
+                  </Card>
+                </Col>
+                <Col span={12}>
+                  <Card hoverable className={styles.card} {...cardProps} key="cntmanualoverrides8">
+                    <Card.Meta
+                      description={
+                        <ManualPartiAmountSelector
+                          selectedContainer={selectedContainer}
+                          setContainerState={setContainerState}
+                          maybe_account_id={maybe_account_id}
+                        />
+                      }
                     />
-                  }
-                />
-              </Card>
-              <Card hoverable className={styles.card} {...cardProps} key="cntmanualoverrides7">
-                <Card.Meta
-                  description={
-                    <ManualPartiAmountSelector
-                      selectedContainer={selectedContainer}
-                      setContainerState={setContainerState}
-                      maybe_account_id={maybe_account_id}
+                  </Card>
+                </Col>
+              </Row>
+              <Row gutter={16}>
+                <Col span={12}>
+                  <Card hoverable className={styles.card} {...cardProps} key="cntmanualoverrides9">
+                    <Card.Meta
+                      description={
+                        <MaybeContTrainSelector
+                          selectedContainer={selectedContainer}
+                          setContainerState={setContainerState}
+                          maybe_account_id={maybe_account_id}
+                        />
+                      }
                     />
-                  }
-                />
-              </Card>
-              <Card hoverable className={styles.card} {...cardProps} key="cntmanualoverrides8">
-                <Card.Meta
-                  description={
-                    <MaybeDangerousSelector
-                      selectedContainer={selectedContainer}
-                      setContainerState={setContainerState}
-                      maybe_account_id={maybe_account_id}
+                  </Card>
+                </Col>
+                <Col span={12}>
+                  <Card hoverable className={styles.card} {...cardProps} key="cntmanualoverrides10">
+                    <Card.Meta
+                      description={
+                        <MaybeDangerousSelector
+                          selectedContainer={selectedContainer}
+                          setContainerState={setContainerState}
+                          maybe_account_id={maybe_account_id}
+                        />
+                      }
                     />
-                  }
-                />
-              </Card>
+                  </Card>
+                </Col>
+              </Row>
             </Fragment>
           </Panel>
           {/*  !(cntLedgers?.length > 0) && selectedContainer?.id?.startsWith('cnt-') ? (  */}
