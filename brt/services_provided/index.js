@@ -23,6 +23,7 @@ import PageContainerExtra from '../components/PageContainerExtra';
 import {
   zbrtDailyFeeHideFromCustomers,
   zbrtDailyFeeManualServicesOnly,
+  zbrtDailyFeeNoStorageServicesCalc,
   zbrtDailyFeeTo1C,
   zbrtDailyFeeToDv,
   zbrtsDailyFee,
@@ -753,6 +754,25 @@ const ServicesProvided = (props) => {
                 disabled={!authority?.currentAuthority?.includes('allow_update_requests')}
               />
             </span>
+            <span style={{ float: 'right', display: 'inline-flex', paddingRight: '1em', }}>
+              {!isSmallDevice
+                ? `${formatMessage({
+                    id: 'core.no_storage_services_calc',
+                    defaultMessage: 'no_storage_services_calc',
+                  })}: `
+                : null}
+              <Switch
+                key={`switch${record?.id}`}
+                checked={record?.no_storage_services_calc}
+                onChange={(checked, event) =>
+                  onNoStorageServicesCalcChange(record?.id, checked, event)
+                }
+                loading={expDataSourceLoading}
+                style={{ marginLeft: '0.5em', marginTop: '0.2em' }}
+                size="small"
+                disabled={!authority?.currentAuthority?.includes('allow_update_requests')}
+              />
+            </span>
           </Fragment>
         ),
         dataIndex: 'name',
@@ -860,12 +880,39 @@ const ServicesProvided = (props) => {
       },
     })
       .then((res) => {
-        console.log('onManualServicesOnlyChange res: ', res);
+        console.log('zbrtDailyFeeManualServicesOnly res: ', res);
         setExpDataSourceLoading(false);
         setTimeout(SetSalesState(), 3000);
       })
       .catch(() => {
-        console.log('Oops onManualServicesOnlyChange errors!');
+        console.log('Oops zbrtDailyFeeManualServicesOnly errors!');
+        message.error('Something went wrong!');
+        setExpDataSourceLoading(false);
+        SetSalesState();
+      });
+  }
+
+  function onNoStorageServicesCalcChange(daily_fee_doc_id, checked, event) {
+    console.log('onNoStorageServicesCalcChange checked: ', checked);
+    console.log('onNoStorageServicesCalcChange event: ', event);
+    console.log('onNoStorageServicesCalcChange daily_fee_doc_id: ', daily_fee_doc_id);
+    event.stopPropagation();
+    setExpDataSourceLoading(true);
+    zbrtDailyFeeNoStorageServicesCalc({
+      method: 'POST',
+      account_id: child_account.data?.id,
+      daily_fee_doc_id,
+      data: {
+        no_storage_services_calc: checked,
+      },
+    })
+      .then((res) => {
+        console.log('zbrtDailyFeeNoStorageServicesCalc res: ', res);
+        setExpDataSourceLoading(false);
+        setTimeout(SetSalesState(), 3000);
+      })
+      .catch(() => {
+        console.log('Oops zbrtDailyFeeNoStorageServicesCalc errors!');
         message.error('Something went wrong!');
         setExpDataSourceLoading(false);
         SetSalesState();

@@ -222,6 +222,20 @@ export function zbrtContainerManualDischargeEvent(params) {
   );
 }
 
+export function zbrtContainerManualStartStorage(params) {
+  return kzRequest(
+    `${accountsUrl(params)}/zbrt_container_models/${params.cnt_id}/manual_start_storage`,
+    params,
+  );
+}
+
+export function zbrtContainerManualStorageIsOver(params) {
+  return kzRequest(
+    `${accountsUrl(params)}/zbrt_container_models/${params.cnt_id}/manual_storage_is_over`,
+    params,
+  );
+}
+
 export function zbrtContainerManualMaybeGondolaCnt(params) {
   return kzRequest(
     `${accountsUrl(params)}/zbrt_container_models/${params.cnt_id}/manual_inv_plan_car_type_code`,
@@ -327,6 +341,13 @@ export function zbrtDailyFeeTo1C(params) {
 
 export function zbrtDailyFeeBatchTo1C(params) {
   return kzRequest(`${accountsUrl(params)}/zbrt_daily_fee/send_to_bp1c`, params);
+}
+
+export function zbrtDailyFeeNoStorageServicesCalc(params) {
+  return kzRequest(
+    `${accountsUrl(params)}/zbrt_daily_fee/${params.daily_fee_doc_id}/no_storage_services_calc`,
+    params,
+  );
 }
 
 export function zbrtDailyFeeManualServicesOnly(params) {

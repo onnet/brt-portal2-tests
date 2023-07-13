@@ -31,6 +31,8 @@ import {
   zbrtContainerManualServicesOnly,
   zbrtContainerManualStartPermit,
   zbrtContainerManualSvhIsOver,
+  zbrtContainerManualStartStorage,
+  zbrtContainerManualStorageIsOver,
   zbrtLedgersByCnt,
   zbrtSyncContainerWithTOS,
 } from '@/pages/brt-portal/services/zbrt';
@@ -331,7 +333,7 @@ const ContainerDrawer = (props) => {
       account_id: child_account.data?.id ? child_account.data?.id : maybe_account_id,
       cnt_id: selectedContainerId,
       data: {
-        manual_storage_is_over: dateToGregorian(storageIsOverDate.toDate()),
+        manual_storage_is_over_ts: dateToGregorian(storageIsOverDate.toDate()),
       },
     })
       .then((res) => {
@@ -413,6 +415,42 @@ const ContainerDrawer = (props) => {
       })
       .catch(() => {
         console.log('Oops zbrtContainerManualDischargeEvent errors!');
+        message.error('Something went wrong!');
+      });
+  }
+
+  function deleteManualStartStorage() {
+    console.log('deleteManualStartStorage selectedContainerId: ', selectedContainerId);
+    zbrtContainerManualStartStorage({
+      method: 'DELETE',
+      account_id: child_account.data?.id ? child_account.data?.id : maybe_account_id,
+      cnt_id: selectedContainerId,
+    })
+      .then((res) => {
+        console.log('zbrtContainerManualStartStorage res: ', res);
+        if (!(res.status == 'success')) message.error('Something went wrong!');
+        setContainerState();
+      })
+      .catch(() => {
+        console.log('Oops zbrtContainerManualStartStorage errors!');
+        message.error('Something went wrong!');
+      });
+  }
+
+  function deleteManualStorageIsOver() {
+    console.log('deleteManualStorageIsOver selectedContainerId: ', selectedContainerId);
+    zbrtContainerManualStorageIsOver({
+      method: 'DELETE',
+      account_id: child_account.data?.id ? child_account.data?.id : maybe_account_id,
+      cnt_id: selectedContainerId,
+    })
+      .then((res) => {
+        console.log('zbrtContainerManualStorageIsOver res: ', res);
+        if (!(res.status == 'success')) message.error('Something went wrong!');
+        setContainerState();
+      })
+      .catch(() => {
+        console.log('Oops zbrtContainerManualStorageIsOver errors!');
         message.error('Something went wrong!');
       });
   }
@@ -996,15 +1034,15 @@ const ContainerDrawer = (props) => {
                     <Fragment>
                       <span>ЗАВЕРШЕНИЕ ХРАНЕНИЯ КТК:</span>
                       <span style={{ marginLeft: '0.7em', color: settings.primaryColor }}>
-                        {selectedContainer?.manual_storage_is_over ? (
+                        {selectedContainer?.manual_storage_is_over_ts ? (
                           <Moment format="YYYY-MM-DD">
-                            {gregorianToDate(selectedContainer?.manual_storage_is_over)}
+                            {gregorianToDate(selectedContainer?.manual_storage_is_over_ts)}
                           </Moment>
                         ) : null}
                       </span>
                       {authority?.currentAuthority?.includes('allow_update_requests') ? (
                         <span>
-                          {selectedContainer?.manual_storage_is_over ? (
+                          {selectedContainer?.manual_storage_is_over_ts ? (
                             <DeleteOutlined
                               style={{ marginLeft: '1em' }}
                               onClick={() => {
