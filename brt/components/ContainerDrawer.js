@@ -30,9 +30,9 @@ import {
   zbrtContainerManualService,
   zbrtContainerManualServicesOnly,
   zbrtContainerManualStartPermit,
-  zbrtContainerManualSvhIsOver,
   zbrtContainerManualStartStorage,
   zbrtContainerManualStorageIsOver,
+  zbrtContainerManualSvhIsOver,
   zbrtLedgersByCnt,
   zbrtSyncContainerWithTOS,
 } from '@/pages/brt-portal/services/zbrt';
@@ -1065,11 +1065,6 @@ const ContainerDrawer = (props) => {
                   }
                 />
               </Card>
-
-
-
-
-
 
               <Card hoverable className={styles.card} {...cardProps} key="cntmanualoverrides5">
                 <Card.Meta

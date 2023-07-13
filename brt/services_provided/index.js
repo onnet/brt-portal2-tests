@@ -754,7 +754,7 @@ const ServicesProvided = (props) => {
                 disabled={!authority?.currentAuthority?.includes('allow_update_requests')}
               />
             </span>
-            <span style={{ float: 'right', display: 'inline-flex', paddingRight: '1em', }}>
+            <span style={{ float: 'right', display: 'inline-flex', paddingRight: '1em' }}>
               {!isSmallDevice
                 ? `${formatMessage({
                     id: 'core.no_storage_services_calc',
