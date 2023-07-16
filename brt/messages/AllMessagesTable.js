@@ -52,6 +52,7 @@ const ResellerChildrenTable = (props) => {
   };
 
   const [isPaginated, setIsPaginated] = useState(paginationJObj);
+  const [showAllMessages, setShowAllMessages] = useState(false);
 
   const [dataSource, setDataSource] = useState([]);
   const [dataSales, setDataSales] = useState([]);
@@ -92,6 +93,7 @@ const ResellerChildrenTable = (props) => {
     zbrtMessages({
       account_id: child_account.data?.id ? child_account.data?.id : kz_account.data?.id,
       user_id: kz_user?.data?.id,
+      show_all_messages: showAllMessages,
       method: 'GET',
     })
       .then((resp) => {
@@ -129,6 +131,16 @@ const ResellerChildrenTable = (props) => {
       setIsPaginated(paginationJObj);
     } else {
       setIsPaginated(false);
+    }
+  };
+
+  const handleShowAllMessages = (e) => {
+    if (e) {
+      setShowAllMessages(true);
+      RefreshState();
+    } else {
+      setShowAllMessages(false);
+      RefreshState();
     }
   };
 
@@ -413,6 +425,20 @@ const ResellerChildrenTable = (props) => {
                   style={{ marginLeft: '1em', marginTop: '0.4em' }}
                   checked={!!isPaginated}
                   onChange={handlePagination}
+                  size="small"
+                />
+              </p>
+              <p style={{ float: 'right', display: 'inline-flex', marginRight: '2em' }}>
+                {!isSmallDevice
+                  ? `${formatMessage({
+                      id: 'core.show_all_messages',
+                      defaultMessage: 'show all',
+                    })}: `
+                  : null}
+                <Switch
+                  style={{ marginLeft: '1em', marginTop: '0.4em' }}
+                  checked={!!showAllMessages}
+                  onChange={handleShowAllMessages}
                   size="small"
                 />
               </p>

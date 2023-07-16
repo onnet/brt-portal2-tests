@@ -94,7 +94,9 @@ export function zbrtMessages(params) {
   }
   if (params.doc_id === 'msg_has_fresh_update') {
     return kzRequest(
-      `${accountsUrl(params)}/ztickets/${params.doc_id}?user_id=${params.user_id}`,
+      `${accountsUrl(params)}/ztickets/msg_has_fresh_update?paginate=false&user_id=${
+        params.user_id
+      }`,
       params,
     );
   }
@@ -102,7 +104,9 @@ export function zbrtMessages(params) {
     return kzRequest(`${accountsUrl(params)}/ztickets/${params.doc_id}`, params);
   }
   return kzRequest(
-    `${accountsUrl(params)}/ztickets?paginate=false&user_id=${params.user_id}`,
+    `${accountsUrl(params)}/ztickets?paginate=false&user_id=${params.user_id}&show_all_messages=${
+      params.show_all_messages
+    }`,
     params,
   );
 }

@@ -225,9 +225,11 @@ const ResellerChildrenTable = (props) => {
           }}
         >
           {record.latest_fees_ts ? (
-            <Moment format="DD-MM-YYYY">{gregorianToDate(record.latest_fees_ts)}</Moment>
+            <Moment format="DD-MM-YYYY" style={{ paddingRight: '0.3em' }}>
+              {gregorianToDate(record.latest_fees_ts)}
+            </Moment>
           ) : null}{' '}
-          ({numeral(record.latest_fees_summ_money).format('0,0.00').replace(/,/g, ' ')}
+          ({numeral(record.latest_fees_summ_money).format('0,0.00').replace(/,/g, ' ')}{' '}
           {formatMessage({ id: 'reseller_portal.rub_short', defaultMessage: 'rub' })})
         </Button>
       ),
