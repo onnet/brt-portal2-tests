@@ -430,20 +430,22 @@ const ResellerChildrenTable = (props) => {
                   size="small"
                 />
               </p>
-              <p style={{ float: 'right', display: 'inline-flex', marginRight: '2em' }}>
-                {!isSmallDevice
-                  ? `${formatMessage({
-                      id: 'core.show_all_messages',
-                      defaultMessage: 'show all',
-                    })}: `
-                  : null}
-                <Switch
-                  style={{ marginLeft: '1em', marginTop: '0.4em' }}
-                  checked={!!showAllMessages}
-                  onChange={handleShowAllMessages}
-                  size="small"
-                />
-              </p>
+              {!child_account.data?.id && kz_account?.data?.is_reseller ? (
+                <p style={{ float: 'right', display: 'inline-flex', marginRight: '2em' }}>
+                  {!isSmallDevice
+                    ? `${formatMessage({
+                        id: 'core.show_all_messages',
+                        defaultMessage: 'show all',
+                      })}: `
+                    : null}
+                  <Switch
+                    style={{ marginLeft: '1em', marginTop: '0.4em' }}
+                    checked={!!showAllMessages}
+                    onChange={handleShowAllMessages}
+                    size="small"
+                  />
+                </p>
+              ) : null}
               {!showAllMessages ? (
                 <p style={{ float: 'right', display: 'inline-flex', marginRight: '2em' }}>
                   {!isSmallDevice
