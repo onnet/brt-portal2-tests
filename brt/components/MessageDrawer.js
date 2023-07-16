@@ -167,6 +167,23 @@ const MessageDrawer = (props) => {
     setEditorValue(value);
   };
 
+  const handleCloseConversationSubmit = () => {
+    console.log('handleCloseConversationSubmit');
+    zbrtMessages({
+      account_id: selectedAccountId,
+      doc_id: selectedMessageId,
+      method: 'DELETE',
+    })
+      .then((resp) => {
+        console.log('zbrtMessages resp: ', resp);
+        console.log('About to start messagesRefresh because message closed.');
+        messagesRefresh();
+        dispatch({ type: 'brt_unread_messages/debouncedRefresh', payload: {} });
+        onMessageDrawerClose();
+      })
+      .catch(() => console.log('zbrtMessages errors!'));
+  };
+
   const handleEditorSubmit = (value, e) => {
     console.log('handleEditorSubmit value: ', value);
     console.log('handleEditorSubmit editorValue: ', editorValue);
@@ -322,7 +339,7 @@ const MessageDrawer = (props) => {
                         <Fragment>
                           <div
                             style={{
-                              paddingTop: '1em',
+                              paddingTop: '0em',
                               paddingLeft: '1.5em',
                               paddingBottom: '0.5em',
                             }}
@@ -441,6 +458,18 @@ const MessageDrawer = (props) => {
             </Panel>
           ) : null}
         </Collapse>
+        <Button
+          style={{
+            marginTop: '1em',
+            color: settings.primaryColor,
+          }}
+          onClick={handleCloseConversationSubmit}
+        >
+          {formatMessage({
+            id: 'core.Close_conversation',
+            defaultMessage: 'Close conversation',
+          })}
+        </Button>
       </Fragment>
     </Drawer>
   );

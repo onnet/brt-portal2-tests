@@ -18,11 +18,6 @@ const BRTPortal = (props) => {
           ? brt_child_account.data?.mdm_stakeholder?.name
           : formatMessage({ id: 'core.Messages', defaultMessage: 'Messages' })
       }
-      subTitle={
-        brt_children?.page_size && !brt_child_account?.data ? (
-          <>({brt_children?.page_size})</>
-        ) : null
-      }
       extra={<PageContainerExtra />}
       key="pagewrapper"
     >

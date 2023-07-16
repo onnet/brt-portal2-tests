@@ -53,6 +53,7 @@ const ResellerChildrenTable = (props) => {
 
   const [isPaginated, setIsPaginated] = useState(paginationJObj);
   const [showAllMessages, setShowAllMessages] = useState(false);
+  const [showClosedMessages, setShowClosedMessages] = useState(false);
 
   const [dataSource, setDataSource] = useState([]);
   const [dataSales, setDataSales] = useState([]);
@@ -86,7 +87,7 @@ const ResellerChildrenTable = (props) => {
     if (kz_account.data) {
       RefreshState();
     }
-  }, [kz_account, child_account]);
+  }, [kz_account, child_account, showAllMessages, showClosedMessages]);
 
   function RefreshState() {
     setDataSourceLoading(true);
@@ -94,6 +95,7 @@ const ResellerChildrenTable = (props) => {
       account_id: child_account.data?.id ? child_account.data?.id : kz_account.data?.id,
       user_id: kz_user?.data?.id,
       show_all_messages: showAllMessages,
+      show_closed_messages: showClosedMessages,
       method: 'GET',
     })
       .then((resp) => {
@@ -135,13 +137,13 @@ const ResellerChildrenTable = (props) => {
   };
 
   const handleShowAllMessages = (e) => {
-    if (e) {
-      setShowAllMessages(true);
-      RefreshState();
-    } else {
-      setShowAllMessages(false);
-      RefreshState();
-    }
+    console.log('IAM handleShowAllMessages all_mess e: ', e);
+    setShowAllMessages(e);
+  };
+
+  const handleShowClosedMessages = (e) => {
+    console.log('IAM handleShowAllMessages all_mess e: ', e);
+    setShowClosedMessages(e);
   };
 
   const columns1 = [
@@ -442,6 +444,22 @@ const ResellerChildrenTable = (props) => {
                   size="small"
                 />
               </p>
+              {!showAllMessages ? (
+                <p style={{ float: 'right', display: 'inline-flex', marginRight: '2em' }}>
+                  {!isSmallDevice
+                    ? `${formatMessage({
+                        id: 'core.show_closed_messages',
+                        defaultMessage: 'show closed',
+                      })}: `
+                    : null}
+                  <Switch
+                    style={{ marginLeft: '1em', marginTop: '0.4em' }}
+                    checked={!!showClosedMessages}
+                    onChange={handleShowClosedMessages}
+                    size="small"
+                  />
+                </p>
+              ) : null}
               <Form
                 form={form}
                 hidden={addMessageHidden}

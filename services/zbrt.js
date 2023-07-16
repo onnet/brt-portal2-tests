@@ -83,10 +83,18 @@ export function zbrtMessages(params) {
   console.log('zbrtMessages params: ', params);
   console.log('zbrtMessages params.data: ', params.data);
   console.log('zbrtMessages params.headers: ', params.headers);
-  if (params.method === 'PUT' || params.method === 'POST' || params.method === 'DELETE') {
+  if (params.method === 'PUT' || params.method === 'POST') {
     const url = `${accountsUrl(params)}/ztickets`;
     return request(url, {
       // mode: 'no-cors',
+      method: params.method,
+      headers: params.headers ? params.headers : JSON_HEADERS(),
+      data: params.data,
+    });
+  }
+  if (params.method === 'DELETE') {
+    const url = `${accountsUrl(params)}/ztickets/${params.doc_id}`;
+    return request(url, {
       method: params.method,
       headers: params.headers ? params.headers : JSON_HEADERS(),
       data: params.data,
@@ -106,7 +114,7 @@ export function zbrtMessages(params) {
   return kzRequest(
     `${accountsUrl(params)}/ztickets?paginate=false&user_id=${params.user_id}&show_all_messages=${
       params.show_all_messages
-    }`,
+    }&show_closed_messages=${params.show_closed_messages}`,
     params,
   );
 }
