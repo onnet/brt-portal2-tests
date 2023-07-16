@@ -299,8 +299,8 @@ const MessageDrawer = (props) => {
       open={isMessageDrawerVisible}
     >
       <Fragment>
-        <Collapse accordion defaultActiveKey={['0']}>
-          {comments_ts.map((cmt_ts) => (
+        <Collapse accordion defaultActiveKey={['msg_drawer_panel_key_0']}>
+          {comments_ts.map((cmt_ts, index) => (
             <Panel
               header={
                 <Fragment>
@@ -326,7 +326,7 @@ const MessageDrawer = (props) => {
                   ) : null}
                 </Fragment>
               }
-              key={`msg_drawer_panel_key_${cmt_ts}`}
+              key={`msg_drawer_panel_key_${index}`}
             >
               <Card hoverable className={styles.card} {...cardProps} key="cntoperations">
                 <Card.Meta
