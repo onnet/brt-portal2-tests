@@ -85,10 +85,29 @@ const PageContainerExtra = (props) => {
 
   const extraResellerContent = kz_account?.data?.is_reseller ? (
     <div className={styles.extraContent}>
+      {history.location?.pathname.includes('int/brt') ? (
+        <>
+          <div className={styles.statItem_reseller} style={transform_style}>
+            <BRTChildFlush key="extraFlush" />
+          </div>
+          <div
+            className={styles.statItem_reseller}
+            style={{ transform: `translateY(-50%)`, marginRight: '1.5em' }}
+          >
+            <BRTMaskDropDown key="extraMask" />
+          </div>
+          <div
+            className={styles.statItem_reseller}
+            style={{ transform: `translateY(-45%)`, marginRight: '1.5em' }}
+          >
+            <BRTChildSearch key="extraSearch" />
+          </div>
+        </>
+      ) : null}
       {
         (!brt_child_account?.data,
         brt_unread_messages && brt_unread_messages?.data?.length > 0 ? (
-          <div className={styles.statItem}>
+          <div className={styles.statItem_reseller}>
             <p>
               {formatMessage({
                 id: 'core.New_messages',
@@ -116,23 +135,6 @@ const PageContainerExtra = (props) => {
           </div>
         ) : null)
       }
-
-      {history.location?.pathname.includes('int/brt') ? (
-        <>
-          <div className={styles.statItem_reseller} style={transform_style}>
-            <BRTChildFlush key="extraFlush" />
-          </div>
-          <div
-            className={styles.statItem_reseller}
-            style={{ transform: `translateY(-50%)`, marginRight: '1.5em' }}
-          >
-            <BRTMaskDropDown key="extraMask" />
-          </div>
-          <div className={styles.statItem_reseller} style={{ transform: `translateY(-45%)` }}>
-            <BRTChildSearch key="extraSearch" />
-          </div>
-        </>
-      ) : null}
       <div className={styles.statItem}>
         <p>
           {kz_user.data?.first_name ? `${kz_user.data.first_name} ` : ' '}

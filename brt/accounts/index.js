@@ -30,8 +30,12 @@ const BRTPortal = (props) => {
         type: 'brt_children/refresh',
         payload: { account_id: kz_account.data?.id, method: 'GET' },
       });
+      dispatch({
+        type: 'brt_unread_messages/debouncedRefresh',
+        payload: {},
+      });
     }
-  }, [kz_account]);
+  }, [kz_account, brt_child_account]);
 
   if (!brt_child_account) return null;
 

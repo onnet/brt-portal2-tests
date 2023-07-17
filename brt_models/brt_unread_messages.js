@@ -24,7 +24,9 @@ const BRTUnreadMessagesModel = {
       const redux_state = getDvaApp()._store.getState();
       if (!redux_state?.kz_account?.data?.id) return;
       const payload = {
-        account_id: redux_state?.kz_account?.data?.id,
+        account_id: redux_state?.child_account.data?.id
+          ? redux_state?.child_account.data?.id
+          : redux_state?.kz_account.data?.id,
         user_id: redux_state?.kz_user?.data?.id,
         doc_id: 'msg_has_fresh_update',
         method: 'GET',

@@ -85,7 +85,7 @@ export const layout = ({ initialState, refresh, setInitialState }) => {
         dispatch({
           type: 'kz_login/check_auth',
         });
-      }, 10000);
+      }, 30000);
       return () => {
         console.log('wwwwww app.tsx Unticking it!');
         dispatch({
