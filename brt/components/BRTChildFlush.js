@@ -15,6 +15,10 @@ const BRTChildFlush = (props) => {
     dispatch({
       type: 'child_brief_users/flush',
     });
+    dispatch({
+      type: 'brt_unread_messages/debouncedRefresh',
+      payload: {},
+    });
   };
 
   if (!brt_child_account.data) {

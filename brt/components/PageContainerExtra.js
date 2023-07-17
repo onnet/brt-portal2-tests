@@ -2,6 +2,7 @@ import styles from '@/pages/onnet-portal/core/style.less';
 import { BellOutlined } from '@ant-design/icons';
 import { history, useIntl } from '@umijs/max';
 import { Badge } from 'antd';
+import { useEffect } from 'react';
 import { useSelector } from 'react-redux';
 import { connect } from 'umi';
 
@@ -11,7 +12,7 @@ import BRTMaskDropDown from './BRTMaskDropDown';
 import RsDemaskBtn from './RsDemaskBtn';
 
 const PageContainerExtra = (props) => {
-  const { brt_unread_messages } = props;
+  const { brt_child_account, brt_unread_messages } = props;
 
   const kz_login = useSelector((state) => state.kz_login);
   const kz_account = useSelector((state) => state.kz_account);
@@ -22,9 +23,13 @@ const PageContainerExtra = (props) => {
 
   const transform_style = { transform: `translateY(-50%)` };
 
+  useEffect(() => {
+    console.log('brt_unread_messages: ', brt_unread_messages);
+  }, [brt_unread_messages]);
+
   const extraConsumerContent = (
     <div className={styles.extraContent}>
-      {brt_unread_messages && brt_unread_messages.page_size > 0 ? (
+      {brt_unread_messages && brt_unread_messages?.data?.length > 0 ? (
         <div className={styles.statItem}>
           <p>
             {formatMessage({
@@ -34,7 +39,7 @@ const PageContainerExtra = (props) => {
           </p>
           <p>
             <Badge
-              count={brt_unread_messages.page_size}
+              count={brt_unread_messages?.data?.length}
               onClick={() => {
                 history.push('/int/brt/messages');
                 window.scrollTo({
@@ -80,6 +85,38 @@ const PageContainerExtra = (props) => {
 
   const extraResellerContent = kz_account?.data?.is_reseller ? (
     <div className={styles.extraContent}>
+      {
+        (!brt_child_account?.data,
+        brt_unread_messages && brt_unread_messages?.data?.length > 0 ? (
+          <div className={styles.statItem}>
+            <p>
+              {formatMessage({
+                id: 'core.New_messages',
+                defaultMessage: 'New messages',
+              })}
+            </p>
+            <p>
+              <Badge
+                count={brt_unread_messages?.data?.length}
+                onClick={() => {
+                  history.push('/int/brt/messages');
+                  window.scrollTo({
+                    top: 0,
+                    left: 0,
+                    behavior: 'smooth',
+                  });
+                }}
+                style={{ cursor: 'pointer' }}
+              >
+                <BellOutlined
+                  style={{ cursor: 'pointer', color: settings.primaryColor, fontSize: '100%' }}
+                />
+              </Badge>
+            </p>
+          </div>
+        ) : null)
+      }
+
       {history.location?.pathname.includes('int/brt') ? (
         <>
           <div className={styles.statItem_reseller} style={transform_style}>
@@ -115,6 +152,7 @@ const PageContainerExtra = (props) => {
   return kz_account?.data?.is_reseller ? extraResellerContent : extraConsumerContent;
 };
 
-export default connect(({ brt_unread_messages }) => ({
+export default connect(({ brt_child_account, brt_unread_messages }) => ({
   brt_unread_messages,
+  brt_child_account,
 }))(PageContainerExtra);
