@@ -453,6 +453,8 @@ export default {
   'core.AbsentInPortal': 'Absent in portal',
   'core.AbsentInMDM': 'Absent in MDM',
   'core.AbsentInTOS': 'Absent in TOS',
+  'core.no_storage_services_calc': 'exclude storage services',
+  'core.no_set_of_services_calc': 'exclude set of services',
   'reseller_portal.dbsync': 'DB sync status',
   'reseller_portal.account_details': 'Account details',
   'reseller_portal.account_name': 'Account name',

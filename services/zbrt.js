@@ -362,6 +362,13 @@ export function zbrtDailyFeeNoStorageServicesCalc(params) {
   );
 }
 
+export function zbrtDailyFeeNoSetOfServicesCalc(params) {
+  return kzRequest(
+    `${accountsUrl(params)}/zbrt_daily_fee/${params.daily_fee_doc_id}/no_set_of_services_calc`,
+    params,
+  );
+}
+
 export function zbrtDailyFeeManualServicesOnly(params) {
   return kzRequest(
     `${accountsUrl(params)}/zbrt_daily_fee/${params.daily_fee_doc_id}/manual_services_only`,
