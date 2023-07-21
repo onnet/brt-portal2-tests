@@ -1,3 +1,4 @@
+import { CheckOutlined } from '@ant-design/icons';
 import { Card, DatePicker, Switch, Table } from 'antd';
 import dayjs from 'dayjs';
 import quarterOfYear from 'dayjs/plugin/quarterOfYear';
@@ -39,7 +40,7 @@ const ServicesProvided = (props) => {
   //  const [createdFrom, setCreatedFrom] = useState(dayjs().subtract(1, 'weeks').startOf('day'));
   //  const [createdTo, setCreatedTo] = useState(dayjs().endOf('day'));
 
-  const { kz_account, brt_account } = props;
+  const { settings, kz_account, brt_account } = props;
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
   const { formatMessage } = useIntl();
@@ -213,6 +214,16 @@ const ServicesProvided = (props) => {
           />
         ) : null,
     },
+    {
+      title: formatMessage({ id: 'core.1c_approved', defaultMessage: '1C approved' }),
+      dataIndex: 'btn_1c_approved',
+      key: 'btn_1c_approved',
+      align: 'center',
+      render: (text, record) =>
+        record?.held?.toString() === 'true' ? (
+          <CheckOutlined style={{ color: settings.primaryColor }} />
+        ) : null,
+    },
   ];
 
   const expandedRowRender = (record) => {
@@ -334,7 +345,8 @@ const ServicesProvided = (props) => {
   );
 };
 
-export default connect(({ kz_login, kz_account, brt_account }) => ({
+export default connect(({ settings, kz_login, kz_account, brt_account }) => ({
+  settings,
   kz_login,
   kz_account,
   brt_account,
