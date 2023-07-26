@@ -357,6 +357,7 @@ export default {
   'menu.dbsync.customs_storage': 'СВХ',
   'menu.dbsync.nataly_dreams': 'Шпаргалка',
   'menu.dbsync.new_stakeholder_applications': 'Заявки',
+  'menu.dbsync.smtp_logs': 'SMTP логи',
   'menu.isugdp': 'ИС УЖДП',
   'menu.isugdp.isugdptest': 'Test',
   'menu.isugdp.catalogs': 'Справочники',

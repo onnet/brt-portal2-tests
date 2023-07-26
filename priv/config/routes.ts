@@ -172,6 +172,11 @@ export default [
         name: 'customs_storage',
         component: './brt-portal/reseller/dbsync/customs_storage',
       },
+      {
+        path: '/int/dbsync/smtp_logs',
+        name: 'smtp_logs',
+        component: './brt-portal/reseller/dbsync/smtp_logs',
+      },
     ],
   },
 

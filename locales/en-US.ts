@@ -378,6 +378,7 @@ export default {
   'menu.dbsync.customs_storage': 'Customs storage',
   'menu.dbsync.nataly_dreams': 'Cheat sheet',
   'menu.dbsync.new_stakeholder_applications': 'Applications',
+  'menu.dbsync.smtp_logs': 'SMTP logs',
   'menu.isugdp': 'IS UGDP',
   'menu.isugdp.isugdptest': 'Test',
   'menu.isugdp.catalogs': 'Catalogs',
