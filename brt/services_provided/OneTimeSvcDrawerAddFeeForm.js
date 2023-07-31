@@ -1,5 +1,5 @@
 import { zbrtDailyFeeManualService } from '@/pages/brt-portal/services/zbrt';
-import { Button, DatePicker, Form, InputNumber } from 'antd';
+import { Button, Checkbox, DatePicker, Form, InputNumber } from 'antd';
 import { useEffect } from 'react';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
@@ -46,6 +46,7 @@ let OneTimeSvcDrawerAddFeeForm = (props) => {
         nomenclature_key: selectedService.nomenclature_key,
         quantity: values.quantity,
         rate_jobj: selectedService,
+        maybe_discount_addon: values.maybe_discount,
       },
     })
       //    zbrtLedgersDebit({
@@ -94,8 +95,15 @@ let OneTimeSvcDrawerAddFeeForm = (props) => {
       name="horizontal_login"
       layout="inline"
       onFinish={handleSubmit}
-      initialValues={{ quantity: 1, feedate: today }}
+      initialValues={{ maybe_discount: false, quantity: 1, feedate: today }}
     >
+      <Form.Item
+        name="maybe_discount"
+        valuePropName="checked"
+        label={<span>{formatMessage({ id: 'core.Discount', defaultMessage: 'Discount' })}</span>}
+      >
+        <Checkbox />
+      </Form.Item>
       <Form.Item
         name="quantity"
         label={<span>{formatMessage({ id: 'core.Quantity', defaultMessage: 'Quantity' })}</span>}

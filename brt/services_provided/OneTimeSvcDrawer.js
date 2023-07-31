@@ -195,7 +195,7 @@ let OneTimeSvcDrawer = (props) => {
                 method: 'DELETE',
                 account_id: child_account.data?.id,
                 daily_fee_doc_id: record.metadata.dailyfee_doc_id,
-                nomenclature_key: record.metadata.rate_jobj.nomenclature_key,
+                nomenclature_key: `${record.metadata.rate_jobj.nomenclature_key}-${record.metadata.ledger_type}`,
               }).then((res) => {
                 console.log('zbrtLedgers DELETE res: ', res);
                 setLedgersState();

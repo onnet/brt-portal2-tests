@@ -799,21 +799,26 @@ const ServicesProvided = (props) => {
         key: 'name',
         align: 'left',
         width: '70%',
-        render: (text, record) =>
-          record?.ratedeck_webname ? (
+        render: (text, record) => {
+	 var maybe_discount = record.discount_amount_money ? `С учетом согласованной скидки ${numeral(record.discount_amount_money).format('0,0.00').replace(/,/g, ' ')} руб.` : null;
+         return record?.ratedeck_webname ? (
             <span>
-              {record?.name}. {record?.ratedeck_webname}
+              {record?.name}. {record?.ratedeck_webname} {maybe_discount}
             </span>
           ) : (
-            <span>{record?.name}.</span>
-          ),
+            <span>{record?.name}. {maybe_discount}</span>
+          );
+	}
       },
       {
         title: formatMessage({ id: 'core.Price', defaultMessage: 'Price' }),
         dataIndex: 'rate_money',
         key: 'rate_money',
         align: 'center',
-        render: (text) => numeral(text).format('0,0.00').replace(/,/g, ' '),
+        render: (text, record) =>
+          record.discounted_rate_money
+            ? numeral(record.discounted_rate_money).format('0,0.00').replace(/,/g, ' ')
+            : numeral(text).format('0,0.00').replace(/,/g, ' '),
       },
       {
         title: formatMessage({ id: 'core.Quantity', defaultMessage: 'Quantity' }),
@@ -826,7 +831,10 @@ const ServicesProvided = (props) => {
         dataIndex: 'cost_money',
         key: 'cost_money',
         align: 'center',
-        render: (text) => numeral(text).format('0,0.00').replace(/,/g, ' '),
+        render: (text, record) =>
+          record.discounted_cost_money
+            ? numeral(record.discounted_cost_money).format('0,0.00').replace(/,/g, ' ')
+            : numeral(text).format('0,0.00').replace(/,/g, ' '),
       },
     ];
     const cols_plus = [
