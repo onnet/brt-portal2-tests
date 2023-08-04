@@ -177,6 +177,11 @@ export default [
         name: 'smtp_logs',
         component: './brt-portal/reseller/dbsync/smtp_logs',
       },
+      {
+        path: '/int/dbsync/railway_feed',
+        name: 'railway_feed',
+        component: './brt-portal/reseller/dbsync/railway_feed',
+      },
     ],
   },
 

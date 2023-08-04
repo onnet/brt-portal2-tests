@@ -7,10 +7,10 @@ import { cardProps } from '@/pages/onnet-portal/core/utils/props';
 import { gregorianToDate } from '@/pages/onnet-portal/core/utils/subroutine';
 import { CheckCircleTwoTone, MinusCircleTwoTone } from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
-import { Card, Checkbox, Col, Collapse, Row, Space, Table } from 'antd';
+import {Card, Checkbox, Col, Collapse, DatePicker, Row, Space, Table} from 'antd';
 import * as _ from 'lodash';
 import moment from 'moment';
-import { Fragment, useEffect, useState } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import Moment from 'react-moment';
 import { connect, useIntl } from 'umi';
 import table_styles from '../../brt/components/BRTChildrenTable.less';
@@ -34,6 +34,7 @@ const CustomsStorage = (props) => {
   const [selectedRecord, setSelectedRecord] = useState(false);
 
   const [rebuilds, setRebuilds] = useState(false);
+  const [selectedDate, setSelectedDate] = useState([])
 
   useEffect(() => {
     if (kz_account.data?.is_reseller) {
@@ -53,6 +54,7 @@ const CustomsStorage = (props) => {
         setRebuilds(resp.data);
         setDataSales(resp.data);
         setDataSource(resp.data);
+        setSelectedDate(resp.data);
         setDataSourceLoading(false);
       })
       .catch(() => console.log('Oops errors!'));
@@ -64,9 +66,21 @@ const CustomsStorage = (props) => {
       const searchRes = _.filter(dataSales, (o) =>
         _.includes(_.toString(Object.values(o)).toLowerCase(), value.toLowerCase()),
       );
-      setDataSource(searchRes);
+      setSelectedDate(searchRes);
     } else {
-      setDataSource(dataSales);
+      setSelectedDate(dataSales);
+    }
+  };
+
+  const onChange = (value) => {
+
+    if (value) {
+      setSelectedDate(dataSource
+        .filter(date =>
+          moment(gregorianToDate(date.term_in_date))
+            .format("DD-MM-YYYY") === value.format("DD-MM-YYYY")))
+    } else {
+      setSelectedDate([])
     }
   };
 
@@ -100,7 +114,7 @@ const CustomsStorage = (props) => {
       render: (text, record) => {
         if (record.term_in_date) {
           const date = gregorianToDate(text);
-          const dateWithOffset = moment(date).subtract(3, 'hours');
+          const dateWithOffset = moment(date).subtract(3, 'hours').utcOffset(moment().utcOffset());
           return <Moment format="DD-MM-YYYY | HH:mm">{dateWithOffset}</Moment>;
         }
         return null;
@@ -482,6 +496,12 @@ const CustomsStorage = (props) => {
                     onChange={onSearchChange}
                   />
                 </Col>
+                <Space direction="vertical">
+                  <DatePicker onChange={onChange}
+                              picker="days"
+                              format={"DD-MM-YYYY"}
+                  />
+                </Space>
                 <Col>
                   <Collapse bordered={false}>
                     <Collapse.Panel
@@ -516,7 +536,7 @@ const CustomsStorage = (props) => {
               <Table
                 rowKey="id"
                 columns={allColumns}
-                dataSource={dataSource}
+                dataSource={selectedDate}
                 scroll={{
                   x: 'max-content',
                 }}
