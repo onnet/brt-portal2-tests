@@ -185,7 +185,7 @@ const NewStakeholdersApplications = (props) => {
     <PageContainer
       breadcrumb={false}
       title={formatMessage({
-        id: 'menu.dbsync.new_stakeholder_applications',
+        id: 'core.new_stakeholder_applications',
         defaultMessage: 'Applications',
       })}
       extra={<PageContainerExtra />}

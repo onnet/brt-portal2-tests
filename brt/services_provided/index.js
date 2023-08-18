@@ -800,15 +800,21 @@ const ServicesProvided = (props) => {
         align: 'left',
         width: '70%',
         render: (text, record) => {
-	 var maybe_discount = record.discount_amount_money ? `С учетом согласованной скидки ${numeral(record.discount_amount_money).format('0,0.00').replace(/,/g, ' ')} руб.` : null;
-         return record?.ratedeck_webname ? (
+          var maybe_discount = record.discount_amount_money
+            ? `С учетом согласованной скидки ${numeral(record.discount_amount_money)
+                .format('0,0.00')
+                .replace(/,/g, ' ')} руб.`
+            : null;
+          return record?.ratedeck_webname ? (
             <span>
               {record?.name}. {record?.ratedeck_webname} {maybe_discount}
             </span>
           ) : (
-            <span>{record?.name}. {maybe_discount}</span>
+            <span>
+              {record?.name}. {maybe_discount}
+            </span>
           );
-	}
+        },
       },
       {
         title: formatMessage({ id: 'core.Price', defaultMessage: 'Price' }),

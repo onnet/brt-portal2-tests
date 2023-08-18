@@ -126,9 +126,16 @@ export default [
   },
   {
     name: 'containers_lookup',
-    icon: 'user',
+    icon: 'search',
     path: '/int/containers_lookup',
     component: './brt-portal/brt/containers/containers_lookup',
+    authority: ['reseller'],
+  },
+  {
+    name: 'new_stakeholder_applications',
+    icon: 'container',
+    path: '/int/dbsync/new_stakeholder_applications',
+    component: './brt-portal/reseller/dbsync/new_stakeholder_applications',
     authority: ['reseller'],
   },
   {
@@ -161,11 +168,6 @@ export default [
         path: '/int/dbsync/nataly_dreams',
         name: 'nataly_dreams',
         component: './brt-portal/brt/nataly_dreams',
-      },
-      {
-        path: '/int/dbsync/new_stakeholder_applications',
-        name: 'new_stakeholder_applications',
-        component: './brt-portal/reseller/dbsync/new_stakeholder_applications',
       },
       {
         path: '/int/dbsync/customs_storage',
