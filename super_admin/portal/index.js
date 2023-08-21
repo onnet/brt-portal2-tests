@@ -9,8 +9,8 @@ import { PageContainer } from '@ant-design/pro-components';
 import { kzAccount } from '@/pages/onnet-portal/core/services/kazoo';
 import ResellerCreateUser from '@/pages/onnet-portal/reseller/portal/components/ResellerCreateUser';
 import ResellerChildrenTable from './components/ResellerChildrenTable';
-import RsChildAccountParagraph from './components/RsChildAccountParagraph';
 
+import BRTChildFlush from '../../brt/components/BRTChildFlush';
 import AccountDetails from './AccountDetails';
 import UsersList from './components/UsersList';
 
@@ -18,6 +18,8 @@ const { confirm } = Modal;
 
 const ResellerPortal = (props) => {
   const { dispatch, kz_account, child_account, child_brief_users } = props;
+
+  const transform_style = { transform: `translateY(-50%)` };
 
   useEffect(() => {
     if (kz_account.data) {
@@ -135,55 +137,59 @@ const ResellerPortal = (props) => {
 
   const data = [<AccountDetails key="AccountDetails" />, <UsersList key="UsersList" />];
 
+  //  <Button
+  //    key="buttonkey3"
+  //    type="danger"
+  //    style={{ float: 'right', margin: '1em' }}
+  //    onClick={deleteChildAccount}
+  //  >
+  //    {formatMessage({
+  //      id: 'reseller_portal.delete_account',
+  //      defaultMessage: 'Delete Account',
+  //    })}
+  //  </Button>
+
   return (
-    <PageContainer breadcrumb={false}>
+    <PageContainer
+      breadcrumb={false}
+      title={
+        child_account.data
+          ? child_account.data.name
+          : formatMessage({ id: 'menu.billing.accounts', defaultMessage: 'Accounts' })
+      }
+      extra={
+        <Fragment>
+          {child_account.data ? (
+            <Fragment>
+              <BRTChildFlush key="extraFlush" />
+
+              <Dropdown
+                key="dropdownkey1"
+                menu={{ onClick: handleMenuDropdownClick, items: menuItems }}
+              >
+                <Button
+                  key="buttonkey2"
+                  type="primary"
+                  style={{ float: 'right', margin: '1em 0em 1em 1em' }}
+                >
+                  {formatMessage({
+                    id: 'reseller_portal.mask_account',
+                    defaultMessage: 'Mask Account',
+                  })}
+                  <DownOutlined />
+                </Button>
+              </Dropdown>
+            </Fragment>
+          ) : null}
+          {child_brief_users.data && child_brief_users.data.length === 0 ? (
+            <ResellerCreateUser btnstyle={{ float: 'right', marginTop: '1em' }} />
+          ) : null}
+        </Fragment>
+      }
+      key="pagewrapper"
+    >
       {child_account.data ? (
         <Fragment>
-          <div style={{ backgroundColor: 'white', display: 'flow-root', marginBottom: '2em' }}>
-            <span style={{ float: 'left', display: 'flex' }}>
-              <RsChildAccountParagraph
-                fieldKey="name"
-                style={{
-                  fontSize: '1.5em',
-                  marginBottom: '0',
-                  paddingLeft: '1em',
-                  paddingTop: '.5em',
-                }}
-                currentText={child_account.data ? child_account.data.name : 'Loading...'}
-              />
-            </span>
-            <Button
-              key="buttonkey3"
-              type="danger"
-              style={{ float: 'right', margin: '1em' }}
-              onClick={deleteChildAccount}
-            >
-              {formatMessage({
-                id: 'reseller_portal.delete_account',
-                defaultMessage: 'Delete Account',
-              })}
-            </Button>
-            <Dropdown
-              key="dropdownkey1"
-              menu={{ onClick: handleMenuDropdownClick, items: menuItems }}
-            >
-              <Button
-                key="buttonkey2"
-                type="primary"
-                style={{ float: 'right', margin: '1em 0em 1em 1em' }}
-              >
-                {formatMessage({
-                  id: 'reseller_portal.mask_account',
-                  defaultMessage: 'Mask Account',
-                })}
-                <DownOutlined />
-              </Button>
-            </Dropdown>
-            {child_brief_users.data && child_brief_users.data.length === 0 ? (
-              <ResellerCreateUser btnstyle={{ float: 'right', marginTop: '1em' }} />
-            ) : null}
-          </div>
-
           <List
             grid={{ gutter: 24, xxl: 2, xl: 1, lg: 1, md: 1, sm: 1, xs: 1 }}
             dataSource={data}

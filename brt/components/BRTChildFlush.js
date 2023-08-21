@@ -3,7 +3,7 @@ import { Button } from 'antd';
 import { connect } from 'dva';
 
 const BRTChildFlush = (props) => {
-  const { dispatch, brt_child_account } = props;
+  const { dispatch, child_account } = props;
 
   const clearRsChild = () => {
     dispatch({
@@ -21,7 +21,7 @@ const BRTChildFlush = (props) => {
     });
   };
 
-  if (!brt_child_account.data) {
+  if (!child_account.data) {
     return null;
   }
 
@@ -32,4 +32,4 @@ const BRTChildFlush = (props) => {
   );
 };
 
-export default connect(({ brt_child_account }) => ({ brt_child_account }))(BRTChildFlush);
+export default connect(({ child_account }) => ({ child_account }))(BRTChildFlush);
