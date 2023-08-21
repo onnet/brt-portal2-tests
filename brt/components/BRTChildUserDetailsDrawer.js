@@ -1,4 +1,4 @@
-import { zbrtUserBRT, zbrtUserVariables } from '@/pages/brt-portal/services/zbrt';
+import { zbrtUser, zbrtUserBRT, zbrtUserVariables } from '@/pages/brt-portal/services/zbrt';
 import styles from '@/pages/onnet-portal/core/style.less';
 import { cardProps, reactJsonProps } from '@/pages/onnet-portal/core/utils/props';
 import { RedoOutlined } from '@ant-design/icons';
@@ -26,6 +26,7 @@ const BRTChildUserDetailsDrawer = (props) => {
     selectedUser,
     onBRTChildUserDetailsDrawerClose,
     isBRTChildUserDetailsDrawerVisible,
+    setDataSourceState,
   } = props;
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
@@ -99,6 +100,25 @@ const BRTChildUserDetailsDrawer = (props) => {
       })
       .catch(() => {
         console.log('Oops zbrtUserBRT errors!');
+        message.error('rebuild failed.');
+      });
+  };
+
+  const btn_delete_contact_clicked = (value) => {
+    console.log('Contact to be deleted: ', value);
+    zbrtUser({
+      account_id: child_account?.data?.id,
+      owner_id: value,
+      method: 'DELETE',
+    })
+      .then((resp) => {
+        console.log('btn_delete_contact_clicked_clicked resp: ', resp);
+        onBRTChildUserDetailsDrawerClose();
+        setDataSourceState();
+        message.success('deleted successfully.');
+      })
+      .catch(() => {
+        console.log('Oops zbrtUser errors!');
         message.error('rebuild failed.');
       });
   };

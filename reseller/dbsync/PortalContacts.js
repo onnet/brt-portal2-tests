@@ -1,9 +1,10 @@
-import { Table } from 'antd';
+import { message, Popconfirm, Table } from 'antd';
 import { useState } from 'react';
 import { useIntl } from 'umi';
 
 import { id_to_uuid } from '@/pages/brt-portal/brt/utils/subroutines';
-import { CheckOutlined, CloseOutlined } from '@ant-design/icons';
+import { zbrtUser } from '@/pages/brt-portal/services/zbrt';
+import { CheckOutlined, CloseOutlined, DeleteOutlined } from '@ant-design/icons';
 
 const PortalContacts = (props) => {
   const [isPaginated] = useState({ position: 'bottom' });
@@ -134,12 +135,59 @@ const PortalContacts = (props) => {
         align: 'center',
         render: (text, rec) =>
           rec.id ? (
-            <CheckOutlined style={{ color: settings.primaryColor }} />
+            <>
+              <CheckOutlined style={{ color: settings.primaryColor }} />
+              <Popconfirm
+                title={`${formatMessage({
+                  id: 'core.Delete_contact',
+                  defaultMessage: 'Delete contact',
+                })}?`}
+                okText={formatMessage({ id: 'core.Delete', defaultMessage: 'Delete' })}
+                cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+                onConfirm={() => {
+                  console.log('Delete contact clicked: ', rec.id);
+                  btn_delete_contact_clicked(rec);
+                }}
+              >
+                <DeleteOutlined
+                  style={{ color: settings.primaryColor, paddingLeft: '1em' }}
+                  onClick={() => console.log('clicked rec', rec)}
+                />
+              </Popconfirm>
+            </>
           ) : (
             <CloseOutlined style={{ color: settings.primaryColor }} />
           ),
       },
     ];
+
+    const btn_delete_contact_clicked = (value) => {
+      console.log('Contact to be deleted: ', value);
+      console.log('Contact to be deleted id: ', value.id);
+      console.log('Contact to be deleted contact.MDM_Key: ', value?.contact?.MDM_Key);
+      console.log(
+        'Contact to be deleted contact.stakeholder.MDM_Key: ',
+        value?.contact?.stakeholder?.MDM_Key,
+      );
+      console.log(
+        'Contact to be deleted contact.stakeholder.MDM_Key id: ',
+        value?.contact?.stakeholder?.MDM_Key?.replaceAll('-', ''),
+      );
+      zbrtUser({
+        account_id: value?.contact?.stakeholder?.MDM_Key?.replaceAll('-', ''),
+        owner_id: value.id,
+        method: 'DELETE',
+      })
+        .then((resp) => {
+          console.log('btn_delete_contact_clicked_clicked resp: ', resp);
+          message.success('deleted successfully.');
+        })
+        .catch(() => {
+          console.log('Oops zbrtUser errors!');
+          message.error('rebuild failed.');
+        });
+    };
+
     return (
       <Table
         columns={cols}

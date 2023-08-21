@@ -17,28 +17,30 @@ const AccountContacts = (props) => {
 
   const { settings, child_account } = props;
 
+  let isSubscribed = true;
   useEffect(() => {
-    let isSubscribed = true;
+    isSubscribed = true;
     if (child_account?.data?.id) {
-      zbrtContacts({
-        account_id: child_account.data.id,
-        method: 'GET',
-      })
-        .then((resp) => {
-          if (isSubscribed) {
-            setDataSource(resp);
-            console.log(
-              `zbrtContacts child_account.data.id: ${child_account.data.id} resp: `,
-              resp,
-            );
-          }
-        })
-        .catch(() => console.log('Oops errors!'));
+      setDataSourceState();
     }
     return () => {
       isSubscribed = false;
     };
   }, [child_account]);
+
+  function setDataSourceState() {
+    zbrtContacts({
+      account_id: child_account?.data?.id,
+      method: 'GET',
+    })
+      .then((resp) => {
+        if (isSubscribed) {
+          setDataSource(resp);
+          console.log(`zbrtContacts child_account.data.id: ${child_account.data.id} resp: `, resp);
+        }
+      })
+      .catch(() => console.log('Oops errors!'));
+  }
 
   const columns = [
     {
@@ -165,6 +167,7 @@ const AccountContacts = (props) => {
         isBRTChildUserDetailsDrawerVisible={isBRTChildUserDetailsDrawerVisible}
         onBRTChildUserDetailsDrawerClose={onBRTChildUserDetailsDrawerClose}
         selectedUser={selectedUser}
+        setDataSourceState={setDataSourceState}
       />
     </Fragment>
   );

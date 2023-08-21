@@ -76,7 +76,7 @@ const ResellerChildSearch = (props) => {
       })}
       style={{ width: 200 }}
       defaultActiveFirstOption={false}
-      showArrow={false}
+      //     showArrow={false}
       filterOption={false}
       onSearch={handleSearch}
       onChange={handleChange}
