@@ -13,7 +13,7 @@ export default defineConfig({
   hash: true,
 
   dva: {
-    hmr: true,
+    // hmr: true,
   },
   /**
    * @doc https://umijs.org/docs/guides/routes

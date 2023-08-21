@@ -13,7 +13,7 @@ const BRTMaskDropDown = (props) => {
 
   function handleMenuClick({ key: eventKey }) {
     const selectedItem = menuItems.find(({ key }) => key === eventKey);
-	  console.log("About to mask selectedItem: ", selectedItem);
+	  console.log("About !!!!!!!! to mask selectedItem: ", selectedItem);
     message.info(`Masking as ${selectedItem.user_username} @ ${selectedItem.account_name}.`);
     dispatch({
       type: 'kz_account/refresh',

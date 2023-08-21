@@ -43,21 +43,22 @@ export default [
   //    Routes: ['@/pages/brt-portal/layouts/Authorized'],
   //    authority: ['admin', 'user', 'reseller', 'faceless_sub_sub'],
   //    routes: [
+
   {
-    path: '/int/reseller_portal',
-    name: 'reseller_portal',
-    icon: 'unordered-list',
-    authority: ['show_reseller_portal'],
+    path: '/int/super_portal',
+    name: 'super_portal',
+    icon: 'UnorderedListOutlined',
+    authority: ['superduper_admin'],
     routes: [
       {
-        path: '/int/reseller_portal/accounts',
+        path: '/int/super_portal/accounts',
         name: 'accounts',
-        component: './onnet-portal/reseller/portal',
+        component: './brt-portal/super_admin/portal',
       },
       {
-        path: '/int/reseller_portal/settings',
+        path: '/int/super_portal/settings',
         name: 'settings',
-        component: './onnet-portal/reseller/settings',
+        component: './brt-portal/super_admin/settings',
       },
     ],
   },
@@ -66,7 +67,7 @@ export default [
     path: '/int/brt',
     name: 'accounts',
     icon: 'UserSwitchOutlined',
-    authority: ['reseller'],
+    authority: ['reseller','!superduper_admin'],
     //     authority: ['354c50fb268bf2da40e317dee90f7de3', 'acff8fd6047d4c81dfeb0d4719342484'],
     routes: [
       {
@@ -129,14 +130,14 @@ export default [
     icon: 'search',
     path: '/int/containers_lookup',
     component: './brt-portal/brt/containers/containers_lookup',
-    authority: ['reseller'],
+    authority: ['reseller','!superduper_admin'],
   },
   {
     name: 'new_stakeholder_applications',
     icon: 'container',
-    path: '/int/dbsync/new_stakeholder_applications',
+    path: '/int/new_stakeholder_applications',
     component: './brt-portal/reseller/dbsync/new_stakeholder_applications',
-    authority: ['reseller'],
+    authority: ['reseller','!superduper_admin'],
   },
   {
     path: '/int/dbsync',
