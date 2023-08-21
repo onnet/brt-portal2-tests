@@ -117,6 +117,7 @@ export default {
   'core.Save': 'Сохранить',
   'core.Cancel': 'Отмена',
   'core.Delete': 'Удалить',
+  'core.Delete_contact': 'Удалить контакт',
   'core.Subject': 'Заголовок',
   'core.Comment': 'Комментарий',
   'core.Sender': 'Отправитель',

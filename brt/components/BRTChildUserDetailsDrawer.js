@@ -19,6 +19,7 @@ const BRTChildUserDetailsDrawer = (props) => {
   const {
     settings,
     kz_account,
+    kz_login,
     child_account,
     brt_child_account,
     authority,
@@ -193,9 +194,40 @@ const BRTChildUserDetailsDrawer = (props) => {
             })}`}
             key="3"
           >
-            <Card hoverable className={styles.card} {...cardProps} key="zbrtjsonvars">
-              <Card.Meta description={<ReactJson src={zbrtUserVars} {...reactJsonProps} />} />
-            </Card>
+            <>
+              <Card hoverable className={styles.card} {...cardProps} key="zbrtjsonvars">
+                <Card.Meta description={<ReactJson src={zbrtUserVars} {...reactJsonProps} />} />
+              </Card>
+              {kz_login.data.is_master_account ? (
+                <Popconfirm
+                  title={`${formatMessage({
+                    id: 'core.Delete_contact',
+                    defaultMessage: 'Delete contact',
+                  })}?`}
+                  okText={formatMessage({ id: 'core.Delete', defaultMessage: 'Delete' })}
+                  cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+                  onConfirm={() => {
+                    console.log('Delete contact clicked: ', selectedUser.id);
+                    btn_delete_contact_clicked(selectedUser.id);
+                  }}
+                >
+                  <Button
+                    style={{
+                      backgroundColor: settings.primaryColor,
+                      width: '-webkit-fill-available',
+                      width: '-moz-available',
+                      width: 'fill-available',
+                      width: '100%',
+                    }}
+                    onClick={() => console.log('clicked')}
+                  >
+                    <b style={{ color: 'white' }}>
+                      Delete contact {selectedUser?.contact?.name} ({selectedUser?.contact?.email})
+                    </b>
+                  </Button>
+                </Popconfirm>
+              ) : null}
+            </>
           </Panel>
         ) : null}
       </Collapse>
@@ -203,10 +235,13 @@ const BRTChildUserDetailsDrawer = (props) => {
   );
 };
 
-export default connect(({ settings, kz_account, child_account, brt_child_account, authority }) => ({
-  settings,
-  kz_account,
-  child_account,
-  brt_child_account,
-  authority,
-}))(BRTChildUserDetailsDrawer);
+export default connect(
+  ({ settings, kz_account, kz_login, child_account, brt_child_account, authority }) => ({
+    settings,
+    kz_account,
+    kz_login,
+    child_account,
+    brt_child_account,
+    authority,
+  }),
+)(BRTChildUserDetailsDrawer);

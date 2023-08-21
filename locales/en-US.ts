@@ -124,6 +124,7 @@ export default {
   'core.Comment': 'Comment',
   'core.Sender': 'Sender',
   'core.Delete': 'Delete',
+  'core.Delete_contact': 'Delete contact',
   'core.DeleteThisLedger': 'Delete this ledger',
   'core.IpAddress': 'IP address',
   'core.Time': 'Time',
