@@ -27,7 +27,7 @@ const ResellerPortal = (props) => {
       });
     }
     if (!(kz_account.data?.is_reseller || kz_account.data?.superduper_admin))
-      history.push('/int/dashboard');
+      history.push('/int/super_portal/accounts');
   }, [kz_account]);
 
   const { formatMessage } = useIntl();
@@ -66,7 +66,7 @@ const ResellerPortal = (props) => {
 
   function handleMenuDropdownClick({ key: eventKey }) {
     const selectedItem = menuItems.find(({ key }) => key === eventKey);
-	 console.log("About XXXXXXXXXXX to mask selectedItem: ", selectedItem);
+    console.log('About XXXXXXXXXXX to mask selectedItem: ', selectedItem);
     message.info(`Masking as ${selectedItem.user_username} @ ${selectedItem.account_name}.`);
     dispatch({
       type: 'kz_account/refresh',
@@ -78,7 +78,12 @@ const ResellerPortal = (props) => {
     });
     dispatch({
       type: 'mask_history/mask',
-      payload: { account_id: selectedItem.account_id, owner_id: selectedItem.user_id },
+      payload: {
+        account_id: selectedItem.account_id,
+        owner_id: selectedItem.user_id,
+        levelup_is_reseller: kz_account.data.is_reseller,
+        levelup_superduper_admin: kz_account.data.superduper_admin,
+      },
     });
     dispatch({
       type: 'lb_account/refresh',
@@ -100,7 +105,7 @@ const ResellerPortal = (props) => {
       //history.push('/int/accounts/accounts');
       history.push('/int/brt/general_info');
     } else {
-    //  history.push('/int/dashboard');
+      //  history.push('/int/dashboard');
       history.push('/dashboard');
     }
   }
@@ -158,7 +163,10 @@ const ResellerPortal = (props) => {
                 defaultMessage: 'Delete Account',
               })}
             </Button>
-            <Dropdown key="dropdownkey1" menu={{ onClick: handleMenuDropdownClick, items: menuItems }}>
+            <Dropdown
+              key="dropdownkey1"
+              menu={{ onClick: handleMenuDropdownClick, items: menuItems }}
+            >
               <Button
                 key="buttonkey2"
                 type="primary"

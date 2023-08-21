@@ -4,7 +4,7 @@ import * as _ from 'lodash';
 import { connect, history, useIntl } from 'umi';
 
 const BRTMaskDropDown = (props) => {
-  const { dispatch, brt_child_account, child_account, child_brief_users } = props;
+  const { dispatch, brt_child_account, child_account, child_brief_users, kz_account } = props;
   const { formatMessage } = useIntl();
 
   if (!brt_child_account.data) {
@@ -13,7 +13,7 @@ const BRTMaskDropDown = (props) => {
 
   function handleMenuClick({ key: eventKey }) {
     const selectedItem = menuItems.find(({ key }) => key === eventKey);
-	  console.log("About !!!!!!!! to mask selectedItem: ", selectedItem);
+    console.log('About !!!!!!!! to mask selectedItem: ', selectedItem);
     message.info(`Masking as ${selectedItem.user_username} @ ${selectedItem.account_name}.`);
     dispatch({
       type: 'kz_account/refresh',
@@ -29,7 +29,12 @@ const BRTMaskDropDown = (props) => {
     });
     dispatch({
       type: 'mask_history/mask',
-      payload: { account_id: selectedItem.account_id, owner_id: selectedItem.user_id },
+      payload: {
+        account_id: selectedItem.account_id,
+        owner_id: selectedItem.user_id,
+        levelup_is_reseller: kz_account.data.is_reseller,
+        levelup_superduper_admin: kz_account.data.superduper_admin,
+      },
     });
     dispatch({
       type: 'child_account/flush',
@@ -104,8 +109,9 @@ const BRTMaskDropDown = (props) => {
   );
 };
 
-export default connect(({ brt_child_account, child_account, child_brief_users }) => ({
+export default connect(({ brt_child_account, child_account, child_brief_users, kz_account }) => ({
   brt_child_account,
   child_account,
   child_brief_users,
+  kz_account,
 }))(BRTMaskDropDown);

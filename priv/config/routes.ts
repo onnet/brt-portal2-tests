@@ -37,12 +37,6 @@ export default [
   },
 
   { path: '/dashboard', redirect: '/int/brt/general_info' },
-  //  {
-  //    path: '/int',
-  //    component: '@/pages/brt-portal/layouts/BasicLayout',
-  //    Routes: ['@/pages/brt-portal/layouts/Authorized'],
-  //    authority: ['admin', 'user', 'reseller', 'faceless_sub_sub'],
-  //    routes: [
 
   {
     path: '/int/super_portal',
@@ -67,7 +61,7 @@ export default [
     path: '/int/brt',
     name: 'accounts',
     icon: 'UserSwitchOutlined',
-    authority: ['reseller','!superduper_admin'],
+    authority: ['reseller', '!superduper_admin'],
     //     authority: ['354c50fb268bf2da40e317dee90f7de3', 'acff8fd6047d4c81dfeb0d4719342484'],
     routes: [
       {
@@ -130,14 +124,14 @@ export default [
     icon: 'search',
     path: '/int/containers_lookup',
     component: './brt-portal/brt/containers/containers_lookup',
-    authority: ['reseller','!superduper_admin'],
+    authority: ['reseller', '!superduper_admin'],
   },
   {
     name: 'new_stakeholder_applications',
     icon: 'container',
     path: '/int/new_stakeholder_applications',
     component: './brt-portal/reseller/dbsync/new_stakeholder_applications',
-    authority: ['reseller','!superduper_admin'],
+    authority: ['reseller', '!superduper_admin'],
   },
   {
     path: '/int/dbsync',
@@ -254,8 +248,6 @@ export default [
     component: './brt-portal/brt/messages',
     icon: 'message',
   },
-  //    ],
-  //  },
   {
     path: '*',
     layout: false,

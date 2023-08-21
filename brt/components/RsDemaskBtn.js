@@ -2,7 +2,7 @@ import { Button } from 'antd';
 import { connect, history } from 'umi';
 
 const RsDemaskBtn = (props) => {
-  const { dispatch } = props;
+  const { dispatch, mask_history } = props;
 
   return (
     <Button
@@ -12,7 +12,11 @@ const RsDemaskBtn = (props) => {
         dispatch({ type: 'mask_history/demask' });
         console.log('dispatch brt_user/flush onClick');
         dispatch({ type: 'brt_user/flush', timeout: 1000 });
-        history.push('/int/brt/general_info');
+        if (mask_history?.levelup_superduper_admin) {
+          history.push('/int/super_portal/accounts');
+        } else {
+          history.push('/int/brt/general_info');
+        }
       }}
     >
       Demask
@@ -20,4 +24,4 @@ const RsDemaskBtn = (props) => {
   );
 };
 
-export default connect()(RsDemaskBtn);
+export default connect(({ mask_history }) => ({ mask_history }))(RsDemaskBtn);

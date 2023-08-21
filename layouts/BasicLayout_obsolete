@@ -192,7 +192,7 @@ const BasicLayout: React.FC = (props) => {
           {formatMessage({
             id: 'reseller_portal.Account_status',
             defaultMessage: 'Account status',
-          })}
+          })}!!!!!!!!XXXXX
         </p>
         <p>Active</p>
       </div>
