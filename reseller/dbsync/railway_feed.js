@@ -1,4 +1,4 @@
-import { zbrtCustomsInside } from '@/pages/brt-portal/services/zbrt';
+import { zbrtCustomsInside, zbrtCustomsJdPodacha } from '@/pages/brt-portal/services/zbrt';
 import DetailsDrawer from '@/pages/onnet-portal/core/components/DetailsDrawer';
 import HeaderSearch from '@/pages/onnet-portal/core/components/HeaderSearch';
 import gh_styles from '@/pages/onnet-portal/core/components/HeaderSearch/globhead.less';
@@ -66,6 +66,16 @@ const RailwayFeed = (props) => {
         setDataSourceLoading(false);
       })
       .catch(() => console.log('Oops errors!'));
+///// JUST FOR TEST ////
+    zbrtCustomsJdPodacha({
+      account_id: kz_account.data.id,
+      method: 'GET',
+    })
+      .then((resp) => {
+        console.log('zbrtCustomsJdPodacha resp: ', resp);
+      })
+      .catch(() => console.log('Oops errors!'));
+///////////////////////	  
   }
 
   const onSearchChange = (value) => {

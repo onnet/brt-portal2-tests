@@ -453,6 +453,10 @@ export function zbrtCustomsInside(params) {
   return kzRequest(`${accountsUrl(params)}/customs/inside?paginate=false`, params);
 }
 
+export function zbrtCustomsJdPodacha(params) {
+  return kzRequest(`${accountsUrl(params)}/customs/jd_podacha?paginate=false`, params);
+}
+
 export function zbrtDailyFeesState(params) {
   return kzRequest(
     `${accountsUrl(params)}/zbrt_aux_modb/daily_fee${timeRange(params)}&paginate=false`,
