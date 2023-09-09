@@ -385,6 +385,8 @@ export default {
   'core.new_stakeholder_applications': 'Applications',
   'menu.dbsync.smtp_logs': 'SMTP logs',
   'menu.dbsync.railway_feed': 'Railway feed',
+  'menu.railway_feed': 'Railway feed',
+  'menu.svh': 'TSW',
   'menu.isugdp': 'IS UGDP',
   'menu.isugdp.isugdptest': 'Test',
   'menu.isugdp.catalogs': 'Catalogs',

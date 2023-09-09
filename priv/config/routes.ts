@@ -181,7 +181,18 @@ export default [
       },
     ],
   },
-
+  {
+    path: '/int/railway_feed',
+    name: 'railway_feed',
+    component: './brt-portal/reseller/dbsync/railway_feed',
+    authority: ['customs_account'],
+  },
+  {
+    path: '/int/svh',
+    name: 'svh',
+    component: './brt-portal/reseller/dbsync/railway_feed',
+    authority: ['customs_account'],
+  },
   {
     name: 'general_info',
     icon: 'user',

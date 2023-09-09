@@ -45,7 +45,10 @@ const RailwayFeed = (props) => {
   const [selectedDate, setSelectedDate] = useState([]);
 
   useEffect(() => {
-    if (kz_account.data?.is_reseller) {
+    if (
+      kz_account.data?.is_reseller ||
+      kz_account.data?.id === '17bae392a34d9d800fc5b809f24da672'
+    ) {
       getFreshRebuilds();
     }
   }, [kz_account, authority]);
@@ -66,7 +69,7 @@ const RailwayFeed = (props) => {
         setDataSourceLoading(false);
       })
       .catch(() => console.log('Oops errors!'));
-///// JUST FOR TEST ////
+    ///// JUST FOR TEST ////
     zbrtCustomsJdPodacha({
       account_id: kz_account.data.id,
       method: 'GET',
@@ -75,7 +78,7 @@ const RailwayFeed = (props) => {
         console.log('zbrtCustomsJdPodacha resp: ', resp);
       })
       .catch(() => console.log('Oops errors!'));
-///////////////////////	  
+    ///////////////////////
   }
 
   const onSearchChange = (value) => {
