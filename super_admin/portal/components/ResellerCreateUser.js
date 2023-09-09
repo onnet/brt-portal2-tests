@@ -231,6 +231,9 @@ const ResellerCreateUser = (props) => {
 
       formRef.current.resetFields();
       setVisible(false);
+    })
+    .catch((info) => {
+        console.log('Validate Failed:', info);
     });
   };
 
@@ -248,7 +251,7 @@ const ResellerCreateUser = (props) => {
       <UserCreateForm
         key="ResellerCreateChildFormKey2"
         formRef={formRef}
-        open={visible}
+        visible={visible}
         onCancel={handleCancel}
         onCreate={handleCreate}
       />
