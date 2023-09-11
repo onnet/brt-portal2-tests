@@ -26,12 +26,16 @@ export default [
         component: './ext/contacts',
       },
       {
-        path: '/ext/request',
+        path: "/ext/request/:requestType",
         component: './ext/request',
       },
       {
         path: '/ext/anticorr',
         component: './ext/anticorr',
+      },
+      {
+        path: '/ext/components/logistic_with_description',
+        component: './ext/components/logistic_with_description',
       },
     ],
   },
