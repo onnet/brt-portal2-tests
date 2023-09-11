@@ -188,9 +188,9 @@ export default [
     authority: ['customs_account'],
   },
   {
-    path: '/int/svh',
+    path: '/int/customs_storage',
     name: 'svh',
-    component: './brt-portal/reseller/dbsync/railway_feed',
+    component: './brt-portal/reseller/dbsync/customs_storage',
     authority: ['customs_account'],
   },
   {
