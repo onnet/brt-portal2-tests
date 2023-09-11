@@ -1,6 +1,5 @@
 import { DownOutlined, UserOutlined } from '@ant-design/icons';
 import { Button, Dropdown, message } from 'antd';
-import * as _ from 'lodash';
 import { connect, history, useIntl } from 'umi';
 
 const BRTMaskDropDown = (props) => {
@@ -64,37 +63,36 @@ const BRTMaskDropDown = (props) => {
     }
   }
 
-  const menuItems =
-    _.get(child_account, 'data') && _.get(child_brief_users, 'data', []).length > 0
-      ? [
-          {
-            key: 'no_user_defined',
-            label: (
-              <>
-                <UserOutlined /> Faceless2 (User)
-              </>
-            ),
-            id: 'no_user_defined',
-            first_name: 'Faceless',
-            last_name: '',
-            username: 'User',
-            priv_level: 'user',
-          },
-        ]
-          .concat(child_brief_users.data)
-          .map((u) => ({
-            key: u.id,
-            label: (
-              <>
-                <UserOutlined /> {u.first_name} {u.last_name} ({u.username})
-              </>
-            ),
-            account_id: child_account.data.id,
-            account_name: child_account.data.name,
-            user_username: u.username,
-            user_id: u.id,
-          }))
-      : null;
+  const noUserObj = {
+    key: 'no_user_defined',
+    label: (
+      <>
+        <UserOutlined /> Faceless2 (User)
+      </>
+    ),
+    id: 'no_user_defined',
+    first_name: 'Faceless',
+    last_name: '',
+    username: 'User',
+    priv_level: 'user',
+  };
+  const usersOBjs = child_brief_users?.data
+    ? [noUserObj].concat(child_brief_users.data)
+    : [noUserObj];
+  const menuItems = child_account?.data
+    ? usersOBjs.map((u) => ({
+        key: u.id,
+        label: (
+          <>
+            <UserOutlined /> {u.first_name} {u.last_name} ({u.username})
+          </>
+        ),
+        account_id: child_account.data.id,
+        account_name: child_account.data.name,
+        user_username: u.username,
+        user_id: u.id,
+      }))
+    : [];
 
   return (
     <Dropdown key="dropdownkey1" menu={{ onClick: handleMenuClick, items: menuItems }}>

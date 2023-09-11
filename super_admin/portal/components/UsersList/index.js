@@ -2,15 +2,15 @@ import info_details_fun from '@/pages/onnet-portal/core/components/info_details'
 import { kzUser } from '@/pages/onnet-portal/core/services/kazoo';
 import styles from '@/pages/onnet-portal/core/style.less';
 import { cardProps } from '@/pages/onnet-portal/core/utils/props';
-import ResellerChildEditUser from '../ResellerChildEditUser';
-import ResellerCreateUser from '../ResellerCreateUser';
-import RsChildUserParagraph from '../RsChildUserParagraph';
-import RsChildUserPrivLevel from '../RsChildUserPrivLevel';
 import { DeleteOutlined, EditOutlined, InfoCircleOutlined } from '@ant-design/icons';
 import { Card, Drawer, Modal, Switch, Table } from 'antd';
 import { Fragment, useEffect, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
+import ResellerChildEditUser from '../ResellerChildEditUser';
+import ResellerCreateUser from '../ResellerCreateUser';
+import RsChildUserParagraph from '../RsChildUserParagraph';
+import RsChildUserPrivLevel from '../RsChildUserPrivLevel';
 
 const { confirm } = Modal;
 

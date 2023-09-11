@@ -204,37 +204,39 @@ const ResellerCreateUser = (props) => {
     console.log(prps);
     console.log('formRef: ', formRef);
 
-    formRef.current.validateFields().then((values) => {
-      console.log('Validate OK:', values);
-      const userDataBag = {
-        username: values.email,
-        first_name: values.first_name,
-        last_name: values.last_name,
-        enaled: 'true',
-        priv_level: 'admin',
-        email: values.email,
-        password: values.password,
-      };
+    formRef.current
+      .validateFields()
+      .then((values) => {
+        console.log('Validate OK:', values);
+        const userDataBag = {
+          username: values.email,
+          first_name: values.first_name,
+          last_name: values.last_name,
+          enaled: 'true',
+          priv_level: 'admin',
+          email: values.email,
+          password: values.password,
+        };
 
-      console.log('userDataBag: ', userDataBag);
-      kzUsers({
-        method: 'PUT',
-        account_id: child_account.data.id,
-        data: userDataBag,
-      }).then((uRes) => {
-        console.log(uRes);
-        dispatch({
-          type: 'child_brief_users/refresh',
-          payload: { account_id: child_account.data.id },
+        console.log('userDataBag: ', userDataBag);
+        kzUsers({
+          method: 'PUT',
+          account_id: child_account.data.id,
+          data: userDataBag,
+        }).then((uRes) => {
+          console.log(uRes);
+          dispatch({
+            type: 'child_brief_users/refresh',
+            payload: { account_id: child_account.data.id },
+          });
         });
-      });
 
-      formRef.current.resetFields();
-      setVisible(false);
-    })
-    .catch((info) => {
+        formRef.current.resetFields();
+        setVisible(false);
+      })
+      .catch((info) => {
         console.log('Validate Failed:', info);
-    });
+      });
   };
 
   const { btnstyle } = props;
