@@ -26,7 +26,7 @@ export default [
         component: './ext/contacts',
       },
       {
-        path: "/ext/request/:requestType",
+        path: '/ext/request/:requestType',
         component: './ext/request',
       },
       {

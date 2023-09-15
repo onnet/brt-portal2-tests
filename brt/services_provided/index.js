@@ -215,7 +215,7 @@ const ServicesProvided = (props) => {
         record?.docs_attached?.account_services_report ? (
           <span>
             {formatMessage({ id: 'core.number_sign', defaultMessage: '#' })}{' '}
-            {record?.docs_attached?.account_services_report.doc_number}
+            {record?.docs_attached?.account_services_report?.doc_number}
             <DownloadDailyFeeDoc
               account_id={child_account?.data?.id}
               doc_id={record?.id}
@@ -241,7 +241,7 @@ const ServicesProvided = (props) => {
               />
             ) : null}
             {formatMessage({ id: 'core.number_sign', defaultMessage: '#' })}{' '}
-            {record?.docs_attached?.cnts_departure_registry.doc_number}
+            {record?.docs_attached?.cnts_departure_registry?.doc_number}
             <DownloadDailyFeeDoc
               account_id={child_account?.data?.id}
               doc_id={record?.id}
@@ -267,7 +267,7 @@ const ServicesProvided = (props) => {
               />
             ) : null}
             {formatMessage({ id: 'core.number_sign', defaultMessage: '#' })}{' '}
-            {record?.docs_attached?.cnts_arrival_registry.doc_number}
+            {record?.docs_attached?.cnts_arrival_registry?.doc_number}
             <DownloadDailyFeeDoc
               account_id={child_account?.data?.id}
               doc_id={record?.id}
@@ -293,7 +293,7 @@ const ServicesProvided = (props) => {
               />
             ) : null}
             {formatMessage({ id: 'core.number_sign', defaultMessage: '#' })}{' '}
-            {record?.docs_attached?.cnts_storage_registry.doc_number}
+            {record?.docs_attached?.cnts_storage_registry?.doc_number}
             <DownloadDailyFeeDoc
               account_id={child_account?.data?.id}
               doc_id={record?.id}
@@ -322,7 +322,7 @@ const ServicesProvided = (props) => {
               />
             ) : null}
             {formatMessage({ id: 'core.number_sign', defaultMessage: '#' })}{' '}
-            {record?.docs_attached?.other_services_registry.doc_number}
+            {record?.docs_attached?.other_services_registry?.doc_number}
             <DownloadDailyFeeDoc
               account_id={child_account?.data?.id}
               doc_id={record?.id}

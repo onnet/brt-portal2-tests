@@ -17,6 +17,7 @@ import { cardProps } from '@/pages/onnet-portal/core/utils/props';
 import { dateToGregorian, gregorianToDate } from '@/pages/onnet-portal/core/utils/subroutine';
 import { PageContainer } from '@ant-design/pro-components';
 import BRTChildrenTable from '../../components/BRTChildrenTable';
+import DownloadDailyFeeCSV from '../../components/DownloadDailyFeeCSV';
 import DownloadDailyFeeDoc from '../../components/DownloadDailyFeeDoc';
 import PageContainerExtra from '../../components/PageContainerExtra';
 
@@ -162,11 +163,23 @@ const ServicesProvided = (props) => {
       align: 'center',
       render: (text, record) =>
         record.docs_attached?.cnts_departure_registry && !record.hide_from_customers ? (
-          <DownloadDailyFeeDoc
-            account_id={kz_account?.data?.id}
-            doc_id={record?.id}
-            filename={record.docs_attached?.cnts_departure_registry?.doc_id}
-          />
+          <span>
+            {record?.docs_attached?.cnts_departure_registry?.csv_ledgers ? (
+              <DownloadDailyFeeCSV
+                account_id={kz_account?.data?.id}
+                doc_id={record?.id}
+                registry_type="cnts_departure_registry"
+                filename="cnts_departure_registry.csv"
+              />
+            ) : null}
+            {formatMessage({ id: 'core.number_sign', defaultMessage: '#' })}{' '}
+            {record?.docs_attached?.cnts_departure_registry?.doc_number}
+            <DownloadDailyFeeDoc
+              account_id={kz_account?.data?.id}
+              doc_id={record?.id}
+              filename={record.docs_attached?.cnts_departure_registry?.doc_id}
+            />
+          </span>
         ) : null,
     },
     {
@@ -176,11 +189,23 @@ const ServicesProvided = (props) => {
       align: 'center',
       render: (text, record) =>
         record.docs_attached?.cnts_arrival_registry && !record.hide_from_customers ? (
-          <DownloadDailyFeeDoc
-            account_id={kz_account?.data?.id}
-            doc_id={record?.id}
-            filename={record.docs_attached?.cnts_arrival_registry?.doc_id}
-          />
+          <span>
+            {record?.docs_attached?.cnts_arrival_registry?.csv_ledgers ? (
+              <DownloadDailyFeeCSV
+                account_id={kz_account?.data?.id}
+                doc_id={record?.id}
+                registry_type="cnts_arrival_registry"
+                filename="cnts_arrival_registry.csv"
+              />
+            ) : null}
+            {formatMessage({ id: 'core.number_sign', defaultMessage: '#' })}{' '}
+            {record?.docs_attached?.cnts_arrival_registry?.doc_number}
+            <DownloadDailyFeeDoc
+              account_id={kz_account?.data?.id}
+              doc_id={record?.id}
+              filename={record.docs_attached?.cnts_arrival_registry?.doc_id}
+            />
+          </span>
         ) : null,
     },
     {
@@ -190,11 +215,23 @@ const ServicesProvided = (props) => {
       align: 'center',
       render: (text, record) =>
         record.docs_attached?.cnts_storage_registry && !record.hide_from_customers ? (
+          <span>
+            {record?.docs_attached?.cnts_storage_registry?.csv_ledgers ? (
+              <DownloadDailyFeeCSV
+                account_id={kz_account?.data?.id}
+                doc_id={record?.id}
+                registry_type="cnts_storage_registry"
+                filename="cnts_storage_registry.csv"
+              />
+            ) : null}
+            {formatMessage({ id: 'core.number_sign', defaultMessage: '#' })}{' '}
+            {record?.docs_attached?.cnts_storage_registry?.doc_number}
           <DownloadDailyFeeDoc
             account_id={kz_account?.data?.id}
             doc_id={record?.id}
             filename={record.docs_attached?.cnts_storage_registry?.doc_id}
           />
+          </span>
         ) : null,
     },
     {
@@ -207,11 +244,23 @@ const ServicesProvided = (props) => {
       align: 'center',
       render: (text, record) =>
         record?.docs_attached?.other_services_registry && !record.hide_from_customers ? (
+          <span>
+            {record?.docs_attached?.other_services_registry?.csv_ledgers ? (
+              <DownloadDailyFeeCSV
+                account_id={kz_account?.data?.id}
+                doc_id={record?.id}
+                registry_type="other_services_registry"
+                filename="other_services_registry.csv"
+              />
+            ) : null}
+            {formatMessage({ id: 'core.number_sign', defaultMessage: '#' })}{' '}
+            {record?.docs_attached?.other_services_registry?.doc_number}
           <DownloadDailyFeeDoc
             account_id={kz_account?.data?.id}
             doc_id={record?.id}
             filename={record?.docs_attached?.other_services_registry?.doc_id}
           />
+          </span>
         ) : null,
     },
     {
