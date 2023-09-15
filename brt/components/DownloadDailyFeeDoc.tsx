@@ -1,4 +1,4 @@
-import { DownloadOutlined } from '@ant-design/icons';
+import { FilePdfOutlined } from '@ant-design/icons';
 import { Button } from 'antd';
 import download from 'downloadjs';
 import { useState } from 'react';
@@ -30,7 +30,7 @@ const DownloadDoc = (props) => {
     <Button
       type="link"
       shape="circle"
-      icon={<DownloadOutlined />}
+      icon={<FilePdfOutlined />}
       loading={isLoading}
       onClick={() => downloadDoc()}
     />

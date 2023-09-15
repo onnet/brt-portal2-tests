@@ -284,6 +284,14 @@ const ServicesProvided = (props) => {
       render: (text, record) =>
         record?.docs_attached?.cnts_storage_registry ? (
           <span>
+            {record?.docs_attached?.cnts_storage_registry?.csv_ledgers ? (
+              <DownloadDailyFeeCSV
+                account_id={child_account?.data?.id}
+                doc_id={record?.id}
+                registry_type="cnts_storage_registry"
+                filename="cnts_storage_registry.csv"
+              />
+            ) : null}
             {formatMessage({ id: 'core.number_sign', defaultMessage: '#' })}{' '}
             {record?.docs_attached?.cnts_storage_registry.doc_number}
             <DownloadDailyFeeDoc
@@ -305,6 +313,14 @@ const ServicesProvided = (props) => {
       render: (text, record) =>
         record?.docs_attached?.other_services_registry ? (
           <span>
+            {record?.docs_attached?.other_services_registry?.csv_ledgers ? (
+              <DownloadDailyFeeCSV
+                account_id={child_account?.data?.id}
+                doc_id={record?.id}
+                registry_type="other_services_registry"
+                filename="other_services_registry.csv"
+              />
+            ) : null}
             {formatMessage({ id: 'core.number_sign', defaultMessage: '#' })}{' '}
             {record?.docs_attached?.other_services_registry.doc_number}
             <DownloadDailyFeeDoc
