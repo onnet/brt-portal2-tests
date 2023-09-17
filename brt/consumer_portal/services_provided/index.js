@@ -226,11 +226,11 @@ const ServicesProvided = (props) => {
             ) : null}
             {formatMessage({ id: 'core.number_sign', defaultMessage: '#' })}{' '}
             {record?.docs_attached?.cnts_storage_registry?.doc_number}
-          <DownloadDailyFeeDoc
-            account_id={kz_account?.data?.id}
-            doc_id={record?.id}
-            filename={record.docs_attached?.cnts_storage_registry?.doc_id}
-          />
+            <DownloadDailyFeeDoc
+              account_id={kz_account?.data?.id}
+              doc_id={record?.id}
+              filename={record.docs_attached?.cnts_storage_registry?.doc_id}
+            />
           </span>
         ) : null,
     },
@@ -255,11 +255,11 @@ const ServicesProvided = (props) => {
             ) : null}
             {formatMessage({ id: 'core.number_sign', defaultMessage: '#' })}{' '}
             {record?.docs_attached?.other_services_registry?.doc_number}
-          <DownloadDailyFeeDoc
-            account_id={kz_account?.data?.id}
-            doc_id={record?.id}
-            filename={record?.docs_attached?.other_services_registry?.doc_id}
-          />
+            <DownloadDailyFeeDoc
+              account_id={kz_account?.data?.id}
+              doc_id={record?.id}
+              filename={record?.docs_attached?.other_services_registry?.doc_id}
+            />
           </span>
         ) : null,
     },

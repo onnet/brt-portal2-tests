@@ -119,6 +119,15 @@ const NewStakeholdersApplications = (props) => {
       responsive: ['lg'],
     },
     {
+      title: formatMessage({ id: 'brt.request_type', defaultMessage: 'Request type' }),
+      dataIndex: 'request_type',
+      key: 'request_type',
+      align: 'center',
+      render: (text, record) =>
+        formatMessage({ id: 'brt.' + record.request_type, defaultMessage: 'Unknown' }),
+      responsive: ['lg'],
+    },
+    {
       title: formatMessage({ id: 'brt.INN', defaultMessage: 'INN' }),
       dataIndex: 'inn',
       key: 'inn',
@@ -127,19 +136,27 @@ const NewStakeholdersApplications = (props) => {
       responsive: ['lg'],
     },
     {
-      title: formatMessage({ id: 'brt.KPP', defaultMessage: 'KPP' }),
-      dataIndex: 'kpp',
-      key: 'kpp',
-      align: 'center',
-      render: (text, record) => record.request_date.kpp,
-      responsive: ['lg'],
-    },
-    {
       title: formatMessage({ id: 'reseller_portal.account_name', defaultMessage: 'Company name' }),
       dataIndex: 'company_name',
       key: 'company_name',
       align: 'left',
-      render: (text, record) => <>{record.request_date.short_companyname}</>,
+      render: (text, record) => (
+        <>
+          {record.request_date.short_companyname
+            ? record.request_date?.short_companyname
+            : record.request_date.email}
+        </>
+      ),
+      responsive: ['lg'],
+    },
+    {
+      title: formatMessage({ id: 'core.Comment', defaultMessage: 'Comment' }),
+      dataIndex: 'comments',
+      width: '30%',
+      key: 'comments',
+      align: 'left',
+      ellipsis: true,
+      render: (text, record) => record.request_date.comments,
       responsive: ['lg'],
     },
     {
