@@ -868,8 +868,10 @@ const ServicesProvided = (props) => {
         align: 'center',
         render: (text, expanded_record) => (
           <ServiceDiscountField
-            amount={record.manual_discounts?.[expanded_record.nomenclature_key]?.amount}
             settings={settings}
+            amount={record.manual_discounts?.[expanded_record?.nomenclature_key]?.amount}
+            nomenclature_key={expanded_record?.nomenclature_key}
+            daily_fee_doc_id={record?.id}
           />
         ),
         //	      <>

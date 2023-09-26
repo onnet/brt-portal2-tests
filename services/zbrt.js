@@ -385,6 +385,15 @@ export function zbrtDailyFeeManualService(params) {
   );
 }
 
+export function zbrtDailyFeeManualDiscount(params) {
+  return kzRequest(
+    `${accountsUrl(params)}/zbrt_daily_fee/${params.daily_fee_doc_id}/manual_discount/${
+      params.nomenclature_key
+    }`,
+    params,
+  );
+}
+
 export function zbrtDailyFeeHideFromCustomers(params) {
   return kzRequest(
     `${accountsUrl(params)}/zbrt_daily_fee/${params.daily_fee_doc_id}/hide_from_customers`,

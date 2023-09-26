@@ -1,13 +1,14 @@
+import { zbrtDailyFeeManualDiscount } from '@/pages/brt-portal/services/zbrt';
 import { DeleteOutlined, SaveOutlined, UndoOutlined } from '@ant-design/icons';
-import { InputNumber, Typography } from 'antd';
+import { Button, InputNumber, Popconfirm } from 'antd';
 import { useState } from 'react';
-import { connect } from 'umi';
-
-const { Paragraph } = Typography;
+import { connect, useIntl } from 'umi';
 
 const ServiceDiscountField = (props) => {
-  const { settings, amount, child_account } = props;
+  const { settings, amount, child_account, daily_fee_doc_id, nomenclature_key } = props;
   const [stateAmount, setStateAmount] = useState(amount);
+
+  const { formatMessage } = useIntl();
 
   const saveValue = () => {
     console.log('saveValue: ', stateAmount);
@@ -35,7 +36,29 @@ const ServiceDiscountField = (props) => {
         bordered={false}
         onChange={(value) => setStateAmount(value)}
       />
-      <DeleteOutlined style={{ color: settings.primaryColor }} />
+
+      <Popconfirm
+        title={`${formatMessage({
+          id: 'core.DeleteThisDiscount',
+          defaultMessage: 'Delete this discount',
+        })}?`}
+        okText={formatMessage({ id: 'core.Delete', defaultMessage: 'Delete' })}
+        cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+        onConfirm={() => {
+          zbrtDailyFeeManualDiscount({
+            method: 'DELETE',
+            account_id: child_account.data?.id,
+            daily_fee_doc_id: daily_fee_doc_id,
+            nomenclature_key: nomenclature_key,
+          }).then((res) => {
+            console.log('zbrtDailyFeeManualDiscount DELETE res: ', res);
+          });
+        }}
+      >
+        <Button type="link">
+          <DeleteOutlined style={{ color: settings.primaryColor }} />
+        </Button>
+      </Popconfirm>
     </>
   );
 };
