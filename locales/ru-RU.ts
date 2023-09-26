@@ -513,4 +513,5 @@ export default {
   'core.bill_manually_added_services_only': 'учитывать только назначенные вручную',
   'core.change_to': 'Изменить на',
   'core.number_sign': '№',
+  'core.Discount': 'Скидка',
 };

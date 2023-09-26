@@ -19,6 +19,7 @@ import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
 import PageContainerExtra from '../components/PageContainerExtra';
+import ServiceDiscountField from './ServiceDiscountField';
 
 import {
   zbrtDailyFeeHideFromCustomers,
@@ -590,7 +591,9 @@ const ServicesProvided = (props) => {
 
   const expandedRowRender = (record) => {
     console.log(`expandedRowTable ${record?.id} record: `, record?.fees);
-    console.log('expandedRowTable record: ', record?.id);
+    console.log('expandedRowTable record.id: ', record?.id);
+    console.log('expandedRowTable record: ', record);
+    console.log('expandedRowTable record.manual_discounts: ', record?.manual_discounts);
     const cols_base = [
       {
         title: (
@@ -815,19 +818,19 @@ const ServicesProvided = (props) => {
         key: 'name',
         align: 'left',
         width: '70%',
-        render: (text, record) => {
-          var maybe_discount = record.discount_amount_money
-            ? `С учетом согласованной скидки ${numeral(record.discount_amount_money)
+        render: (text, expanded_record) => {
+          var maybe_discount = expanded_record.discount_amount_money
+            ? `С учетом согласованной скидки ${numeral(expanded_record.discount_amount_money)
                 .format('0,0.00')
                 .replace(/,/g, ' ')} руб.`
             : null;
-          return record?.ratedeck_webname ? (
+          return expanded_record?.ratedeck_webname ? (
             <span>
-              {record?.name}. {record?.ratedeck_webname} {maybe_discount}
+              {expanded_record?.name}. {expanded_record?.ratedeck_webname} {maybe_discount}
             </span>
           ) : (
             <span>
-              {record?.name}. {maybe_discount}
+              {expanded_record?.name}. {maybe_discount}
             </span>
           );
         },
@@ -837,9 +840,9 @@ const ServicesProvided = (props) => {
         dataIndex: 'rate_money',
         key: 'rate_money',
         align: 'center',
-        render: (text, record) =>
-          record.discounted_rate_money
-            ? numeral(record.discounted_rate_money).format('0,0.00').replace(/,/g, ' ')
+        render: (text, expanded_record) =>
+          expanded_record.discounted_rate_money
+            ? numeral(expanded_record.discounted_rate_money).format('0,0.00').replace(/,/g, ' ')
             : numeral(text).format('0,0.00').replace(/,/g, ' '),
       },
       {
@@ -853,10 +856,39 @@ const ServicesProvided = (props) => {
         dataIndex: 'cost_money',
         key: 'cost_money',
         align: 'center',
-        render: (text, record) =>
-          record.discounted_cost_money
-            ? numeral(record.discounted_cost_money).format('0,0.00').replace(/,/g, ' ')
+        render: (text, expanded_record) =>
+          expanded_record.discounted_cost_money
+            ? numeral(expanded_record.discounted_cost_money).format('0,0.00').replace(/,/g, ' ')
             : numeral(text).format('0,0.00').replace(/,/g, ' '),
+      },
+      {
+        title: formatMessage({ id: 'core.Discount', defaultMessage: 'Discount' }),
+        dataIndex: 'nomenclature_key',
+        key: 'nomenclature_key',
+        align: 'center',
+        render: (text, expanded_record) => (
+          <ServiceDiscountField
+            amount={record.manual_discounts?.[expanded_record.nomenclature_key]?.amount}
+            settings={settings}
+          />
+        ),
+        //	      <>
+        //	      <SaveOutlined
+        //	        style={{ color: settings.primaryColor, marginRight: '0.2em' }}
+        //	      />
+        //	      <UndoOutlined
+        //	        style={{ color: settings.primaryColor, marginRight: '0.2em' }}
+        //	      />
+        //	      <InputNumber
+        //	        min={1}
+        //	        max={999999999}
+        //	        defaultValue={record.manual_discounts?.[expanded_record.nomenclature_key]?.amount}
+        //	        bordered={false}
+        //	      />
+        //	      <DeleteOutlined
+        //	        style={{ color: settings.primaryColor }}
+        //	      />
+        //	      </>
       },
     ];
     const cols_plus = [

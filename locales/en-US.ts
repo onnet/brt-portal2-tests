@@ -579,4 +579,5 @@ export default {
   'core.bill_manually_added_services_only': 'bill manually added services only',
   'core.change_to': 'Change to',
   'core.number_sign': '#',
+  'core.Discount': 'Discount',
 };

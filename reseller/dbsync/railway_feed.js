@@ -1,4 +1,8 @@
-import { zbrtCustomsInside, zbrtCustomsJdPodacha, zbrtCustomsJdPodachaRaw } from '@/pages/brt-portal/services/zbrt';
+import {
+  zbrtCustomsInside,
+  zbrtCustomsJdPodacha,
+  zbrtCustomsJdPodachaRaw,
+} from '@/pages/brt-portal/services/zbrt';
 import DetailsDrawer from '@/pages/onnet-portal/core/components/DetailsDrawer';
 import HeaderSearch from '@/pages/onnet-portal/core/components/HeaderSearch';
 import gh_styles from '@/pages/onnet-portal/core/components/HeaderSearch/globhead.less';
