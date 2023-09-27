@@ -72,20 +72,6 @@ const CustomsStorage = (props) => {
     }
   };
 
-  const onChange = (value) => {
-    if (value) {
-      setSelectedDate(
-        dataSource.filter(
-          (date) =>
-            moment(gregorianToDate(date.term_in_date)).format('DD-MM-YYYY') ===
-            value.format('DD-MM-YYYY'),
-        ),
-      );
-    } else {
-      setSelectedDate([]);
-    }
-  };
-
   const columns = [
     {
       title: formatMessage({ id: 'reseller_portal.number', defaultMessage: 'Number' }),
@@ -498,9 +484,6 @@ const CustomsStorage = (props) => {
                     onChange={onSearchChange}
                   />
                 </Col>
-                <Space direction="vertical">
-                  <DatePicker onChange={onChange} picker="days" format={'DD-MM-YYYY'} />
-                </Space>
                 <Col>
                   <Collapse bordered={false}>
                     <Collapse.Panel
