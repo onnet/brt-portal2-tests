@@ -34,7 +34,7 @@ export default [
         component: './ext/anticorr',
       },
       {
-        path: '/ext/components/logistic_with_description',
+        path: '/ext/logistic_with_description',
         component: './ext/components/logistic_with_description',
       },
     ],
