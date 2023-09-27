@@ -146,7 +146,9 @@ let OneTimeSvcDrawer = (props) => {
       key: 'rate',
       align: 'center',
       render: (text, record) =>
-        numeral(record?.metadata?.rate_jobj?.rate).format('0,0.00').replace(/,/g, ' '),
+        record?.metadata?.rate_jobj?.manual_rate
+          ? numeral(record?.metadata?.rate_jobj?.manual_rate).format('0,0.00').replace(/,/g, ' ')
+          : numeral(record?.metadata?.rate_jobj?.rate).format('0,0.00').replace(/,/g, ' '),
     },
     {
       title: formatMessage({ id: 'core.Quantity', defaultMessage: 'Quantity' }),
