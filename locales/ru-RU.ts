@@ -122,6 +122,8 @@ export default {
   'core.Comment': 'Комментарий',
   'core.Sender': 'Отправитель',
   'core.DeleteThisLedger': 'Удалить это начисление',
+  'core.DeleteThisDiscount': 'Удалить эту скидку',
+  'core.SaveThisDiscount': 'Сохранить эту скидку',
   'core.IpAddress': 'IP адрес',
   'core.Time': 'Время',
   'core.Manager': 'Менеджер',

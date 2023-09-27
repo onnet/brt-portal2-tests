@@ -126,6 +126,8 @@ export default {
   'core.Delete': 'Delete',
   'core.Delete_contact': 'Delete contact',
   'core.DeleteThisLedger': 'Delete this ledger',
+  'core.DeleteThisDiscount': 'Delete this discount',
+  'core.SaveThisDiscount': 'Save this discount',
   'core.IpAddress': 'IP address',
   'core.Time': 'Time',
   'core.Manager': 'Manager',

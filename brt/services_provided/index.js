@@ -872,25 +872,9 @@ const ServicesProvided = (props) => {
             amount={record.manual_discounts?.[expanded_record?.nomenclature_key]?.amount}
             nomenclature_key={expanded_record?.nomenclature_key}
             daily_fee_doc_id={record?.id}
+            set_sales_state={SetSalesState}
           />
         ),
-        //	      <>
-        //	      <SaveOutlined
-        //	        style={{ color: settings.primaryColor, marginRight: '0.2em' }}
-        //	      />
-        //	      <UndoOutlined
-        //	        style={{ color: settings.primaryColor, marginRight: '0.2em' }}
-        //	      />
-        //	      <InputNumber
-        //	        min={1}
-        //	        max={999999999}
-        //	        defaultValue={record.manual_discounts?.[expanded_record.nomenclature_key]?.amount}
-        //	        bordered={false}
-        //	      />
-        //	      <DeleteOutlined
-        //	        style={{ color: settings.primaryColor }}
-        //	      />
-        //	      </>
       },
     ];
     const cols_plus = [

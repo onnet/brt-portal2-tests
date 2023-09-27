@@ -1,11 +1,11 @@
 import { zbrtDailyFeeManualDiscount } from '@/pages/brt-portal/services/zbrt';
 import { DeleteOutlined, SaveOutlined, UndoOutlined } from '@ant-design/icons';
 import { Button, InputNumber, Popconfirm } from 'antd';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { connect, useIntl } from 'umi';
 
 const ServiceDiscountField = (props) => {
-  const { settings, amount, child_account, daily_fee_doc_id, nomenclature_key } = props;
+  const { settings, amount, child_account, daily_fee_doc_id, nomenclature_key, set_sales_state } = props;
   const [stateAmount, setStateAmount] = useState(amount);
 
   const { formatMessage } = useIntl();
@@ -19,12 +19,42 @@ const ServiceDiscountField = (props) => {
     setStateAmount(amount);
   };
 
+  useEffect(() => {
+    setStateAmount(amount);
+  }, [amount]);
+
   return (
     <>
-      <SaveOutlined
-        style={{ color: settings.primaryColor, marginRight: '0.2em' }}
-        onClick={saveValue}
-      />
+      <Popconfirm
+        title={`${formatMessage({
+          id: 'core.SaveThisDiscount',
+          defaultMessage: 'Save this discount',
+        })}?`}
+        okText={formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
+        cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+        onConfirm={() => {
+          zbrtDailyFeeManualDiscount({
+            method: 'POST',
+            account_id: child_account.data?.id,
+            daily_fee_doc_id: daily_fee_doc_id,
+            nomenclature_key: nomenclature_key,
+            data: {
+              nomenclature_key: nomenclature_key,
+              amount: stateAmount,
+            },
+          }).then((res) => {
+            console.log('zbrtDailyFeeManualDiscount res: ', res);
+            set_sales_state();
+          });
+        }}
+      >
+        <Button type="link">
+          <SaveOutlined
+            style={{ color: settings.primaryColor, marginRight: '0.2em' }}
+            onClick={saveValue}
+          />
+        </Button>
+      </Popconfirm>
       <UndoOutlined
         style={{ color: settings.primaryColor, marginRight: '0.2em' }}
         onClick={undoValue}
@@ -52,6 +82,7 @@ const ServiceDiscountField = (props) => {
             nomenclature_key: nomenclature_key,
           }).then((res) => {
             console.log('zbrtDailyFeeManualDiscount DELETE res: ', res);
+            set_sales_state();
           });
         }}
       >
