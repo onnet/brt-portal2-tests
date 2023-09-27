@@ -1,344 +1,252 @@
-import {
-  zbrtCustomsInside,
-  zbrtCustomsJdPodacha,
-  zbrtCustomsJdPodachaRaw,
-} from '@/pages/brt-portal/services/zbrt';
-import DetailsDrawer from '@/pages/onnet-portal/core/components/DetailsDrawer';
-import HeaderSearch from '@/pages/onnet-portal/core/components/HeaderSearch';
-import gh_styles from '@/pages/onnet-portal/core/components/HeaderSearch/globhead.less';
-import styles from '@/pages/onnet-portal/core/style.less';
-import { cardProps } from '@/pages/onnet-portal/core/utils/props';
-import { gregorianToDate } from '@/pages/onnet-portal/core/utils/subroutine';
-import { PageContainer } from '@ant-design/pro-components';
-import { Card, Checkbox, Col, Collapse, DatePicker, Row, Space, Table } from 'antd';
-import * as _ from 'lodash';
-import moment from 'moment';
-import { Fragment, useEffect, useState } from 'react';
-import Moment from 'react-moment';
+import React, { useState } from 'react';
+import { Collapse, DatePicker, Divider, Space, Table } from 'antd';
 import { connect, useIntl } from 'umi';
-import table_styles from '../../brt/components/BRTChildrenTable.less';
-import PageContainerExtra from '../../brt/components/PageContainerExtra';
-
-{
-  /*_________________________________________*/
-}
-
-{
-  /*_________________________________________*/
-}
+import { zbrtCustomsJdPodachaRaw } from '@/pages/brt-portal/services/zbrt';
+import { CheckCircleTwoTone, MinusCircleTwoTone } from "@ant-design/icons";
+import moment from "moment";
+import { gregorianToDate } from "@/pages/onnet-portal/core/utils/subroutine";
+import Moment from 'react-moment';
 
 const RailwayFeed = (props) => {
-  const { kz_account, authority } = props;
+
+  const { kz_account } = props;
   const { formatMessage } = useIntl();
 
-  const paginationJObj = {
-    position: 'bottom',
-    defaultPageSize: 15,
-    showSizeChanger: true,
-    pageSizeOptions: ['10', '15', '30', '100', 'all'],
-  };
+  const [dataJd, setDataJd] = useState([])
+  const [selectedDate, setSelectedDate] = useState(null);
 
-  const [dataSource, setDataSource] = useState([]);
-  const [dataSales, setDataSales] = useState([]);
-  const [dataSourceLoading, setDataSourceLoading] = useState(true);
-  const [isDetailsDrawerVisible, setIsDetailsDrawerVisible] = useState(false);
-  const [selectedRecord, setSelectedRecord] = useState(false);
-
-  const [rebuilds, setRebuilds] = useState(false);
-
-  const [selectedDate, setSelectedDate] = useState([]);
-
-  useEffect(() => {
-    if (
-      kz_account.data?.is_reseller ||
-      kz_account.data?.id === '17bae392a34d9d800fc5b809f24da672'
-    ) {
-      getFreshRebuilds();
-    }
-  }, [kz_account, authority]);
-
-  function getFreshRebuilds() {
-    setRebuilds(false);
-    setDataSourceLoading(true);
-    zbrtCustomsInside({
-      account_id: kz_account.data.id,
-      method: 'GET',
+  zbrtCustomsJdPodachaRaw({
+    account_id: kz_account?.data?.id,
+    method: 'GET',
+  })
+    .then((resp) => {
+      console.log('zbrtCustomsJdPodacha resp: ', resp);
+      setDataJd(resp.data)
     })
-      .then((resp) => {
-        console.log('zbrtCustomsInside resp: ', resp);
-        setRebuilds(resp.data);
-        setDataSales(resp.data);
-        setDataSource(resp.data);
-        setSelectedDate(resp.data);
-        setDataSourceLoading(false);
-      })
-      .catch(() => console.log('Oops errors!'));
-    ///// JUST FOR TEST ////
-    zbrtCustomsJdPodacha({
-      account_id: kz_account.data.id,
-      method: 'GET',
-    })
-      .then((resp) => {
-        console.log('zbrtCustomsJdPodacha resp: ', resp);
-      })
-      .catch(() => console.log('Oops errors!'));
-    zbrtCustomsJdPodachaRaw({
-      account_id: kz_account.data.id,
-      method: 'GET',
-    })
-      .then((resp) => {
-        console.log('zbrtCustomsJdPodachaRaw resp: ', resp);
-      })
-      .catch(() => console.log('Oops errors!'));
-    ///////////////////////
-  }
+    .catch(() => console.log('Oops errors!'));
 
-  const onSearchChange = (value) => {
-    console.log('Value: ', value);
-    if (value.length > 1) {
-      const searchRes = _.filter(dataSales, (o) =>
-        _.includes(_.toString(Object.values(o)).toLowerCase(), value.toLowerCase()),
+  let groupDataJd
+
+  if (dataJd) {
+     groupDataJd = dataJd.reduce((result, item) => {
+      const existingGroup = result.find(group =>
+        group.real_process_start === item.real_process_start &&
+        group.train_name === item.train_name &&
+        group.train_way === item.train_way
       );
-      setSelectedDate(searchRes);
-    } else {
-      setSelectedDate([]);
-    }
-  };
 
-  {
-    /*_________________________________________*/
+      if (existingGroup) {
+        const existingWagon = existingGroup.wagons.find(wagon =>
+          wagon.train_waggon_id === item.train_waggon_id
+        );
+
+        if (existingWagon) {
+          existingWagon.containers.push({
+            id: item.id,
+            is_radioactive: item.is_radioactive,
+            mismatch_seals: item.mismatch_seals,
+            name: item.name,
+            customs_controlled: item.customs_controlled,
+            real_discharge_finish: item.real_discharge_finish,
+          });
+        } else {
+          existingGroup.wagons.push({
+            train_waggon_id: item.train_waggon_id,
+            train_waggon: item.train_waggon,
+            containers: [
+              {
+                id: item.id,
+                is_radioactive: item.is_radioactive,
+                mismatch_seals: item.mismatch_seals,
+                name: item.name,
+                customs_controlled: item.customs_controlled,
+                real_discharge_finish: item.real_discharge_finish,
+              },
+            ],
+          });
+        }
+      } else {
+        result.push({
+          real_process_start: item.real_process_start,
+          train_name: item.train_name,
+          train_way: item.train_way,
+          wagons: [
+            {
+              train_waggon_id: item.train_waggon_id,
+              train_waggon: item.train_waggon,
+              containers: [
+                {
+                  id: item.id,
+                  is_radioactive: item.is_radioactive,
+                  mismatch_seals: item.mismatch_seals,
+                  name: item.name,
+                  customs_controlled: item.customs_controlled,
+                  real_discharge_finish: item.real_discharge_finish,
+                },
+              ],
+            },
+          ],
+        });
+      }
+
+      return result;
+    }, []);
   }
+
+  console.log("groupDataJd: " + groupDataJd);
 
   const onChange = (value) => {
-    console.log(`onChangeDate ${value}`);
-
-    if (value) {
-      setSelectedDate(
-        dataSource.filter(
-          (date) =>
-            moment(gregorianToDate(date.term_in_date)).format('DD-MM-YYYY') ===
-            value.format('DD-MM-YYYY'),
-        ),
-      );
-    } else {
-      setSelectedDate([]);
-    }
+    console.log('Selected Date: ', value)
+    setSelectedDate(value);
   };
-
-  {
-    /*_________________________________________*/
-  }
 
   const columns = [
     {
-      title: formatMessage({ id: 'reseller_portal.number', defaultMessage: 'Number' }),
+      title: formatMessage({ id: 'reseller_portal.container_number', defaultMessage: 'Сontainer number' }),
       dataIndex: 'name',
       key: 'name',
       align: 'center',
       width: 150,
     },
     {
-      title: formatMessage({ id: 'reseller_portal.arrival_date', defaultMessage: 'Arrival date' }),
-      dataIndex: 'term_in_date',
-      key: 'term_in_date',
+      title: formatMessage({ id: 'reseller_portal.container_size', defaultMessage: 'Container size' }),
+      dataIndex: 'container_size',
+      key: 'container_size',
       align: 'center',
-      width: 170,
-      sorter: (a, b) => {
-        if (a.term_in_date && b.term_in_date) {
-          return a.term_in_date - b.term_in_date;
-        }
-        if (a.term_in_date) {
-          return 1;
-        }
-        if (b.term_in_date) {
-          return -1;
-        }
-        return 0;
-      },
-
+      width: 150,
+    },
+    {
+      title: formatMessage({ id: 'reseller_portal.container_properties', defaultMessage: 'Container properties' }),
+      dataIndex: 'container_properties',
+      key: 'container_properties',
+      align: 'center',
+      width: 150,
+    },
+    {
+      title: formatMessage({ id: 'reseller_portal.signs_of_a_container', defaultMessage: 'Signs of a container' }),
+      dataIndex: 'container_signs',
+      key: 'container_signs',
+      align: 'center',
+      children: [
+        {
+          title: formatMessage({ id: 'reseller_portal.zpy', defaultMessage: 'ZPY' }),
+          dataIndex: 'mismatch_seals',
+          key: 'mismatch_seals',
+          align: 'center',
+          width: 150,
+          render: (value) =>
+            value === 'f' ? (
+              <Space>
+                <CheckCircleTwoTone twoToneColor="#52c41a"/>
+              </Space>
+            ) : (
+              <MinusCircleTwoTone twoToneColor="red"/>
+            ),
+        },
+        {
+          title: formatMessage({ id: 'reseller_portal.radiation', defaultMessage: 'Radiation' }),
+          dataIndex: 'is_radioactive',
+          key: 'is_radioactive',
+          align: 'center',
+          width: 150,
+          render: (value) =>
+            value === 'f' ? (
+              <Space>
+                <CheckCircleTwoTone twoToneColor="#52c41a"/>
+              </Space>
+            ) : (
+              <MinusCircleTwoTone twoToneColor="red"/>
+            ),
+        },
+        {
+          title: formatMessage({ id: 'reseller_portal.customs_cargo', defaultMessage: 'Customs cargo' }),
+          dataIndex: 'customs_controlled',
+          key: 'customs_controlled',
+          align: 'center',
+          width: 150,
+          render: (value) =>
+            value === 't' ? 'Да' : 'Нет'
+        },
+      ]
+    },
+    {
+      title: formatMessage({ id: 'reseller_portal.unload_end_time', defaultMessage: 'Unload end time' }),
+      dataIndex: 'real_discharge_finish',
+      key: 'real_discharge_finish',
+      align: 'center',
+      width: 150,
       render: (text, record) => {
-        if (record.term_in_date) {
+        if (record.real_discharge_finish) {
           const date = gregorianToDate(text);
           const dateWithOffset = moment(date).subtract(3, 'hours').utcOffset(moment().utcOffset());
-
-          console.log(`dateWithOffset: ${dateWithOffset}`);
-          return <Moment format="DD-MM-YYYY | HH:mm">{dateWithOffset}</Moment>;
+          return <Moment format="DD-MM-YYYY | HH:mm">{ dateWithOffset }</Moment>;
         }
         return null;
       },
     },
-    {
-      title: formatMessage({ id: 'reseller_portal.arrival_type', defaultMessage: 'Arrival type' }),
-      dataIndex: 'visit_type',
-      key: 'visit_type',
-      align: 'center',
-      width: 100,
-      render: (text) => {
-        return text === 'R' ? 'Ж/Д' : text;
-      },
-    },
-    {
-      title: formatMessage({
-        id: 'reseller_portal.number_of_carriage',
-        defaultMessage: 'Number of carriage',
-      }),
-      dataIndex: 'train_waggon',
-      key: 'train_waggon',
-      align: 'center',
-      width: 100,
-      children: [
-        {
-          title: 'Container_1',
-          dataIndex: 'train_waggon',
-          key: 'train_waggon',
-          align: 'center',
-          width: 150,
-        },
-        {
-          title: 'Container_2',
-          dataIndex: 'train_waggon',
-          key: 'train_waggon',
-          align: 'center',
-          width: 150,
-        },
-      ],
-    },
-  ];
+  ]
 
-  const [visibleColumns, setVisibleColumns] = useState(columns.map((column) => column.title));
-
-  const handleChange = (checkedValues) => {
-    setVisibleColumns(checkedValues);
-  };
-
-  const allColumns = columns.filter((column) => visibleColumns.includes(column.title));
-
-  const onDetailsDrawerClose = () => {
-    setIsDetailsDrawerVisible(false);
-  };
+  if (groupDataJd) {
+    groupDataJd.sort((a, b) => {
+      const dateA = moment(gregorianToDate(a.real_process_start)).subtract(3, 'hours');
+      const dateB = moment(gregorianToDate(b.real_process_start)).subtract(3, 'hours');
+      return dateB - dateA;
+    });
+  }
 
   return (
-    <PageContainer
-      breadcrumb={false}
-      title={formatMessage({
-        id: 'menu.dbsync.railway_feed',
-        defaultMessage: 'Railway feed',
-      })}
-      extra={<PageContainerExtra />}
-      key="pagewrapperaappp"
-    >
-      <Fragment>
-        <Card hoverable className={styles.card} {...cardProps}>
-          <Card.Meta
-            title={
-              <Row justify="space-between" align="baseline">
-                <Col>
-                  <HeaderSearch
-                    className={`${gh_styles.action} ${gh_styles.search}`}
-                    style={{ marginLeft: '1em', display: 'inline-flex' }}
-                    onSearch={(value) => {
-                      console.log('input', value);
-                    }}
-                    onChange={onSearchChange}
-                  />
-                </Col>
-                {/*_________________________________________*/}
-                <Space direction="vertical">
-                  <DatePicker onChange={onChange} picker="days" format={'DD-MM-YYYY'} />
-                </Space>
-                {/*_________________________________________*/}
-                <Col>
-                  <div style={{ display: 'inline-block', marginRight: 10 }}>
-                    <div style={{ backgroundColor: 'lightskyblue', width: 70, marginRight: 10 }}>
-                      <span
-                        style={{
-                          display: 'inline-block',
-                          width: 110,
-                          textAlign: 'right',
-                          fontWeight: 'bold',
-                        }}
-                      >
-                        {' '}
-                        - ЗПУ
-                      </span>
-                    </div>
-                    <div style={{ backgroundColor: 'red', width: 70, marginRight: 10 }}>
-                      <span
-                        style={{
-                          display: 'inline-block',
-                          width: 150,
-                          textAlign: 'right',
-                          fontWeight: 'bold',
-                        }}
-                      >
-                        {' '}
-                        - Радиация
-                      </span>
-                    </div>
-                  </div>
-                </Col>
-                <Col>
-                  <Collapse bordered={false}>
-                    <Collapse.Panel
-                      style={{ margin: '-0.5em', width: '20em', position: 'relative' }}
-                      header={
-                        <div style={{ textAlign: 'center' }}>
-                          {formatMessage({
-                            id: 'reseller_portal.select_column',
-                            defaultMessage: 'Select column',
-                          })}
-                        </div>
-                      }
-                      key="1"
-                    >
-                      <Checkbox.Group
-                        style={{ width: '7%' }}
-                        value={visibleColumns}
-                        onChange={handleChange}
-                      >
-                        {columns.map((column) => (
-                          <Checkbox key={column.key} value={column.title}>
-                            {column.title}
-                          </Checkbox>
-                        ))}
-                      </Checkbox.Group>
-                    </Collapse.Panel>
-                  </Collapse>
-                </Col>
-              </Row>
-            }
-            description={
-              <Table
-                rowKey="id"
-                options
-                columns={allColumns}
-                dataSource={selectedDate}
-                scroll={{
-                  x: 'max-content',
-                }}
-                bordered
-                pagination={paginationJObj}
-                loading={dataSourceLoading}
-                size="small"
-                style={{ backgroundColor: 'white' }}
-                rowClassName={(record) =>
-                  record.roles && !record.roles?.includes('consumer_services_provided')
-                    ? table_styles.no_csprole
-                    : null
-                }
-              />
-            }
-          />
-        </Card>
-        <DetailsDrawer
-          isDetailsDrawerVisible={isDetailsDrawerVisible}
-          onDetailsDrawerClose={onDetailsDrawerClose}
-          details={selectedRecord}
-        />
-      </Fragment>
-    </PageContainer>
+    <>
+      <Space direction="vertical">
+        <DatePicker onChange={ onChange } picker="days" format={ 'DD-MM-YYYY' }/>
+      </Space>
+      <div style={ { height: '20px' } }></div>
+      {groupDataJd && groupDataJd.length > 0 ? (groupDataJd
+        .filter((el) => {
+          const elDate = moment(gregorianToDate(el.real_process_start))
+            .subtract(3, 'hours')
+            .utcOffset(moment().utcOffset())
+            .format('DD-MM-YYYY');
+          return selectedDate ? elDate === selectedDate.format('DD-MM-YYYY') : true;
+        })
+        .map((el, index) => (
+          <Collapse
+            style={{ marginTop: '20px' }}
+            key={index}
+          >
+            <Collapse.Panel
+              key={index}
+              header={
+                <>
+                  <b>№ подачи: </b> {el.train_name}, <b>Время: </b>
+                  <Moment format="DD-MM-YYYY | HH:mm">
+                    {moment(gregorianToDate(el.real_process_start))
+                      .subtract(3, 'hours')
+                      .utcOffset(moment().utcOffset())}
+                  </Moment>, <b>№ пути: </b> {el.train_way}
+                </>
+              }
+            >
+              {el.wagons.map((wagon, wagonIndex) => (
+                <Collapse key={wagonIndex}>
+                  <Collapse.Panel
+                    header={<h2>№ вагона: {wagon.train_waggon}</h2>}
+                    key={wagonIndex}
+                  >
+                    <Table
+                      columns={columns}
+                      dataSource={wagon.containers}
+                      bordered={true}
+                      pagination={false}
+                    />
+                  </Collapse.Panel>
+                </Collapse>
+              ))}
+            </Collapse.Panel>
+          </Collapse>
+        ))): 'Подождите, данные загружаются. Если загрузка не произошла, значит данные groupDataJd'}
+    </>
   );
-};
+}
 
 export default connect(({ settings, kz_account, brt_children, brt_account, authority }) => ({
   settings,
