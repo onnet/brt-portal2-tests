@@ -98,7 +98,7 @@ let OneTimeSvcDrawerAddFeeForm = (props) => {
       initialValues={{ maybe_discount: false, quantity: 1, feedate: today }}
     >
       <Form.Item
-	  style={{ display: 'none' }}
+        style={{ display: 'none' }}
         name="maybe_discount"
         valuePropName="checked"
         label={<span>{formatMessage({ id: 'core.Discount', defaultMessage: 'Discount' })}</span>}

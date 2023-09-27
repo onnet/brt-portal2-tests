@@ -1,11 +1,12 @@
 import { zbrtDailyFeeManualDiscount } from '@/pages/brt-portal/services/zbrt';
 import { DeleteOutlined, SaveOutlined, UndoOutlined } from '@ant-design/icons';
 import { Button, InputNumber, Popconfirm } from 'antd';
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { connect, useIntl } from 'umi';
 
 const ServiceDiscountField = (props) => {
-  const { settings, amount, child_account, daily_fee_doc_id, nomenclature_key, set_sales_state } = props;
+  const { settings, amount, child_account, daily_fee_doc_id, nomenclature_key, set_sales_state } =
+    props;
   const [stateAmount, setStateAmount] = useState(amount);
 
   const { formatMessage } = useIntl();
