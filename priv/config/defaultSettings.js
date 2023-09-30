@@ -9,7 +9,8 @@ const Settings = {
   contentWidth: 'Fluid',
   autoHideHeader: false,
   fixedHeader: false,
-  headerRender: false,
+//  headerRender - иначе пропадает гамбургер в телефоне
+//  headerRender: false,
   fixSiderbar: true,
   colorWeak: false,
   pwa: false,
