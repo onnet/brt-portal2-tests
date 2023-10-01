@@ -75,6 +75,10 @@ export function zbrtContracts(params) {
   return kzRequest(`${accountsUrl(params)}/zbrt_contracts`, params);
 }
 
+export function zbrtContract(params) {
+  return kzRequest(`${accountsUrl(params)}/zbrt_contracts/${params.contract_id}`, params);
+}
+
 export function zbrtContacts(params) {
   return kzRequest(`${accountsUrl(params)}/zbrt_contacts`, params);
 }

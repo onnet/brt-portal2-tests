@@ -125,6 +125,7 @@ export default {
   'core.Sender': 'Sender',
   'core.Delete': 'Delete',
   'core.Delete_contact': 'Delete contact',
+  'core.Delete_contract': 'Delete contract',
   'core.DeleteThisLedger': 'Delete this ledger',
   'core.DeleteThisDiscount': 'Delete this discount',
   'core.SaveThisDiscount': 'Save this discount',

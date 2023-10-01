@@ -118,6 +118,7 @@ export default {
   'core.Cancel': 'Отмена',
   'core.Delete': 'Удалить',
   'core.Delete_contact': 'Удалить контакт',
+  'core.Delete_contract': 'Удалить договор',
   'core.Subject': 'Заголовок',
   'core.Comment': 'Комментарий',
   'core.Sender': 'Отправитель',
