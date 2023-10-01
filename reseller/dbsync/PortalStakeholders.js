@@ -4,7 +4,7 @@ import Moment from 'react-moment';
 import { connect, useIntl } from 'umi';
 
 import { id_to_uuid } from '@/pages/brt-portal/brt/utils/subroutines';
-import { zbrtContract } from '@/pages/brt-portal/services/zbrt';
+import { zbrtContract, zbrts } from '@/pages/brt-portal/services/zbrt';
 import styles from '@/pages/onnet-portal/core/style.less';
 import { cardProps } from '@/pages/onnet-portal/core/utils/props';
 import { gregorianToDate } from '@/pages/onnet-portal/core/utils/subroutine';
@@ -87,7 +87,41 @@ const PortalStakeholders = (props) => {
       key: 'MDM_Key',
       align: 'center',
       width: '8em',
-      render: (text, record) => record.mdm_stakeholder.MDM_Key,
+      render: (text, record) => (
+        <>
+          <>{record.mdm_stakeholder.MDM_Key}</>
+          {kz_login?.data?.is_master_account ? (
+            <Popconfirm
+              title={`${formatMessage({
+                id: 'core.Delete_account',
+                defaultMessage: 'Delete account',
+              })}?`}
+              okText={formatMessage({ id: 'core.Delete', defaultMessage: 'Delete' })}
+              cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+              onConfirm={() => {
+                console.log(
+                  'Delete account clicked: ',
+                  record.mdm_stakeholder?.MDM_Key?.replaceAll('-', ''),
+                );
+                zbrts({
+                  method: 'DELETE',
+                  account_id: record.mdm_stakeholder?.MDM_Key?.replaceAll('-', ''),
+                  doc_id: record.mdm_stakeholder?.MDM_Key?.replaceAll('-', ''),
+                })
+                  .then((delRes) => {
+                    console.log(delRes);
+                  })
+                  .catch(() => console.log('Oops errors!'));
+              }}
+            >
+              <DeleteOutlined
+                style={{ color: settings.primaryColor, paddingLeft: '1em' }}
+                onClick={() => console.log('clicked record', record)}
+              />
+            </Popconfirm>
+          ) : null}
+        </>
+      ),
     },
   ];
 
