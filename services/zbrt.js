@@ -80,7 +80,16 @@ export function zbrtContract(params) {
 }
 
 export function zbrtContacts(params) {
-  return kzRequest(`${accountsUrl(params)}/zbrt_contacts`, params);
+  if (params.method === 'PUT' || params.method === 'POST' || params.method === 'DELETE') {
+    const url = `${accountsUrl(params)}/zbrt_contacts`;
+    return request(url, {
+      method: params.method,
+      headers: params.headers,
+      data: params.data,
+    });
+  } else {
+    return kzRequest(`${accountsUrl(params)}/zbrt_contacts`, params);
+  }
 }
 
 export function zbrtMessages(params) {

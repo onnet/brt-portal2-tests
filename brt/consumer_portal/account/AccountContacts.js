@@ -12,10 +12,14 @@ import styles from './style.less';
 
 const AccountContacts = (props) => {
   const [dataSource, setDataSource] = useState([]);
+  const [formValues, setFormValues] = useState(false);
   const [isCreateDrawerVisible, setIsCreateDrawerVisible] = useState(false);
+  const [uplFile, setUplFile] = useState(false);
+  const [uplFileSig, setUplFileSig] = useState(false);
+
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
 
-  const { settings, kz_account } = props;
+  const { settings, kz_account, kz_login } = props;
   const { formatMessage } = useIntl();
   const formRef = React.createRef();
 
@@ -103,6 +107,8 @@ const AccountContacts = (props) => {
   };
 
   const onFinish = (values) => {
+    setFormValues(values);
+
     const userDataBag = {
       username: values.email,
       first_name: values.first_name,
@@ -112,24 +118,39 @@ const AccountContacts = (props) => {
       email: values.email,
       password: values.password,
     };
+
+    const formData = new FormData();
+    if (uplFile) formData.append('file', uplFile);
+    if (uplFileSig) formData.append('file_sig', uplFileSig);
+    console.log('FORMDATA: ', formData);
+    console.log('uplFile: ', uplFile);
+    console.log('uplFileSig: ', uplFileSig);
+    formData.append(
+      'data',
+      JSON.stringify({
+        data: {
+          filename: uplFile.name,
+          filename_sig: uplFileSig.name,
+          ...values,
+        },
+      }),
+    );
+
     console.log('onFinish values: ', values);
-    //    kzUsers({
-    //      method: 'PUT',
-    //      account_id: kz_account.data.id,
-    //      data: userDataBag,
-    //    }).then((uRes) => {
-    //      console.log('kzUsers uRes: ', uRes);
-    //      dispatch({
-    //        type: 'kz_brief_users/refresh',
-    //        payload: { account_id: kz_account.data.id },
-    //      });
-    //      setSelectedUser(uRes.data.id);
-    //      dispatch({
-    //        type: 'kz_full_users/refresh',
-    //        payload: { account_id: kz_account.data.id, owner_id: uRes.data.id },
-    //      });
-    //      setIsDrawerVisible(true);
-    //    });
+    zbrtContacts({
+      headers: {
+        'X-Auth-Token': kz_login.auth_token,
+      },
+
+      account_id: kz_account.data.id,
+      method: 'PUT',
+      filename: uplFile.name,
+      filename_sig: uplFileSig.name,
+      data: formData,
+    }).then((uRes) => {
+      console.log('zbrtContacts uRes: ', uRes);
+    });
+
     formRef.current.resetFields();
     setIsCreateDrawerVisible(false);
   };
@@ -191,7 +212,14 @@ const AccountContacts = (props) => {
           </div>
         }
       >
-        <CreateUserDrawer formRef={formRef} onFinish={onFinish} />
+        <CreateUserDrawer
+          formRef={formRef}
+          onFinish={onFinish}
+          uplFile={uplFile}
+          setUplFile={setUplFile}
+          uplFileSig={uplFileSig}
+          setUplFileSig={setUplFileSig}
+        />
       </Drawer>
     </>
   );
