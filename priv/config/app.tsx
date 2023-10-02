@@ -60,19 +60,19 @@ export const layout = ({ initialState, refresh, setInitialState }) => {
         if (!kz_account.data) {
           dispatch({
             type: 'kz_account/refresh',
-            payload: { account_id: kz_login.data?.account_id },
+            payload: { account_id: kz_login?.data?.account_id },
           });
           dispatch({
             type: 'brt_account/refresh',
-            payload: { account_id: kz_login.data?.account_id },
+            payload: { account_id: kz_login?.data?.account_id },
           });
         }
         if (!kz_user?.data) {
           dispatch({
             type: 'kz_user/refresh',
             payload: {
-              account_id: kz_login.data?.account_id,
-              owner_id: kz_login.data?.owner_id,
+              account_id: kz_login?.data?.account_id,
+              owner_id: kz_login?.data?.owner_id,
             },
           });
         }
@@ -95,7 +95,7 @@ export const layout = ({ initialState, refresh, setInitialState }) => {
       };
     }
     return () => {
-      console.log('wwwwww app.tsx kz_login.data yet...');
+      console.log('wwwwww app.tsx kz_login?.data yet...');
       history.push('/ext/login');
     };
   }, [kz_account, kz_user, authority]);
@@ -214,7 +214,7 @@ export const layout = ({ initialState, refresh, setInitialState }) => {
         </p>
         <p>{kz_account.data?.name ? `${kz_account.data?.name}` : ' '}</p>
       </div>
-      {kz_account.data && kz_account.data.id !== kz_login.data?.account_id ? (
+      {kz_account.data && kz_account.data.id !== kz_login?.data?.account_id ? (
         <div className={styles.statItem} style={transform_style}>
           <RsDemaskBtn />
         </div>
@@ -229,7 +229,7 @@ export const layout = ({ initialState, refresh, setInitialState }) => {
       <ResellerCreateChild key="extraCreate" />,
     ]
   ) : kz_account.data ? (
-    kz_account.data.id !== kz_login.data?.account_id ? (
+    kz_account.data.id !== kz_login?.data?.account_id ? (
       <RsDemaskBtn />
     ) : null
   ) : null;

@@ -218,7 +218,7 @@ const BRTChildUserDetailsDrawer = (props) => {
               <Card hoverable className={styles.card} {...cardProps} key="zbrtjsonvars">
                 <Card.Meta description={<ReactJson src={zbrtUserVars} {...reactJsonProps} />} />
               </Card>
-              {kz_login.data.is_master_account ? (
+              {kz_login?.data?.is_master_account ? (
                 <Popconfirm
                   title={`${formatMessage({
                     id: 'core.Delete_contact',
