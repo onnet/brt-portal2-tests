@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Collapse, DatePicker, Divider, Space, Table } from 'antd';
 import { connect, useIntl } from 'umi';
 import { zbrtCustomsJdPodachaRaw } from '@/pages/brt-portal/services/zbrt';
@@ -14,16 +14,27 @@ const RailwayFeed = (props) => {
 
   const [dataJd, setDataJd] = useState([])
   const [selectedDate, setSelectedDate] = useState(null);
+  const [dataSourceLoading, setDataSourceLoading] = useState(true);
 
-  zbrtCustomsJdPodachaRaw({
-    account_id: kz_account?.data?.id,
-    method: 'GET',
-  })
-    .then((resp) => {
-      console.log('zbrtCustomsJdPodacha resp: ', resp);
-      setDataJd(resp.data)
+  useEffect(() => {
+    if (kz_account.data?.is_reseller) {
+      getFreshRebuilds();
+    }
+  }, [kz_account]);
+
+  function getFreshRebuilds() {
+    setDataSourceLoading(true);
+    zbrtCustomsJdPodachaRaw({
+      account_id: kz_account?.data?.id,
+      method: 'GET',
     })
-    .catch(() => console.log('Oops errors!'));
+      .then((resp) => {
+        console.log('zbrtCustomsJdPodacha resp: ', resp);
+        setDataJd(resp.data)
+        setDataSourceLoading(false)
+      })
+      .catch(() => console.log('Oops errors!'));
+  }
 
   let groupDataJd
 
@@ -237,13 +248,14 @@ const RailwayFeed = (props) => {
                       dataSource={wagon.containers}
                       bordered={true}
                       pagination={false}
+                      loading={dataSourceLoading}
                     />
                   </Collapse.Panel>
                 </Collapse>
               ))}
             </Collapse.Panel>
           </Collapse>
-        ))): 'Подождите, данные загружаются. Если загрузка не произошла, значит данные отсутствуют'}
+        ))): 'Подождите, данные загружаются'}
     </>
   );
 }
