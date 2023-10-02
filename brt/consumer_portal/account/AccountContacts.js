@@ -1,16 +1,23 @@
 import { zbrtContacts } from '@/pages/brt-portal/services/zbrt';
 import { cardProps } from '@/pages/onnet-portal/core/utils/props';
-import { Card, Table, Tag } from 'antd';
+import { UserAddOutlined } from '@ant-design/icons';
+import { Button, Card, Drawer, Table, Tag } from 'antd';
 import { findPhoneNumbersInText } from 'libphonenumber-js';
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
+import CreateUserDrawer from './CreateUserDrawer';
+
 import styles from './style.less';
 
 const AccountContacts = (props) => {
   const [dataSource, setDataSource] = useState([]);
+  const [isCreateDrawerVisible, setIsCreateDrawerVisible] = useState(false);
+  const isSmallDevice = useMediaQuery({ maxWidth: 991 });
 
   const { settings, kz_account } = props;
   const { formatMessage } = useIntl();
+  const formRef = React.createRef();
 
   useEffect(() => {
     let isSubscribed = true;
@@ -86,27 +93,107 @@ const AccountContacts = (props) => {
     },
   ];
 
+  const onCloseCancel = () => {
+    formRef.current.resetFields();
+    setIsCreateDrawerVisible(false);
+  };
+
+  const onCloseSubmit = () => {
+    formRef.current.submit();
+  };
+
+  const onFinish = (values) => {
+    const userDataBag = {
+      username: values.email,
+      first_name: values.first_name,
+      last_name: values.last_name,
+      enaled: 'true',
+      priv_level: 'admin',
+      email: values.email,
+      password: values.password,
+    };
+    console.log('onFinish values: ', values);
+    //    kzUsers({
+    //      method: 'PUT',
+    //      account_id: kz_account.data.id,
+    //      data: userDataBag,
+    //    }).then((uRes) => {
+    //      console.log('kzUsers uRes: ', uRes);
+    //      dispatch({
+    //        type: 'kz_brief_users/refresh',
+    //        payload: { account_id: kz_account.data.id },
+    //      });
+    //      setSelectedUser(uRes.data.id);
+    //      dispatch({
+    //        type: 'kz_full_users/refresh',
+    //        payload: { account_id: kz_account.data.id, owner_id: uRes.data.id },
+    //      });
+    //      setIsDrawerVisible(true);
+    //    });
+    formRef.current.resetFields();
+    setIsCreateDrawerVisible(false);
+  };
+
   return (
-    <Card key="accountcontactscard" hoverable className={styles.card} {...cardProps}>
-      <Card.Meta
-        key="accountcontactscardmeta"
-        title={formatMessage({
-          id: 'core.Contacts',
-          defaultMessage: 'Contacts',
-        })}
-        description={
-          <Table
-            key="accountcontactstable"
-            rowKey={(record) => `contact_${record.id}`}
-            dataSource={dataSource.data}
-            columns={columns}
-            pagination={false}
-            showHeader
-            size="small"
-          />
+    <>
+      <Card key="accountcontactscard" hoverable className={styles.card} {...cardProps}>
+        <Card.Meta
+          key="accountcontactscardmeta"
+          title={
+            <>
+              <>
+                {formatMessage({
+                  id: 'core.Contacts',
+                  defaultMessage: 'Contacts',
+                })}
+              </>
+              <UserAddOutlined
+                style={{ float: 'right', color: settings.primaryColor, marginLeft: '1em' }}
+                onClick={() => {
+                  setIsCreateDrawerVisible(true);
+                }}
+              />
+            </>
+          }
+          description={
+            <Table
+              key="accountcontactstable"
+              rowKey={(record) => `contact_${record.id}`}
+              dataSource={dataSource.data}
+              columns={columns}
+              pagination={false}
+              showHeader
+              size="small"
+            />
+          }
+        />
+      </Card>
+      <Drawer
+        title={
+          <b style={{ color: settings.primaryColor }}>
+            {formatMessage({ id: 'core.Create_user', defaultMessage: 'Create user' })}
+          </b>
         }
-      />
-    </Card>
+        width={isSmallDevice ? '100%' : '50%'}
+        placement="right"
+        onClose={onCloseCancel}
+        open={isCreateDrawerVisible}
+        bodyStyle={{ paddingBottom: 80 }}
+        footer={
+          <div
+            style={{
+              textAlign: 'right',
+            }}
+          >
+            <Button onClick={onCloseSubmit} type="primary">
+              {formatMessage({ id: 'core.Create_user', defaultMessage: 'Create user' })}
+            </Button>
+          </div>
+        }
+      >
+        <CreateUserDrawer formRef={formRef} onFinish={onFinish} />
+      </Drawer>
+    </>
   );
 };
 
