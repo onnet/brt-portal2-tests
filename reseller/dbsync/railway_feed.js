@@ -243,7 +243,7 @@ const RailwayFeed = (props) => {
               ))}
             </Collapse.Panel>
           </Collapse>
-        ))): 'Подождите, данные загружаются. Если загрузка не произошла, значит данные groupDataJd'}
+        ))): 'Подождите, данные загружаются. Если загрузка не произошла, значит данные отсутствуют'}
     </>
   );
 }
@@ -255,3 +255,4 @@ export default connect(({ settings, kz_account, brt_children, brt_account, autho
   brt_account,
   authority,
 }))(RailwayFeed);
+
