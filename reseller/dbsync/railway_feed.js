@@ -1,9 +1,9 @@
+import React, { useEffect, useState } from 'react';
 import { zbrtCustomsJdPodachaRaw } from '@/pages/brt-portal/services/zbrt';
 import { gregorianToDate } from '@/pages/onnet-portal/core/utils/subroutine';
 import { CheckCircleTwoTone, MinusCircleTwoTone } from '@ant-design/icons';
 import { Collapse, DatePicker, Space, Table } from 'antd';
 import moment from 'moment';
-import { useState } from 'react';
 import Moment from 'react-moment';
 import { connect, useIntl } from 'umi';
 
@@ -13,16 +13,27 @@ const RailwayFeed = (props) => {
 
   const [dataJd, setDataJd] = useState([]);
   const [selectedDate, setSelectedDate] = useState(null);
+  const [dataSourceLoading, setDataSourceLoading] = useState(true);
 
-  zbrtCustomsJdPodachaRaw({
-    account_id: kz_account?.data?.id,
-    method: 'GET',
-  })
-    .then((resp) => {
-      console.log('zbrtCustomsJdPodacha resp: ', resp);
-      setDataJd(resp.data);
+  useEffect(() => {
+    if (kz_account.data?.is_reseller) {
+      getFreshRebuilds();
+    }
+  }, [kz_account]);
+
+  function getFreshRebuilds() {
+    setDataSourceLoading(true);
+    zbrtCustomsJdPodachaRaw({
+      account_id: kz_account?.data?.id,
+      method: 'GET',
     })
-    .catch(() => console.log('Oops errors!'));
+      .then((resp) => {
+        console.log('zbrtCustomsJdPodacha resp: ', resp);
+        setDataJd(resp.data)
+        setDataSourceLoading(false)
+      })
+      .catch(() => console.log('Oops errors!'));
+  }
 
   let groupDataJd;
 
@@ -217,50 +228,51 @@ const RailwayFeed = (props) => {
         <DatePicker onChange={onChange} picker="days" format={'DD-MM-YYYY'} />
       </Space>
       <div style={{ height: '20px' }}></div>
-      {groupDataJd && groupDataJd.length > 0
-        ? groupDataJd
-            .filter((el) => {
-              const elDate = moment(gregorianToDate(el.real_process_start))
-                .subtract(3, 'hours')
-                .utcOffset(moment().utcOffset())
-                .format('DD-MM-YYYY');
-              return selectedDate ? elDate === selectedDate.format('DD-MM-YYYY') : true;
-            })
-            .map((el, index) => (
-              <Collapse style={{ marginTop: '20px' }} key={index}>
-                <Collapse.Panel
-                  key={index}
-                  header={
-                    <>
-                      <b>№ подачи: </b> {el.train_name}, <b>Время: </b>
-                      <Moment format="DD-MM-YYYY | HH:mm">
-                        {moment(gregorianToDate(el.real_process_start))
-                          .subtract(3, 'hours')
-                          .utcOffset(moment().utcOffset())}
-                      </Moment>
-                      , <b>№ пути: </b> {el.train_way}
-                    </>
-                  }
-                >
-                  {el.wagons.map((wagon, wagonIndex) => (
-                    <Collapse key={wagonIndex}>
-                      <Collapse.Panel
-                        header={<h2>№ вагона: {wagon.train_waggon}</h2>}
-                        key={wagonIndex}
-                      >
-                        <Table
-                          columns={columns}
-                          dataSource={wagon.containers}
-                          bordered={true}
-                          pagination={false}
-                        />
-                      </Collapse.Panel>
-                    </Collapse>
-                  ))}
-                </Collapse.Panel>
-              </Collapse>
-            ))
-        : 'Подождите, данные загружаются. Если загрузка не произошла, значит данные groupDataJd'}
+      {groupDataJd && groupDataJd.length > 0 ? (groupDataJd
+        .filter((el) => {
+          const elDate = moment(gregorianToDate(el.real_process_start))
+            .subtract(3, 'hours')
+            .utcOffset(moment().utcOffset())
+            .format('DD-MM-YYYY');
+          return selectedDate ? elDate === selectedDate.format('DD-MM-YYYY') : true;
+        })
+        .map((el, index) => (
+          <Collapse
+            style={{ marginTop: '20px' }}
+            key={ index }
+          >
+            <Collapse.Panel
+              key={ index }
+              header={
+                <>
+                  <b>№ подачи: </b> {el.train_name}, <b>Дата: </b>
+                  <Moment format="DD-MM-YYYY | HH:mm">
+                    {moment(gregorianToDate(el.real_process_start))
+                      .subtract(3, 'hours')
+                      .utcOffset(moment().utcOffset())}
+                  </Moment>, <b>№ пути: </b> { el.train_way }, <b>Количество вагонов: </b> { el.wagons.length }
+                </>
+              }
+            >
+              {el.wagons.map((wagon, wagonIndex) => (
+                <Collapse key={ wagonIndex }>
+                  <Collapse.Panel
+                    header={ <h2>№ вагона: {wagon.train_waggon}</h2> }
+                    key={ wagonIndex }
+                  >
+                    <Table
+                      columns={ columns }
+                      dataSource={ wagon.containers }
+                      bordered={ true }
+                      pagination={ false }
+                      loading={ dataSourceLoading }
+                    />
+                  </Collapse.Panel>
+                </Collapse>
+              ))}
+            </Collapse.Panel>
+          </Collapse>
+        ))): 'Подождите, данные загружаются'}
     </>
   );
 };
@@ -272,3 +284,4 @@ export default connect(({ settings, kz_account, brt_children, brt_account, autho
   brt_account,
   authority,
 }))(RailwayFeed);
+
