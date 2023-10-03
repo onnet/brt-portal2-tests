@@ -126,6 +126,8 @@ export default {
   'core.Delete': 'Delete',
   'core.Delete_contact': 'Delete contact',
   'core.DeleteThisLedger': 'Delete this ledger',
+  'core.DeleteThisDiscount': 'Delete this discount',
+  'core.SaveThisDiscount': 'Save this discount',
   'core.IpAddress': 'IP address',
   'core.Time': 'Time',
   'core.Manager': 'Manager',
@@ -587,4 +589,5 @@ export default {
   'core.bill_manually_added_services_only': 'bill manually added services only',
   'core.change_to': 'Change to',
   'core.number_sign': '#',
+  'core.Discount': 'Discount',
 };
