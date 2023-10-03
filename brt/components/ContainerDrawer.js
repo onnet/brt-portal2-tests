@@ -785,6 +785,7 @@ const ContainerDrawer = (props) => {
                 style={{ float: 'right', display: 'inline-flex' }}
               >
                 <Popconfirm
+                  placement="topLeft"
                   title={`${formatMessage({
                     id: 'core.sync_container_with_tos',
                     defaultMessage: 'sync container with tos',

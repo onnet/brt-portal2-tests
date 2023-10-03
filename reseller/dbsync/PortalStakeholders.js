@@ -1,20 +1,21 @@
-import { Card, Table } from 'antd';
+import { Card, message, Popconfirm, Table } from 'antd';
 import { Fragment, useState } from 'react';
 import Moment from 'react-moment';
 import { connect, useIntl } from 'umi';
 
 import { id_to_uuid } from '@/pages/brt-portal/brt/utils/subroutines';
+import { zbrtContract, zbrts } from '@/pages/brt-portal/services/zbrt';
 import styles from '@/pages/onnet-portal/core/style.less';
 import { cardProps } from '@/pages/onnet-portal/core/utils/props';
 import { gregorianToDate } from '@/pages/onnet-portal/core/utils/subroutine';
-import { CheckOutlined, CloseOutlined } from '@ant-design/icons';
+import { CheckOutlined, CloseOutlined, DeleteOutlined } from '@ant-design/icons';
 import PortalContacts from './PortalContacts';
 
 const PortalStakeholders = (props) => {
   const [isPaginated] = useState({ position: 'bottom' });
   const [dataSourceLoading] = useState(false);
 
-  const { settings, syncInfo } = props;
+  const { settings, syncInfo, kz_login } = props;
   const { formatMessage } = useIntl();
 
   const uniq_in_mdm_columns = [
@@ -86,7 +87,41 @@ const PortalStakeholders = (props) => {
       key: 'MDM_Key',
       align: 'center',
       width: '8em',
-      render: (text, record) => record.mdm_stakeholder.MDM_Key,
+      render: (text, record) => (
+        <>
+          <>{record.mdm_stakeholder.MDM_Key}</>
+          {kz_login?.data?.is_master_account ? (
+            <Popconfirm
+              title={`${formatMessage({
+                id: 'core.Delete_account',
+                defaultMessage: 'Delete account',
+              })}?`}
+              okText={formatMessage({ id: 'core.Delete', defaultMessage: 'Delete' })}
+              cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+              onConfirm={() => {
+                console.log(
+                  'Delete account clicked: ',
+                  record.mdm_stakeholder?.MDM_Key?.replaceAll('-', ''),
+                );
+                zbrts({
+                  method: 'DELETE',
+                  account_id: record.mdm_stakeholder?.MDM_Key?.replaceAll('-', ''),
+                  doc_id: record.mdm_stakeholder?.MDM_Key?.replaceAll('-', ''),
+                })
+                  .then((delRes) => {
+                    console.log(delRes);
+                  })
+                  .catch(() => console.log('Oops errors!'));
+              }}
+            >
+              <DeleteOutlined
+                style={{ color: settings.primaryColor, paddingLeft: '1em' }}
+                onClick={() => console.log('clicked record', record)}
+              />
+            </Popconfirm>
+          ) : null}
+        </>
+      ),
     },
   ];
 
@@ -193,7 +228,28 @@ const PortalStakeholders = (props) => {
         align: 'center',
         render: (text, rec) =>
           rec.id ? (
-            <CheckOutlined style={{ color: settings.primaryColor }} />
+            <>
+              <CheckOutlined style={{ color: settings.primaryColor }} />
+              {kz_login?.data?.is_master_account ? (
+                <Popconfirm
+                  title={`${formatMessage({
+                    id: 'core.Delete_contract',
+                    defaultMessage: 'Delete contract',
+                  })}?`}
+                  okText={formatMessage({ id: 'core.Delete', defaultMessage: 'Delete' })}
+                  cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+                  onConfirm={() => {
+                    console.log('Delete contract clicked: ', rec.id);
+                    btn_delete_contract_clicked(rec, exp_record?.mdm_stakeholder);
+                  }}
+                >
+                  <DeleteOutlined
+                    style={{ color: settings.primaryColor, paddingLeft: '1em' }}
+                    onClick={() => console.log('clicked rec', rec)}
+                  />
+                </Popconfirm>
+              ) : null}
+            </>
           ) : (
             <CloseOutlined style={{ color: settings.primaryColor }} />
           ),
@@ -210,6 +266,32 @@ const PortalStakeholders = (props) => {
         rowKey={(rec) => (rec.MDM_Key ? `exp_${rec.MDM_Key}` : `exp_${rec.id}`)}
       />
     );
+  };
+
+  const btn_delete_contract_clicked = (value, stakeholder) => {
+    console.log('Contract to be deleted: ', value);
+    console.log('Contract to be deleted stakeholder: ', stakeholder);
+    console.log('Contract to be deleted id: ', value.id);
+    console.log('Contract to be deleted stakeholder.MDM_Key: ', stakeholder?.MDM_Key);
+    console.log(
+      'Contract to be deleted stakeholder.MDM_Key id: ',
+      stakeholder?.MDM_Key?.replaceAll('-', ''),
+    );
+    zbrtContract({
+      account_id: stakeholder?.MDM_Key?.replaceAll('-', ''),
+      contract_id: value.id,
+      method: 'DELETE',
+    })
+      .then((resp) => {
+        console.log('btn_delete_contact_clicked_clicked resp: ', resp);
+        resp.status === 'success'
+          ? message.success('deleted successfully.')
+          : message.error('something went wrong.');
+      })
+      .catch(() => {
+        console.log('Oops zbrtContract errors!');
+        message.error('rebuild failed.');
+      });
   };
 
   return (
@@ -269,7 +351,7 @@ const PortalStakeholders = (props) => {
               title={() => uniq_contracts_portal_stakeholders_header}
             />
             {/*      ) : null} */}
-            <PortalContacts syncInfo={syncInfo} settings={settings} />
+            <PortalContacts syncInfo={syncInfo} settings={settings} kz_login={kz_login} />
           </Fragment>
         }
       />

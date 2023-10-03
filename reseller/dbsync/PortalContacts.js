@@ -10,7 +10,7 @@ const PortalContacts = (props) => {
   const [isPaginated] = useState({ position: 'bottom' });
   const [dataSourceLoading] = useState(false);
 
-  const { settings, syncInfo } = props;
+  const { settings, syncInfo, kz_login } = props;
   const { formatMessage } = useIntl();
 
   const uniq_contacts_portal_stakeholders_header = (
@@ -137,23 +137,25 @@ const PortalContacts = (props) => {
           rec.id ? (
             <>
               <CheckOutlined style={{ color: settings.primaryColor }} />
-              <Popconfirm
-                title={`${formatMessage({
-                  id: 'core.Delete_contact',
-                  defaultMessage: 'Delete contact',
-                })}?`}
-                okText={formatMessage({ id: 'core.Delete', defaultMessage: 'Delete' })}
-                cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
-                onConfirm={() => {
-                  console.log('Delete contact clicked: ', rec.id);
-                  btn_delete_contact_clicked(rec);
-                }}
-              >
-                <DeleteOutlined
-                  style={{ color: settings.primaryColor, paddingLeft: '1em' }}
-                  onClick={() => console.log('clicked rec', rec)}
-                />
-              </Popconfirm>
+              {kz_login?.data?.is_master_account ? (
+                <Popconfirm
+                  title={`${formatMessage({
+                    id: 'core.Delete_contact',
+                    defaultMessage: 'Delete contact',
+                  })}?`}
+                  okText={formatMessage({ id: 'core.Delete', defaultMessage: 'Delete' })}
+                  cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+                  onConfirm={() => {
+                    console.log('Delete contact clicked: ', rec.id);
+                    btn_delete_contact_clicked(rec);
+                  }}
+                >
+                  <DeleteOutlined
+                    style={{ color: settings.primaryColor, paddingLeft: '1em' }}
+                    onClick={() => console.log('clicked rec', rec)}
+                  />
+                </Popconfirm>
+              ) : null}
             </>
           ) : (
             <CloseOutlined style={{ color: settings.primaryColor }} />
@@ -180,7 +182,9 @@ const PortalContacts = (props) => {
       })
         .then((resp) => {
           console.log('btn_delete_contact_clicked_clicked resp: ', resp);
-          message.success('deleted successfully.');
+          resp.status === 'success'
+            ? message.success('deleted successfully.')
+            : message.error('something went wrong.');
         })
         .catch(() => {
           console.log('Oops zbrtUser errors!');

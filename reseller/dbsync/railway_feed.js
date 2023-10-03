@@ -1,18 +1,17 @@
 import React, { useEffect, useState } from 'react';
-import { Collapse, DatePicker, Divider, Space, Table } from 'antd';
-import { connect, useIntl } from 'umi';
 import { zbrtCustomsJdPodachaRaw } from '@/pages/brt-portal/services/zbrt';
-import { CheckCircleTwoTone, MinusCircleTwoTone } from "@ant-design/icons";
-import moment from "moment";
-import { gregorianToDate } from "@/pages/onnet-portal/core/utils/subroutine";
+import { gregorianToDate } from '@/pages/onnet-portal/core/utils/subroutine';
+import { CheckCircleTwoTone, MinusCircleTwoTone } from '@ant-design/icons';
+import { Collapse, DatePicker, Space, Table } from 'antd';
+import moment from 'moment';
 import Moment from 'react-moment';
+import { connect, useIntl } from 'umi';
 
 const RailwayFeed = (props) => {
-
   const { kz_account } = props;
   const { formatMessage } = useIntl();
 
-  const [dataJd, setDataJd] = useState([])
+  const [dataJd, setDataJd] = useState([]);
   const [selectedDate, setSelectedDate] = useState(null);
   const [dataSourceLoading, setDataSourceLoading] = useState(true);
 
@@ -36,19 +35,20 @@ const RailwayFeed = (props) => {
       .catch(() => console.log('Oops errors!'));
   }
 
-  let groupDataJd
+  let groupDataJd;
 
   if (dataJd) {
-     groupDataJd = dataJd.reduce((result, item) => {
-      const existingGroup = result.find(group =>
-        group.real_process_start === item.real_process_start &&
-        group.train_name === item.train_name &&
-        group.train_way === item.train_way
+    groupDataJd = dataJd.reduce((result, item) => {
+      const existingGroup = result.find(
+        (group) =>
+          group.real_process_start === item.real_process_start &&
+          group.train_name === item.train_name &&
+          group.train_way === item.train_way,
       );
 
       if (existingGroup) {
-        const existingWagon = existingGroup.wagons.find(wagon =>
-          wagon.train_waggon_id === item.train_waggon_id
+        const existingWagon = existingGroup.wagons.find(
+          (wagon) => wagon.train_waggon_id === item.train_waggon_id,
         );
 
         if (existingWagon) {
@@ -104,37 +104,49 @@ const RailwayFeed = (props) => {
     }, []);
   }
 
-  console.log("groupDataJd: " + groupDataJd);
+  console.log('groupDataJd: ' + groupDataJd);
 
   const onChange = (value) => {
-    console.log('Selected Date: ', value)
+    console.log('Selected Date: ', value);
     setSelectedDate(value);
   };
 
   const columns = [
     {
-      title: formatMessage({ id: 'reseller_portal.container_number', defaultMessage: 'Сontainer number' }),
+      title: formatMessage({
+        id: 'reseller_portal.container_number',
+        defaultMessage: 'Сontainer number',
+      }),
       dataIndex: 'name',
       key: 'name',
       align: 'center',
       width: 150,
     },
     {
-      title: formatMessage({ id: 'reseller_portal.container_size', defaultMessage: 'Container size' }),
+      title: formatMessage({
+        id: 'reseller_portal.container_size',
+        defaultMessage: 'Container size',
+      }),
       dataIndex: 'container_size',
       key: 'container_size',
       align: 'center',
       width: 150,
     },
     {
-      title: formatMessage({ id: 'reseller_portal.container_properties', defaultMessage: 'Container properties' }),
+      title: formatMessage({
+        id: 'reseller_portal.container_properties',
+        defaultMessage: 'Container properties',
+      }),
       dataIndex: 'container_properties',
       key: 'container_properties',
       align: 'center',
       width: 150,
     },
     {
-      title: formatMessage({ id: 'reseller_portal.signs_of_a_container', defaultMessage: 'Signs of a container' }),
+      title: formatMessage({
+        id: 'reseller_portal.signs_of_a_container',
+        defaultMessage: 'Signs of a container',
+      }),
       dataIndex: 'container_signs',
       key: 'container_signs',
       align: 'center',
@@ -148,10 +160,10 @@ const RailwayFeed = (props) => {
           render: (value) =>
             value === 'f' ? (
               <Space>
-                <CheckCircleTwoTone twoToneColor="#52c41a"/>
+                <CheckCircleTwoTone twoToneColor="#52c41a" />
               </Space>
             ) : (
-              <MinusCircleTwoTone twoToneColor="red"/>
+              <MinusCircleTwoTone twoToneColor="red" />
             ),
         },
         {
@@ -163,25 +175,30 @@ const RailwayFeed = (props) => {
           render: (value) =>
             value === 'f' ? (
               <Space>
-                <CheckCircleTwoTone twoToneColor="#52c41a"/>
+                <CheckCircleTwoTone twoToneColor="#52c41a" />
               </Space>
             ) : (
-              <MinusCircleTwoTone twoToneColor="red"/>
+              <MinusCircleTwoTone twoToneColor="red" />
             ),
         },
         {
-          title: formatMessage({ id: 'reseller_portal.customs_cargo', defaultMessage: 'Customs cargo' }),
+          title: formatMessage({
+            id: 'reseller_portal.customs_cargo',
+            defaultMessage: 'Customs cargo',
+          }),
           dataIndex: 'customs_controlled',
           key: 'customs_controlled',
           align: 'center',
           width: 150,
-          render: (value) =>
-            value === 't' ? 'Да' : 'Нет'
+          render: (value) => (value === 't' ? 'Да' : 'Нет'),
         },
-      ]
+      ],
     },
     {
-      title: formatMessage({ id: 'reseller_portal.unload_end_time', defaultMessage: 'Unload end time' }),
+      title: formatMessage({
+        id: 'reseller_portal.unload_end_time',
+        defaultMessage: 'Unload end time',
+      }),
       dataIndex: 'real_discharge_finish',
       key: 'real_discharge_finish',
       align: 'center',
@@ -190,12 +207,12 @@ const RailwayFeed = (props) => {
         if (record.real_discharge_finish) {
           const date = gregorianToDate(text);
           const dateWithOffset = moment(date).subtract(3, 'hours').utcOffset(moment().utcOffset());
-          return <Moment format="DD-MM-YYYY | HH:mm">{ dateWithOffset }</Moment>;
+          return <Moment format="DD-MM-YYYY | HH:mm">{dateWithOffset}</Moment>;
         }
         return null;
       },
     },
-  ]
+  ];
 
   if (groupDataJd) {
     groupDataJd.sort((a, b) => {
@@ -208,7 +225,7 @@ const RailwayFeed = (props) => {
   return (
     <>
       <Space direction="vertical">
-        <DatePicker onChange={ onChange } picker="days" format={ 'DD-MM-YYYY' }/>
+        <DatePicker onChange={onChange} picker="days" format={'DD-MM-YYYY'} />
       </Space>
       <div style={{ height: '20px' }}></div>
       {groupDataJd && groupDataJd.length > 0 ? (groupDataJd
@@ -258,7 +275,7 @@ const RailwayFeed = (props) => {
         ))): 'Подождите, данные загружаются'}
     </>
   );
-}
+};
 
 export default connect(({ settings, kz_account, brt_children, brt_account, authority }) => ({
   settings,

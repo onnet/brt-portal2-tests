@@ -1,16 +1,27 @@
 import { zbrtContacts } from '@/pages/brt-portal/services/zbrt';
 import { cardProps } from '@/pages/onnet-portal/core/utils/props';
-import { Card, Table, Tag } from 'antd';
+import { UserAddOutlined } from '@ant-design/icons';
+import { Button, Card, Drawer, Table, Tag } from 'antd';
 import { findPhoneNumbersInText } from 'libphonenumber-js';
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
+import CreateUserDrawer from './CreateUserDrawer';
+
 import styles from './style.less';
 
 const AccountContacts = (props) => {
   const [dataSource, setDataSource] = useState([]);
+  const [formValues, setFormValues] = useState(false);
+  const [isCreateDrawerVisible, setIsCreateDrawerVisible] = useState(false);
+  const [uplFile, setUplFile] = useState(false);
+  const [uplFileSig, setUplFileSig] = useState(false);
 
-  const { settings, kz_account } = props;
+  const isSmallDevice = useMediaQuery({ maxWidth: 991 });
+
+  const { settings, kz_account, kz_login } = props;
   const { formatMessage } = useIntl();
+  const formRef = React.createRef();
 
   useEffect(() => {
     let isSubscribed = true;
@@ -86,27 +97,131 @@ const AccountContacts = (props) => {
     },
   ];
 
+  const onCloseCancel = () => {
+    formRef.current.resetFields();
+    setIsCreateDrawerVisible(false);
+  };
+
+  const onCloseSubmit = () => {
+    formRef.current.submit();
+  };
+
+  const onFinish = (values) => {
+    setFormValues(values);
+
+    const userDataBag = {
+      username: values.email,
+      first_name: values.first_name,
+      last_name: values.last_name,
+      enaled: 'true',
+      priv_level: 'admin',
+      email: values.email,
+      password: values.password,
+    };
+
+    const formData = new FormData();
+    if (uplFile) formData.append('file', uplFile);
+    if (uplFileSig) formData.append('file_sig', uplFileSig);
+    console.log('FORMDATA: ', formData);
+    console.log('uplFile: ', uplFile);
+    console.log('uplFileSig: ', uplFileSig);
+    formData.append(
+      'data',
+      JSON.stringify({
+        data: {
+          filename: uplFile.name,
+          filename_sig: uplFileSig.name,
+          ...values,
+        },
+      }),
+    );
+
+    console.log('onFinish values: ', values);
+    zbrtContacts({
+      headers: {
+        'X-Auth-Token': kz_login.auth_token,
+      },
+
+      account_id: kz_account.data.id,
+      method: 'PUT',
+      filename: uplFile.name,
+      filename_sig: uplFileSig.name,
+      data: formData,
+    }).then((uRes) => {
+      console.log('zbrtContacts uRes: ', uRes);
+    });
+
+    formRef.current.resetFields();
+    setIsCreateDrawerVisible(false);
+  };
+
   return (
-    <Card key="accountcontactscard" hoverable className={styles.card} {...cardProps}>
-      <Card.Meta
-        key="accountcontactscardmeta"
-        title={formatMessage({
-          id: 'core.Contacts',
-          defaultMessage: 'Contacts',
-        })}
-        description={
-          <Table
-            key="accountcontactstable"
-            rowKey={(record) => `contact_${record.id}`}
-            dataSource={dataSource.data}
-            columns={columns}
-            pagination={false}
-            showHeader
-            size="small"
-          />
+    <>
+      <Card key="accountcontactscard" hoverable className={styles.card} {...cardProps}>
+        <Card.Meta
+          key="accountcontactscardmeta"
+          title={
+            <>
+              <>
+                {formatMessage({
+                  id: 'core.Contacts',
+                  defaultMessage: 'Contacts',
+                })}
+              </>
+              <UserAddOutlined
+                style={{ float: 'right', color: settings.primaryColor, marginLeft: '1em' }}
+                onClick={() => {
+                  setIsCreateDrawerVisible(true);
+                }}
+              />
+            </>
+          }
+          description={
+            <Table
+              key="accountcontactstable"
+              rowKey={(record) => `contact_${record.id}`}
+              dataSource={dataSource.data}
+              columns={columns}
+              pagination={false}
+              showHeader
+              size="small"
+            />
+          }
+        />
+      </Card>
+      <Drawer
+        title={
+          <b style={{ color: settings.primaryColor }}>
+            {formatMessage({ id: 'core.Create_user', defaultMessage: 'Create user' })}
+          </b>
         }
-      />
-    </Card>
+        width={isSmallDevice ? '100%' : '50%'}
+        placement="right"
+        onClose={onCloseCancel}
+        open={isCreateDrawerVisible}
+        bodyStyle={{ paddingBottom: 80 }}
+        footer={
+          <div
+            style={{
+              textAlign: 'right',
+            }}
+          >
+            <Button onClick={onCloseSubmit} type="primary">
+              {formatMessage({ id: 'core.Create_user', defaultMessage: 'Create user' })}
+            </Button>
+          </div>
+        }
+      >
+        <CreateUserDrawer
+          formRef={formRef}
+          onFinish={onFinish}
+          uplFile={uplFile}
+          setUplFile={setUplFile}
+          uplFileSig={uplFileSig}
+          setUplFileSig={setUplFileSig}
+        />
+      </Drawer>
+    </>
   );
 };
 

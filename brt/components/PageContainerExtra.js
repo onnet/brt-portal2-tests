@@ -75,7 +75,7 @@ const PageContainerExtra = (props) => {
           {kz_account.data?.name ? `${kz_account.data?.name}` : ' '}
         </p>
       </div>
-      {kz_account.data && kz_account.data.id !== kz_login.data?.account_id ? (
+      {kz_account.data && kz_account.data.id !== kz_login?.data?.account_id ? (
         <div className={styles.statItem} style={transform_style}>
           <RsDemaskBtn />
         </div>
@@ -144,14 +144,14 @@ const PageContainerExtra = (props) => {
           {kz_account.data?.name ? `${kz_account.data?.name}` : ' '}
         </p>
       </div>
-      {kz_account.data && kz_account.data.id !== kz_login.data?.account_id ? (
+      {kz_account.data && kz_account.data.id !== kz_login?.data?.account_id ? (
         <div className={styles.statItem} style={transform_style}>
           <RsDemaskBtn />
         </div>
       ) : null}
     </div>
   ) : kz_account.data ? (
-    kz_account.data.id !== kz_login.data?.account_id ? (
+    kz_account.data.id !== kz_login?.data?.account_id ? (
       <RsDemaskBtn />
     ) : null
   ) : null;
