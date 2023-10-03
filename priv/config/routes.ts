@@ -131,10 +131,10 @@ export default [
     authority: ['reseller', '!superduper_admin'],
   },
   {
-    name: 'new_stakeholder_applications',
+    name: 'new_applications',
     icon: 'container',
-    path: '/int/new_stakeholder_applications',
-    component: './brt-portal/reseller/dbsync/new_stakeholder_applications',
+    path: '/int/new_applications',
+    component: './brt-portal/reseller/dbsync/new_applications',
     authority: ['reseller', '!superduper_admin'],
   },
   {

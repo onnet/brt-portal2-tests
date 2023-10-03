@@ -164,16 +164,26 @@ const NewStakeholdersApplications = (props) => {
       width: '3%',
       key: 'maybe_download',
       align: 'center',
-      render: (text, record) => (
-        <DownloadNewExtApp
-          style={{ color: settings.primaryColor }}
-          account_id={kz_account?.data?.id}
-          doc_id={record.id}
-          filename={record?.request_date?.power_of_attorney_file?.filename}
-          attachment_id="power_of_attorney_file"
-          content_type={record?.request_date?.power_of_attorney_file?.content_type}
-        />
-      ),
+      render: (text, record) =>
+        record?.request_date?.power_of_attorney_file?.filename ? (
+          <DownloadNewExtApp
+            style={{ color: settings.primaryColor }}
+            account_id={kz_account?.data?.id}
+            doc_id={record.id}
+            filename={record?.request_date?.power_of_attorney_file?.filename}
+            attachment_id="power_of_attorney_file"
+            content_type={record?.request_date?.power_of_attorney_file?.content_type}
+          />
+        ) : (
+          <DownloadNewExtApp
+            style={{ color: settings.primaryColor }}
+            account_id={kz_account?.data?.id}
+            doc_id={record.id}
+            filename={record?.request_date?.file?.filename}
+            attachment_id="file"
+            content_type={record?.request_date?.file?.content_type}
+          />
+        ),
     },
     {
       dataIndex: 'id',
@@ -202,7 +212,7 @@ const NewStakeholdersApplications = (props) => {
     <PageContainer
       breadcrumb={false}
       title={formatMessage({
-        id: 'core.new_stakeholder_applications',
+        id: 'core.new_applications',
         defaultMessage: 'Applications',
       })}
       extra={<PageContainerExtra />}

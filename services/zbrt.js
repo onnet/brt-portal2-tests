@@ -513,17 +513,15 @@ export function zbrtDailyFeesStateCsv(params) {
 
 export function zbrtNewStakeholderApplications(params) {
   return kzRequest(
-    `${accountsUrl(params)}/zbrt_aux_modb/new_stakeholder_applications${timeRange(
-      params,
-    )}&paginate=false`,
+    `${accountsUrl(params)}/zbrt_aux_modb/new_applications${timeRange(params)}&paginate=false`,
     params,
   );
 }
 
 export function zbrtNewStakeholderAttachment(params) {
-  const url = `${accountsUrl(params)}/zbrt_aux_modb/new_stakeholder_application/${
-    params.doc_id
-  }/power_of_attorney_file`;
+  const url = `${accountsUrl(params)}/zbrt_aux_modb/new_application/${params.doc_id}/${
+    params.attachment_id
+  }`;
   console.log('ANY_HEADERS(params): ', ANY_HEADERS(params));
   return request(url, {
     method: 'GET',
