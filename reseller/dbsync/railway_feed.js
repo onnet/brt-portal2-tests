@@ -210,7 +210,7 @@ const RailwayFeed = (props) => {
       <Space direction="vertical">
         <DatePicker onChange={ onChange } picker="days" format={ 'DD-MM-YYYY' }/>
       </Space>
-      <div style={ { height: '20px' } }></div>
+      <div style={{ height: '20px' }}></div>
       {groupDataJd && groupDataJd.length > 0 ? (groupDataJd
         .filter((el) => {
           const elDate = moment(gregorianToDate(el.real_process_start))
@@ -222,33 +222,33 @@ const RailwayFeed = (props) => {
         .map((el, index) => (
           <Collapse
             style={{ marginTop: '20px' }}
-            key={index}
+            key={ index }
           >
             <Collapse.Panel
-              key={index}
+              key={ index }
               header={
                 <>
-                  <b>№ подачи: </b> {el.train_name}, <b>Время: </b>
+                  <b>№ подачи: </b> {el.train_name}, <b>Дата: </b>
                   <Moment format="DD-MM-YYYY | HH:mm">
                     {moment(gregorianToDate(el.real_process_start))
                       .subtract(3, 'hours')
                       .utcOffset(moment().utcOffset())}
-                  </Moment>, <b>№ пути: </b> {el.train_way}
+                  </Moment>, <b>№ пути: </b> { el.train_way }, <b>Количество вагонов: </b> { el.wagons.length }
                 </>
               }
             >
               {el.wagons.map((wagon, wagonIndex) => (
-                <Collapse key={wagonIndex}>
+                <Collapse key={ wagonIndex }>
                   <Collapse.Panel
-                    header={<h2>№ вагона: {wagon.train_waggon}</h2>}
-                    key={wagonIndex}
+                    header={ <h2>№ вагона: {wagon.train_waggon}</h2> }
+                    key={ wagonIndex }
                   >
                     <Table
-                      columns={columns}
-                      dataSource={wagon.containers}
-                      bordered={true}
-                      pagination={false}
-                      loading={dataSourceLoading}
+                      columns={ columns }
+                      dataSource={ wagon.containers }
+                      bordered={ true }
+                      pagination={ false }
+                      loading={ dataSourceLoading }
                     />
                   </Collapse.Panel>
                 </Collapse>
