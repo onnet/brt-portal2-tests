@@ -259,6 +259,15 @@ const RailwayFeed = (props) => {
                   <Collapse.Panel
                     header={ <h2>№ вагона: {wagon.train_waggon}</h2> }
                     key={ wagonIndex }
+                    style={{
+                      background:
+                        wagon.containers.some(
+                          (container) =>
+                            container.mismatch_seals === 't' || container.is_radioactive === 't'
+                        )
+                          ? '#FFCCCC'
+                          : "#EEFFEE",
+                    }}
                   >
                     <Table
                       columns={ columns }
