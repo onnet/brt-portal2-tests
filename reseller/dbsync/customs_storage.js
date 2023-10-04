@@ -521,7 +521,7 @@ const CustomsStorage = (props) => {
     <PageContainer
       breadcrumb={ false }
       title={ formatMessage({
-        id: 'menu.dbsync.customs_storage',
+        id: 'menu.svh.customs_storage',
         defaultMessage: 'Customs storage',
       }) }
       extra={ <PageContainerExtra/> }

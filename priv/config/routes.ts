@@ -138,6 +138,24 @@ export default [
     authority: ['reseller', '!superduper_admin'],
   },
   {
+    path: '/int/svh',
+    name: 'svh',
+    icon: 'SafetyOutlined',
+    authority: ['show_svh'],
+    routes: [
+      {
+        path: '/int/svh/railway_feed',
+        name: 'railway_feed',
+        component: './brt-portal/reseller/dbsync/railway_feed',
+      },
+      {
+        path: '/int/svh/customs_storage',
+        name: 'customs_storage',
+        component: './brt-portal/reseller/dbsync/customs_storage',
+      },
+    ],
+  },
+  {
     path: '/int/dbsync',
     name: 'dbsync',
     icon: 'sync',
@@ -169,19 +187,9 @@ export default [
         component: './brt-portal/brt/nataly_dreams',
       },
       {
-        path: '/int/dbsync/customs_storage',
-        name: 'customs_storage',
-        component: './brt-portal/reseller/dbsync/customs_storage',
-      },
-      {
         path: '/int/dbsync/smtp_logs',
         name: 'smtp_logs',
         component: './brt-portal/reseller/dbsync/smtp_logs',
-      },
-      {
-        path: '/int/dbsync/railway_feed',
-        name: 'railway_feed',
-        component: './brt-portal/reseller/dbsync/railway_feed',
       },
     ],
   },
