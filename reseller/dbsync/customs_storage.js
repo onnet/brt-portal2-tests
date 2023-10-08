@@ -107,7 +107,7 @@ const CustomsStorage = (props) => {
         if (record.term_in_date) {
           const date = gregorianToDate(text);
           const dateWithOffset = moment(date).subtract(3, 'hours').utcOffset(moment().utcOffset());
-          return <Moment format="DD-MM-YYYY | HH:mm">{ dateWithOffset }</Moment>;
+          return <Moment format="DD-MM-YYYY | HH:mm">{dateWithOffset}</Moment>;
         }
         return null;
       },
@@ -170,7 +170,7 @@ const CustomsStorage = (props) => {
         if (record.customs_delivery_date) {
           const date = gregorianToDate(text);
           const dateWithOffset = moment(date).subtract(3, 'hours');
-          return <Moment format="DD-MM-YYYY | HH:mm">{ dateWithOffset }</Moment>;
+          return <Moment format="DD-MM-YYYY | HH:mm">{dateWithOffset}</Moment>;
         }
         return null;
       },
@@ -201,7 +201,7 @@ const CustomsStorage = (props) => {
         if (record.customs_delivery_rcv_date) {
           const date = gregorianToDate(text);
           const dateWithOffset = moment(date).subtract(3, 'hours');
-          return <Moment format="DD-MM-YYYY | HH:mm">{ dateWithOffset }</Moment>;
+          return <Moment format="DD-MM-YYYY | HH:mm">{dateWithOffset}</Moment>;
         }
         return null;
       },
@@ -228,7 +228,7 @@ const CustomsStorage = (props) => {
         if (record.customs_registry_date) {
           const date = gregorianToDate(text);
           const dateWithOffset = moment(date).subtract(3, 'hours');
-          return <Moment format="DD-MM-YYYY | HH:mm">{ dateWithOffset }</Moment>;
+          return <Moment format="DD-MM-YYYY | HH:mm">{dateWithOffset}</Moment>;
         }
         return null;
       },
@@ -257,7 +257,7 @@ const CustomsStorage = (props) => {
       render: (text, record) => {
         if (record.cnt_tare_weight_doc1 !== undefined) {
           const roundedValue = roundToInteger(text);
-          return <span>{ roundedValue }</span>;
+          return <span>{roundedValue}</span>;
         }
         return null;
       },
@@ -286,7 +286,7 @@ const CustomsStorage = (props) => {
       render: (text, record) => {
         if (record.cnt_tare_weight_doc2 !== undefined) {
           const roundedValue = roundToInteger(text);
-          return <span>{ roundedValue }</span>;
+          return <span>{roundedValue}</span>;
         }
         return null;
       },
@@ -348,7 +348,7 @@ const CustomsStorage = (props) => {
         if (record.export_date) {
           const date = gregorianToDate(text);
           const dateWithOffset = moment(date).subtract(3, 'hours');
-          return <Moment format="DD-MM-YYYY | HH:mm">{ dateWithOffset }</Moment>;
+          return <Moment format="DD-MM-YYYY | HH:mm">{dateWithOffset}</Moment>;
         }
         return null;
       },
@@ -389,10 +389,10 @@ const CustomsStorage = (props) => {
       render: (value) =>
         value === 't' ? (
           <Space>
-            <CheckCircleTwoTone twoToneColor="#52c41a"/>
+            <CheckCircleTwoTone twoToneColor="#52c41a" />
           </Space>
         ) : (
-          <MinusCircleTwoTone twoToneColor="red"/>
+          <MinusCircleTwoTone twoToneColor="red" />
         ),
     },
     {
@@ -407,10 +407,10 @@ const CustomsStorage = (props) => {
       render: (value) =>
         value === 't' ? (
           <Space>
-            <CheckCircleTwoTone twoToneColor="#52c41a"/>
+            <CheckCircleTwoTone twoToneColor="#52c41a" />
           </Space>
         ) : (
-          <MinusCircleTwoTone twoToneColor="red"/>
+          <MinusCircleTwoTone twoToneColor="red" />
         ),
     },
     {
@@ -422,10 +422,10 @@ const CustomsStorage = (props) => {
       render: (value) =>
         value === 't' ? (
           <Space>
-            <CheckCircleTwoTone twoToneColor="#52c41a"/>
+            <CheckCircleTwoTone twoToneColor="#52c41a" />
           </Space>
         ) : (
-          <MinusCircleTwoTone twoToneColor="red"/>
+          <MinusCircleTwoTone twoToneColor="red" />
         ),
     },
     {
@@ -437,10 +437,10 @@ const CustomsStorage = (props) => {
       render: (value) =>
         value === 't' ? (
           <Space>
-            <CheckCircleTwoTone twoToneColor="#52c41a"/>
+            <CheckCircleTwoTone twoToneColor="#52c41a" />
           </Space>
         ) : (
-          <MinusCircleTwoTone twoToneColor="red"/>
+          <MinusCircleTwoTone twoToneColor="red" />
         ),
     },
     {
@@ -469,7 +469,7 @@ const CustomsStorage = (props) => {
         if (record.registration_dt_date) {
           const date = gregorianToDate(text);
           const dateWithOffset = moment(date).subtract(3, 'hours');
-          return <Moment format="DD-MM-YYYY | HH:mm">{ dateWithOffset }</Moment>;
+          return <Moment format="DD-MM-YYYY | HH:mm">{dateWithOffset}</Moment>;
         }
         return null;
       },
@@ -486,10 +486,10 @@ const CustomsStorage = (props) => {
       render: (value) =>
         value === 't' ? (
           <Space>
-            <CheckCircleTwoTone twoToneColor="#52c41a"/>
+            <CheckCircleTwoTone twoToneColor="#52c41a" />
           </Space>
         ) : (
-          <MinusCircleTwoTone twoToneColor="red"/>
+          <MinusCircleTwoTone twoToneColor="red" />
         ),
     },
     {
@@ -513,59 +513,58 @@ const CustomsStorage = (props) => {
     setIsDetailsDrawerVisible(false);
   };
 
-  const filteredData = selectedDate.filter((record) => !record.doc_date)
+  const filteredData = selectedDate.filter((record) => !record.doc_date);
   const totalContainers = filteredData.length > 2400 ? 2400 : filteredData.length;
-
 
   return (
     <PageContainer
-      breadcrumb={ false }
-      title={ formatMessage({
+      breadcrumb={false}
+      title={formatMessage({
         id: 'menu.svh.customs_storage',
         defaultMessage: 'Customs storage',
-      }) }
-      extra={ <PageContainerExtra/> }
+      })}
+      extra={<PageContainerExtra />}
       key="pagewrapperaappp"
     >
       <Fragment>
-        <Card hoverable className={ styles.card } { ...cardProps }>
+        <Card hoverable className={styles.card} {...cardProps}>
           <Card.Meta
             title={
               <Row justify="space-between" align="baseline">
                 <Col>
                   <HeaderSearch
-                    className={ `${ gh_styles.action } ${ gh_styles.search }` }
+                    className={`${gh_styles.action} ${gh_styles.search}`}
                     style={{ marginLeft: '1em', display: 'inline-flex' }}
-                    onSearch={ (value) => {
+                    onSearch={(value) => {
                       console.log('input', value);
-                    } }
-                    onChange={ onSearchChange }
+                    }}
+                    onChange={onSearchChange}
                   />
                 </Col>
                 <Col>
-                  <Collapse bordered={ false }>
+                  <Collapse bordered={false}>
                     <Collapse.Panel
                       style={{ margin: '-0.5em', width: '20em', position: 'relative' }}
                       header={
                         <div style={{ textAlign: 'center' }}>
-                          { formatMessage({
+                          {formatMessage({
                             id: 'reseller_portal.select_column',
                             defaultMessage: 'Select column',
-                          }) }
+                          })}
                         </div>
                       }
                       key="1"
                     >
                       <Checkbox.Group
-                        style={ { width: '7%' } }
-                        value={ visibleColumns }
-                        onChange={ handleChange }
+                        style={{ width: '7%' }}
+                        value={visibleColumns}
+                        onChange={handleChange}
                       >
-                        { columns.map((column) => (
-                          <Checkbox key={ column.key } value={ column.title }>
-                            { column.title }
+                        {columns.map((column) => (
+                          <Checkbox key={column.key} value={column.title}>
+                            {column.title}
                           </Checkbox>
-                        )) }
+                        ))}
                       </Checkbox.Group>
                     </Collapse.Panel>
                   </Collapse>
@@ -575,17 +574,17 @@ const CustomsStorage = (props) => {
             description={
               <Table
                 rowKey="id"
-                columns={ allColumns }
-                dataSource={ filteredData }
+                columns={allColumns}
+                dataSource={filteredData}
                 scroll={{
                   x: 'max-content',
                 }}
                 bordered
-                pagination={ paginationJObj }
-                loading={ dataSourceLoading }
+                pagination={paginationJObj}
+                loading={dataSourceLoading}
                 size="small"
                 style={{ backgroundColor: 'white' }}
-                rowClassName={ (record) =>
+                rowClassName={(record) =>
                   record.roles && !record.roles?.includes('consumer_services_provided')
                     ? table_styles.no_csprole
                     : null
@@ -595,12 +594,12 @@ const CustomsStorage = (props) => {
           />
         </Card>
         <DetailsDrawer
-          isDetailsDrawerVisible={ isDetailsDrawerVisible }
-          onDetailsDrawerClose={ onDetailsDrawerClose }
-          details={ selectedRecord }
+          isDetailsDrawerVisible={isDetailsDrawerVisible}
+          onDetailsDrawerClose={onDetailsDrawerClose}
+          details={selectedRecord}
         />
       </Fragment>
-      <b>Общее кол-во контейнеров на СВХ:</b> { totalContainers }
+      <b>Общее кол-во контейнеров на СВХ:</b> {totalContainers}
     </PageContainer>
   );
 };

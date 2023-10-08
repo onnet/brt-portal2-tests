@@ -169,7 +169,7 @@ const AccountContacts = (props) => {
                 })}
               </>
               <UserAddOutlined
-                hidden
+                hidden={false}
                 style={{ float: 'right', color: settings.primaryColor, marginLeft: '1em' }}
                 onClick={() => {
                   setIsCreateDrawerVisible(true);
