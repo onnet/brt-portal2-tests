@@ -132,7 +132,7 @@ const NewStakeholdersApplications = (props) => {
       dataIndex: 'inn',
       key: 'inn',
       align: 'center',
-      render: (text, record) => record.request_date.inn,
+      render: (text, record) => record.request_date?.inn,
       responsive: ['lg'],
     },
     {
@@ -142,9 +142,9 @@ const NewStakeholdersApplications = (props) => {
       align: 'left',
       render: (text, record) => (
         <>
-          {record.request_date.short_companyname
+          {record.request_date?.short_companyname
             ? record.request_date?.short_companyname
-            : record.request_date.email}
+            : record.request_date?.email}
         </>
       ),
       responsive: ['lg'],
@@ -156,7 +156,7 @@ const NewStakeholdersApplications = (props) => {
       key: 'comments',
       align: 'left',
       ellipsis: true,
-      render: (text, record) => record.request_date.comments,
+      render: (text, record) => record.request_date?.comments,
       responsive: ['lg'],
     },
     {
