@@ -164,8 +164,8 @@ const NewStakeholdersApplications = (props) => {
       width: '3%',
       key: 'maybe_download',
       align: 'center',
-      render: (text, record) =>
-        record?.request_date?.power_of_attorney_file?.filename ? (
+      render: (text, record) => (
+        <>
           <DownloadNewExtApp
             style={{ color: settings.primaryColor }}
             account_id={kz_account?.data?.id}
@@ -174,7 +174,6 @@ const NewStakeholdersApplications = (props) => {
             attachment_id="power_of_attorney_file"
             content_type={record?.request_date?.power_of_attorney_file?.content_type}
           />
-        ) : (
           <DownloadNewExtApp
             style={{ color: settings.primaryColor }}
             account_id={kz_account?.data?.id}
@@ -183,7 +182,42 @@ const NewStakeholdersApplications = (props) => {
             attachment_id="file"
             content_type={record?.request_date?.file?.content_type}
           />
-        ),
+          <DownloadNewExtApp
+            style={{ color: settings.primaryColor }}
+            account_id={kz_account?.data?.id}
+            doc_id={record.id}
+            filename={record?.request_date?.mchd_file?.filename}
+            attachment_id="mchd_file"
+            content_type={record?.request_date?.mchd_file?.content_type}
+          />
+        </>
+      ),
+    },
+    {
+      dataIndex: 'maybe_download2',
+      width: '3%',
+      key: 'maybe_download2',
+      align: 'center',
+      render: (text, record) => (
+        <>
+          <DownloadNewExtApp
+            style={{ color: settings.primaryColor }}
+            account_id={kz_account?.data?.id}
+            doc_id={record.id}
+            filename={record?.request_date?.file_sig?.filename}
+            attachment_id="file_sig"
+            content_type={record?.request_date?.file_sig?.content_type}
+          />
+          <DownloadNewExtApp
+            style={{ color: settings.primaryColor }}
+            account_id={kz_account?.data?.id}
+            doc_id={record.id}
+            filename={record?.request_date?.mchd_sig_file?.filename}
+            attachment_id="mchd_sig_file"
+            content_type={record?.request_date?.mchd_sig_file?.content_type}
+          />
+        </>
+      ),
     },
     {
       dataIndex: 'id',
