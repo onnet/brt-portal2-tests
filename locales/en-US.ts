@@ -482,6 +482,7 @@ export default {
   'reseller_portal.departure_allowed': 'Departure allowed',
   'reseller_portal.date_from_tsw': 'Date of removal of the container from TSW',
   'reseller_portal.train': 'Train',
+  'reseller_portal.train_name': 'Feed',
   'reseller_portal.departure_station': 'Departure station',
   'reseller_portal.forwarder': 'Forwarder',
   'reseller_portal.transit_closed': 'Transit closed',

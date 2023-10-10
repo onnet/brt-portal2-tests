@@ -418,6 +418,7 @@ export default {
   'reseller_portal.departure_allowed': 'Выпуск разрешен',
   'reseller_portal.date_from_tsw': 'Дата вывоза контейнера из СВХ',
   'reseller_portal.train': 'Поезд',
+  'reseller_portal.train_name': 'Подача',
   'reseller_portal.departure_station': 'Станция отправления',
   'reseller_portal.forwarder': 'Экспедитор',
   'reseller_portal.transit_closed': 'Транзит закрыт',
