@@ -132,7 +132,7 @@ const NewStakeholdersApplications = (props) => {
       dataIndex: 'inn',
       key: 'inn',
       align: 'center',
-      render: (text, record) => record.request_date.inn,
+      render: (text, record) => record.request_date?.inn,
       responsive: ['lg'],
     },
     {
@@ -142,9 +142,9 @@ const NewStakeholdersApplications = (props) => {
       align: 'left',
       render: (text, record) => (
         <>
-          {record.request_date.short_companyname
+          {record.request_date?.short_companyname
             ? record.request_date?.short_companyname
-            : record.request_date.email}
+            : record.request_date?.email}
         </>
       ),
       responsive: ['lg'],
@@ -156,7 +156,7 @@ const NewStakeholdersApplications = (props) => {
       key: 'comments',
       align: 'left',
       ellipsis: true,
-      render: (text, record) => record.request_date.comments,
+      render: (text, record) => record.request_date?.comments,
       responsive: ['lg'],
     },
     {
@@ -165,14 +165,58 @@ const NewStakeholdersApplications = (props) => {
       key: 'maybe_download',
       align: 'center',
       render: (text, record) => (
-        <DownloadNewExtApp
-          style={{ color: settings.primaryColor }}
-          account_id={kz_account?.data?.id}
-          doc_id={record.id}
-          filename={record?.request_date?.power_of_attorney_file?.filename}
-          attachment_id="power_of_attorney_file"
-          content_type={record?.request_date?.power_of_attorney_file?.content_type}
-        />
+        <>
+          <DownloadNewExtApp
+            style={{ color: settings.primaryColor }}
+            account_id={kz_account?.data?.id}
+            doc_id={record.id}
+            filename={record?.request_date?.power_of_attorney_file?.filename}
+            attachment_id="power_of_attorney_file"
+            content_type={record?.request_date?.power_of_attorney_file?.content_type}
+          />
+          <DownloadNewExtApp
+            style={{ color: settings.primaryColor }}
+            account_id={kz_account?.data?.id}
+            doc_id={record.id}
+            filename={record?.request_date?.file?.filename}
+            attachment_id="file"
+            content_type={record?.request_date?.file?.content_type}
+          />
+          <DownloadNewExtApp
+            style={{ color: settings.primaryColor }}
+            account_id={kz_account?.data?.id}
+            doc_id={record.id}
+            filename={record?.request_date?.mchd_file?.filename}
+            attachment_id="mchd_file"
+            content_type={record?.request_date?.mchd_file?.content_type}
+          />
+        </>
+      ),
+    },
+    {
+      dataIndex: 'maybe_download2',
+      width: '3%',
+      key: 'maybe_download2',
+      align: 'center',
+      render: (text, record) => (
+        <>
+          <DownloadNewExtApp
+            style={{ color: settings.primaryColor }}
+            account_id={kz_account?.data?.id}
+            doc_id={record.id}
+            filename={record?.request_date?.file_sig?.filename}
+            attachment_id="file_sig"
+            content_type={record?.request_date?.file_sig?.content_type}
+          />
+          <DownloadNewExtApp
+            style={{ color: settings.primaryColor }}
+            account_id={kz_account?.data?.id}
+            doc_id={record.id}
+            filename={record?.request_date?.mchd_sig_file?.filename}
+            attachment_id="mchd_sig_file"
+            content_type={record?.request_date?.mchd_sig_file?.content_type}
+          />
+        </>
       ),
     },
     {
@@ -202,7 +246,7 @@ const NewStakeholdersApplications = (props) => {
     <PageContainer
       breadcrumb={false}
       title={formatMessage({
-        id: 'core.new_stakeholder_applications',
+        id: 'core.new_applications',
         defaultMessage: 'Applications',
       })}
       extra={<PageContainerExtra />}
