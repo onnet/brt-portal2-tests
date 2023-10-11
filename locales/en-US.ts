@@ -479,6 +479,7 @@ export default {
   'reseller_portal.date_do1': 'Date DO-1',
   'reseller_portal.total_weight_zdn': 'Total weight to the railway tax',
   'reseller_portal.total_weight_do1': 'Total weight according to DO-1',
+  'reseller_portal.release_date': 'Date of issue',
   'reseller_portal.departure_allowed': 'Departure allowed',
   'reseller_portal.date_from_tsw': 'Date of removal of the container from TSW',
   'reseller_portal.train': 'Train',

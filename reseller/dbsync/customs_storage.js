@@ -207,62 +207,6 @@ const CustomsStorage = (props) => {
       },
     },
     {
-      title: formatMessage({ id: 'reseller_portal.date_do1', defaultMessage: 'Date DO-1' }),
-      dataIndex: 'customs_registry_date',
-      key: 'customs_registry_date',
-      align: 'center',
-      width: 170,
-      sorter: (a, b) => {
-        if (a.customs_registry_date && b.customs_registry_date) {
-          return a.customs_registry_date - b.customs_registry_date;
-        }
-        if (a.customs_registry_date) {
-          return 1;
-        }
-        if (b.customs_registry_date) {
-          return -1;
-        }
-        return 0;
-      },
-      render: (text, record) => {
-        if (record.customs_registry_date) {
-          const date = gregorianToDate(text);
-          const dateWithOffset = moment(date).subtract(3, 'hours');
-          return <Moment format="DD-MM-YYYY | HH:mm">{dateWithOffset}</Moment>;
-        }
-        return null;
-      },
-    },
-    {
-      title: formatMessage({
-        id: 'reseller_portal.total_weight_zdn',
-        defaultMessage: 'Total weight to the railway tax',
-      }),
-      dataIndex: 'cnt_tare_weight_doc1',
-      key: 'cnt_tare_weight_doc1',
-      align: 'center',
-      width: 150,
-      sorter: (a, b) => {
-        if (a.cnt_tare_weight_doc1 && b.cnt_tare_weight_doc1) {
-          return a.cnt_tare_weight_doc1 - b.cnt_tare_weight_doc1;
-        }
-        if (a.cnt_tare_weight_doc1) {
-          return 1;
-        }
-        if (b.cnt_tare_weight_doc1) {
-          return -1;
-        }
-        return 0;
-      },
-      render: (text, record) => {
-        if (record.cnt_tare_weight_doc1 !== undefined) {
-          const roundedValue = roundToInteger(text);
-          return <span>{roundedValue}</span>;
-        }
-        return null;
-      },
-    },
-    {
       title: formatMessage({
         id: 'reseller_portal.total_weight_do1',
         defaultMessage: 'Total weight according to DO-1',
@@ -293,11 +237,11 @@ const CustomsStorage = (props) => {
     },
     {
       title: formatMessage({
-        id: 'reseller_portal.date_from_tsw',
-        defaultMessage: 'Date of removal of the container from TSW',
+        id: 'reseller_portal.release_date',
+        defaultMessage: 'Date of issue',
       }),
-      dataIndex: 'export_date',
-      key: 'export_date',
+      dataIndex: 'release_date',
+      key: 'release_date',
       align: 'center',
       width: 170,
       sorter: (a, b) => {
