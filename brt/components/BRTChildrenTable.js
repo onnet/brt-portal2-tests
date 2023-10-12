@@ -235,6 +235,22 @@ const ResellerChildrenTable = (props) => {
       ),
     },
     {
+      title: <>{formatMessage({ id: 'core.Balance', defaultMessage: 'Balance' })}</>,
+      dataIndex: 'balance',
+      key: 'balance',
+      align: 'center',
+      render: (text, record) => {
+        if (record.latest_fees_contract_id && record.current_balance) {
+          let balance =
+            record.current_balance[record.latest_fees_contract_id]?.data?.credit -
+            record.current_balance[record.latest_fees_contract_id]?.data?.debit;
+          return numeral(balance).format('0,0.00').replace(/,/g, ' ');
+        } else {
+          return null;
+        }
+      },
+    },
+    {
       title: formatMessage({ id: 'reseller_portal.Comment', defaultMessage: 'Comment' }),
       dataIndex: 'comment',
       key: 'comment',
