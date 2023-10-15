@@ -71,6 +71,11 @@ const CustomsStorage = (props) => {
     }
   };
 
+  const uniqDataSource = Array.from(new Set(dataSource.map(obj => obj.id)))
+    .map(id => {
+      return dataSource.find(obj => obj.id === id)
+    })
+
   function roundToInteger(value) {
     return Math.round(value);
   }
@@ -289,24 +294,24 @@ const CustomsStorage = (props) => {
       align: 'center',
       width: 200,
     },
-    {
-      title: formatMessage({
-        id: 'reseller_portal.transit_closed',
-        defaultMessage: 'Transit closed',
-      }),
-      dataIndex: 'customs_delivery_flag',
-      key: 'customs_delivery_flag',
-      align: 'center',
-      width: 150,
-      render: (value) =>
-        value === 't' ? (
-          <Space>
-            <CheckCircleTwoTone twoToneColor="#52c41a" />
-          </Space>
-        ) : (
-          <MinusCircleTwoTone twoToneColor="red" />
-        ),
-    },
+    // {
+    //   title: formatMessage({
+    //     id: 'reseller_portal.transit_closed',
+    //     defaultMessage: 'Transit closed',
+    //   }),
+    //   dataIndex: 'customs_delivery_flag',
+    //   key: 'customs_delivery_flag',
+    //   align: 'center',
+    //   width: 150,
+    //   render: (value) =>
+    //     value === 't' ? (
+    //       <Space>
+    //         <CheckCircleTwoTone twoToneColor="#52c41a" />
+    //       </Space>
+    //     ) : (
+    //       <MinusCircleTwoTone twoToneColor="red" />
+    //     ),
+    // },
     {
       title: formatMessage({
         id: 'reseller_portal.phyto_vet_documents',
@@ -425,7 +430,12 @@ const CustomsStorage = (props) => {
     setIsDetailsDrawerVisible(false);
   };
 
-  const filteredData = dataSource.filter((record) => record.doc_date);
+  const filteredData = uniqDataSource.filter((record) => record.term_in_date);
+  const released_but_not_exported = filteredData.filter((record) => record.doc_date);
+  const transit_is_not_closed = filteredData.filter((record) => !record.customs_delivery_date);
+  const not_released = filteredData.filter((record) => record.customs_delivery_date)
+    .filter((record) => !record.doc_date)
+
   const totalContainers = filteredData.length > 2400 ? 2400 : filteredData.length;
 
   return (
@@ -512,8 +522,9 @@ const CustomsStorage = (props) => {
         />
       </Fragment>
       <p><b>Общее кол-во контейнеров на СВХ:</b> {totalContainers}</p>
-      <p><b>Выпущено но не вывезено:</b> {totalContainers}</p>
-      <p><b>Не закрыт транзит:</b> {totalContainers}</p>
+      <p><b>Выпущено но не вывезено:</b> {released_but_not_exported.length}</p>
+      <p><b>Не выпущено (транзит закрыт):</b> {not_released.length}</p>
+      <p><b>Транзит не закрыт:</b> {transit_is_not_closed.length}</p>
     </PageContainer>
   );
 };
