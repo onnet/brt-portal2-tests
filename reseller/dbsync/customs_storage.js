@@ -34,7 +34,7 @@ const CustomsStorage = (props) => {
   const [selectedRecord, setSelectedRecord] = useState(false);
 
   const [rebuilds, setRebuilds] = useState(false);
-  const [selectedDate, setSelectedDate] = useState([]);
+
 
   useEffect(() => {
     if (kz_account.data?.is_reseller) {
@@ -50,11 +50,10 @@ const CustomsStorage = (props) => {
       method: 'GET',
     })
       .then((resp) => {
-        console.log('zbrtCustomsInside resp: ', resp);
+        console.log('zbrtCustomsInside resp: ', resp.data);
         setRebuilds(resp.data);
         setDataSales(resp.data);
         setDataSource(resp.data);
-        setSelectedDate(resp.data);
         setDataSourceLoading(false);
       })
       .catch(() => console.log('Oops errors!'));
@@ -66,9 +65,9 @@ const CustomsStorage = (props) => {
       const searchRes = _.filter(dataSales, (o) =>
         _.includes(_.toString(Object.values(o)).toLowerCase(), value.toLowerCase()),
       );
-      setSelectedDate(searchRes);
+      setDataSource(searchRes);
     } else {
-      setSelectedDate(dataSales);
+      setDataSource(dataSales);
     }
   };
 
@@ -245,20 +244,20 @@ const CustomsStorage = (props) => {
       align: 'center',
       width: 170,
       sorter: (a, b) => {
-        if (a.export_date && b.export_date) {
-          return a.export_date - b.export_date;
+        if (a.release_date && b.release_date) {
+          return a.release_date - b.release_date;
         }
-        if (a.export_date) {
+        if (a.release_date) {
           return 1;
         }
-        if (b.export_date) {
+        if (b.release_date) {
           return -1;
         }
         return 0;
       },
 
       render: (text, record) => {
-        if (record.export_date) {
+        if (record.release_date) {
           const date = gregorianToDate(text);
           const dateWithOffset = moment(date).subtract(3, 'hours');
           return <Moment format="DD-MM-YYYY | HH:mm">{dateWithOffset}</Moment>;
@@ -426,7 +425,7 @@ const CustomsStorage = (props) => {
     setIsDetailsDrawerVisible(false);
   };
 
-  const filteredData = selectedDate.filter((record) => !record.doc_date);
+  const filteredData = dataSource.filter((record) => record.doc_date);
   const totalContainers = filteredData.length > 2400 ? 2400 : filteredData.length;
 
   return (
@@ -512,7 +511,9 @@ const CustomsStorage = (props) => {
           details={selectedRecord}
         />
       </Fragment>
-      <b>Общее кол-во контейнеров на СВХ:</b> {totalContainers}
+      <p><b>Общее кол-во контейнеров на СВХ:</b> {totalContainers}</p>
+      <p><b>Выпущено но не вывезено:</b> {totalContainers}</p>
+      <p><b>Не закрыт транзит:</b> {totalContainers}</p>
     </PageContainer>
   );
 };
