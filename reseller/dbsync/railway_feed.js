@@ -228,8 +228,8 @@ const RailwayFeed = (props) => {
     <PageContainer
       breadcrumb={false}
       title={formatMessage({
-        id: 'menu.svh.customs_storage',
-        defaultMessage: 'Customs storage',
+        id: 'menu.svh.railway_feed',
+        defaultMessage: 'Railway feed',
       })}
       extra={<PageContainerExtra />}
       key="pagewrapperaappp"
