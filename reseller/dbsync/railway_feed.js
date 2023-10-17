@@ -1,11 +1,13 @@
 import { zbrtCustomsJdPodachaRaw } from '@/pages/brt-portal/services/zbrt';
 import { gregorianToDate } from '@/pages/onnet-portal/core/utils/subroutine';
 import { CheckCircleTwoTone, MinusCircleTwoTone } from '@ant-design/icons';
+import { PageContainer } from '@ant-design/pro-components';
 import { Collapse, DatePicker, Space, Table } from 'antd';
 import moment from 'moment';
-import { useEffect, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import Moment from 'react-moment';
 import { connect, useIntl } from 'umi';
+import PageContainerExtra from '../../brt/components/PageContainerExtra';
 
 const RailwayFeed = (props) => {
   const { kz_account } = props;
@@ -223,66 +225,77 @@ const RailwayFeed = (props) => {
   }
 
   return (
-    <>
-      <Space direction="vertical">
-        <DatePicker onChange={onChange} picker="days" format={'DD-MM-YYYY'} />
-      </Space>
-      <div style={{ height: '20px' }}></div>
-      {groupDataJd && groupDataJd.length > 0
-        ? groupDataJd
-            .filter((el) => {
-              const elDate = moment(gregorianToDate(el.real_process_start))
-                .subtract(3, 'hours')
-                .utcOffset(moment().utcOffset())
-                .format('DD-MM-YYYY');
-              return selectedDate ? elDate === selectedDate.format('DD-MM-YYYY') : true;
-            })
-            .map((el, index) => (
-              <Collapse style={{ marginTop: '20px' }} key={index}>
-                <Collapse.Panel
-                  key={index}
-                  header={
-                    <>
-                      <b>№ подачи: </b> {el.train_name}, <b>Дата: </b>
-                      <Moment format="DD-MM-YYYY | HH:mm">
-                        {moment(gregorianToDate(el.real_process_start))
-                          .subtract(3, 'hours')
-                          .utcOffset(moment().utcOffset())}
-                      </Moment>
-                      , <b>№ пути: </b> {el.train_way}, <b>Количество вагонов: </b>{' '}
-                      {el.wagons.length}
-                    </>
-                  }
-                >
-                  {el.wagons.map((wagon, wagonIndex) => (
-                    <Collapse key={wagonIndex}>
-                      <Collapse.Panel
-                        header={<h2>№ вагона: {wagon.train_waggon}</h2>}
-                        key={wagonIndex}
-                        style={{
-                          background: wagon.containers.some(
-                            (container) =>
-                              container.mismatch_seals === 't' || container.is_radioactive === 't',
-                          )
-                            ? '#FFCCCC'
-                            : '#EEFFEE',
-                        }}
-                      >
-                        <Table
-                          columns={columns}
-                          dataSource={wagon.containers}
-                          bordered={true}
-                          pagination={false}
-                          loading={dataSourceLoading}
-                        />
-                      </Collapse.Panel>
-                    </Collapse>
-                  ))}
-                </Collapse.Panel>
-              </Collapse>
-            ))
-        : 'Подождите, данные загружаются'}
-    </>
+    <PageContainer
+      breadcrumb={false}
+      title={formatMessage({
+        id: 'menu.svh.railway_feed',
+        defaultMessage: 'Railway feed',
+      })}
+      extra={<PageContainerExtra />}
+      key="pagewrapperaappp"
+    >
+      <Fragment>
+        <Space direction="vertical">
+          <DatePicker onChange={onChange} picker="days" format={'DD-MM-YYYY'} />
+        </Space>
+        <div style={{ height: '20px' }}></div>
+        {groupDataJd && groupDataJd.length > 0
+          ? groupDataJd
+              .filter((el) => {
+                const elDate = moment(gregorianToDate(el.real_process_start))
+                  .subtract(3, 'hours')
+                  .utcOffset(moment().utcOffset())
+                  .format('DD-MM-YYYY');
+                return selectedDate ? elDate === selectedDate.format('DD-MM-YYYY') : true;
+              })
+              .map((el, index) => (
+                <Collapse style={{ marginTop: '20px' }} key={index}>
+                  <Collapse.Panel
+                    key={index}
+                    header={
+                      <>
+                        <b>№ подачи: </b> {el.train_name}, <b>Дата: </b>
+                        <Moment format="DD-MM-YYYY | HH:mm">
+                          {moment(gregorianToDate(el.real_process_start))
+                            .subtract(3, 'hours')
+                            .utcOffset(moment().utcOffset())}
+                        </Moment>
+                        , <b>№ пути: </b> {el.train_way}, <b>Количество вагонов: </b>{' '}
+                        {el.wagons.length}
+                      </>
+                    }
+                  >
+                    {el.wagons.map((wagon, wagonIndex) => (
+                      <Collapse key={wagonIndex}>
+                        <Collapse.Panel
+                          header={<h2>№ вагона: {wagon.train_waggon}</h2>}
+                          key={wagonIndex}
+                          style={{
+                            background: wagon.containers.some(
+                              (container) =>
+                                container.mismatch_seals === 't' ||
+                                container.is_radioactive === 't',
+                            )
+                              ? '#FFCCCC'
+                              : '#EEFFEE',
+                          }}
+                        >
+                          <Table
+                            columns={columns}
+                            dataSource={wagon.containers}
+                            bordered={true}
+                            pagination={false}
+                            loading={dataSourceLoading}
+                          />
+                        </Collapse.Panel>
+                      </Collapse>
+                    ))}
+                  </Collapse.Panel>
+                </Collapse>
+              ))
+          : 'Подождите, данные загружаются'}
+      </Fragment>
+    </PageContainer>
   );
 };
 
