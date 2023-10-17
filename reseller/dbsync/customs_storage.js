@@ -24,7 +24,7 @@ const CustomsStorage = (props) => {
     position: 'bottom',
     defaultPageSize: 15,
     showSizeChanger: true,
-    pageSizeOptions: ['10', '15', '30', '100', 'all'],
+    pageSizeOptions: ['10', '15', '30', '100'],
   };
 
   const [dataSource, setDataSource] = useState([]);
@@ -433,38 +433,39 @@ const CustomsStorage = (props) => {
   const filteredData = uniqDataSource.filter((record) => record.term_in_date);
   const released_but_not_exported = filteredData.filter((record) => record.doc_date);
   const transit_is_not_closed = filteredData.filter((record) => !record.customs_delivery_date);
-  const not_released = filteredData.filter((record) => record.customs_delivery_date)
+  const not_released = filteredData
+    .filter((record) => record.customs_delivery_date)
     .filter((record) => !record.doc_date)
 
   const totalContainers = filteredData.length > 2400 ? 2400 : filteredData.length;
 
   return (
     <PageContainer
-      breadcrumb={false}
-      title={formatMessage({
+      breadcrumb={ false }
+      title={ formatMessage({
         id: 'menu.svh.customs_storage',
         defaultMessage: 'Customs storage',
       })}
-      extra={<PageContainerExtra />}
+      extra={ <PageContainerExtra /> }
       key="pagewrapperaappp"
     >
       <Fragment>
-        <Card hoverable className={styles.card} {...cardProps}>
+        <Card hoverable className={ styles.card } { ...cardProps }>
           <Card.Meta
             title={
               <Row justify="space-between" align="baseline">
                 <Col>
                   <HeaderSearch
-                    className={`${gh_styles.action} ${gh_styles.search}`}
+                    className={ `${ gh_styles.action } ${ gh_styles.search }` }
                     style={{ marginLeft: '1em', display: 'inline-flex' }}
-                    onSearch={(value) => {
+                    onSearch={ (value) => {
                       console.log('input', value);
                     }}
                     onChange={onSearchChange}
                   />
                 </Col>
                 <Col>
-                  <Collapse bordered={false}>
+                  <Collapse bordered={ false }>
                     <Collapse.Panel
                       style={{ margin: '-0.5em', width: '20em', position: 'relative' }}
                       header={
@@ -479,12 +480,12 @@ const CustomsStorage = (props) => {
                     >
                       <Checkbox.Group
                         style={{ width: '7%' }}
-                        value={visibleColumns}
-                        onChange={handleChange}
+                        value={ visibleColumns }
+                        onChange={ handleChange }
                       >
                         {columns.map((column) => (
-                          <Checkbox key={column.key} value={column.title}>
-                            {column.title}
+                          <Checkbox key={ column.key } value={ column.title }>
+                            { column.title }
                           </Checkbox>
                         ))}
                       </Checkbox.Group>
@@ -496,17 +497,17 @@ const CustomsStorage = (props) => {
             description={
               <Table
                 rowKey="id"
-                columns={allColumns}
-                dataSource={filteredData}
+                columns={ allColumns }
+                dataSource={ filteredData }
                 scroll={{
                   x: 'max-content',
                 }}
                 bordered
-                pagination={paginationJObj}
-                loading={dataSourceLoading}
+                pagination={ paginationJObj }
+                loading={ dataSourceLoading }
                 size="small"
                 style={{ backgroundColor: 'white' }}
-                rowClassName={(record) =>
+                rowClassName={ (record) =>
                   record.roles && !record.roles?.includes('consumer_services_provided')
                     ? table_styles.no_csprole
                     : null
@@ -516,15 +517,23 @@ const CustomsStorage = (props) => {
           />
         </Card>
         <DetailsDrawer
-          isDetailsDrawerVisible={isDetailsDrawerVisible}
-          onDetailsDrawerClose={onDetailsDrawerClose}
-          details={selectedRecord}
+          isDetailsDrawerVisible={ isDetailsDrawerVisible }
+          onDetailsDrawerClose={ onDetailsDrawerClose }
+          details={ selectedRecord }
         />
       </Fragment>
-      <p><b>Общее кол-во контейнеров на СВХ:</b> {totalContainers}</p>
-      <p><b>Выпущено но не вывезено:</b> {released_but_not_exported.length}</p>
-      <p><b>Не выпущено (транзит закрыт):</b> {not_released.length}</p>
-      <p><b>Транзит не закрыт:</b> {transit_is_not_closed.length}</p>
+      <p>
+        <b>Общее кол-во контейнеров на СВХ:</b> { totalContainers }
+      </p>
+      <p>
+        <b>Выпущено но не вывезено:</b> { released_but_not_exported.length }
+      </p>
+      <p>
+        <b>Не выпущено (транзит закрыт):</b> { not_released.length }
+      </p>
+      <p>
+        <b>Транзит не закрыт:</b> { transit_is_not_closed.length }
+      </p>
     </PageContainer>
   );
 };
