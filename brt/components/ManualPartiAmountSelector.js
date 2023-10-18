@@ -13,7 +13,7 @@ const ManualPartiAmountSelector = (props) => {
   console.log('ManualPartiAmountSelector maybe_account_id: ', maybe_account_id);
   const { formatMessage } = useIntl();
 
-  const menuPartiAmountItems = new Array(10).fill().map((e, i) => {
+  const menuPartiAmountItems = new Array(16).fill().map((e, i) => {
     return { key: i.toString(), label: i.toString() };
   });
   menuPartiAmountItems.push({ label: 'not set', key: 'empty' });
