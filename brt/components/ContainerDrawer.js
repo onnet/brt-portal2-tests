@@ -42,6 +42,7 @@ import styles from '@/pages/onnet-portal/core/style.less';
 import { cardProps } from '@/pages/onnet-portal/core/utils/props';
 import { dateToGregorian, gregorianToDate } from '@/pages/onnet-portal/core/utils/subroutine';
 import ContainerActionDrawer from './ContainerActionDrawer';
+import ContainerServicesCostPredictions from './ContainerServicesCostPredictions';
 import ManualPartiAmountSelector from './ManualPartiAmountSelector';
 import MaybeContTrainSelector from './MaybeContTrainSelector';
 import MaybeDangerousSelector from './MaybeDangerousSelector';
@@ -1224,6 +1225,21 @@ const ContainerDrawer = (props) => {
                     showHeader
                     size="small"
                   />
+                }
+              />
+            </Card>
+          </Panel>
+          <Panel
+            header={formatMessage({
+              id: 'core.Container_services_cost_predictions',
+              defaultMessage: 'Container services cost predictions',
+            })}
+            key="4"
+          >
+            <Card hoverable className={styles.card} {...cardProps} key="cntservicespredictions">
+              <Card.Meta
+                description={
+                  <ContainerServicesCostPredictions selectedContainerId={selectedContainerId} />
                 }
               />
             </Card>

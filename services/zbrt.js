@@ -314,6 +314,10 @@ export function zbrtLedgersByCnt(params) {
   return kzRequest(`${accountsUrl(params)}/zbrt_ledgers/${params.cnt_id}`, params);
 }
 
+export function zbrtFeePredictionsByCnt(params) {
+  return kzRequest(`${accountsUrl(params)}/zbrt_predictions/${params.cnt_id}`, params);
+}
+
 export function zbrtsDailyFee(params) {
   return kzRequest(
     `${accountsUrl(params)}/zbrt_daily_fee${timeRange(params)}&paginate=false`,
