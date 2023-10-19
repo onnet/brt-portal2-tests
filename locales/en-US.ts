@@ -594,4 +594,5 @@ export default {
   'core.change_to': 'Change to',
   'core.number_sign': '#',
   'core.Discount': 'Discount',
+  'core.Container_services_cost_predictions': 'Estimated cost by container removal date',
 };

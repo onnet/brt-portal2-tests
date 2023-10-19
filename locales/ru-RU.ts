@@ -528,4 +528,5 @@ export default {
   'core.change_to': 'Изменить на',
   'core.number_sign': '№',
   'core.Discount': 'Скидка',
+  'core.Container_services_cost_predictions': 'Предварительный расчет услуг',
 };

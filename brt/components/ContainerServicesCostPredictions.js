@@ -106,6 +106,7 @@ const ContainerServicesCostPredictions = (props) => {
 
   return (
     <Table
+      rowKey={(record) => record._id}
       dataSource={fees}
       loading={servicesLoading}
       columns={columns}
