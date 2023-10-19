@@ -36,6 +36,7 @@ import {
   zbrtContainerManualStorageIsOver,
   zbrtContainerManualSvhIsOver,
   zbrtLedgersByCnt,
+  zbrtLedgersPredictionsByCnt,
   zbrtSyncContainerWithTOS,
 } from '@/pages/brt-portal/services/zbrt';
 import styles from '@/pages/onnet-portal/core/style.less';
@@ -59,7 +60,6 @@ const ContainerDrawer = (props) => {
   const [expDataSourceLoading, setExpDataSourceLoading] = useState(false);
   const [servicesLoading, setServicesLoading] = useState(false);
   const [selectedAction, setSelectedAction] = useState(false);
-  const [cntLedgers, setCntLedgers] = useState([]);
   const [selectedContainer, setSelectedContainer] = useState(false);
 
   const [startPermitDate, setStartPermitDate] = useState(false);
@@ -103,41 +103,11 @@ const ContainerDrawer = (props) => {
       .then((cnt_resp) => {
         console.log('setContainerState zbrtContainer resp: ', cnt_resp);
         setSelectedContainer(cnt_resp.data);
-        if (
-          (child_account.data?.id ? child_account.data?.id : maybe_account_id) &&
-          selectedContainerId
-        )
-          setLedgersState();
       })
       .catch(() => {
         console.log('Oops errors!');
         setSelectedContainer(false);
       });
-  }
-
-  function setLedgersState() {
-    setCntLedgers([]);
-    zbrtLedgersByCnt({
-      account_id: child_account.data?.id ? child_account.data?.id : maybe_account_id,
-      cnt_id: selectedContainerId,
-      method: 'GET',
-    })
-      .then((resp) => {
-        console.log('zbrtLedgersByCnt resp: ', resp);
-        setCntLedgers(
-          resp.data.sort(function (a, b) {
-            return (
-              (a.metadata?.rate_jobj?.date_start_ts
-                ? a.metadata?.rate_jobj?.date_start_ts
-                : a.period?.start) -
-              (b.metadata?.rate_jobj?.date_start_ts
-                ? b.metadata?.rate_jobj?.date_start_ts
-                : b.period?.start)
-            );
-          }),
-        );
-      })
-      .catch(() => console.log('Oops errors!'));
   }
 
   function onManualStartPermitChange(value) {
@@ -1145,7 +1115,6 @@ const ContainerDrawer = (props) => {
               </Row>
             </Fragment>
           </Panel>
-          {/*  !(cntLedgers?.length > 0) && selectedContainer?.id?.startsWith('cnt-') ? (  */}
           <Panel
             header={formatMessage({
               id: 'core.Manually_added_services',
@@ -1204,46 +1173,45 @@ const ContainerDrawer = (props) => {
               />
             </Card>
           </Panel>
-          <Panel
-            header={formatMessage({
-              id: 'core.Container_services',
-              defaultMessage: 'Container services',
-            })}
-            key="3"
-          >
-            <Card hoverable className={styles.card} {...cardProps} key="cntservices">
-              <Card.Meta
-                description={
-                  <Table
-                    rowKey={(record) =>
-                      record.source?.id + record.metadata?.rate_jobj?.nomenclature_key
-                    }
-                    dataSource={cntLedgers}
-                    loading={servicesLoading}
-                    columns={columns}
-                    pagination={false}
-                    showHeader
-                    size="small"
-                  />
-                }
-              />
-            </Card>
-          </Panel>
-          <Panel
-            header={formatMessage({
-              id: 'core.Container_services_cost_predictions',
-              defaultMessage: 'Container services cost predictions',
-            })}
-            key="4"
-          >
-            <Card hoverable className={styles.card} {...cardProps} key="cntservicespredictions">
-              <Card.Meta
-                description={
-                  <ContainerServicesCostPredictions selectedContainerId={selectedContainerId} />
-                }
-              />
-            </Card>
-          </Panel>
+          {selectedContainer?.id?.startsWith('cnt-') ? (
+            <Panel
+              header={formatMessage({
+                id: 'core.Container_services_cost_predictions',
+                defaultMessage: 'Container services cost predictions',
+              })}
+              key="4"
+            >
+              <Card hoverable className={styles.card} {...cardProps} key="cntservicespredictions">
+                <Card.Meta
+                  description={
+                    <ContainerServicesCostPredictions
+                      selectedContainerId={selectedContainerId}
+                      getLedgersFun={zbrtLedgersPredictionsByCnt}
+                    />
+                  }
+                />
+              </Card>
+            </Panel>
+          ) : (
+            <Panel
+              header={formatMessage({
+                id: 'core.Container_services',
+                defaultMessage: 'Container services',
+              })}
+              key="3"
+            >
+              <Card hoverable className={styles.card} {...cardProps} key="cntservices">
+                <Card.Meta
+                  description={
+                    <ContainerServicesCostPredictions
+                      selectedContainerId={selectedContainerId}
+                      getLedgersFun={zbrtLedgersByCnt}
+                    />
+                  }
+                />
+              </Card>
+            </Panel>
+          )}
         </Collapse>
       </Drawer>
     </>

@@ -1,4 +1,3 @@
-import { zbrtLedgersPredictionsByCnt } from '@/pages/brt-portal/services/zbrt';
 import { gregorianToDate } from '@/pages/onnet-portal/core/utils/subroutine';
 import { Table } from 'antd';
 import numeral from 'numeral';
@@ -10,7 +9,7 @@ const ContainerServicesCostPredictions = (props) => {
   const [fees, setFees] = useState(false);
   const [servicesLoading, setServicesLoading] = useState(false);
 
-  const { settings, kz_account, child_account, selectedContainerId } = props;
+  const { settings, kz_account, child_account, selectedContainerId, getLedgersFun } = props;
 
   const { formatMessage } = useIntl();
 
@@ -20,14 +19,25 @@ const ContainerServicesCostPredictions = (props) => {
         setFees(false);
         setServicesLoading(true);
 
-        zbrtLedgersPredictionsByCnt({
+        getLedgersFun({
           account_id: child_account.data.id,
           cnt_id: selectedContainerId,
           method: 'GET',
         })
           .then((resp) => {
             console.log('zbrtFeePredictionsByCnt resp: ', resp);
-            setFees(resp.data);
+            setFees(
+              resp.data.sort(function (a, b) {
+                return (
+                  (a.metadata?.rate_jobj?.date_start_ts
+                    ? a.metadata?.rate_jobj?.date_start_ts
+                    : a.period?.start) -
+                  (b.metadata?.rate_jobj?.date_start_ts
+                    ? b.metadata?.rate_jobj?.date_start_ts
+                    : b.period?.start)
+                );
+              }),
+            );
             setServicesLoading(false);
           })
           .catch(() => console.log('Oops errors!'));
@@ -106,7 +116,7 @@ const ContainerServicesCostPredictions = (props) => {
 
   return (
     <Table
-      rowKey={(record) => record._id}
+      rowKey={(record) => record.source?.id + record.metadata?.rate_jobj?.nomenclature_key}
       dataSource={fees}
       loading={servicesLoading}
       columns={columns}
@@ -126,7 +136,7 @@ const ContainerServicesCostPredictions = (props) => {
                 Итого:
               </Table.Summary.Cell>
               <Table.Summary.Cell index={5} colSpan={1} align="center">
-                {numeral(totalLedgers / 10000)
+                {numeral(Math.abs(totalLedgers / 10000))
                   .format('0,0.00')
                   .replace(/,/g, ' ')}
               </Table.Summary.Cell>
