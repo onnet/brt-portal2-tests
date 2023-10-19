@@ -1,6 +1,9 @@
-import { zbrtFeePredictionsByCnt } from '@/pages/brt-portal/services/zbrt';
+import { zbrtLedgersPredictionsByCnt } from '@/pages/brt-portal/services/zbrt';
+import { gregorianToDate } from '@/pages/onnet-portal/core/utils/subroutine';
 import { Table } from 'antd';
+import numeral from 'numeral';
 import { useEffect, useState } from 'react';
+import Moment from 'react-moment';
 import { connect, useIntl } from 'umi';
 
 const ContainerServicesCostPredictions = (props) => {
@@ -17,7 +20,7 @@ const ContainerServicesCostPredictions = (props) => {
         setFees(false);
         setServicesLoading(true);
 
-        zbrtFeePredictionsByCnt({
+        zbrtLedgersPredictionsByCnt({
           account_id: child_account.data.id,
           cnt_id: selectedContainerId,
           method: 'GET',
@@ -30,7 +33,7 @@ const ContainerServicesCostPredictions = (props) => {
           .catch(() => console.log('Oops errors!'));
       }
     }
-  }, [kz_account, child_account]);
+  }, [kz_account, child_account, selectedContainerId]);
 
   const columns = [
     {
@@ -39,33 +42,65 @@ const ContainerServicesCostPredictions = (props) => {
       key: 'name',
       width: '50%',
       render: (text, record) => {
-        return (
-          <span>
-            {record?.name}. {record?.ratedeck_webname}
-          </span>
-        );
+        if (
+          record?.metadata?.rate_jobj?.date_start_ts &&
+          record?.metadata?.rate_jobj?.date_end_ts
+        ) {
+          return (
+            <span>
+              {record?.metadata?.rate_jobj?.name} (
+              <Moment format="DD.MM.YYYY">
+                {gregorianToDate(record?.metadata?.rate_jobj?.date_start_ts)}
+              </Moment>{' '}
+              -{' '}
+              <Moment format="DD.MM.YYYY">
+                {gregorianToDate(record?.metadata?.rate_jobj?.date_end_ts)}
+              </Moment>
+              ). {record?.metadata?.rate_jobj?.plan_data?.ratedeck_webname}{' '}
+            </span>
+          );
+        } else {
+          return (
+            <span>
+              {record?.metadata?.rate_jobj?.name}.{' '}
+              {record?.metadata?.rate_jobj?.plan_data?.ratedeck_webname}
+            </span>
+          );
+        }
       },
     },
     {
-      title: formatMessage({ id: 'core.Rate', defaultMessage: 'Rate' }),
-      dataIndex: 'discounted_rate_money',
-      key: 'discounted_rate_money',
+      title: formatMessage({ id: 'core.Date', defaultMessage: 'Date' }),
+      dataIndex: 'date',
+      key: 'date',
       align: 'center',
-      render: (text, record) => record.discounted_rate_money,
+      render: (text, record) =>
+        record?.metadata?.service_ts ? (
+          <Moment format="DD.MM.YYYY">{gregorianToDate(record.metadata?.service_ts)}</Moment>
+        ) : (
+          <Moment format="DD.MM.YYYY">{gregorianToDate(record.period?.start)}</Moment>
+        ),
+    },
+    {
+      title: formatMessage({ id: 'core.Rate', defaultMessage: 'Rate' }),
+      dataIndex: 'rate',
+      key: 'rate',
+      align: 'center',
+      render: (text, record) => record.metadata.rate_jobj.rate,
     },
     {
       title: formatMessage({ id: 'core.Quantity', defaultMessage: 'Quantity' }),
       dataIndex: 'quantity',
       key: 'quantity',
       align: 'center',
-      render: (text, record) => record.quantity,
+      render: (text, record) => record.usage.quantity,
     },
     {
       title: formatMessage({ id: 'core.Amount', defaultMessage: 'Amount' }),
-      dataIndex: 'discounted_cost_money',
-      key: 'discounted_cost_money',
+      dataIndex: 'amount',
+      key: 'amount',
       align: 'center',
-      render: (text, record) => Math.abs(record.discounted_cost_money),
+      render: (text, record) => Math.abs(record.amount / 10000),
     },
   ];
 
@@ -77,6 +112,27 @@ const ContainerServicesCostPredictions = (props) => {
       pagination={false}
       showHeader
       size="small"
+      summary={(pageData) => {
+        console.log('pageData: ', pageData);
+        let totalLedgers = 0;
+        pageData.forEach((ledgerObj) => {
+          totalLedgers += ledgerObj.amount;
+        });
+        return (
+          <Table.Summary fixed>
+            <Table.Summary.Row>
+              <Table.Summary.Cell index={0} colSpan={4} align="right">
+                Итого:
+              </Table.Summary.Cell>
+              <Table.Summary.Cell index={5} colSpan={1} align="center">
+                {numeral(totalLedgers / 10000)
+                  .format('0,0.00')
+                  .replace(/,/g, ' ')}
+              </Table.Summary.Cell>
+            </Table.Summary.Row>
+          </Table.Summary>
+        );
+      }}
     />
   );
 };

@@ -315,7 +315,14 @@ export function zbrtLedgersByCnt(params) {
 }
 
 export function zbrtFeePredictionsByCnt(params) {
-  return kzRequest(`${accountsUrl(params)}/zbrt_predictions/${params.cnt_id}`, params);
+  return kzRequest(`${accountsUrl(params)}/zbrt_predictions/predict_fees/${params.cnt_id}`, params);
+}
+
+export function zbrtLedgersPredictionsByCnt(params) {
+  return kzRequest(
+    `${accountsUrl(params)}/zbrt_predictions/predict_ledgers/${params.cnt_id}`,
+    params,
+  );
 }
 
 export function zbrtsDailyFee(params) {
