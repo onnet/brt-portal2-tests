@@ -19,6 +19,7 @@ import {
   Timeline,
   Tooltip,
 } from 'antd';
+import dayjs from 'dayjs';
 import * as _ from 'lodash';
 import { Fragment, useEffect, useState } from 'react';
 import Moment from 'react-moment';
@@ -68,6 +69,7 @@ const ContainerDrawer = (props) => {
   const [dischargeEventDate, setDischargeEventDate] = useState(false);
   const [startStorageDate, setStartStorageDate] = useState(false);
   const [storageIsOverDate, setStorageIsOverDate] = useState(false);
+  const [predictionDate, setPredictionDate] = useState(dayjs().startOf('day'));
 
   const {
     settings,
@@ -724,6 +726,17 @@ const ContainerDrawer = (props) => {
     },
   ];
 
+  function onPredictionDateChange(value) {
+    if (value) {
+      console.log('onPredictionDateChange value: ', value);
+      setPredictionDate(value.clone().set({ h: 9, m: 0 }));
+      console.log(
+        'onPredictionDateChange dateToGregorian(value.clone().set({ h: 9, m: 0 })): ',
+        dateToGregorian(value.clone().set({ h: 9, m: 0 }).toDate()),
+      );
+    }
+  }
+
   return (
     <>
       <Drawer
@@ -1179,7 +1192,28 @@ const ContainerDrawer = (props) => {
                 id: 'core.Container_services_cost_predictions',
                 defaultMessage: 'Container services cost predictions',
               })}
-              key="4"
+              extra={
+                <span
+                  onClick={(e) => e.stopPropagation()}
+                  style={{ float: 'right', display: 'inline-flex' }}
+                >
+                  <>
+                    <span style={{ marginLeft: '0.5em', display: 'inline-flex' }}>
+                      {formatMessage({
+                        id: 'core.Estimated_removal_date',
+                        defaultMessage: 'Estimated removal date',
+                      })}
+                    </span>{' '}
+                    <DatePicker
+                      format="DD.MM.YYYY"
+                      style={{ marginLeft: '1em', display: 'inline-flex' }}
+                      onChange={onPredictionDateChange}
+                      defaultValue={predictionDate}
+                    />
+                  </>
+                </span>
+              }
+              key="3"
             >
               <Card hoverable className={styles.card} {...cardProps} key="cntservicespredictions">
                 <Card.Meta
@@ -1187,6 +1221,7 @@ const ContainerDrawer = (props) => {
                     <ContainerServicesCostPredictions
                       selectedContainerId={selectedContainerId}
                       getLedgersFun={zbrtLedgersPredictionsByCnt}
+                      predictionDate={predictionDate}
                     />
                   }
                 />
@@ -1198,7 +1233,7 @@ const ContainerDrawer = (props) => {
                 id: 'core.Container_services',
                 defaultMessage: 'Container services',
               })}
-              key="3"
+              key="4"
             >
               <Card hoverable className={styles.card} {...cardProps} key="cntservices">
                 <Card.Meta

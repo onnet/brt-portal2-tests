@@ -529,4 +529,5 @@ export default {
   'core.number_sign': '№',
   'core.Discount': 'Скидка',
   'core.Container_services_cost_predictions': 'Предварительный расчет услуг',
+  'core.Estimated_removal_date': 'Предполагаемая дата вывоза',
 };

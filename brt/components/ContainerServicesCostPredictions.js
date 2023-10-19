@@ -1,4 +1,4 @@
-import { gregorianToDate } from '@/pages/onnet-portal/core/utils/subroutine';
+import { dateToGregorian, gregorianToDate } from '@/pages/onnet-portal/core/utils/subroutine';
 import { Table } from 'antd';
 import numeral from 'numeral';
 import { useEffect, useState } from 'react';
@@ -9,7 +9,14 @@ const ContainerServicesCostPredictions = (props) => {
   const [fees, setFees] = useState(false);
   const [servicesLoading, setServicesLoading] = useState(false);
 
-  const { settings, kz_account, child_account, selectedContainerId, getLedgersFun } = props;
+  const {
+    settings,
+    kz_account,
+    child_account,
+    selectedContainerId,
+    getLedgersFun,
+    predictionDate,
+  } = props;
 
   const { formatMessage } = useIntl();
 
@@ -22,6 +29,7 @@ const ContainerServicesCostPredictions = (props) => {
         getLedgersFun({
           account_id: child_account.data.id,
           cnt_id: selectedContainerId,
+          out_ts: predictionDate ? dateToGregorian(predictionDate.toDate()) : null,
           method: 'GET',
         })
           .then((resp) => {
@@ -43,7 +51,7 @@ const ContainerServicesCostPredictions = (props) => {
           .catch(() => console.log('Oops errors!'));
       }
     }
-  }, [kz_account, child_account, selectedContainerId]);
+  }, [kz_account, child_account, selectedContainerId, predictionDate]);
 
   const columns = [
     {
@@ -110,7 +118,10 @@ const ContainerServicesCostPredictions = (props) => {
       dataIndex: 'amount',
       key: 'amount',
       align: 'center',
-      render: (text, record) => Math.abs(record.amount / 10000),
+      render: (text, record) =>
+        numeral(Math.abs(record.amount / 10000))
+          .format('0,0.00')
+          .replace(/,/g, ' '),
     },
   ];
 
