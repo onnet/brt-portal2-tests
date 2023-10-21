@@ -48,7 +48,10 @@ const ContainerServicesCostPredictions = (props) => {
             );
             setServicesLoading(false);
           })
-          .catch(() => console.log('Oops errors!'));
+          .catch(() => {
+            console.log('Oops errors!');
+            setServicesLoading(false);
+          });
       }
     }
   }, [kz_account, child_account, selectedContainerId, predictionDate]);
