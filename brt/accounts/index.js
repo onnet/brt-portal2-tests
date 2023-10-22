@@ -48,9 +48,14 @@ const BRTPortal = (props) => {
           : formatMessage({ id: 'menu.billing.accounts', defaultMessage: 'Accounts' })
       }
       subTitle={
-        brt_children?.page_size && !brt_child_account?.data ? (
+	      <>
+	      {brt_children?.page_size && !brt_child_account?.data ? (
           <>({brt_children?.page_size})</>
-        ) : null
+        ) : null}
+	      {brt_child_account?.data && brt_child_account?.data?.roles?.includes("no_billing_calc") ? (
+          <span>no_billing_calc</span>
+        ) : null}
+	      </>
       }
       extra={<PageContainerExtra />}
       key="pagewrapper"
