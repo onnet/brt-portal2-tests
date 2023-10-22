@@ -11,6 +11,7 @@ import AccountContracts from './AccountContracts';
 import AccountDetails from './AccountDetails';
 
 import PageContainerExtra from '../components/PageContainerExtra';
+import PageContainerSubTitle from '../components/PageContainerSubTitle';
 
 const BRTPortal = (props) => {
   const { dispatch, kz_account, brt_children, brt_child_account, kz_user, kz_login } = props;
@@ -48,14 +49,12 @@ const BRTPortal = (props) => {
           : formatMessage({ id: 'menu.billing.accounts', defaultMessage: 'Accounts' })
       }
       subTitle={
-	      <>
-	      {brt_children?.page_size && !brt_child_account?.data ? (
-          <>({brt_children?.page_size})</>
-        ) : null}
-	      {brt_child_account?.data && brt_child_account?.data?.roles?.includes("no_billing_calc") ? (
-          <span>no_billing_calc</span>
-        ) : null}
-	      </>
+        <>
+          {brt_children?.page_size && !brt_child_account?.data ? (
+            <>({brt_children?.page_size})</>
+          ) : null}
+          <PageContainerSubTitle />
+        </>
       }
       extra={<PageContainerExtra />}
       key="pagewrapper"

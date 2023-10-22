@@ -596,4 +596,5 @@ export default {
   'core.Discount': 'Discount',
   'core.Estimated_removal_date': 'Estimated removal date',
   'core.Container_services_cost_predictions': 'Estimated cost by container removal date',
+  'core.no_billing_calc': 'Billing disabled',
 };

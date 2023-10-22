@@ -9,6 +9,7 @@ import { connect, useIntl } from 'umi';
 import { zbrtContainers } from '@/pages/brt-portal/services/zbrt';
 import { PageContainer } from '@ant-design/pro-components';
 import PageContainerExtra from '../components/PageContainerExtra';
+import PageContainerSubTitle from '../components/PageContainerSubTitle';
 
 import HeaderSearch from '@/pages/onnet-portal/core/components/HeaderSearch';
 import gh_styles from '@/pages/onnet-portal/core/components/HeaderSearch/globhead.less';
@@ -132,11 +133,14 @@ const BRTContainers = (props) => {
       subTitle={
         brt_child_account.data ? (
           <>
-            {formatMessage({
-              id: 'brt.Sent_containers',
-              defaultMessage: 'Sent containers',
-            })}{' '}
-            ({dataCntsQty})
+            <span style={{ paddingRight: '0.7em' }}>
+              {formatMessage({
+                id: 'brt.Sent_containers',
+                defaultMessage: 'Sent containers',
+              })}{' '}
+              ({dataCntsQty})
+            </span>
+            <PageContainerSubTitle />
           </>
         ) : null
       }

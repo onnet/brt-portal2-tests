@@ -6,6 +6,7 @@ import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
 import PageContainerExtra from '../components/PageContainerExtra';
+import PageContainerSubTitle from '../components/PageContainerSubTitle';
 
 import { bp1cReconciliation } from '@/pages/brt-portal/services/zbrt';
 import HeaderSearch from '@/pages/onnet-portal/core/components/HeaderSearch';
@@ -173,6 +174,7 @@ const BRTContainers = (props) => {
           ? brt_child_account.data.mdm_stakeholder.name
           : formatMessage({ id: 'core.Reconciliation', defaultMessage: 'Reconciliation' })
       }
+      subTitle={<PageContainerSubTitle />}
       extra={<PageContainerExtra />}
       key="pagewrapper"
     >

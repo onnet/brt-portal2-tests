@@ -19,6 +19,7 @@ import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
 import PageContainerExtra from '../components/PageContainerExtra';
+import PageContainerSubTitle from '../components/PageContainerSubTitle';
 import ServiceDiscountField from './ServiceDiscountField';
 
 import {
@@ -1090,6 +1091,7 @@ const ServicesProvided = (props) => {
           ? brt_child_account?.data?.mdm_stakeholder.name
           : formatMessage({ id: 'core.Services_provided', defaultMessage: 'Services provided' })
       }
+      subTitle={<PageContainerSubTitle />}
       extra={<PageContainerExtra />}
       key="pagewrapper"
     >

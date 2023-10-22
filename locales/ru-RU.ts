@@ -530,4 +530,5 @@ export default {
   'core.Discount': 'Скидка',
   'core.Container_services_cost_predictions': 'Предварительный расчет услуг',
   'core.Estimated_removal_date': 'Предполагаемая дата вывоза',
+  'core.no_billing_calc': 'Биллинг отключен',
 };

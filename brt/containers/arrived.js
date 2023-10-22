@@ -17,6 +17,7 @@ import ContainerDrawer from '../components/ContainerDrawer';
 import DownloadCntListCSV from '../components/DownloadCntListCSV';
 import DownloadCntListPDF from '../components/DownloadCntListPDF';
 import PageContainerExtra from '../components/PageContainerExtra';
+import PageContainerSubTitle from '../components/PageContainerSubTitle';
 import { columns } from './columns_arrived';
 
 const BRTContainers = (props) => {
@@ -132,11 +133,14 @@ const BRTContainers = (props) => {
       subTitle={
         brt_child_account.data ? (
           <>
-            {formatMessage({
-              id: 'brt.Arrived_containers',
-              defaultMessage: 'Arrived containers',
-            })}{' '}
-            ({dataCntsQty})
+            <span style={{ paddingRight: '0.7em' }}>
+              {formatMessage({
+                id: 'brt.Arrived_containers',
+                defaultMessage: 'Arrived containers',
+              })}{' '}
+              ({dataCntsQty})
+            </span>
+            <PageContainerSubTitle />
           </>
         ) : null
       }

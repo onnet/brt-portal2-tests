@@ -1,5 +1,6 @@
 import { PageContainer } from '@ant-design/pro-components';
 import PageContainerExtra from '../components/PageContainerExtra';
+import PageContainerSubTitle from '../components/PageContainerSubTitle';
 
 import { connect, useIntl } from 'umi';
 import AllMessagesTable from './AllMessagesTable';
@@ -18,6 +19,7 @@ const BRTPortal = (props) => {
           ? brt_child_account.data?.mdm_stakeholder?.name
           : formatMessage({ id: 'core.Messages', defaultMessage: 'Messages' })
       }
+      subTitle={<PageContainerSubTitle />}
       extra={<PageContainerExtra />}
       key="pagewrapper"
     >

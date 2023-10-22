@@ -4,6 +4,7 @@ import { connect, useIntl } from 'umi';
 import { PageContainer } from '@ant-design/pro-components';
 import BRTChildrenTable from '../components/BRTChildrenTable';
 import PageContainerExtra from '../components/PageContainerExtra';
+import PageContainerSubTitle from '../components/PageContainerSubTitle';
 import Payments from './Payments';
 import Refunds from './Refunds';
 
@@ -20,6 +21,7 @@ const BRTPaymentsRefunds = (props) => {
           ? brt_child_account.data?.mdm_stakeholder?.name
           : formatMessage({ id: 'menu.billing.accounts', defaultMessage: 'Accounts' })
       }
+      subTitle={<PageContainerSubTitle />}
       extra={<PageContainerExtra />}
       key="pagewrapper"
     >
