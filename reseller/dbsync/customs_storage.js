@@ -15,6 +15,7 @@ import Moment from 'react-moment';
 import { connect, useIntl } from 'umi';
 import table_styles from '../../brt/components/BRTChildrenTable.less';
 import PageContainerExtra from '../../brt/components/PageContainerExtra';
+import { getDvaApp } from 'umi';
 
 const CustomsStorage = (props) => {
   const { kz_account, authority } = props;
@@ -24,7 +25,7 @@ const CustomsStorage = (props) => {
     position: 'bottom',
     defaultPageSize: 15,
     showSizeChanger: true,
-    pageSizeOptions: ['10', '15', '30', '100', 'all'],
+    pageSizeOptions: ['10', '15', '30', '100'],
   };
 
   const [dataSource, setDataSource] = useState([]);
@@ -78,6 +79,8 @@ const CustomsStorage = (props) => {
     return Math.round(value);
   }
 
+  const redux_state = getDvaApp()._store.getState();
+
   const columns = [
     {
       title: formatMessage({ id: 'reseller_portal.number', defaultMessage: 'Number' }),
@@ -85,6 +88,18 @@ const CustomsStorage = (props) => {
       key: 'name',
       align: 'center',
       width: 150,
+      render: (text, record) => (
+        <div style={{ color: redux_state.settings.primaryColor, cursor: 'pointer' }}>
+          {record.name}
+        </div>
+      ),
+      onCell: (record) => {
+        return {
+          onClick: () => {
+            // onDrawerOpen(record);
+          },
+        };
+      },
     },
     {
       title: formatMessage({ id: 'reseller_portal.arrival_date', defaultMessage: 'Arrival date' }),
@@ -112,16 +127,6 @@ const CustomsStorage = (props) => {
           return <Moment format="DD-MM-YYYY | HH:mm">{dateWithOffset}</Moment>;
         }
         return null;
-      },
-    },
-    {
-      title: formatMessage({ id: 'reseller_portal.arrival_type', defaultMessage: 'Arrival type' }),
-      dataIndex: 'visit_type',
-      key: 'visit_type',
-      align: 'center',
-      width: 100,
-      render: (text) => {
-        return text === 'R' ? 'Ж/Д' : text;
       },
     },
     {
@@ -210,35 +215,6 @@ const CustomsStorage = (props) => {
     },
     {
       title: formatMessage({
-        id: 'reseller_portal.total_weight_do1',
-        defaultMessage: 'Total weight according to DO-1',
-      }),
-      dataIndex: 'cnt_tare_weight_doc2',
-      key: 'cnt_tare_weight_doc2',
-      align: 'center',
-      width: 150,
-      sorter: (a, b) => {
-        if (a.cnt_tare_weight_doc2 && b.cnt_tare_weight_doc2) {
-          return a.cnt_tare_weight_doc2 - b.cnt_tare_weight_doc2;
-        }
-        if (a.cnt_tare_weight_doc2) {
-          return 1;
-        }
-        if (b.cnt_tare_weight_doc2) {
-          return -1;
-        }
-        return 0;
-      },
-      render: (text, record) => {
-        if (record.cnt_tare_weight_doc2 !== undefined) {
-          const roundedValue = roundToInteger(text);
-          return <span>{roundedValue}</span>;
-        }
-        return null;
-      },
-    },
-    {
-      title: formatMessage({
         id: 'reseller_portal.release_date',
         defaultMessage: 'Date of issue',
       }),
@@ -292,24 +268,13 @@ const CustomsStorage = (props) => {
       align: 'center',
       width: 200,
     },
-    // {
-    //   title: formatMessage({
-    //     id: 'reseller_portal.transit_closed',
-    //     defaultMessage: 'Transit closed',
-    //   }),
-    //   dataIndex: 'customs_delivery_flag',
-    //   key: 'customs_delivery_flag',
-    //   align: 'center',
-    //   width: 150,
-    //   render: (value) =>
-    //     value === 't' ? (
-    //       <Space>
-    //         <CheckCircleTwoTone twoToneColor="#52c41a" />
-    //       </Space>
-    //     ) : (
-    //       <MinusCircleTwoTone twoToneColor="red" />
-    //     ),
-    // },
+    {
+      title: formatMessage({ id: 'reseller_portal.loc_name', defaultMessage: 'Box cell number' }),
+      dataIndex: 'loc_name',
+      key: 'loc_name',
+      align: 'center',
+      width: 150,
+    },
     {
       title: formatMessage({
         id: 'reseller_portal.phyto_vet_documents',
@@ -527,7 +492,7 @@ const CustomsStorage = (props) => {
         <b>Выпущено но не вывезено:</b> {released_but_not_exported.length}
       </p>
       <p>
-        <b>Не выпущено (транзит закрыт):</b> {not_released.length}
+        <b>На временном хранении:</b> {not_released.length}
       </p>
       <p>
         <b>Транзит не закрыт:</b> {transit_is_not_closed.length}
