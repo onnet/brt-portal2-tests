@@ -872,6 +872,7 @@ const ServicesProvided = (props) => {
             settings={settings}
             amount={record.manual_discounts?.[expanded_record?.nomenclature_key]?.amount}
             nomenclature_key={expanded_record?.nomenclature_key}
+            noDiscountCostMoney={expanded_record?.cost_money}
             daily_fee_doc_id={record?.id}
             set_sales_state={SetSalesState}
           />

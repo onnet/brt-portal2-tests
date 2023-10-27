@@ -5,8 +5,15 @@ import { useEffect, useState } from 'react';
 import { connect, useIntl } from 'umi';
 
 const ServiceDiscountField = (props) => {
-  const { settings, amount, child_account, daily_fee_doc_id, nomenclature_key, set_sales_state } =
-    props;
+  const {
+    settings,
+    amount,
+    child_account,
+    daily_fee_doc_id,
+    nomenclature_key,
+    set_sales_state,
+    noDiscountCostMoney,
+  } = props;
   const [stateAmount, setStateAmount] = useState(amount);
 
   const { formatMessage } = useIntl();
@@ -62,7 +69,7 @@ const ServiceDiscountField = (props) => {
       />
       <InputNumber
         min={1}
-        max={999999999}
+        max={noDiscountCostMoney * 0.2}
         value={stateAmount}
         bordered={false}
         onChange={(value) => setStateAmount(value)}
