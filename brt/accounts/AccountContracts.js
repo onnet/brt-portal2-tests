@@ -1,5 +1,6 @@
 import { zbrtContracts } from '@/pages/brt-portal/services/zbrt';
 import { cardProps } from '@/pages/onnet-portal/core/utils/props';
+import { gregorianToDate } from '@/pages/onnet-portal/core/utils/subroutine';
 import { Card, Table } from 'antd';
 import * as _ from 'lodash';
 import numeral from 'numeral';
@@ -113,6 +114,67 @@ const AccountContracts = (props) => {
     setIsBRTChildContractDetailsDrawerVisible(false);
   };
 
+  const expandedRowRender = (record) => {
+    console.log(`expandedRowTable ${record?.id} record: `, record?.fees);
+    console.log('expandedRowTable record.id: ', record?.id);
+    console.log('expandedRowTable record: ', record);
+    console.log('expandedRowTable record.manual_discounts: ', record?.manual_discounts);
+    const cols = [
+      {
+        title: formatMessage({ id: 'core.Date', defaultMessage: 'Date' }),
+        dataIndex: 'date',
+        key: 'date',
+        render: (text, record) =>
+          record?.doc_date_iso ? (
+            <Moment format="YYYY-MM-DD">{record?.doc_date_iso}</Moment>
+          ) : (
+            <Moment format="YYYY-MM-DD">{gregorianToDate(record?.doc_date)}</Moment>
+          ),
+      },
+      {
+        title: formatMessage({ id: 'core.InvoiceNumber', defaultMessage: 'Invoice #' }),
+        dataIndex: 'number',
+        key: 'number',
+        align: 'center',
+        render: (text, expanded_record) => expanded_record?.paymentwriteoff_msg?.number,
+      },
+      Table.EXPAND_COLUMN,
+      {
+        title: formatMessage({ id: 'core.Amount', defaultMessage: 'Amount' }),
+        dataIndex: 'summ_money',
+        key: 'summ_money',
+        align: 'center',
+        render: (text, expanded_record) =>
+          expanded_record.summ_money
+            ? numeral(expanded_record.summ_money).format('0,0.00').replace(/,/g, ' ')
+            : numeral(text).format('0,0.00').replace(/,/g, ' '),
+      },
+      {
+        title: formatMessage({ id: 'core.Debt', defaultMessage: 'Debt' }),
+        dataIndex: 'debt_balance',
+        key: 'debt_balance',
+        align: 'center',
+        render: (text, expanded_record) =>
+          expanded_record.debt_balance
+            ? numeral(expanded_record.debt_balance).format('0,0.00').replace(/,/g, ' ')
+            : numeral(text).format('0,0.00').replace(/,/g, ' '),
+      },
+    ];
+    return (
+      <Table
+        columns={cols}
+        //   dataSource={record?.fees.map(v => ({...v, daily_fee_doc_id: record?.id}))}
+        dataSource={record?.current_balance_jobj?.debts_normalized}
+        pagination={false}
+        //     loading={expDataSourceLoading}
+        rowKey="nomenclature_key"
+        footer={() => <p />}
+        bordered
+        style={{ margin: '2em' }}
+      />
+    );
+  };
+
   return (
     <Fragment>
       <Card hoverable className={styles.card} {...cardProps}>
@@ -126,11 +188,12 @@ const AccountContracts = (props) => {
             <Table
               key="contracttable1"
               rowKey={(record) => `agrm_${record.id}`}
-              dataSource={dataSource.data}
+              dataSource={dataSource?.data}
               columns={columns}
               pagination={false}
               showHeader
               size="small"
+              expandable={{ expandedRowRender }}
               scroll={{ x: true }}
             />
           }
