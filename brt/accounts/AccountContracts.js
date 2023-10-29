@@ -1,6 +1,7 @@
 import { zbrtContracts } from '@/pages/brt-portal/services/zbrt';
 import { cardProps } from '@/pages/onnet-portal/core/utils/props';
 import { gregorianToDate } from '@/pages/onnet-portal/core/utils/subroutine';
+import { DownOutlined, UpOutlined } from '@ant-design/icons';
 import { Card, Table } from 'antd';
 import * as _ from 'lodash';
 import numeral from 'numeral';
@@ -18,7 +19,7 @@ const AccountContracts = (props) => {
 
   const { formatMessage } = useIntl();
 
-  const { child_account } = props;
+  const { settings, child_account } = props;
 
   useEffect(() => {
     let isSubscribed = true;
@@ -102,10 +103,21 @@ const AccountContracts = (props) => {
       title: formatMessage({ id: 'core.Balance', defaultMessage: 'Balance' }),
       dataIndex: 'balance',
       key: 'contract_balance',
-      render: (text, record) =>
-        numeral(record.current_balance_jobj?.credit - record.current_balance_jobj?.debit)
-          .format('0,0.00')
-          .replace(/,/g, ' '),
+      render: (text, record, index) => (
+        <>
+          <span
+            style={
+              record.current_balance_jobj?.credit - record.current_balance_jobj?.debit < 0
+                ? { color: settings.primaryColor }
+                : null
+            }
+          >
+            {numeral(record.current_balance_jobj?.credit - record.current_balance_jobj?.debit)
+              .format('0,0.00')
+              .replace(/,/g, ' ')}{' '}
+          </span>
+        </>
+      ),
       align: 'center',
     },
   ];
@@ -138,7 +150,6 @@ const AccountContracts = (props) => {
         align: 'center',
         render: (text, expanded_record) => expanded_record?.paymentwriteoff_msg?.number,
       },
-      Table.EXPAND_COLUMN,
       {
         title: formatMessage({ id: 'core.Amount', defaultMessage: 'Amount' }),
         dataIndex: 'summ_money',
@@ -154,20 +165,22 @@ const AccountContracts = (props) => {
         dataIndex: 'debt_balance',
         key: 'debt_balance',
         align: 'center',
-        render: (text, expanded_record) =>
-          expanded_record.debt_balance
-            ? numeral(expanded_record.debt_balance).format('0,0.00').replace(/,/g, ' ')
-            : numeral(text).format('0,0.00').replace(/,/g, ' '),
+        render: (text, expanded_record) => (
+          <span style={expanded_record.debt_balance > 0 ? { color: settings.primaryColor } : null}>
+            {expanded_record.debt_balance
+              ? numeral(expanded_record.debt_balance).format('0,0.00').replace(/,/g, ' ')
+              : numeral(text).format('0,0.00').replace(/,/g, ' ')}
+          </span>
+        ),
       },
     ];
     return (
       <Table
         columns={cols}
-        //   dataSource={record?.fees.map(v => ({...v, daily_fee_doc_id: record?.id}))}
+        rowKey={(rec) => `agrm_${rec.id}`}
         dataSource={record?.current_balance_jobj?.debts_normalized}
         pagination={false}
-        //     loading={expDataSourceLoading}
-        rowKey="nomenclature_key"
+        rowKey="id"
         footer={() => <p />}
         bordered
         style={{ margin: '2em' }}
@@ -193,7 +206,26 @@ const AccountContracts = (props) => {
               pagination={false}
               showHeader
               size="small"
-              expandable={{ expandedRowRender }}
+              expandable={{
+                expandedRowRender,
+                expandIcon: ({ expanded, onExpand, record }) =>
+                  record?.current_balance_jobj?.debts_normalized.length > 0 ? (
+                    expanded ? (
+                      <UpOutlined
+                        onClick={(e) => onExpand(record, e)}
+                        style={{ color: settings.primaryColor }}
+                      />
+                    ) : (
+                      <DownOutlined
+                        onClick={(e) => onExpand(record, e)}
+                        style={{ color: settings.primaryColor }}
+                      />
+                    )
+                  ) : null,
+                expandIconColumnIndex: 5,
+                rowExpandable: (record) =>
+                  record?.current_balance_jobj?.debts_normalized.length > 0,
+              }}
               scroll={{ x: true }}
             />
           }
@@ -208,7 +240,8 @@ const AccountContracts = (props) => {
   );
 };
 
-export default connect(({ kz_login, kz_children, child_account }) => ({
+export default connect(({ settings, kz_login, kz_children, child_account }) => ({
+  settings,
   kz_login,
   kz_children,
   child_account,
