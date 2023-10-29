@@ -244,7 +244,11 @@ const ResellerChildrenTable = (props) => {
           let balance =
             record.current_balance[record.latest_fees_contract_id]?.data?.credit -
             record.current_balance[record.latest_fees_contract_id]?.data?.debit;
-          return numeral(balance).format('0,0.00').replace(/,/g, ' ');
+          return (
+            <span style={balance < 0 ? { color: settings.primaryColor } : null}>
+              {numeral(balance).format('0,0.00').replace(/,/g, ' ')}
+            </span>
+          );
         } else {
           return null;
         }
