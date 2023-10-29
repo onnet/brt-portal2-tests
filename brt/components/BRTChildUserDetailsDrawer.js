@@ -176,7 +176,7 @@ const BRTChildUserDetailsDrawer = (props) => {
             </Card>
           </Panel>
         ) : null}
-        {selectedUser.contact?.brt_www === 'true' ? (
+        {selectedUser.contact?.brt_www === 'true111' ? (
           <Panel
             header={`${formatMessage({
               id: 'core.Roles',
