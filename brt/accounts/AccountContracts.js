@@ -9,6 +9,7 @@ import { Fragment, useEffect, useState } from 'react';
 import Moment from 'react-moment';
 import { connect, useIntl } from 'umi';
 import BRTChildContractDetailsDrawer from '../components/BRTChildContractDetailsDrawer';
+import DownloadDailyFeeDoc from '../components/DownloadDailyFeeDoc';
 import styles from './style.less';
 
 const AccountContracts = (props) => {
@@ -172,6 +173,24 @@ const AccountContracts = (props) => {
               : numeral(text).format('0,0.00').replace(/,/g, ' ')}
           </span>
         ),
+      },
+      {
+        title: formatMessage({ id: 'core.ServicesReport', defaultMessage: 'Services report' }),
+        dataIndex: 'account_services_report',
+        key: 'account_services_report',
+        align: 'center',
+        render: (text, record) =>
+          record?.docs_attached?.account_services_report ? (
+            <span>
+              {formatMessage({ id: 'core.number_sign', defaultMessage: '#' })}{' '}
+              {record?.docs_attached?.account_services_report?.doc_number}
+              <DownloadDailyFeeDoc
+                account_id={child_account?.data?.id}
+                doc_id={record?.id}
+                filename={record?.docs_attached?.account_services_report.doc_id}
+              />
+            </span>
+          ) : null,
       },
     ];
     return (
