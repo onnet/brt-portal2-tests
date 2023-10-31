@@ -240,12 +240,10 @@ const ResellerChildrenTable = (props) => {
       key: 'balance',
       align: 'center',
       render: (text, record) => {
-//	      console.log("Record: ", record);
         if (record.latest_fees_contract_id && record.current_balance) {
           let balance =
             record.current_balance[record.latest_fees_contract_id]?.data?.credit -
             record.current_balance[record.latest_fees_contract_id]?.data?.debit;
-//	      console.log("Balance: ", balance);
           return (
             <span style={balance < 0 ? { color: settings.primaryColor } : null}>
               {numeral(balance).format('0,0.00').replace(/,/g, ' ')}
@@ -256,8 +254,6 @@ const ResellerChildrenTable = (props) => {
         }
       },
       sorter: (a, b) => {
-//	      console.log("A: ", a);
-//	      console.log("B: ", b);
         if (
           a.latest_fees_contract_id &&
           a.current_balance &&
@@ -289,36 +285,49 @@ const ResellerChildrenTable = (props) => {
         return 0;
       },
       sortDirections: ['descend', 'ascend', 'descend'],
-	          filters: [
+      filters: [
         {
-          text: 'Ненулевые',
-          value: true,
+          text: 'Ненулевой',
+          value: 'not_null_or_zero',
         },
         {
-          text: 'Нулевые',
-          value: false,
+          text: 'Отрицательный',
+          value: 'negative',
         },
-        {
-          text: 'Несовпадение',
-          value: 'mismatch',
-        },
+        //   {
+        //     text: 'Мусор',
+        //     value: 'trash',
+        //   },
       ],
       onFilter: (value, record) => {
-	      console.log("Record: ", record);
-	      console.log("Value: ", value);
-        if (value == 'mismatch') {
-          return record?.summ_money == 0.0 && record?.paymentwriteoff_delete_flag == 'true'
-            ? false
-            : record.paymentwriteoff_total
-            ? record.paymentwriteoff_total != record.summ_money
-            : false;
-        } else if (value) {
-          return record.summ_money > 0.0;
+        if (record.latest_fees_contract_id && record.current_balance) {
+          if (value == 'not_null_or_zero') {
+            if (!record.current_balance[record.latest_fees_contract_id]?.data?.credit) return false;
+            if (!record.current_balance[record.latest_fees_contract_id]?.data?.debit) return false;
+            let balance =
+              record.current_balance[record.latest_fees_contract_id]?.data?.credit -
+              record.current_balance[record.latest_fees_contract_id]?.data?.debit;
+            if (balance == 0) return false;
+            return true;
+          } else if (value == 'negative') {
+            if (!record.current_balance[record.latest_fees_contract_id]?.data?.credit) return false;
+            if (!record.current_balance[record.latest_fees_contract_id]?.data?.debit) return false;
+            let balance =
+              record.current_balance[record.latest_fees_contract_id]?.data?.credit -
+              record.current_balance[record.latest_fees_contract_id]?.data?.debit;
+            if (balance >= 0) return false;
+            return true;
+          } else if (value == 'trash') {
+            if (!record.current_balance[record.latest_fees_contract_id]?.data?.credit) return true;
+            if (!record.current_balance[record.latest_fees_contract_id]?.data?.debit) return true;
+            return false;
+          } else {
+            return true;
+          }
         } else {
-          return !(record.summ_money > 0.0);
+          return false;
         }
       },
-
     },
     {
       title: formatMessage({ id: 'reseller_portal.Comment', defaultMessage: 'Comment' }),
