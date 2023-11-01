@@ -6,7 +6,17 @@ import {
   dateToGregorian,
   gregorianToDate,
 } from '@/pages/onnet-portal/core/utils/subroutine';
-import { Button, Card, Collapse, DatePicker, Drawer, Form, InputNumber, message } from 'antd';
+import {
+  Button,
+  Card,
+  Collapse,
+  DatePicker,
+  Drawer,
+  Form,
+  InputNumber,
+  message,
+  Radio,
+} from 'antd';
 import dayjs from 'dayjs';
 import numeral from 'numeral';
 import { Fragment, useEffect, useState } from 'react';
@@ -92,6 +102,7 @@ const RatesDrawerEditContainerServices = (props) => {
       data: {
         nomenclature_key: selectedService.nomenclature_key,
         quantity: values.quantity,
+        source_service: values.source_service ? values.source_service : 'manual_addons',
         service_ts: values.feedate ? dateToGregorian(values.feedate.toDate()) : null,
       },
     })
@@ -181,21 +192,10 @@ const RatesDrawerEditContainerServices = (props) => {
                 <Form
                   form={form}
                   name="horizontal_login"
-                  layout="inline"
+                  layout="horizontal"
                   onFinish={handleSubmit}
                   initialValues={{ quantity: 1 }}
                 >
-                  <Form.Item
-                    name="quantity"
-                    label={
-                      <span>
-                        {formatMessage({ id: 'core.Quantity', defaultMessage: 'Quantity' })}
-                      </span>
-                    }
-                  >
-                    <InputNumber min={1} max={10000} />
-                  </Form.Item>
-
                   <Form.Item
                     name="feedate"
                     label={
@@ -225,14 +225,48 @@ const RatesDrawerEditContainerServices = (props) => {
                     />
                   </Form.Item>
 
-                  <Form.Item shouldUpdate>
-                    {() => (
-                      <Button type="primary" htmlType="submit">
-                        {formatMessage({ id: 'core.AddFee', defaultMessage: 'Add fee' })}
-                      </Button>
-                    )}
+                  <Form.Item
+                    name="quantity"
+                    label={
+                      <span>
+                        {formatMessage({ id: 'core.Quantity', defaultMessage: 'Quantity' })}
+                      </span>
+                    }
+                  >
+                    <InputNumber min={1} max={10000} />
                   </Form.Item>
+
+                  <Form.Item
+                    name="source_service"
+                    label={
+                      <span>
+                        {formatMessage({
+                          id: 'core.RegistryType',
+                          defaultMessage: 'Registry type',
+                        })}
+                      </span>
+                    }
+                  >
+                    <Radio.Group defaultValue={'manual_addons'}>
+                      <Radio value="manual_addons">
+                        {formatMessage({
+                          id: 'core.OtherServicesRegistry',
+                          defaultMessage: 'Other services registry',
+                        })}
+                      </Radio>
+                      <Radio value="cnt_storage_services">
+                        {formatMessage({
+                          id: 'core.StorageRegistry',
+                          defaultMessage: 'Storage registry',
+                        })}
+                      </Radio>
+                    </Radio.Group>
+                  </Form.Item>
+
                   <Form.Item>
+                    <Button type="primary" htmlType="submit" style={{ marginRight: '1em' }}>
+                      {formatMessage({ id: 'core.AddFee', defaultMessage: 'Add fee' })}
+                    </Button>
                     <Button type="primary" onClick={handleReset}>
                       {formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
                     </Button>

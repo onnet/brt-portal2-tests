@@ -641,7 +641,7 @@ const ContainerDrawer = (props) => {
       method: 'DELETE',
       account_id: child_account.data?.id ? child_account.data?.id : maybe_account_id,
       cnt_id: selectedContainerId,
-      service_id: value.rate_jobj?.nomenclature_key,
+      service_id: [value.rate_jobj?.nomenclature_key, '-', value.ledger_type].join(''),
     })
       .then((res) => {
         console.log('zbrtsDailyFeeDoc res: ', res);

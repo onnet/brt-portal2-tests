@@ -460,6 +460,7 @@ export default {
   'core.SendToDv': 'Send reports to Docsvision',
   'core.ProformaInvoice': 'Proforma invoice',
   'core.ServicesReport': 'Services report',
+  'core.RegistryType': 'Registry type',
   'core.DepartureRegistry': 'Departure registry',
   'core.ArrivalRegistry': 'Arrival registry',
   'core.StorageRegistry': 'Storage registry',

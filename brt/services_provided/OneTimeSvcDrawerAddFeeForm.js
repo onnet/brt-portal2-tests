@@ -1,5 +1,5 @@
 import { zbrtDailyFeeManualService } from '@/pages/brt-portal/services/zbrt';
-import { Button, Checkbox, DatePicker, Form, InputNumber } from 'antd';
+import { Button, Checkbox, DatePicker, Form, InputNumber, Radio } from 'antd';
 import { useEffect } from 'react';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
@@ -45,6 +45,7 @@ let OneTimeSvcDrawerAddFeeForm = (props) => {
       data: {
         nomenclature_key: selectedService.nomenclature_key,
         quantity: values.quantity,
+        source_service: values.source_service ? values.source_service : 'manual_addons',
         rate_jobj: selectedService,
         maybe_discount_addon: values.maybe_discount,
       },
@@ -93,7 +94,7 @@ let OneTimeSvcDrawerAddFeeForm = (props) => {
     <Form
       form={form}
       name="horizontal_login"
-      layout="inline"
+      layout="horizontal"
       onFinish={handleSubmit}
       initialValues={{ maybe_discount: false, quantity: 1, feedate: today }}
     >
@@ -105,13 +106,6 @@ let OneTimeSvcDrawerAddFeeForm = (props) => {
       >
         <Checkbox />
       </Form.Item>
-      <Form.Item
-        name="quantity"
-        label={<span>{formatMessage({ id: 'core.Quantity', defaultMessage: 'Quantity' })}</span>}
-      >
-        <InputNumber min={1} max={10000} />
-      </Form.Item>
-
       <Form.Item
         name="feedate"
         label={<span>{formatMessage({ id: 'core.FeeDate', defaultMessage: 'Fee date' })}</span>}
@@ -125,15 +119,44 @@ let OneTimeSvcDrawerAddFeeForm = (props) => {
           }}
         />
       </Form.Item>
-
-      <Form.Item shouldUpdate>
-        {() => (
-          <Button type="primary" htmlType="submit">
-            {formatMessage({ id: 'core.AddFee', defaultMessage: 'Add fee' })}
-          </Button>
-        )}
+      <Form.Item
+        name="quantity"
+        label={<span>{formatMessage({ id: 'core.Quantity', defaultMessage: 'Quantity' })}</span>}
+      >
+        <InputNumber min={1} max={10000} />
       </Form.Item>
+
+      <Form.Item
+        name="source_service"
+        label={
+          <span>
+            {formatMessage({
+              id: 'core.RegistryType',
+              defaultMessage: 'Registry type',
+            })}
+          </span>
+        }
+      >
+        <Radio.Group defaultValue={'manual_addons'}>
+          <Radio value="manual_addons">
+            {formatMessage({
+              id: 'core.OtherServicesRegistry',
+              defaultMessage: 'Other services registry',
+            })}
+          </Radio>
+          <Radio value="cnt_storage_services">
+            {formatMessage({
+              id: 'core.StorageRegistry',
+              defaultMessage: 'Storage registry',
+            })}
+          </Radio>
+        </Radio.Group>
+      </Form.Item>
+
       <Form.Item>
+        <Button type="primary" htmlType="submit" style={{ marginRight: '1em' }}>
+          {formatMessage({ id: 'core.AddFee', defaultMessage: 'Add fee' })}
+        </Button>
         <Button type="primary" onClick={handleReset}>
           {formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
         </Button>
