@@ -75,9 +75,9 @@ const CustomsStorage = (props) => {
     return dataSource.find((obj) => obj.id === id);
   });
 
-  function roundToInteger(value) {
-    return Math.round(value);
-  }
+  // function roundToInteger(value) {
+  //   return Math.round(value);
+  // }
 
   const redux_state = getDvaApp()._store.getState();
 
@@ -268,13 +268,13 @@ const CustomsStorage = (props) => {
       align: 'center',
       width: 200,
     },
-    {
-      title: formatMessage({ id: 'reseller_portal.loc_name', defaultMessage: 'Box cell number' }),
-      dataIndex: 'loc_name',
-      key: 'loc_name',
-      align: 'center',
-      width: 150,
-    },
+    // {
+    //   title: formatMessage({ id: 'reseller_portal.loc_name', defaultMessage: 'Box cell number' }),
+    //   dataIndex: 'loc_name',
+    //   key: 'loc_name',
+    //   align: 'center',
+    //   width: 150,
+    // },
     {
       title: formatMessage({
         id: 'reseller_portal.phyto_vet_documents',
@@ -400,31 +400,31 @@ const CustomsStorage = (props) => {
     .filter((record) => record.customs_delivery_date)
     .filter((record) => !record.doc_date);
 
-  const totalContainers = filteredData.length > 2400 ? 2400 : filteredData.length;
+  const totalContainers = filteredData.length > 2400 ? 2400 : filteredData.length + 1;
 
   return (
     <PageContainer
-      breadcrumb={false}
-      title={formatMessage({
+      breadcrumb={ false }
+      title={ formatMessage({
         id: 'menu.svh.customs_storage',
         defaultMessage: 'Customs storage',
-      })}
-      extra={<PageContainerExtra />}
+      }) }
+      extra={ <PageContainerExtra /> }
       key="pagewrapperaappp"
     >
       <Fragment>
-        <Card hoverable className={styles.card} {...cardProps}>
+        <Card hoverable className={ styles.card } { ...cardProps }>
           <Card.Meta
             title={
               <Row justify="space-between" align="baseline">
                 <Col>
                   <HeaderSearch
-                    className={`${gh_styles.action} ${gh_styles.search}`}
+                    className={`${ gh_styles.action } ${ gh_styles.search }`}
                     style={{ marginLeft: '1em', display: 'inline-flex' }}
                     onSearch={(value) => {
                       console.log('input', value);
                     }}
-                    onChange={onSearchChange}
+                    onChange={ onSearchChange }
                   />
                 </Col>
                 <Col>
@@ -443,12 +443,12 @@ const CustomsStorage = (props) => {
                     >
                       <Checkbox.Group
                         style={{ width: '7%' }}
-                        value={visibleColumns}
-                        onChange={handleChange}
+                        value={ visibleColumns }
+                        onChange={ handleChange }
                       >
                         {columns.map((column) => (
-                          <Checkbox key={column.key} value={column.title}>
-                            {column.title}
+                          <Checkbox key={ column.key } value={ column.title }>
+                            { column.title }
                           </Checkbox>
                         ))}
                       </Checkbox.Group>
@@ -460,14 +460,14 @@ const CustomsStorage = (props) => {
             description={
               <Table
                 rowKey="id"
-                columns={allColumns}
-                dataSource={filteredData}
+                columns={ allColumns }
+                dataSource={ filteredData }
                 scroll={{
                   x: 'max-content',
                 }}
                 bordered
-                pagination={paginationJObj}
-                loading={dataSourceLoading}
+                pagination={ paginationJObj }
+                loading={ dataSourceLoading }
                 size="small"
                 style={{ backgroundColor: 'white' }}
                 rowClassName={(record) =>
@@ -480,22 +480,22 @@ const CustomsStorage = (props) => {
           />
         </Card>
         <DetailsDrawer
-          isDetailsDrawerVisible={isDetailsDrawerVisible}
-          onDetailsDrawerClose={onDetailsDrawerClose}
-          details={selectedRecord}
+          isDetailsDrawerVisible={ isDetailsDrawerVisible }
+          onDetailsDrawerClose={ onDetailsDrawerClose }
+          details={ selectedRecord }
         />
       </Fragment>
       <p>
-        <b>Общее кол-во контейнеров на СВХ:</b> {totalContainers}
+        <b>Общее кол-во контейнеров на СВХ:</b> { totalContainers }
       </p>
       <p>
-        <b>Выпущено но не вывезено:</b> {released_but_not_exported.length}
+        <b>Выпущено но не вывезено:</b> { released_but_not_exported.length }
       </p>
       <p>
-        <b>На временном хранении:</b> {not_released.length}
+        <b>На временном хранении:</b> { not_released.length }
       </p>
       <p>
-        <b>Транзит не закрыт:</b> {transit_is_not_closed.length}
+        <b>Транзит не закрыт:</b> { transit_is_not_closed.length }
       </p>
     </PageContainer>
   );
