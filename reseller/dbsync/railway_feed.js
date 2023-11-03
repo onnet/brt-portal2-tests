@@ -57,7 +57,7 @@ const RailwayFeed = (props) => {
           existingWagon.containers.push({
             id: item.id,
             is_radioactive: item.is_radioactive,
-            mismatch_seals: item.mismatch_seals,
+            act_gu23: item.act_gu23,
             name: item.name,
             customs_controlled: item.customs_controlled,
             real_discharge_finish: item.real_discharge_finish,
@@ -70,7 +70,7 @@ const RailwayFeed = (props) => {
               {
                 id: item.id,
                 is_radioactive: item.is_radioactive,
-                mismatch_seals: item.mismatch_seals,
+                act_gu23: item.act_gu23,
                 name: item.name,
                 customs_controlled: item.customs_controlled,
                 real_discharge_finish: item.real_discharge_finish,
@@ -91,7 +91,7 @@ const RailwayFeed = (props) => {
                 {
                   id: item.id,
                   is_radioactive: item.is_radioactive,
-                  mismatch_seals: item.mismatch_seals,
+                  act_gu23: item.act_gu23,
                   name: item.name,
                   customs_controlled: item.customs_controlled,
                   real_discharge_finish: item.real_discharge_finish,
@@ -152,9 +152,9 @@ const RailwayFeed = (props) => {
       align: 'center',
       children: [
         {
-          title: formatMessage({ id: 'reseller_portal.zpy', defaultMessage: 'ZPY' }),
-          dataIndex: 'mismatch_seals',
-          key: 'mismatch_seals',
+          title: formatMessage({ id: 'reseller_portal.gu_23', defaultMessage: 'GU-23' }),
+          dataIndex: 'act_gu23',
+          key: 'act_gu23',
           align: 'center',
           width: 150,
           render: (value) =>
@@ -271,7 +271,7 @@ const RailwayFeed = (props) => {
                           style={{
                             background: wagon.containers.some(
                               (container) =>
-                                container.mismatch_seals === 't' ||
+                                container.act_gu23 === 't' ||
                                 container.is_radioactive === 't' ||
                                 container.customs_controlled === 'f',
                             )
