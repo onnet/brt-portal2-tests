@@ -425,6 +425,7 @@ export default {
   'reseller_portal.train_name': 'Подача',
   'reseller_portal.departure_station': 'Станция отправления',
   'reseller_portal.forwarder': 'Экспедитор',
+  'reseller_portal.loc_name': 'Номер ячейки',
   'reseller_portal.transit_closed': 'Транзит закрыт',
   'reseller_portal.phyto_vet_documents': 'Фит-Вет Документы',
   'reseller_portal.customs_tare': 'Таможенная тара',
