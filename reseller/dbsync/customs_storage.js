@@ -152,6 +152,13 @@ const CustomsStorage = (props) => {
       },
     },
     {
+      title: formatMessage({ id: 'reseller_portal.loc_name', defaultMessage: 'Box cell number' }),
+      dataIndex: 'loc_name',
+      key: 'loc_name',
+      align: 'center',
+      width: 150,
+    },
+    {
       title: formatMessage({
         id: 'reseller_portal.transit_closing_date',
         defaultMessage: 'Transit closing date',
@@ -268,13 +275,6 @@ const CustomsStorage = (props) => {
       align: 'center',
       width: 200,
     },
-    // {
-    //   title: formatMessage({ id: 'reseller_portal.loc_name', defaultMessage: 'Box cell number' }),
-    //   dataIndex: 'loc_name',
-    //   key: 'loc_name',
-    //   align: 'center',
-    //   width: 150,
-    // },
     {
       title: formatMessage({
         id: 'reseller_portal.phyto_vet_documents',
@@ -396,9 +396,11 @@ const CustomsStorage = (props) => {
   const filteredData = uniqDataSource.filter((record) => record.term_in_date);
   const released_but_not_exported = filteredData.filter((record) => record.doc_date);
   const transit_is_not_closed = filteredData.filter((record) => !record.customs_delivery_date);
+  const storage_capacity = 2300
   const not_released = filteredData
     .filter((record) => record.customs_delivery_date)
     .filter((record) => !record.doc_date);
+  const free_temporary_storage_cells = storage_capacity - not_released.length
 
   const totalContainers = filteredData.length > 2400 ? 2400 : filteredData.length + 1;
 
@@ -412,6 +414,26 @@ const CustomsStorage = (props) => {
       extra={ <PageContainerExtra /> }
       key="pagewrapperaappp"
     >
+      <div>
+        <p>
+          <b>Емкость СВХ:</b> { storage_capacity }
+        </p>
+        <p>
+          <b>Общее кол-во контейнеров в ЗТК:</b> { totalContainers }
+        </p>
+        <p>
+          <b>Свободных ячеек  временного хранения:</b> { free_temporary_storage_cells }
+        </p>
+        <p>
+          <b>Выпущено но не вывезено:</b> { released_but_not_exported.length }
+        </p>
+        <p>
+          <b>Находится на временном хранении:</b> { not_released.length }
+        </p>
+        <p>
+          <b>Транзит не закрыт:</b> { transit_is_not_closed.length }
+        </p>
+      </div>
       <Fragment>
         <Card hoverable className={ styles.card } { ...cardProps }>
           <Card.Meta
@@ -457,6 +479,7 @@ const CustomsStorage = (props) => {
                 </Col>
               </Row>
             }
+
             description={
               <Table
                 rowKey="id"
@@ -485,18 +508,6 @@ const CustomsStorage = (props) => {
           details={ selectedRecord }
         />
       </Fragment>
-      <p>
-        <b>Общее кол-во контейнеров на СВХ:</b> { totalContainers }
-      </p>
-      <p>
-        <b>Выпущено но не вывезено:</b> { released_but_not_exported.length }
-      </p>
-      <p>
-        <b>На временном хранении:</b> { not_released.length }
-      </p>
-      <p>
-        <b>Транзит не закрыт:</b> { transit_is_not_closed.length }
-      </p>
     </PageContainer>
   );
 };
