@@ -23,9 +23,9 @@ const CustomsStorage = (props) => {
 
   const paginationJObj = {
     position: 'bottom',
-    defaultPageSize: 15,
+    defaultPageSize: 100,
     showSizeChanger: true,
-    pageSizeOptions: ['10', '15', '30', '100'],
+    pageSizeOptions: ['50', '100', '500'],
   };
 
   const [dataSource, setDataSource] = useState([]);
@@ -34,8 +34,6 @@ const CustomsStorage = (props) => {
   const [isDetailsDrawerVisible, setIsDetailsDrawerVisible] = useState(false);
   const [selectedRecord, setSelectedRecord] = useState(false);
 
-  const [rebuilds, setRebuilds] = useState(false);
-
   useEffect(() => {
     if (kz_account.data?.is_reseller) {
       getFreshRebuilds();
@@ -43,7 +41,6 @@ const CustomsStorage = (props) => {
   }, [kz_account, authority]);
 
   function getFreshRebuilds() {
-    setRebuilds(false);
     setDataSourceLoading(true);
     zbrtCustomsInside({
       account_id: kz_account.data.id,
@@ -51,7 +48,6 @@ const CustomsStorage = (props) => {
     })
       .then((resp) => {
         console.log('zbrtCustomsInside resp: ', resp.data);
-        setRebuilds(resp.data);
         setDataSales(resp.data);
         setDataSource(resp.data);
         setDataSourceLoading(false);
@@ -75,10 +71,6 @@ const CustomsStorage = (props) => {
     return dataSource.find((obj) => obj.id === id);
   });
 
-  // function roundToInteger(value) {
-  //   return Math.round(value);
-  // }
-
   const redux_state = getDvaApp()._store.getState();
 
   const columns = [
@@ -88,9 +80,19 @@ const CustomsStorage = (props) => {
       key: 'name',
       align: 'center',
       width: 150,
+      sorter: (a, b) => {
+        if (a.name && b.name) {
+          return a.name.localeCompare(b.name);
+        } else if (a.name) {
+          return 1;
+        } else if (b.name) {
+          return -1;
+        }
+        return 0;
+      },
       render: (text, record) => (
         <div style={{ color: redux_state.settings.primaryColor, cursor: 'pointer' }}>
-          {record.name}
+          { record.name }
         </div>
       ),
       onCell: (record) => {
@@ -124,7 +126,7 @@ const CustomsStorage = (props) => {
         if (record.term_in_date) {
           const date = gregorianToDate(text);
           const dateWithOffset = moment(date).subtract(3, 'hours').utcOffset(moment().utcOffset());
-          return <Moment format="DD-MM-YYYY | HH:mm">{dateWithOffset}</Moment>;
+          return <Moment format="DD-MM-YYYY | HH:mm">{ dateWithOffset }</Moment>;
         }
         return null;
       },
@@ -157,6 +159,16 @@ const CustomsStorage = (props) => {
       key: 'loc_name',
       align: 'center',
       width: 150,
+      sorter: (a, b) => {
+        if (a.loc_name && b.loc_name) {
+          return a.loc_name.localeCompare(b.loc_name);
+        } else if (a.loc_name) {
+          return 1;
+        } else if (b.loc_name) {
+          return -1;
+        }
+        return 0;
+      },
     },
     {
       title: formatMessage({
@@ -184,7 +196,7 @@ const CustomsStorage = (props) => {
         if (record.customs_delivery_date) {
           const date = gregorianToDate(text);
           const dateWithOffset = moment(date).subtract(3, 'hours');
-          return <Moment format="DD-MM-YYYY | HH:mm">{dateWithOffset}</Moment>;
+          return <Moment format="DD-MM-YYYY | HH:mm">{ dateWithOffset }</Moment>;
         }
         return null;
       },
@@ -215,7 +227,7 @@ const CustomsStorage = (props) => {
         if (record.customs_delivery_rcv_date) {
           const date = gregorianToDate(text);
           const dateWithOffset = moment(date).subtract(3, 'hours');
-          return <Moment format="DD-MM-YYYY | HH:mm">{dateWithOffset}</Moment>;
+          return <Moment format="DD-MM-YYYY | HH:mm">{ dateWithOffset }</Moment>;
         }
         return null;
       },
@@ -246,7 +258,7 @@ const CustomsStorage = (props) => {
         if (record.release_date) {
           const date = gregorianToDate(text);
           const dateWithOffset = moment(date).subtract(3, 'hours');
-          return <Moment format="DD-MM-YYYY | HH:mm">{dateWithOffset}</Moment>;
+          return <Moment format="DD-MM-YYYY | HH:mm">{ dateWithOffset }</Moment>;
         }
         return null;
       },
@@ -257,6 +269,16 @@ const CustomsStorage = (props) => {
       key: 'train_name',
       align: 'center',
       width: 200,
+      sorter: (a, b) => {
+        if (a.train_name && b.train_name) {
+          return a.train_name.localeCompare(b.train_name);
+        } else if (a.train_name) {
+          return 1;
+        } else if (b.train_name) {
+          return -1;
+        }
+        return 0;
+      },
     },
     {
       title: formatMessage({
@@ -267,6 +289,16 @@ const CustomsStorage = (props) => {
       key: 'departure_point_name',
       align: 'center',
       width: 200,
+      sorter: (a, b) => {
+        if (a.departure_point_name && b.departure_point_name) {
+          return a.departure_point_name.localeCompare(b.departure_point_name);
+        } else if (a.departure_point_name) {
+          return 1;
+        } else if (b.departure_point_name) {
+          return -1;
+        }
+        return 0;
+      },
     },
     {
       title: formatMessage({ id: 'reseller_portal.forwarder', defaultMessage: 'Forwarder' }),
@@ -274,54 +306,16 @@ const CustomsStorage = (props) => {
       key: 'forwarder',
       align: 'center',
       width: 200,
-    },
-    {
-      title: formatMessage({
-        id: 'reseller_portal.phyto_vet_documents',
-        defaultMessage: 'Phytosanitary-veterinary documents',
-      }),
-      dataIndex: 'fit_vet',
-      key: 'fit_vet',
-      align: 'center',
-      width: 100,
-      render: (value) =>
-        value === 't' ? (
-          <Space>
-            <CheckCircleTwoTone twoToneColor="#52c41a" />
-          </Space>
-        ) : (
-          <MinusCircleTwoTone twoToneColor="red" />
-        ),
-    },
-    {
-      title: formatMessage({ id: 'reseller_portal.customs_tare', defaultMessage: 'Customs tare' }),
-      dataIndex: 'customs_tare',
-      key: 'customs_tare',
-      align: 'center',
-      width: 100,
-      render: (value) =>
-        value === 't' ? (
-          <Space>
-            <CheckCircleTwoTone twoToneColor="#52c41a" />
-          </Space>
-        ) : (
-          <MinusCircleTwoTone twoToneColor="red" />
-        ),
-    },
-    {
-      title: formatMessage({ id: 'reseller_portal.ptd', defaultMessage: 'PTD' }),
-      dataIndex: 'has_pre_customs_perm',
-      key: 'has_pre_customs_perm',
-      align: 'center',
-      width: 150,
-      render: (value) =>
-        value === 't' ? (
-          <Space>
-            <CheckCircleTwoTone twoToneColor="#52c41a" />
-          </Space>
-        ) : (
-          <MinusCircleTwoTone twoToneColor="red" />
-        ),
+      sorter: (a, b) => {
+        if (a.forwarder && b.forwarder) {
+          return a.forwarder.localeCompare(b.forwarder);
+        } else if (a.forwarder) {
+          return 1;
+        } else if (b.forwarder) {
+          return -1;
+        }
+        return 0;
+      },
     },
     {
       title: formatMessage({
@@ -349,10 +343,75 @@ const CustomsStorage = (props) => {
         if (record.registration_dt_date) {
           const date = gregorianToDate(text);
           const dateWithOffset = moment(date).subtract(3, 'hours');
-          return <Moment format="DD-MM-YYYY | HH:mm">{dateWithOffset}</Moment>;
+          return <Moment format="DD-MM-YYYY | HH:mm">{ dateWithOffset }</Moment>;
         }
         return null;
       },
+    },
+    {
+      title: formatMessage({ id: 'reseller_portal.dt_number', defaultMessage: 'DT number' }),
+      dataIndex: 'cnt_dt_number',
+      key: 'cnt_dt_number',
+      align: 'center',
+      width: 150,
+      sorter: (a, b) => {
+        if (a.cnt_dt_number && b.cnt_dt_number) {
+          return a.cnt_dt_number.localeCompare(b.cnt_dt_number);
+        } else if (a.cnt_dt_number) {
+          return 1;
+        } else if (b.cnt_dt_number) {
+          return -1;
+        }
+        return 0;
+      },
+    },
+    {
+      title: formatMessage({
+        id: 'reseller_portal.phyto_vet_documents',
+        defaultMessage: 'Phytosanitary-veterinary documents',
+      }),
+      dataIndex: 'fit_vet',
+      key: 'fit_vet',
+      align: 'center',
+      width: 100,
+      render: (value) =>
+        value === 't' ? (
+          <Space>
+            <CheckCircleTwoTone twoToneColor="#52c41a"/>
+          </Space>
+        ) : (
+          <MinusCircleTwoTone twoToneColor="red"/>
+        ),
+    },
+    {
+      title: formatMessage({ id: 'reseller_portal.customs_tare', defaultMessage: 'Customs tare' }),
+      dataIndex: 'customs_tare',
+      key: 'customs_tare',
+      align: 'center',
+      width: 150,
+      render: (value) =>
+        value === 't' ? (
+          <Space>
+            <CheckCircleTwoTone twoToneColor="#52c41a"/>
+          </Space>
+        ) : (
+          <MinusCircleTwoTone twoToneColor="red"/>
+        ),
+    },
+    {
+      title: formatMessage({ id: 'reseller_portal.ptd', defaultMessage: 'PTD' }),
+      dataIndex: 'has_pre_customs_perm',
+      key: 'has_pre_customs_perm',
+      align: 'center',
+      width: 150,
+      render: (value) =>
+        value === 't' ? (
+          <Space>
+            <CheckCircleTwoTone twoToneColor="#52c41a"/>
+          </Space>
+        ) : (
+          <MinusCircleTwoTone twoToneColor="red"/>
+        ),
     },
     {
       title: formatMessage({
@@ -366,18 +425,11 @@ const CustomsStorage = (props) => {
       render: (value) =>
         value === 't' ? (
           <Space>
-            <CheckCircleTwoTone twoToneColor="#52c41a" />
+            <CheckCircleTwoTone twoToneColor="#52c41a"/>
           </Space>
         ) : (
-          <MinusCircleTwoTone twoToneColor="red" />
+          <MinusCircleTwoTone twoToneColor="red"/>
         ),
-    },
-    {
-      title: formatMessage({ id: 'reseller_portal.dt_number', defaultMessage: 'DT number' }),
-      dataIndex: 'cnt_dt_number',
-      key: 'cnt_dt_number',
-      align: 'center',
-      width: 150,
     },
   ];
 
@@ -411,27 +463,22 @@ const CustomsStorage = (props) => {
         id: 'menu.svh.customs_storage',
         defaultMessage: 'Customs storage',
       }) }
-      extra={ <PageContainerExtra /> }
+      extra={ <PageContainerExtra/> }
       key="pagewrapperaappp"
     >
       <div>
-        <p>
-          <b>Емкость СВХ:</b> { storage_capacity }
-        </p>
-        <p>
-          <b>Общее кол-во контейнеров в ЗТК:</b> { totalContainers }
-        </p>
-        <p>
-          <b>Свободных ячеек  временного хранения:</b> { free_temporary_storage_cells }
-        </p>
-        <p>
-          <b>Выпущено но не вывезено:</b> { released_but_not_exported.length }
-        </p>
-        <p>
-          <b>Находится на временном хранении:</b> { not_released.length }
-        </p>
-        <p>
-          <b>Транзит не закрыт:</b> { transit_is_not_closed.length }
+        <p style={{ display: "flex", justifyContent: "space-between" }}>
+          <b>Емкость СВХ: <span
+            style={{ color: "green" }}>{ dataSource.length > 0 ? storage_capacity : 0 }</span></b> |
+          <b>Свободных ячеек временного хранения: <span
+            style={{color: "green" }}>{ dataSource.length > 0 ? free_temporary_storage_cells : 0 }</span></b> |
+          <b>Находится на временном хранении: <span style={{ color: "green" }}>{ not_released.length }</span></b> |
+
+          <b>Общее кол-во контейнеров в ЗТК: <span
+            style={{ color: "green" }}>{ dataSource.length > 0 ? totalContainers : 0 }</span></b> |
+          <b>Выпущено но не вывезено: <span
+            style={{ color: "green" }}>{ released_but_not_exported.length }</span></b> |
+          <b>Транзит не закрыт: <span style={{ color: "green" }}>{ transit_is_not_closed.length }</span></b>
         </p>
       </div>
       <Fragment>
@@ -441,38 +488,38 @@ const CustomsStorage = (props) => {
               <Row justify="space-between" align="baseline">
                 <Col>
                   <HeaderSearch
-                    className={`${ gh_styles.action } ${ gh_styles.search }`}
+                    className={ `${ gh_styles.action } ${ gh_styles.search }` }
                     style={{ marginLeft: '1em', display: 'inline-flex' }}
-                    onSearch={(value) => {
+                    onSearch={ (value) => {
                       console.log('input', value);
                     }}
                     onChange={ onSearchChange }
                   />
                 </Col>
                 <Col>
-                  <Collapse bordered={false}>
+                  <Collapse bordered={ false }>
                     <Collapse.Panel
-                      style={{ margin: '-0.5em', width: '20em', position: 'relative' }}
+                      style={ { margin: '-0.5em', width: '20em', position: 'relative' } }
                       header={
                         <div style={{ textAlign: 'center' }}>
-                          {formatMessage({
+                          { formatMessage({
                             id: 'reseller_portal.select_column',
                             defaultMessage: 'Select column',
-                          })}
+                          }) }
                         </div>
                       }
                       key="1"
                     >
                       <Checkbox.Group
-                        style={{ width: '7%' }}
+                        style={ { width: '7%' } }
                         value={ visibleColumns }
                         onChange={ handleChange }
                       >
-                        {columns.map((column) => (
+                        { columns.map((column) => (
                           <Checkbox key={ column.key } value={ column.title }>
                             { column.title }
                           </Checkbox>
-                        ))}
+                        )) }
                       </Checkbox.Group>
                     </Collapse.Panel>
                   </Collapse>
@@ -487,13 +534,14 @@ const CustomsStorage = (props) => {
                 dataSource={ filteredData }
                 scroll={{
                   x: 'max-content',
+                  y: 600
                 }}
                 bordered
                 pagination={ paginationJObj }
                 loading={ dataSourceLoading }
                 size="small"
-                style={{ backgroundColor: 'white' }}
-                rowClassName={(record) =>
+                style={ { backgroundColor: 'white' } }
+                rowClassName={ (record) =>
                   record.roles && !record.roles?.includes('consumer_services_provided')
                     ? table_styles.no_csprole
                     : null
