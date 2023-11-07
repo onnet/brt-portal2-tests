@@ -127,10 +127,15 @@ const RailwayFeed = (props) => {
         id: 'reseller_portal.container_size',
         defaultMessage: 'Container size',
       }),
-      dataIndex: 'container_size',
-      key: 'container_size',
+      dataIndex: 'cnt_size',
+      key: 'cnt_size',
       align: 'center',
       width: 150,
+      // render: (text, record) =>
+      //   `${record.container.cnt_length}"\n
+      //    ${record.container.cnt_type} /\n
+      //    ${record.container.iso_code}`,
+      // sorter: (a, b) => a.container.cnt_length - b.container.cnt_length,
     },
     {
       title: formatMessage({
