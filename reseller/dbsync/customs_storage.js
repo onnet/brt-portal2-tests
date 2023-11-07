@@ -402,7 +402,7 @@ const CustomsStorage = (props) => {
     .filter((record) => !record.doc_date);
   const free_temporary_storage_cells = storage_capacity - not_released.length
 
-  const totalContainers = filteredData.length > 2400 ? 2400 : filteredData.length + 1;
+  const totalContainers = filteredData.length > 2300 ? 2300 : filteredData.length + 1;
 
   return (
     <PageContainer
