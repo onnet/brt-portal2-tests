@@ -39,28 +39,10 @@ const CustomsStorage = (props) => {
   const [dataSourceLoading, setDataSourceLoading] = useState(true);
   const [isDetailsDrawerVisible, setIsDetailsDrawerVisible] = useState(false);
   const [selectedRecord, setSelectedRecord] = useState(false);
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isSchemaModalOpen, setIsSchemaModalOpen] = useState(false);
+  const [isSelectColumnModalOpen, setIsSelectColumnModalOpen] = useState(false);
 
   const modalRef = useRef(null)
-
-  const showModal = () => {
-    setIsModalOpen(true);
-  };
-
-  const handleOk = () => {
-    setIsModalOpen(false);
-  };
-
-  const handleCancel = () => {
-    setIsModalOpen(false);
-  };
-
-  const handleWheel = (e) => {
-    if (modalRef.current) {
-      modalRef.current["scrollLeft"] += e.deltaY;
-    }
-  };
-
 
   useEffect(() => {
     if (kz_account.data?.is_reseller) {
@@ -502,6 +484,36 @@ const CustomsStorage = (props) => {
     setIsDetailsDrawerVisible(false);
   };
 
+  const showSchemaModal = () => {
+    setIsSchemaModalOpen(true);
+  };
+
+  const showSelectColumnModal = () => {
+    setIsSelectColumnModalOpen(true);
+  };
+
+  const handleSchemaOk = () => {
+    setIsSchemaModalOpen(false);
+  };
+
+  const handleSelectColumnOk = () => {
+    setIsSelectColumnModalOpen(false);
+  };
+
+  const handleSchemaCancel = () => {
+    setIsSchemaModalOpen(false);
+  };
+
+  const handleSelectColumnCancel = () => {
+    setIsSelectColumnModalOpen(false);
+  };
+
+  const handleWheel = (e) => {
+    if (modalRef.current) {
+      modalRef.current["scrollLeft"] += e.deltaY;
+    }
+  };
+
   const filteredData = uniqDataSource.filter((record) => record.term_in_date);
   const released_but_not_exported = filteredData.filter((record) => record.doc_date)
   const transit_is_not_closed = filteredData.filter((record) => !record.customs_delivery_date);
@@ -538,14 +550,14 @@ const CustomsStorage = (props) => {
             style={{ color: "green" }}>{ released_but_not_exported.length }</span></b>
           {/*<b>Транзит не закрыт: <span style={{ color: "green" }}>{ transit_is_not_closed.length }</span></b>*/}
 
-          <Button type="primary" onClick={showModal}>
+          <Button type="primary" onClick={ showSchemaModal }>
             Схема склада
           </Button>
           <Modal
             title="Схема склада"
-            open={isModalOpen}
-            onOk={handleOk}
-            onCancel={handleCancel}
+            open={isSchemaModalOpen}
+            onOk={handleSchemaOk}
+            onCancel={handleSchemaCancel}
           >
             <div
               ref={modalRef}
@@ -562,7 +574,6 @@ const CustomsStorage = (props) => {
               />
             </div>
           </Modal>
-
         </p>
       </div>
       <Fragment>
@@ -589,21 +600,27 @@ const CustomsStorage = (props) => {
                   <span style={{ marginLeft: '8px'}}>На временном хранении</span>
                 </div>
                 <Col>
-                  <Collapse bordered={ false }>
-                    <Collapse.Panel
-                      style={ { margin: '-0.5em', width: '20em', position: 'relative' } }
-                      header={
-                        <div style={{ textAlign: 'center' }}>
-                          { formatMessage({
-                            id: 'reseller_portal.select_column',
-                            defaultMessage: 'Select column',
-                          }) }
-                        </div>
-                      }
-                      key="1"
-                    >
+                  <Button
+                    type="primary"
+                    style={{ backgroundColor: "#339CFF" }}
+                    onClick={showSelectColumnModal}
+                  >
+                    {formatMessage({
+                      id: 'reseller_portal.select_column',
+                      defaultMessage: 'Select column',
+                    })}
+                  </Button>
+                  <Modal
+                    title={formatMessage({
+                      id: 'reseller_portal.select_column',
+                      defaultMessage: 'Select column',
+                    })}
+                    open={isSelectColumnModalOpen}
+                    onOk={handleSelectColumnOk}
+                    onCancel={handleSelectColumnCancel}
+                  >
                       <Checkbox.Group
-                        style={{ width: '7%' }}
+                        style={{ width: '40%' }}
                         value={ visibleColumns }
                         onChange={ handleChange }
                       >
@@ -613,8 +630,7 @@ const CustomsStorage = (props) => {
                           </Checkbox>
                         )) }
                       </Checkbox.Group>
-                    </Collapse.Panel>
-                  </Collapse>
+                  </Modal>
                 </Col>
               </Row>
             }
