@@ -5,17 +5,23 @@ import gh_styles from '@/pages/onnet-portal/core/components/HeaderSearch/globhea
 import styles from '@/pages/onnet-portal/core/style.less';
 import { cardProps } from '@/pages/onnet-portal/core/utils/props';
 import { gregorianToDate } from '@/pages/onnet-portal/core/utils/subroutine';
-import { CheckCircleTwoTone, MinusCircleTwoTone } from '@ant-design/icons';
+import {
+  CarryOutFilled,
+  CheckCircleTwoTone,
+  MinusCircleTwoTone
+} from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
-import { Card, Checkbox, Col, Collapse, Row, Space, Table } from 'antd';
+import { Button, Modal, Card, Checkbox, Col, Collapse, Row, Space, Table } from 'antd';
 import * as _ from 'lodash';
 import moment from 'moment';
-import { Fragment, useEffect, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import Moment from 'react-moment';
 import { connect, useIntl } from 'umi';
 import table_styles from '../../brt/components/BRTChildrenTable.less';
 import PageContainerExtra from '../../brt/components/PageContainerExtra';
 import { getDvaApp } from 'umi';
+import schemaSVX from "../../assets/warehouse_layout.jpg";
+
 
 const CustomsStorage = (props) => {
   const { kz_account, authority } = props;
@@ -33,6 +39,28 @@ const CustomsStorage = (props) => {
   const [dataSourceLoading, setDataSourceLoading] = useState(true);
   const [isDetailsDrawerVisible, setIsDetailsDrawerVisible] = useState(false);
   const [selectedRecord, setSelectedRecord] = useState(false);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const modalRef = useRef(null)
+
+  const showModal = () => {
+    setIsModalOpen(true);
+  };
+
+  const handleOk = () => {
+    setIsModalOpen(false);
+  };
+
+  const handleCancel = () => {
+    setIsModalOpen(false);
+  };
+
+  const handleWheel = (e) => {
+    if (modalRef.current) {
+      modalRef.current["scrollLeft"] += e.deltaY;
+    }
+  };
+
 
   useEffect(() => {
     if (kz_account.data?.is_reseller) {
@@ -76,7 +104,7 @@ const CustomsStorage = (props) => {
   const columns = [
     {
       title: formatMessage({ id: 'reseller_portal.number', defaultMessage: 'Number' }),
-      dataIndex: 'name',
+      dataIndex: 'name', // Номер
       key: 'name',
       align: 'center',
       width: 150,
@@ -105,7 +133,7 @@ const CustomsStorage = (props) => {
     },
     {
       title: formatMessage({ id: 'reseller_portal.arrival_date', defaultMessage: 'Arrival date' }),
-      dataIndex: 'term_in_date',
+      dataIndex: 'term_in_date', // Дата прибытия
       key: 'term_in_date',
       align: 'center',
       width: 170,
@@ -136,7 +164,7 @@ const CustomsStorage = (props) => {
         id: 'reseller_portal.number_of_carriage',
         defaultMessage: 'Number of carriage',
       }),
-      dataIndex: 'train_waggon',
+      dataIndex: 'train_waggon', // Номер вагона
       key: 'train_waggon',
       align: 'center',
       width: 100,
@@ -155,7 +183,7 @@ const CustomsStorage = (props) => {
     },
     {
       title: formatMessage({ id: 'reseller_portal.loc_name', defaultMessage: 'Box cell number' }),
-      dataIndex: 'loc_name',
+      dataIndex: 'loc_name', // Номер ячейки
       key: 'loc_name',
       align: 'center',
       width: 150,
@@ -169,13 +197,34 @@ const CustomsStorage = (props) => {
         }
         return 0;
       },
+      render: (text, record) => {
+        const isNotReleased = not_released.some((nrRecord) => nrRecord.loc_name === record.loc_name);
+        const isTransitNotClosed = transit_is_not_closed.some((tRecord) => tRecord.loc_name === record.loc_name);
+        const isTotalContainer = filteredData.some((tcRecord) => tcRecord.loc_name === record.loc_name);
+        const hasCustomsDeliveryRcvDate = record.customs_delivery_rcv_date; // Проверка на наличие customs_delivery_rcv_date
+        const notReleaseDate = !record.release_date
+
+        let backgroundColor = 'inherit';
+
+        if (isNotReleased && hasCustomsDeliveryRcvDate && notReleaseDate) {
+          backgroundColor = 'lawngreen'; // Зеленый цвет для not_released с customs_delivery_rcv_date
+        } else if (isTransitNotClosed || isTotalContainer) {
+          backgroundColor = '#cfcb00'; // Желтый цвет для transit_is_not_closed и totalContainers с customs_delivery_rcv_date
+        }
+
+        return (
+          <div style={{ backgroundColor }}>
+            {text}
+          </div>
+        );
+      },
     },
     {
       title: formatMessage({
         id: 'reseller_portal.transit_closing_date',
         defaultMessage: 'Transit closing date',
       }),
-      dataIndex: 'customs_delivery_date',
+      dataIndex: 'customs_delivery_date', // Дата закрытия транзита
       key: 'customs_delivery_date',
       align: 'center',
       width: 170,
@@ -206,7 +255,7 @@ const CustomsStorage = (props) => {
         id: 'reseller_portal.date_of_placement_on_tsw',
         defaultMessage: 'Date of placement on TSW',
       }),
-      dataIndex: 'customs_delivery_rcv_date',
+      dataIndex: 'customs_delivery_rcv_date', // дата помещения на СВХ
       key: 'customs_delivery_rcv_date',
       align: 'center',
       width: 170,
@@ -237,7 +286,7 @@ const CustomsStorage = (props) => {
         id: 'reseller_portal.release_date',
         defaultMessage: 'Date of issue',
       }),
-      dataIndex: 'release_date',
+      dataIndex: 'release_date', // Дата выпуска
       key: 'release_date',
       align: 'center',
       width: 170,
@@ -265,7 +314,7 @@ const CustomsStorage = (props) => {
     },
     {
       title: formatMessage({ id: 'reseller_portal.train_name', defaultMessage: 'Train feed' }),
-      dataIndex: 'train_name',
+      dataIndex: 'train_name', // Подача
       key: 'train_name',
       align: 'center',
       width: 200,
@@ -285,7 +334,7 @@ const CustomsStorage = (props) => {
         id: 'reseller_portal.departure_station',
         defaultMessage: 'Departure station',
       }),
-      dataIndex: 'departure_point_name',
+      dataIndex: 'departure_point_name', // Станция отправления
       key: 'departure_point_name',
       align: 'center',
       width: 200,
@@ -302,7 +351,7 @@ const CustomsStorage = (props) => {
     },
     {
       title: formatMessage({ id: 'reseller_portal.forwarder', defaultMessage: 'Forwarder' }),
-      dataIndex: 'forwarder',
+      dataIndex: 'forwarder', // Экспедитор
       key: 'forwarder',
       align: 'center',
       width: 200,
@@ -322,7 +371,7 @@ const CustomsStorage = (props) => {
         id: 'reseller_portal.dt_submission_date',
         defaultMessage: 'DT submission date',
       }),
-      dataIndex: 'registration_dt_date',
+      dataIndex: 'registration_dt_date', // Дата подачи ДТ
       key: 'registration_dt_date',
       align: 'center',
       width: 170,
@@ -350,7 +399,7 @@ const CustomsStorage = (props) => {
     },
     {
       title: formatMessage({ id: 'reseller_portal.dt_number', defaultMessage: 'DT number' }),
-      dataIndex: 'cnt_dt_number',
+      dataIndex: 'cnt_dt_number', // Номер ДТ
       key: 'cnt_dt_number',
       align: 'center',
       width: 150,
@@ -370,7 +419,7 @@ const CustomsStorage = (props) => {
         id: 'reseller_portal.phyto_vet_documents',
         defaultMessage: 'Phytosanitary-veterinary documents',
       }),
-      dataIndex: 'fit_vet',
+      dataIndex: 'fit_vet', // Фит-Вет документы
       key: 'fit_vet',
       align: 'center',
       width: 100,
@@ -385,7 +434,7 @@ const CustomsStorage = (props) => {
     },
     {
       title: formatMessage({ id: 'reseller_portal.customs_tare', defaultMessage: 'Customs tare' }),
-      dataIndex: 'customs_tare',
+      dataIndex: 'customs_tare', // Таможенная тара
       key: 'customs_tare',
       align: 'center',
       width: 150,
@@ -400,7 +449,7 @@ const CustomsStorage = (props) => {
     },
     {
       title: formatMessage({ id: 'reseller_portal.ptd', defaultMessage: 'PTD' }),
-      dataIndex: 'has_pre_customs_perm',
+      dataIndex: 'has_pre_customs_perm', // ПТД
       key: 'has_pre_customs_perm',
       align: 'center',
       width: 150,
@@ -418,7 +467,7 @@ const CustomsStorage = (props) => {
         id: 'reseller_portal.application_for_inspection',
         defaultMessage: 'Application for inspection',
       }),
-      dataIndex: 'is_inspection_req',
+      dataIndex: 'is_inspection_req', // Заявка на досмотр
       key: 'is_inspection_req',
       align: 'center',
       width: 150,
@@ -433,7 +482,15 @@ const CustomsStorage = (props) => {
     },
   ];
 
-  const [visibleColumns, setVisibleColumns] = useState(columns.map((column) => column.title));
+  const [visibleColumns, setVisibleColumns] = useState(columns
+    .filter(column => column.title !== formatMessage({
+      id: 'reseller_portal.transit_closing_date',
+      defaultMessage: 'Transit closing date',
+    }) && column.title !== formatMessage({
+      id: 'reseller_portal.release_date',
+      defaultMessage: 'Date of issue',
+    }))
+    .map((column) => column.title));
 
   const handleChange = (checkedValues) => {
     setVisibleColumns(checkedValues);
@@ -446,15 +503,16 @@ const CustomsStorage = (props) => {
   };
 
   const filteredData = uniqDataSource.filter((record) => record.term_in_date);
-  const released_but_not_exported = filteredData.filter((record) => record.doc_date);
+  const released_but_not_exported = filteredData.filter((record) => record.doc_date)
   const transit_is_not_closed = filteredData.filter((record) => !record.customs_delivery_date);
   const storage_capacity = 2300
   const not_released = filteredData
-    .filter((record) => record.customs_delivery_date)
-    .filter((record) => !record.doc_date);
+    .filter((record) => record.customs_delivery_rcv_date)
+    .filter((record) => !record.release_date);
+
   const free_temporary_storage_cells = storage_capacity - not_released.length
 
-  const totalContainers = filteredData.length > 2300 ? 2300 : filteredData.length + 1;
+  const totalContainers = filteredData.length > 2300 ? 2300 : filteredData.length;
 
   return (
     <PageContainer
@@ -477,8 +535,34 @@ const CustomsStorage = (props) => {
           <b>Общее кол-во контейнеров в ЗТК: <span
             style={{ color: "green" }}>{ dataSource.length > 0 ? totalContainers : 0 }</span></b> |
           <b>Выпущено но не вывезено: <span
-            style={{ color: "green" }}>{ released_but_not_exported.length }</span></b> |
-          <b>Транзит не закрыт: <span style={{ color: "green" }}>{ transit_is_not_closed.length }</span></b>
+            style={{ color: "green" }}>{ released_but_not_exported.length }</span></b>
+          {/*<b>Транзит не закрыт: <span style={{ color: "green" }}>{ transit_is_not_closed.length }</span></b>*/}
+
+          <Button type="primary" onClick={showModal}>
+            Схема склада
+          </Button>
+          <Modal
+            title="Схема склада"
+            open={isModalOpen}
+            onOk={handleOk}
+            onCancel={handleCancel}
+          >
+            <div
+              ref={modalRef}
+              style={{
+                overflowX: 'auto',
+                overflowY: 'hidden',
+              }}
+              onWheel={handleWheel}
+            >
+              <img
+                src={schemaSVX}
+                alt={'Схема СВХ'}
+                style={{ width: '1100%', height: 'auto' }}
+              />
+            </div>
+          </Modal>
+
         </p>
       </div>
       <Fragment>
@@ -496,6 +580,14 @@ const CustomsStorage = (props) => {
                     onChange={ onSearchChange }
                   />
                 </Col>
+                <div style={{ display: 'flex', alignItems: 'center' }}>
+                  <CarryOutFilled style={{ fontSize: '24px', color: '#cfcb00' }} />
+                  <span style={{ marginLeft: '8px' }}>Прилегающая территория</span>
+                </div>
+                <div style={{ display: 'flex', alignItems: 'center' }}>
+                  <CarryOutFilled  style={{ fontSize: '24px', color: 'lawngreen' }} />
+                  <span style={{ marginLeft: '8px'}}>На временном хранении</span>
+                </div>
                 <Col>
                   <Collapse bordered={ false }>
                     <Collapse.Panel
@@ -511,7 +603,7 @@ const CustomsStorage = (props) => {
                       key="1"
                     >
                       <Checkbox.Group
-                        style={ { width: '7%' } }
+                        style={{ width: '7%' }}
                         value={ visibleColumns }
                         onChange={ handleChange }
                       >
@@ -540,7 +632,7 @@ const CustomsStorage = (props) => {
                 pagination={ paginationJObj }
                 loading={ dataSourceLoading }
                 size="small"
-                style={ { backgroundColor: 'white' } }
+                style={{ backgroundColor: 'white' }}
                 rowClassName={ (record) =>
                   record.roles && !record.roles?.includes('consumer_services_provided')
                     ? table_styles.no_csprole
