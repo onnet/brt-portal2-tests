@@ -1239,8 +1239,9 @@ const ContainerDrawer = (props) => {
                 <Card.Meta
                   description={
                     <ContainerServicesCostPredictions
-                      selectedContainerId={selectedContainerId}
+                      selectedContainer={selectedContainer}
                       getLedgersFun={zbrtLedgersByCnt}
+                      expDataSourceLoading={expDataSourceLoading}
                     />
                   }
                 />

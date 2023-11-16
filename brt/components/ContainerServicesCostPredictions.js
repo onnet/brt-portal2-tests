@@ -13,9 +13,10 @@ const ContainerServicesCostPredictions = (props) => {
     settings,
     kz_account,
     child_account,
-    selectedContainerId,
+    selectedContainer,
     getLedgersFun,
     predictionDate,
+    expDataSourceLoading,
   } = props;
 
   const { formatMessage } = useIntl();
@@ -28,12 +29,12 @@ const ContainerServicesCostPredictions = (props) => {
 
         getLedgersFun({
           account_id: child_account.data.id,
-          cnt_id: selectedContainerId,
+          cnt_id: selectedContainer.id,
           out_ts: predictionDate ? dateToGregorian(predictionDate.toDate()) : null,
           method: 'GET',
         })
           .then((resp) => {
-            console.log('zbrtFeePredictionsByCnt resp: ', resp);
+            console.log('getLedgersFun resp: ', resp);
             setFees(
               resp.data.sort(function (a, b) {
                 return (
@@ -54,7 +55,7 @@ const ContainerServicesCostPredictions = (props) => {
           });
       }
     }
-  }, [kz_account, child_account, selectedContainerId, predictionDate]);
+  }, [kz_account, child_account, selectedContainer, predictionDate]);
 
   const columns = [
     {
@@ -132,7 +133,7 @@ const ContainerServicesCostPredictions = (props) => {
     <Table
       rowKey={(record) => record.source?.id + record.metadata?.rate_jobj?.nomenclature_key}
       dataSource={fees}
-      loading={servicesLoading}
+      loading={servicesLoading || expDataSourceLoading}
       columns={columns}
       pagination={false}
       showHeader
