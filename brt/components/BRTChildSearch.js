@@ -80,7 +80,7 @@ const BRTChildSearch = (props) => {
       })}
       style={{ width: 200 }}
       defaultActiveFirstOption={false}
-      showArrow={false}
+      suffixIcon={null}
       filterOption={false}
       onSearch={handleSearch}
       onChange={handleChange}

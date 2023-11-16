@@ -5,23 +5,17 @@ import gh_styles from '@/pages/onnet-portal/core/components/HeaderSearch/globhea
 import styles from '@/pages/onnet-portal/core/style.less';
 import { cardProps } from '@/pages/onnet-portal/core/utils/props';
 import { gregorianToDate } from '@/pages/onnet-portal/core/utils/subroutine';
-import {
-  CarryOutFilled,
-  CheckCircleTwoTone,
-  MinusCircleTwoTone
-} from '@ant-design/icons';
+import { CarryOutFilled, CheckCircleTwoTone, MinusCircleTwoTone } from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
-import { Button, Modal, Card, Checkbox, Col, Collapse, Row, Space, Table } from 'antd';
+import { Button, Card, Checkbox, Col, Modal, Row, Space, Table } from 'antd';
 import * as _ from 'lodash';
 import moment from 'moment';
 import { Fragment, useEffect, useRef, useState } from 'react';
 import Moment from 'react-moment';
-import { connect, useIntl } from 'umi';
+import { connect, getDvaApp, useIntl } from 'umi';
+import schemaSVX from '../../assets/warehouse_layout.jpg';
 import table_styles from '../../brt/components/BRTChildrenTable.less';
 import PageContainerExtra from '../../brt/components/PageContainerExtra';
-import { getDvaApp } from 'umi';
-import schemaSVX from "../../assets/warehouse_layout.jpg";
-
 
 const CustomsStorage = (props) => {
   const { kz_account, authority } = props;
@@ -42,7 +36,7 @@ const CustomsStorage = (props) => {
   const [isSchemaModalOpen, setIsSchemaModalOpen] = useState(false);
   const [isSelectColumnModalOpen, setIsSelectColumnModalOpen] = useState(false);
 
-  const modalRef = useRef(null)
+  const modalRef = useRef(null);
 
   useEffect(() => {
     if (kz_account.data?.is_reseller) {
@@ -102,7 +96,7 @@ const CustomsStorage = (props) => {
       },
       render: (text, record) => (
         <div style={{ color: redux_state.settings.primaryColor, cursor: 'pointer' }}>
-          { record.name }
+          {record.name}
         </div>
       ),
       onCell: (record) => {
@@ -136,7 +130,7 @@ const CustomsStorage = (props) => {
         if (record.term_in_date) {
           const date = gregorianToDate(text);
           const dateWithOffset = moment(date).subtract(3, 'hours').utcOffset(moment().utcOffset());
-          return <Moment format="DD-MM-YYYY | HH:mm">{ dateWithOffset }</Moment>;
+          return <Moment format="DD-MM-YYYY | HH:mm">{dateWithOffset}</Moment>;
         }
         return null;
       },
@@ -180,11 +174,17 @@ const CustomsStorage = (props) => {
         return 0;
       },
       render: (text, record) => {
-        const isNotReleased = not_released.some((nrRecord) => nrRecord.loc_name === record.loc_name);
-        const isTransitNotClosed = transit_is_not_closed.some((tRecord) => tRecord.loc_name === record.loc_name);
-        const isTotalContainer = filteredData.some((tcRecord) => tcRecord.loc_name === record.loc_name);
+        const isNotReleased = not_released.some(
+          (nrRecord) => nrRecord.loc_name === record.loc_name,
+        );
+        const isTransitNotClosed = transit_is_not_closed.some(
+          (tRecord) => tRecord.loc_name === record.loc_name,
+        );
+        const isTotalContainer = filteredData.some(
+          (tcRecord) => tcRecord.loc_name === record.loc_name,
+        );
         const hasCustomsDeliveryRcvDate = record.customs_delivery_rcv_date; // Проверка на наличие customs_delivery_rcv_date
-        const notReleaseDate = !record.release_date
+        const notReleaseDate = !record.release_date;
 
         let backgroundColor = 'inherit';
 
@@ -194,11 +194,7 @@ const CustomsStorage = (props) => {
           backgroundColor = '#cfcb00'; // Желтый цвет для transit_is_not_closed и totalContainers с customs_delivery_rcv_date
         }
 
-        return (
-          <div style={{ backgroundColor }}>
-            {text}
-          </div>
-        );
+        return <div style={{ backgroundColor }}>{text}</div>;
       },
     },
     {
@@ -227,7 +223,7 @@ const CustomsStorage = (props) => {
         if (record.customs_delivery_date) {
           const date = gregorianToDate(text);
           const dateWithOffset = moment(date).subtract(3, 'hours');
-          return <Moment format="DD-MM-YYYY | HH:mm">{ dateWithOffset }</Moment>;
+          return <Moment format="DD-MM-YYYY | HH:mm">{dateWithOffset}</Moment>;
         }
         return null;
       },
@@ -258,7 +254,7 @@ const CustomsStorage = (props) => {
         if (record.customs_delivery_rcv_date) {
           const date = gregorianToDate(text);
           const dateWithOffset = moment(date).subtract(3, 'hours');
-          return <Moment format="DD-MM-YYYY | HH:mm">{ dateWithOffset }</Moment>;
+          return <Moment format="DD-MM-YYYY | HH:mm">{dateWithOffset}</Moment>;
         }
         return null;
       },
@@ -289,7 +285,7 @@ const CustomsStorage = (props) => {
         if (record.release_date) {
           const date = gregorianToDate(text);
           const dateWithOffset = moment(date).subtract(3, 'hours');
-          return <Moment format="DD-MM-YYYY | HH:mm">{ dateWithOffset }</Moment>;
+          return <Moment format="DD-MM-YYYY | HH:mm">{dateWithOffset}</Moment>;
         }
         return null;
       },
@@ -374,7 +370,7 @@ const CustomsStorage = (props) => {
         if (record.registration_dt_date) {
           const date = gregorianToDate(text);
           const dateWithOffset = moment(date).subtract(3, 'hours');
-          return <Moment format="DD-MM-YYYY | HH:mm">{ dateWithOffset }</Moment>;
+          return <Moment format="DD-MM-YYYY | HH:mm">{dateWithOffset}</Moment>;
         }
         return null;
       },
@@ -408,10 +404,10 @@ const CustomsStorage = (props) => {
       render: (value) =>
         value === 't' ? (
           <Space>
-            <CheckCircleTwoTone twoToneColor="#52c41a"/>
+            <CheckCircleTwoTone twoToneColor="#52c41a" />
           </Space>
         ) : (
-          <MinusCircleTwoTone twoToneColor="red"/>
+          <MinusCircleTwoTone twoToneColor="red" />
         ),
     },
     {
@@ -423,10 +419,10 @@ const CustomsStorage = (props) => {
       render: (value) =>
         value === 't' ? (
           <Space>
-            <CheckCircleTwoTone twoToneColor="#52c41a"/>
+            <CheckCircleTwoTone twoToneColor="#52c41a" />
           </Space>
         ) : (
-          <MinusCircleTwoTone twoToneColor="red"/>
+          <MinusCircleTwoTone twoToneColor="red" />
         ),
     },
     {
@@ -438,10 +434,10 @@ const CustomsStorage = (props) => {
       render: (value) =>
         value === 't' ? (
           <Space>
-            <CheckCircleTwoTone twoToneColor="#52c41a"/>
+            <CheckCircleTwoTone twoToneColor="#52c41a" />
           </Space>
         ) : (
-          <MinusCircleTwoTone twoToneColor="red"/>
+          <MinusCircleTwoTone twoToneColor="red" />
         ),
     },
     {
@@ -456,23 +452,31 @@ const CustomsStorage = (props) => {
       render: (value) =>
         value === 't' ? (
           <Space>
-            <CheckCircleTwoTone twoToneColor="#52c41a"/>
+            <CheckCircleTwoTone twoToneColor="#52c41a" />
           </Space>
         ) : (
-          <MinusCircleTwoTone twoToneColor="red"/>
+          <MinusCircleTwoTone twoToneColor="red" />
         ),
     },
   ];
 
-  const [visibleColumns, setVisibleColumns] = useState(columns
-    .filter(column => column.title !== formatMessage({
-      id: 'reseller_portal.transit_closing_date',
-      defaultMessage: 'Transit closing date',
-    }) && column.title !== formatMessage({
-      id: 'reseller_portal.release_date',
-      defaultMessage: 'Date of issue',
-    }))
-    .map((column) => column.title));
+  const [visibleColumns, setVisibleColumns] = useState(
+    columns
+      .filter(
+        (column) =>
+          column.title !==
+            formatMessage({
+              id: 'reseller_portal.transit_closing_date',
+              defaultMessage: 'Transit closing date',
+            }) &&
+          column.title !==
+            formatMessage({
+              id: 'reseller_portal.release_date',
+              defaultMessage: 'Date of issue',
+            }),
+      )
+      .map((column) => column.title),
+  );
 
   const handleChange = (checkedValues) => {
     setVisibleColumns(checkedValues);
@@ -510,47 +514,62 @@ const CustomsStorage = (props) => {
 
   const handleWheel = (e) => {
     if (modalRef.current) {
-      modalRef.current["scrollLeft"] += e.deltaY;
+      modalRef.current['scrollLeft'] += e.deltaY;
     }
   };
 
   const filteredData = uniqDataSource.filter((record) => record.term_in_date);
-  const released_but_not_exported = filteredData.filter((record) => record.doc_date)
+  const released_but_not_exported = filteredData.filter((record) => record.doc_date);
   const transit_is_not_closed = filteredData.filter((record) => !record.customs_delivery_date);
-  const storage_capacity = 2300
+  const storage_capacity = 2300;
   const not_released = filteredData
     .filter((record) => record.customs_delivery_rcv_date)
     .filter((record) => !record.release_date);
 
-  const free_temporary_storage_cells = storage_capacity - not_released.length
+  const free_temporary_storage_cells = storage_capacity - not_released.length;
 
   const totalContainers = filteredData.length > 2300 ? 2300 : filteredData.length;
 
   return (
     <PageContainer
-      breadcrumb={ false }
-      title={ formatMessage({
+      breadcrumb={false}
+      title={formatMessage({
         id: 'menu.svh.customs_storage',
         defaultMessage: 'Customs storage',
-      }) }
-      extra={ <PageContainerExtra/> }
+      })}
+      extra={<PageContainerExtra />}
       key="pagewrapperaappp"
     >
       <div>
-        <p style={{ display: "flex", justifyContent: "space-between" }}>
-          <b>Емкость СВХ: <span
-            style={{ color: "green" }}>{ dataSource.length > 0 ? storage_capacity : 0 }</span></b> |
-          <b>Свободных ячеек временного хранения: <span
-            style={{color: "green" }}>{ dataSource.length > 0 ? free_temporary_storage_cells : 0 }</span></b> |
-          <b>Находится на временном хранении: <span style={{ color: "green" }}>{ not_released.length }</span></b> |
-
-          <b>Общее кол-во контейнеров в ЗТК: <span
-            style={{ color: "green" }}>{ dataSource.length > 0 ? totalContainers : 0 }</span></b> |
-          <b>Выпущено но не вывезено: <span
-            style={{ color: "green" }}>{ released_but_not_exported.length }</span></b>
+        <p style={{ display: 'flex', justifyContent: 'space-between' }}>
+          <b>
+            Емкость СВХ:{' '}
+            <span style={{ color: 'green' }}>{dataSource.length > 0 ? storage_capacity : 0}</span>
+          </b>{' '}
+          |
+          <b>
+            Свободных ячеек временного хранения:{' '}
+            <span style={{ color: 'green' }}>
+              {dataSource.length > 0 ? free_temporary_storage_cells : 0}
+            </span>
+          </b>{' '}
+          |
+          <b>
+            Находится на временном хранении:{' '}
+            <span style={{ color: 'green' }}>{not_released.length}</span>
+          </b>{' '}
+          |
+          <b>
+            Общее кол-во контейнеров в ЗТК:{' '}
+            <span style={{ color: 'green' }}>{dataSource.length > 0 ? totalContainers : 0}</span>
+          </b>{' '}
+          |
+          <b>
+            Выпущено но не вывезено:{' '}
+            <span style={{ color: 'green' }}>{released_but_not_exported.length}</span>
+          </b>
           {/*<b>Транзит не закрыт: <span style={{ color: "green" }}>{ transit_is_not_closed.length }</span></b>*/}
-
-          <Button type="primary" onClick={ showSchemaModal }>
+          <Button type="primary" onClick={showSchemaModal}>
             Схема склада
           </Button>
           <Modal
@@ -567,28 +586,24 @@ const CustomsStorage = (props) => {
               }}
               onWheel={handleWheel}
             >
-              <img
-                src={schemaSVX}
-                alt={'Схема СВХ'}
-                style={{ width: '1100%', height: 'auto' }}
-              />
+              <img src={schemaSVX} alt={'Схема СВХ'} style={{ width: '1100%', height: 'auto' }} />
             </div>
           </Modal>
         </p>
       </div>
       <Fragment>
-        <Card hoverable className={ styles.card } { ...cardProps }>
+        <Card hoverable className={styles.card} {...cardProps}>
           <Card.Meta
             title={
               <Row justify="space-between" align="baseline">
                 <Col>
                   <HeaderSearch
-                    className={ `${ gh_styles.action } ${ gh_styles.search }` }
+                    className={`${gh_styles.action} ${gh_styles.search}`}
                     style={{ marginLeft: '1em', display: 'inline-flex' }}
-                    onSearch={ (value) => {
+                    onSearch={(value) => {
                       console.log('input', value);
                     }}
-                    onChange={ onSearchChange }
+                    onChange={onSearchChange}
                   />
                 </Col>
                 <div style={{ display: 'flex', alignItems: 'center' }}>
@@ -596,14 +611,11 @@ const CustomsStorage = (props) => {
                   <span style={{ marginLeft: '8px' }}>Прилегающая территория</span>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center' }}>
-                  <CarryOutFilled  style={{ fontSize: '24px', color: 'lawngreen' }} />
-                  <span style={{ marginLeft: '8px'}}>На временном хранении</span>
+                  <CarryOutFilled style={{ fontSize: '24px', color: 'lawngreen' }} />
+                  <span style={{ marginLeft: '8px' }}>На временном хранении</span>
                 </div>
                 <Col>
-                  <Button
-                    type="dashed"
-                    onClick={showSelectColumnModal}
-                  >
+                  <Button type="dashed" onClick={showSelectColumnModal}>
                     {formatMessage({
                       id: 'reseller_portal.select_column',
                       defaultMessage: 'Select column',
@@ -618,37 +630,36 @@ const CustomsStorage = (props) => {
                     onOk={handleSelectColumnOk}
                     onCancel={handleSelectColumnCancel}
                   >
-                      <Checkbox.Group
-                        style={{ width: '40%' }}
-                        value={ visibleColumns }
-                        onChange={ handleChange }
-                      >
-                        { columns.map((column) => (
-                          <Checkbox key={ column.key } value={ column.title }>
-                            { column.title }
-                          </Checkbox>
-                        )) }
-                      </Checkbox.Group>
+                    <Checkbox.Group
+                      style={{ width: '40%' }}
+                      value={visibleColumns}
+                      onChange={handleChange}
+                    >
+                      {columns.map((column) => (
+                        <Checkbox key={column.key} value={column.title}>
+                          {column.title}
+                        </Checkbox>
+                      ))}
+                    </Checkbox.Group>
                   </Modal>
                 </Col>
               </Row>
             }
-
             description={
               <Table
                 rowKey="id"
-                columns={ allColumns }
-                dataSource={ filteredData }
+                columns={allColumns}
+                dataSource={filteredData}
                 scroll={{
                   x: 'max-content',
-                  y: 600
+                  y: 600,
                 }}
                 bordered
-                pagination={ paginationJObj }
-                loading={ dataSourceLoading }
+                pagination={paginationJObj}
+                loading={dataSourceLoading}
                 size="small"
                 style={{ backgroundColor: 'white' }}
-                rowClassName={ (record) =>
+                rowClassName={(record) =>
                   record.roles && !record.roles?.includes('consumer_services_provided')
                     ? table_styles.no_csprole
                     : null
@@ -658,9 +669,9 @@ const CustomsStorage = (props) => {
           />
         </Card>
         <DetailsDrawer
-          isDetailsDrawerVisible={ isDetailsDrawerVisible }
-          onDetailsDrawerClose={ onDetailsDrawerClose }
-          details={ selectedRecord }
+          isDetailsDrawerVisible={isDetailsDrawerVisible}
+          onDetailsDrawerClose={onDetailsDrawerClose}
+          details={selectedRecord}
         />
       </Fragment>
     </PageContainer>
