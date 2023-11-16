@@ -601,8 +601,7 @@ const CustomsStorage = (props) => {
                 </div>
                 <Col>
                   <Button
-                    type="primary"
-                    style={{ backgroundColor: "#339CFF" }}
+                    type="dashed"
                     onClick={showSelectColumnModal}
                   >
                     {formatMessage({
