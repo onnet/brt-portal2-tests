@@ -11,13 +11,13 @@ import {
   Collapse,
   DatePicker,
   Drawer,
-  message,
   Popconfirm,
   Row,
   Switch,
   Table,
   Timeline,
   Tooltip,
+  message,
 } from 'antd';
 import dayjs from 'dayjs';
 import * as _ from 'lodash';
@@ -1239,8 +1239,9 @@ const ContainerDrawer = (props) => {
                 <Card.Meta
                   description={
                     <ContainerServicesCostPredictions
-                      selectedContainerId={selectedContainerId}
+                      selectedContainer={selectedContainer}
                       getLedgersFun={zbrtLedgersByCnt}
+                      expDataSourceLoading={expDataSourceLoading}
                     />
                   }
                 />

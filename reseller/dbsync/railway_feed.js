@@ -212,7 +212,7 @@ const RailwayFeed = (props) => {
         if (record.real_discharge_finish) {
           const date = gregorianToDate(text);
           const dateWithOffset = moment(date).subtract(3, 'hours').utcOffset(moment().utcOffset());
-          return <Moment format="DD-MM-YYYY | HH:mm">{ dateWithOffset }</Moment>;
+          return <Moment format="DD-MM-YYYY | HH:mm">{dateWithOffset}</Moment>;
         }
         return null;
       },
@@ -229,17 +229,17 @@ const RailwayFeed = (props) => {
 
   return (
     <PageContainer
-      breadcrumb={ false }
-      title={ formatMessage({
+      breadcrumb={false}
+      title={formatMessage({
         id: 'menu.svh.railway_feed',
         defaultMessage: 'Railway feed',
-      }) }
+      })}
       extra={<PageContainerExtra />}
       key="pagewrapperaappp"
     >
       <Fragment>
         <Space direction="vertical">
-          <DatePicker onChange={ onChange } picker="days" format={ 'DD-MM-YYYY' } />
+          <DatePicker onChange={onChange} picker="days" format={'DD-MM-YYYY'} />
         </Space>
         <div style={{ height: '20px' }}></div>
         {groupDataJd && groupDataJd.length > 0
@@ -252,27 +252,27 @@ const RailwayFeed = (props) => {
                 return selectedDate ? elDate === selectedDate.format('DD-MM-YYYY') : true;
               })
               .map((el, index) => (
-                <Collapse style={{ marginTop: '20px' }} key={ index }>
+                <Collapse style={{ marginTop: '20px' }} key={index}>
                   <Collapse.Panel
-                    key={ index }
+                    key={index}
                     header={
                       <>
-                        <b>№ подачи: </b> { el.train_name }, <b>Дата: </b>
+                        <b>№ подачи: </b> {el.train_name}, <b>Дата: </b>
                         <Moment format="DD-MM-YYYY | HH:mm">
-                          { moment(gregorianToDate(el.real_process_start))
+                          {moment(gregorianToDate(el.real_process_start))
                             .subtract(3, 'hours')
-                            .utcOffset(moment().utcOffset()) }
+                            .utcOffset(moment().utcOffset())}
                         </Moment>
-                        , <b>№ пути: </b> {el.train_way}, <b>Количество вагонов: </b>{ ' ' }
-                        { el.wagons.length }
+                        , <b>№ пути: </b> {el.train_way}, <b>Количество вагонов: </b>{' '}
+                        {el.wagons.length}
                       </>
                     }
                   >
                     {el.wagons.map((wagon, wagonIndex) => (
-                      <Collapse key={ wagonIndex }>
+                      <Collapse key={wagonIndex}>
                         <Collapse.Panel
-                          header={ <h2>№ вагона: { wagon.train_waggon }</h2> }
-                          key={ wagonIndex }
+                          header={<h2>№ вагона: {wagon.train_waggon}</h2>}
+                          key={wagonIndex}
                           style={{
                             background: wagon.containers.some(
                               (container) =>
@@ -285,11 +285,11 @@ const RailwayFeed = (props) => {
                           }}
                         >
                           <Table
-                            columns={ columns }
-                            dataSource={ wagon.containers }
-                            bordered={ true }
-                            pagination={ false }
-                            loading={ dataSourceLoading }
+                            columns={columns}
+                            dataSource={wagon.containers}
+                            bordered={true}
+                            pagination={false}
+                            loading={dataSourceLoading}
                           />
                         </Collapse.Panel>
                       </Collapse>
