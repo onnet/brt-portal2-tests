@@ -577,6 +577,7 @@ const CustomsStorage = (props) => {
             open={isSchemaModalOpen}
             onOk={handleSchemaOk}
             onCancel={handleSchemaCancel}
+            width={1500}
           >
             <div
               ref={modalRef}
@@ -586,7 +587,7 @@ const CustomsStorage = (props) => {
               }}
               onWheel={handleWheel}
             >
-              <img src={schemaSVX} alt={'Схема СВХ'} style={{ width: '1100%', height: 'auto' }} />
+              <img src={schemaSVX} alt={'Схема СВХ'} />
             </div>
           </Modal>
         </p>

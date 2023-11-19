@@ -490,6 +490,7 @@ export default {
   'reseller_portal.train_name': 'Feed',
   'reseller_portal.departure_station': 'Departure station',
   'reseller_portal.forwarder': 'Forwarder',
+  'reseller_portal.loc_name': 'Box cell number',
   'reseller_portal.transit_closed': 'Transit closed',
   'reseller_portal.phyto_vet_documents': 'Phytosanitary-veterinary documents',
   'reseller_portal.customs_tare': 'Customs tare',
