@@ -26,6 +26,10 @@ export default [
         component: './ext/contacts',
       },
       {
+        path: '/ext/general_plan',
+        component: './ext/general_plan',
+      },
+      {
         path: '/ext/request/:requestType',
         component: './ext/request',
       },
