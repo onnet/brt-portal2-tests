@@ -1,12 +1,15 @@
-import { Collapse } from 'antd';
+import { Collapse, Card } from 'antd';
 import * as _ from 'lodash';
 import { connect, useIntl } from 'umi';
+import styles from '@/pages/onnet-portal/core/style.less';
+import { cardProps } from '@/pages/onnet-portal/core/utils/props';
 
 import ResellerUserCID from '@/pages/onnet-portal/reseller/portal/components/ResellerUserCID';
 import ResellerUserDiversion from '@/pages/onnet-portal/reseller/portal/components/ResellerUserDiversion';
 import ResellerUserMedia from '@/pages/onnet-portal/reseller/portal/components/ResellerUserMedia';
 import ResellerUserRestrictions from '@/pages/onnet-portal/reseller/portal/components/ResellerUserRestrictions';
-import ResellerUserRoles from '@/pages/onnet-portal/reseller/portal/components/ResellerUserRoles';
+import ResellerUserRoles from '@/pages/brt-portal/super_admin/portal/components/ResellerUserRoles';
+import ResellerUserIdRoles from '@/pages/brt-portal/super_admin/portal/components/ResellerUserIdRoles';
 import RsUpdateUserPassword from '@/pages/onnet-portal/reseller/portal/components/RsUpdateUserPassword';
 
 const { Panel } = Collapse;
@@ -57,7 +60,11 @@ const ResellerChildEditUser = (props) => {
         header={formatMessage({ id: 'core.UserRoles', defaultMessage: 'User roles' })}
         key="31"
       >
-        <ResellerUserRoles owner_id={selectedUser} />
+          <Card hoverable className={styles.card} {...cardProps} key="cntoperations">
+            <Card.Meta
+              description={<ResellerUserIdRoles selectedUserId={selectedUser} />}
+            />
+          </Card>
       </Panel>
     </Collapse>
   );
