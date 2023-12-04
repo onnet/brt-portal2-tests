@@ -531,7 +531,7 @@ export default {
   'menu.accounting.payments': 'Оплата услуг',
   'menu.accounting.documents': 'Документы',
   'menu.accounting.statistics': 'Статистика',
-  'core.bill_manually_added_services_only': 'учитывать только назначенные вручную',
+  'core.bill_manually_added_services_only': 'только назначенные вручную',
   'core.change_to': 'Изменить на',
   'core.number_sign': '№',
   'core.Discount': 'Скидка',
