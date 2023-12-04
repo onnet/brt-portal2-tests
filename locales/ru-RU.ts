@@ -329,7 +329,7 @@ export default {
   'core.AbsentInPortal': 'Отсутствуют в портале',
   'core.AbsentInMDM': 'Отсутствуют в МДМ',
   'core.AbsentInTOS': 'Отсутствуют в ТОС',
-  'core.no_other_other_calc': 'без прочих',
+  'core.no_other_services_calc': 'без прочих',
   'core.no_storage_services_calc': 'без хранения',
   'core.no_set_of_services_calc': 'без комплексов',
   'menu.account.center': 'Профиль',
