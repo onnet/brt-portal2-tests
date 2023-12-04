@@ -145,6 +145,6 @@ export default defineConfig({
         },
       },
     ],
-    'transform-remove-console',
+   // 'transform-remove-console',
   ],
 });

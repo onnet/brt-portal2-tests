@@ -392,6 +392,13 @@ export function zbrtDailyFeeBatchTo1C(params) {
   return kzRequest(`${accountsUrl(params)}/zbrt_daily_fee/send_to_bp1c`, params);
 }
 
+export function zbrtDailyFeeNoOtherServicesCalc(params) {
+  return kzRequest(
+    `${accountsUrl(params)}/zbrt_daily_fee/${params.daily_fee_doc_id}/no_other_services_calc`,
+    params,
+  );
+}
+
 export function zbrtDailyFeeNoStorageServicesCalc(params) {
   return kzRequest(
     `${accountsUrl(params)}/zbrt_daily_fee/${params.daily_fee_doc_id}/no_storage_services_calc`,

@@ -27,6 +27,7 @@ import {
   zbrtDailyFeeManualServicesOnly,
   zbrtDailyFeeNoSetOfServicesCalc,
   zbrtDailyFeeNoStorageServicesCalc,
+  zbrtDailyFeeNoOtherServicesCalc,
   zbrtDailyFeeTo1C,
   zbrtDailyFeeToDv,
   zbrtsDailyFee,
@@ -778,6 +779,25 @@ const ServicesProvided = (props) => {
             <span style={{ float: 'right', display: 'inline-flex', paddingRight: '1em' }}>
               {!isSmallDevice
                 ? `${formatMessage({
+                    id: 'core.no_other_services_calc',
+                    defaultMessage: 'no_other_services_calc',
+                  })}: `
+                : null}
+              <Switch
+                key={`switch${record?.id}`}
+                checked={record?.no_other_services_calc}
+                onChange={(checked, event) =>
+                  onNoOtherServicesCalcChange(record?.id, checked, event)
+                }
+                loading={expDataSourceLoading}
+                style={{ marginLeft: '0.5em', marginTop: '0.2em' }}
+                size="small"
+                disabled={!authority?.currentAuthority?.includes('allow_update_requests')}
+              />
+            </span>
+            <span style={{ float: 'right', display: 'inline-flex', paddingRight: '1em' }}>
+              {!isSmallDevice
+                ? `${formatMessage({
                     id: 'core.no_storage_services_calc',
                     defaultMessage: 'no_storage_services_calc',
                   })}: `
@@ -956,6 +976,33 @@ const ServicesProvided = (props) => {
       })
       .catch(() => {
         console.log('Oops zbrtDailyFeeManualServicesOnly errors!');
+        message.error('Something went wrong!');
+        setExpDataSourceLoading(false);
+        SetSalesState();
+      });
+  }
+
+  function onNoOtherServicesCalcChange(daily_fee_doc_id, checked, event) {
+    console.log('onNoOtherServicesCalcChange checked: ', checked);
+    console.log('onNoOtherServicesCalcChange event: ', event);
+    console.log('onNoOtherServicesCalcChange daily_fee_doc_id: ', daily_fee_doc_id);
+    event.stopPropagation();
+    setExpDataSourceLoading(true);
+    zbrtDailyFeeNoOtherServicesCalc({
+      method: 'POST',
+      account_id: child_account.data?.id,
+      daily_fee_doc_id,
+      data: {
+        no_other_services_calc: checked,
+      },
+    })
+      .then((res) => {
+        console.log('zbrtDailyFeeNoOtherServicesCalc res: ', res);
+        setExpDataSourceLoading(false);
+        setTimeout(SetSalesState(), 3000);
+      })
+      .catch(() => {
+        console.log('Oops zbrtDailyFeeNoOtherServicesCalc errors!');
         message.error('Something went wrong!');
         setExpDataSourceLoading(false);
         SetSalesState();
