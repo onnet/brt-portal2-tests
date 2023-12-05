@@ -1,21 +1,22 @@
-import { Collapse, Card } from 'antd';
-import * as _ from 'lodash';
-import { connect, useIntl } from 'umi';
 import styles from '@/pages/onnet-portal/core/style.less';
 import { cardProps } from '@/pages/onnet-portal/core/utils/props';
+import { Card, Collapse, Switch } from 'antd';
+import * as _ from 'lodash';
+import { useMediaQuery } from 'react-responsive';
+import { connect, useIntl } from 'umi';
 
+import ResellerUserIdRoles from '@/pages/brt-portal/super_admin/portal/components/ResellerUserIdRoles';
 import ResellerUserCID from '@/pages/onnet-portal/reseller/portal/components/ResellerUserCID';
 import ResellerUserDiversion from '@/pages/onnet-portal/reseller/portal/components/ResellerUserDiversion';
 import ResellerUserMedia from '@/pages/onnet-portal/reseller/portal/components/ResellerUserMedia';
 import ResellerUserRestrictions from '@/pages/onnet-portal/reseller/portal/components/ResellerUserRestrictions';
-import ResellerUserRoles from '@/pages/brt-portal/super_admin/portal/components/ResellerUserRoles';
-import ResellerUserIdRoles from '@/pages/brt-portal/super_admin/portal/components/ResellerUserIdRoles';
 import RsUpdateUserPassword from '@/pages/onnet-portal/reseller/portal/components/RsUpdateUserPassword';
 
 const { Panel } = Collapse;
 
 const ResellerChildEditUser = (props) => {
   const { selectedUser, child_full_users, child_numbers } = props;
+  const isSmallDevice = useMediaQuery({ maxWidth: 991 });
   const { formatMessage } = useIntl();
 
   if (!selectedUser) return null;
@@ -56,15 +57,39 @@ const ResellerChildEditUser = (props) => {
       >
         <RsUpdateUserPassword owner_id={selectedUser} />
       </Panel>
+      <Panel header={formatMessage({ id: 'core.UserRoles', defaultMessage: 'User roles' })} key="3">
+        <Card hoverable className={styles.card} {...cardProps} key="reselleruserroles">
+          <Card.Meta description={<ResellerUserIdRoles selectedUserId={selectedUser} />} />
+        </Card>
+      </Panel>
       <Panel
-        header={formatMessage({ id: 'core.UserRoles', defaultMessage: 'User roles' })}
-        key="31"
-      >
-          <Card hoverable className={styles.card} {...cardProps} key="cntoperations">
-            <Card.Meta
-              description={<ResellerUserIdRoles selectedUserId={selectedUser} />}
+        header={formatMessage({ id: 'core.IP_ACL', defaultMessage: 'IP ACL' })}
+        extra={
+          <span
+            onClick={(e) => e.stopPropagation()}
+            style={{ float: 'right', display: 'inline-flex' }}
+          >
+            {!isSmallDevice
+              ? `${formatMessage({
+                  id: 'core.allow_update_requests',
+                  defaultMessage: 'allow update requests',
+                })}: `
+              : null}
+            <Switch
+              key={`switch${selectedUser}`}
+              checked={selectedContainer?.manual_services_only}
+              onChange={(checked, event) => onAllowUpdateRequestsChange(checked, event)}
+              loading={expDataSourceLoading}
+              style={{ marginLeft: '0.5em', marginTop: '0.2em' }}
+              size="small"
             />
-          </Card>
+          </span>
+        }
+        key="4"
+      >
+        <Card hoverable className={styles.card} {...cardProps} key="ipaclcard">
+          <Card.Meta description={<ResellerUserIdRoles selectedUserId={selectedUser} />} />
+        </Card>
       </Panel>
     </Collapse>
   );

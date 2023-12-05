@@ -30,11 +30,17 @@ export function zbrtUserBRT(params) {
 }
 
 export function zbrtUserAddRole(params) {
-  return kzRequest(`${accountsUrl(params)}/zbrt_users/${params.user_id}/add_role/${params.role}`, params);
+  return kzRequest(
+    `${accountsUrl(params)}/zbrt_users/${params.user_id}/add_role/${params.role}`,
+    params,
+  );
 }
 
 export function zbrtUserRemoveRole(params) {
-  return kzRequest(`${accountsUrl(params)}/zbrt_users/${params.user_id}/remove_role/${params.role}`, params);
+  return kzRequest(
+    `${accountsUrl(params)}/zbrt_users/${params.user_id}/remove_role/${params.role}`,
+    params,
+  );
 }
 
 export function zbrtChildren(params) {

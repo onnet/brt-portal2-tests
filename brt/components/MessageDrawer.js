@@ -14,9 +14,9 @@ import {
   Drawer,
   Form,
   List,
+  message as ant_message,
   Tooltip,
   Upload,
-  message as ant_message,
 } from 'antd';
 import { Fragment, useEffect, useState } from 'react';
 import ReactHtmlParser from 'react-html-parser';

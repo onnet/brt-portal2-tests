@@ -10,7 +10,7 @@ import { connect, useIntl } from 'umi';
 import ResellerChildEditUser from '../ResellerChildEditUser';
 import ResellerCreateUser from '../ResellerCreateUser';
 import RsChildUserParagraph from '../RsChildUserParagraph';
-import RsChildUserPrivLevel from '../RsChildUserPrivLevel';
+//import RsChildUserPrivLevel from '../RsChildUserPrivLevel';
 
 const { confirm } = Modal;
 
@@ -133,15 +133,15 @@ const UsersList = (props) => {
         />
       ),
     },
-    {
-      title: formatMessage({ id: 'core.Privilege', defaultMessage: 'Privilege' }),
-      dataIndex: 'priv_level',
-      key: 'priv_level',
-      align: 'center',
-      render: (text, record) => (
-        <RsChildUserPrivLevel owner_id={record.id} style={{ marginBottom: '0' }} />
-      ),
-    },
+    //    {
+    //      title: formatMessage({ id: 'core.Privilege', defaultMessage: 'Privilege' }),
+    //      dataIndex: 'priv_level',
+    //      key: 'priv_level',
+    //      align: 'center',
+    //      render: (text, record) => (
+    //        <RsChildUserPrivLevel owner_id={record.id} style={{ marginBottom: '0' }} />
+    //      ),
+    //    },
     {
       dataIndex: 'id',
       key: 'edit_user',
