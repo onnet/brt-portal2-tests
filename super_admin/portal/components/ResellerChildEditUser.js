@@ -1,7 +1,9 @@
+import { zbrtUser, zbrtUserAllowUpdateRequests } from '@/pages/brt-portal/services/zbrt';
 import styles from '@/pages/onnet-portal/core/style.less';
 import { cardProps } from '@/pages/onnet-portal/core/utils/props';
 import { Card, Collapse, Switch } from 'antd';
 import * as _ from 'lodash';
+import { useEffect, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
 
@@ -15,12 +17,51 @@ import RsUpdateUserPassword from '@/pages/onnet-portal/reseller/portal/component
 const { Panel } = Collapse;
 
 const ResellerChildEditUser = (props) => {
-  const { selectedUser, child_full_users, child_numbers } = props;
+  const { selectedUserId, child_account, child_full_users, child_numbers } = props;
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
   const { formatMessage } = useIntl();
 
-  if (!selectedUser) return null;
-  if (!child_full_users[selectedUser]) return null;
+  if (!selectedUserId) return null;
+  if (!child_full_users[selectedUserId]) return null;
+
+  const [zbrtUserData, setZbrtUserData] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+
+  useEffect(() => {
+    if (child_account.data) {
+      RefreshState();
+    }
+  }, [child_account, selectedUserId]);
+
+  function RefreshState() {
+    if (selectedUserId) {
+      setIsLoading(true);
+      zbrtUser({
+        account_id: child_account.data?.id,
+        owner_id: selectedUserId,
+        method: 'GET',
+      })
+        .then((resp) => {
+          setZbrtUserData(resp.data);
+          setIsLoading(false);
+        })
+        .catch(() => console.log('zbrtUser errors!'));
+    }
+  }
+
+  const onAllowUpdateRequestsChange = (checked) => {
+    setIsLoading(true);
+    zbrtUserAllowUpdateRequests({
+      method: 'PUT',
+      account_id: child_account.data?.id,
+      user_id: selectedUserId,
+      data: {
+        allow_update_requests: checked,
+      },
+    }).then(() => {
+      RefreshState();
+    });
+  };
 
   return (
     <Collapse accordion defaultActiveKey="2">
@@ -31,22 +72,22 @@ const ResellerChildEditUser = (props) => {
         >
           <Collapse accordion>
             <Panel header={formatMessage({ id: 'core.CID', defaultMessage: 'CID' })} key="11">
-              <ResellerUserCID owner_id={selectedUser} />
+              <ResellerUserCID owner_id={selectedUserId} />
             </Panel>
             <Panel
               header={formatMessage({ id: 'core.Diversion', defaultMessage: 'Diversion' })}
               key="12"
             >
-              <ResellerUserDiversion owner_id={selectedUser} />
+              <ResellerUserDiversion owner_id={selectedUserId} />
             </Panel>
             <Panel header={formatMessage({ id: 'core.Media', defaultMessage: 'Media' })} key="13">
-              <ResellerUserMedia owner_id={selectedUser} />
+              <ResellerUserMedia owner_id={selectedUserId} />
             </Panel>
             <Panel
               header={formatMessage({ id: 'core.Restrictions', defaultMessage: 'Restrictions' })}
               key="14"
             >
-              <ResellerUserRestrictions owner_id={selectedUser} />
+              <ResellerUserRestrictions owner_id={selectedUserId} />
             </Panel>
           </Collapse>
         </Panel>
@@ -55,11 +96,11 @@ const ResellerChildEditUser = (props) => {
         header={formatMessage({ id: 'core.Change_password', defaultMessage: 'Change password' })}
         key="2"
       >
-        <RsUpdateUserPassword owner_id={selectedUser} />
+        <RsUpdateUserPassword owner_id={selectedUserId} />
       </Panel>
       <Panel header={formatMessage({ id: 'core.UserRoles', defaultMessage: 'User roles' })} key="3">
         <Card hoverable className={styles.card} {...cardProps} key="reselleruserroles">
-          <Card.Meta description={<ResellerUserIdRoles selectedUserId={selectedUser} />} />
+          <Card.Meta description={<ResellerUserIdRoles selectedUserId={selectedUserId} />} />
         </Card>
       </Panel>
       <Panel
@@ -76,10 +117,10 @@ const ResellerChildEditUser = (props) => {
                 })}: `
               : null}
             <Switch
-              key={`switch${selectedUser}`}
-              checked={selectedContainer?.manual_services_only}
-              onChange={(checked, event) => onAllowUpdateRequestsChange(checked, event)}
-              loading={expDataSourceLoading}
+              key={`switch${selectedUserId}`}
+              checked={!!zbrtUserData?.roles?.includes('allow_update_requests')}
+              onChange={(checked) => onAllowUpdateRequestsChange(checked)}
+              loading={isLoading}
               style={{ marginLeft: '0.5em', marginTop: '0.2em' }}
               size="small"
             />
@@ -88,14 +129,15 @@ const ResellerChildEditUser = (props) => {
         key="4"
       >
         <Card hoverable className={styles.card} {...cardProps} key="ipaclcard">
-          <Card.Meta description={<ResellerUserIdRoles selectedUserId={selectedUser} />} />
+          <Card.Meta description={<ResellerUserIdRoles selectedUserId={selectedUserId} />} />
         </Card>
       </Panel>
     </Collapse>
   );
 };
 
-export default connect(({ child_full_users, child_numbers }) => ({
+export default connect(({ child_full_users, child_numbers, child_account }) => ({
   child_full_users,
   child_numbers,
+  child_account,
 }))(ResellerChildEditUser);

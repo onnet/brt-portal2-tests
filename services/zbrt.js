@@ -29,6 +29,13 @@ export function zbrtUserBRT(params) {
   return kzRequest(`${accountsUrl(params)}/zbrt_users/${params.user_id}/brt_www`, params);
 }
 
+export function zbrtUserAllowUpdateRequests(params) {
+  return kzRequest(
+    `${accountsUrl(params)}/zbrt_users/${params.user_id}/allow_update_requests`,
+    params,
+  );
+}
+
 export function zbrtUserAddRole(params) {
   return kzRequest(
     `${accountsUrl(params)}/zbrt_users/${params.user_id}/add_role/${params.role}`,

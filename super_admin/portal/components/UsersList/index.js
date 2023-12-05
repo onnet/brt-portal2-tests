@@ -20,7 +20,7 @@ const UsersList = (props) => {
 
   const [dataSource, setDataSource] = useState([]);
   const [isDrawerVisible, setIsDrawerVisible] = useState(false);
-  const [selectedUser, setSelectedUser] = useState(false);
+  const [selectedUserId, setSelectedUserId] = useState(false);
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
 
   useEffect(() => {
@@ -150,7 +150,7 @@ const UsersList = (props) => {
         <EditOutlined
           style={{ color: settings.primaryColor }}
           onClick={() => {
-            setSelectedUser(record.id);
+            setSelectedUserId(record.id);
             dispatch({
               type: 'child_full_users/refresh',
               payload: { account_id: account.data.id, owner_id: record.id },
@@ -219,12 +219,12 @@ const UsersList = (props) => {
       </Card>
       <Drawer
         title={
-          full_users[selectedUser] ? (
+          full_users[selectedUserId] ? (
             <span>
               {formatMessage({ id: 'core.Edit_user', defaultMessage: 'Edit user' })}
               <b style={{ color: settings.primaryColor }}>
                 {' '}
-                {full_users[selectedUser].data.username}
+                {full_users[selectedUserId].data.username}
               </b>
             </span>
           ) : null
@@ -234,7 +234,7 @@ const UsersList = (props) => {
         onClose={onDrawerClose}
         open={isDrawerVisible}
       >
-        <ResellerChildEditUser selectedUser={selectedUser} />
+        <ResellerChildEditUser selectedUserId={selectedUserId} />
       </Drawer>
     </Fragment>
   );
