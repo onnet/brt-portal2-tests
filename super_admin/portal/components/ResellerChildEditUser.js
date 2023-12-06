@@ -1,12 +1,14 @@
 import { zbrtUser, zbrtUserAllowUpdateRequests } from '@/pages/brt-portal/services/zbrt';
 import styles from '@/pages/onnet-portal/core/style.less';
-import { cardProps } from '@/pages/onnet-portal/core/utils/props';
+import { cardProps, reactJsonProps } from '@/pages/onnet-portal/core/utils/props';
 import { Card, Collapse, Switch } from 'antd';
 import * as _ from 'lodash';
 import { useEffect, useState } from 'react';
+import ReactJson from 'react-json-view';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
 
+import ResellerUserIdACL from '@/pages/brt-portal/super_admin/portal/components/ResellerUserIdACL';
 import ResellerUserIdRoles from '@/pages/brt-portal/super_admin/portal/components/ResellerUserIdRoles';
 import ResellerUserCID from '@/pages/onnet-portal/reseller/portal/components/ResellerUserCID';
 import ResellerUserDiversion from '@/pages/onnet-portal/reseller/portal/components/ResellerUserDiversion';
@@ -129,7 +131,20 @@ const ResellerChildEditUser = (props) => {
         key="4"
       >
         <Card hoverable className={styles.card} {...cardProps} key="ipaclcard">
-          <Card.Meta description={<ResellerUserIdRoles selectedUserId={selectedUserId} />} />
+          <Card.Meta description={<ResellerUserIdACL selectedUserId={selectedUserId} />} />
+        </Card>
+      </Panel>
+      <Panel
+        header={`${formatMessage({
+          id: 'core.Details',
+          defaultMessage: 'Details',
+        })}`}
+        key="5"
+      >
+        <Card hoverable className={styles.card} {...cardProps} key="craneoperations">
+          <Card.Meta
+            description={<ReactJson src={_.omit(zbrtUserData, 'tosweb')} {...reactJsonProps} />}
+          />
         </Card>
       </Panel>
     </Collapse>
