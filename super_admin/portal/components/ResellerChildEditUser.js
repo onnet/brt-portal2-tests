@@ -8,7 +8,7 @@ import ReactJson from 'react-json-view';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
 
-import ResellerUserIdACL from '@/pages/brt-portal/super_admin/portal/components/ResellerUserIdACL';
+import ResellerUserIPACL from '@/pages/brt-portal/super_admin/portal/components/ResellerUserIPACL';
 import ResellerUserIdRoles from '@/pages/brt-portal/super_admin/portal/components/ResellerUserIdRoles';
 import ResellerUserCID from '@/pages/onnet-portal/reseller/portal/components/ResellerUserCID';
 import ResellerUserDiversion from '@/pages/onnet-portal/reseller/portal/components/ResellerUserDiversion';
@@ -131,7 +131,7 @@ const ResellerChildEditUser = (props) => {
         key="4"
       >
         <Card hoverable className={styles.card} {...cardProps} key="ipaclcard">
-          <Card.Meta description={<ResellerUserIdACL selectedUserId={selectedUserId} />} />
+          <Card.Meta description={<ResellerUserIPACL selectedUserId={selectedUserId} />} />
         </Card>
       </Panel>
       <Panel

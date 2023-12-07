@@ -1,10 +1,8 @@
-import React from 'react';
 import { zbrtUser, zbrtUserAddRole, zbrtUserRemoveRole } from '@/pages/brt-portal/services/zbrt';
-import { Table, Button } from 'antd';
+import { Button, Form, Popconfirm, Table } from 'antd';
 import * as _ from 'lodash';
-import { useEffect, useState } from 'react';
+import React, { useContext, useEffect, useRef, useState } from 'react';
 import { connect } from 'umi';
-
 
 const EditableContext = React.createContext(null);
 const EditableRow = ({ index, ...props }) => {
@@ -158,6 +156,13 @@ const ResellerUserIdRoles = (props) => {
     },
   ]);
 
+  const [count, setCount] = useState(availableRoles.length);
+
+  const handleDelete = (key) => {
+    const newData = dataSource.filter((item) => item.key !== key);
+    setDataSource(newData);
+  };
+
   const handleAdd = () => {
     const newData = {
       key: count,
@@ -185,6 +190,42 @@ const ResellerUserIdRoles = (props) => {
       cell: EditableCell,
     },
   };
+
+  const defaultColumns = [
+    {
+      title: 'IP address/network',
+      dataIndex: 'ip_addr_network',
+      width: '70%',
+      editable: true,
+      render: (_, record) => record,
+    },
+    {
+      title: 'operation',
+      dataIndex: 'operation',
+      render: (_, record) =>
+        dataSource.length >= 1 ? (
+          <Popconfirm title="Sure to delete?" onConfirm={() => handleDelete(record.key)}>
+            <a>Delete</a>
+          </Popconfirm>
+        ) : null,
+    },
+  ];
+
+  const columns = defaultColumns.map((col) => {
+    if (!col.editable) {
+      return col;
+    }
+    return {
+      ...col,
+      onCell: (record) => ({
+        record,
+        editable: col.editable,
+        dataIndex: col.dataIndex,
+        title: col.title,
+        handleSave,
+      }),
+    };
+  });
 
   return (
     <div>
