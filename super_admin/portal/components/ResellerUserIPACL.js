@@ -1,5 +1,12 @@
-import { zbrtUser, zbrtUserAddRole, zbrtUserRemoveRole } from '@/pages/brt-portal/services/zbrt';
-import { Button, Form, Popconfirm, Table } from 'antd';
+import {
+  zbrtUser,
+  zbrtUserAddIPNet,
+  zbrtUserAddRole,
+  zbrtUserRemoveIPNet,
+  zbrtUserRemoveRole,
+} from '@/pages/brt-portal/services/zbrt';
+import { DeleteOutlined, PlusCircleOutlined } from '@ant-design/icons';
+import { Form, Input, Popconfirm, Table } from 'antd';
 import * as _ from 'lodash';
 import React, { useContext, useEffect, useRef, useState } from 'react';
 import { connect } from 'umi';
@@ -88,16 +95,20 @@ const ResellerUserIdRoles = (props) => {
   const [roles, setRoles] = useState([]);
   const [availableRoles, setAvailableRoles] = useState([]);
   const [ipWhitelist, setIpWhitelist] = useState([]);
+  const [dataSource, setDataSource] = useState([]);
+  const [count, setCount] = useState(dataSource.length);
 
-  const { dispatch, kz_account, brt_account, child_account, selectedUserId } = props;
+  const { dispatch, settings, kz_account, brt_account, child_account, selectedUserId } = props;
 
   useEffect(() => {
+    console.log('Inside useEffect');
     if (kz_account.data && child_account.data) {
       RefreshState();
     }
   }, [kz_account, child_account, selectedUserId]);
 
   function RefreshState() {
+    console.log('Inside RefreshState');
     if (selectedUserId) {
       zbrtUser({
         account_id: child_account.data?.id,
@@ -108,6 +119,15 @@ const ResellerUserIdRoles = (props) => {
           setRoles(_.get(resp.data, 'roles', []));
           setIpWhitelist(_.get(resp.data, 'ip_whitelist', []));
           setAvailableRoles(_.get(resp.data, 'available_roles', []));
+          setDataSource(
+            _.get(resp.data, 'ip_whitelist', []).map((value, index) => {
+              return {
+                key: index,
+                ip_addr_network: value,
+              };
+            }),
+          );
+          setCount(_.get(resp.data, 'ip_whitelist', []).length);
           setIsLoading({});
         })
         .catch(() => console.log('zbrtUser errors!'));
@@ -143,37 +163,41 @@ const ResellerUserIdRoles = (props) => {
     }
   };
 
-  //  ipWhitelist.map((role) => (
-
-  const [dataSource, setDataSource] = useState([
-    {
-      key: '0',
-      name: 'Edward King 0',
-    },
-    {
-      key: '1',
-      name: 'Edward King 1',
-    },
-  ]);
-
-  const [count, setCount] = useState(availableRoles.length);
-
-  const handleDelete = (key) => {
-    const newData = dataSource.filter((item) => item.key !== key);
-    setDataSource(newData);
+  const handleDelete = (ip_addr_network) => {
+    console.log('!!!!!!! handleDelete ip_addr_network: ', ip_addr_network);
+    zbrtUserRemoveIPNet({
+      method: 'DELETE',
+      account_id: child_account.data?.id,
+      user_id: selectedUserId,
+      ip_addr_network,
+    }).then(() => {
+      RefreshState();
+    });
   };
 
   const handleAdd = () => {
     const newData = {
       key: count,
-      name: `Edward King ${count}`,
-      age: '32',
-      address: `London, Park Lane no. ${count}`,
+      ip_addr_network: `Please add IP address/network ${count}`,
     };
     setDataSource([...dataSource, newData]);
     setCount(count + 1);
   };
+
+  //  const handleAdd = (ip_addr_network) => {
+  //	  console.log("!!!!!!! handleAdd ip_addr_network: ", ip_addr_network);
+  //      zbrtUserAddIPNet({
+  //        method: 'PUT',
+  //        account_id: child_account.data?.id,
+  //        user_id: selectedUserId,
+  //        ip_addr_network,
+  //      }).then(() => {
+  //        RefreshState();
+  //      });
+  //  };
+
   const handleSave = (row) => {
+    console.log('handleSave row: ', row);
     const newData = [...dataSource];
     const index = newData.findIndex((item) => row.key === item.key);
     const item = newData[index];
@@ -182,6 +206,14 @@ const ResellerUserIdRoles = (props) => {
       ...row,
     });
     setDataSource(newData);
+    zbrtUserAddIPNet({
+      method: 'PUT',
+      account_id: child_account.data?.id,
+      user_id: selectedUserId,
+      ip_addr_network: row?.ip_addr_network,
+    }).then(() => {
+      RefreshState();
+    });
   };
 
   const components = {
@@ -197,15 +229,25 @@ const ResellerUserIdRoles = (props) => {
       dataIndex: 'ip_addr_network',
       width: '70%',
       editable: true,
-      render: (_, record) => record,
+      render: (_, record) => record.ip_addr_network,
     },
     {
       title: 'operation',
       dataIndex: 'operation',
       render: (_, record) =>
         dataSource.length >= 1 ? (
-          <Popconfirm title="Sure to delete?" onConfirm={() => handleDelete(record.key)}>
-            <a>Delete</a>
+          <Popconfirm
+            title="Sure to delete?"
+            onConfirm={() => handleDelete(record.ip_addr_network)}
+          >
+            <DeleteOutlined
+              style={{
+                marginLeft: '1em',
+                display: 'inline-flex',
+                cursor: 'pointer',
+                color: settings.primaryColor,
+              }}
+            />
           </Popconfirm>
         ) : null,
     },
@@ -229,15 +271,16 @@ const ResellerUserIdRoles = (props) => {
 
   return (
     <div>
-      <Button
-        onClick={handleAdd}
-        type="primary"
+      <PlusCircleOutlined
         style={{
-          marginBottom: 16,
+          marginLeft: '1em',
+          marginBottom: '1em',
+          display: 'inline-flex',
+          cursor: 'pointer',
+          color: settings.primaryColor,
         }}
-      >
-        Add a row
-      </Button>
+        onClick={handleAdd}
+      />
       <Table
         components={components}
         rowClassName={() => 'editable-row'}
@@ -249,7 +292,8 @@ const ResellerUserIdRoles = (props) => {
   );
 };
 
-export default connect(({ kz_account, brt_account, child_account }) => ({
+export default connect(({ settings, kz_account, brt_account, child_account }) => ({
+  settings,
   kz_account,
   brt_account,
   child_account,
