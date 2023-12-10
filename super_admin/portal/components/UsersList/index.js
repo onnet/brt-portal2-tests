@@ -1,8 +1,7 @@
-import info_details_fun from '@/pages/onnet-portal/core/components/info_details';
 import { kzUser } from '@/pages/onnet-portal/core/services/kazoo';
 import styles from '@/pages/onnet-portal/core/style.less';
 import { cardProps } from '@/pages/onnet-portal/core/utils/props';
-import { DeleteOutlined, EditOutlined, InfoCircleOutlined } from '@ant-design/icons';
+import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
 import { Card, Drawer, Modal, Switch, Table } from 'antd';
 import { Fragment, useEffect, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
@@ -171,22 +170,22 @@ const UsersList = (props) => {
         />
       ),
     },
-    {
-      dataIndex: 'id',
-      key: 'id',
-      align: 'center',
-      render: (text, record) => (
-        <InfoCircleOutlined
-          style={{ color: settings.primaryColor }}
-          onClick={(event) => {
-            console.log('event', event);
-            const result = dataSource.find(({ id }) => id === record.id);
-            console.log('result', result);
-            info_details_fun(full_users[record.id].data);
-          }}
-        />
-      ),
-    },
+    //    {
+    //      dataIndex: 'id',
+    //      key: 'id',
+    //      align: 'center',
+    //      render: (text, record) => (
+    //        <InfoCircleOutlined
+    //          style={{ color: settings.primaryColor }}
+    //          onClick={(event) => {
+    //            console.log('event', event);
+    //            const result = dataSource.find(({ id }) => id === record.id);
+    //            console.log('result', result);
+    //            info_details_fun(full_users[record.id].data);
+    //          }}
+    //        />
+    //      ),
+    //    },
   ];
 
   const onDrawerClose = () => {

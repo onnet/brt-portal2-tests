@@ -1,4 +1,5 @@
 import { zbrtUser, zbrtUserAllowUpdateRequests } from '@/pages/brt-portal/services/zbrt';
+import { kzUser } from '@/pages/onnet-portal/core/services/kazoo';
 import styles from '@/pages/onnet-portal/core/style.less';
 import { cardProps, reactJsonProps } from '@/pages/onnet-portal/core/utils/props';
 import { Card, Collapse, Switch } from 'antd';
@@ -27,13 +28,29 @@ const ResellerChildEditUser = (props) => {
   if (!child_full_users[selectedUserId]) return null;
 
   const [zbrtUserData, setZbrtUserData] = useState(false);
+  const [kzUserData, setKzUserData] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
     if (child_account.data) {
+      RefreshKzUser();
       RefreshState();
     }
   }, [child_account, selectedUserId]);
+
+  function RefreshKzUser() {
+    if (selectedUserId) {
+      kzUser({
+        account_id: child_account.data?.id,
+        owner_id: selectedUserId,
+        method: 'GET',
+      })
+        .then((resp) => {
+          setKzUserData(resp.data);
+        })
+        .catch(() => console.log('kzUser errors!'));
+    }
+  }
 
   function RefreshState() {
     if (selectedUserId) {
@@ -141,9 +158,15 @@ const ResellerChildEditUser = (props) => {
         })}`}
         key="5"
       >
-        <Card hoverable className={styles.card} {...cardProps} key="craneoperations">
+        <Card hoverable className={styles.card} {...cardProps} key="userdetails">
           <Card.Meta
-            description={<ReactJson src={_.omit(zbrtUserData, 'tosweb')} {...reactJsonProps} />}
+            description={
+              <>
+                <ReactJson src={kzUserData} {...reactJsonProps} />
+                <br />
+                <ReactJson src={_.omit(zbrtUserData, 'tosweb')} {...reactJsonProps} />
+              </>
+            }
           />
         </Card>
       </Panel>

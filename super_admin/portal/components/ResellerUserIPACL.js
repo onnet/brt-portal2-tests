@@ -211,7 +211,7 @@ const ResellerUserIdRoles = (props) => {
       account_id: child_account.data?.id,
       user_id: selectedUserId,
       ip_addr_network: row?.ip_addr_network,
-        data: {},
+      data: {},
     }).then(() => {
       RefreshState();
     });
