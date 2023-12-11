@@ -1,8 +1,7 @@
-import info_details_fun from '@/pages/onnet-portal/core/components/info_details';
 import { kzUser } from '@/pages/onnet-portal/core/services/kazoo';
 import styles from '@/pages/onnet-portal/core/style.less';
 import { cardProps } from '@/pages/onnet-portal/core/utils/props';
-import { DeleteOutlined, EditOutlined, InfoCircleOutlined } from '@ant-design/icons';
+import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
 import { Card, Drawer, Modal, Switch, Table } from 'antd';
 import { Fragment, useEffect, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
@@ -10,7 +9,7 @@ import { connect, useIntl } from 'umi';
 import ResellerChildEditUser from '../ResellerChildEditUser';
 import ResellerCreateUser from '../ResellerCreateUser';
 import RsChildUserParagraph from '../RsChildUserParagraph';
-import RsChildUserPrivLevel from '../RsChildUserPrivLevel';
+//import RsChildUserPrivLevel from '../RsChildUserPrivLevel';
 
 const { confirm } = Modal;
 
@@ -20,7 +19,7 @@ const UsersList = (props) => {
 
   const [dataSource, setDataSource] = useState([]);
   const [isDrawerVisible, setIsDrawerVisible] = useState(false);
-  const [selectedUser, setSelectedUser] = useState(false);
+  const [selectedUserId, setSelectedUserId] = useState(false);
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
 
   useEffect(() => {
@@ -133,15 +132,15 @@ const UsersList = (props) => {
         />
       ),
     },
-    {
-      title: formatMessage({ id: 'core.Privilege', defaultMessage: 'Privilege' }),
-      dataIndex: 'priv_level',
-      key: 'priv_level',
-      align: 'center',
-      render: (text, record) => (
-        <RsChildUserPrivLevel owner_id={record.id} style={{ marginBottom: '0' }} />
-      ),
-    },
+    //    {
+    //      title: formatMessage({ id: 'core.Privilege', defaultMessage: 'Privilege' }),
+    //      dataIndex: 'priv_level',
+    //      key: 'priv_level',
+    //      align: 'center',
+    //      render: (text, record) => (
+    //        <RsChildUserPrivLevel owner_id={record.id} style={{ marginBottom: '0' }} />
+    //      ),
+    //    },
     {
       dataIndex: 'id',
       key: 'edit_user',
@@ -150,7 +149,7 @@ const UsersList = (props) => {
         <EditOutlined
           style={{ color: settings.primaryColor }}
           onClick={() => {
-            setSelectedUser(record.id);
+            setSelectedUserId(record.id);
             dispatch({
               type: 'child_full_users/refresh',
               payload: { account_id: account.data.id, owner_id: record.id },
@@ -171,22 +170,22 @@ const UsersList = (props) => {
         />
       ),
     },
-    {
-      dataIndex: 'id',
-      key: 'id',
-      align: 'center',
-      render: (text, record) => (
-        <InfoCircleOutlined
-          style={{ color: settings.primaryColor }}
-          onClick={(event) => {
-            console.log('event', event);
-            const result = dataSource.find(({ id }) => id === record.id);
-            console.log('result', result);
-            info_details_fun(full_users[record.id].data);
-          }}
-        />
-      ),
-    },
+    //    {
+    //      dataIndex: 'id',
+    //      key: 'id',
+    //      align: 'center',
+    //      render: (text, record) => (
+    //        <InfoCircleOutlined
+    //          style={{ color: settings.primaryColor }}
+    //          onClick={(event) => {
+    //            console.log('event', event);
+    //            const result = dataSource.find(({ id }) => id === record.id);
+    //            console.log('result', result);
+    //            info_details_fun(full_users[record.id].data);
+    //          }}
+    //        />
+    //      ),
+    //    },
   ];
 
   const onDrawerClose = () => {
@@ -219,12 +218,12 @@ const UsersList = (props) => {
       </Card>
       <Drawer
         title={
-          full_users[selectedUser] ? (
+          full_users[selectedUserId] ? (
             <span>
               {formatMessage({ id: 'core.Edit_user', defaultMessage: 'Edit user' })}
               <b style={{ color: settings.primaryColor }}>
                 {' '}
-                {full_users[selectedUser].data.username}
+                {full_users[selectedUserId].data.username}
               </b>
             </span>
           ) : null
@@ -234,7 +233,7 @@ const UsersList = (props) => {
         onClose={onDrawerClose}
         open={isDrawerVisible}
       >
-        <ResellerChildEditUser selectedUser={selectedUser} />
+        <ResellerChildEditUser selectedUserId={selectedUserId} />
       </Drawer>
     </Fragment>
   );

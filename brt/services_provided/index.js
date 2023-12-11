@@ -25,9 +25,9 @@ import ServiceDiscountField from './ServiceDiscountField';
 import {
   zbrtDailyFeeHideFromCustomers,
   zbrtDailyFeeManualServicesOnly,
+  zbrtDailyFeeNoOtherServicesCalc,
   zbrtDailyFeeNoSetOfServicesCalc,
   zbrtDailyFeeNoStorageServicesCalc,
-  zbrtDailyFeeNoOtherServicesCalc,
   zbrtDailyFeeTo1C,
   zbrtDailyFeeToDv,
   zbrtsDailyFee,

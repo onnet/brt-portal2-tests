@@ -40,7 +40,7 @@ const ResellerUserIdRoles = (props) => {
 
   const onRoleChange = (checked, role) => {
     setIsLoading({ [{ role }]: true });
-	  if (checked) {
+    if (checked) {
       zbrtUserAddRole({
         method: 'PUT',
         account_id: child_account.data?.id,
@@ -50,7 +50,7 @@ const ResellerUserIdRoles = (props) => {
       }).then(() => {
         RefreshState();
       });
-	  } else {
+    } else {
       zbrtUserRemoveRole({
         method: 'DELETE',
         account_id: child_account.data?.id,
@@ -59,8 +59,7 @@ const ResellerUserIdRoles = (props) => {
       }).then(() => {
         RefreshState();
       });
-
-	  }
+    }
   };
 
   return (

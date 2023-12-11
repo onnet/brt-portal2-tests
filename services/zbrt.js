@@ -29,12 +29,43 @@ export function zbrtUserBRT(params) {
   return kzRequest(`${accountsUrl(params)}/zbrt_users/${params.user_id}/brt_www`, params);
 }
 
+export function zbrtUserAllowUpdateRequests(params) {
+  return kzRequest(
+    `${accountsUrl(params)}/zbrt_users/${params.user_id}/allow_update_requests`,
+    params,
+  );
+}
+
+export function zbrtUserAddIPNet(params) {
+  return kzRequest(
+    `${accountsUrl(params)}/zbrt_users/${params.user_id}/add_white_ip/${encodeURIComponent(
+      params.ip_addr_network,
+    )}`,
+    params,
+  );
+}
+
+export function zbrtUserRemoveIPNet(params) {
+  return kzRequest(
+    `${accountsUrl(params)}/zbrt_users/${params.user_id}/remove_white_ip/${encodeURIComponent(
+      params.ip_addr_network,
+    )}`,
+    params,
+  );
+}
+
 export function zbrtUserAddRole(params) {
-  return kzRequest(`${accountsUrl(params)}/zbrt_users/${params.user_id}/add_role/${params.role}`, params);
+  return kzRequest(
+    `${accountsUrl(params)}/zbrt_users/${params.user_id}/add_role/${params.role}`,
+    params,
+  );
 }
 
 export function zbrtUserRemoveRole(params) {
-  return kzRequest(`${accountsUrl(params)}/zbrt_users/${params.user_id}/remove_role/${params.role}`, params);
+  return kzRequest(
+    `${accountsUrl(params)}/zbrt_users/${params.user_id}/remove_role/${params.role}`,
+    params,
+  );
 }
 
 export function zbrtChildren(params) {
