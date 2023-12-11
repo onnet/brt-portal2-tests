@@ -386,6 +386,7 @@ export default {
   'menu.svh.customs_storage': 'Customs storage',
   'menu.dbsync.nataly_dreams': 'Cheat sheet',
   'menu.svh': 'TSW',
+  'menu.kpi': 'KPI',
   'menu.new_applications': 'Applications',
   'core.new_applications': 'Applications',
   'menu.dbsync.smtp_logs': 'SMTP logs',
