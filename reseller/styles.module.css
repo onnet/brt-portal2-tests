@@ -1,6 +1,6 @@
 .gallery {
-  --s: 200px; /* control the size */
-  --g: 15px; /* control the gap */
+  --s: 280px; /* control the size */
+  --g: -65px; /* control the gap */
   display: grid;
   margin: calc(var(--s) + var(--g));
   place-content: center;
@@ -52,3 +52,6 @@
   --_x: calc(50% + .5 * var(--g))
 }
 
+.kpiPage {
+  background-color: #7c82a2;
+}

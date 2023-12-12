@@ -3,11 +3,16 @@ import { PageContainer } from '@ant-design/pro-components';
 import React, { useEffect, useState } from 'react';
 import { connect, useIntl } from 'umi';
 import PageContainerExtra from '../../brt/components/PageContainerExtra';
-import dashboard from '../../assets/klipartz.com.png'
-import style from '../styles.module.css'
+import finances from '../../assets/finances.png'
+import instructions from '../../assets/instructions.png'
+import investments from '../../assets/investments.png'
+import production from '../../assets/production.png'
+import railway from '../../assets/railway.png'
+import resources from '../../assets/resources.png'
+import warehouse_status from '../../assets/warehouse_status.png'
+import styles from '../styles.module.css'
 import schemaSVX from "@/pages/brt-portal/assets/warehouse_layout.jpg";
 import { Modal } from "antd";
-
 
 const KPI = (props) => {
   const { kz_account, authority } = props;
@@ -46,20 +51,9 @@ const KPI = (props) => {
       .catch(() => console.log('Oops errors!'));
   }
 
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const showModal = () => {
-    setIsModalOpen(true);
-  };
-  const handleOk = () => {
-    setIsModalOpen(false);
-  };
-  const handleCancel = () => {
-    setIsModalOpen(false);
-  };
-
-
   return (
     <PageContainer
+      className={styles.kpiPage}
       breadcrumb={ false }
       title={ formatMessage({
         id: 'menu.kpi',
@@ -68,41 +62,33 @@ const KPI = (props) => {
       extra={ <PageContainerExtra/> }
       key="pagewrapperaappp"
     >
-      <div className={ style.gallery }>
+      <div className={ styles.gallery }>
         <img
-          src="https://standoffarena.com/assets/images/users/680595.jpg?cache=1698151168"
+          src={ instructions }
           alt="#"
         />
         <img
-          onClick={
-            showModal
-          }
-          src="https://sun1-86.userapi.com/s/v1/ig2/F9PK3SAtNJu18SwuJVgR1fQf0QEDTw5bkluPwIrLSPfPx90NGZVbgN_1_kFSjX0WnIWGEin2YAFN0yt_CzNwgdhJ.jpg?size=200x200&quality=95&crop=104,0,417,417&ava=1"
-          alt="#"
-        />
-        <Modal title="Basic Modal" open={isModalOpen} onOk={handleOk} onCancel={handleCancel}>
-          <p>Some contents...</p>
-          <p>Some contents...</p>
-          <p>Some contents...</p>
-        </Modal>
-        <img
-          src="https://standoffarena.com/assets/images/users/680595.jpg?cache=1698151168"
+          src={ finances }
           alt="#"
         />
         <img
-          src="https://standoffarena.com/assets/images/users/680595.jpg?cache=1698151168"
+          src={ investments }
           alt="#"
         />
         <img
-          src="https://standoffarena.com/assets/images/users/680595.jpg?cache=1698151168"
+          src={ production }
           alt="#"
         />
         <img
-          src="https://standoffarena.com/assets/images/users/680595.jpg?cache=1698151168"
+          src={ railway }
           alt="#"
         />
         <img
-          src="https://standoffarena.com/assets/images/users/680595.jpg?cache=1698151168"
+          src={ resources }
+          alt="#"
+        />
+        <img
+          src={ warehouse_status }
           alt="#"
         />
       </div>
