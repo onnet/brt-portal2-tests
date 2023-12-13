@@ -1,16 +1,33 @@
+import { zbrtMessages } from '@/pages/brt-portal/services/zbrt';
+
 import { PageContainer } from '@ant-design/pro-components';
+import { useParams } from 'react-router';
 import PageContainerExtra from '../components/PageContainerExtra';
 import PageContainerSubTitle from '../components/PageContainerSubTitle';
-import { useParams } from 'react-router';
 
 import { connect, useIntl } from 'umi';
-import AllMessagesTable from './AllMessagesTable';
 
 const BRTPortal = (props) => {
   const { messageId } = useParams();
 
   const { brt_children, brt_child_account } = props;
   const { formatMessage } = useIntl();
+
+  zbrtMessages({
+    account_id: selectedAccountId,
+    doc_id: selectedMessageId,
+    method: 'GET',
+  })
+    .then((resp) => {
+      console.log('zbrtMessages resp: ', resp);
+      setMessage(resp.data);
+      if (selectedMessageWasNotRead) {
+        console.log('About to start messagesRefresh because of selectedMessageWasNotRead.');
+        messagesRefresh();
+        dispatch({ type: 'brt_unread_messages/debouncedRefresh', payload: {} });
+      }
+    })
+    .catch(() => console.log('zbrtMessages errors!'));
 
   if (!brt_child_account) return null;
 
@@ -26,7 +43,7 @@ const BRTPortal = (props) => {
       extra={<PageContainerExtra />}
       key="pagewrapper"
     >
-	  Test { messageId }
+      Test {messageId}
     </PageContainer>
   );
 };
