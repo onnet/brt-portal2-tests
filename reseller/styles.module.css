@@ -1,4 +1,4 @@
-.gallery {
+.hexagon {
   --s: 280px; /* control the size */
   --g: -55px; /* control the gap */
   display: grid;
@@ -6,7 +6,7 @@
   place-content: center;
 }
 
-.gallery > img {
+.hexagon > img {
   grid-area: 1/1;
   width: var(--s);
   aspect-ratio: 0.866;
@@ -18,37 +18,37 @@
   transition: transform 0.3s linear;
 }
 
-.gallery > img:hover {
+.hexagon > img:hover {
   filter: grayscale(0);
   z-index: 1;
   --_t: 1.2;
   transition: transform 0.3s linear;
 }
 
-.gallery > img:nth-child(1) {
+.hexagon > img:nth-child(1) {
   --_x: calc(-100% - var(--g))
 }
 
-.gallery > img:nth-child(7) {
+.hexagon > img:nth-child(7) {
   --_x: calc(100% + var(--g))
 }
 
-.gallery > img:nth-child(3),
-.gallery > img:nth-child(5) {
+.hexagon > img:nth-child(3),
+.hexagon > img:nth-child(5) {
   --_y: calc(-75% - .87 * var(--g))
 }
 
-.gallery > img:nth-child(4),
-.gallery > img:nth-child(6) {
+.hexagon > img:nth-child(4),
+.hexagon > img:nth-child(6) {
   --_y: calc(75% + .87 * var(--g))
 }
 
-.gallery > img:nth-child(3),
-.gallery > img:nth-child(4) {
+.hexagon > img:nth-child(3),
+.hexagon > img:nth-child(4) {
   --_x: calc(-50% - .5 * var(--g))
 }
 
-.gallery > img:nth-child(5),
-.gallery > img:nth-child(6) {
+.hexagon > img:nth-child(5),
+.hexagon > img:nth-child(6) {
   --_x: calc(50% + .5 * var(--g))
 }
