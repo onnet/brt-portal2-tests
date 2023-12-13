@@ -1,6 +1,6 @@
 .gallery {
   --s: 280px; /* control the size */
-  --g: -65px; /* control the gap */
+  --g: -55px; /* control the gap */
   display: grid;
   margin: calc(var(--s) + var(--g));
   place-content: center;
@@ -15,13 +15,13 @@
   transform: translate(var(--_x, 0), var(--_y, 0)) scale(var(--_t, 1));
   cursor: pointer;
   filter: grayscale(40%);
-  transition: .2s linear;
 }
 
 .gallery > img:hover {
   filter: grayscale(0);
   z-index: 1;
   --_t: 1.2;
+  transition: transform 0.3s linear;
 }
 
 .gallery > img:nth-child(1) {
@@ -50,8 +50,4 @@
 .gallery > img:nth-child(5),
 .gallery > img:nth-child(6) {
   --_x: calc(50% + .5 * var(--g))
-}
-
-.kpiPage {
-  background-color: #7c82a2;
 }

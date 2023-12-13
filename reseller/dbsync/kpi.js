@@ -11,19 +11,10 @@ import railway from '../../assets/railway.png'
 import resources from '../../assets/resources.png'
 import warehouse_status from '../../assets/warehouse_status.png'
 import styles from '../styles.module.css'
-import schemaSVX from "@/pages/brt-portal/assets/warehouse_layout.jpg";
-import { Modal } from "antd";
 
 const KPI = (props) => {
   const { kz_account, authority } = props;
   const { formatMessage } = useIntl();
-
-  const paginationJObj = {
-    position: 'bottom',
-    defaultPageSize: 100,
-    showSizeChanger: true,
-    pageSizeOptions: ['50', '100', '500'],
-  };
 
   const [dataSource, setDataSource] = useState([]);
   const [dataSales, setDataSales] = useState([]);
@@ -53,7 +44,6 @@ const KPI = (props) => {
 
   return (
     <PageContainer
-      className={styles.kpiPage}
       breadcrumb={ false }
       title={ formatMessage({
         id: 'menu.kpi',
@@ -65,31 +55,31 @@ const KPI = (props) => {
       <div className={ styles.gallery }>
         <img
           src={ instructions }
-          alt="#"
+          alt="instructions"
         />
         <img
           src={ finances }
-          alt="#"
+          alt="finances"
         />
         <img
           src={ investments }
-          alt="#"
+          alt="investments"
         />
         <img
           src={ production }
-          alt="#"
+          alt="production"
         />
         <img
           src={ railway }
-          alt="#"
+          alt="railway"
         />
         <img
           src={ resources }
-          alt="#"
+          alt="resources"
         />
         <img
           src={ warehouse_status }
-          alt="#"
+          alt="warehouse_status"
         />
       </div>
     </PageContainer>
