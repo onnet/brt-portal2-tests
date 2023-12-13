@@ -15,6 +15,7 @@
   transform: translate(var(--_x, 0), var(--_y, 0)) scale(var(--_t, 1));
   cursor: pointer;
   filter: grayscale(40%);
+  transition: transform 0.3s linear;
 }
 
 .gallery > img:hover {
