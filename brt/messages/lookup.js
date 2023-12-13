@@ -10,21 +10,21 @@ import { connect, useIntl } from 'umi';
 const BRTPortal = (props) => {
   const { messageId } = useParams();
 
-  const { brt_children, brt_child_account } = props;
+  const { kz_account, brt_children, brt_child_account } = props;
   const { formatMessage } = useIntl();
 
   zbrtMessages({
-    account_id: selectedAccountId,
-    doc_id: selectedMessageId,
+    account_id: kz_account.data.id,
+    doc_id: messageId,
     method: 'GET',
   })
     .then((resp) => {
       console.log('zbrtMessages resp: ', resp);
-      setMessage(resp.data);
-      if (selectedMessageWasNotRead) {
-        console.log('About to start messagesRefresh because of selectedMessageWasNotRead.');
-        messagesRefresh();
-        dispatch({ type: 'brt_unread_messages/debouncedRefresh', payload: {} });
+//      setMessage(resp.data);
+//      if (selectedMessageWasNotRead) {
+//        console.log('About to start messagesRefresh because of selectedMessageWasNotRead.');
+//        messagesRefresh();
+//        dispatch({ type: 'brt_unread_messages/debouncedRefresh', payload: {} });
       }
     })
     .catch(() => console.log('zbrtMessages errors!'));
@@ -48,8 +48,9 @@ const BRTPortal = (props) => {
   );
 };
 
-export default connect(({ kz_login, kz_children, brt_children, brt_child_account }) => ({
+export default connect(({ kz_login, kz_account, kz_children, brt_children, brt_child_account }) => ({
   kz_login,
+  kz_account,
   kz_children,
   brt_children,
   brt_child_account,
