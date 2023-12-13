@@ -52,7 +52,7 @@ const KPI = (props) => {
       extra={ <PageContainerExtra/> }
       key="pagewrapperaappp"
     >
-      <div className={ styles.hexagon }>
+      <div className={ styles.brtKpiHexagon }>
         <img
           src={ instructions }
           alt="instructions"
