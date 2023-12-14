@@ -25,7 +25,7 @@ const BRTPortal = (props) => {
 //        console.log('About to start messagesRefresh because of selectedMessageWasNotRead.');
 //        messagesRefresh();
 //        dispatch({ type: 'brt_unread_messages/debouncedRefresh', payload: {} });
-      }
+//      }
     })
     .catch(() => console.log('zbrtMessages errors!'));
 

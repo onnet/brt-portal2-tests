@@ -371,6 +371,7 @@ export default {
   'menu.svh.customs_storage': 'СВХ',
   'menu.dbsync.nataly_dreams': 'Шпаргалка',
   'menu.svh': 'СВХ',
+  'menu.kpi': 'KPI',
   'menu.new_applications': 'Заявки',
   'core.new_applications': 'Заявки',
   'menu.dbsync.smtp_logs': 'SMTP логи',
