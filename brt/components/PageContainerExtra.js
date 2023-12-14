@@ -27,11 +27,49 @@ const PageContainerExtra = (props) => {
     console.log('brt_unread_messages: ', brt_unread_messages);
   }, [brt_unread_messages, authority]);
 
+  const maybeShowMessages = authority?.currentAuthority?.includes('reseller_messages') || authority?.currentAuthority?.includes('consumer');
+
+  console.log("PageContainerExtraMessages maybeShowMessages: ", maybeShowMessages);
+
+  const unreadMessagesExist = brt_unread_messages && (brt_unread_messages?.data?.length > 0);
+
+  console.log("PageContainerExtraMessages unreadMessagesExist: ", unreadMessagesExist);
+
+  const PageContainerExtraMessages = () => {if (maybeShowMessages) {
+			return unreadMessagesExist ? (          <div className={styles.statItem}>
+            <p>
+              {formatMessage({
+                id: 'core.New_messages',
+                defaultMessage: 'New messages',
+              })}
+            </p>
+            <p>
+              <Badge
+                count={brt_unread_messages?.data?.length}
+                onClick={() => {
+                  history.push('/int/brt/messages');
+                  window.scrollTo({
+                    top: 0,
+                    left: 0,
+                    behavior: 'smooth',
+                  });
+                }}
+                style={{ cursor: 'pointer' }}
+              >
+                <BellOutlined
+                  style={{ cursor: 'pointer', color: settings.primaryColor, fontSize: '100%' }}
+                />
+              </Badge>
+            </p>
+          </div>) : null;
+
+		} else { return null;}
+  };
+
   const extraConsumerContent = (
     <div className={styles.extraContent}>
-      {authority?.currentAuthority?.includes('reseller_messages') ||
-      authority?.currentAuthority?.includes('consumer') ? (
-        brt_unread_messages && brt_unread_messages?.data?.length > 0 ? (
+      { maybeShowMessages ? (
+        unreadMessagesExist ? (
           <div className={styles.statItem}>
             <p>
               {formatMessage({
