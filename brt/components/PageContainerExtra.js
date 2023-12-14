@@ -12,7 +12,7 @@ import BRTMaskDropDown from './BRTMaskDropDown';
 import RsDemaskBtn from './RsDemaskBtn';
 
 const PageContainerExtra = (props) => {
-  const { brt_child_account, brt_unread_messages } = props;
+  const { brt_child_account, brt_unread_messages, authority } = props;
 
   const kz_login = useSelector((state) => state.kz_login);
   const kz_account = useSelector((state) => state.kz_account);
@@ -25,37 +25,40 @@ const PageContainerExtra = (props) => {
 
   useEffect(() => {
     console.log('brt_unread_messages: ', brt_unread_messages);
-  }, [brt_unread_messages]);
+  }, [brt_unread_messages, authority]);
 
   const extraConsumerContent = (
     <div className={styles.extraContent}>
-      {brt_unread_messages && brt_unread_messages?.data?.length > 0 ? (
-        <div className={styles.statItem}>
-          <p>
-            {formatMessage({
-              id: 'core.New_messages',
-              defaultMessage: 'New messages',
-            })}
-          </p>
-          <p>
-            <Badge
-              count={brt_unread_messages?.data?.length}
-              onClick={() => {
-                history.push('/int/brt/messages');
-                window.scrollTo({
-                  top: 0,
-                  left: 0,
-                  behavior: 'smooth',
-                });
-              }}
-              style={{ cursor: 'pointer' }}
-            >
-              <BellOutlined
-                style={{ cursor: 'pointer', color: settings.primaryColor, fontSize: '100%' }}
-              />
-            </Badge>
-          </p>
-        </div>
+      {authority?.currentAuthority?.includes('reseller_messages') ||
+      authority?.currentAuthority?.includes('consumer') ? (
+        brt_unread_messages && brt_unread_messages?.data?.length > 0 ? (
+          <div className={styles.statItem}>
+            <p>
+              {formatMessage({
+                id: 'core.New_messages',
+                defaultMessage: 'New messages',
+              })}
+            </p>
+            <p>
+              <Badge
+                count={brt_unread_messages?.data?.length}
+                onClick={() => {
+                  history.push('/int/brt/messages');
+                  window.scrollTo({
+                    top: 0,
+                    left: 0,
+                    behavior: 'smooth',
+                  });
+                }}
+                style={{ cursor: 'pointer' }}
+              >
+                <BellOutlined
+                  style={{ cursor: 'pointer', color: settings.primaryColor, fontSize: '100%' }}
+                />
+              </Badge>
+            </p>
+          </div>
+        ) : null
       ) : null}
       <div className={styles.statItem}>
         <p>
@@ -159,7 +162,8 @@ const PageContainerExtra = (props) => {
   return kz_account?.data?.is_reseller ? extraResellerContent : extraConsumerContent;
 };
 
-export default connect(({ brt_child_account, brt_unread_messages }) => ({
+export default connect(({ brt_child_account, brt_unread_messages, authority }) => ({
   brt_unread_messages,
   brt_child_account,
+  authority,
 }))(PageContainerExtra);

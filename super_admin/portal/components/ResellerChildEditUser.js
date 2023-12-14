@@ -20,16 +20,15 @@ import RsUpdateUserPassword from '@/pages/onnet-portal/reseller/portal/component
 const { Panel } = Collapse;
 
 const ResellerChildEditUser = (props) => {
-  const { selectedUserId, child_account, child_full_users, child_numbers } = props;
+  const [zbrtUserData, setZbrtUserData] = useState(false);
+  const [kzUserData, setKzUserData] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+
+  const { selectedUserId, child_account, child_numbers } = props;
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
   const { formatMessage } = useIntl();
 
   if (!selectedUserId) return null;
-  if (!child_full_users[selectedUserId]) return null;
-
-  const [zbrtUserData, setZbrtUserData] = useState(false);
-  const [kzUserData, setKzUserData] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
     if (child_account.data) {
@@ -174,8 +173,7 @@ const ResellerChildEditUser = (props) => {
   );
 };
 
-export default connect(({ child_full_users, child_numbers, child_account }) => ({
-  child_full_users,
+export default connect(({ child_numbers, child_account }) => ({
   child_numbers,
   child_account,
 }))(ResellerChildEditUser);
