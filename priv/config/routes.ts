@@ -150,7 +150,7 @@ export default [
     authority: ['reseller', '!superduper_admin'],
   },
   {
-    name: 'KPI',
+    name: 'kpi',
     icon: 'dashboard',
     path: '/int/kpi',
     component: './brt-portal/reseller/dbsync/kpi',
