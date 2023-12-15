@@ -61,6 +61,7 @@ const RailwayFeed = (props) => {
             name: item.name,
             customs_controlled: item.customs_controlled,
             real_discharge_finish: item.real_discharge_finish,
+            cnt_length_fact: item.cnt_length_fact
           });
         } else {
           existingGroup.wagons.push({
@@ -74,6 +75,7 @@ const RailwayFeed = (props) => {
                 name: item.name,
                 customs_controlled: item.customs_controlled,
                 real_discharge_finish: item.real_discharge_finish,
+                cnt_length_fact: item.cnt_length_fact
               },
             ],
           });
@@ -95,6 +97,7 @@ const RailwayFeed = (props) => {
                   name: item.name,
                   customs_controlled: item.customs_controlled,
                   real_discharge_finish: item.real_discharge_finish,
+                  cnt_length_fact: item.cnt_length_fact
                 },
               ],
             },
@@ -127,15 +130,10 @@ const RailwayFeed = (props) => {
         id: 'reseller_portal.container_size',
         defaultMessage: 'Container size',
       }),
-      dataIndex: 'cnt_size',
-      key: 'cnt_size',
+      dataIndex: 'cnt_length_fact',
+      key: 'cnt_length_fact',
       align: 'center',
       width: 150,
-      // render: (text, record) =>
-      //   `${record.container.cnt_length}"\n
-      //    ${record.container.cnt_type} /\n
-      //    ${record.container.iso_code}`,
-      // sorter: (a, b) => a.container.cnt_length - b.container.cnt_length,
     },
     {
       title: formatMessage({
