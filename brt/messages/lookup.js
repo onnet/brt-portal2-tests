@@ -1,54 +1,53 @@
-import { useEffect } from 'react';
-
 import { zbrtMessages } from '@/pages/brt-portal/services/zbrt';
+import { useEffect, useState } from 'react';
+import { useParams } from 'react-router';
 
 import { PageContainer } from '@ant-design/pro-components';
-import { useParams } from 'react-router';
 import PageContainerExtra from '../components/PageContainerExtra';
 import PageContainerSubTitle from '../components/PageContainerSubTitle';
 
-import { connect, getDvaApp, useIntl } from 'umi';
+import { connect, useIntl } from 'umi';
+import AllMessagesTable from './AllMessagesTable';
 
 const BRTPortal = (props) => {
+  const { dispatch, brt_children, brt_child_account, kz_account } = props;
+  const { formatMessage } = useIntl();
   const { messageId } = useParams();
 
-  const { kz_account, brt_children, brt_child_account } = props;
-  const { formatMessage } = useIntl();
+  const [counterpartAccountId, setCounterpartAccountId] = useState(false);
+  const [msgLookupRespStatus, setMsgLookupRespStatus] = useState(false);
 
   useEffect(() => {
     if (kz_account.data) {
       console.log('useEffect kz_account.data: ', kz_account.data);
       //      RefreshState();
-
-      zbrtMessages({
-        account_id: kz_account?.data?.id,
-        doc_id: messageId,
-        method: 'GET',
-      })
-        .then((resp) => {
-          console.log('zbrtMessages resp: ', resp);
-          console.log(
-            'zbrtMessages resp.data.counterpart_account_id: ',
-            resp?.data?.counterpart_account_id,
-          );
-
-          getDvaApp()._store.dispatch({
-            type: 'child_account/refresh',
-            payload: { account_id: resp?.data?.counterpart_account_id },
-          });
-          getDvaApp()._store.dispatch({
-            type: 'brt_child_account/refresh',
-            payload: { account_id: resp?.data?.counterpart_account_id },
-          });
-
-          //      setMessage(resp.data);
-          //      if (selectedMessageWasNotRead) {
-          //        console.log('About to start messagesRefresh because of selectedMessageWasNotRead.');
-          //        messagesRefresh();
-          //        dispatch({ type: 'brt_unread_messages/debouncedRefresh', payload: {} });
-          //      }
+      if (messageId) {
+        zbrtMessages({
+          account_id: kz_account?.data?.id,
+          doc_id: messageId,
+          method: 'GET',
         })
-        .catch(() => console.log('zbrtMessages errors!'));
+          .then((resp) => {
+            console.log('zbrtMessages resp: ', resp);
+            console.log(
+              'zbrtMessages resp.data.counterpart_account_id: ',
+              resp?.data?.counterpart_account_id,
+            );
+            setCounterpartAccountId(resp?.data?.counterpart_account_id);
+            setMsgLookupRespStatus(resp?.status);
+            console.log('zbrtMessages resp.status: ', resp.status);
+            dispatch({
+              type: 'child_account/refresh',
+              payload: { account_id: resp?.data?.counterpart_account_id },
+            });
+            dispatch({
+              type: 'brt_child_account/refresh',
+              payload: { account_id: resp?.data?.counterpart_account_id },
+            });
+            history.push('/int/brt/messages');
+          })
+          .catch(() => console.log('zbrtMessages errors!'));
+      }
     }
   }, [kz_account]);
 
@@ -66,17 +65,22 @@ const BRTPortal = (props) => {
       extra={<PageContainerExtra />}
       key="pagewrapper"
     >
-      Test {messageId}
+      {/* brt_child_account.data ? <ChildMessagesTable /> : <AllMessagesTable /> */}
+      <AllMessagesTable
+        messageId={messageId}
+        counterpartAccountId={counterpartAccountId}
+        msgLookupRespStatus={msgLookupRespStatus}
+      />
     </PageContainer>
   );
 };
 
 export default connect(
-  ({ kz_login, kz_account, kz_children, brt_children, brt_child_account }) => ({
+  ({ kz_login, kz_children, brt_children, brt_child_account, kz_account }) => ({
     kz_login,
-    kz_account,
     kz_children,
     brt_children,
     brt_child_account,
+    kz_account,
   }),
 )(BRTPortal);

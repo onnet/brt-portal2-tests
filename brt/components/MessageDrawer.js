@@ -65,18 +65,19 @@ const MessageDrawer = (props) => {
     if (kz_account.data) {
       RefreshState();
     }
-  }, [kz_account, selectedMessageId]);
+  }, [kz_account, selectedMessageId, selectedAccountId]);
 
   function RefreshState() {
-    if (selectedMessageId) {
+    if (selectedMessageId && selectedAccountId) {
       console.log('useEffect selectedMessageId: ', selectedMessageId);
+      console.log('useEffect selectedMessageId selectedAccountId: ', selectedAccountId);
       zbrtMessages({
         account_id: selectedAccountId,
         doc_id: selectedMessageId,
         method: 'GET',
       })
         .then((resp) => {
-          console.log('zbrtMessages resp: ', resp);
+          console.log('useEffect selectedMessageId zbrtMessages resp: ', resp);
           setMessage(resp.data);
           if (selectedMessageWasNotRead) {
             console.log('About to start messagesRefresh because of selectedMessageWasNotRead.');

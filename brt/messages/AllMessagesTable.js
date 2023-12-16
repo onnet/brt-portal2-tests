@@ -29,7 +29,7 @@ import { connect, history, useIntl } from 'umi';
 import table_styles from '../components/BRTChildrenTable.less';
 import MessageDrawer from '../components/MessageDrawer';
 
-const ResellerChildrenTable = (props) => {
+const AllMessagesTable = (props) => {
   const {
     dispatch,
     settings,
@@ -40,6 +40,9 @@ const ResellerChildrenTable = (props) => {
     brt_child_account,
     brt_user,
     authority,
+    messageId,
+    counterpartAccountId,
+    msgLookupRespStatus,
   } = props;
   const { formatMessage } = useIntl();
   const [form] = Form.useForm();
@@ -84,7 +87,15 @@ const ResellerChildrenTable = (props) => {
   };
 
   useEffect(() => {
+    console.log('Inside useEffect messageId: ', messageId);
     if (kz_account.data) {
+      if (messageId && msgLookupRespStatus === 'success') {
+        setSelectedMessageId(messageId);
+        setSelectedAccountId(counterpartAccountId);
+        setIsMessageDrawerVisible(true);
+      } else if (messageId && msgLookupRespStatus === 404) {
+        setAddMessageHidden(false);
+      }
       RefreshState();
     }
   }, [kz_account, child_account, showAllMessages, showClosedMessages]);
@@ -92,7 +103,11 @@ const ResellerChildrenTable = (props) => {
   function RefreshState() {
     setDataSourceLoading(true);
     zbrtMessages({
-      account_id: child_account.data?.id ? child_account.data?.id : kz_account.data?.id,
+      account_id: counterpartAccountId
+        ? counterpartAccountId
+        : child_account.data?.id
+        ? child_account.data?.id
+        : kz_account.data?.id,
       user_id: kz_user?.data?.id,
       show_all_messages: showAllMessages,
       show_closed_messages: showClosedMessages,
@@ -635,4 +650,4 @@ export default connect(
     brt_user,
     authority,
   }),
-)(ResellerChildrenTable);
+)(AllMessagesTable);
