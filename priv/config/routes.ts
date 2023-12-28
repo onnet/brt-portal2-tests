@@ -126,6 +126,10 @@ export default [
         //         icon: 'message',
       },
       {
+        path: '/int/brt/messages/:messageId',
+        component: './brt-portal/brt/messages',
+      },
+      {
         path: '/int/brt/messages_lookup',
         component: './brt-portal/brt/messages/lookup',
       },
