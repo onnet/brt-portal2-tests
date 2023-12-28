@@ -89,6 +89,7 @@ const BRTPortal = (props) => {
         counterpartAccountId={counterpartAccountId}
         msgLookupRespStatus={msgLookupRespStatus}
         paramsMsgData={paramsMsgData}
+        setParamsMsgData={setParamsMsgData}
       />
     </PageContainer>
   );

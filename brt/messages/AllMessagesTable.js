@@ -3,7 +3,7 @@ import HeaderSearch from '@/pages/onnet-portal/core/components/HeaderSearch';
 import gh_styles from '@/pages/onnet-portal/core/components/HeaderSearch/globhead.less';
 import styles from '@/pages/onnet-portal/core/style.less';
 import { cardProps } from '@/pages/onnet-portal/core/utils/props';
-import { gregorianToDate } from '@/pages/onnet-portal/core/utils/subroutine';
+import { gregorianToDate, removeEmpty } from '@/pages/onnet-portal/core/utils/subroutine';
 import { PlusCircleOutlined, UploadOutlined } from '@ant-design/icons';
 import {
   Alert,
@@ -44,6 +44,7 @@ const AllMessagesTable = (props) => {
     counterpartAccountId,
     msgLookupRespStatus,
     paramsMsgData,
+    setParamsMsgData,
   } = props;
   const { formatMessage } = useIntl();
   const [form] = Form.useForm();
@@ -321,7 +322,7 @@ const AllMessagesTable = (props) => {
     formData.append(
       'data',
       JSON.stringify({
-        data: {
+        data: removeEmpty({
           filename: uplFile.name,
           //     comment_txt: textAreaValue.replace(/<p><br><\/p>/g, ''),
           comment_txt: textAreaValue,
@@ -329,7 +330,8 @@ const AllMessagesTable = (props) => {
           broadcast_message_approve: checkBroadcast,
           maybe_billing_only: maybeBillingOnly,
           maybe_portal_users: maybePortalUsers,
-        },
+          suffix: paramsMsgData?.suffix ?? null,
+        }),
       }),
     );
     console.log('handleEditorSubmit formData: ', formData);
@@ -359,6 +361,7 @@ const AllMessagesTable = (props) => {
         setTextAreaValue('');
         setUplFile(false);
         setCheckBroadcast(false);
+        setParamsMsgData(false);
       });
   };
 
