@@ -61,7 +61,7 @@ const RailwayFeed = (props) => {
             name: item.name,
             customs_controlled: item.customs_controlled,
             real_discharge_finish: item.real_discharge_finish,
-            cnt_length_fact: item.cnt_length_fact
+            cnt_length_fact: item.cnt_length_fact,
           });
         } else {
           existingGroup.wagons.push({
@@ -75,7 +75,7 @@ const RailwayFeed = (props) => {
                 name: item.name,
                 customs_controlled: item.customs_controlled,
                 real_discharge_finish: item.real_discharge_finish,
-                cnt_length_fact: item.cnt_length_fact
+                cnt_length_fact: item.cnt_length_fact,
               },
             ],
           });
@@ -97,7 +97,7 @@ const RailwayFeed = (props) => {
                   name: item.name,
                   customs_controlled: item.customs_controlled,
                   real_discharge_finish: item.real_discharge_finish,
-                  cnt_length_fact: item.cnt_length_fact
+                  cnt_length_fact: item.cnt_length_fact,
                 },
               ],
             },

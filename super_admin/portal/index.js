@@ -1,5 +1,5 @@
 import { DownOutlined, UserOutlined } from '@ant-design/icons';
-import { Button, Dropdown, List, Modal, message } from 'antd';
+import { Button, Dropdown, List, message, Modal } from 'antd';
 import { Fragment, useEffect } from 'react';
 import { connect, history, useIntl } from 'umi';
 

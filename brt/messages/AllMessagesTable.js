@@ -12,12 +12,12 @@ import {
   Checkbox,
   Form,
   Input,
+  message as ant_message,
   Radio,
   Switch,
   Table,
   Tooltip,
   Upload,
-  message as ant_message,
 } from 'antd';
 import * as _ from 'lodash';
 import { Fragment, useEffect, useState } from 'react';
@@ -43,6 +43,7 @@ const AllMessagesTable = (props) => {
     messageId,
     counterpartAccountId,
     msgLookupRespStatus,
+    paramsMsgData,
   } = props;
   const { formatMessage } = useIntl();
   const [form] = Form.useForm();
@@ -88,12 +89,14 @@ const AllMessagesTable = (props) => {
 
   useEffect(() => {
     console.log('Inside useEffect messageId: ', messageId);
+    console.log('Inside useEffect paramsMsgData: ', paramsMsgData);
     if (kz_account.data) {
-      if (messageId && msgLookupRespStatus === 'success') {
+      if (messageId && paramsMsgData?.counterpart_account_id) {
         setSelectedMessageId(messageId);
         setSelectedAccountId(counterpartAccountId);
         setIsMessageDrawerVisible(true);
-      } else if (messageId && msgLookupRespStatus === 404) {
+      } else if (messageId && paramsMsgData?.maybe_counterpart_account_id) {
+        setSubjectValue(paramsMsgData?.suffix ? `Заявка №${paramsMsgData?.suffix}` : '');
         setAddMessageHidden(false);
       }
       RefreshState();
