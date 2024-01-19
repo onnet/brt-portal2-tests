@@ -2,7 +2,7 @@ pro create my_new_project
 cd my_new_project
 yarn install
 
-yarn add crypto-random-string@3.3.1 react-responsive react-json-view react-number-format@4.9.4 fetch-suspense raphael react-json-pretty react-masonry-css md5 libphonenumber-js react-moment downloadjs formik-antd formik moment-timezone react-highlight-words @ant-design/compatible is-ip use-merge-value babel-plugin-transform-remove-console numeral react-google-recaptcha react-quill react-html-parser babel-plugin-module-resolver dompurify react-zoom-pan-pinch
+yarn add crypto-random-string@3.3.1 react-responsive react-json-view react-number-format@4.9.4 fetch-suspense raphael react-json-pretty react-masonry-css md5 libphonenumber-js react-moment downloadjs formik-antd formik moment-timezone react-highlight-words @ant-design/compatible is-ip use-merge-value babel-plugin-transform-remove-console numeral react-google-recaptcha react-quill react-html-parser babel-plugin-module-resolver dompurify react-zoom-pan-pinch react-xml-parser
 
 rm -rf src/
 mkdir -p src/models
