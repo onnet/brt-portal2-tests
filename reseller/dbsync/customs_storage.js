@@ -16,6 +16,7 @@ import { connect, getDvaApp, useIntl } from 'umi';
 import schemaSVX from '../../assets/warehouse_layout.jpg';
 import table_styles from '../../brt/components/BRTChildrenTable.less';
 import PageContainerExtra from '../../brt/components/PageContainerExtra';
+import ContainerImage from '../../brt/components/ContainerImage';
 
 const CustomsStorage = (props) => {
   const { kz_account, authority } = props;
@@ -35,6 +36,8 @@ const CustomsStorage = (props) => {
   const [selectedRecord, setSelectedRecord] = useState(false);
   const [isSchemaModalOpen, setIsSchemaModalOpen] = useState(false);
   const [isSelectColumnModalOpen, setIsSelectColumnModalOpen] = useState(false);
+  const [isImageVisible, setIsImageVisible] = useState(false);
+  const [selectedImage, setSelectedImage] = useState(false);
 
   const modalRef = useRef(null);
 
@@ -77,6 +80,20 @@ const CustomsStorage = (props) => {
 
   const redux_state = getDvaApp()._store.getState();
 
+  const onImageOpen = (record) => {
+	  console.log("onImageOpen record: ", record);
+	  console.log("onImageOpen record?.img_ref: ", record?.img_ref);
+	  console.log("onImageOpen encodeURIComponent(record?.img_ref): ", encodeURIComponent(record?.img_ref));
+   // setSelectedImage(encodeURIComponent(record?.img_ref));
+    setSelectedImage("test_iam");
+    setIsImageVisible(true);
+  };
+
+  const onImageClose = () => {
+    setIsImageVisible(false);
+    setSelectedImage(false);
+  };
+
   const columns = [
     {
       title: formatMessage({ id: 'reseller_portal.number', defaultMessage: 'Number' }),
@@ -102,6 +119,7 @@ const CustomsStorage = (props) => {
       onCell: (record) => {
         return {
           onClick: () => {
+             onImageOpen(record);
             // onDrawerOpen(record);
           },
         };
@@ -674,6 +692,13 @@ const CustomsStorage = (props) => {
           onDetailsDrawerClose={onDetailsDrawerClose}
           details={selectedRecord}
         />
+        <ContainerImage
+            selectedImage={selectedImage}
+            onImageClose={onImageClose}
+            isImageVisible={isImageVisible}
+            setIsImageVisible={setIsImageVisible}
+          />
+
       </Fragment>
     </PageContainer>
   );

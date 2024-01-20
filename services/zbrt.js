@@ -489,6 +489,19 @@ export function zbrtsAPPIDoc(params) {
   });
 }
 
+export function zbrtsIssImg(params) {
+  const url = `${accountsUrl(params)}/zbrts/iss_img/${params.img_path}`;
+//  return request(url, 
+  return kzRequest(url, 
+	  params,
+//	  {
+//    method: 'GET',
+//    headers: ANY_HEADERS(params),
+//    responseType: 'blob',
+//  }
+  );
+}
+
 export function ledgers(params) {
   return kzRequest(`${accountsUrl(params)}/ledgers${timeRange(params)}`, params);
 }
@@ -547,7 +560,7 @@ export function zbrtCustomsJdPodachaRaw(params) {
 
 export function zbrtDailyFeesState(params) {
   return kzRequest(
-    `${accountsUrl(params)}/zbrt_aux_modb/daily_fee${timeRange(params)}&paginate=false`,
+    `${accountsUrl(params)}/zbrt_aux_modb/daily_fee${timeRange(params)}&paginate=false&should_paginate=false&page_size=infinity`,
     params,
   );
 }
@@ -555,7 +568,7 @@ export function zbrtDailyFeesState(params) {
 export function zbrtDailyFeesStatePdf(params) {
   const url = `${accountsUrl(params)}/zbrt_aux_modb/daily_fee${timeRange(
     params,
-  )}&accept=pdf&filename=${params.filename}&page_size=100000`;
+  )}&accept=pdf&filename=${params.filename}&paginate=false&should_paginate=false&page_size=infinity`;
   return request(url, {
     method: 'GET',
     headers: PDF_HEADERS(),
@@ -566,7 +579,7 @@ export function zbrtDailyFeesStatePdf(params) {
 export function zbrtDailyFeesStateCsv(params) {
   const url = `${accountsUrl(params)}/zbrt_aux_modb/daily_fee${timeRange(
     params,
-  )}&accept=csv&filename=${params.filename}&page_size=100000`;
+  )}&accept=csv&filename=${params.filename}&paginate=false&should_paginate=false&page_size=infinity`;
   return request(url, {
     method: 'GET',
     headers: CSV_HEADERS(),
