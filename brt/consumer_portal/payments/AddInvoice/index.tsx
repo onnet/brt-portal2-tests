@@ -5,7 +5,7 @@ import {
   LoadingOutlined,
   PlusCircleOutlined,
 } from '@ant-design/icons';
-import { AutoComplete, Input, message, Modal } from 'antd';
+import { AutoComplete, Input, Modal, message } from 'antd';
 import download from 'downloadjs';
 import numeral from 'numeral';
 import { useRef, useState } from 'react';

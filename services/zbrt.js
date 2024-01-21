@@ -490,16 +490,13 @@ export function zbrtsAPPIDoc(params) {
 }
 
 export function zbrtsIssImg(params) {
-  const url = `${accountsUrl(params)}/zbrts/iss_img/${params.img_path}`;
-//  return request(url, 
-  return kzRequest(url, 
-	  params,
-//	  {
-//    method: 'GET',
-//    headers: ANY_HEADERS(params),
-//    responseType: 'blob',
-//  }
-  );
+  const url = `${accountsUrl(params)}/zbrts/ziss_img?img_path=${params.img_path}`;
+  console.log('ANY_HEADERS(params): ', ANY_HEADERS(params));
+  return request(url, {
+    method: 'GET',
+    headers: ANY_HEADERS(params),
+    responseType: 'blob',
+  });
 }
 
 export function ledgers(params) {
@@ -560,7 +557,9 @@ export function zbrtCustomsJdPodachaRaw(params) {
 
 export function zbrtDailyFeesState(params) {
   return kzRequest(
-    `${accountsUrl(params)}/zbrt_aux_modb/daily_fee${timeRange(params)}&paginate=false&should_paginate=false&page_size=infinity`,
+    `${accountsUrl(params)}/zbrt_aux_modb/daily_fee${timeRange(
+      params,
+    )}&paginate=false&should_paginate=false&page_size=infinity`,
     params,
   );
 }
@@ -568,7 +567,9 @@ export function zbrtDailyFeesState(params) {
 export function zbrtDailyFeesStatePdf(params) {
   const url = `${accountsUrl(params)}/zbrt_aux_modb/daily_fee${timeRange(
     params,
-  )}&accept=pdf&filename=${params.filename}&paginate=false&should_paginate=false&page_size=infinity`;
+  )}&accept=pdf&filename=${
+    params.filename
+  }&paginate=false&should_paginate=false&page_size=infinity`;
   return request(url, {
     method: 'GET',
     headers: PDF_HEADERS(),
@@ -579,7 +580,9 @@ export function zbrtDailyFeesStatePdf(params) {
 export function zbrtDailyFeesStateCsv(params) {
   const url = `${accountsUrl(params)}/zbrt_aux_modb/daily_fee${timeRange(
     params,
-  )}&accept=csv&filename=${params.filename}&paginate=false&should_paginate=false&page_size=infinity`;
+  )}&accept=csv&filename=${
+    params.filename
+  }&paginate=false&should_paginate=false&page_size=infinity`;
   return request(url, {
     method: 'GET',
     headers: CSV_HEADERS(),

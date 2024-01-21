@@ -1,44 +1,9 @@
-import {
-  CloudDownloadOutlined,
-  DeleteOutlined,
-  PlusCircleOutlined,
-  SaveOutlined,
-} from '@ant-design/icons';
-import {
-  Button,
-  Card,
-  Col,
-  Collapse,
-  DatePicker,
-  Drawer,
-  message,
-  Popconfirm,
-  Row,
-  Switch,
-  Table,
-  Timeline,
-  Image,
-} from 'antd';
-import dayjs from 'dayjs';
-import * as _ from 'lodash';
-import { Fragment, useEffect, useState } from 'react';
-import Moment from 'react-moment';
+import { Collapse, Image } from 'antd';
+import { useEffect, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
 
-import {
-  zbrtsIssImg,
-} from '@/pages/brt-portal/services/zbrt';
-import styles from '@/pages/onnet-portal/core/style.less';
-import { cardProps } from '@/pages/onnet-portal/core/utils/props';
-import { dateToGregorian, gregorianToDate } from '@/pages/onnet-portal/core/utils/subroutine';
-import ContainerActionDrawer from './ContainerActionDrawer';
-import ContainerServicesCostPredictions from './ContainerServicesCostPredictions';
-import ManualPartiAmountSelector from './ManualPartiAmountSelector';
-import MaybeContTrainSelector from './MaybeContTrainSelector';
-import MaybeDangerousSelector from './MaybeDangerousSelector';
-import MaybeGondolaSelector from './MaybeGondolaSelector';
-import RatesDrawerEditContainerServices from './RatesDrawerEditContainerServices';
+import { zbrtsIssImg } from '@/pages/brt-portal/services/zbrt';
 
 const { Panel } = Collapse;
 const dateFormat = 'YYYY-MM-DD';
@@ -46,8 +11,8 @@ const dateFormat = 'YYYY-MM-DD';
 const ContainerImage = (props) => {
   const [expDataSourceLoading, setExpDataSourceLoading] = useState(false);
   const [servicesLoading, setServicesLoading] = useState(false);
-  const [selectedAction, setSelectedAction] = useState(false);
-  const [selectedContainer, setSelectedContainer] = useState(false);
+  const [imgURL, setImgURL] = useState('/brtp/img/noimage.jpeg');
+  const [selectedImageBlob, setSelectedImageBlob] = useState(false);
   const [scaleStep, setScaleStep] = useState(0.5);
 
   const {
@@ -66,46 +31,49 @@ const ContainerImage = (props) => {
   const { formatMessage } = useIntl();
 
   useEffect(() => {
-	  if (selectedImage) {
-    zbrtsIssImg({
-      account_id: kz_account.data?.id,
-      img_path: encodeURI(selectedImage),
-      content_type: "image/jpeg",
-      method: 'GET',
-    })
-      .then((cnt_resp) => {
-        console.log('setContainerState zbrtContainer resp: ', cnt_resp);
-        setSelectedContainer(cnt_resp.data);
+    if (selectedImage) {
+      zbrtsIssImg({
+        account_id: kz_account.data?.id,
+        img_path: encodeURI(selectedImage),
+        //     content_type: 'application/json; charset=utf-8',
+        content_type: 'image/jpeg',
+        accept: 'image/jpeg',
+        method: 'GET',
       })
-      .catch(() => {
-        console.log('Oops errors!');
-        setSelectedContainer(false);
-      });
+        .then((resp) => {
+          console.log('ContainerImage zbrtsIssImg: ', resp);
+          setImgURL(URL.createObjectURL(resp));
+        })
+        .catch(() => {
+          console.log('Oops errors!');
+          setImgURL('/brtp/img/noimage.png');
+        });
     }
     console.log('Inside useEffect selectedImage', selectedImage);
   }, [kz_account, brt_child_account, child_account, selectedImage]);
 
+  if (!selectedImage) return;
+
+  console.log('imgURL: ', imgURL);
+
   return (
     <>
-
-
-<Image
+      <Image
         width={200}
         style={{
           display: 'none',
         }}
-        src="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png?x-oss-process=image/blur,r_50,s_50/quality,q_1/resize,m_mfit,h_200,w_200"
+        src="/brtp/img/noimage.png"
         preview={{
-		visible: isImageVisible,
+          visible: isImageVisible,
           scaleStep,
-          src: 'https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png',
+          src: imgURL,
           onVisibleChange: (value) => {
-		   console.log("onVisibleChange value: ", value);
+            console.log('onVisibleChange value: ', value);
             setIsImageVisible(value);
           },
         }}
       />
-
     </>
   );
 };
