@@ -98,6 +98,7 @@ const NewStakeholdersApplications = (props) => {
       dataIndex: 'created',
       key: 'created',
       align: 'center',
+      defaultSortOrder: 'descend',
       sorter: (a, b) => {
         if (a.created && b.created) {
           return a.created - b.created;
@@ -204,9 +205,9 @@ const NewStakeholdersApplications = (props) => {
             style={{ color: settings.primaryColor }}
             account_id={kz_account?.data?.id}
             doc_id={record.id}
-            filename={record?.request_data?.file_sig?.filename}
-            attachment_id="file_sig"
-            content_type={record?.request_data?.file_sig?.content_type}
+            filename={record?.request_data?.power_of_attorney_sig_file?.filename}
+            attachment_id="power_of_attorney_sig_file"
+            content_type={record?.request_data?.power_of_attorney_sig_file?.content_type}
           />
           <DownloadNewExtApp
             style={{ color: settings.primaryColor }}
