@@ -73,7 +73,7 @@ const NewStakeholdersApplications = (props) => {
     console.log('Value: ', value);
     if (value.length > 1) {
       const searchRes = _.filter(dataSales, (o) =>
-        _.includes(_.toString(Object.values(o?.request_date)).toLowerCase(), value.toLowerCase()),
+        _.includes(_.toString(Object.values(o?.request_data)).toLowerCase(), value.toLowerCase()),
       );
       setDataSource(searchRes);
     } else {
@@ -132,7 +132,7 @@ const NewStakeholdersApplications = (props) => {
       dataIndex: 'inn',
       key: 'inn',
       align: 'center',
-      render: (text, record) => record.request_date?.inn,
+      render: (text, record) => record.request_data?.inn,
       responsive: ['lg'],
     },
     {
@@ -142,9 +142,9 @@ const NewStakeholdersApplications = (props) => {
       align: 'left',
       render: (text, record) => (
         <>
-          {record.request_date?.short_companyname
-            ? record.request_date?.short_companyname
-            : record.request_date?.email}
+          {record.request_data?.short_companyname
+            ? record.request_data?.short_companyname
+            : record.request_data?.email}
         </>
       ),
       responsive: ['lg'],
@@ -156,7 +156,7 @@ const NewStakeholdersApplications = (props) => {
       key: 'comments',
       align: 'left',
       ellipsis: true,
-      render: (text, record) => record.request_date?.comments,
+      render: (text, record) => record.request_data?.comments,
       responsive: ['lg'],
     },
     {
@@ -170,25 +170,25 @@ const NewStakeholdersApplications = (props) => {
             style={{ color: settings.primaryColor }}
             account_id={kz_account?.data?.id}
             doc_id={record.id}
-            filename={record?.request_date?.power_of_attorney_file?.filename}
+            filename={record?.request_data?.power_of_attorney_file?.filename}
             attachment_id="power_of_attorney_file"
-            content_type={record?.request_date?.power_of_attorney_file?.content_type}
+            content_type={record?.request_data?.power_of_attorney_file?.content_type}
           />
           <DownloadNewExtApp
             style={{ color: settings.primaryColor }}
             account_id={kz_account?.data?.id}
             doc_id={record.id}
-            filename={record?.request_date?.file?.filename}
+            filename={record?.request_data?.file?.filename}
             attachment_id="file"
-            content_type={record?.request_date?.file?.content_type}
+            content_type={record?.request_data?.file?.content_type}
           />
           <DownloadNewExtApp
             style={{ color: settings.primaryColor }}
             account_id={kz_account?.data?.id}
             doc_id={record.id}
-            filename={record?.request_date?.mchd_file?.filename}
+            filename={record?.request_data?.mchd_file?.filename}
             attachment_id="mchd_file"
-            content_type={record?.request_date?.mchd_file?.content_type}
+            content_type={record?.request_data?.mchd_file?.content_type}
           />
         </>
       ),
@@ -204,17 +204,17 @@ const NewStakeholdersApplications = (props) => {
             style={{ color: settings.primaryColor }}
             account_id={kz_account?.data?.id}
             doc_id={record.id}
-            filename={record?.request_date?.file_sig?.filename}
+            filename={record?.request_data?.file_sig?.filename}
             attachment_id="file_sig"
-            content_type={record?.request_date?.file_sig?.content_type}
+            content_type={record?.request_data?.file_sig?.content_type}
           />
           <DownloadNewExtApp
             style={{ color: settings.primaryColor }}
             account_id={kz_account?.data?.id}
             doc_id={record.id}
-            filename={record?.request_date?.mchd_sig_file?.filename}
+            filename={record?.request_data?.mchd_sig_file?.filename}
             attachment_id="mchd_sig_file"
-            content_type={record?.request_date?.mchd_sig_file?.content_type}
+            content_type={record?.request_data?.mchd_sig_file?.content_type}
           />
         </>
       ),
