@@ -34,6 +34,10 @@ export default [
         component: './ext/request',
       },
       {
+        path: '/ext/request',
+        component: './ext/request',
+      },
+      {
         path: '/ext/anticorr',
         component: './ext/anticorr',
       },
