@@ -49,6 +49,7 @@ const ContainerImage = (props) => {
           setImgURL('/brtp/img/noimage.png');
         });
     }
+
     console.log('Inside useEffect selectedImage', selectedImage);
   }, [kz_account, brt_child_account, child_account, selectedImage]);
 

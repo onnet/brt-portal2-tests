@@ -2,12 +2,14 @@ import { zbrtCustomsJdPodachaRaw } from '@/pages/brt-portal/services/zbrt';
 import { gregorianToDate } from '@/pages/onnet-portal/core/utils/subroutine';
 import { CheckCircleTwoTone, MinusCircleTwoTone } from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
-import { Collapse, DatePicker, Space, Table } from 'antd';
+import { Collapse, DatePicker, Space, Table, Button, Modal } from 'antd';
 import moment from 'moment';
 import { Fragment, useEffect, useState } from 'react';
 import Moment from 'react-moment';
 import { connect, useIntl } from 'umi';
 import PageContainerExtra from '../../brt/components/PageContainerExtra';
+import ContainerImage from '../../brt/components/ContainerImage';
+
 
 const RailwayFeed = (props) => {
   const { kz_account } = props;
@@ -16,11 +18,14 @@ const RailwayFeed = (props) => {
   const [dataJd, setDataJd] = useState([]);
   const [selectedDate, setSelectedDate] = useState(null);
   const [dataSourceLoading, setDataSourceLoading] = useState(true);
+  const [isImageVisible, setIsImageVisible] = useState(false);
+  const [selectedImage, setSelectedImage] = useState(false);
 
   useEffect(() => {
     if (kz_account.data?.is_reseller) {
       getFreshRebuilds();
     }
+
   }, [kz_account]);
 
   function getFreshRebuilds() {
@@ -37,6 +42,23 @@ const RailwayFeed = (props) => {
       .catch(() => console.log('Oops errors!'));
   }
 
+  const onImageOpen = (record) => {
+    console.log('onImageOpen record: ', record);
+    console.log('onImageOpen record?.img_ref: ', record?.img_ref);
+    console.log(
+      'onImageOpen encodeURIComponent(record?.img_ref): ',
+      encodeURIComponent(record?.img_ref),
+    );
+
+    setSelectedImage(encodeURIComponent(record?.img_ref))
+    setIsImageVisible(true)
+  };
+
+  const onImageClose = () => {
+    setIsImageVisible(false);
+    setSelectedImage(false);
+  };
+
   let groupDataJd;
 
   if (dataJd) {
@@ -45,7 +67,7 @@ const RailwayFeed = (props) => {
         (group) =>
           group.real_process_start === item.real_process_start &&
           group.train_name === item.train_name &&
-          group.train_way === item.train_way,
+          group.train_way === item.train_way
       );
 
       if (existingGroup) {
@@ -67,6 +89,7 @@ const RailwayFeed = (props) => {
           existingGroup.wagons.push({
             train_waggon_id: item.train_waggon_id,
             train_waggon: item.train_waggon,
+            img_ref: item.img_ref,
             containers: [
               {
                 id: item.id,
@@ -89,6 +112,7 @@ const RailwayFeed = (props) => {
             {
               train_waggon_id: item.train_waggon_id,
               train_waggon: item.train_waggon,
+              img_ref: item.img_ref,
               containers: [
                 {
                   id: item.id,
@@ -132,16 +156,6 @@ const RailwayFeed = (props) => {
       }),
       dataIndex: 'cnt_length_fact',
       key: 'cnt_length_fact',
-      align: 'center',
-      width: 150,
-    },
-    {
-      title: formatMessage({
-        id: 'reseller_portal.container_properties',
-        defaultMessage: 'Container properties',
-      }),
-      dataIndex: 'container_properties',
-      key: 'container_properties',
       align: 'center',
       width: 150,
     },
@@ -250,9 +264,9 @@ const RailwayFeed = (props) => {
                 return selectedDate ? elDate === selectedDate.format('DD-MM-YYYY') : true;
               })
               .map((el, index) => (
-                <Collapse style={{ marginTop: '20px' }} key={index}>
+                <Collapse style={{ marginTop: '20px' }} key={`collapse_${index}`}>
                   <Collapse.Panel
-                    key={index}
+                    key={`panel_${index}`}
                     header={
                       <>
                         <b>№ подачи: </b> {el.train_name}, <b>Дата: </b>
@@ -267,10 +281,10 @@ const RailwayFeed = (props) => {
                     }
                   >
                     {el.wagons.map((wagon, wagonIndex) => (
-                      <Collapse key={wagonIndex}>
+                      <Collapse key={`wagon_collapse_${wagonIndex}`}>
                         <Collapse.Panel
                           header={<h2>№ вагона: {wagon.train_waggon}</h2>}
-                          key={wagonIndex}
+                          key={`wagon_panel_${wagonIndex}`}
                           style={{
                             background: wagon.containers.some(
                               (container) =>
@@ -282,7 +296,21 @@ const RailwayFeed = (props) => {
                               : '#EEFFEE',
                           }}
                         >
+                          <Button
+                            key={`button_${wagonIndex}`}
+                            style={{marginBottom: 15}}
+                            type="primary"
+                            onClick={() => onImageOpen(wagon)}>
+                            Фото вагона
+                          </Button>
+                          <ContainerImage
+                            selectedImage={selectedImage}
+                            onImageClose={onImageClose}
+                            isImageVisible={isImageVisible}
+                            setIsImageVisible={setIsImageVisible}
+                          />
                           <Table
+                            key={`table_${wagonIndex}`}
                             columns={columns}
                             dataSource={wagon.containers}
                             bordered={true}
