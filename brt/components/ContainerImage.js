@@ -11,7 +11,7 @@ const dateFormat = 'YYYY-MM-DD';
 const ContainerImage = (props) => {
   const [expDataSourceLoading, setExpDataSourceLoading] = useState(false);
   const [servicesLoading, setServicesLoading] = useState(false);
-  const [imgURL, setImgURL] = useState('/brtp/img/noimage.jpeg');
+  const [imgURL, setImgURL] = useState('/brtp/img/spinning-circles.svg');
   const [selectedImageBlob, setSelectedImageBlob] = useState(false);
   const [scaleStep, setScaleStep] = useState(0.5);
 
@@ -29,6 +29,7 @@ const ContainerImage = (props) => {
 
   useEffect(() => {
     if (selectedImage) {
+      setImgURL('/brtp/img/spinning-circles.svg');
       zbrtsIssImg({
         account_id: kz_account.data?.id,
         img_path: encodeURI(selectedImage),
@@ -61,7 +62,7 @@ const ContainerImage = (props) => {
         style={{
           display: 'none',
         }}
-        src="/brtp/img/noimage.png"
+        src="/brtp/img/spinning-circles.svg"
         preview={{
           visible: isImageVisible,
           scaleStep,
