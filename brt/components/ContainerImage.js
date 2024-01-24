@@ -18,10 +18,7 @@ const ContainerImage = (props) => {
   const {
     settings,
     kz_account,
-    child_account,
     maybe_account_id,
-    brt_child_account,
-    authority,
     selectedImage,
     isImageVisible,
     setIsImageVisible,
@@ -50,7 +47,7 @@ const ContainerImage = (props) => {
         });
     }
     console.log('Inside useEffect selectedImage', selectedImage);
-  }, [kz_account, brt_child_account, child_account, selectedImage]);
+  }, [kz_account, selectedImage]);
 
   if (!selectedImage) return;
 
@@ -78,10 +75,7 @@ const ContainerImage = (props) => {
   );
 };
 
-export default connect(({ settings, kz_account, child_account, brt_child_account, authority }) => ({
+export default connect(({ settings, kz_account }) => ({
   settings,
-  kz_account,
-  child_account,
-  brt_child_account,
-  authority,
+  kz_account
 }))(ContainerImage);
