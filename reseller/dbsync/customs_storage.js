@@ -120,10 +120,10 @@ const CustomsStorage = (props) => {
         </div>
       ),
       onCell: (record) => {
+        console.log("RECORDDDD: ", record)
         return {
           onClick: () => {
             onImageOpen(record);
-            // onDrawerOpen(record);
           },
         };
       },
