@@ -94,6 +94,13 @@ const AccountContracts = (props) => {
       responsive: ['lg'],
     },
     {
+      title: formatMessage({ id: 'core.num_tp', defaultMessage: '#TP' }),
+      dataIndex: 'num_tp',
+      key: 'num_tp',
+      align: 'center',
+      responsive: ['lg'],
+    },       
+    {
       title: formatMessage({ id: 'core.Status', defaultMessage: 'Status' }),
       dataIndex: 'status',
       key: 'contract_status',
