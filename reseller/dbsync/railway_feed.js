@@ -263,10 +263,10 @@ const RailwayFeed = (props) => {
                   .format('DD-MM-YYYY');
                 return selectedDate ? elDate === selectedDate.format('DD-MM-YYYY') : true;
               })
-              .map((el, index) => (
-                <Collapse style={{ marginTop: '20px' }} key={`collapse_${index}`}>
+              .map((el) => (
+                <Collapse style={{ marginTop: '20px' }} key={`collapse_${el.train_name}`}>
                   <Collapse.Panel
-                    key={`panel_${index}`}
+                    key={`panel_${el.train_name}`}
                     header={
                       <>
                         <b>№ подачи: </b> {el.train_name}, <b>Дата: </b>
@@ -280,11 +280,11 @@ const RailwayFeed = (props) => {
                       </>
                     }
                   >
-                    {el.wagons.map((wagon, wagonIndex) => (
-                      <Collapse key={`wagon_collapse_${wagonIndex}`}>
+                    {el.wagons.map((wagon) => (
+                      <Collapse key={`wagon_collapse_${wagon.train_waggon_id}`}>
                         <Collapse.Panel
                           header={<h2>№ вагона: {wagon.train_waggon}</h2>}
-                          key={`wagon_panel_${wagonIndex}`}
+                          key={`wagon_panel_${wagon.train_waggon_id}`}
                           style={{
                             background: wagon.containers.some(
                               (container) =>
@@ -297,20 +297,14 @@ const RailwayFeed = (props) => {
                           }}
                         >
                           <Button
-                            key={`button_${wagonIndex}`}
+                            key={`button_${wagon.train_waggon_id}`}
                             style={{marginBottom: 15}}
                             type="primary"
                             onClick={() => onImageOpen(wagon)}>
                             Фото вагона
                           </Button>
-                          <ContainerImage
-                            selectedImage={selectedImage}
-                            onImageClose={onImageClose}
-                            isImageVisible={isImageVisible}
-                            setIsImageVisible={setIsImageVisible}
-                          />
                           <Table
-                            key={`table_${wagonIndex}`}
+                            rowKey="id"
                             columns={columns}
                             dataSource={wagon.containers}
                             bordered={true}
@@ -325,6 +319,12 @@ const RailwayFeed = (props) => {
               ))
           : 'Подождите, данные загружаются'}
       </Fragment>
+      <ContainerImage
+        selectedImage={selectedImage}
+        onImageClose={onImageClose}
+        isImageVisible={isImageVisible}
+        setIsImageVisible={setIsImageVisible}
+      />
     </PageContainer>
   );
 };
