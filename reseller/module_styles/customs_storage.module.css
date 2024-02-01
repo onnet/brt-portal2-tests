@@ -1,0 +1,60 @@
+.brtStatisticsInformation {
+  display: flex;
+  justify-content: space-between;
+}
+
+.brtWarehouseLayout {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.brtWarehouseLayoutButton {
+  margin-right: 10px;
+}
+
+.brtColumnsCheckbox {
+  width: 40%;
+}
+
+.brtCard {
+  border-radius: 10px;
+  height: 95%;
+}
+
+.brtContainerInformation {
+  color: green;
+  display: flex;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.brtCardTitle {
+  display: flex;
+  white-space: normal;
+  justify-content: center;
+  align-items: center;
+ }
+
+.brtHeaderSearch {
+  display: inline-flex;
+  margin-left: 1em;
+}
+
+.brtDivCarryOutFilled {
+  display: flex;
+  align-items: center;
+}
+
+.brtCarryOutFilledOne {
+  font-size: 24px;
+  color: #cfcb00;
+}
+
+.brtCarryOutFilledTwo {
+  font-size: 24px;
+  color: lawngreen;
+}
+
+.brtCarryOutFilledSpan {
+  margin-left: 8px;
+}

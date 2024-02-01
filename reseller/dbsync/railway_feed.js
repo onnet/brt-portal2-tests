@@ -9,6 +9,7 @@ import Moment from 'react-moment';
 import { connect, useIntl } from 'umi';
 import PageContainerExtra from '../../brt/components/PageContainerExtra';
 import ContainerImage from '../../brt/components/ContainerImage';
+import s from '../module_styles/railway_feed.module.css';
 
 
 const RailwayFeed = (props) => {
@@ -253,7 +254,7 @@ const RailwayFeed = (props) => {
         <Space direction="vertical">
           <DatePicker onChange={onChange} picker="days" format={'DD-MM-YYYY'} />
         </Space>
-        <div style={{ height: '20px' }}></div>
+        <div className={s.brtRailwayFeedForDiv}></div>
         {groupDataJd && groupDataJd.length > 0
           ? groupDataJd
               .filter((el) => {
@@ -264,18 +265,50 @@ const RailwayFeed = (props) => {
                 return selectedDate ? elDate === selectedDate.format('DD-MM-YYYY') : true;
               })
               .map((el) => (
-                <Collapse style={{ marginTop: '20px' }} key={`collapse_${el.train_name}`}>
+                <Collapse className={s.brtCollapse} key={`collapse_${el.train_name}`}>
                   <Collapse.Panel
                     key={`panel_${el.train_name}`}
                     header={
                       <>
-                        <b>№ подачи: </b> {el.train_name}, <b>Дата: </b>
+                        {' '}
+                        <b>
+                          {formatMessage({
+                            id: 'reseller_portal.feed_number',
+                            defaultMessage: 'Feed №',
+                          })}
+                        </b>
+                        {': '}
+                        {el.train_name}
+                        {' '}
+                        <b>
+                          {formatMessage({
+                            id: 'reseller_portal.date',
+                            defaultMessage: 'Date',
+                          })}
+                        </b>
+                        {': '}
                         <Moment format="DD-MM-YYYY | HH:mm">
                           {moment(gregorianToDate(el.real_process_start))
                             .subtract(3, 'hours')
                             .utcOffset(moment().utcOffset())}
                         </Moment>
-                        , <b>№ пути: </b> {el.train_way}, <b>Количество вагонов: </b>{' '}
+                        {' '}
+                        <b>
+                          {formatMessage({
+                            id: 'reseller_portal.train_way',
+                            defaultMessage: 'Train way',
+                          })}
+                        </b>
+                        {': '}
+                        {el.train_way}
+                        {' '}
+                        <b>
+                          {formatMessage({
+                            id: 'reseller_portal.count_of_wagons',
+                            defaultMessage: 'Count of wagons',
+                          })}
+                        </b>
+                        {': '}
                         {el.wagons.length}
                       </>
                     }
@@ -283,7 +316,16 @@ const RailwayFeed = (props) => {
                     {el.wagons.map((wagon) => (
                       <Collapse key={`wagon_collapse_${wagon.train_waggon_id}`}>
                         <Collapse.Panel
-                          header={<h2>№ вагона: {wagon.train_waggon}</h2>}
+                          header={
+                            <h2>
+                              {formatMessage({
+                                id: 'reseller_portal.number_of_carriage',
+                                defaultMessage: 'Number of carriage',
+                              })}
+                              {': '}
+                              {wagon.train_waggon}
+                            </h2>
+                          }
                           key={`wagon_panel_${wagon.train_waggon_id}`}
                           style={{
                             background: wagon.containers.some(
@@ -298,10 +340,13 @@ const RailwayFeed = (props) => {
                         >
                           <Button
                             key={`button_${wagon.train_waggon_id}`}
-                            style={{marginBottom: 15}}
+                            className={s.brtButton}
                             type="primary"
                             onClick={() => onImageOpen(wagon)}>
-                            Фото вагона
+                            {formatMessage({
+                              id: 'reseller_portal.img_ref',
+                              defaultMessage: 'Wagon photo',
+                            })}
                           </Button>
                           <Table
                             rowKey="id"
@@ -317,7 +362,14 @@ const RailwayFeed = (props) => {
                   </Collapse.Panel>
                 </Collapse>
               ))
-          : 'Подождите, данные загружаются'}
+          :
+          <b className={s.brtPadding}>
+            {formatMessage({
+              id: 'reseller_portal.data_is_loading',
+              defaultMessage: 'Please wait, data is loading'
+            })}
+          </b>
+        }
       </Fragment>
       <ContainerImage
         selectedImage={selectedImage}
