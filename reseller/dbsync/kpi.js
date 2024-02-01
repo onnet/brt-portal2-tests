@@ -10,7 +10,7 @@ import railway from '../../assets/railway.png';
 import resources from '../../assets/resources.png';
 import warehouse_status from '../../assets/warehouse_status.png';
 import PageContainerExtra from '../../brt/components/PageContainerExtra';
-import styles from '../styles.module.css';
+import styles from '../module_styles/kpi.module.css';
 
 const KPI = (props) => {
   const { kz_account, authority } = props;
