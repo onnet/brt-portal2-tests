@@ -1,3 +1,29 @@
+.brtGridContainer {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 20px;
+}
+
+.brtCard {
+  border-radius: 10px;
+  height: 95%;
+  background-color: azure;
+  /*background-color: aliceblue;*/
+}
+
+.brtCardTitle {
+  display: grid;
+  white-space: normal;
+  justify-content: center;
+}
+
+.brtContainerInformation {
+  color: orangered;
+  display: flex;
+  justify-content: center;
+  font-weight: bold;
+}
+
 .brtRailwayFeedForDiv {
   height: 20px;
 }
@@ -8,4 +34,12 @@
 
 .brtButton {
   margin-bottom: 15px;
+}
+
+.brtPlusOutlined {
+  margin-top: 87px;
+}
+
+.brtRightCircleTwoTone {
+  margin-top: 23px;
 }
