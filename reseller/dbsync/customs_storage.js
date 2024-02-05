@@ -7,7 +7,7 @@ import { cardProps } from '@/pages/onnet-portal/core/utils/props';
 import { gregorianToDate } from '@/pages/onnet-portal/core/utils/subroutine';
 import { CarryOutFilled, CheckCircleTwoTone, MinusCircleTwoTone } from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
-import { Button, Card, Checkbox, Col, Modal, Row, Space, Table } from 'antd';
+import { Button, Card, Checkbox, Col, Grid, Modal, Row, Space, Table } from 'antd';
 import * as _ from 'lodash';
 import moment from 'moment';
 import { Fragment, useEffect, useRef, useState } from 'react';
@@ -18,6 +18,7 @@ import table_styles from '../../brt/components/BRTChildrenTable.less';
 import ContainerImage from '../../brt/components/ContainerImage';
 import PageContainerExtra from '../../brt/components/PageContainerExtra';
 import s from '../module_styles/customs_storage.module.css';
+import Masonry from 'react-masonry-css'
 
 const CustomsStorage = (props) => {
   const { kz_account, authority } = props;
@@ -553,7 +554,6 @@ const CustomsStorage = (props) => {
     .filter((record) => !record.release_date);
 
   const free_temporary_storage_cells = storage_capacity - not_released.length;
-
   const totalContainers = filteredData.length > 2300 ? 2300 : filteredData.length;
 
   return (
@@ -566,93 +566,77 @@ const CustomsStorage = (props) => {
       extra={ <PageContainerExtra/> }
       key="pagewrapperaappp"
     >
-      <div>
-        <p className={ s.brtStatisticsInformation }>
-          <div className={ s.brtStatisticsInformation }>
-            <Row gutter={ 16 }>
-              <Col span={ 3 }>
-                <Card className={ s.brtCard }
-                      title={
-                        <div className={ s.brtCardTitle }>
-                          { formatMessage({
-                            id: 'reseller_portal.temporary_svh',
-                            defaultMessage: 'Temporary SVH',
-                          }) }
-                        </div>
-                      }
-                      bordered={ false }>
-                  <div className={ s.brtContainerInformation }>
-                    { dataSource.length > 0 ? storage_capacity : 0 }
-                  </div>
-                </Card>
-              </Col>
-              <Col span={ 4 }>
-                <Card className={ s.brtCard }
-                      title={
-                        <div className={ s.brtCardTitle }>
-                          { formatMessage({
-                            id: 'reseller_portal.free_temporary',
-                            defaultMessage: 'Free temporary storage cells',
-                          }) }
-                        </div>
-                      }
-                      bordered={ false }>
-                  <div className={ s.brtContainerInformation }>
-                    { dataSource.length > 0 ? free_temporary_storage_cells : 0 }
-                  </div>
-                </Card>
-              </Col>
-              <Col span={ 6 }>
-                <Card className={ s.brtCard }
-                      title={
-                        <div className={ s.brtCardTitle }>
-                          { formatMessage({
-                            id: 'reseller_portal.currently_in_temporary_storage',
-                            defaultMessage: 'Currently in temporary storage',
-                          }) }
-                        </div>
-                      }
-                      bordered={ false }>
-                  <div className={ s.brtContainerInformation }>
-                    { not_released.length }
-                  </div>
-                </Card>
-              </Col>
-              <Col span={ 6 }>
-                <Card className={ s.brtCard }
-                      title={
-                        <div className={ s.brtCardTitle }>
-                          { formatMessage({
-                            id: 'reseller_portal.total_containers_number',
-                            defaultMessage: 'Total number of containers in CCT',
-                          }) }
-                        </div>
-                      }
-                      bordered={ false }>
-                  <div className={ s.brtContainerInformation }>
-                    { dataSource.length > 0 ? totalContainers : 0 }
-                  </div>
-                </Card>
-              </Col>
-              <Col span={ 5 }>
-                <Card className={ s.brtCard }
-                      title={
-                        <div className={ s.brtCardTitle }>
-                          { formatMessage({
-                            id: 'reseller_portal.released_but_not_exported',
-                            defaultMessage: 'Released but not exported',
-                          }) }
-                        </div>
-                      }
-                      bordered={ false }>
-                  <div className={ s.brtContainerInformation }>
-                    { released_but_not_exported.length }
-                  </div>
-                </Card>
-              </Col>
-            </Row>
+      <div className={ s.brtGridContainer }>
+        <Card className={ s.brtCard }
+              title={
+                <div className={ s.brtCardTitle }>
+                  { formatMessage({
+                    id: 'reseller_portal.temporary_svh',
+                    defaultMessage: 'Temporary SVH',
+                  }) }
+                </div>
+              }
+              bordered={ false }>
+          <div className={ s.brtContainerInformation }>
+            { dataSource.length > 0 ? storage_capacity : 0 }
           </div>
-        </p>
+        </Card>
+        <Card className={ s.brtCard }
+              title={
+                <div className={ s.brtCardTitle }>
+                  { formatMessage({
+                    id: 'reseller_portal.free_temporary',
+                    defaultMessage: 'Free temporary storage cells',
+                  }) }
+                </div>
+              }
+              bordered={ false }>
+          <div className={ s.brtContainerInformation }>
+            { dataSource.length > 0 ? free_temporary_storage_cells : 0 }
+          </div>
+        </Card>
+        <Card className={ s.brtCard }
+              title={
+                <div className={ s.brtCardTitle }>
+                  { formatMessage({
+                    id: 'reseller_portal.currently_in_temporary_storage',
+                    defaultMessage: 'Currently in temporary storage',
+                  }) }
+                </div>
+              }
+              bordered={ false }>
+          <div className={ s.brtContainerInformation }>
+            { not_released.length }
+          </div>
+        </Card>
+        <Card className={ s.brtCard }
+              title={
+                <div className={ s.brtCardTitle }>
+                  { formatMessage({
+                    id: 'reseller_portal.total_containers_number',
+                    defaultMessage: 'Total number of containers in CCT',
+                  }) }
+                </div>
+              }
+              bordered={ false }>
+          <div className={ s.brtContainerInformation }>
+            { dataSource.length > 0 ? totalContainers : 0 }
+          </div>
+        </Card>
+        <Card className={ s.brtCard }
+              title={
+                <div className={ s.brtCardTitle }>
+                  { formatMessage({
+                    id: 'reseller_portal.released_but_not_exported',
+                    defaultMessage: 'Released but not exported',
+                  }) }
+                </div>
+              }
+              bordered={ false }>
+          <div className={ s.brtContainerInformation }>
+            { released_but_not_exported.length }
+          </div>
+        </Card>
       </div>
       <Fragment>
         <Card hoverable className={ styles.card } { ...cardProps }>

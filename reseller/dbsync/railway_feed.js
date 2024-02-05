@@ -1,8 +1,13 @@
 import { zbrtCustomsJdPodachaRaw } from '@/pages/brt-portal/services/zbrt';
 import { gregorianToDate } from '@/pages/onnet-portal/core/utils/subroutine';
-import { CheckCircleTwoTone, MinusCircleTwoTone } from '@ant-design/icons';
+import {
+  CheckCircleTwoTone,
+  MinusCircleTwoTone,
+  PlusCircleTwoTone,
+  PlusOutlined,
+} from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
-import { Collapse, DatePicker, Space, Table, Button, Modal } from 'antd';
+import { Collapse, DatePicker, Space, Table, Button, Modal, Card } from 'antd';
 import moment from 'moment';
 import { Fragment, useEffect, useState } from 'react';
 import Moment from 'react-moment';
@@ -10,7 +15,6 @@ import { connect, useIntl } from 'umi';
 import PageContainerExtra from '../../brt/components/PageContainerExtra';
 import ContainerImage from '../../brt/components/ContainerImage';
 import s from '../module_styles/railway_feed.module.css';
-
 
 const RailwayFeed = (props) => {
   const { kz_account } = props;
@@ -178,10 +182,10 @@ const RailwayFeed = (props) => {
           render: (value) =>
             value === 'f' ? (
               <Space>
-                <CheckCircleTwoTone twoToneColor="#52c41a" />
+                <CheckCircleTwoTone twoToneColor="#52c41a"/>
               </Space>
             ) : (
-              <MinusCircleTwoTone twoToneColor="red" />
+              <MinusCircleTwoTone twoToneColor="red"/>
             ),
         },
         {
@@ -193,10 +197,10 @@ const RailwayFeed = (props) => {
           render: (value) =>
             value === 'f' ? (
               <Space>
-                <CheckCircleTwoTone twoToneColor="#52c41a" />
+                <CheckCircleTwoTone twoToneColor="#52c41a"/>
               </Space>
             ) : (
-              <MinusCircleTwoTone twoToneColor="red" />
+              <MinusCircleTwoTone twoToneColor="red"/>
             ),
         },
         {
@@ -225,7 +229,7 @@ const RailwayFeed = (props) => {
         if (record.real_discharge_finish) {
           const date = gregorianToDate(text);
           const dateWithOffset = moment(date).subtract(3, 'hours').utcOffset(moment().utcOffset());
-          return <Moment format="DD-MM-YYYY | HH:mm">{dateWithOffset}</Moment>;
+          return <Moment format="DD-MM-YYYY | HH:mm">{ dateWithOffset }</Moment>;
         }
         return null;
       },
@@ -240,142 +244,176 @@ const RailwayFeed = (props) => {
     });
   }
 
+  const customExpandIconForGeneralCollapse = () => {
+    return <PlusOutlined className={ s.brtPlusOutlined }/>
+  }
+
+  const customExpandIconForSecondCollapse = () => {
+    return <PlusCircleTwoTone className={ s.brtRightCircleTwoTone }/>
+  }
+
   return (
     <PageContainer
-      breadcrumb={false}
-      title={formatMessage({
+      breadcrumb={ false }
+      title={ formatMessage({
         id: 'menu.svh.railway_feed',
         defaultMessage: 'Railway feed',
-      })}
-      extra={<PageContainerExtra />}
+      }) }
+      extra={ <PageContainerExtra/> }
       key="pagewrapperaappp"
     >
       <Fragment>
         <Space direction="vertical">
-          <DatePicker onChange={onChange} picker="days" format={'DD-MM-YYYY'} />
+          <DatePicker onChange={ onChange } picker="days" format={ 'DD-MM-YYYY' }/>
         </Space>
-        <div className={s.brtRailwayFeedForDiv}></div>
-        {groupDataJd && groupDataJd.length > 0
+        <div className={ s.brtRailwayFeedForDiv }></div>
+        { groupDataJd && groupDataJd.length > 0
           ? groupDataJd
-              .filter((el) => {
-                const elDate = moment(gregorianToDate(el.real_process_start))
-                  .subtract(3, 'hours')
-                  .utcOffset(moment().utcOffset())
-                  .format('DD-MM-YYYY');
-                return selectedDate ? elDate === selectedDate.format('DD-MM-YYYY') : true;
-              })
-              .map((el) => (
-                <Collapse className={s.brtCollapse} key={`collapse_${el.train_name}`}>
-                  <Collapse.Panel
-                    key={`panel_${el.train_name}`}
-                    header={
-                      <>
-                        {' '}
-                        <b>
-                          {formatMessage({
-                            id: 'reseller_portal.feed_number',
-                            defaultMessage: 'Feed №',
-                          })}
-                        </b>
-                        {': '}
-                        {el.train_name}
-                        {' '}
-                        <b>
-                          {formatMessage({
-                            id: 'reseller_portal.date',
-                            defaultMessage: 'Date',
-                          })}
-                        </b>
-                        {': '}
-                        <Moment format="DD-MM-YYYY | HH:mm">
-                          {moment(gregorianToDate(el.real_process_start))
-                            .subtract(3, 'hours')
-                            .utcOffset(moment().utcOffset())}
-                        </Moment>
-                        {' '}
-                        <b>
-                          {formatMessage({
-                            id: 'reseller_portal.train_way',
-                            defaultMessage: 'Train way',
-                          })}
-                        </b>
-                        {': '}
-                        {el.train_way}
-                        {' '}
-                        <b>
-                          {formatMessage({
-                            id: 'reseller_portal.count_of_wagons',
-                            defaultMessage: 'Count of wagons',
-                          })}
-                        </b>
-                        {': '}
-                        {el.wagons.length}
-                      </>
-                    }
-                  >
-                    {el.wagons.map((wagon) => (
-                      <Collapse key={`wagon_collapse_${wagon.train_waggon_id}`}>
-                        <Collapse.Panel
-                          header={
-                            <h2>
-                              {formatMessage({
-                                id: 'reseller_portal.number_of_carriage',
-                                defaultMessage: 'Number of carriage',
-                              })}
-                              {': '}
-                              {wagon.train_waggon}
-                            </h2>
-                          }
-                          key={`wagon_panel_${wagon.train_waggon_id}`}
-                          style={{
-                            background: wagon.containers.some(
-                              (container) =>
-                                container.act_gu23 === 't' ||
-                                container.is_radioactive === 't' ||
-                                container.customs_controlled === 'f',
-                            )
-                              ? '#FFCCCC'
-                              : '#EEFFEE',
-                          }}
-                        >
-                          <Button
-                            key={`button_${wagon.train_waggon_id}`}
-                            className={s.brtButton}
-                            type="primary"
-                            onClick={() => onImageOpen(wagon)}>
-                            {formatMessage({
-                              id: 'reseller_portal.img_ref',
-                              defaultMessage: 'Wagon photo',
-                            })}
-                          </Button>
-                          <Table
-                            rowKey="id"
-                            columns={columns}
-                            dataSource={wagon.containers}
-                            bordered={true}
-                            pagination={false}
-                            loading={dataSourceLoading}
-                          />
-                        </Collapse.Panel>
-                      </Collapse>
-                    ))}
-                  </Collapse.Panel>
-                </Collapse>
-              ))
+            .filter((el) => {
+              const elDate = moment(gregorianToDate(el.real_process_start))
+                .subtract(3, 'hours')
+                .utcOffset(moment().utcOffset())
+                .format('DD-MM-YYYY');
+              return selectedDate ? elDate === selectedDate.format('DD-MM-YYYY') : true;
+            })
+            .map((el) => (
+              <Collapse key={ `collapse_${ el.train_name }` }
+                        className={ s.brtCollapse }
+                        expandIcon={ customExpandIconForGeneralCollapse }
+              >
+                <Collapse.Panel
+                  key={ `panel_${ el.train_name }` }
+                  header={
+                    <div className={ s.brtGridContainer }>
+                      <Card className={ s.brtCard }
+                            title={
+                              <div className={ s.brtCardTitle }>
+                                { formatMessage({
+                                  id: 'reseller_portal.feed_number',
+                                  defaultMessage: 'Feed №',
+                                }) }
+                              </div>
+                            }
+                            bordered={ false }>
+                        <div className={ s.brtContainerInformation }>
+                          { el.train_name }
+                        </div>
+                      </Card>
+                      <Card className={ s.brtCard }
+                            title={
+                              <div className={ s.brtCardTitle }>
+                                { formatMessage({
+                                  id: 'reseller_portal.date',
+                                  defaultMessage: 'Date',
+                                }) }
+                              </div>
+                            }
+                            bordered={ false }>
+                        <div className={ s.brtContainerInformation }>
+                          <Moment format="DD-MM-YYYY | HH:mm">
+                            { moment(gregorianToDate(el.real_process_start))
+                              .subtract(3, 'hours')
+                              .utcOffset(moment().utcOffset()) }
+                          </Moment>
+                        </div>
+                      </Card>
+                      <Card className={ s.brtCard }
+                            title={
+                              <div className={ s.brtCardTitle }>
+                                { formatMessage({
+                                  id: 'reseller_portal.train_way',
+                                  defaultMessage: 'Train way',
+                                }) }
+                              </div>
+                            }
+                            bordered={ false }>
+                        <div className={ s.brtContainerInformation }>
+                          { el.train_way }
+                        </div>
+                      </Card>
+                      <Card className={ s.brtCard }
+                            title={
+                              <div className={ s.brtCardTitle }>
+                                { formatMessage({
+                                  id: 'reseller_portal.count_of_wagons',
+                                  defaultMessage: 'Count of wagons',
+                                }) }
+                              </div>
+                            }
+                            bordered={ false }>
+                        <div className={ s.brtContainerInformation }>
+                          { el.wagons.length }
+                        </div>
+                      </Card>
+                    </div>
+                  }
+                >
+                  { el.wagons.map((wagon) => (
+                    <Collapse
+                      key={ `wagon_collapse_${ wagon.train_waggon_id }` }
+                      expandIcon={ customExpandIconForSecondCollapse }
+                    >
+                      <Collapse.Panel
+                        header={
+                          <h2 style={ { marginTop: 7 } }>
+                            { formatMessage({
+                              id: 'reseller_portal.number_of_carriage',
+                              defaultMessage: 'Number of carriage',
+                            }) }
+                            { ': ' }
+                            { wagon.train_waggon }
+                          </h2>
+                        }
+                        key={ `wagon_panel_${ wagon.train_waggon_id }` }
+                        style={ {
+                          background: wagon.containers.some(
+                            (container) =>
+                              container.act_gu23 === 't' ||
+                              container.is_radioactive === 't' ||
+                              container.customs_controlled === 'f',
+                          )
+                            ? '#FFCCCC'
+                            : '#EEFFEE',
+                        } }
+                      >
+                        <Button
+                          key={ `button_${ wagon.train_waggon_id }` }
+                          className={ s.brtButton }
+                          type="primary"
+                          onClick={ () => onImageOpen(wagon) }>
+                          { formatMessage({
+                            id: 'reseller_portal.img_ref',
+                            defaultMessage: 'Wagon photo',
+                          }) }
+                        </Button>
+                        <Table
+                          rowKey="id"
+                          columns={ columns }
+                          dataSource={ wagon.containers }
+                          bordered={ true }
+                          pagination={ false }
+                          loading={ dataSourceLoading }
+                        />
+                      </Collapse.Panel>
+                    </Collapse>
+                  )) }
+                </Collapse.Panel>
+              </Collapse>
+            ))
           :
-          <b className={s.brtPadding}>
-            {formatMessage({
+          <b className={ s.brtPadding }>
+            { formatMessage({
               id: 'reseller_portal.data_is_loading',
               defaultMessage: 'Please wait, data is loading'
-            })}
+            }) }
           </b>
         }
       </Fragment>
       <ContainerImage
-        selectedImage={selectedImage}
-        onImageClose={onImageClose}
-        isImageVisible={isImageVisible}
-        setIsImageVisible={setIsImageVisible}
+        selectedImage={ selectedImage }
+        onImageClose={ onImageClose }
+        isImageVisible={ isImageVisible }
+        setIsImageVisible={ setIsImageVisible }
       />
     </PageContainer>
   );

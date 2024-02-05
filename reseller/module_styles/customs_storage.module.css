@@ -1,6 +1,7 @@
-.brtStatisticsInformation {
-  display: flex;
-  justify-content: space-between;
+.brtGridContainer {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+  gap: 10px;
 }
 
 .brtWarehouseLayout {
@@ -29,10 +30,9 @@
 }
 
 .brtCardTitle {
-  display: flex;
+  display: grid;
   white-space: normal;
   justify-content: center;
-  align-items: center;
  }
 
 .brtHeaderSearch {
@@ -58,3 +58,4 @@
 .brtCarryOutFilledSpan {
   margin-left: 8px;
 }
+
