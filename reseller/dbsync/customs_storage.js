@@ -76,7 +76,7 @@ const CustomsStorage = (props) => {
     }
   };
 
-  const uniqDataSource = Array.from(new Set(dataSource.map((obj) => obj.id))).map((id) => {
+  const uniqDataSource = Array.from(new Set(dataSource?.map((obj) => obj.id))).map((id) => {
     return dataSource.find((obj) => obj.id === id);
   });
 
@@ -578,7 +578,7 @@ const CustomsStorage = (props) => {
               }
               bordered={ false }>
           <div className={ s.brtContainerInformation }>
-            { dataSource.length > 0 ? storage_capacity : 0 }
+            { dataSource?.length > 0 ? storage_capacity : 0 }
           </div>
         </Card>
         <Card className={ s.brtCard }
@@ -592,7 +592,7 @@ const CustomsStorage = (props) => {
               }
               bordered={ false }>
           <div className={ s.brtContainerInformation }>
-            { dataSource.length > 0 ? free_temporary_storage_cells : 0 }
+            { dataSource?.length > 0 ? free_temporary_storage_cells : 0 }
           </div>
         </Card>
         <Card className={ s.brtCard }
@@ -620,7 +620,7 @@ const CustomsStorage = (props) => {
               }
               bordered={ false }>
           <div className={ s.brtContainerInformation }>
-            { dataSource.length > 0 ? totalContainers : 0 }
+            { dataSource?.length > 0 ? totalContainers : 0 }
           </div>
         </Card>
         <Card className={ s.brtCard }
