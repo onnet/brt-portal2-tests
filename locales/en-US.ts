@@ -174,6 +174,8 @@ export default {
   'brt.svh_start_permit_alert': 'УВЕДОМЛЕНИЕ О ЗАВЕРШЕНИИ ДОСТАВКИ',
   'brt.svh_isover': 'ВЫПУСК ПОСЛЕДНЕЙ ПАРТИИ ТОВАРА',
   'brt.nominee_order_confirm': 'НОМИНАЦИЯ КОНТЕЙНЕРА',
+  'brt.nominee_with_reincarnation_order_confirm_in': 'ПРИЕМ КОНТЕЙНЕРА ОТ ДРУГОГО ЭКСПЕДИТОРА',
+  'brt.nominee_with_reincarnation_order_confirm_out': 'ПЕРЕДАЧА КОНТЕЙНЕРА ДРУГОМУ ЭКСПЕДИТОРУ',
   'menu.home': 'Home',
   'menu.dashboard': 'Dashboard',
   'navBar.lang': 'Languages',
