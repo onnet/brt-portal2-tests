@@ -206,6 +206,8 @@ const NatalyDreams = (props) => {
         }
         return 0;
       },
+      sortDirections: ['descend', 'ascend', 'descend'],
+      defaultSortOrder: 'descend',
       render: (text, record) => {
         if (record.doc_date) {
           return <Moment format="DD-MM-YYYY">{gregorianToDate(record.doc_date)}</Moment>;

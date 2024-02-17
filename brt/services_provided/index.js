@@ -172,8 +172,23 @@ const ServicesProvided = (props) => {
   const columns = [
     {
       title: formatMessage({ id: 'core.Date', defaultMessage: 'Date' }),
-      dataIndex: 'date',
-      key: 'date',
+      dataIndex: 'doc_date',
+      key: 'doc_date',
+      align: 'center',
+      sorter: (a, b) => {
+        if (a.doc_date && b.doc_date) {
+          return a.doc_date - b.doc_date;
+        }
+        if (a.doc_date) {
+          return 1;
+        }
+        if (b.doc_date) {
+          return -1;
+        }
+        return 0;
+      },
+      sortDirections: ['descend', 'ascend', 'descend'],
+      defaultSortOrder: 'descend',
       render: (text, record) =>
         record?.doc_date_iso ? (
           <Moment format="YYYY-MM-DD">{record?.doc_date_iso}</Moment>
