@@ -2,7 +2,7 @@ import { zbrtCustomsJdPodachaRaw } from '@/pages/brt-portal/services/zbrt';
 import { gregorianToDate } from '@/pages/onnet-portal/core/utils/subroutine';
 import {
   CheckCircleTwoTone,
-  MinusCircleTwoTone,
+  MinusCircleTwoTone, MinusOutlined,
   PlusCircleTwoTone,
   PlusOutlined,
 } from '@ant-design/icons';
@@ -25,6 +25,8 @@ const RailwayFeed = (props) => {
   const [dataSourceLoading, setDataSourceLoading] = useState(true);
   const [isImageVisible, setIsImageVisible] = useState(false);
   const [selectedImage, setSelectedImage] = useState(false);
+  const [collapseTable, setCollapseTable] = useState(false)
+  const [collapseList, setCollapseList] = useState(false)
 
   useEffect(() => {
     if (kz_account.data?.is_reseller) {
@@ -245,12 +247,17 @@ const RailwayFeed = (props) => {
   }
 
   const customExpandIconForGeneralCollapse = () => {
-    return <PlusOutlined className={ s.brtPlusOutlined }/>
+    return collapseList ? <MinusOutlined className={ s.brtPlusOutlined }/> : <PlusOutlined className={ s.brtPlusOutlined }/>
   }
 
   const customExpandIconForSecondCollapse = () => {
-    return <PlusCircleTwoTone className={ s.brtRightCircleTwoTone }/>
+    return collapseTable
+      ? <MinusCircleTwoTone className={ s.brtRightCircleTwoTone }/>
+      : <PlusCircleTwoTone className={ s.brtRightCircleTwoTone }/>
   }
+
+  const collapseTableHandler = () => setCollapseTable(!collapseTable)
+  const collapseListHandler = () => setCollapseList(!collapseList)
 
   return (
     <PageContainer
@@ -280,6 +287,7 @@ const RailwayFeed = (props) => {
               <Collapse key={ `collapse_${ el.train_name }` }
                         className={ s.brtCollapse }
                         expandIcon={ customExpandIconForGeneralCollapse }
+                        onChange={collapseListHandler}
               >
                 <Collapse.Panel
                   key={ `panel_${ el.train_name }` }
@@ -352,8 +360,10 @@ const RailwayFeed = (props) => {
                     <Collapse
                       key={ `wagon_collapse_${ wagon.train_waggon_id }` }
                       expandIcon={ customExpandIconForSecondCollapse }
+                      onChange={ collapseTableHandler }
                     >
                       <Collapse.Panel
+                        collapsible={ 'icon' }
                         header={
                           <h2 style={ { marginTop: 7 } }>
                             { formatMessage({
@@ -362,6 +372,16 @@ const RailwayFeed = (props) => {
                             }) }
                             { ': ' }
                             { wagon.train_waggon }
+                            <Button
+                              key={ `button_${ wagon.train_waggon_id }` }
+                              className={ s.brtButton }
+                              type="primary"
+                              onClick={ () => onImageOpen(wagon) }>
+                              { formatMessage({
+                                id: 'reseller_portal.img_ref',
+                                defaultMessage: 'Wagon photo',
+                              }) }
+                            </Button>
                           </h2>
                         }
                         key={ `wagon_panel_${ wagon.train_waggon_id }` }
@@ -376,16 +396,6 @@ const RailwayFeed = (props) => {
                             : '#EEFFEE',
                         } }
                       >
-                        <Button
-                          key={ `button_${ wagon.train_waggon_id }` }
-                          className={ s.brtButton }
-                          type="primary"
-                          onClick={ () => onImageOpen(wagon) }>
-                          { formatMessage({
-                            id: 'reseller_portal.img_ref',
-                            defaultMessage: 'Wagon photo',
-                          }) }
-                        </Button>
                         <Table
                           rowKey="id"
                           columns={ columns }
