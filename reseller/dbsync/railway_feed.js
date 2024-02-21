@@ -1,10 +1,11 @@
 import { zbrtCustomsJdPodachaRaw } from '@/pages/brt-portal/services/zbrt';
 import { gregorianToDate } from '@/pages/onnet-portal/core/utils/subroutine';
 import {
+  CaretRightOutlined,
   CheckCircleTwoTone,
   MinusCircleTwoTone, MinusOutlined,
   PlusCircleTwoTone,
-  PlusOutlined,
+  PlusOutlined, RightCircleTwoTone,
 } from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
 import { Collapse, DatePicker, Space, Table, Button, Modal, Card } from 'antd';
@@ -25,8 +26,6 @@ const RailwayFeed = (props) => {
   const [dataSourceLoading, setDataSourceLoading] = useState(true);
   const [isImageVisible, setIsImageVisible] = useState(false);
   const [selectedImage, setSelectedImage] = useState(false);
-  const [collapseTable, setCollapseTable] = useState(false)
-  const [collapseList, setCollapseList] = useState(false)
 
   useEffect(() => {
     if (kz_account.data?.is_reseller) {
@@ -246,19 +245,6 @@ const RailwayFeed = (props) => {
     });
   }
 
-  const customExpandIconForGeneralCollapse = () => {
-    return collapseList ? <MinusOutlined className={ s.brtPlusOutlined }/> : <PlusOutlined className={ s.brtPlusOutlined }/>
-  }
-
-  const customExpandIconForSecondCollapse = () => {
-    return collapseTable
-      ? <MinusCircleTwoTone className={ s.brtRightCircleTwoTone }/>
-      : <PlusCircleTwoTone className={ s.brtRightCircleTwoTone }/>
-  }
-
-  const collapseTableHandler = () => setCollapseTable(!collapseTable)
-  const collapseListHandler = () => setCollapseList(!collapseList)
-
   return (
     <PageContainer
       breadcrumb={ false }
@@ -286,8 +272,8 @@ const RailwayFeed = (props) => {
             .map((el) => (
               <Collapse key={ `collapse_${ el.train_name }` }
                         className={ s.brtCollapse }
-                        expandIcon={ customExpandIconForGeneralCollapse }
-                        onChange={collapseListHandler}
+                        expandIcon={ ({ isActive }) => <CaretRightOutlined className={ s.brtPlusOutlined }
+                                                                           rotate={ isActive ? 90 : 0 }/> }
               >
                 <Collapse.Panel
                   key={ `panel_${ el.train_name }` }
@@ -359,8 +345,8 @@ const RailwayFeed = (props) => {
                   { el.wagons.map((wagon) => (
                     <Collapse
                       key={ `wagon_collapse_${ wagon.train_waggon_id }` }
-                      expandIcon={ customExpandIconForSecondCollapse }
-                      onChange={ collapseTableHandler }
+                      expandIcon={ ({ isActive }) => <RightCircleTwoTone className={ s.brtRightCircleTwoTone }
+                                                                         rotate={ isActive ? 90 : 0 }/> }
                     >
                       <Collapse.Panel
                         collapsible={ 'icon' }
