@@ -171,6 +171,11 @@ export default [
     authority: ['show_svh'],
     routes: [
       {
+        path: '/int/svh/export_permit',
+        name: 'export_permit_2',
+        component: './brt-portal/reseller/dbsync/export_permit',
+      },
+      {
         path: '/int/svh/railway_feed',
         name: 'railway_feed',
         component: './brt-portal/reseller/dbsync/railway_feed',
@@ -230,6 +235,12 @@ export default [
     path: '/int/customs_storage',
     name: 'svh',
     component: './brt-portal/reseller/dbsync/customs_storage',
+    authority: ['customs_account'],
+  },
+  {
+    path: '/int/export_permit',
+    name: 'export_permit',
+    component: './brt-portal/reseller/dbsync/export_permit',
     authority: ['customs_account'],
   },
   {

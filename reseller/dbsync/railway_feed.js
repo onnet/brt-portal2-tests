@@ -3,9 +3,8 @@ import { gregorianToDate } from '@/pages/onnet-portal/core/utils/subroutine';
 import {
   CaretRightOutlined,
   CheckCircleTwoTone,
-  MinusCircleTwoTone, MinusOutlined,
-  PlusCircleTwoTone,
-  PlusOutlined, RightCircleTwoTone,
+  MinusCircleTwoTone,
+  RightCircleTwoTone,
 } from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
 import { Collapse, DatePicker, Space, Table, Button, Modal, Card } from 'antd';
