@@ -32,7 +32,7 @@
 .brtCardTitle {
   display: grid;
   white-space: normal;
-  justify-content: center;
+  text-align: center;
  }
 
 .brtHeaderSearch {

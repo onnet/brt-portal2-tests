@@ -1,10 +1,10 @@
 import { zbrtCustomsJdPodachaRaw } from '@/pages/brt-portal/services/zbrt';
 import { gregorianToDate } from '@/pages/onnet-portal/core/utils/subroutine';
 import {
+  CaretRightOutlined,
   CheckCircleTwoTone,
   MinusCircleTwoTone,
-  PlusCircleTwoTone,
-  PlusOutlined,
+  RightCircleTwoTone,
 } from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
 import { Collapse, DatePicker, Space, Table, Button, Modal, Card } from 'antd';
@@ -244,14 +244,6 @@ const RailwayFeed = (props) => {
     });
   }
 
-  const customExpandIconForGeneralCollapse = () => {
-    return <PlusOutlined className={ s.brtPlusOutlined }/>
-  }
-
-  const customExpandIconForSecondCollapse = () => {
-    return <PlusCircleTwoTone className={ s.brtRightCircleTwoTone }/>
-  }
-
   return (
     <PageContainer
       breadcrumb={ false }
@@ -279,7 +271,8 @@ const RailwayFeed = (props) => {
             .map((el) => (
               <Collapse key={ `collapse_${ el.train_name }` }
                         className={ s.brtCollapse }
-                        expandIcon={ customExpandIconForGeneralCollapse }
+                        expandIcon={ ({ isActive }) => <CaretRightOutlined className={ s.brtPlusOutlined }
+                                                                           rotate={ isActive ? 90 : 0 }/> }
               >
                 <Collapse.Panel
                   key={ `panel_${ el.train_name }` }
@@ -351,9 +344,11 @@ const RailwayFeed = (props) => {
                   { el.wagons.map((wagon) => (
                     <Collapse
                       key={ `wagon_collapse_${ wagon.train_waggon_id }` }
-                      expandIcon={ customExpandIconForSecondCollapse }
+                      expandIcon={ ({ isActive }) => <RightCircleTwoTone className={ s.brtRightCircleTwoTone }
+                                                                         rotate={ isActive ? 90 : 0 }/> }
                     >
                       <Collapse.Panel
+                        collapsible={ 'icon' }
                         header={
                           <h2 style={ { marginTop: 7 } }>
                             { formatMessage({
@@ -362,6 +357,16 @@ const RailwayFeed = (props) => {
                             }) }
                             { ': ' }
                             { wagon.train_waggon }
+                            <Button
+                              key={ `button_${ wagon.train_waggon_id }` }
+                              className={ s.brtButton }
+                              type="primary"
+                              onClick={ () => onImageOpen(wagon) }>
+                              { formatMessage({
+                                id: 'reseller_portal.img_ref',
+                                defaultMessage: 'Wagon photo',
+                              }) }
+                            </Button>
                           </h2>
                         }
                         key={ `wagon_panel_${ wagon.train_waggon_id }` }
@@ -376,16 +381,6 @@ const RailwayFeed = (props) => {
                             : '#EEFFEE',
                         } }
                       >
-                        <Button
-                          key={ `button_${ wagon.train_waggon_id }` }
-                          className={ s.brtButton }
-                          type="primary"
-                          onClick={ () => onImageOpen(wagon) }>
-                          { formatMessage({
-                            id: 'reseller_portal.img_ref',
-                            defaultMessage: 'Wagon photo',
-                          }) }
-                        </Button>
                         <Table
                           rowKey="id"
                           columns={ columns }

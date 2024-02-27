@@ -6,9 +6,8 @@
 
 .brtCard {
   border-radius: 10px;
-  height: 95%;
+
   background-color: azure;
-  /*background-color: aliceblue;*/
 }
 
 .brtCardTitle {
@@ -33,7 +32,7 @@
 }
 
 .brtButton {
-  margin-bottom: 15px;
+  margin-left: 50px;
 }
 
 .brtPlusOutlined {
@@ -41,5 +40,5 @@
 }
 
 .brtRightCircleTwoTone {
-  margin-top: 23px;
+  margin-top: 25px;
 }
