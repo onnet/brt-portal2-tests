@@ -387,7 +387,7 @@ export default {
   'menu.dbsync.late_rebuilds': 'Late rebuilds',
   'menu.svh.customs_storage': 'Customs storage',
   'menu.svh.railway_feed': 'Railway feed',
-  'menu.svh.export_permit': 'Export permit',
+  'menu.svh.export_permit_2': 'Export permit',
   'menu.dbsync.nataly_dreams': 'Cheat sheet',
   'menu.svh': 'TSW',
   'menu.kpi': 'KPI',
