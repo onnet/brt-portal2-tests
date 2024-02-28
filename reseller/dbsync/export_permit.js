@@ -20,7 +20,6 @@ const ExportPermit = (props) => {
   const [dataSales, setDataSales] = useState([]);
   const [dataSourceLoading, setDataSourceLoading] = useState(true);
 
-
   useEffect(() => {
     if (kz_account.data?.is_reseller) {
       getFreshRebuilds();
@@ -54,15 +53,7 @@ const ExportPermit = (props) => {
     }
   };
 
-
   const redux_state = getDvaApp()._store.getState();
-
-
-
-
-
-
-
 
   return (
     <PageContainer
