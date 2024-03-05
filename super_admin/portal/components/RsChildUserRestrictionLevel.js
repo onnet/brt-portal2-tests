@@ -3,7 +3,7 @@ import { Dropdown, Modal } from 'antd';
 import * as _ from 'lodash';
 import { connect, useIntl } from 'umi';
 
-import { kzUser } from '@/pages/onnet-portal/core/services/kazoo';
+import { kzUser } from '@/pages/brt-portal/services/kazoo';
 
 const { confirm } = Modal;
 

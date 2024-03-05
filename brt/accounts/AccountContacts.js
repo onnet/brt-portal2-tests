@@ -1,5 +1,5 @@
 import { zbrtContacts } from '@/pages/brt-portal/services/zbrt';
-import { cardProps } from '@/pages/onnet-portal/core/utils/props';
+import { cardProps } from '@/pages/brt-portal/utils/props';
 import { CheckOutlined, CloseOutlined } from '@ant-design/icons';
 import { Card, Table, Tag } from 'antd';
 import { findPhoneNumbersInText } from 'libphonenumber-js';

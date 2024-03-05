@@ -40,9 +40,9 @@ import {
   zbrtLedgersPredictionsByCnt,
   zbrtSyncContainerWithTOS,
 } from '@/pages/brt-portal/services/zbrt';
-import styles from '@/pages/onnet-portal/core/style.less';
-import { cardProps } from '@/pages/onnet-portal/core/utils/props';
-import { dateToGregorian, gregorianToDate } from '@/pages/onnet-portal/core/utils/subroutine';
+import styles from '@/pages/brt-portal/style.less';
+import { cardProps } from '@/pages/brt-portal/utils/props';
+import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import ContainerActionDrawer from './ContainerActionDrawer';
 import ContainerServicesCostPredictions from './ContainerServicesCostPredictions';
 import ManualPartiAmountSelector from './ManualPartiAmountSelector';

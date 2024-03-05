@@ -1,5 +1,5 @@
-import { kzAccount } from '@/pages/onnet-portal/core/services/kazoo';
-import { runAndDispatch } from '@/pages/onnet-portal/core/utils/subroutine';
+import { kzAccount } from '@/pages/brt-portal/services/kazoo';
+import { runAndDispatch } from '@/pages/brt-portal/utils/subroutine';
 import { Typography } from 'antd';
 import * as _ from 'lodash';
 import { useEffect, useState } from 'react';

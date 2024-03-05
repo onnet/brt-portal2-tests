@@ -1,4 +1,4 @@
-import { cardProps } from '@/pages/onnet-portal/core/utils/props';
+import { cardProps } from '@/pages/brt-portal/utils/props';
 import { Card, Table } from 'antd';
 import { Fragment } from 'react';
 import { connect, useIntl } from 'umi';

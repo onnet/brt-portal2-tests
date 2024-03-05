@@ -1,7 +1,7 @@
 import { zbrtUser, zbrtUserAllowUpdateRequests } from '@/pages/brt-portal/services/zbrt';
-import { kzUser } from '@/pages/onnet-portal/core/services/kazoo';
-import styles from '@/pages/onnet-portal/core/style.less';
-import { cardProps, reactJsonProps } from '@/pages/onnet-portal/core/utils/props';
+import { kzUser } from '@/pages/brt-portal/services/kazoo';
+import styles from '@/pages/brt-portal/style.less';
+import { cardProps, reactJsonProps } from '@/pages/brt-portal/utils/props';
 import { Card, Collapse, Switch } from 'antd';
 import * as _ from 'lodash';
 import { useEffect, useState } from 'react';
@@ -11,11 +11,11 @@ import { connect, useIntl } from 'umi';
 
 import ResellerUserIdRoles from '@/pages/brt-portal/super_admin/portal/components/ResellerUserIdRoles';
 import ResellerUserIPACL from '@/pages/brt-portal/super_admin/portal/components/ResellerUserIPACL';
-import ResellerUserCID from '@/pages/onnet-portal/reseller/portal/components/ResellerUserCID';
-import ResellerUserDiversion from '@/pages/onnet-portal/reseller/portal/components/ResellerUserDiversion';
-import ResellerUserMedia from '@/pages/onnet-portal/reseller/portal/components/ResellerUserMedia';
-import ResellerUserRestrictions from '@/pages/onnet-portal/reseller/portal/components/ResellerUserRestrictions';
-import RsUpdateUserPassword from '@/pages/onnet-portal/reseller/portal/components/RsUpdateUserPassword';
+import ResellerUserCID from '@/pages/brt-portal/reseller/components/ResellerUserCID';
+import ResellerUserDiversion from '@/pages/brt-portal/reseller/components/ResellerUserDiversion';
+import ResellerUserMedia from '@/pages/brt-portal/reseller/components/ResellerUserMedia';
+import ResellerUserRestrictions from '@/pages/brt-portal/reseller/components/ResellerUserRestrictions';
+import RsUpdateUserPassword from '@/pages/brt-portal/reseller/components/RsUpdateUserPassword';
 
 const { Panel } = Collapse;
 

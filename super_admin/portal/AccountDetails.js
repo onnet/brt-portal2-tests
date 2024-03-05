@@ -1,13 +1,13 @@
-import funReactJson from '@/pages/onnet-portal/core/components/info_details';
+import funReactJson from '@/pages/brt-portal/components/info_details';
 import { InfoCircleOutlined } from '@ant-design/icons';
 import { Button, Card, Switch, Table, Typography } from 'antd';
 import * as _ from 'lodash';
 import { Fragment, useEffect } from 'react';
 import { connect, useIntl } from 'umi';
 
-import { resellerStatus } from '@/pages/onnet-portal/core/services/kazoo';
-import { cardProps } from '@/pages/onnet-portal/core/utils/props';
-import { runAndDispatch } from '@/pages/onnet-portal/core/utils/subroutine';
+import { resellerStatus } from '@/pages/brt-portal/services/kazoo';
+import { cardProps } from '@/pages/brt-portal/utils/props';
+import { runAndDispatch } from '@/pages/brt-portal/utils/subroutine';
 import RsChildAccountParagraph from './components/RsChildAccountParagraph';
 import styles from './style.less';
 

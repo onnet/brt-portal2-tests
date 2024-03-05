@@ -4,9 +4,9 @@ import { Fragment } from 'react';
 import Moment from 'react-moment';
 import { connect, useIntl } from 'umi';
 
-import styles from '@/pages/onnet-portal/core/style.less';
-import { cardProps } from '@/pages/onnet-portal/core/utils/props';
-import { gregorianToDate } from '@/pages/onnet-portal/core/utils/subroutine';
+import styles from '@/pages/brt-portal/style.less';
+import { cardProps } from '@/pages/brt-portal/utils/props';
+import { gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 
 const TOS_Stakeholders = (props) => {
   const { syncInfo, settings } = props;

@@ -1,6 +1,6 @@
 import { zbrtContracts } from '@/pages/brt-portal/services/zbrt';
-import { cardProps } from '@/pages/onnet-portal/core/utils/props';
-import { gregorianToDate } from '@/pages/onnet-portal/core/utils/subroutine';
+import { cardProps } from '@/pages/brt-portal/utils/props';
+import { gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import { DownOutlined, UpOutlined } from '@ant-design/icons';
 import { Card, Table } from 'antd';
 import * as _ from 'lodash';
@@ -248,7 +248,8 @@ const AccountContracts = (props) => {
                       />
                     )
                   ) : null,
-                expandIconColumnIndex: 5,
+                //expandIconColumnIndex: 5,
+                EXPAND_COLUMN: 5,
                 rowExpandable: (record) =>
                   record?.current_balance_jobj?.debts_normalized.length > 0,
               }}

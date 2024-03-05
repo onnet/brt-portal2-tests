@@ -1,4 +1,4 @@
-import { kzUser } from '@/pages/onnet-portal/core/services/kazoo';
+import { kzUser } from '@/pages/brt-portal/services/kazoo';
 import { useEffect, useState } from 'react';
 import { connect, useIntl } from 'umi';
 

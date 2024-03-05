@@ -1,5 +1,5 @@
-import MenuSelectLang from '@/pages/onnet-portal/core/components/MenuSelectLang';
-import EditUserDrawer from '@/pages/onnet-portal/core/components/UsersList/EditUserDrawer';
+import MenuSelectLang from '@/pages/brt-portal/components/MenuSelectLang';
+import EditUserDrawer from '@/pages/brt-portal/components/UsersList/EditUserDrawer';
 import { errorConfig } from '@/requestErrorConfig';
 import { LinkOutlined, LogoutOutlined, UserOutlined } from '@ant-design/icons';
 import { history, useIntl } from '@umijs/max';
@@ -11,18 +11,18 @@ import { FormattedMessage } from 'umi';
 import defaultSettings from '../config/defaultSettings';
 const isDev = process.env.NODE_ENV === 'development';
 const loginPath = '/login';
-const onnetLoginPath = '/onnetlogin';
+//const onnetLoginPath = '/onnetlogin';
 
 import logo_collapsed from '@/pages/brt-portal/assets/logo_collapsed.png';
 import logo from '@/pages/brt-portal/assets/logo_w2.png';
 
-import ResellerChildFlush from '@/pages/onnet-portal/reseller/portal/components/ResellerChildFlush';
-import ResellerChildSearch from '@/pages/onnet-portal/reseller/portal/components/ResellerChildSearch';
-import ResellerCreateChild from '@/pages/onnet-portal/reseller/portal/components/ResellerCreateChild';
-import RsDemaskBtn from '@/pages/onnet-portal/reseller/portal/components/RsDemaskBtn';
+import ResellerChildFlush from '@/pages/brt-portal/reseller/components/ResellerChildFlush';
+import ResellerChildSearch from '@/pages/brt-portal/reseller/components/ResellerChildSearch';
+import ResellerCreateChild from '@/pages/brt-portal/reseller/components/ResellerCreateChild';
+import RsDemaskBtn from '@/pages/brt-portal/reseller/components/RsDemaskBtn';
 
-import styles from '@/pages/onnet-portal/core/style.less';
-import Authorized from '@/pages/onnet-portal/core/utils/Authorized';
+import styles from '@/pages/brt-portal/style.less';
+import Authorized from '@/pages/brt-portal/utils/Authorized';
 
 export async function getInitialState() {
   console.log('Inside app.tsx getInitialState');

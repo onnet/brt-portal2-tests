@@ -7,11 +7,11 @@ import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
 
 import { bp1cPayments } from '@/pages/brt-portal/services/zbrt';
-import HeaderSearch from '@/pages/onnet-portal/core/components/HeaderSearch';
-import gh_styles from '@/pages/onnet-portal/core/components/HeaderSearch/globhead.less';
-import styles from '@/pages/onnet-portal/core/style.less';
-import { cardProps } from '@/pages/onnet-portal/core/utils/props';
-import { dateToGregorian } from '@/pages/onnet-portal/core/utils/subroutine';
+import HeaderSearch from '@/pages/brt-portal/components/HeaderSearch';
+import gh_styles from '@/pages/brt-portal/components/HeaderSearch/globhead.less';
+import styles from '@/pages/brt-portal/style.less';
+import { cardProps } from '@/pages/brt-portal/utils/props';
+import { dateToGregorian } from '@/pages/brt-portal/utils/subroutine';
 
 const Payments = (props) => {
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });

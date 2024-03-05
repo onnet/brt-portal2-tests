@@ -1,4 +1,4 @@
-import styles from '@/pages/onnet-portal/core/style.less';
+import styles from '@/pages/brt-portal/style.less';
 import { BellOutlined } from '@ant-design/icons';
 import { history, useIntl } from '@umijs/max';
 import { Badge } from 'antd';

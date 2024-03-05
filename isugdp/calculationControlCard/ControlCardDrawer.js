@@ -1,4 +1,4 @@
-import { reactJsonProps } from '@/pages/onnet-portal/core/utils/props';
+import { reactJsonProps } from '@/pages/portal/utils/props';
 import { Drawer } from 'antd';
 import * as _ from 'lodash';
 import { useEffect, useState } from 'react';

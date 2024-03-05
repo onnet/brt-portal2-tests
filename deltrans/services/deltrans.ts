@@ -1,5 +1,5 @@
-import { JSON_HEADERS } from 'onnet-portal/core/services/kazoo';
-import request from 'onnet-portal/core/utils/request_kazoo';
+import { JSON_HEADERS } from 'brt-portal/services/kazoo';
+import request from 'brt-portal/utils/request_kazoo';
 import { getDvaApp } from 'umi';
 
 function ordersUrl(params) {

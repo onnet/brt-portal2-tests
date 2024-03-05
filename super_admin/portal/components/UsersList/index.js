@@ -1,6 +1,6 @@
-import { kzUser } from '@/pages/onnet-portal/core/services/kazoo';
-import styles from '@/pages/onnet-portal/core/style.less';
-import { cardProps } from '@/pages/onnet-portal/core/utils/props';
+import { kzUser } from '@/pages/brt-portal/services/kazoo';
+import styles from '@/pages/brt-portal/style.less';
+import { cardProps } from '@/pages/brt-portal/utils/props';
 import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
 import { Card, Drawer, Modal, Switch, Table } from 'antd';
 import { Fragment, useEffect, useState } from 'react';

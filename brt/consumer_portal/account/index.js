@@ -1,4 +1,4 @@
-import { masonryBreakpointCols } from '@/pages/onnet-portal/core/utils/props';
+import { masonryBreakpointCols } from '@/pages/brt-portal/utils/props';
 import { PageContainer } from '@ant-design/pro-components';
 import { useIntl } from '@umijs/max';
 import { connect } from 'dva';

@@ -1,5 +1,5 @@
-import { AccountSMTPLog } from '@/pages/onnet-portal/core/services/kazoo';
-import { gregorianToDate } from '@/pages/onnet-portal/core/utils/subroutine';
+import { AccountSMTPLog } from '@/pages/brt-portal/services/kazoo';
+import { gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import { Collapse, Spin } from 'antd';
 import { useEffect, useState } from 'react';
 import Moment from 'react-moment';

@@ -1,4 +1,4 @@
-import { gregorianToDate } from '@/pages/onnet-portal/core/utils/subroutine';
+import { gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import Moment from 'react-moment';
 import { getDvaApp } from 'umi';
 import { mk_seals } from '../utils/subroutines';

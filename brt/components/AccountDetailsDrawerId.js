@@ -1,6 +1,6 @@
 import { zbrtVariables } from '@/pages/brt-portal/services/zbrt';
-import styles from '@/pages/onnet-portal/core/style.less';
-import { cardProps, reactJsonProps } from '@/pages/onnet-portal/core/utils/props';
+import styles from '@/pages/brt-portal/style.less';
+import { cardProps, reactJsonProps } from '@/pages/brt-portal/utils/props';
 import { Card, Collapse, Drawer } from 'antd';
 import * as _ from 'lodash';
 import { useEffect, useState } from 'react';

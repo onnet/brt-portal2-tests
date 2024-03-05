@@ -1,5 +1,5 @@
 import { zbrtCustomsJdPodachaRaw } from '@/pages/brt-portal/services/zbrt';
-import { gregorianToDate } from '@/pages/onnet-portal/core/utils/subroutine';
+import { gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import {
   CaretRightOutlined,
   CheckCircleTwoTone,

@@ -1,7 +1,7 @@
 import { zbrts } from '@/pages/brt-portal/services/zbrt';
-import styles from '@/pages/onnet-portal/core/style.less';
-import { cardProps } from '@/pages/onnet-portal/core/utils/props';
-import { branchEndObjects } from '@/pages/onnet-portal/core/utils/subroutine';
+import styles from '@/pages/brt-portal/style.less';
+import { cardProps } from '@/pages/brt-portal/utils/props';
+import { branchEndObjects } from '@/pages/brt-portal/utils/subroutine';
 import { Card, Collapse, Spin, Table } from 'antd';
 import numeral from 'numeral';
 import { useEffect, useState } from 'react';

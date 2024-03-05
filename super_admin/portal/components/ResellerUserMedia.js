@@ -1,5 +1,5 @@
-import { kzUser } from '@/pages/onnet-portal/core/services/kazoo';
-import { cardProps } from '@/pages/onnet-portal/core/utils/props';
+import { kzUser } from '@/pages/brt-portal/services/kazoo';
+import { cardProps } from '@/pages/brt-portal/utils/props';
 import { Card, Switch } from 'antd';
 import * as _ from 'lodash';
 import { Fragment, useEffect, useState } from 'react';

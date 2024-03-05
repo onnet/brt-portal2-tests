@@ -1,7 +1,7 @@
 import { zbrtContainer } from '@/pages/brt-portal/services/zbrt';
-import styles from '@/pages/onnet-portal/core/style.less';
-import { cardProps, reactJsonProps } from '@/pages/onnet-portal/core/utils/props';
-import { gregorianToDate } from '@/pages/onnet-portal/core/utils/subroutine';
+import styles from '@/pages/brt-portal/style.less';
+import { cardProps, reactJsonProps } from '@/pages/brt-portal/utils/props';
+import { gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import { Card, Collapse, Drawer, Timeline } from 'antd';
 import * as _ from 'lodash';
 import { Fragment, useEffect, useState } from 'react';

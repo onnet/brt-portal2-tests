@@ -1,4 +1,4 @@
-import { dateToGregorian } from '@/pages/onnet-portal/core/utils/subroutine';
+import { dateToGregorian } from '@/pages/brt-portal/utils/subroutine';
 import { Button, Card, DatePicker, Form, Input, Table } from 'antd';
 import dayjs from 'dayjs';
 import * as _ from 'lodash';
@@ -7,8 +7,8 @@ import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
 
 import { zbrtContainerLookupByName, zbrtContainers } from '@/pages/brt-portal/services/zbrt';
-import styles from '@/pages/onnet-portal/core/style.less';
-import { cardProps } from '@/pages/onnet-portal/core/utils/props';
+import styles from '@/pages/brt-portal/style.less';
+import { cardProps } from '@/pages/brt-portal/utils/props';
 import { PageContainer } from '@ant-design/pro-components';
 import ContainerDrawer from '../components/ContainerDrawer';
 import PageContainerExtra from '../components/PageContainerExtra';

@@ -6,8 +6,8 @@ import { connect, history, useIntl } from 'umi';
 //import { PageContainer } from '@ant-design/pro-components';
 import { PageContainer } from '@ant-design/pro-components';
 
-import { kzAccount } from '@/pages/onnet-portal/core/services/kazoo';
-import ResellerCreateUser from '@/pages/onnet-portal/reseller/portal/components/ResellerCreateUser';
+import { kzAccount } from '@/pages/brt-portal/services/kazoo';
+import ResellerCreateUser from '@/pages/brt-portal/reseller/components/ResellerCreateUser';
 import ResellerChildrenTable from './components/ResellerChildrenTable';
 
 import BRTChildFlush from '../../brt/components/BRTChildFlush';

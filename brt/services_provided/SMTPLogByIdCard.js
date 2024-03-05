@@ -1,6 +1,6 @@
-import { AccountSMTPLogById } from '@/pages/onnet-portal/core/services/kazoo';
-import styles from '@/pages/onnet-portal/core/style.less';
-import { cardProps, reactJsonProps } from '@/pages/onnet-portal/core/utils/props';
+import { AccountSMTPLogById } from '@/pages/brt-portal/services/kazoo';
+import styles from '@/pages/brt-portal/style.less';
+import { cardProps, reactJsonProps } from '@/pages/brt-portal/utils/props';
 import { Card, Collapse, Spin } from 'antd';
 import DOMPurify from 'dompurify';
 import { useEffect, useState } from 'react';

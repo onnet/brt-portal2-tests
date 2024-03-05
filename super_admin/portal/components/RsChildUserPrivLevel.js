@@ -2,7 +2,7 @@ import { DownOutlined } from '@ant-design/icons';
 import { Dropdown, Modal } from 'antd';
 import { connect, useIntl } from 'umi';
 
-import { kzUser } from '@/pages/onnet-portal/core/services/kazoo';
+import { kzUser } from '@/pages/brt-portal/services/kazoo';
 
 const { confirm } = Modal;
 
