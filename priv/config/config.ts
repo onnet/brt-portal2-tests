@@ -141,7 +141,8 @@ export default defineConfig({
         root: ['.'],
         alias: {
           //   "@/*": "./src/*",
-          'onnet-portal': './src/pages/onnet-portal',
+          //'onnet-portal': './src/pages/onnet-portal',
+          'brt-portal': './src/pages/brt-portal',
         },
       },
     ],

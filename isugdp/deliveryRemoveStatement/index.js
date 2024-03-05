@@ -1,4 +1,4 @@
-import info_details_fun from '@/pages/onnet-portal/core/components/info_details';
+import info_details_fun from '@/pages/brt-portal/components/info_details';
 import { InfoCircleOutlined } from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
 import { Table } from 'antd';

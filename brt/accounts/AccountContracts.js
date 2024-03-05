@@ -248,7 +248,8 @@ const AccountContracts = (props) => {
                       />
                     )
                   ) : null,
-                expandIconColumnIndex: 5,
+                //expandIconColumnIndex: 5,
+                EXPAND_COLUMN: 5,
                 rowExpandable: (record) =>
                   record?.current_balance_jobj?.debts_normalized.length > 0,
               }}

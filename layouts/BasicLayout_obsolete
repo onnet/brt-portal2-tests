@@ -1,6 +1,6 @@
-import MenuSelectLang from '@/pages/onnet-portal/core/components/MenuSelectLang';
-import EditUserDrawer from '@/pages/onnet-portal/core/components/UsersList/EditUserDrawer';
-import styles from '@/pages/onnet-portal/core/style.less';
+import MenuSelectLang from '@/pages/brt-portal/components/MenuSelectLang';
+import EditUserDrawer from '@/pages/brt-portal/components/UsersList/EditUserDrawer';
+import styles from '@/pages/brt-portal/style.less';
 import { LinkOutlined, LogoutOutlined, UserOutlined } from '@ant-design/icons';
 import ProLayout, { MenuDataItem } from '@ant-design/pro-layout';
 import { Popconfirm } from 'antd';

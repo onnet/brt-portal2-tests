@@ -1,4 +1,4 @@
-import { reactJsonProps } from '@/pages/onnet-portal/core/utils/props';
+import { reactJsonProps } from '@/pages/brt-portal/utils/props';
 import { Drawer } from 'antd';
 import { useEffect, useState } from 'react';
 import ReactJson from 'react-json-view';
