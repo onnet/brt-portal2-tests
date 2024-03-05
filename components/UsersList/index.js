@@ -357,7 +357,12 @@ const UsersList = (props) => {
         placement="right"
         onClose={onCloseCancel}
         open={isCreateDrawerVisible}
-        bodyStyle={{ paddingBottom: 80 }}
+   //     bodyStyle={{ paddingBottom: 80 }}
+        styles = {{
+          body: {
+            paddingBottom: 80
+          }
+        }}
         footer={
           <div
             style={{
