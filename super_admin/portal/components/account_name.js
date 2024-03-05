@@ -1,4 +1,4 @@
-import { JSON_HEADERS } from '@/pages/onnet-portal/core/services/kazoo';
+import { JSON_HEADERS } from '@/pages/brt-portal/services/kazoo';
 import { Button } from 'antd';
 import useFetch from 'fetch-suspense';
 import { Suspense } from 'react';

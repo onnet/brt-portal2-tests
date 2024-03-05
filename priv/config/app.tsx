@@ -41,7 +41,6 @@ export const layout = ({ initialState, refresh, setInitialState }) => {
   const kz_account = useSelector((state) => state.kz_account);
   const kz_user = useSelector((state) => state.kz_user);
   const authority = useSelector((state) => state.authority);
-  const lb_account = useSelector((state) => state.lb_account);
   const global = useSelector((state) => state.global);
   const dispatch = useDispatch();
 
@@ -197,15 +196,6 @@ export const layout = ({ initialState, refresh, setInitialState }) => {
             defaultMessage: 'Current balance',
           })}
         </p>
-        {lb_account.data ? (
-          <NumberFormat
-            value={lb_account.data.account_balance}
-            displayType="text"
-            thousandSeparator=" "
-            decimalScale={2}
-            renderText={(value) => <div>{value} руб.</div>}
-          />
-        ) : null}
       </div>
       <div className={styles.statItem}>
         <p>
