@@ -1,5 +1,5 @@
-import styles from '@/pages/onnet-portal/core/style.less';
-import { cardProps, reactJsonProps } from '@/pages/onnet-portal/core/utils/props';
+import styles from '@/pages/brt-portal/style.less';
+import { cardProps, reactJsonProps } from '@/pages/brt-portal/utils/props';
 import { Card, Drawer } from 'antd';
 import ReactJson from 'react-json-view';
 import { useMediaQuery } from 'react-responsive';

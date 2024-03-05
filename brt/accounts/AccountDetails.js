@@ -4,7 +4,7 @@ import * as _ from 'lodash';
 import { Fragment, useEffect, useState } from 'react';
 import { connect, useIntl } from 'umi';
 
-import { cardProps } from '@/pages/onnet-portal/core/utils/props';
+import { cardProps } from '@/pages/brt-portal/utils/props';
 import AccountDetailsDrawer from '../components/AccountDetailsDrawer';
 import styles from './style.less';
 

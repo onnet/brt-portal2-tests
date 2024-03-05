@@ -1,5 +1,5 @@
 import { zbrtContracts } from '@/pages/brt-portal/services/zbrt';
-import { cardProps } from '@/pages/onnet-portal/core/utils/props';
+import { cardProps } from '@/pages/brt-portal/utils/props';
 import { InfoCircleOutlined } from '@ant-design/icons';
 import { Button, Card, Table } from 'antd';
 import * as _ from 'lodash';

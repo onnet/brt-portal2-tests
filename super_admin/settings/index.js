@@ -1,7 +1,7 @@
 import { List, Spin } from 'antd';
 import { connect } from 'umi';
 
-import UsersList from '@/pages/onnet-portal/core/components/UsersList';
+import UsersList from '@/pages/brt-portal/components/UsersList';
 import { PageContainer } from '@ant-design/pro-components';
 
 const ResellerSettings = (props) => {

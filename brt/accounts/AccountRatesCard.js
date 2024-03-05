@@ -1,6 +1,6 @@
 import { zbrts } from '@/pages/brt-portal/services/zbrt';
-import styles from '@/pages/onnet-portal/core/style.less';
-import { cardProps } from '@/pages/onnet-portal/core/utils/props';
+import styles from '@/pages/brt-portal/style.less';
+import { cardProps } from '@/pages/brt-portal/utils/props';
 import { SaveOutlined, UndoOutlined } from '@ant-design/icons';
 import { Button, Card } from 'antd';
 import { Fragment, useEffect, useState } from 'react';

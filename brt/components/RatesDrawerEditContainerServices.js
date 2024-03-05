@@ -1,11 +1,11 @@
 import { zbrtContainerManualServices, zbrts } from '@/pages/brt-portal/services/zbrt';
-import styles from '@/pages/onnet-portal/core/style.less';
-import { cardProps } from '@/pages/onnet-portal/core/utils/props';
+import styles from '@/pages/brt-portal/style.less';
+import { cardProps } from '@/pages/brt-portal/utils/props';
 import {
   branchEndObjects,
   dateToGregorian,
   gregorianToDate,
-} from '@/pages/onnet-portal/core/utils/subroutine';
+} from '@/pages/brt-portal/utils/subroutine';
 import {
   Button,
   Card,

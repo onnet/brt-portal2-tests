@@ -1,5 +1,5 @@
-import styles from '@/pages/onnet-portal/core/style.less';
-import { cardProps } from '@/pages/onnet-portal/core/utils/props';
+import styles from '@/pages/brt-portal/style.less';
+import { cardProps } from '@/pages/brt-portal/utils/props';
 import { PageContainer } from '@ant-design/pro-components';
 import { Card } from 'antd';
 import { useIntl } from 'umi';

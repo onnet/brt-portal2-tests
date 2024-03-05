@@ -1,8 +1,8 @@
-import HeaderSearch from '@/pages/onnet-portal/core/components/HeaderSearch';
-import gh_styles from '@/pages/onnet-portal/core/components/HeaderSearch/globhead.less';
-import info_details_fun from '@/pages/onnet-portal/core/components/info_details';
-import styles from '@/pages/onnet-portal/core/style.less';
-import { cardProps } from '@/pages/onnet-portal/core/utils/props';
+import HeaderSearch from '@/pages/brt-portal/components/HeaderSearch';
+import gh_styles from '@/pages/brt-portal/components/HeaderSearch/globhead.less';
+import info_details_fun from '@/pages/brt-portal/components/info_details';
+import styles from '@/pages/brt-portal/style.less';
+import { cardProps } from '@/pages/brt-portal/utils/props';
 import { InfoCircleOutlined } from '@ant-design/icons';
 import { Button, Card, Switch, Table } from 'antd';
 import * as _ from 'lodash';

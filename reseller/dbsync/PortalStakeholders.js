@@ -5,9 +5,9 @@ import { connect, useIntl } from 'umi';
 
 import { id_to_uuid } from '@/pages/brt-portal/brt/utils/subroutines';
 import { zbrtContract, zbrts } from '@/pages/brt-portal/services/zbrt';
-import styles from '@/pages/onnet-portal/core/style.less';
-import { cardProps } from '@/pages/onnet-portal/core/utils/props';
-import { gregorianToDate } from '@/pages/onnet-portal/core/utils/subroutine';
+import styles from '@/pages/brt-portal/style.less';
+import { cardProps } from '@/pages/brt-portal/utils/props';
+import { gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import { CheckOutlined, CloseOutlined, DeleteOutlined } from '@ant-design/icons';
 import PortalContacts from './PortalContacts';
 

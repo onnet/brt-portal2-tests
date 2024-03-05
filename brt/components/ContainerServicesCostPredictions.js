@@ -1,4 +1,4 @@
-import { dateToGregorian, gregorianToDate } from '@/pages/onnet-portal/core/utils/subroutine';
+import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import { Table } from 'antd';
 import numeral from 'numeral';
 import { useEffect, useState } from 'react';
