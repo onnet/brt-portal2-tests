@@ -87,11 +87,11 @@ const ResellerPortal = (props) => {
         levelup_superduper_admin: kz_account.data.superduper_admin,
       },
     });
-    dispatch({
+/*    dispatch({
       type: 'lb_account/refresh',
       payload: { account_id: selectedItem.account_id },
     });
-    dispatch({
+*/    dispatch({
       type: 'child_account/flush',
     });
     dispatch({
@@ -100,10 +100,10 @@ const ResellerPortal = (props) => {
     dispatch({
       type: 'kz_children/flush',
     });
-    dispatch({
+/*    dispatch({
       type: 'child_numbers/flush',
     });
-    if (child_account.data.is_reseller) {
+*/    if (child_account.data.is_reseller) {
       //history.push('/int/accounts/accounts');
       history.push('/int/brt/general_info');
     } else {
