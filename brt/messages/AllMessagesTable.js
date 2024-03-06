@@ -80,7 +80,7 @@ const AllMessagesTable = (props) => {
 
   const Block = Quill.import('blots/block');
   Block.tagName = 'div';
-  Quill.register(Block);
+  Quill.register(Block, true);
 
   const quill_modules = {
     clipboard: {

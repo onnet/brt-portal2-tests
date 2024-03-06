@@ -4,12 +4,12 @@ import * as _ from 'lodash';
 import ReactJson from 'react-json-view';
 import { useIntl } from 'umi';
 import { reactJsonProps } from '../../utils/props';
-import UserCID from './UserCID';
-import UserDevices from './UserDevices';
-import UserDiversion from './UserDiversion';
-import UserMedia from './UserMedia';
+//import UserCID from './UserCID';
+//import UserDevices from './UserDevices';
+//import UserDiversion from './UserDiversion';
+//import UserMedia from './UserMedia';
 import UserPassword from './UserPassword';
-import UserRestrictions from './UserRestrictions';
+//import UserRestrictions from './UserRestrictions';
 
 const { Panel } = Collapse;
 
@@ -22,7 +22,7 @@ const EditUser = (props) => {
 
   return (
     <Collapse accordion defaultActiveKey="1">
-      {_.get(account_numbers, 'data.numbers', []).length > 0 ||
+/*      {_.get(account_numbers, 'data.numbers', []).length > 0 ||
       _.get(brief_devices, 'data', []).length > 0 ? (
         <Panel
           header={formatMessage({ id: 'core.Telephony', defaultMessage: 'Telephony' })}
@@ -56,6 +56,7 @@ const EditUser = (props) => {
           </Collapse>
         </Panel>
       ) : null}
+*/
       <Panel
         header={formatMessage({ id: 'core.Change_password', defaultMessage: 'Change password' })}
         key="2"
@@ -69,8 +70,9 @@ const EditUser = (props) => {
   );
 };
 
-export default connect(({ kz_full_users, kz_account_numbers, kz_brief_devices }) => ({
+//export default connect(({ kz_full_users, kz_account_numbers, kz_brief_devices }) => ({
+export default connect(({ kz_full_users }) => ({
   full_users: kz_full_users,
-  account_numbers: kz_account_numbers,
-  brief_devices: kz_brief_devices,
+  //account_numbers: kz_account_numbers,
+  //brief_devices: kz_brief_devices,
 }))(EditUser);

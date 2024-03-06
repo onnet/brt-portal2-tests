@@ -56,7 +56,7 @@ const MessageDrawer = (props) => {
 
   const Block = Quill.import('blots/block');
   Block.tagName = 'div';
-  Quill.register(Block);
+  Quill.register(Block, true);
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
   const { formatMessage } = useIntl();
