@@ -1,13 +1,13 @@
-import { zbrtCustomsInside } from '@/pages/brt-portal/services/zbrt';
 import DetailsDrawer from '@/pages/brt-portal/components/DetailsDrawer';
 import HeaderSearch from '@/pages/brt-portal/components/HeaderSearch';
 import gh_styles from '@/pages/brt-portal/components/HeaderSearch/globhead.less';
+import { zbrtCustomsInside } from '@/pages/brt-portal/services/zbrt';
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import { gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import { CarryOutFilled, CheckCircleTwoTone, MinusCircleTwoTone } from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
-import { Button, Card, Checkbox, Col, Grid, Modal, Row, Space, Table } from 'antd';
+import { Button, Card, Checkbox, Col, Modal, Row, Space, Table } from 'antd';
 import * as _ from 'lodash';
 import moment from 'moment';
 import { Fragment, useEffect, useRef, useState } from 'react';
@@ -18,7 +18,6 @@ import table_styles from '../../brt/components/BRTChildrenTable.less';
 import ContainerImage from '../../brt/components/ContainerImage';
 import PageContainerExtra from '../../brt/components/PageContainerExtra';
 import s from '../module_styles/customs_storage.module.css';
-import Masonry from 'react-masonry-css'
 
 const CustomsStorage = (props) => {
   const { kz_account, authority } = props;
@@ -116,12 +115,12 @@ const CustomsStorage = (props) => {
         return 0;
       },
       render: (text, record) => (
-        <div style={ { color: redux_state.settings.primaryColor, cursor: 'pointer' } }>
-          { record.name }
+        <div style={{ color: redux_state.settings.primaryColor, cursor: 'pointer' }}>
+          {record.name}
         </div>
       ),
       onCell: (record) => {
-        console.log("RECORDDDD: ", record)
+        console.log('RECORDDDD: ', record);
         return {
           onClick: () => {
             onImageOpen(record);
@@ -152,7 +151,7 @@ const CustomsStorage = (props) => {
         if (record.term_in_date) {
           const date = gregorianToDate(text);
           const dateWithOffset = moment(date).subtract(3, 'hours').utcOffset(moment().utcOffset());
-          return <Moment format="DD-MM-YYYY | HH:mm">{ dateWithOffset }</Moment>;
+          return <Moment format="DD-MM-YYYY | HH:mm">{dateWithOffset}</Moment>;
         }
         return null;
       },
@@ -209,7 +208,7 @@ const CustomsStorage = (props) => {
         );
 
         const hasCustomsDeliveryRcvDate = record.customs_delivery_rcv_date; // Проверка на наличие
-                                                                            // customs_delivery_rcv_date
+        // customs_delivery_rcv_date
         const notReleaseDate = !record.release_date;
 
         let backgroundColor = 'inherit';
@@ -218,10 +217,10 @@ const CustomsStorage = (props) => {
           backgroundColor = 'lawngreen'; // Зеленый цвет для not_released с customs_delivery_rcv_date
         } else if (isTransitNotClosed || isTotalContainer) {
           backgroundColor = '#cfcb00'; // Желтый цвет для transit_is_not_closed и totalContainers с
-                                       // customs_delivery_rcv_date
+          // customs_delivery_rcv_date
         }
 
-        return <div style={ { backgroundColor } }>{ text }</div>;
+        return <div style={{ backgroundColor }}>{text}</div>;
       },
     },
     {
@@ -250,7 +249,7 @@ const CustomsStorage = (props) => {
         if (record.customs_delivery_date) {
           const date = gregorianToDate(text);
           const dateWithOffset = moment(date).subtract(3, 'hours');
-          return <Moment format="DD-MM-YYYY | HH:mm">{ dateWithOffset }</Moment>;
+          return <Moment format="DD-MM-YYYY | HH:mm">{dateWithOffset}</Moment>;
         }
         return null;
       },
@@ -281,7 +280,7 @@ const CustomsStorage = (props) => {
         if (record.customs_delivery_rcv_date) {
           const date = gregorianToDate(text);
           const dateWithOffset = moment(date).subtract(3, 'hours');
-          return <Moment format="DD-MM-YYYY | HH:mm">{ dateWithOffset }</Moment>;
+          return <Moment format="DD-MM-YYYY | HH:mm">{dateWithOffset}</Moment>;
         }
         return null;
       },
@@ -312,7 +311,7 @@ const CustomsStorage = (props) => {
         if (record.release_date) {
           const date = gregorianToDate(text);
           const dateWithOffset = moment(date).subtract(3, 'hours');
-          return <Moment format="DD-MM-YYYY | HH:mm">{ dateWithOffset }</Moment>;
+          return <Moment format="DD-MM-YYYY | HH:mm">{dateWithOffset}</Moment>;
         }
         return null;
       },
@@ -397,7 +396,7 @@ const CustomsStorage = (props) => {
         if (record.registration_dt_date) {
           const date = gregorianToDate(text);
           const dateWithOffset = moment(date).subtract(3, 'hours');
-          return <Moment format="DD-MM-YYYY | HH:mm">{ dateWithOffset }</Moment>;
+          return <Moment format="DD-MM-YYYY | HH:mm">{dateWithOffset}</Moment>;
         }
         return null;
       },
@@ -431,10 +430,10 @@ const CustomsStorage = (props) => {
       render: (value) =>
         value === 't' ? (
           <Space>
-            <CheckCircleTwoTone twoToneColor="#52c41a"/>
+            <CheckCircleTwoTone twoToneColor="#52c41a" />
           </Space>
         ) : (
-          <MinusCircleTwoTone twoToneColor="red"/>
+          <MinusCircleTwoTone twoToneColor="red" />
         ),
     },
     {
@@ -446,10 +445,10 @@ const CustomsStorage = (props) => {
       render: (value) =>
         value === 't' ? (
           <Space>
-            <CheckCircleTwoTone twoToneColor="#52c41a"/>
+            <CheckCircleTwoTone twoToneColor="#52c41a" />
           </Space>
         ) : (
-          <MinusCircleTwoTone twoToneColor="red"/>
+          <MinusCircleTwoTone twoToneColor="red" />
         ),
     },
     {
@@ -461,10 +460,10 @@ const CustomsStorage = (props) => {
       render: (value) =>
         value === 't' ? (
           <Space>
-            <CheckCircleTwoTone twoToneColor="#52c41a"/>
+            <CheckCircleTwoTone twoToneColor="#52c41a" />
           </Space>
         ) : (
-          <MinusCircleTwoTone twoToneColor="red"/>
+          <MinusCircleTwoTone twoToneColor="red" />
         ),
     },
     {
@@ -479,10 +478,10 @@ const CustomsStorage = (props) => {
       render: (value) =>
         value === 't' ? (
           <Space>
-            <CheckCircleTwoTone twoToneColor="#52c41a"/>
+            <CheckCircleTwoTone twoToneColor="#52c41a" />
           </Space>
         ) : (
-          <MinusCircleTwoTone twoToneColor="red"/>
+          <MinusCircleTwoTone twoToneColor="red" />
         ),
     },
   ];
@@ -492,15 +491,15 @@ const CustomsStorage = (props) => {
       .filter(
         (column) =>
           column.title !==
-          formatMessage({
-            id: 'reseller_portal.transit_closing_date',
-            defaultMessage: 'Transit closing date',
-          }) &&
+            formatMessage({
+              id: 'reseller_portal.transit_closing_date',
+              defaultMessage: 'Transit closing date',
+            }) &&
           column.title !==
-          formatMessage({
-            id: 'reseller_portal.release_date',
-            defaultMessage: 'Date of issue',
-          }),
+            formatMessage({
+              id: 'reseller_portal.release_date',
+              defaultMessage: 'Date of issue',
+            }),
       )
       .map((column) => column.title),
   );
@@ -558,177 +557,180 @@ const CustomsStorage = (props) => {
 
   return (
     <PageContainer
-      breadcrumb={ false }
-      title={ formatMessage({
+      breadcrumb={false}
+      title={formatMessage({
         id: 'menu.svh.customs_storage',
         defaultMessage: 'Customs storage',
-      }) }
-      extra={ <PageContainerExtra/> }
+      })}
+      extra={<PageContainerExtra />}
       key="pagewrapperaappp"
     >
-      <div className={ s.brtGridContainer }>
-        <Card className={ s.brtCard }
-              title={
-                <div className={ s.brtCardTitle }>
-                  { formatMessage({
-                    id: 'reseller_portal.temporary_svh',
-                    defaultMessage: 'Temporary SVH',
-                  }) }
-                </div>
-              }
-              bordered={ false }>
-          <div className={ s.brtContainerInformation }>
-            { dataSource?.length > 0 ? storage_capacity : 0 }
+      <div className={s.brtGridContainer}>
+        <Card
+          className={s.brtCard}
+          title={
+            <div className={s.brtCardTitle}>
+              {formatMessage({
+                id: 'reseller_portal.temporary_svh',
+                defaultMessage: 'Temporary SVH',
+              })}
+            </div>
+          }
+          bordered={false}
+        >
+          <div className={s.brtContainerInformation}>
+            {dataSource?.length > 0 ? storage_capacity : 0}
           </div>
         </Card>
-        <Card className={ s.brtCard }
-              title={
-                <div className={ s.brtCardTitle }>
-                  { formatMessage({
-                    id: 'reseller_portal.free_temporary',
-                    defaultMessage: 'Free temporary storage cells',
-                  }) }
-                </div>
-              }
-              bordered={ false }>
-          <div className={ s.brtContainerInformation }>
-            { dataSource?.length > 0 ? free_temporary_storage_cells : 0 }
+        <Card
+          className={s.brtCard}
+          title={
+            <div className={s.brtCardTitle}>
+              {formatMessage({
+                id: 'reseller_portal.free_temporary',
+                defaultMessage: 'Free temporary storage cells',
+              })}
+            </div>
+          }
+          bordered={false}
+        >
+          <div className={s.brtContainerInformation}>
+            {dataSource?.length > 0 ? free_temporary_storage_cells : 0}
           </div>
         </Card>
-        <Card className={ s.brtCard }
-              title={
-                <div className={ s.brtCardTitle }>
-                  { formatMessage({
-                    id: 'reseller_portal.currently_in_temporary_storage',
-                    defaultMessage: 'Currently in temporary storage',
-                  }) }
-                </div>
-              }
-              bordered={ false }>
-          <div className={ s.brtContainerInformation }>
-            { not_released.length }
+        <Card
+          className={s.brtCard}
+          title={
+            <div className={s.brtCardTitle}>
+              {formatMessage({
+                id: 'reseller_portal.currently_in_temporary_storage',
+                defaultMessage: 'Currently in temporary storage',
+              })}
+            </div>
+          }
+          bordered={false}
+        >
+          <div className={s.brtContainerInformation}>{not_released.length}</div>
+        </Card>
+        <Card
+          className={s.brtCard}
+          title={
+            <div className={s.brtCardTitle}>
+              {formatMessage({
+                id: 'reseller_portal.total_containers_number',
+                defaultMessage: 'Total number of containers in CCT',
+              })}
+            </div>
+          }
+          bordered={false}
+        >
+          <div className={s.brtContainerInformation}>
+            {dataSource?.length > 0 ? totalContainers : 0}
           </div>
         </Card>
-        <Card className={ s.brtCard }
-              title={
-                <div className={ s.brtCardTitle }>
-                  { formatMessage({
-                    id: 'reseller_portal.total_containers_number',
-                    defaultMessage: 'Total number of containers in CCT',
-                  }) }
-                </div>
-              }
-              bordered={ false }>
-          <div className={ s.brtContainerInformation }>
-            { dataSource?.length > 0 ? totalContainers : 0 }
-          </div>
-        </Card>
-        <Card className={ s.brtCard }
-              title={
-                <div className={ s.brtCardTitle }>
-                  { formatMessage({
-                    id: 'reseller_portal.released_but_not_exported',
-                    defaultMessage: 'Released but not exported',
-                  }) }
-                </div>
-              }
-              bordered={ false }>
-          <div className={ s.brtContainerInformation }>
-            { released_but_not_exported.length }
-          </div>
+        <Card
+          className={s.brtCard}
+          title={
+            <div className={s.brtCardTitle}>
+              {formatMessage({
+                id: 'reseller_portal.released_but_not_exported',
+                defaultMessage: 'Released but not exported',
+              })}
+            </div>
+          }
+          bordered={false}
+        >
+          <div className={s.brtContainerInformation}>{released_but_not_exported.length}</div>
         </Card>
       </div>
       <Fragment>
-        <Card hoverable className={ styles.card } { ...cardProps }>
+        <Card hoverable className={styles.card} {...cardProps}>
           <Card.Meta
             title={
               <Row justify="space-between" align="baseline">
                 <Col>
                   <HeaderSearch
-                    className={ `${ gh_styles.action } ${ gh_styles.search } ${ s.brtHeaderSearch }` }
-                    onSearch={ (value) => {
+                    className={`${gh_styles.action} ${gh_styles.search} ${s.brtHeaderSearch}`}
+                    onSearch={(value) => {
                       console.log('input', value);
-                    } }
-                    onChange={ onSearchChange }
+                    }}
+                    onChange={onSearchChange}
                   />
                 </Col>
-                <div className={ s.brtDivCarryOutFilled }>
-                  <CarryOutFilled className={ s.brtCarryOutFilledOne }/>
-                  <span className={ s.brtCarryOutFilledSpan }>
-                    { formatMessage({
+                <div className={s.brtDivCarryOutFilled}>
+                  <CarryOutFilled className={s.brtCarryOutFilledOne} />
+                  <span className={s.brtCarryOutFilledSpan}>
+                    {formatMessage({
                       id: 'reseller_portal.adjacent_territory',
                       defaultMessage: 'Adjacent territory',
-                    }) }
+                    })}
                   </span>
                 </div>
-                <div className={ s.brtDivCarryOutFilled }>
-                  <CarryOutFilled className={ s.brtCarryOutFilledTwo }/>
-                  <span className={ s.brtCarryOutFilledSpan }>
-                    { formatMessage({
+                <div className={s.brtDivCarryOutFilled}>
+                  <CarryOutFilled className={s.brtCarryOutFilledTwo} />
+                  <span className={s.brtCarryOutFilledSpan}>
+                    {formatMessage({
                       id: 'reseller_portal.in_temporary_storage',
                       defaultMessage: 'In temporary storage',
-                    }) }
+                    })}
                   </span>
                 </div>
                 <Col>
                   <Button
-                    className={ s.brtWarehouseLayoutButton }
+                    className={s.brtWarehouseLayoutButton}
                     type="primary"
-                    onClick={ showSchemaModal }>
-                    { formatMessage({
+                    onClick={showSchemaModal}
+                  >
+                    {formatMessage({
                       id: 'reseller_portal.warehouse_layout',
                       defaultMessage: 'Warehouse layout',
-                    }) }
+                    })}
                   </Button>
                   <Modal
-                    title={ formatMessage({
+                    title={formatMessage({
                       id: 'reseller_portal.warehouse_layout',
                       defaultMessage: 'Warehouse layout',
-                    }) }
-                    open={ isSchemaModalOpen }
-                    onOk={ handleSchemaOk }
-                    onCancel={ handleSchemaCancel }
-                    width={ 1500 }
+                    })}
+                    open={isSchemaModalOpen}
+                    onOk={handleSchemaOk}
+                    onCancel={handleSchemaCancel}
+                    width={1500}
                   >
-                    <div
-                      ref={ modalRef }
-                      className={ s.brtWarehouseLayout }
-                      onWheel={ handleWheel }
-                    >
+                    <div ref={modalRef} className={s.brtWarehouseLayout} onWheel={handleWheel}>
                       <img
-                        src={ schemaSVX }
-                        alt={ formatMessage({
+                        src={schemaSVX}
+                        alt={formatMessage({
                           id: 'reseller_portal.warehouse_layout',
                           defaultMessage: 'Warehouse layout',
-                        }) }
+                        })}
                       />
                     </div>
                   </Modal>
-                  <Button type="dashed" onClick={ showSelectColumnModal }>
-                    { formatMessage({
+                  <Button type="dashed" onClick={showSelectColumnModal}>
+                    {formatMessage({
                       id: 'reseller_portal.select_column',
                       defaultMessage: 'Select column',
-                    }) }
+                    })}
                   </Button>
                   <Modal
-                    title={ formatMessage({
+                    title={formatMessage({
                       id: 'reseller_portal.select_column',
                       defaultMessage: 'Select column',
-                    }) }
-                    open={ isSelectColumnModalOpen }
-                    onOk={ handleSelectColumnOk }
-                    onCancel={ handleSelectColumnCancel }
+                    })}
+                    open={isSelectColumnModalOpen}
+                    onOk={handleSelectColumnOk}
+                    onCancel={handleSelectColumnCancel}
                   >
                     <Checkbox.Group
-                      className={ s.brtColumnsCheckbox }
-                      value={ visibleColumns }
-                      onChange={ handleChange }
+                      className={s.brtColumnsCheckbox}
+                      value={visibleColumns}
+                      onChange={handleChange}
                     >
-                      { columns.map((column) => (
-                        <Checkbox key={ column.key } value={ column.title }>
-                          { column.title }
+                      {columns.map((column) => (
+                        <Checkbox key={column.key} value={column.title}>
+                          {column.title}
                         </Checkbox>
-                      )) }
+                      ))}
                     </Checkbox.Group>
                   </Modal>
                 </Col>
@@ -737,17 +739,17 @@ const CustomsStorage = (props) => {
             description={
               <Table
                 rowKey="id"
-                columns={ allColumns }
-                dataSource={ filteredData }
-                scroll={ {
+                columns={allColumns}
+                dataSource={filteredData}
+                scroll={{
                   x: 'max-content',
                   y: 600,
-                } }
+                }}
                 bordered
-                pagination={ paginationJObj }
-                loading={ dataSourceLoading }
+                pagination={paginationJObj}
+                loading={dataSourceLoading}
                 size="small"
-                rowClassName={ (record) =>
+                rowClassName={(record) =>
                   record.roles && !record.roles?.includes('consumer_services_provided')
                     ? table_styles.no_csprole
                     : null
@@ -757,15 +759,15 @@ const CustomsStorage = (props) => {
           />
         </Card>
         <DetailsDrawer
-          isDetailsDrawerVisible={ isDetailsDrawerVisible }
-          onDetailsDrawerClose={ onDetailsDrawerClose }
-          details={ selectedRecord }
+          isDetailsDrawerVisible={isDetailsDrawerVisible}
+          onDetailsDrawerClose={onDetailsDrawerClose}
+          details={selectedRecord}
         />
         <ContainerImage
-          selectedImage={ selectedImage }
-          onImageClose={ onImageClose }
-          isImageVisible={ isImageVisible }
-          setIsImageVisible={ setIsImageVisible }
+          selectedImage={selectedImage}
+          onImageClose={onImageClose}
+          isImageVisible={isImageVisible}
+          setIsImageVisible={setIsImageVisible}
         />
       </Fragment>
     </PageContainer>

@@ -1,11 +1,11 @@
 import info_details_fun from '@/pages/brt-portal/components/info_details';
-import { kzUser } from '@/pages/brt-portal/services/kazoo';
-import styles from '@/pages/brt-portal/style.less';
-import { cardProps } from '@/pages/brt-portal/utils/props';
 import ResellerChildEditUser from '@/pages/brt-portal/reseller/components/ResellerChildEditUser';
 import ResellerCreateUser from '@/pages/brt-portal/reseller/components/ResellerCreateUser';
 import RsChildUserParagraph from '@/pages/brt-portal/reseller/components/RsChildUserParagraph';
 import RsChildUserPrivLevel from '@/pages/brt-portal/reseller/components/RsChildUserPrivLevel';
+import { kzUser } from '@/pages/brt-portal/services/kazoo';
+import styles from '@/pages/brt-portal/style.less';
+import { cardProps } from '@/pages/brt-portal/utils/props';
 import { DeleteOutlined, EditOutlined, InfoCircleOutlined } from '@ant-design/icons';
 import { Card, Drawer, Modal, Switch, Table } from 'antd';
 import { Fragment, useEffect, useState } from 'react';

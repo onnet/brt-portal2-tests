@@ -22,6 +22,8 @@ import PageContainerExtra from '../components/PageContainerExtra';
 import PageContainerSubTitle from '../components/PageContainerSubTitle';
 import ServiceDiscountField from './ServiceDiscountField';
 
+import HeaderSearch from '@/pages/brt-portal/components/HeaderSearch';
+import gh_styles from '@/pages/brt-portal/components/HeaderSearch/globhead.less';
 import {
   zbrtDailyFeeHideFromCustomers,
   zbrtDailyFeeManualServicesOnly,
@@ -33,8 +35,6 @@ import {
   zbrtsDailyFee,
   zbrtsDailyFeeDoc,
 } from '@/pages/brt-portal/services/zbrt';
-import HeaderSearch from '@/pages/brt-portal/components/HeaderSearch';
-import gh_styles from '@/pages/brt-portal/components/HeaderSearch/globhead.less';
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';

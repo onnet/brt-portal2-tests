@@ -22,7 +22,8 @@ const EditUser = (props) => {
 
   return (
     <Collapse accordion defaultActiveKey="1">
-/*      {_.get(account_numbers, 'data.numbers', []).length > 0 ||
+      /*{' '}
+      {_.get(account_numbers, 'data.numbers', []).length > 0 ||
       _.get(brief_devices, 'data', []).length > 0 ? (
         <Panel
           header={formatMessage({ id: 'core.Telephony', defaultMessage: 'Telephony' })}
@@ -56,7 +57,7 @@ const EditUser = (props) => {
           </Collapse>
         </Panel>
       ) : null}
-*/
+      */
       <Panel
         header={formatMessage({ id: 'core.Change_password', defaultMessage: 'Change password' })}
         key="2"

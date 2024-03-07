@@ -5,8 +5,8 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useMediaQuery } from 'react-responsive';
 import { useIntl } from 'umi';
 import { kzDevice } from '../../services/kazoo';
-import { cardProps } from '../../utils/props';
 import styles from '../../style.less';
+import { cardProps } from '../../utils/props';
 
 const DeviceMedia = (props) => {
   const { formatMessage } = useIntl();
