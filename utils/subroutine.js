@@ -76,7 +76,7 @@ export function id_to_uuid(id_string) {
 export function removeEmpty(obj) {
   return Object.fromEntries(
     Object.entries(obj)
-      .filter(([_, v]) => v != null)
+      .filter(([_, v]) => v !== null)
       .map(([k, v]) => [k, v === Object(v) ? removeEmpty(v) : v]),
   );
 }

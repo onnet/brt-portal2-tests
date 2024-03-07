@@ -45,7 +45,7 @@ const MaybeDangerousSelector = (props) => {
 
       onOk() {
         zbrtContainerManualMaybeDangerousCnt({
-          method: eventKey == 'empty' ? 'DELETE' : 'POST',
+          method: eventKey === 'empty' ? 'DELETE' : 'POST',
           account_id: child_account.data?.id ? child_account.data?.id : maybe_account_id,
           cnt_id: selectedContainer?.id,
           data: { manual_is_danger: eventKey },
@@ -67,9 +67,9 @@ const MaybeDangerousSelector = (props) => {
         trigger={['click']}
       >
         <a className="ant-dropdown-link" href="#">
-          {selectedContainer?.manual_is_danger == '0'
+          {selectedContainer?.manual_is_danger === '0'
             ? 'ordinary'
-            : selectedContainer?.manual_is_danger == '1'
+            : selectedContainer?.manual_is_danger === '1'
             ? 'dangerous goods'
             : 'not set'}{' '}
           <DownOutlined />

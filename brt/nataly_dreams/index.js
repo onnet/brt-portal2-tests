@@ -304,11 +304,11 @@ const NatalyDreams = (props) => {
         },
       ],
       onFilter: (value, record) => {
-        if (value == 'mismatch') {
-          return record?.summ_money == 0.0 && record?.paymentwriteoff_delete_flag == 'true'
+        if (value === 'mismatch') {
+          return record?.summ_money === 0.0 && record?.paymentwriteoff_delete_flag === 'true'
             ? false
             : record.paymentwriteoff_total
-            ? record.paymentwriteoff_total != record.summ_money
+            ? record.paymentwriteoff_total !== record.summ_money
             : false;
         } else if (value) {
           return record.summ_money > 0.0;
@@ -476,7 +476,7 @@ const NatalyDreams = (props) => {
             </Tooltip>
           ) : null}
           {record?.paymentwriteoff_total && record?.paymentwriteoff_delete_flag === 'false' ? (
-            record.paymentwriteoff_total != record.summ_money ? (
+            record.paymentwriteoff_total !== record.summ_money ? (
               <span>
                 ({numeral(record.paymentwriteoff_total).format('0,0.00').replace(/,/g, ' ')}{' '}
                 {formatMessage({ id: 'reseller_portal.rub_short', defaultMessage: 'rub' })})

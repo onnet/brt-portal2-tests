@@ -29,7 +29,7 @@ const ManualPartiAmountSelector = (props) => {
       content: <span style={{ paddingLeft: '6em' }}>{key}</span>,
       onOk() {
         zbrtContainerManualPartiAmount({
-          method: key == 'empty' ? 'DELETE' : 'POST',
+          method: key === 'empty' ? 'DELETE' : 'POST',
           account_id: child_account.data?.id ? child_account.data?.id : maybe_account_id,
           cnt_id: selectedContainer?.id,
           data: { manual_amount_parti: key },

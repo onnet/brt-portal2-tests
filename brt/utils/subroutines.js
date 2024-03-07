@@ -39,8 +39,8 @@ export function mk_seals(record, index, RRegEx) {
 }
 
 export function id_to_uuid(id_string_inbound) {
-  var i = id_string_inbound.replace('zuser-', '');
-  var correct_string =
+  let i = id_string_inbound.replace('zuser-', '');
+  let correct_string =
     i.substr(0, 8) +
     '-' +
     i.substr(8, 4) +

@@ -443,7 +443,7 @@ const ServicesProvided = (props) => {
                 </Tooltip>
                 {record?.paymentwriteoff_total &&
                 record?.paymentwriteoff_delete_flag === 'false' ? (
-                  record.paymentwriteoff_total != record.summ_money ? (
+                  record.paymentwriteoff_total !== record.summ_money ? (
                     <span>
                       ({numeral(record.paymentwriteoff_total).format('0,0.00').replace(/,/g, ' ')}{' '}
                       {formatMessage({ id: 'reseller_portal.rub_short', defaultMessage: 'rub' })})
@@ -492,7 +492,7 @@ const ServicesProvided = (props) => {
                 </Popconfirm>
                 {record?.paymentwriteoff_total &&
                 record?.paymentwriteoff_delete_flag === 'false' ? (
-                  record.paymentwriteoff_total != record.summ_money ? (
+                  record.paymentwriteoff_total !== record.summ_money ? (
                     <span>
                       ({numeral(record.paymentwriteoff_total).format('0,0.00').replace(/,/g, ' ')}{' '}
                       {formatMessage({ id: 'reseller_portal.rub_short', defaultMessage: 'rub' })})
@@ -855,7 +855,7 @@ const ServicesProvided = (props) => {
         align: 'left',
         width: '70%',
         render: (text, expanded_record) => {
-          var maybe_discount = expanded_record.discount_amount_money
+          let maybe_discount = expanded_record.discount_amount_money
             ? `С учетом согласованной скидки ${numeral(expanded_record.discount_amount_money)
                 .format('0,0.00')
                 .replace(/,/g, ' ')} руб.`

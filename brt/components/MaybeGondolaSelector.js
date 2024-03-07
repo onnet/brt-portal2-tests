@@ -44,7 +44,7 @@ const MaybeGondolaSelector = (props) => {
 
       onOk() {
         zbrtContainerManualMaybeGondolaCnt({
-          method: eventKey == 'empty' ? 'DELETE' : 'POST',
+          method: eventKey === 'empty' ? 'DELETE' : 'POST',
           account_id: child_account.data?.id ? child_account.data?.id : maybe_account_id,
           cnt_id: selectedContainer?.id,
           data: { manual_inv_plan_car_type_code: eventKey },
@@ -71,9 +71,9 @@ const MaybeGondolaSelector = (props) => {
         trigger={['click']}
       >
         <a className="ant-dropdown-link" href="#">
-          {selectedContainer?.manual_inv_plan_car_type_code == '60'
+          {selectedContainer?.manual_inv_plan_car_type_code === '60'
             ? 'gondola'
-            : selectedContainer?.manual_inv_plan_car_type_code == '96'
+            : selectedContainer?.manual_inv_plan_car_type_code === '96'
             ? 'platform'
             : 'not set'}{' '}
           <DownOutlined />

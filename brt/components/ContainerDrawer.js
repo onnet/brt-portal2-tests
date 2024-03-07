@@ -192,7 +192,7 @@ const ContainerDrawer = (props) => {
     })
       .then((res) => {
         console.log('zbrtContainerManualStartPermit res: ', res);
-        if (!(res.status == 'success')) message.error('Something went wrong!');
+        if (!(res.status === 'success')) message.error('Something went wrong!');
         setContainerState();
       })
       .catch(() => {
@@ -217,7 +217,7 @@ const ContainerDrawer = (props) => {
         console.log('zbrtContainerManualSvhIsOver res: ', res);
         console.log('zbrtContainerManualSvhIsOver res.ok: ', res.ok);
         console.log('zbrtContainerManualSvhIsOver res.status: ', res.status);
-        if (!(res.status == 'success')) message.error('Something went wrong!');
+        if (!(res.status === 'success')) message.error('Something went wrong!');
         setContainerState();
       })
       .catch(() => {
@@ -242,7 +242,7 @@ const ContainerDrawer = (props) => {
         console.log('zbrtContainerManualLatestEvent res: ', res);
         console.log('zbrtContainerManualLatestEvent res.ok: ', res.ok);
         console.log('zbrtContainerManualLatestEvent res.status: ', res.status);
-        if (!(res.status == 'success')) message.error('Something went wrong!');
+        if (!(res.status === 'success')) message.error('Something went wrong!');
         setContainerState();
       })
       .catch(() => {
@@ -267,7 +267,7 @@ const ContainerDrawer = (props) => {
         console.log('zbrtContainerManualDischargeEvent res: ', res);
         console.log('zbrtContainerManualDischargeEvent res.ok: ', res.ok);
         console.log('zbrtContainerManualDischargeEvent res.status: ', res.status);
-        if (!(res.status == 'success')) message.error('Something went wrong!');
+        if (!(res.status === 'success')) message.error('Something went wrong!');
         setContainerState();
       })
       .catch(() => {
@@ -290,7 +290,7 @@ const ContainerDrawer = (props) => {
     })
       .then((res) => {
         console.log('zbrtContainerManualStartStorage res: ', res);
-        if (!(res.status == 'success')) message.error('Something went wrong!');
+        if (!(res.status === 'success')) message.error('Something went wrong!');
         setContainerState();
       })
       .catch(() => {
@@ -313,7 +313,7 @@ const ContainerDrawer = (props) => {
     })
       .then((res) => {
         console.log('zbrtContainerManualStorageIsOver res: ', res);
-        if (!(res.status == 'success')) message.error('Something went wrong!');
+        if (!(res.status === 'success')) message.error('Something went wrong!');
         setContainerState();
       })
       .catch(() => {
@@ -331,7 +331,7 @@ const ContainerDrawer = (props) => {
     })
       .then((res) => {
         console.log('zbrtContainerManualStartPermit res: ', res);
-        if (!(res.status == 'success')) message.error('Something went wrong!');
+        if (!(res.status === 'success')) message.error('Something went wrong!');
         setContainerState();
       })
       .catch(() => {
@@ -349,7 +349,7 @@ const ContainerDrawer = (props) => {
     })
       .then((res) => {
         console.log('zbrtContainerManualSvhIsOver res: ', res);
-        if (!(res.status == 'success')) message.error('Something went wrong!');
+        if (!(res.status === 'success')) message.error('Something went wrong!');
         setContainerState();
       })
       .catch(() => {
@@ -367,7 +367,7 @@ const ContainerDrawer = (props) => {
     })
       .then((res) => {
         console.log('zbrtContainerManualLatestEvent res: ', res);
-        if (!(res.status == 'success')) message.error('Something went wrong!');
+        if (!(res.status === 'success')) message.error('Something went wrong!');
         setContainerState();
       })
       .catch(() => {
@@ -385,7 +385,7 @@ const ContainerDrawer = (props) => {
     })
       .then((res) => {
         console.log('zbrtContainerManualDischargeEvent res: ', res);
-        if (!(res.status == 'success')) message.error('Something went wrong!');
+        if (!(res.status === 'success')) message.error('Something went wrong!');
         setContainerState();
       })
       .catch(() => {
@@ -403,7 +403,7 @@ const ContainerDrawer = (props) => {
     })
       .then((res) => {
         console.log('zbrtContainerManualStartStorage res: ', res);
-        if (!(res.status == 'success')) message.error('Something went wrong!');
+        if (!(res.status === 'success')) message.error('Something went wrong!');
         setContainerState();
       })
       .catch(() => {
@@ -421,7 +421,7 @@ const ContainerDrawer = (props) => {
     })
       .then((res) => {
         console.log('zbrtContainerManualStorageIsOver res: ', res);
-        if (!(res.status == 'success')) message.error('Something went wrong!');
+        if (!(res.status === 'success')) message.error('Something went wrong!');
         setContainerState();
       })
       .catch(() => {
@@ -442,7 +442,7 @@ const ContainerDrawer = (props) => {
     })
       .then((res) => {
         console.log('zbrtSyncContainerWithTOS res: ', res);
-        if (!(res.status == 'success')) message.error('Something went wrong!');
+        if (!(res.status === 'success')) message.error('Something went wrong!');
         setContainerState();
       })
       .catch(() => {
@@ -452,7 +452,7 @@ const ContainerDrawer = (props) => {
   }
 
   function checkEventName(cntDoc, eventName) {
-    if (eventName == 'waggon_discharge_container' && cntDoc?.container?.is_danger == '1') {
+    if (eventName === 'waggon_discharge_container' && cntDoc?.container?.is_danger === '1') {
       return 'waggon_arrival_dangerous_container';
     } else {
       return eventName;
@@ -1219,9 +1219,9 @@ const ContainerDrawer = (props) => {
                 <Card.Meta
                   description={
                     <ContainerServicesCostPredictions
-                      selectedContainerId={selectedContainerId}
                       getLedgersFun={zbrtLedgersPredictionsByCnt}
                       predictionDate={predictionDate}
+                      selectedContainer={selectedContainer}
                     />
                   }
                 />
