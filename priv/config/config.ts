@@ -1,10 +1,24 @@
 // https://umijs.org/config/
 import { defineConfig } from '@umijs/max';
 import defaultSettings from './defaultSettings';
+import urlsSettings from './urlsSettings';
 //import proxy from './proxy';
 import routes from './routes';
 
-const { REACT_APP_ENV = 'dev' } = process.env;
+const { REACT_APP_ENV = "" } = process.env;
+
+let defaultSettings_add = {};
+
+if (REACT_APP_ENV === "") {
+  defaultSettings_add = { REACT_APP_ENV: REACT_APP_ENV, ...defaultSettings, ...urlsSettings };
+} else {
+  try {
+    const urlsRAESettings = require("./urls" + REACT_APP_ENV + "Settings.js");
+    defaultSettings_add = { REACT_APP_ENV: REACT_APP_ENV, ...defaultSettings, ...urlsRAESettings.default };
+   } catch (err) {
+    defaultSettings_add = { REACT_APP_ENV: REACT_APP_ENV, ...defaultSettings, ...urlsSettings };
+  }
+}
 
 export default defineConfig({
   /**
@@ -14,6 +28,9 @@ export default defineConfig({
 
   dva: {
     // hmr: true,
+  },
+  define: {
+    REACT_APP_ENV: REACT_APP_ENV || false,
   },
   /**
    * @doc https://umijs.org/docs/guides/routes
@@ -95,7 +112,7 @@ export default defineConfig({
   title: 'BR Terminal',
   layout: {
     locale: true,
-    ...defaultSettings,
+    ...defaultSettings_add,
   },
   /**
    * @doc https://umijs.org/docs/max/moment2dayjs
