@@ -52,7 +52,7 @@
     "@ant-design/icons": "^4.8.1",
     "@ant-design/pro-components": "^2.6.48",
     "@umijs/route-utils": "^2.2.2",
-    "antd": "^5.13.2",
+    "antd": "^5.15.1",
     "antd-style": "^3.6.1",
     "babel-plugin-module-resolver": "^5.0.0",
     "babel-plugin-transform-remove-console": "^6.9.4",

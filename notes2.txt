@@ -7,6 +7,7 @@ yarn add crypto-random-string@3.3.1 react-responsive react-json-view react-numbe
 #yarn add formik-antd formik
 
 rm -rf src/
+rm -rf mock
 mkdir -p src/models
 mkdir src/pages
 
