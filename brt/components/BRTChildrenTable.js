@@ -301,15 +301,15 @@ const ResellerChildrenTable = (props) => {
       ],
       onFilter: (value, record) => {
         if (record.latest_fees_contract_id && record.current_balance) {
-          if (value == 'not_null_or_zero') {
+          if (value === 'not_null_or_zero') {
             if (!record.current_balance[record.latest_fees_contract_id]?.data?.credit) return false;
             if (!record.current_balance[record.latest_fees_contract_id]?.data?.debit) return false;
             let balance =
               record.current_balance[record.latest_fees_contract_id]?.data?.credit -
               record.current_balance[record.latest_fees_contract_id]?.data?.debit;
-            if (balance == 0) return false;
+            if (balance === 0) return false;
             return true;
-          } else if (value == 'negative') {
+          } else if (value === 'negative') {
             if (!record.current_balance[record.latest_fees_contract_id]?.data?.credit) return false;
             if (!record.current_balance[record.latest_fees_contract_id]?.data?.debit) return false;
             let balance =
@@ -317,7 +317,7 @@ const ResellerChildrenTable = (props) => {
               record.current_balance[record.latest_fees_contract_id]?.data?.debit;
             if (balance >= 0) return false;
             return true;
-          } else if (value == 'trash') {
+          } else if (value === 'trash') {
             if (!record.current_balance[record.latest_fees_contract_id]?.data?.credit) return true;
             if (!record.current_balance[record.latest_fees_contract_id]?.data?.debit) return true;
             return false;

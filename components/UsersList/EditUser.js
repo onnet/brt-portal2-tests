@@ -1,6 +1,5 @@
 import { Collapse } from 'antd';
 import { connect } from 'dva';
-import * as _ from 'lodash';
 import ReactJson from 'react-json-view';
 import { useIntl } from 'umi';
 import { reactJsonProps } from '../../utils/props';
@@ -22,42 +21,6 @@ const EditUser = (props) => {
 
   return (
     <Collapse accordion defaultActiveKey="1">
-      /*{' '}
-      {_.get(account_numbers, 'data.numbers', []).length > 0 ||
-      _.get(brief_devices, 'data', []).length > 0 ? (
-        <Panel
-          header={formatMessage({ id: 'core.Telephony', defaultMessage: 'Telephony' })}
-          key="1"
-        >
-          <Collapse accordion>
-            <Panel header={formatMessage({ id: 'core.CID', defaultMessage: 'CID' })} key="21">
-              <UserCID owner_id={selectedUser} />
-            </Panel>
-            <Panel
-              header={formatMessage({ id: 'core.Diversion', defaultMessage: 'Diversion' })}
-              key="22"
-            >
-              <UserDiversion owner_id={selectedUser} />
-            </Panel>
-            <Panel header={formatMessage({ id: 'core.Media', defaultMessage: 'Media' })} key="23">
-              <UserMedia owner_id={selectedUser} />
-            </Panel>
-            <Panel
-              header={formatMessage({ id: 'core.Devices', defaultMessage: 'Devices' })}
-              key="24"
-            >
-              <UserDevices owner_id={selectedUser} />
-            </Panel>
-            <Panel
-              header={formatMessage({ id: 'core.Restrictions', defaultMessage: 'Restrictions' })}
-              key="25"
-            >
-              <UserRestrictions owner_id={selectedUser} />
-            </Panel>
-          </Collapse>
-        </Panel>
-      ) : null}
-      */
       <Panel
         header={formatMessage({ id: 'core.Change_password', defaultMessage: 'Change password' })}
         key="2"

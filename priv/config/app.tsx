@@ -10,7 +10,7 @@ import { useMediaQuery } from 'react-responsive';
 import { FormattedMessage } from 'umi';
 import defaultSettings from './defaultSettings';
 import urlsSettings from './urlsSettings';
-const isDev = process.env.NODE_ENV === 'development';
+//const isDev = process.env.NODE_ENV === 'development';
 const loginPath = '/login';
 //const onnetLoginPath = '/onnetlogin';
 
@@ -32,7 +32,7 @@ export async function getInitialState() {
     defaultSettings_add = { REACT_APP_ENV: REACT_APP_ENV, ...defaultSettings, ...urlsSettings };
   } else {
     try {
-      const urlsRAESettings = require('../../../../config/urls' + REACT_APP_ENV + 'Settings.js');
+      const urlsRAESettings = require('./urls' + REACT_APP_ENV + 'Settings.js');
       defaultSettings_add = {
         REACT_APP_ENV: REACT_APP_ENV,
         ...defaultSettings,
@@ -149,6 +149,7 @@ export const layout = ({ initialState, refresh, setInitialState }) => {
             key="link_to_help_drive_key"
             href="https://drive.google.com/drive/folders/1ysQYXou49fvCHubIoMSmaq9NlGAtlhF8?usp=sharing"
             target="_blank"
+            rel="noreferrer"
           >
             <LinkOutlined />
             <span>{formatMessage({ id: 'core.Help', defaultMessage: 'Help' })}</span>
@@ -276,7 +277,7 @@ export const layout = ({ initialState, refresh, setInitialState }) => {
         console.log('wwwwww IAM25 Inside menu request defaultMenuData: ', defaultMenuData);
         //    return defaultMenuData;
 
-        var result = menuDataRender(defaultMenuData);
+        let result = menuDataRender(defaultMenuData);
 
         console.log('wwwwww IAM25 Inside menu request result: ', result);
 

@@ -46,7 +46,7 @@ const MaybeContTrainSelector = (props) => {
       ),
       onOk() {
         zbrtContainerManualMaybeContTrainCnt({
-          method: eventKey == 'empty' ? 'DELETE' : 'POST',
+          method: eventKey === 'empty' ? 'DELETE' : 'POST',
           account_id: child_account.data?.id ? child_account.data?.id : maybe_account_id,
           cnt_id: selectedContainer?.id,
           data: { manual_is_cont_train: eventKey },
@@ -67,9 +67,9 @@ const MaybeContTrainSelector = (props) => {
         trigger={['click']}
       >
         <a className="ant-dropdown-link" href="#">
-          {selectedContainer?.manual_is_cont_train == 'f'
+          {selectedContainer?.manual_is_cont_train === 'f'
             ? 'wagon group'
-            : selectedContainer?.manual_is_cont_train == 't'
+            : selectedContainer?.manual_is_cont_train === 't'
             ? 'container train'
             : 'not set'}{' '}
           <DownOutlined />

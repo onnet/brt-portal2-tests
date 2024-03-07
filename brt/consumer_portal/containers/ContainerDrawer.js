@@ -50,7 +50,7 @@ const ContainerDrawer = (props) => {
   }, [kz_account, brt_account, selectedContainer]);
 
   function checkEventName(cntDoc, eventName) {
-    if (eventName == 'waggon_discharge_container' && cntDoc?.container?.is_danger == '1') {
+    if (eventName === 'waggon_discharge_container' && cntDoc?.container?.is_danger === '1') {
       return 'waggon_arrival_dangerous_container';
     } else {
       return eventName;

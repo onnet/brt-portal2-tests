@@ -26,7 +26,6 @@ const ContainerServicesCostPredictions = (props) => {
       if (child_account.data) {
         setFees(false);
         setServicesLoading(true);
-
         getLedgersFun({
           account_id: child_account.data.id,
           cnt_id: selectedContainer.id,
