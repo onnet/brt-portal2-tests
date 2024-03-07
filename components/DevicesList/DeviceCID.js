@@ -2,8 +2,8 @@ import { Card, Table } from 'antd';
 import { Fragment } from 'react';
 import { useIntl } from 'umi';
 
-import { cardProps } from '../../utils/props';
 import styles from '../../style.less';
+import { cardProps } from '../../utils/props';
 import DeviceCIDSelect from './DeviceCIDSelect';
 import DeviceParagraph from './DeviceParagraph';
 

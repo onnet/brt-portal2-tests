@@ -1,5 +1,5 @@
-import { zbrtUser, zbrtUserAllowUpdateRequests } from '@/pages/brt-portal/services/zbrt';
 import { kzUser } from '@/pages/brt-portal/services/kazoo';
+import { zbrtUser, zbrtUserAllowUpdateRequests } from '@/pages/brt-portal/services/zbrt';
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps, reactJsonProps } from '@/pages/brt-portal/utils/props';
 import { Card, Collapse, Switch } from 'antd';
@@ -9,13 +9,13 @@ import ReactJson from 'react-json-view';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
 
-import ResellerUserIdRoles from '@/pages/brt-portal/super_admin/portal/components/ResellerUserIdRoles';
-import ResellerUserIPACL from '@/pages/brt-portal/super_admin/portal/components/ResellerUserIPACL';
 import ResellerUserCID from '@/pages/brt-portal/reseller/components/ResellerUserCID';
 import ResellerUserDiversion from '@/pages/brt-portal/reseller/components/ResellerUserDiversion';
 import ResellerUserMedia from '@/pages/brt-portal/reseller/components/ResellerUserMedia';
 import ResellerUserRestrictions from '@/pages/brt-portal/reseller/components/ResellerUserRestrictions';
 import RsUpdateUserPassword from '@/pages/brt-portal/reseller/components/RsUpdateUserPassword';
+import ResellerUserIPACL from '@/pages/brt-portal/super_admin/portal/components/ResellerUserIPACL';
+import ResellerUserIdRoles from '@/pages/brt-portal/super_admin/portal/components/ResellerUserIdRoles';
 
 const { Panel } = Collapse;
 

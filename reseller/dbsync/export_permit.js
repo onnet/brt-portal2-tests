@@ -57,18 +57,19 @@ const ExportPermit = (props) => {
 
   return (
     <PageContainer
-      breadcrumb={ false }
-      title={ formatMessage({
+      breadcrumb={false}
+      title={formatMessage({
         id: 'menu.svh.export_permit',
         defaultMessage: 'Export permit',
-      }) }
-      extra={ <PageContainerExtra/> }
+      })}
+      extra={<PageContainerExtra />}
       key="pagewrapperaappp"
     >
       <div>
-        <h1><b>СТРАНИЦА В СТАДИИ РАЗРАБОТКИ</b></h1>
+        <h1>
+          <b>СТРАНИЦА В СТАДИИ РАЗРАБОТКИ</b>
+        </h1>
       </div>
-
     </PageContainer>
   );
 };

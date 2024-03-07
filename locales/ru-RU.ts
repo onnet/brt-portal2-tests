@@ -524,7 +524,6 @@ export default {
   'reseller_portal.adjacent_territory': 'Прилегающая территория',
   'reseller_portal.in_temporary_storage': 'На временном хранении',
 
-
   'core.Portal': 'Портал',
   'core.PortalStakeholders': 'Контрагенты в портале',
   'core.TOS_Stakeholders': 'Контрагенты в ТОС',

@@ -1,5 +1,5 @@
-import { AccountSMTPLogById } from '@/pages/brt-portal/services/kazoo';
 import styles from '@/pages/brt-portal/core/style.less';
+import { AccountSMTPLogById } from '@/pages/brt-portal/services/kazoo';
 import { cardProps, reactJsonProps } from '@/pages/brt-portal/utils/props';
 import { Card, Collapse, Spin } from 'antd';
 import DOMPurify from 'dompurify';

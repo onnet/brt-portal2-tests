@@ -5,17 +5,21 @@ import urlsSettings from './urlsSettings';
 //import proxy from './proxy';
 import routes from './routes';
 
-const { REACT_APP_ENV = "" } = process.env;
+const { REACT_APP_ENV = '' } = process.env;
 
 let defaultSettings_add = {};
 
-if (REACT_APP_ENV === "") {
+if (REACT_APP_ENV === '') {
   defaultSettings_add = { REACT_APP_ENV: REACT_APP_ENV, ...defaultSettings, ...urlsSettings };
 } else {
   try {
-    const urlsRAESettings = require("./urls" + REACT_APP_ENV + "Settings.js");
-    defaultSettings_add = { REACT_APP_ENV: REACT_APP_ENV, ...defaultSettings, ...urlsRAESettings.default };
-   } catch (err) {
+    const urlsRAESettings = require('./urls' + REACT_APP_ENV + 'Settings.js');
+    defaultSettings_add = {
+      REACT_APP_ENV: REACT_APP_ENV,
+      ...defaultSettings,
+      ...urlsRAESettings.default,
+    };
+  } catch (err) {
     defaultSettings_add = { REACT_APP_ENV: REACT_APP_ENV, ...defaultSettings, ...urlsSettings };
   }
 }

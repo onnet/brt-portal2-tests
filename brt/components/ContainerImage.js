@@ -79,5 +79,5 @@ const ContainerImage = (props) => {
 
 export default connect(({ settings, kz_account }) => ({
   settings,
-  kz_account
+  kz_account,
 }))(ContainerImage);

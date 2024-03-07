@@ -10,13 +10,17 @@ const updateColorWeak = (colorWeak) => {
 
 let defaultSettings_add = {};
 
-if (REACT_APP_ENV === "") {
+if (REACT_APP_ENV === '') {
   defaultSettings_add = { REACT_APP_ENV: REACT_APP_ENV, ...defaultSettings, ...urlsSettings };
 } else {
   try {
-    const urlsRAESettings = require("../../../../config/urls" + REACT_APP_ENV + "Settings.js");
-    defaultSettings_add = { REACT_APP_ENV: REACT_APP_ENV, ...defaultSettings, ...urlsRAESettings.default };
-   } catch (err) {
+    const urlsRAESettings = require('../../../../config/urls' + REACT_APP_ENV + 'Settings.js');
+    defaultSettings_add = {
+      REACT_APP_ENV: REACT_APP_ENV,
+      ...defaultSettings,
+      ...urlsRAESettings.default,
+    };
+  } catch (err) {
     defaultSettings_add = { REACT_APP_ENV: REACT_APP_ENV, ...defaultSettings, ...urlsSettings };
   }
 }

@@ -1,3 +1,5 @@
+import HeaderSearch from '@/pages/brt-portal/components/HeaderSearch';
+import gh_styles from '@/pages/brt-portal/components/HeaderSearch/globhead.less';
 import {
   zbrtDailyFeeBatchTo1C,
   zbrtDailyFeeBatchToDv,
@@ -5,8 +7,6 @@ import {
   zbrtDailyFeeTo1C,
   zbrtDailyFeeToDv,
 } from '@/pages/brt-portal/services/zbrt';
-import HeaderSearch from '@/pages/brt-portal/components/HeaderSearch';
-import gh_styles from '@/pages/brt-portal/components/HeaderSearch/globhead.less';
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';

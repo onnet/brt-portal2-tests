@@ -401,11 +401,11 @@ const DevicesList = (props) => {
         placement="right"
         onClose={onCloseCancel}
         open={isCreateDrawerVisible}
-  //      bodyStyle={{ paddingBottom: 80 }}
-        styles = {{
+        //      bodyStyle={{ paddingBottom: 80 }}
+        styles={{
           body: {
-            paddingBottom: 80
-          }
+            paddingBottom: 80,
+          },
         }}
         footer={
           <div
