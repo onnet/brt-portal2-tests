@@ -8,7 +8,8 @@ import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useMediaQuery } from 'react-responsive';
 import { FormattedMessage } from 'umi';
-import defaultSettings from '../config/defaultSettings';
+import defaultSettings from './defaultSettings';
+import urlsSettings from './urlsSettings';
 const isDev = process.env.NODE_ENV === 'development';
 const loginPath = '/login';
 //const onnetLoginPath = '/onnetlogin';
@@ -27,7 +28,7 @@ import Authorized from '@/pages/brt-portal/utils/Authorized';
 export async function getInitialState() {
   console.log('Inside app.tsx getInitialState');
   return {
-    settings: defaultSettings,
+    settings: { ...defaultSettings, ...urlsSettings },
   };
 }
 
