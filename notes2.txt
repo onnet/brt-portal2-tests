@@ -1,16 +1,10 @@
 pro create my_new_project
 cd my_new_project
-yarn install
-
-yarn add crypto-random-string@3.3.1 react-responsive react-json-view react-number-format@4.9.4 fetch-suspense raphael react-json-pretty react-masonry-css md5 libphonenumber-js react-moment downloadjs moment-timezone react-highlight-words @ant-design/compatible is-ip use-merge-value babel-plugin-transform-remove-console numeral react-google-recaptcha react-quill react-html-parser babel-plugin-module-resolver dompurify react-zoom-pan-pinch react-xml-parser is-xml
-
-#yarn add formik-antd formik
 
 rm -rf src/
 rm -rf mock
 mkdir -p src/models
 mkdir src/pages
-
 
 cd src/pages
 git clone git@github.com:onnet/brt-ext2.git ext
@@ -34,3 +28,6 @@ cd src/
 ln -s pages/brt-portal/priv/config/app.tsx
 ln -s pages/brt-portal/priv/config/access.ts
 ln -s pages/brt-portal/priv/config/requestErrorConfig.ts
+
+yarn install
+yarn add crypto-random-string@3.3.1 react-responsive react-json-view react-number-format@4.9.4 fetch-suspense raphael react-json-pretty react-masonry-css md5 libphonenumber-js react-moment downloadjs moment-timezone react-highlight-words @ant-design/compatible is-ip use-merge-value babel-plugin-transform-remove-console numeral react-google-recaptcha react-quill react-html-parser babel-plugin-module-resolver dompurify react-zoom-pan-pinch react-xml-parser is-xml
