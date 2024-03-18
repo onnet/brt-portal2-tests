@@ -91,10 +91,15 @@ const ServicesProvided = (props) => {
     }
   };
 
-  function onRangeChange(value) {
+  function onMonthChange(value) {
     if (value) {
-      setCreatedFrom(value[0].startOf('day'));
-      setCreatedTo(value[1].endOf('day'));
+      console.log('onMonthChange value: ~p', value);
+      console.log('onMonthChange startOf: ~p', value.startOf('month'));
+      console.log('onMonthChange endOf: ~p', value.endOf('month'));
+      console.log('onMonthChange startOf: ~p', value.startOf('month'));
+      console.log('onMonthChange endOf: ~p', value.endOf('month'));
+      setCreatedFrom(value.clone().startOf('month'));
+      setCreatedTo(value.clone().endOf('month'));
     }
   }
 
@@ -111,13 +116,28 @@ const ServicesProvided = (props) => {
   const columns = [
     {
       title: formatMessage({ id: 'core.Date', defaultMessage: 'Date' }),
-      dataIndex: 'date',
-      key: 'date',
+      dataIndex: 'doc_date',
+      key: 'doc_date',
+      align: 'center',
+      sorter: (a, b) => {
+        if (a.doc_date && b.doc_date) {
+          return a.doc_date - b.doc_date;
+        }
+        if (a.doc_date) {
+          return 1;
+        }
+        if (b.doc_date) {
+          return -1;
+        }
+        return 0;
+      },
+      sortDirections: ['descend', 'ascend', 'descend'],
+      defaultSortOrder: 'descend',
       render: (text, record) =>
-        record.doc_date_iso ? (
-          <Moment format="YYYY-MM-DD">{record.doc_date_iso}</Moment>
+        record?.doc_date_iso ? (
+          <Moment format="YYYY-MM-DD">{record?.doc_date_iso}</Moment>
         ) : (
-          <Moment format="YYYY-MM-DD">{gregorianToDate(record.date)}</Moment>
+          <Moment format="YYYY-MM-DD">{gregorianToDate(record?.date)}</Moment>
         ),
     },
     {
@@ -347,6 +367,11 @@ const ServicesProvided = (props) => {
                       onChange={onQuarterChange}
                       picker="quarter"
                     />
+                      <DatePicker
+                        style={{ marginLeft: '1em' }}
+                        onChange={onMonthChange}
+                        picker="month"
+                      />
                   </>
                 ) : null}
                 <HeaderSearch
