@@ -11,13 +11,13 @@ import {
   Collapse,
   DatePicker,
   Drawer,
+  message,
   Popconfirm,
   Row,
   Switch,
   Table,
   Timeline,
   Tooltip,
-  message,
 } from 'antd';
 import dayjs from 'dayjs';
 import * as _ from 'lodash';

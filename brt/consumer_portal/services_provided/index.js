@@ -367,11 +367,11 @@ const ServicesProvided = (props) => {
                       onChange={onQuarterChange}
                       picker="quarter"
                     />
-                      <DatePicker
-                        style={{ marginLeft: '1em' }}
-                        onChange={onMonthChange}
-                        picker="month"
-                      />
+                    <DatePicker
+                      style={{ marginLeft: '1em' }}
+                      onChange={onMonthChange}
+                      picker="month"
+                    />
                   </>
                 ) : null}
                 <HeaderSearch

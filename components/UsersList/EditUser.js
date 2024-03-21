@@ -3,12 +3,8 @@ import { connect } from 'dva';
 import ReactJson from 'react-json-view';
 import { useIntl } from 'umi';
 import { reactJsonProps } from '../../utils/props';
-//import UserCID from './UserCID';
-//import UserDevices from './UserDevices';
-//import UserDiversion from './UserDiversion';
-//import UserMedia from './UserMedia';
+import UploadUserMCHD from './UploadUserMCHD';
 import UserPassword from './UserPassword';
-//import UserRestrictions from './UserRestrictions';
 
 const { Panel } = Collapse;
 
@@ -27,16 +23,19 @@ const EditUser = (props) => {
       >
         <UserPassword owner_id={selectedUser} />
       </Panel>
-      <Panel header={formatMessage({ id: 'core.Details', defaultMessage: 'Details' })} key="3">
+      <Panel
+        header={formatMessage({ id: 'core.upload_mchd', defaultMessage: 'Upload MCHD' })}
+        key="upload_mchd"
+      >
+        <UploadUserMCHD owner_id={selectedUser} />
+      </Panel>
+      <Panel header={formatMessage({ id: 'core.Details', defaultMessage: 'Details' })} key="4">
         <ReactJson src={full_users[selectedUser].data} {...reactJsonProps} />
       </Panel>
     </Collapse>
   );
 };
 
-//export default connect(({ kz_full_users, kz_account_numbers, kz_brief_devices }) => ({
 export default connect(({ kz_full_users }) => ({
   full_users: kz_full_users,
-  //account_numbers: kz_account_numbers,
-  //brief_devices: kz_brief_devices,
 }))(EditUser);

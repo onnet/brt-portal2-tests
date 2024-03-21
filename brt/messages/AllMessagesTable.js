@@ -12,12 +12,12 @@ import {
   Checkbox,
   Form,
   Input,
+  message as ant_message,
   Radio,
   Switch,
   Table,
   Tooltip,
   Upload,
-  message as ant_message,
 } from 'antd';
 import * as _ from 'lodash';
 import { Fragment, useEffect, useState } from 'react';

@@ -3,15 +3,15 @@ import { connect } from 'dva';
 import ReactJson from 'react-json-view';
 import { useIntl } from 'umi';
 import { reactJsonProps } from '../../utils/props';
-import DeviceCID from './DeviceCID';
 import DeviceCellPhoneSettings from './DeviceCellPhoneSettings';
+import DeviceCID from './DeviceCID';
 import DeviceDiversion from './DeviceDiversion';
 import DeviceFMCSettings from './DeviceFMCSettings';
 import DeviceMedia from './DeviceMedia';
 import DeviceRestrictions from './DeviceRestrictions';
+import DeviceSettings from './DeviceSettings';
 import DeviceSIPSettings from './DeviceSIPSettings';
 import DeviceSIPURISettings from './DeviceSIPURISettings';
-import DeviceSettings from './DeviceSettings';
 
 const { Panel } = Collapse;
 

@@ -14,8 +14,8 @@ import ResellerUserDiversion from '@/pages/brt-portal/reseller/components/Resell
 import ResellerUserMedia from '@/pages/brt-portal/reseller/components/ResellerUserMedia';
 import ResellerUserRestrictions from '@/pages/brt-portal/reseller/components/ResellerUserRestrictions';
 import RsUpdateUserPassword from '@/pages/brt-portal/reseller/components/RsUpdateUserPassword';
-import ResellerUserIPACL from '@/pages/brt-portal/super_admin/portal/components/ResellerUserIPACL';
 import ResellerUserIdRoles from '@/pages/brt-portal/super_admin/portal/components/ResellerUserIdRoles';
+import ResellerUserIPACL from '@/pages/brt-portal/super_admin/portal/components/ResellerUserIPACL';
 
 const { Panel } = Collapse;
 
