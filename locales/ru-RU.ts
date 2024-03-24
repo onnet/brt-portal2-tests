@@ -428,6 +428,7 @@ export default {
   'reseller_portal.arrival_type': 'Тип прибытия',
   'reseller_portal.number_of_carriage': 'Номер вагона',
   'reseller_portal.loc_name': 'Номер ячейки',
+  'reseller_portal.tier': 'Ярус',
   'reseller_portal.transit_closing_date': 'Дата закрытия транзита',
   'reseller_portal.date_of_placement_on_tsw': 'Дата помещения на СВХ',
   'reseller_portal.date_do1': 'Дата ДО-1',

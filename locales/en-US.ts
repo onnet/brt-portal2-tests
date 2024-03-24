@@ -491,6 +491,7 @@ export default {
   'reseller_portal.arrival_type': 'Arrival type',
   'reseller_portal.number_of_carriage': 'Number of carriage',
   'reseller_portal.loc_name': 'Box cell number',
+  'reseller_portal.tier': 'Tier',
   'reseller_portal.transit_closing_date': 'Transit closing date',
   'reseller_portal.date_of_placement_on_tsw': 'Date of placement on TSW',
   'reseller_portal.date_do1': 'Date DO-1',

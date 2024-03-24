@@ -224,6 +224,13 @@ const CustomsStorage = (props) => {
       },
     },
     {
+      title: formatMessage({ id: 'reseller_portal.tier', defaultMessage: 'Tier' }),
+      dataIndex: 'cont_asc_order', // Ярус
+      key: 'cont_asc_order',
+      align: 'center',
+      width: 150,
+    },
+    {
       title: formatMessage({
         id: 'reseller_portal.transit_closing_date',
         defaultMessage: 'Transit closing date',
@@ -544,16 +551,23 @@ const CustomsStorage = (props) => {
     }
   };
 
-  const filteredData = uniqDataSource.filter((record) => record.term_in_date);
-  const released_but_not_exported = filteredData.filter((record) => record.doc_date);
-  const transit_is_not_closed = filteredData.filter((record) => !record.customs_delivery_date);
-  const storage_capacity = 2300;
-  const not_released = filteredData
-    .filter((record) => record.customs_delivery_rcv_date)
-    .filter((record) => !record.release_date);
+  const filteredData = uniqDataSource
+    .filter((record) => record.term_in_date)
+    .filter((record) => record.zone_svh === 't')// Фильтр "Дата прибытия" и "Зона СВХ true" => Общее кол-во контейнеров в ЗТК
 
-  const free_temporary_storage_cells = storage_capacity - not_released.length;
-  const totalContainers = filteredData.length > 2300 ? 2300 : filteredData.length;
+  const not_released = filteredData
+    .filter((record) => record.permission_date) // фильтр "Дата разрешения ТО 13029"
+    .filter((record) => !record.release_date); // фильтр !"Дата ТР о выпуске последней партии" => Находится на временном хранении
+
+  const released_but_not_exported = filteredData
+    .filter((record) => record.permission_date) // фильтр "Дата разрешения ТО 13029"
+    .filter((record) => record.release_date); // Фильтр "Дата разрешения ТО 13029" => Выпущено но не вывезено
+
+  const transit_is_not_closed = filteredData.filter((record) => !record.customs_delivery_date); // транзит не закрыт
+  const storage_capacity = 2300;
+
+  const free_temporary_storage_cells = storage_capacity - not_released.length; //Емкость СВХ - Не выпущено = Свободных ячеек временного хранения
+  const totalContainers = filteredData.length > 2300 ? 2300 : filteredData.length; // // Общее кол-во контейнеров в ЗТК
 
   return (
     <PageContainer
@@ -603,7 +617,7 @@ const CustomsStorage = (props) => {
           title={
             <div className={s.brtCardTitle}>
               {formatMessage({
-                id: 'reseller_portal.currently_in_temporary_storage',
+                id: 'reseller_portal.currently_in_temporary_storage', // Находится на временном хранении
                 defaultMessage: 'Currently in temporary storage',
               })}
             </div>
@@ -617,7 +631,7 @@ const CustomsStorage = (props) => {
           title={
             <div className={s.brtCardTitle}>
               {formatMessage({
-                id: 'reseller_portal.total_containers_number',
+                id: 'reseller_portal.total_containers_number', // Общее кол-во контейнеров в ЗТК
                 defaultMessage: 'Total number of containers in CCT',
               })}
             </div>
@@ -633,7 +647,7 @@ const CustomsStorage = (props) => {
           title={
             <div className={s.brtCardTitle}>
               {formatMessage({
-                id: 'reseller_portal.released_but_not_exported',
+                id: 'reseller_portal.released_but_not_exported', // Выпущено но не вывезено
                 defaultMessage: 'Released but not exported',
               })}
             </div>
@@ -657,15 +671,15 @@ const CustomsStorage = (props) => {
                     onChange={onSearchChange}
                   />
                 </Col>
-                <div className={s.brtDivCarryOutFilled}>
-                  <CarryOutFilled className={s.brtCarryOutFilledOne} />
-                  <span className={s.brtCarryOutFilledSpan}>
-                    {formatMessage({
-                      id: 'reseller_portal.adjacent_territory',
-                      defaultMessage: 'Adjacent territory',
-                    })}
-                  </span>
-                </div>
+                {/*<div className={s.brtDivCarryOutFilled}>*/}
+                {/*  <CarryOutFilled className={s.brtCarryOutFilledOne} />*/}
+                {/*  <span className={s.brtCarryOutFilledSpan}>*/}
+                {/*    {formatMessage({*/}
+                {/*      id: 'reseller_portal.adjacent_territory',*/}
+                {/*      defaultMessage: 'Adjacent territory',*/}
+                {/*    })}*/}
+                {/*  </span>*/}
+                {/*</div>*/}
                 <div className={s.brtDivCarryOutFilled}>
                   <CarryOutFilled className={s.brtCarryOutFilledTwo} />
                   <span className={s.brtCarryOutFilledSpan}>
