@@ -38,7 +38,6 @@ export default (api: IApi) => {
 
   api.addHTMLStyles(() => [
     `
-
       .my-masonry-grid {
         display: -webkit-box;
         display: -ms-flexbox;
@@ -70,32 +69,34 @@ export default (api: IApi) => {
         flex: 1;
         flex-direction: column;
       }
-
  `,
   ]);
 
   api.addHTMLStyles(() => [
     `
-
       .ql-container {
         min-height: 10em;
       }
-
  `,
   ]);
 
   api.addHTMLStyles(() => [
     `
+      .power_of_attorney_file_class .ant-upload-list-item-container,
+      .power_of_attorney_sig_file_class .ant-upload-list-item-container {
+	width: fit-content;
+      }
+ `,
+  ]);
 
+  api.addHTMLStyles(() => [
+    `
 .ant-layout-sider-children {
   padding-inline: 0!important;
 }
-
 .ant-pro-sider {
   background-color: #e30613!important;
 }
-
-
 .ant-btn-link, .ant-btn-link:hover {
   color: #e30613!important;
 }

@@ -9,7 +9,7 @@ import UserPassword from './UserPassword';
 const { Panel } = Collapse;
 
 const EditUser = (props) => {
-  const { selectedUser, full_users, account_numbers, brief_devices } = props;
+  const { selectedUser, full_users, kz_account, account_numbers, brief_devices } = props;
   const { formatMessage } = useIntl();
 
   if (!selectedUser) return null;
@@ -23,12 +23,13 @@ const EditUser = (props) => {
       >
         <UserPassword owner_id={selectedUser} />
       </Panel>
+      {!kz_account.data?.is_reseller ?
       <Panel
-        header={formatMessage({ id: 'core.upload_mchd', defaultMessage: 'Upload MCHD' })}
+        header={formatMessage({ id: 'core.Upload_mchd', defaultMessage: 'Upload MCHD' })}
         key="upload_mchd"
       >
         <UploadUserMCHD owner_id={selectedUser} />
-      </Panel>
+      </Panel> : null}
       <Panel header={formatMessage({ id: 'core.Details', defaultMessage: 'Details' })} key="4">
         <ReactJson src={full_users[selectedUser].data} {...reactJsonProps} />
       </Panel>
@@ -36,6 +37,7 @@ const EditUser = (props) => {
   );
 };
 
-export default connect(({ kz_full_users }) => ({
+export default connect(({ kz_full_users, kz_account }) => ({
   full_users: kz_full_users,
+	kz_account,
 }))(EditUser);

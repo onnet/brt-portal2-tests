@@ -3,7 +3,7 @@ import { Button, Form, message, Upload } from 'antd';
 import { connect } from 'dva';
 import { useEffect, useState } from 'react';
 import { useIntl } from 'umi';
-import { zbrtUserUploadMCHD } from '../../services/zbrt';
+import { zbrtUserUploadMCHD } from '../../services/kazoo';
 
 const UploadUserMCHD = (props) => {
   const [, forceUpdate] = useState();
@@ -38,7 +38,9 @@ const UploadUserMCHD = (props) => {
     console.log('FORMDATA2: ', formData);
 
     zbrtUserUploadMCHD({
-      method: 'POST',
+//      method: 'PUT',
+//      content_type: 'multipart/formdata',
+//      accept: 'application/json',
       account_id: account.data.id,
       owner_id,
       data: formData,
@@ -60,7 +62,7 @@ const UploadUserMCHD = (props) => {
   };
 
   return (
-    <Form form={form} name="horizontal_login" layout="inline" onFinish={onFinish}>
+    <Form form={form} name="horizontal_login" layout1="inline" onFinish={onFinish}>
       <Form.Item
         name="power_of_attorney_file"
         rules={[
@@ -75,7 +77,8 @@ const UploadUserMCHD = (props) => {
       >
         <Upload
           id="power_of_attorney_file_id"
-          style={{ width: '100%' }}
+	  className={"power_of_attorney_file_class"}
+          // style={{ width: '100%' }}
           beforeUpload={(file) => {
             setUplFile(file);
             console.log('file: ', file);
@@ -128,7 +131,8 @@ const UploadUserMCHD = (props) => {
       >
         <Upload
           id="power_of_attorney_sig_file_id"
-          style={{ width: '100%' }}
+      //    style={{ width: '100%' }}
+	  className={"power_of_attorney_sig_file_class"}
           beforeUpload={(sig_file) => {
             setUplSigFile(sig_file);
             console.log('sig_file: ', sig_file);
@@ -169,10 +173,12 @@ const UploadUserMCHD = (props) => {
             htmlType="submit"
             disabled={
               !form.isFieldsTouched(true) ||
+              !uplSigFile ||
+              !uplFile ||
               form.getFieldsError().filter(({ errors }) => errors.length).length
             }
           >
-            {formatMessage({ id: 'core.Send', defaultMessage: 'Send' })}
+            {formatMessage({ id: 'core.Upload', defaultMessage: 'Upload' })}
           </Button>
         )}
       </Form.Item>

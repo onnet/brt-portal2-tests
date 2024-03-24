@@ -37,7 +37,7 @@ export function zbrtUserAllowUpdateRequests(params) {
 }
 
 export function zbrtUserUploadMCHD(params) {
-  return kzRequest(`${accountsUrl(params)}/zbrt_users/${params.user_id}/upload_mchd`, params);
+  return kzRequest(`${accountsUrl(params)}/zbrt_users/${params.owner_id}/upload_mchd`, params);
 }
 
 export function zbrtUserAddIPNet(params) {

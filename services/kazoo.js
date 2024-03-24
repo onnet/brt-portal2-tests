@@ -38,6 +38,13 @@ export const ANY_HEADERS = (props) => {
   };
 };
 
+export const AUTH_ONLY_HEADERS = () => {
+  const redux_state = getDvaApp()._store.getState();
+  return {
+    'X-Auth-Token': redux_state.kz_login.auth_token,
+  };
+};
+
 export const MAYBE_SUPER_DUPER = () => {
   const redux_state = getDvaApp()._store.getState();
   if (redux_state.kz_account.data) {
@@ -75,6 +82,7 @@ export function kzRequest(url, params) {
         data: { data: params.data },
       };
   }
+  console.log('params: ', params);
   console.log('url: ', url);
   console.log('dataBag: ', dataBag);
   return request(url, dataBag);
@@ -227,6 +235,17 @@ export function accountByRealm(params) {
     method: 'GET',
     headers: JSON_HEADERS(),
   });
+}
+
+export async function zbrtUserUploadMCHD(params) {
+  const redux_state = getDvaApp()._store.getState();
+  const API_URL_V2 = redux_state.settings.crossbarUrlV2;
+  const result = request(`${accountsUrl(params)}/zbrt_users/${params.owner_id}/upload_mchd`, {
+    method: 'PUT',
+    data: params.data,
+    headers: AUTH_ONLY_HEADERS(),
+  });
+  return result;
 }
 
 export async function ext_new_stakeholder(params) {
