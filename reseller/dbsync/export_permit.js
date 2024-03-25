@@ -4,10 +4,10 @@ import * as _ from 'lodash';
 import { Fragment, useEffect, useState } from 'react';
 import { connect, getDvaApp, useIntl } from 'umi';
 import PageContainerExtra from '../../brt/components/PageContainerExtra';
-import { Button, Card, Col, Table } from 'antd';
+import { Button, Card, Col, Space, Table } from 'antd';
 import s from '../module_styles/export_permit.modules.css'
 import HeaderSearch from '@/pages/brt-portal/components/HeaderSearch';
-import gh_styles from '@/pages/brt-portal/components/HeaderSearch/globhead.less';
+import { CheckCircleTwoTone, MinusCircleTwoTone, PlusCircleTwoTone } from '@ant-design/icons';
 
 const ExportPermit = (props) => {
   const { kz_account, authority } = props;
@@ -74,12 +74,63 @@ const ExportPermit = (props) => {
       dataIndex: 'blocked',
       align: 'center',
       width: 130,
+      render: (value) =>
+        value === false ? (
+          <Space className={ s.icon }>
+            <CheckCircleTwoTone twoToneColor="#52c41a"/>
+          </Space>
+        ) : (
+          <Space className={ s.icon }>
+            <MinusCircleTwoTone twoToneColor="red"/>
+          </Space>
+        ),
+
+      sorter: (a, b) => {
+        if (a.blocked && b.blocked) {
+          return a.blocked.localeCompare(b.blocked);
+        } else if (a.blocked) {
+          return 1;
+        } else if (b.blocked) {
+          return -1;
+        }
+        return 0;
+      }
     },
     {
-      title: 'Свойство контейнера',
-      dataIndex: 'container_property',
+      title: 'Корректировка',
+      dataIndex: 'correction',
       align: 'center',
       width: 120,
+      render: (value) => {
+        if (value === '1') {
+          return <Space className={ s.icon }>
+            <PlusCircleTwoTone twoToneColor="#32CD32"/>
+          </Space>
+        }
+
+        if (value === 'danger') {
+          return <Space className={ s.icon }>
+            <MinusCircleTwoTone twoToneColor="red"/>
+          </Space>
+        }
+
+        if (value === '2') {
+          return <Space className={ s.icon }>
+            <MinusCircleTwoTone twoToneColor="#FF8C00" size="large"/>
+          </Space>
+        }
+      },
+
+      sorter: (a, b) => {
+        if (a.correction && b.correction) {
+          return a.correction.localeCompare(b.correction);
+        } else if (a.correction) {
+          return 1;
+        } else if (b.correction) {
+          return -1;
+        }
+        return 0;
+      }
     },
     {
       title: 'Вагон',
@@ -127,52 +178,129 @@ const ExportPermit = (props) => {
       title: 'СВВ',
       dataIndex: 'tip',
       align: 'center',
-      width: 100,
+      width: 150,
+      render: (text, record) => {
+        // Проверяем, если tip равен 28-03-2024, применяем красный фон
+        if (text === '28-03-2024') {
+          return <div style={{ backgroundColor: 'red' }}>{text}</div>;
+        }
+        return text;
+      },
     },
   ];
 
   const dataToday = [
     {
       key: '1',
-      container_number: 'TKRU4249803',
+      container_number: 'TKRU4347420',
       blocked: false,
-      container_property: 'Ok',
-      wagon: '98149412',
-      reestr_number: '42342341412',
-      request_date: '27-03-2024 | 16:53',
+      correction: '1',
+      wagon: '95180097',
+      reestr_number: '577',
+      request_date: '25-03-2024 | 11:53',
       departure_plan: '27-03-2024',
-      appointment: 'Магадан',
+      appointment: 'АЛТЫНКОЛЬ (ЭКСП)',
       road: 'RT3',
       actual_departure: '27-03-2024 | 21:00',
-      tip: '5',
+      tip: '26-06-2024',
     },
     {
       key: '2',
-      container_number: 'DLRU0106504',
+      container_number: 'TKRU4347420',
       blocked: false,
-      container_property: 'Ok',
+      correction: '3',
       wagon: '98023955',
-      reestr_number: '567341412',
-      request_date: '27-03-2024 | 16:51',
+      reestr_number: '577',
+      request_date: '25-03-2024 | 11:51',
       departure_plan: '27-03-2024',
-      appointment: 'Сыктывкар',
+      appointment: 'АЛТЫНКОЛЬ (ЭКСП)',
       road: 'RT3',
-      actual_departure: '27-03-2024 | 21:00',
-      tip: '4',
+      actual_departure: '',
+      tip: '28-03-2024',
     },
     {
       key: '3',
       container_number: 'TBJU7438720',
       blocked: false,
-      container_property: 'Ok',
+      correction: '3',
       wagon: '98559230',
-      reestr_number: '66971412',
-      request_date: '27-03-2024 | 13:36',
+      reestr_number: '577',
+      request_date: '25-03-2024 | 13:36',
       departure_plan: '27-03-2024',
       appointment: 'ДОСТЫК (ЭКСП.)',
       road: 'RT3',
       actual_departure: '27-03-2024 | 21:00',
-      tip: '4',
+      tip: '26-07-2024',
+    },
+    {
+      key: '4',
+      container_number: 'RZZU0034840',
+      blocked: true,
+      correction: 'danger',
+      wagon: '98325855',
+      reestr_number: '577',
+      request_date: '25-03-2024 | 13:30',
+      departure_plan: '27-03-2024',
+      appointment: 'ДОСТЫК (ЭКСП.)',
+      road: 'RT3',
+      actual_departure: '',
+      tip: '26-07-2024',
+    },
+    {
+      key: '5',
+      container_number: 'FESU5238588',
+      blocked: false,
+      correction: '3',
+      wagon: '98520174',
+      reestr_number: '577',
+      request_date: '25-03-2024 | 13:36',
+      departure_plan: '27-03-2024',
+      appointment: 'АЛТЫНКОЛЬ (ЭКСП)',
+      road: 'RT3',
+      actual_departure: '27-03-2024 | 20:15',
+      tip: '26-06-2024',
+    },
+    {
+      key: '6',
+      container_number: 'FESU5247445',
+      blocked: false,
+      correction: '3',
+      wagon: '97890297',
+      reestr_number: '577',
+      request_date: '25-03-2024 | 13:36',
+      departure_plan: '27-03-2024',
+      appointment: 'АЛТЫНКОЛЬ (ЭКСП)',
+      road: 'RT3',
+      actual_departure: '27-03-2024 | 20:20',
+      tip: '26-07-2024',
+    },
+    {
+      key: '7',
+      container_number: 'FESU5305069',
+      blocked: false,
+      correction: '2',
+      wagon: '97887897',
+      reestr_number: '577',
+      request_date: '25-03-2024 | 13:36',
+      departure_plan: '27-03-2024',
+      appointment: 'НАУШКИ',
+      road: 'RT3',
+      actual_departure: '',
+      tip: '26-06-2024',
+    },
+    {
+      key: '8',
+      container_number: 'FESU5252781',
+      blocked: false,
+      correction: '3',
+      wagon: '97889893',
+      reestr_number: '577',
+      request_date: '25-03-2024 | 13:36',
+      departure_plan: '27-03-2024',
+      appointment: 'НАУШКИ',
+      road: 'RT3',
+      actual_departure: '27-03-2024 | 20:40',
+      tip: '20-08-2024',
     },
   ];
 
@@ -181,40 +309,105 @@ const ExportPermit = (props) => {
       key: '1',
       container_number: 'TKRU4249803',
       blocked: false,
-      container_property: 'Ok',
+      correction: '3',
       wagon: '98149412',
-      reestr_number: '42342341412',
-      request_date: '28-03-2024 | 16:53',
+      reestr_number: '578',
+      request_date: '26-03-2024 | 16:53',
       departure_plan: '28-03-2024',
-      appointment: 'АЛТЫНКОЛЬ (ЭКСП)',
+      appointment: 'НАУШКИ',
       road: 'RT4',
-      tip: '3',
+      tip: '01-09-2024',
     },
     {
       key: '2',
       container_number: 'DLRU0106504',
       blocked: false,
-      container_property: 'Ok',
+      correction: '3',
       wagon: '98023955',
-      reestr_number: '567341412',
-      request_date: '28-03-2024 | 16:51',
+      reestr_number: '578',
+      request_date: '26-03-2024 | 16:51',
       departure_plan: '28-03-2024',
-      appointment: 'АЛТЫНКОЛЬ (ЭКСП)',
-      road: 'RT5',
-      tip: '3',
+      appointment: 'НАУШКИ',
+      road: 'RT4',
+      tip: '29-05-2024',
     },
     {
       key: '3',
       container_number: 'TBJU7438720',
       blocked: false,
-      container_property: 'Ok',
+      correction: '3',
       wagon: '98559230',
-      reestr_number: '66971412',
-      request_date: '28-03-2024 | 13:36',
+      reestr_number: '578',
+      request_date: '26-03-2024 | 13:36',
       departure_plan: '28-03-2024',
       appointment: 'ДОСТЫК (ЭКСП.)',
       road: 'RT5',
-      tip: '2',
+      tip: '20-05-2024',
+    },
+    {
+      key: '4',
+      container_number: 'RZZU0034840',
+      blocked: false,
+      correction: '3',
+      wagon: '98325855',
+      reestr_number: '578',
+      request_date: '26-03-2024 | 13:30',
+      departure_plan: '28-03-2024',
+      appointment: 'ДОСТЫК (ЭКСП.)',
+      road: 'RT3',
+      tip: '08-07-2024',
+    },
+    {
+      key: '5',
+      container_number: 'FESU5238588',
+      blocked: false,
+      correction: '3',
+      wagon: '98520174',
+      reestr_number: '578',
+      request_date: '26-03-2024 | 13:36',
+      departure_plan: '28-03-2024',
+      appointment: 'АЛТЫНКОЛЬ (ЭКСП)',
+      road: 'RT3',
+      tip: '18-07-2024',
+    },
+    {
+      key: '6',
+      container_number: 'FESU5247445',
+      blocked: false,
+      correction: '3',
+      wagon: '97890297',
+      reestr_number: '578',
+      request_date: '26-03-2024 | 13:36',
+      departure_plan: '28-03-2024',
+      appointment: 'АЛТЫНКОЛЬ (ЭКСП)',
+      road: 'RT3',
+      tip: '26-07-2024',
+    },
+    {
+      key: '7',
+      container_number: 'FESU5305069',
+      blocked: false,
+      correction: '3',
+      wagon: '97887897',
+      reestr_number: '578',
+      request_date: '26-03-2024 | 13:36',
+      departure_plan: '28-03-2024',
+      appointment: 'ДОСТЫК (ЭКСП.)',
+      road: 'RT3',
+      tip: '26-06-2024',
+    },
+    {
+      key: '8',
+      container_number: 'FESU5252781',
+      blocked: false,
+      correction: '3',
+      wagon: '97889893',
+      reestr_number: '578',
+      request_date: '26-03-2024 | 13:36',
+      departure_plan: '28-03-2024',
+      appointment: 'ДОСТЫК (ЭКСП.)',
+      road: 'RT3',
+      tip: '20-08-2024',
     },
   ];
 
