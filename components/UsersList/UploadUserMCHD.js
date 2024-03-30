@@ -3,12 +3,14 @@ import { Button, Form, message, Upload } from 'antd';
 import { connect } from 'dva';
 import { useEffect, useState } from 'react';
 import { useIntl } from 'umi';
-import { zbrtUserUploadMCHD } from '../../services/kazoo';
+import { zbrtUserUploadMCHD64 } from '../../services/zbrt';
 
 const UploadUserMCHD = (props) => {
   const [, forceUpdate] = useState();
   const [uplFile, setUplFile] = useState(false);
+  const [base64, setBase64] = useState();
   const [uplSigFile, setUplSigFile] = useState(false);
+  const [sigBase64, setSigBase64] = useState();
 
   const { dispatch, owner_id, account, full_users } = props;
   const [form] = Form.useForm();
@@ -21,29 +23,24 @@ const UploadUserMCHD = (props) => {
   const { formatMessage } = useIntl();
 
   const onFinish = (values) => {
-    const formData = new FormData();
-    if (uplFile) formData.append('power_of_attorney_file', uplFile);
-    if (uplSigFile) formData.append('power_of_attorney_sig_file', uplSigFile);
-    console.log('FORMDATA: ', formData);
-    formData.append(
-      'data',
-      JSON.stringify({
-        data: {
-          power_of_attorney_filename: uplFile?.name,
-          power_of_attorney_sig_filename: uplSigFile?.name,
-          ...values,
-        },
-      }),
-    );
-    console.log('FORMDATA2: ', formData);
+    console.log('values: ', values);
 
-    zbrtUserUploadMCHD({
-//      method: 'PUT',
-//      content_type: 'multipart/formdata',
-//      accept: 'application/json',
+    let DataBag = {
+      power_of_attorney_file_name: uplFile?.name,
+      power_of_attorney_file_type: uplFile?.type,
+      power_of_attorney_file_base64: base64,
+      power_of_attorney_sig_file_name: uplSigFile?.name,
+      power_of_attorney_sig_file_type: uplSigFile?.type,
+      power_of_attorney_sig_file_base64: sigBase64,
+    };
+
+    console.log('DataBag: ', DataBag);
+
+    zbrtUserUploadMCHD64({
+      method: 'PUT',
       account_id: account.data.id,
       owner_id,
-      data: formData,
+      data: DataBag,
     }).then(() => {
       dispatch({
         type: 'kz_full_users/refresh',
@@ -77,15 +74,16 @@ const UploadUserMCHD = (props) => {
       >
         <Upload
           id="power_of_attorney_file_id"
-	  className={"power_of_attorney_file_class"}
-          // style={{ width: '100%' }}
+          className={'power_of_attorney_file_class'}
           beforeUpload={(file) => {
             setUplFile(file);
-            console.log('file: ', file);
-            console.log('file.type: ', file.type);
+            const reader = new FileReader();
+            reader.onload = (e) => {
+              setBase64(e.target.result.split(',')[1]);
+            };
+            reader.readAsDataURL(file);
             if (file.type === 'text/xml') {
               console.log('ItIS XML');
-              console.log('file.result: ', file.ReadAll());
               //              parser = new DOMParser();
               //xmlDoc = parser.parseFromString(text,"text/xml");
             }
@@ -98,22 +96,7 @@ const UploadUserMCHD = (props) => {
           fileList={uplFile ? [uplFile] : []}
           {...upload_props}
         >
-          <Button
-            icon={<UploadOutlined />}
-            //      style={{
-            //        marginBottom: 0,
-            //        width: '100%',
-            //        paddingBottom: '41px',
-            //        paddingTop: '17px',
-            //        fontSize: '18px',
-            //        display: 'inline-block',
-            //        textTransform: 'inherit',
-            //        background: '#7c82a2',
-            //        textAlign: 'left',
-            //      }}
-          >
-            Загрузить доверенность
-          </Button>
+          <Button icon={<UploadOutlined />}>Загрузить доверенность</Button>
         </Upload>
       </Form.Item>
 
@@ -131,13 +114,14 @@ const UploadUserMCHD = (props) => {
       >
         <Upload
           id="power_of_attorney_sig_file_id"
-      //    style={{ width: '100%' }}
-	  className={"power_of_attorney_sig_file_class"}
+          className={'power_of_attorney_sig_file_class'}
           beforeUpload={(sig_file) => {
             setUplSigFile(sig_file);
-            console.log('sig_file: ', sig_file);
-            console.log('sig_file.type: ', sig_file.type);
-
+            const sig_reader = new FileReader();
+            sig_reader.onload = (e) => {
+              setSigBase64(e.target.result.split(',')[1]);
+            };
+            sig_reader.readAsDataURL(sig_file);
             return false;
           }}
           onRemove={(file) => {
@@ -147,22 +131,7 @@ const UploadUserMCHD = (props) => {
           fileList={uplSigFile ? [uplSigFile] : []}
           {...upload_props}
         >
-          <Button
-            icon={<UploadOutlined />}
-            //            style={{
-            //              marginBottom: 0,
-            //              width: '100%',
-            //              paddingBottom: '41px',
-            //              paddingTop: '17px',
-            //              fontSize: '18px',
-            //              display: 'inline-block',
-            //              textTransform: 'inherit',
-            //              background: '#7c82a2',
-            //              textAlign: 'left',
-            //            }}
-          >
-            Загрузить подпись
-          </Button>
+          <Button icon={<UploadOutlined />}>Загрузить подпись</Button>
         </Upload>
       </Form.Item>
 

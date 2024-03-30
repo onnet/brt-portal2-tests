@@ -1,13 +1,13 @@
+import HeaderSearch from '@/pages/brt-portal/components/HeaderSearch';
 import { zbrtCustomsInside } from '@/pages/brt-portal/services/zbrt';
+import { CheckCircleTwoTone, MinusCircleTwoTone, PlusCircleTwoTone } from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
+import { Button, Card, Col, Space, Table } from 'antd';
 import * as _ from 'lodash';
 import { Fragment, useEffect, useState } from 'react';
 import { connect, getDvaApp, useIntl } from 'umi';
 import PageContainerExtra from '../../brt/components/PageContainerExtra';
-import { Button, Card, Col, Space, Table } from 'antd';
-import s from '../module_styles/export_permit.modules.css'
-import HeaderSearch from '@/pages/brt-portal/components/HeaderSearch';
-import { CheckCircleTwoTone, MinusCircleTwoTone, PlusCircleTwoTone } from '@ant-design/icons';
+import s from '../module_styles/export_permit.modules.css';
 
 const ExportPermit = (props) => {
   const { kz_account, authority } = props;
@@ -25,7 +25,7 @@ const ExportPermit = (props) => {
   const [dataSourceLoading, setDataSourceLoading] = useState(true);
   const [buttonDepartureDisabled, setButtonDepartureDisabled] = useState(true);
   const [buttonTomorrowDisabled, setButtonTomorrowDisabled] = useState(false);
-  const [table, setTable] = useState('1')
+  const [table, setTable] = useState('1');
 
   useEffect(() => {
     if (kz_account.data?.is_reseller) {
@@ -76,12 +76,12 @@ const ExportPermit = (props) => {
       width: 130,
       render: (value) =>
         value === false ? (
-          <Space className={ s.icon }>
-            <CheckCircleTwoTone twoToneColor="#52c41a"/>
+          <Space className={s.icon}>
+            <CheckCircleTwoTone twoToneColor="#52c41a" />
           </Space>
         ) : (
-          <Space className={ s.icon }>
-            <MinusCircleTwoTone twoToneColor="red"/>
+          <Space className={s.icon}>
+            <MinusCircleTwoTone twoToneColor="red" />
           </Space>
         ),
 
@@ -94,7 +94,7 @@ const ExportPermit = (props) => {
           return -1;
         }
         return 0;
-      }
+      },
     },
     {
       title: 'Корректировка',
@@ -103,21 +103,27 @@ const ExportPermit = (props) => {
       width: 120,
       render: (value) => {
         if (value === '1') {
-          return <Space className={ s.icon }>
-            <PlusCircleTwoTone twoToneColor="#32CD32"/>
-          </Space>
+          return (
+            <Space className={s.icon}>
+              <PlusCircleTwoTone twoToneColor="#32CD32" />
+            </Space>
+          );
         }
 
         if (value === 'danger') {
-          return <Space className={ s.icon }>
-            <MinusCircleTwoTone twoToneColor="red"/>
-          </Space>
+          return (
+            <Space className={s.icon}>
+              <MinusCircleTwoTone twoToneColor="red" />
+            </Space>
+          );
         }
 
         if (value === '2') {
-          return <Space className={ s.icon }>
-            <MinusCircleTwoTone twoToneColor="#FF8C00" size="large"/>
-          </Space>
+          return (
+            <Space className={s.icon}>
+              <MinusCircleTwoTone twoToneColor="#FF8C00" size="large" />
+            </Space>
+          );
         }
       },
 
@@ -130,7 +136,7 @@ const ExportPermit = (props) => {
           return -1;
         }
         return 0;
-      }
+      },
     },
     {
       title: 'Вагон',
@@ -411,57 +417,54 @@ const ExportPermit = (props) => {
     },
   ];
 
-  let columnsTomorrowTable = columnsDepartureTable.filter(el => el.dataIndex !== 'actual_departure')
+  let columnsTomorrowTable = columnsDepartureTable.filter(
+    (el) => el.dataIndex !== 'actual_departure',
+  );
 
   const onClickDepartureHandler = () => {
-    setButtonDepartureDisabled(!buttonDepartureDisabled)
-    setButtonTomorrowDisabled(false)
-    setTable('1')
-  }
+    setButtonDepartureDisabled(!buttonDepartureDisabled);
+    setButtonTomorrowDisabled(false);
+    setTable('1');
+  };
 
   const onClickTomorrowHandler = () => {
-    setButtonTomorrowDisabled(!buttonTomorrowDisabled)
-    setButtonDepartureDisabled(false)
-    setTable('2')
-  }
+    setButtonTomorrowDisabled(!buttonTomorrowDisabled);
+    setButtonDepartureDisabled(false);
+    setTable('2');
+  };
 
   if (table === '1') {
     return (
       <PageContainer
-        breadcrumb={ false }
-        title={ formatMessage({
+        breadcrumb={false}
+        title={formatMessage({
           id: 'menu.svh.export_permit',
           defaultMessage: 'Export permit',
-        }) }
-        extra={ <PageContainerExtra/> }
+        })}
+        extra={<PageContainerExtra />}
         key="pagewrapperaappp"
       >
         <div>
           <Button
-            className={ s.departureButton }
-            disabled={ buttonDepartureDisabled }
-            onClick={ onClickDepartureHandler }
+            className={s.departureButton}
+            disabled={buttonDepartureDisabled}
+            onClick={onClickDepartureHandler}
           >
             Отправление
           </Button>
-          <Button
-            disabled={ buttonTomorrowDisabled }
-            onClick={ onClickTomorrowHandler }
-          >
+          <Button disabled={buttonTomorrowDisabled} onClick={onClickTomorrowHandler}>
             План на завтра
           </Button>
         </div>
         <Fragment>
-          <Card className={ s.table }>
+          <Card className={s.table}>
             <Col>
-              <HeaderSearch
-                onChange={ onSearchChange }
-              />
+              <HeaderSearch onChange={onSearchChange} />
             </Col>
             <Table
-              className={ s.table }
-              columns={ columnsDepartureTable }
-              dataSource={ dataToday }
+              className={s.table}
+              columns={columnsDepartureTable}
+              dataSource={dataToday}
               bordered
               size="middle"
             />
@@ -474,40 +477,35 @@ const ExportPermit = (props) => {
   if (table === '2') {
     return (
       <PageContainer
-        breadcrumb={ false }
-        title={ formatMessage({
+        breadcrumb={false}
+        title={formatMessage({
           id: 'menu.svh.export_permit',
           defaultMessage: 'Export permit',
-        }) }
-        extra={ <PageContainerExtra/> }
+        })}
+        extra={<PageContainerExtra />}
         key="pagewrapperaappp"
       >
         <div>
           <Button
-            className={ s.departureButton }
-            disabled={ buttonDepartureDisabled }
-            onClick={ onClickDepartureHandler }
+            className={s.departureButton}
+            disabled={buttonDepartureDisabled}
+            onClick={onClickDepartureHandler}
           >
             Отправление
           </Button>
-          <Button
-            disabled={ buttonTomorrowDisabled }
-            onClick={ onClickTomorrowHandler }
-          >
+          <Button disabled={buttonTomorrowDisabled} onClick={onClickTomorrowHandler}>
             План на завтра
           </Button>
         </div>
         <Fragment>
-          <Card className={ s.table }>
+          <Card className={s.table}>
             <Col>
-              <HeaderSearch
-                onChange={ onSearchChange }
-              />
+              <HeaderSearch onChange={onSearchChange} />
             </Col>
             <Table
-              className={ s.table }
-              columns={ columnsTomorrowTable }
-              dataSource={ dataTomorrow }
+              className={s.table}
+              columns={columnsTomorrowTable}
+              dataSource={dataTomorrow}
               bordered
               size="middle"
             />
@@ -516,8 +514,6 @@ const ExportPermit = (props) => {
       </PageContainer>
     );
   }
-
-
 };
 
 export default connect(({ settings, kz_account, brt_children, brt_account, authority }) => ({

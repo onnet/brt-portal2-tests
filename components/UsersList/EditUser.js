@@ -23,13 +23,14 @@ const EditUser = (props) => {
       >
         <UserPassword owner_id={selectedUser} />
       </Panel>
-      {!kz_account.data?.is_reseller ?
-      <Panel
-        header={formatMessage({ id: 'core.Upload_mchd', defaultMessage: 'Upload MCHD' })}
-        key="upload_mchd"
-      >
-        <UploadUserMCHD owner_id={selectedUser} />
-      </Panel> : null}
+      {!kz_account.data?.is_reseller ? (
+        <Panel
+          header={formatMessage({ id: 'core.Upload_mchd', defaultMessage: 'Upload MCHD' })}
+          key="upload_mchd"
+        >
+          <UploadUserMCHD owner_id={selectedUser} />
+        </Panel>
+      ) : null}
       <Panel header={formatMessage({ id: 'core.Details', defaultMessage: 'Details' })} key="4">
         <ReactJson src={full_users[selectedUser].data} {...reactJsonProps} />
       </Panel>
@@ -39,5 +40,5 @@ const EditUser = (props) => {
 
 export default connect(({ kz_full_users, kz_account }) => ({
   full_users: kz_full_users,
-	kz_account,
+  kz_account,
 }))(EditUser);

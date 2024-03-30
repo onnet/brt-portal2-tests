@@ -36,7 +36,7 @@ export function zbrtUserAllowUpdateRequests(params) {
   );
 }
 
-export function zbrtUserUploadMCHD(params) {
+export function zbrtUserUploadMCHD64(params) {
   return kzRequest(`${accountsUrl(params)}/zbrt_users/${params.owner_id}/upload_mchd`, params);
 }
 
@@ -131,7 +131,10 @@ export function zbrtContacts(params) {
       data: params.data,
     });
   } else {
-    return kzRequest(`${accountsUrl(params)}/zbrt_contacts`, params);
+    return kzRequest(
+      `${accountsUrl(params)}/zbrt_contacts?foo[]=val1&foo[]=val2&foo[]=val3&bar=val4`,
+      params,
+    );
   }
 }
 

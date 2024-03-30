@@ -553,7 +553,7 @@ const CustomsStorage = (props) => {
 
   const filteredData = uniqDataSource
     .filter((record) => record.term_in_date)
-    .filter((record) => record.zone_svh === 't')// Фильтр "Дата прибытия" и "Зона СВХ true" => Общее кол-во контейнеров в ЗТК
+    .filter((record) => record.zone_svh === 't'); // Фильтр "Дата прибытия" и "Зона СВХ true" => Общее кол-во контейнеров в ЗТК
 
   const not_released = filteredData
     .filter((record) => record.permission_date) // фильтр "Дата разрешения ТО 13029"

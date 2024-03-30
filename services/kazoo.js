@@ -237,16 +237,16 @@ export function accountByRealm(params) {
   });
 }
 
-export async function zbrtUserUploadMCHD(params) {
-  const redux_state = getDvaApp()._store.getState();
-  const API_URL_V2 = redux_state.settings.crossbarUrlV2;
-  const result = request(`${accountsUrl(params)}/zbrt_users/${params.owner_id}/upload_mchd`, {
-    method: 'PUT',
-    data: params.data,
-    headers: AUTH_ONLY_HEADERS(),
-  });
-  return result;
-}
+//export async function zbrtUserUploadMCHD(params) {
+//  const redux_state = getDvaApp()._store.getState();
+//  const API_URL_V2 = redux_state.settings.crossbarUrlV2;
+//  const result = request(`${accountsUrl(params)}/zbrt_users/${params.owner_id}/upload_mchd`, {
+//    method: 'PUT',
+//    data: params.data,
+//    headers: AUTH_ONLY_HEADERS(),
+//  });
+//  return result;
+//}
 
 export async function ext_new_stakeholder(params) {
   const redux_state = getDvaApp()._store.getState();
