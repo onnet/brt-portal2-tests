@@ -37,6 +37,7 @@ const MessageDrawer = (props) => {
   const [commentId, setCommentId] = useState(false);
   const [editorSubmitting] = useState(false);
   const [editorValue, setEditorValue] = useState('');
+  const [editorPlainTxtValue, setEditorPlainTxtValue] = useState('');
   const [addCommentHidden, setAddCommentHidden] = useState(true);
 
   const {
@@ -163,9 +164,10 @@ const MessageDrawer = (props) => {
     return att_jobjs;
   }
 
-  const handleEditorChange = (value) => {
+  const handleEditorChange = (value, delta, source, editor) => {
     console.log('handleEditorChange value: ', value);
     setEditorValue(value);
+    setEditorPlainTxtValue(editor.getText(value));
   };
 
   const handleCloseConversationSubmit = () => {
@@ -193,7 +195,9 @@ const MessageDrawer = (props) => {
       account_id: selectedAccountId,
       doc_id: selectedMessageId,
       method: 'POST',
-      data: { comment_txt: editorValue },
+      data: { comment_txt: editorValue,
+	      comment_plain_txt: editorPlainTxtValue, 
+            },
     })
       .then((resp) => {
         console.log('zbrtMessagesComments resp: ', resp);
