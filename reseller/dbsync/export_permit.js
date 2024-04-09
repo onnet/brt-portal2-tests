@@ -1,5 +1,5 @@
 import HeaderSearch from '@/pages/brt-portal/components/HeaderSearch';
-import { zbrtCustomsInside } from '@/pages/brt-portal/services/zbrt';
+import { zbrtCustomsInside, zbrtCustomsDeparturePlan } from '@/pages/brt-portal/services/zbrt';
 import { CheckCircleTwoTone, MinusCircleTwoTone, PlusCircleTwoTone } from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
 import { Button, Card, Col, Space, Table } from 'antd';
@@ -46,6 +46,10 @@ const ExportPermit = (props) => {
         setDataSourceLoading(false);
       })
       .catch(() => console.log('Oops errors!'));
+    zbrtCustomsDeparturePlan({
+      account_id: kz_account.data.id,
+      method: 'GET',
+    });
   }
 
   const onSearchChange = (value) => {

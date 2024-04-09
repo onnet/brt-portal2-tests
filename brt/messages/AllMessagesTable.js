@@ -68,6 +68,7 @@ const AllMessagesTable = (props) => {
   const [selectedAccountId, setSelectedAccountId] = useState(false);
   const [editorSubmitting] = useState(false);
   const [textAreaValue, setTextAreaValue] = useState('');
+  const [plainTextAreaValue, setPlainTextAreaValue] = useState('');
   const [subjectValue, setSubjectValue] = useState('');
   const [addMessageHidden, setAddMessageHidden] = useState(true);
   const [uplFile, setUplFile] = useState(false);
@@ -306,9 +307,10 @@ const AllMessagesTable = (props) => {
     console.log('handleSubjectChange e.target.value: ', e.target.value);
   };
 
-  const handleTextAreaChange = (value) => {
+  const handleTextAreaChange = (value, delta, source, editor) => {
     setTextAreaValue(value);
     console.log('handleTextAreaChange value: ', value);
+    setPlainTextAreaValue(editor.getText(value));
   };
 
   const handleEditorSubmit = (e) => {
@@ -316,6 +318,7 @@ const AllMessagesTable = (props) => {
     console.log('handleEditorSubmit checkBroadcast: ', checkBroadcast);
     console.log('handleEditorSubmit subjectValue: ', subjectValue);
     console.log('handleEditorSubmit textAreaValue: ', textAreaValue);
+    console.log('handleEditorSubmit plainTextAreaValue: ', plainTextAreaValue);
     console.log('handleEditorSubmit uplFile: ', uplFile);
     const formData = new FormData();
     if (uplFile) formData.append('file', uplFile);
@@ -326,6 +329,7 @@ const AllMessagesTable = (props) => {
           filename: uplFile.name,
           //     comment_txt: textAreaValue.replace(/<p><br><\/p>/g, ''),
           comment_txt: textAreaValue,
+          comment_plain_txt: plainTextAreaValue,
           subj_txt: subjectValue,
           broadcast_message_approve: checkBroadcast,
           maybe_billing_only: maybeBillingOnly,
@@ -359,6 +363,7 @@ const AllMessagesTable = (props) => {
         });
         setSubjectValue('');
         setTextAreaValue('');
+        setPlainTextAreaValue('');
         setUplFile(false);
         setCheckBroadcast(false);
         setParamsMsgData(false);
@@ -367,6 +372,7 @@ const AllMessagesTable = (props) => {
 
   const handleEditorCancel = () => {
     setTextAreaValue('');
+    setPlainTextAreaValue('');
     setSubjectValue('');
     setUplFile(false);
     setCheckBroadcast(false);
