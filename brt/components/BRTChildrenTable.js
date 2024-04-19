@@ -12,7 +12,7 @@ import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
 import { connect, getDvaApp, history, useIntl } from 'umi';
 import brtChildDocCommentModal from '../components/brtChildDocCommentModal';
-import AccountDetailsDrawerId from './AccountDetailsDrawerId';
+import AccountDetailsDrawer from './AccountDetailsDrawer';
 import table_styles from './BRTChildrenTable.less';
 
 const ResellerChildrenTable = (props) => {
@@ -31,7 +31,7 @@ const ResellerChildrenTable = (props) => {
   const [dataSource, setDataSource] = useState([]);
   const [dataSales, setDataSales] = useState([]);
   const [dataSourceLoading, setDataSourceLoading] = useState(true);
-  const [isAccountDetailsDrawerIdVisible, setIsAccountDetailsDrawerIdVisible] = useState(false);
+  const [isAccountDetailsDrawerVisible, setIsAccountDetailsDrawerVisible] = useState(false);
   const [selectedAccountId, setSelectedAccountId] = useState(false);
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
@@ -371,7 +371,7 @@ const ResellerChildrenTable = (props) => {
             console.log('event', event);
             console.log('record.id: ', record.id);
             setSelectedAccountId(record.id);
-            setIsAccountDetailsDrawerIdVisible(true);
+            setIsAccountDetailsDrawerVisible(true);
           }}
         />
       ),
@@ -383,8 +383,8 @@ const ResellerChildrenTable = (props) => {
   //    ? cols_base.concat(cols_plus)
   //    : cols_base;
 
-  const onAccountDetailsDrawerIdClose = () => {
-    setIsAccountDetailsDrawerIdVisible(false);
+  const onAccountDetailsDrawerClose = () => {
+    setIsAccountDetailsDrawerVisible(false);
   };
 
   return (
@@ -438,9 +438,9 @@ const ResellerChildrenTable = (props) => {
           }
         />
       </Card>
-      <AccountDetailsDrawerId
-        isAccountDetailsDrawerIdVisible={isAccountDetailsDrawerIdVisible}
-        onAccountDetailsDrawerIdClose={onAccountDetailsDrawerIdClose}
+      <AccountDetailsDrawer
+        isAccountDetailsDrawerVisible={isAccountDetailsDrawerVisible}
+        onAccountDetailsDrawerClose={onAccountDetailsDrawerClose}
         selectedAccountId={selectedAccountId}
       />
     </Fragment>

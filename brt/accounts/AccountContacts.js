@@ -1,11 +1,14 @@
 import { zbrtContacts } from '@/pages/brt-portal/services/zbrt';
 import { cardProps } from '@/pages/brt-portal/utils/props';
-import { CheckOutlined, CloseOutlined } from '@ant-design/icons';
-import { Card, Table, Tag } from 'antd';
+import { CheckOutlined, CloseOutlined, UserAddOutlined } from '@ant-design/icons';
+import { Card, Table, Tag, Button, Drawer } from 'antd';
 import { findPhoneNumbersInText } from 'libphonenumber-js';
-import { Fragment, useEffect, useState } from 'react';
+import { useMediaQuery } from 'react-responsive';
+import { kzUserContactAddRequest } from '../../services/kazoo';
+import React, { Fragment, useEffect, useState } from 'react';
 import { connect, useIntl } from 'umi';
 import BRTChildUserDetailsDrawer from '../components/BRTChildUserDetailsDrawer';
+import CreateUserDrawer from './CreateAccountContactDrawer';
 import styles from './style.less';
 
 const AccountContacts = (props) => {
@@ -14,8 +17,11 @@ const AccountContacts = (props) => {
     useState(false);
   const [selectedUser, setSelectedUser] = useState(false);
   const { formatMessage } = useIntl();
+  const [isCreateDrawerVisible, setIsCreateDrawerVisible] = useState(false);
 
-  const { settings, child_account } = props;
+  const { dispatch, settings, child_account } = props;
+  const isSmallDevice = useMediaQuery({ maxWidth: 991 });
+  const formRef = React.createRef();
 
   let isSubscribed = true;
   useEffect(() => {
@@ -136,6 +142,48 @@ const AccountContacts = (props) => {
     },
   ];
 
+  const onDrawerClose = () => {
+    setSelectedUser(false);
+  };
+
+  const onCloseCancel = () => {
+    formRef.current.resetFields();
+    setIsCreateDrawerVisible(false);
+  };
+
+  const onCloseSubmit = () => {
+    formRef.current.submit();
+  };
+
+  const onFinish = (values) => {
+    const userDataBag = {
+      username: values.email,
+      first_name: values.first_name,
+      last_name: values.last_name,
+      enaled: 'true',
+      priv_level: 'admin',
+      email: values.email,
+      password: values.password,
+    };
+    kzUserContactAddRequest({
+      method: 'PUT',
+      account_id: child_account?.data?.id,
+      data: userDataBag,
+    }).then((uRes) => {
+      console.log('kzUserContactAddRequest uRes: ', uRes);
+      dispatch({
+        type: 'child_account/refresh',
+        payload: { account_id: child_account?.data?.id },
+      });
+      dispatch({
+        type: 'kz_children/refresh',
+        payload: { account_id: child_account?.data?.id, owner_id: uRes?.data?.id },
+      });
+    });
+    formRef.current.resetFields();
+    setIsCreateDrawerVisible(false);
+  };
+
   const onBRTChildUserDetailsDrawerClose = () => {
     setIsBRTChildUserDetailsDrawerVisible(false);
   };
@@ -145,21 +193,62 @@ const AccountContacts = (props) => {
       <Card hoverable className={styles.card} {...cardProps}>
         <Card.Meta
           key="accountcontactscardmeta"
-          title={formatMessage({
-            id: 'core.Contacts',
-            defaultMessage: 'Contacts',
-          })}
+          title={
+            <Fragment>
+              {formatMessage({
+                id: 'core.Contacts',
+                defaultMessage: 'Contacts',
+              })}
+              <UserAddOutlined
+                style={{ color: settings.primaryColor, marginLeft: '1em' }}
+                onClick={() => {
+                  setIsCreateDrawerVisible(true);
+                }}
+              />
+            </Fragment>}
           description={
-            <Table
-              key="accountcontactstable"
-              rowKey={(record) => `contact_${record.id}`}
-              dataSource={dataSource.data}
-              columns={columns}
-              pagination={false}
-              showHeader
-              size="small"
-              scroll={{ x: true }}
-            />
+            <Fragment>
+              <Table
+                key="accountcontactstable"
+                rowKey={(record) => `contact_${record.id}`}
+                dataSource={dataSource.data}
+                columns={columns}
+                pagination={false}
+                showHeader
+                size="small"
+                scroll={{ x: true }}
+              />
+             <Drawer
+                title={
+                  <b style={{ color: settings.primaryColor }}>
+                    {formatMessage({ id: 'core.Create_contact', defaultMessage: 'Create contact' })}
+                  </b>
+                }
+                width={isSmallDevice ? '100%' : '50%'}
+                placement="right"
+                onClose={onCloseCancel}
+                open={isCreateDrawerVisible}
+                  //     bodyStyle={{ paddingBottom: 80 }}
+                styles={{
+                  body: {
+                   paddingBottom: 80,
+                 },
+                }}
+                footer={
+                 <div
+                   style={{
+                     textAlign: 'right',
+                   }}
+                 >
+                    <Button onClick={onCloseSubmit} type="primary">
+                     {formatMessage({ id: 'core.Create_contact', defaultMessage: 'Create contact' })}
+                    </Button>
+                 </div>
+                }
+              >
+               <CreateUserDrawer formRef={formRef} onFinish={onFinish} />
+              </Drawer>
+            </Fragment>
           }
         />
       </Card>

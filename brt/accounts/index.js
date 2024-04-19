@@ -7,6 +7,7 @@ import { useEffect } from 'react';
 import Masonry from 'react-masonry-css';
 import BRTChildrenTable from '../components/BRTChildrenTable';
 import AccountContacts from './AccountContacts';
+import AccountContactsReq from './AccountContactsReq';
 import AccountContracts from './AccountContracts';
 import AccountDetails from './AccountDetails';
 
@@ -67,6 +68,7 @@ const BRTPortal = (props) => {
         >
           <AccountDetails key="AccountDetails" />
           <AccountContacts key="AccountContacts" />
+          <AccountContactsReq key="AccountContactsReq" />
           <AccountContracts key="AccountContracts" />
         </Masonry>
       ) : (
