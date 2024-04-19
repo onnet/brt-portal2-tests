@@ -27,6 +27,8 @@ export default {
   'core.Create_contact': 'Создать контакт',
   'core.Requests_state': 'Состояние Запросов',
   'core.Contacts_requests': 'Запросы на добавление контактов',
+  'core.Middle_name': 'Отчество',
+  'core.Surname': 'Фамилия',
   'brt.Full_name': 'Полное название организации',
   'brt.INN': 'ИНН',
   'brt.KPP': 'КПП',

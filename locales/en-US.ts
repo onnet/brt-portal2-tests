@@ -33,6 +33,8 @@ export default {
   'core.Create_contact': 'Create contact',
   'core.Requests_state': 'Requests State',
   'core.Contacts_requests': 'Contacts Requests',
+  'core.Middle_name': 'Middle name',
+  'core.Surname': 'Surname',
   'brt.Full_name': 'Full company name',
   'brt.INN': 'INN',
   'brt.KPP': 'KPP',

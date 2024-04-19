@@ -160,10 +160,12 @@ const AccountContacts = (props) => {
       username: values.email,
       first_name: values.first_name,
       last_name: values.last_name,
+      middle_name: values.middle_name,
+      phone: values.phone,
+      user_id: values.user_id,
       enaled: 'true',
       priv_level: 'admin',
       email: values.email,
-      password: values.password,
     };
     kzUserContactAddRequest({
       method: 'PUT',
@@ -246,7 +248,7 @@ const AccountContacts = (props) => {
                  </div>
                 }
               >
-               <CreateUserDrawer formRef={formRef} onFinish={onFinish} />
+               <CreateUserDrawer formRef={formRef} onFinish={onFinish}/>
               </Drawer>
             </Fragment>
           }
