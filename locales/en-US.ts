@@ -599,6 +599,7 @@ export default {
 
   'export_permit.cnt_name': 'Container number',
   'export_permit.is_hold_flag': 'Export permitted',
+  'export_permit.adjustment': 'Adjustment',
   'export_permit.wgn_number': 'Wagon',
   'export_permit.is_empty': 'Is empty',
   'export_permit.registry_number': 'Registry number',

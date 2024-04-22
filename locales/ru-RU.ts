@@ -532,6 +532,7 @@ export default {
 
   'export_permit.cnt_name': 'Номер контейнера',
   'export_permit.is_hold_flag': 'Вывоз разрешен',
+  'export_permit.adjustment': 'Корректировка',
   'export_permit.wgn_number': 'Вагон',
   'export_permit.is_empty': 'Порожний',
   'export_permit.registry_number': 'Номер реестра',

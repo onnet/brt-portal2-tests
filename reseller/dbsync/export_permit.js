@@ -38,7 +38,8 @@ const ExportPermit = (props) => {
     const currentDate = moment().startOf('day'); // Текущая дата без времени
     return data.filter((item) => {
       if (item.rw_transfer_req_end_date) {
-        const transferDate = moment(item.rw_transfer_req_end_date).startOf('day'); // Дата в поле rw_transfer_req_end_date без времени
+        const date = gregorianToDate(item.rw_transfer_req_end_date); // Преобразуем дату в соответствии с вашей функцией
+        const transferDate = moment(date).subtract(3, 'hours').utcOffset(moment().utcOffset()); // Применяем смещение и конвертируем в момент времени
         return transferDate.isSameOrBefore(currentDate, 'day'); // Проверяем, если дата не позже текущего дня
       }
       return false; // Если поле rw_transfer_req_end_date отсутствует или пустое, возвращаем false
@@ -50,7 +51,8 @@ const ExportPermit = (props) => {
     const currentDate = moment().startOf('day'); // Текущая дата без времени
     return data.filter((item) => {
       if (item.rw_transfer_req_end_date) {
-        const transferDate = moment(item.rw_transfer_req_end_date).startOf('day'); // Дата в поле rw_transfer_req_end_date без времени
+        const date = gregorianToDate(item.rw_transfer_req_end_date); // Преобразуем дату в соответствии с вашей функцией
+        const transferDate = moment(date).subtract(3, 'hours').utcOffset(moment().utcOffset()); // Применяем смещение и конвертируем в момент времени
         return transferDate.isAfter(currentDate, 'day'); // Проверяем, если дата больше текущего дня
       }
       return false; // Если поле rw_transfer_req_end_date отсутствует или пустое, возвращаем false
@@ -137,8 +139,9 @@ const ExportPermit = (props) => {
       },
     },
     {
-      title: 'Корректировка',
-      dataIndex: 'correction',
+      title: formatMessage({ id: 'export_permit.adjustment', defaultMessage: 'Adjustment' }),
+      dataIndex: 'adjustment',
+      key: 'adjustment',
       align: 'center',
       width: 120,
       render: (value, record) => {
