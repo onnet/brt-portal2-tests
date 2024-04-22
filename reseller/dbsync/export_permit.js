@@ -30,13 +30,15 @@ const ExportPermit = (props) => {
   const [buttonDepartureDisabled, setButtonDepartureDisabled] = useState(true);
   const [buttonTomorrowDisabled, setButtonTomorrowDisabled] = useState(false);
   const [table, setTable] = useState('1');
+  const [currentPageTable1, setCurrentPageTable1] = useState(1);
+  const [currentPageTable2, setCurrentPageTable2] = useState(1);
 
   // Функция для проверки, является ли дата в поле rw_transfer_req_end_date меньше или равной текущей дате
   const filterDataByDate = (data) => {
     const currentDate = moment().startOf('day'); // Текущая дата без времени
     return data.filter((item) => {
       if (item.rw_transfer_req_end_date) {
-        const date = gregorianToDate(item.rw_transfer_req_end_date); // Преобразуем дату в соответствии с вашей функцией
+        const date = gregorianToDate(item.rw_transfer_req_end_date); // Преобразуем дату в соответствии с функцией
         const transferDate = moment(date).subtract(3, 'hours').utcOffset(moment().utcOffset()); // Применяем смещение и конвертируем в момент времени
         return transferDate.isSameOrBefore(currentDate, 'day'); // Проверяем, если дата не позже текущего дня
       }
@@ -49,7 +51,7 @@ const ExportPermit = (props) => {
     const currentDate = moment().startOf('day'); // Текущая дата без времени
     return data.filter((item) => {
       if (item.rw_transfer_req_end_date) {
-        const date = gregorianToDate(item.rw_transfer_req_end_date); // Преобразуем дату в соответствии с вашей функцией
+        const date = gregorianToDate(item.rw_transfer_req_end_date); // Преобразуем дату в соответствии с функцией
         const transferDate = moment(date).subtract(3, 'hours').utcOffset(moment().utcOffset()); // Применяем смещение и конвертируем в момент времени
         return transferDate.isAfter(currentDate, 'day'); // Проверяем, если дата больше текущего дня
       }
@@ -73,7 +75,7 @@ const ExportPermit = (props) => {
         console.log('zbrtExportInside resp: ', resp.data);
         setDataSales(resp.data);
         setDataSource(filterDataByDate(resp.data)); // Фильтруем данные перед установкой в dataSource
-        setDataSourceTomorrow(filterDataByFutureDate(resp.data)); // Фильтруем данные перед установкой в dataSource
+        setDataSourceTomorrow(filterDataByFutureDate(resp.data)); // Фильтруем данные перед установкой в dataSourceTomorrow
         setDataSourceLoading(false);
       })
       .catch(() => console.log('Oops errors!'));
@@ -236,6 +238,8 @@ const ExportPermit = (props) => {
       key: 'order_status',
       align: 'center',
       width: 120,
+      render: (value) =>
+        value === 'R' ? "Готова" : "Начальный",
     },
     {
       title: formatMessage({ id: 'export_permit.registry_number', defaultMessage: 'Registry date' }),
@@ -374,12 +378,14 @@ const ExportPermit = (props) => {
     setButtonDepartureDisabled(!buttonDepartureDisabled);
     setButtonTomorrowDisabled(false);
     setTable('1');
+    setCurrentPageTable2(1); // Сброс текущей страницы пагинации второй таблицы
   };
 
   const onClickTomorrowHandler = () => {
     setButtonTomorrowDisabled(!buttonTomorrowDisabled);
     setButtonDepartureDisabled(false);
     setTable('2');
+    setCurrentPageTable1(1); // Сброс текущей страницы пагинации первой таблицы
   };
 
   if (table === '1') {
@@ -420,7 +426,17 @@ const ExportPermit = (props) => {
                 x: false,
                 y: 600,
               }}
-              pagination={paginationJObj}
+              pagination={{
+                ...paginationJObj,
+                current: table === '1' ? currentPageTable1 : currentPageTable2,
+                onChange: (page) => {
+                  if (table === '1') {
+                    setCurrentPageTable1(page);
+                  } else {
+                    setCurrentPageTable2(page);
+                  }
+                },
+              }}
               bordered
               size="middle"
             />
@@ -468,7 +484,17 @@ const ExportPermit = (props) => {
                 x: false,
                 y: 600,
               }}
-              pagination={paginationJObj}
+              pagination={{
+                ...paginationJObj,
+                current: table === '1' ? currentPageTable1 : currentPageTable2,
+                onChange: (page) => {
+                  if (table === '1') {
+                    setCurrentPageTable1(page);
+                  } else {
+                    setCurrentPageTable2(page);
+                  }
+                },
+              }}
               bordered
               size="middle"
             />
