@@ -361,6 +361,14 @@ const ExportPermit = (props) => {
       key: 'customs_expiration_date',
       align: 'center',
       width: 150,
+      render: (text, record) => {
+        if (record.customs_expiration_date) {
+          const date = gregorianToDate(text);
+          const dateWithOffset = moment(date).subtract(3, 'hours').utcOffset(moment().utcOffset());
+          return <Moment format="DD-MM-YYYY">{dateWithOffset}</Moment>;
+        }
+        return null;
+      },
       // render: (text, record) => {
       //   // Проверяем, если tip равен 28-03-2024, применяем красный фон
       //   if (text === '28-03-2024') {
