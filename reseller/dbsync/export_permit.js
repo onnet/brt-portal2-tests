@@ -1,5 +1,5 @@
 import HeaderSearch from '@/pages/brt-portal/components/HeaderSearch';
-import { zbrtCustomsInside, zbrtCustomsDeparturePlan } from '@/pages/brt-portal/services/zbrt';
+import { zbrtCustomsDeparturePlan } from '@/pages/brt-portal/services/zbrt';
 import { CheckCircleTwoTone, MinusCircleTwoTone, PlusCircleTwoTone } from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
 import { Button, Card, Checkbox, Col, Space, Table } from 'antd';
@@ -31,8 +31,6 @@ const ExportPermit = (props) => {
   const [buttonTomorrowDisabled, setButtonTomorrowDisabled] = useState(false);
   const [table, setTable] = useState('1');
 
-  // ________________________________________________________________________________
-
   // Функция для проверки, является ли дата в поле rw_transfer_req_end_date меньше или равной текущей дате
   const filterDataByDate = (data) => {
     const currentDate = moment().startOf('day'); // Текущая дата без времени
@@ -59,8 +57,6 @@ const ExportPermit = (props) => {
     });
   };
 
-  // ________________________________________________________________________________
-
   useEffect(() => {
     if (kz_account.data?.is_reseller) {
       getFreshRebuilds();
@@ -76,7 +72,6 @@ const ExportPermit = (props) => {
       .then((resp) => {
         console.log('zbrtExportInside resp: ', resp.data);
         setDataSales(resp.data);
-        // setDataSource(resp.data);
         setDataSource(filterDataByDate(resp.data)); // Фильтруем данные перед установкой в dataSource
         setDataSourceTomorrow(filterDataByFutureDate(resp.data)); // Фильтруем данные перед установкой в dataSource
         setDataSourceLoading(false);
@@ -160,14 +155,6 @@ const ExportPermit = (props) => {
             </Space>
           );
         }
-
-        // if (!record.registry_number) {
-        //   return (
-        //     <Space className={s.icon}>
-        //       <MinusCircleTwoTone twoToneColor="#FF8C00" size="large" />
-        //     </Space>
-        //   );
-        // }
       },
 
       sorter: (a, b) => {
@@ -370,13 +357,13 @@ const ExportPermit = (props) => {
       key: 'customs_expiration_date',
       align: 'center',
       width: 150,
-      render: (text, record) => {
-        // Проверяем, если tip равен 28-03-2024, применяем красный фон
-        if (text === '28-03-2024') {
-          return <div style={{ backgroundColor: 'red' }}>{text}</div>;
-        }
-        return text;
-      },
+      // render: (text, record) => {
+      //   // Проверяем, если tip равен 28-03-2024, применяем красный фон
+      //   if (text === '28-03-2024') {
+      //     return <div style={{ backgroundColor: 'red' }}>{text}</div>;
+      //   }
+      //   return text;
+      // },
     },
   ];
 
@@ -477,10 +464,6 @@ const ExportPermit = (props) => {
               columns={columnsTomorrowTable}
               dataSource={dataSourceTomorrow}
               loading={dataSourceLoading}
-              // scroll={{
-              //   x: 'max-content',
-              //   y: 600,
-              // }}
               scroll={{
                 x: false,
                 y: 600,
