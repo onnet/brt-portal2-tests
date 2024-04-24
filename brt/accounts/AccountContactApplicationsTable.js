@@ -6,7 +6,7 @@ import React, { useEffect, useState } from 'react';
 import { connect, useIntl } from 'umi';
 import styles from './style.less';
 
-const AccountContactsReq = (props) => {
+const AccountContactApplicationsTable = (props) => {
   const [dataSourceReq, setDataSourceReq] = useState([]);
   const { formatMessage } = useIntl();
 
@@ -118,4 +118,4 @@ export default connect(({ settings, kz_login, kz_children, child_account }) => (
   kz_login,
   kz_children,
   child_account,
-}))(AccountContactsReq);
+}))(AccountContactApplicationsTable);
