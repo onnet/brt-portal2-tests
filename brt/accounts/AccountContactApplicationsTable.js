@@ -98,7 +98,7 @@ const AccountContactsReq = (props) => {
 
   return (
     <div>
-      <div class="ant-card-meta-title" style={{marginBottom: '8px', fontSize: '16px'}}>Текущие заявки</div>
+      <div className="ant-card-meta-title" style={{marginBottom: '8px', fontSize: '16px'}}>Текущие заявки</div>
               <Table
                 key="accountcontactreqstable"
                 rowKey={(record) => `contact_${record.id}`}

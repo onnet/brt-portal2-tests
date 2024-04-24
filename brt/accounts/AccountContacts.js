@@ -4,11 +4,11 @@ import { CheckOutlined, CloseOutlined, UserAddOutlined } from '@ant-design/icons
 import { Card, Table, Tag, Button, Drawer } from 'antd';
 import { findPhoneNumbersInText } from 'libphonenumber-js';
 import { useMediaQuery } from 'react-responsive';
-import { kzUserContactAddRequest } from '../../services/kazoo';
+import { zbrtContactApplication } from '../../services/zbrt';
 import React, { Fragment, useEffect, useState } from 'react';
 import { connect, useIntl } from 'umi';
 import BRTChildUserDetailsDrawer from '../components/BRTChildUserDetailsDrawer';
-import CreateUserDrawer from './CreateAccountContactDrawer';
+import CreateUserDrawer from './CreateAccountContactApplicationDrawer';
 import styles from './style.less';
 
 const AccountContacts = (props) => {
@@ -167,12 +167,12 @@ const AccountContacts = (props) => {
       priv_level: 'admin',
       email: values.email,
     };
-    kzUserContactAddRequest({
+    zbrtContactApplication({
       method: 'PUT',
       account_id: child_account?.data?.id,
       data: userDataBag,
     }).then((uRes) => {
-      console.log('kzUserContactAddRequest uRes: ', uRes);
+      console.log('zbrtContactApplication uRes: ', uRes);
       dispatch({
         type: 'child_account/refresh',
         payload: { account_id: child_account?.data?.id },

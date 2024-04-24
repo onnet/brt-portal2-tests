@@ -154,6 +154,23 @@ export function zbrtContactsReq(params) {
   }
 }
 
+export function zbrtContactApplication(params) {
+  if (params.method === 'PUT' || params.method === 'POST' || params.method === 'DELETE') {
+    const url = `${accountsUrl(params)}/zbrt_contact_application`;
+    return request(url, {
+      method: params.method,
+      headers: params.headers,
+      data: params.data,
+    });
+  } else {
+    return kzRequest(
+      `${accountsUrl(params)}/zbrt_contacts_application?foo[]=val1&foo[]=val2&foo[]=val3&bar=val4`,
+      params,
+    );
+  }
+}
+
+
 export function zbrtMessages(params) {
   console.log('zbrtMessages params: ', params);
   console.log('zbrtMessages params.data: ', params.data);

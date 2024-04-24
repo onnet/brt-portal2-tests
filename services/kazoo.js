@@ -121,11 +121,6 @@ export function kzUser(params) {
   return kzRequest(`${accountsUrl(params)}/users/${params.owner_id}`, params);
 }
 
-export function kzUserContactAddRequest(params) {
-  console.log('IAMMM!!!!  kzUserContactAddRequest services file, params: ', params);
-  return kzRequest(`${accountsUrl(params)}/users/${params.account_id}/contacts/add`, params);
-}
-
 export function accountsUrl(params) {
   let url;
   const redux_state = getDvaApp()._store.getState();

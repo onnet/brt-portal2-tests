@@ -1,7 +1,7 @@
 import { Col, Form, Input, Row, Fragment } from 'antd';
 import { connect, useIntl } from 'umi';
 import React, { useState } from 'react';
-import AccountContactsReq from './AccountContactsReq';
+import AccountContactsReq from './AccountContactApplicationsTable';
 
 const CreateAccountContactDrawer = (props) => {
   const { formRef, onFinish, user_id="" } = props;
