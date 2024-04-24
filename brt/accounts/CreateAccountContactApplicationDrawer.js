@@ -3,7 +3,7 @@ import { connect, useIntl } from 'umi';
 import React, { useState } from 'react';
 import AccountContactsReq from './AccountContactApplicationsTable';
 
-const CreateAccountContactDrawer = (props) => {
+const CreateAccountContactApplicationDrawer = (props) => {
   const { formRef, onFinish, user_id="" } = props;
   const { formatMessage } = useIntl();
 
@@ -188,4 +188,4 @@ const CreateAccountContactDrawer = (props) => {
   );
 };
 
-export default CreateAccountContactDrawer;
+export default CreateAccountContactApplicationDrawer;

@@ -1,4 +1,4 @@
-import { zbrtContactsReq } from '@/pages/brt-portal/services/zbrt';
+import { zbrtContactApplication } from '@/pages/brt-portal/services/zbrt';
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import { Card, Table, Tag, Button, Drawer } from 'antd';
 import { findPhoneNumbersInText } from 'libphonenumber-js';
@@ -6,7 +6,7 @@ import React, { useEffect, useState } from 'react';
 import { connect, useIntl } from 'umi';
 import styles from './style.less';
 
-const AccountContactsReq = (props) => {
+const AccountContactApplicationsTable = (props) => {
   const [dataSourceReq, setDataSourceReq] = useState([]);
   const { formatMessage } = useIntl();
 
@@ -24,14 +24,14 @@ const AccountContactsReq = (props) => {
   }, [child_account]);
 
   function setDataSourceStateReq() {
-    zbrtContactsReq({
+    zbrtContactApplication({
       account_id: child_account?.data?.id,
       method: 'GET',
     })
       .then((resp) => {
         if (isSubscribed) {
           setDataSourceReq(resp);
-          console.log(`zbrtContacts child_account.data.id: ${child_account.data.id} resp: `, resp);
+          console.log(`zbrtContactApplication child_account.data.id: ${child_account.data.id} resp: `, resp);
         }
       })
       .catch(() => console.log('Oops errors!'));
@@ -118,4 +118,4 @@ export default connect(({ settings, kz_login, kz_children, child_account }) => (
   kz_login,
   kz_children,
   child_account,
-}))(AccountContactsReq);
+}))(AccountContactApplicationsTable);
