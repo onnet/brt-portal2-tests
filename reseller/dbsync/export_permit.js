@@ -1,13 +1,16 @@
 import HeaderSearch from '@/pages/brt-portal/components/HeaderSearch';
-import { zbrtCustomsInside, zbrtCustomsDeparturePlan } from '@/pages/brt-portal/services/zbrt';
+import { zbrtCustomsDeparturePlan } from '@/pages/brt-portal/services/zbrt';
 import { CheckCircleTwoTone, MinusCircleTwoTone, PlusCircleTwoTone } from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
-import { Button, Card, Col, Space, Table } from 'antd';
+import { Button, Card, Checkbox, Col, Space, Table } from 'antd';
 import * as _ from 'lodash';
 import { Fragment, useEffect, useState } from 'react';
 import { connect, getDvaApp, useIntl } from 'umi';
 import PageContainerExtra from '../../brt/components/PageContainerExtra';
 import s from '../module_styles/export_permit.modules.css';
+import { gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
+import moment from 'moment/moment';
+import Moment from 'react-moment';
 
 const ExportPermit = (props) => {
   const { kz_account, authority } = props;
@@ -21,11 +24,40 @@ const ExportPermit = (props) => {
   };
 
   const [dataSource, setDataSource] = useState([]);
+  const [dataSourceTomorrow, setDataSourceTomorrow] = useState([]);
   const [dataSales, setDataSales] = useState([]);
   const [dataSourceLoading, setDataSourceLoading] = useState(true);
   const [buttonDepartureDisabled, setButtonDepartureDisabled] = useState(true);
   const [buttonTomorrowDisabled, setButtonTomorrowDisabled] = useState(false);
   const [table, setTable] = useState('1');
+  const [currentPageTable1, setCurrentPageTable1] = useState(1);
+  const [currentPageTable2, setCurrentPageTable2] = useState(1);
+
+  // Функция для проверки, является ли дата в поле rw_transfer_req_end_date меньше или равной текущей дате
+  const filterDataByDate = (data) => {
+    const currentDate = moment().startOf('day'); // Текущая дата без времени
+    return data.filter((item) => {
+      if (item.rw_transfer_req_end_date) {
+        const date = gregorianToDate(item.rw_transfer_req_end_date); // Преобразуем дату в соответствии с функцией
+        const transferDate = moment(date).subtract(3, 'hours').utcOffset(moment().utcOffset()); // Применяем смещение и конвертируем в момент времени
+        return transferDate.isSameOrBefore(currentDate, 'day'); // Проверяем, если дата не позже текущего дня
+      }
+      return false; // Если поле rw_transfer_req_end_date отсутствует или пустое, возвращаем false
+    });
+  };
+
+  // Функция для проверки, является ли дата в поле rw_transfer_req_end_date больше текущего дня
+  const filterDataByFutureDate = (data) => {
+    const currentDate = moment().startOf('day'); // Текущая дата без времени
+    return data.filter((item) => {
+      if (item.rw_transfer_req_end_date) {
+        const date = gregorianToDate(item.rw_transfer_req_end_date); // Преобразуем дату в соответствии с функцией
+        const transferDate = moment(date).subtract(3, 'hours').utcOffset(moment().utcOffset()); // Применяем смещение и конвертируем в момент времени
+        return transferDate.isAfter(currentDate, 'day'); // Проверяем, если дата больше текущего дня
+      }
+      return false; // Если поле rw_transfer_req_end_date отсутствует или пустое, возвращаем false
+    });
+  };
 
   useEffect(() => {
     if (kz_account.data?.is_reseller) {
@@ -35,14 +67,15 @@ const ExportPermit = (props) => {
 
   function getFreshRebuilds() {
     setDataSourceLoading(true);
-    zbrtCustomsInside({
+    zbrtCustomsDeparturePlan({
       account_id: kz_account.data.id,
       method: 'GET',
     })
       .then((resp) => {
         console.log('zbrtExportInside resp: ', resp.data);
         setDataSales(resp.data);
-        setDataSource(resp.data);
+        setDataSource(filterDataByDate(resp.data)); // Фильтруем данные перед установкой в dataSource
+        setDataSourceTomorrow(filterDataByFutureDate(resp.data)); // Фильтруем данные перед установкой в dataSourceTomorrow
         setDataSourceLoading(false);
       })
       .catch(() => console.log('Oops errors!'));
@@ -66,20 +99,22 @@ const ExportPermit = (props) => {
 
   const redux_state = getDvaApp()._store.getState();
 
-  const columnsDepartureTable = [
+  const columnsTable = [
     {
-      title: 'Номер контейнера',
-      dataIndex: 'container_number',
+      title: formatMessage({ id: 'export_permit.cnt_name', defaultMessage: 'Container number' }),
+      dataIndex: 'cnt_name', // Номер контейнера
+      key: 'cnt_name',
       align: 'center',
-      width: 180,
+      width: 120,
     },
     {
-      title: 'Заблокирован',
-      dataIndex: 'blocked',
+      title: formatMessage({ id: 'export_permit.is_hold_flag', defaultMessage: 'Blocked by customs' }),
+      dataIndex: 'is_hold_flag', // Вывоз разрешен
+      key: 'is_hold_flag',
       align: 'center',
-      width: 130,
+      width: 120,
       render: (value) =>
-        value === false ? (
+        value === 'f' ? (
           <Space className={s.icon}>
             <CheckCircleTwoTone twoToneColor="#52c41a" />
           </Space>
@@ -90,23 +125,24 @@ const ExportPermit = (props) => {
         ),
 
       sorter: (a, b) => {
-        if (a.blocked && b.blocked) {
-          return a.blocked.localeCompare(b.blocked);
-        } else if (a.blocked) {
+        if (a.is_hold_flag && b.is_hold_flag) {
+          return a.is_hold_flag.localeCompare(b.is_hold_flag);
+        } else if (a.is_hold_flag) {
           return 1;
-        } else if (b.blocked) {
+        } else if (b.is_hold_flag) {
           return -1;
         }
         return 0;
       },
     },
     {
-      title: 'Корректировка',
-      dataIndex: 'correction',
+      title: formatMessage({ id: 'export_permit.adjustment', defaultMessage: 'Adjustment' }),
+      dataIndex: 'adjustment',
+      key: 'adjustment',
       align: 'center',
       width: 120,
-      render: (value) => {
-        if (value === '1') {
+      render: (value, record) => {
+        if (!record.registry_number) {
           return (
             <Space className={s.icon}>
               <PlusCircleTwoTone twoToneColor="#32CD32" />
@@ -121,320 +157,243 @@ const ExportPermit = (props) => {
             </Space>
           );
         }
-
-        if (value === '2') {
-          return (
-            <Space className={s.icon}>
-              <MinusCircleTwoTone twoToneColor="#FF8C00" size="large" />
-            </Space>
-          );
-        }
       },
 
       sorter: (a, b) => {
         if (a.correction && b.correction) {
-          return a.correction.localeCompare(b.correction);
-        } else if (a.correction) {
+          return a.correction - b.correction;
+        }
+        if (a.correction) {
           return 1;
-        } else if (b.correction) {
+        }
+        if (b.correction) {
           return -1;
         }
         return 0;
       },
     },
     {
-      title: 'Вагон',
-      dataIndex: 'wagon',
+      title: formatMessage({ id: 'export_permit.wgn_number', defaultMessage: 'Wagon' }),
+      dataIndex: 'wgn_number', // Вагон
+      key: 'wgn_number',
       align: 'center',
-      width: 100,
+      width: 80,
     },
     {
-      title: 'Номер реестра',
-      dataIndex: 'reestr_number',
+      title: formatMessage({ id: 'export_permit.is_empty', defaultMessage: 'Is empty' }),
+      dataIndex: 'is_empty', // Порожний
+      key: 'is_empty',
+      align: 'center',
+      width: 100,
+      render: (value) =>
+        value === 'f' ? <Checkbox checked={false}/> : <Checkbox checked={true}/>,
+      sorter: (a, b) => {
+        if (a.is_empty && b.is_empty) {
+          return a.is_empty.localeCompare(b.is_empty);
+        } else if (a.is_empty) {
+          return 1;
+        } else if (b.is_empty) {
+          return -1;
+        }
+        return 0;
+      },
+    },
+    {
+      title: formatMessage({ id: 'export_permit.order_doc_num', defaultMessage: 'Order doc number' }),
+      dataIndex: 'order_doc_num', // Номер разнарядки
+      key: 'order_doc_num',
+      align: 'center',
+      width: 120,
+    },
+    {
+      title: formatMessage({ id: 'export_permit.order_doc_date', defaultMessage: 'Order doc date' }),
+      dataIndex: 'order_doc_date', // Дата разнарядки
+      key: 'order_doc_date',
+      align: 'center',
+      width: 120,
+      sorter: (a, b) => {
+        if (a.order_doc_date && b.order_doc_date) {
+          return a.order_doc_date - b.order_doc_date;
+        }
+        if (a.order_doc_date) {
+          return 1;
+        }
+        if (b.order_doc_date) {
+          return -1;
+        }
+        return 0;
+      },
+      render: (text, record) => {
+        if (record.order_doc_date) {
+          const date = gregorianToDate(text);
+          const dateWithOffset = moment(date).subtract(3, 'hours').utcOffset(moment().utcOffset());
+          return <Moment format="DD-MM-YYYY | HH:mm">{dateWithOffset}</Moment>;
+        }
+        return null;
+      },
+    },
+    {
+      title: formatMessage({ id: 'export_permit.order_status', defaultMessage: 'Order status' }),
+      dataIndex: 'order_status', // Статус разнарядки
+      key: 'order_status',
+      align: 'center',
+      width: 120,
+      render: (value) =>
+        value === 'R' ? "Готова" : "Начальный",
+    },
+    {
+      title: formatMessage({ id: 'export_permit.registry_number', defaultMessage: 'Registry date' }),
+      dataIndex: 'registry_number', // Номер реестра
+      key: 'registry_number',
+      align: 'center',
+      width: 120,
+      sorter: (a, b) => {
+        if (a.registry_number && b.registry_number) {
+          return a.registry_number - b.registry_number;
+        }
+        if (a.registry_number) {
+          return 1;
+        }
+        if (b.registry_number) {
+          return -1;
+        }
+        return 0;
+      },
+    },
+    {
+      title: formatMessage({ id: 'export_permit.registry_date', defaultMessage: 'Registry date' }),
+      dataIndex: 'registry_date', // Дата запроса
+      key: 'registry_date',
       align: 'center',
       width: 150,
+      sorter: (a, b) => {
+        if (a.registry_date && b.registry_date) {
+          return a.registry_date - b.registry_date;
+        }
+        if (a.registry_date) {
+          return 1;
+        }
+        if (b.registry_date) {
+          return -1;
+        }
+        return 0;
+      },
+      render: (text, record) => {
+        if (record.registry_date) {
+          const date = gregorianToDate(text);
+          const dateWithOffset = moment(date).subtract(3, 'hours').utcOffset(moment().utcOffset());
+          return <Moment format="DD-MM-YYYY | HH:mm">{dateWithOffset}</Moment>;
+        }
+        return null;
+      },
     },
     {
-      title: 'Дата запроса',
-      dataIndex: 'request_date',
+      title: formatMessage({ id: 'export_permit.order_station_name', defaultMessage: 'Destination station' }),
+      dataIndex: 'order_station_name', // Станция назначения
+      key: 'order_station_name',
       align: 'center',
-      width: 250,
+      width: 130,
     },
     {
-      title: 'План отправления',
-      dataIndex: 'departure_plan',
+      title: formatMessage({ id: 'export_permit.way_name', defaultMessage: 'Way name' }),
+      dataIndex: 'way_name', // Путь
+      key: 'way_name',
       align: 'center',
-      width: 100,
+      width: 80,
     },
     {
-      title: 'Назначение',
-      dataIndex: 'appointment',
+      title: formatMessage({ id: 'export_permit.rw_transfer_req_end_date', defaultMessage: 'Departure plan' }),
+      dataIndex: 'rw_transfer_req_end_date', // Плановое отправление
+      key: 'rw_transfer_req_end_date',
       align: 'center',
       width: 150,
+      sorter: (a, b) => {
+        if (a.rw_transfer_req_end_date && b.rw_transfer_req_end_date) {
+          return a.rw_transfer_req_end_date - b.rw_transfer_req_end_date;
+        }
+        if (a.rw_transfer_req_end_date) {
+          return 1;
+        }
+        if (b.rw_transfer_req_end_date) {
+          return -1;
+        }
+        return 0;
+      },
+      render: (text, record) => {
+        if (record.rw_transfer_req_end_date) {
+          const date = gregorianToDate(text);
+          const dateWithOffset = moment(date).subtract(3, 'hours').utcOffset(moment().utcOffset());
+          return <Moment format="DD-MM-YYYY | HH:mm">{dateWithOffset}</Moment>;
+        }
+        return null;
+      },
     },
     {
-      title: 'Путь',
-      dataIndex: 'road',
+      title: formatMessage({ id: 'export_permit.train_close_date', defaultMessage: 'Actual departure' }),
+      dataIndex: 'train_close_date', // Фактическое отправление
+      key: 'train_close_date',
       align: 'center',
-      width: 100,
+      width: 150,
+      sorter: (a, b) => {
+        if (a.train_close_date && b.train_close_date) {
+          return a.train_close_date - b.train_close_date;
+        }
+        if (a.train_close_date) {
+          return 1;
+        }
+        if (b.train_close_date) {
+          return -1;
+        }
+        return 0;
+      },
+      render: (text, record) => {
+        if (record.train_close_date) {
+          const date = gregorianToDate(text);
+          const dateWithOffset = moment(date).subtract(3, 'hours').utcOffset(moment().utcOffset());
+          return <Moment format="DD-MM-YYYY | HH:mm">{dateWithOffset}</Moment>;
+        }
+        return null;
+      },
     },
     {
-      title: 'Фактическое отправление',
-      dataIndex: 'actual_departure',
-      align: 'center',
-      width: 200,
-    },
-    {
-      title: 'СВВ',
-      dataIndex: 'tip',
+      title: formatMessage({ id: 'export_permit.customs_expiration_date', defaultMessage: 'Temporary import period' }),
+      dataIndex: 'customs_expiration_date', // Срок временного ввоза
+      key: 'customs_expiration_date',
       align: 'center',
       width: 150,
       render: (text, record) => {
-        // Проверяем, если tip равен 28-03-2024, применяем красный фон
-        if (text === '28-03-2024') {
-          return <div style={{ backgroundColor: 'red' }}>{text}</div>;
+        if (record.customs_expiration_date) {
+          const date = gregorianToDate(text);
+          const dateWithOffset = moment(date).subtract(3, 'hours').utcOffset(moment().utcOffset());
+          return <Moment format="DD-MM-YYYY">{dateWithOffset}</Moment>;
         }
-        return text;
+        return null;
       },
+      // render: (text, record) => {
+      //   // Проверяем, если tip равен 28-03-2024, применяем красный фон
+      //   if (text === '28-03-2024') {
+      //     return <div style={{ backgroundColor: 'red' }}>{text}</div>;
+      //   }
+      //   return text;
+      // },
     },
   ];
 
-  const dataToday = [
-    {
-      key: '1',
-      container_number: 'TKRU4347420',
-      blocked: false,
-      correction: '1',
-      wagon: '95180097',
-      reestr_number: '577',
-      request_date: '25-03-2024 | 11:53',
-      departure_plan: '27-03-2024',
-      appointment: 'АЛТЫНКОЛЬ (ЭКСП)',
-      road: 'RT3',
-      actual_departure: '27-03-2024 | 21:00',
-      tip: '26-06-2024',
-    },
-    {
-      key: '2',
-      container_number: 'TKRU4347420',
-      blocked: false,
-      correction: '3',
-      wagon: '98023955',
-      reestr_number: '577',
-      request_date: '25-03-2024 | 11:51',
-      departure_plan: '27-03-2024',
-      appointment: 'АЛТЫНКОЛЬ (ЭКСП)',
-      road: 'RT3',
-      actual_departure: '',
-      tip: '28-03-2024',
-    },
-    {
-      key: '3',
-      container_number: 'TBJU7438720',
-      blocked: false,
-      correction: '3',
-      wagon: '98559230',
-      reestr_number: '577',
-      request_date: '25-03-2024 | 13:36',
-      departure_plan: '27-03-2024',
-      appointment: 'ДОСТЫК (ЭКСП.)',
-      road: 'RT3',
-      actual_departure: '27-03-2024 | 21:00',
-      tip: '26-07-2024',
-    },
-    {
-      key: '4',
-      container_number: 'RZZU0034840',
-      blocked: true,
-      correction: 'danger',
-      wagon: '98325855',
-      reestr_number: '577',
-      request_date: '25-03-2024 | 13:30',
-      departure_plan: '27-03-2024',
-      appointment: 'ДОСТЫК (ЭКСП.)',
-      road: 'RT3',
-      actual_departure: '',
-      tip: '26-07-2024',
-    },
-    {
-      key: '5',
-      container_number: 'FESU5238588',
-      blocked: false,
-      correction: '3',
-      wagon: '98520174',
-      reestr_number: '577',
-      request_date: '25-03-2024 | 13:36',
-      departure_plan: '27-03-2024',
-      appointment: 'АЛТЫНКОЛЬ (ЭКСП)',
-      road: 'RT3',
-      actual_departure: '27-03-2024 | 20:15',
-      tip: '26-06-2024',
-    },
-    {
-      key: '6',
-      container_number: 'FESU5247445',
-      blocked: false,
-      correction: '3',
-      wagon: '97890297',
-      reestr_number: '577',
-      request_date: '25-03-2024 | 13:36',
-      departure_plan: '27-03-2024',
-      appointment: 'АЛТЫНКОЛЬ (ЭКСП)',
-      road: 'RT3',
-      actual_departure: '27-03-2024 | 20:20',
-      tip: '26-07-2024',
-    },
-    {
-      key: '7',
-      container_number: 'FESU5305069',
-      blocked: false,
-      correction: '2',
-      wagon: '97887897',
-      reestr_number: '577',
-      request_date: '25-03-2024 | 13:36',
-      departure_plan: '27-03-2024',
-      appointment: 'НАУШКИ',
-      road: 'RT3',
-      actual_departure: '',
-      tip: '26-06-2024',
-    },
-    {
-      key: '8',
-      container_number: 'FESU5252781',
-      blocked: false,
-      correction: '3',
-      wagon: '97889893',
-      reestr_number: '577',
-      request_date: '25-03-2024 | 13:36',
-      departure_plan: '27-03-2024',
-      appointment: 'НАУШКИ',
-      road: 'RT3',
-      actual_departure: '27-03-2024 | 20:40',
-      tip: '20-08-2024',
-    },
-  ];
-
-  const dataTomorrow = [
-    {
-      key: '1',
-      container_number: 'TKRU4249803',
-      blocked: false,
-      correction: '3',
-      wagon: '98149412',
-      reestr_number: '578',
-      request_date: '26-03-2024 | 16:53',
-      departure_plan: '28-03-2024',
-      appointment: 'НАУШКИ',
-      road: 'RT4',
-      tip: '01-09-2024',
-    },
-    {
-      key: '2',
-      container_number: 'DLRU0106504',
-      blocked: false,
-      correction: '3',
-      wagon: '98023955',
-      reestr_number: '578',
-      request_date: '26-03-2024 | 16:51',
-      departure_plan: '28-03-2024',
-      appointment: 'НАУШКИ',
-      road: 'RT4',
-      tip: '29-05-2024',
-    },
-    {
-      key: '3',
-      container_number: 'TBJU7438720',
-      blocked: false,
-      correction: '3',
-      wagon: '98559230',
-      reestr_number: '578',
-      request_date: '26-03-2024 | 13:36',
-      departure_plan: '28-03-2024',
-      appointment: 'ДОСТЫК (ЭКСП.)',
-      road: 'RT5',
-      tip: '20-05-2024',
-    },
-    {
-      key: '4',
-      container_number: 'RZZU0034840',
-      blocked: false,
-      correction: '3',
-      wagon: '98325855',
-      reestr_number: '578',
-      request_date: '26-03-2024 | 13:30',
-      departure_plan: '28-03-2024',
-      appointment: 'ДОСТЫК (ЭКСП.)',
-      road: 'RT3',
-      tip: '08-07-2024',
-    },
-    {
-      key: '5',
-      container_number: 'FESU5238588',
-      blocked: false,
-      correction: '3',
-      wagon: '98520174',
-      reestr_number: '578',
-      request_date: '26-03-2024 | 13:36',
-      departure_plan: '28-03-2024',
-      appointment: 'АЛТЫНКОЛЬ (ЭКСП)',
-      road: 'RT3',
-      tip: '18-07-2024',
-    },
-    {
-      key: '6',
-      container_number: 'FESU5247445',
-      blocked: false,
-      correction: '3',
-      wagon: '97890297',
-      reestr_number: '578',
-      request_date: '26-03-2024 | 13:36',
-      departure_plan: '28-03-2024',
-      appointment: 'АЛТЫНКОЛЬ (ЭКСП)',
-      road: 'RT3',
-      tip: '26-07-2024',
-    },
-    {
-      key: '7',
-      container_number: 'FESU5305069',
-      blocked: false,
-      correction: '3',
-      wagon: '97887897',
-      reestr_number: '578',
-      request_date: '26-03-2024 | 13:36',
-      departure_plan: '28-03-2024',
-      appointment: 'ДОСТЫК (ЭКСП.)',
-      road: 'RT3',
-      tip: '26-06-2024',
-    },
-    {
-      key: '8',
-      container_number: 'FESU5252781',
-      blocked: false,
-      correction: '3',
-      wagon: '97889893',
-      reestr_number: '578',
-      request_date: '26-03-2024 | 13:36',
-      departure_plan: '28-03-2024',
-      appointment: 'ДОСТЫК (ЭКСП.)',
-      road: 'RT3',
-      tip: '20-08-2024',
-    },
-  ];
-
-  let columnsTomorrowTable = columnsDepartureTable.filter(
-    (el) => el.dataIndex !== 'actual_departure',
-  );
+  let columnsTomorrowTable = columnsTable.filter(
+    (el) => el.dataIndex !== 'train_close_date')
 
   const onClickDepartureHandler = () => {
     setButtonDepartureDisabled(!buttonDepartureDisabled);
     setButtonTomorrowDisabled(false);
     setTable('1');
+    setCurrentPageTable2(1); // Сброс текущей страницы пагинации второй таблицы
   };
 
   const onClickTomorrowHandler = () => {
     setButtonTomorrowDisabled(!buttonTomorrowDisabled);
     setButtonDepartureDisabled(false);
     setTable('2');
+    setCurrentPageTable1(1); // Сброс текущей страницы пагинации первой таблицы
   };
 
   if (table === '1') {
@@ -466,9 +425,26 @@ const ExportPermit = (props) => {
               <HeaderSearch onChange={onSearchChange} />
             </Col>
             <Table
+              rowKey="id"
               className={s.table}
-              columns={columnsDepartureTable}
-              dataSource={dataToday}
+              columns={columnsTable}
+              dataSource={dataSource}
+              loading={dataSourceLoading}
+              scroll={{
+                x: false,
+                y: 600,
+              }}
+              pagination={{
+                ...paginationJObj,
+                current: table === '1' ? currentPageTable1 : currentPageTable2,
+                onChange: (page) => {
+                  if (table === '1') {
+                    setCurrentPageTable1(page);
+                  } else {
+                    setCurrentPageTable2(page);
+                  }
+                },
+              }}
               bordered
               size="middle"
             />
@@ -507,9 +483,26 @@ const ExportPermit = (props) => {
               <HeaderSearch onChange={onSearchChange} />
             </Col>
             <Table
+              rowKey="id"
               className={s.table}
               columns={columnsTomorrowTable}
-              dataSource={dataTomorrow}
+              dataSource={dataSourceTomorrow}
+              loading={dataSourceLoading}
+              scroll={{
+                x: false,
+                y: 600,
+              }}
+              pagination={{
+                ...paginationJObj,
+                current: table === '1' ? currentPageTable1 : currentPageTable2,
+                onChange: (page) => {
+                  if (table === '1') {
+                    setCurrentPageTable1(page);
+                  } else {
+                    setCurrentPageTable2(page);
+                  }
+                },
+              }}
               bordered
               size="middle"
             />
