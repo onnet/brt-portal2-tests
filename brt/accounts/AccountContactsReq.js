@@ -97,15 +97,8 @@ const AccountContactsReq = (props) => {
   ];
 
   return (
-      <Card hoverable className={styles.card} {...cardProps}>
-        <Card.Meta
-          key="accountcontactsreqcardmeta"
-          title={
-           formatMessage({
-                id: 'core.Contacts_requests',
-                defaultMessage: 'Contacts Requests',
-              })}
-          description={
+    <div>
+      <div class="ant-card-meta-title" style={{marginBottom: '8px', fontSize: '16px'}}>Текущие заявки</div>
               <Table
                 key="accountcontactreqstable"
                 rowKey={(record) => `contact_${record.id}`}
@@ -116,9 +109,7 @@ const AccountContactsReq = (props) => {
                 size="small"
                 scroll={{ x: true }}
               />
-          }
-        />
-      </Card>
+    </div>
   );
 };
 
