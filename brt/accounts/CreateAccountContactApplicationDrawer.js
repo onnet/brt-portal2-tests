@@ -1,7 +1,9 @@
-import { Col, Form, Input, Row, Fragment } from 'antd';
+import { Col, Form, Input, Row, Card, Checkbox, Select } from 'antd';
 import { connect, useIntl } from 'umi';
 import React, { useState } from 'react';
-import AccountContactsReq from './AccountContactApplicationsTable';
+import AccountContactApplicationsTable from './AccountContactApplicationsTable';
+import styles from './style.less';
+import { cardProps } from '@/pages/brt-portal/utils/props';
 
 const CreateAccountContactApplicationDrawer = (props) => {
   const { formRef, onFinish, user_id="" } = props;
@@ -27,13 +29,18 @@ const CreateAccountContactApplicationDrawer = (props) => {
 
   return (
     <div>
-    <AccountContactsReq key="AccountContactsReq" />
-    <Form
+    <AccountContactApplicationsTable key="AccountContactApplicationsTable" />
+    <Card hoverable className={styles.card} {...cardProps}>
+      <Form
       layout="vertical"
       hideRequiredMark
       onFinish={onFinish}
       onFinishFailed={onFinishFailed}
       ref={formRef}
+      initialValues={{
+        remember: true,
+        ["role"]: "oplk",
+      }}
     >
       <Row gutter={24}>
         <Col span={12}>
@@ -182,8 +189,46 @@ const CreateAccountContactApplicationDrawer = (props) => {
             />
           </Form.Item>
         </Col>
+
+
+        
+
+
+        <Col span={12}>
+          <Form.Item
+            name="portal"
+            valuePropName="checked"
+          >
+            <Checkbox>
+              Portal
+            </Checkbox>
+          </Form.Item>
+          <Form.Item
+            name="tos"
+            valuePropName="checked"
+          >
+            <Checkbox>
+              TOS
+            </Checkbox>
+          </Form.Item>
+        </Col>
+        <Col span={12}>
+          <Form.Item
+            name="role"
+            label="Роль"
+          >
+            <Select
+            //  defaultValue="oplk"
+              options={[{ value: 'oplk', label: <span>Оператор личного кабинета</span> }, { value: 'gendir', label: <span>Генеральный директор</span> }]} />
+          </Form.Item>
+        </Col>
+
+
+
+
       </Row>
     </Form>
+    </Card>
     </div>
   );
 };

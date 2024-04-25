@@ -4,7 +4,7 @@ import { CheckOutlined, CloseOutlined, UserAddOutlined } from '@ant-design/icons
 import { Card, Table, Tag, Button, Drawer } from 'antd';
 import { findPhoneNumbersInText } from 'libphonenumber-js';
 import { useMediaQuery } from 'react-responsive';
-import { zbrtContactApplication } from '../../services/zbrt';
+import { zbrtContactApplications } from '../../services/zbrt';
 import React, { Fragment, useEffect, useState } from 'react';
 import { connect, useIntl } from 'umi';
 import BRTChildUserDetailsDrawer from '../components/BRTChildUserDetailsDrawer';
@@ -19,7 +19,7 @@ const AccountContacts = (props) => {
   const { formatMessage } = useIntl();
   const [isCreateDrawerVisible, setIsCreateDrawerVisible] = useState(false);
 
-  const { dispatch, settings, child_account } = props;
+  const { dispatch, settings, child_account, kz_login } = props;
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
   const formRef = React.createRef();
 
@@ -156,23 +156,37 @@ const AccountContacts = (props) => {
   };
 
   const onFinish = (values) => {
+    if (typeof values.portal === 'undefined'){
+      values.portal = false;
+    }
+    if (typeof values.tos === 'undefined'){
+      values.tos = false;
+    }
     const userDataBag = {
+      data: {
       username: values.email,
       first_name: values.first_name,
       last_name: values.last_name,
       middle_name: values.middle_name,
       phone: values.phone,
       user_id: values.user_id,
-      enaled: 'true',
+      enabled: 'true',
+      portal: values.portal,
+      tos: values.tos,
+      role: values.role,
       priv_level: 'admin',
       email: values.email,
-    };
-    zbrtContactApplication({
-      method: 'PUT',
+    }};
+    zbrtContactApplications({
+      headers: {
+        'X-Auth-Token': kz_login.auth_token,
+      },
+
       account_id: child_account?.data?.id,
+      method: 'PUT',
       data: userDataBag,
     }).then((uRes) => {
-      console.log('zbrtContactApplication uRes: ', uRes);
+      console.log('zbrtContactApplications uRes: ', uRes);
       dispatch({
         type: 'child_account/refresh',
         payload: { account_id: child_account?.data?.id },
@@ -184,8 +198,7 @@ const AccountContacts = (props) => {
     });
     formRef.current.resetFields();
     setIsCreateDrawerVisible(false);
-  };
-
+  }
   const onBRTChildUserDetailsDrawerClose = () => {
     setIsBRTChildUserDetailsDrawerVisible(false);
   };
@@ -223,7 +236,7 @@ const AccountContacts = (props) => {
              <Drawer
                 title={
                   <b style={{ color: settings.primaryColor }}>
-                    {formatMessage({ id: 'core.Create_contact', defaultMessage: 'Create contact' })}
+                    {formatMessage({ id: 'core.Create_contact_application', defaultMessage: 'Create contact application' })}
                   </b>
                 }
                 width={isSmallDevice ? '100%' : '50%'}
@@ -243,7 +256,7 @@ const AccountContacts = (props) => {
                    }}
                  >
                     <Button onClick={onCloseSubmit} type="primary">
-                     {formatMessage({ id: 'core.Create_contact', defaultMessage: 'Create contact' })}
+                     {formatMessage({ id: 'core.Create_contact_application', defaultMessage: 'Create contact application' })}
                     </Button>
                  </div>
                 }
