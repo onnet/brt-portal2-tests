@@ -1,4 +1,4 @@
-import { zbrtContactApplication } from '@/pages/brt-portal/services/zbrt';
+import { zbrtContactApplications } from '@/pages/brt-portal/services/zbrt';
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import { Card, Table, Tag, Button, Drawer } from 'antd';
 import { findPhoneNumbersInText } from 'libphonenumber-js';
@@ -24,14 +24,14 @@ const AccountContactApplicationsTable = (props) => {
   }, [child_account]);
 
   function setDataSourceStateReq() {
-    zbrtContactApplication({
+    zbrtContactApplications({
       account_id: child_account?.data?.id,
       method: 'GET',
     })
       .then((resp) => {
         if (isSubscribed) {
           setDataSourceReq(resp);
-          console.log(`zbrtContactApplication child_account.data.id: ${child_account.data.id} resp: `, resp);
+          console.log(`zbrtContactApplications child_account.data.id: ${child_account.data.id} resp: `, resp);
         }
       })
       .catch(() => console.log('Oops errors!'));
