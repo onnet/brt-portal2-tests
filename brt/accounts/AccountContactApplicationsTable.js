@@ -1,74 +1,74 @@
 import { zbrtContactApplications } from '@/pages/brt-portal/services/zbrt';
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import { Card, Table, Tag, Button, Drawer } from 'antd';
+import { CheckOutlined, CloseOutlined } from '@ant-design/icons';
 import { findPhoneNumbersInText } from 'libphonenumber-js';
 import React, { useEffect, useState } from 'react';
 import { connect, useIntl } from 'umi';
 import styles from './style.less';
 
 const AccountContactApplicationsTable = (props) => {
-  const [dataSourceReq, setDataSourceReq] = useState([]);
+  const [dataSourceApp, setDataSourceApp] = useState([]);
   const { formatMessage } = useIntl();
 
-  const { settings, child_account } = props;
+  const { isCreateDrawerVisible, settings, child_account } = props;
 
   let isSubscribed = true;
+
   useEffect(() => {
     isSubscribed = true;
-    if (child_account?.data?.id) {
-      setDataSourceStateReq();
+    if (child_account?.data?.id && isCreateDrawerVisible) {
+      setDataSourceStateApp();
     }
     return () => {
       isSubscribed = false;
     };
-  }, [child_account]);
+  }, [child_account, isCreateDrawerVisible]);
 
-  function setDataSourceStateReq() {
+  function setDataSourceStateApp() {
     zbrtContactApplications({
       account_id: child_account?.data?.id,
       method: 'GET',
     })
       .then((resp) => {
         if (isSubscribed) {
-          setDataSourceReq(resp);
-          console.log(`zbrtContactApplications child_account.data.id: ${child_account.data.id} resp: `, resp);
+          setDataSourceApp(resp);
+          console.log(`zbrtContactApplication child_account.data.id: ${child_account.data.id} resp: `, resp);
         }
       })
       .catch(() => console.log('Oops errors!'));
   }
 
-  const columns_requests = [
+  const columns_applications = [
     {
       title: formatMessage({ id: 'core.Full_name', defaultMessage: 'Full name' }),
       key: 'name',
-      render: (text, record) => <span>{record.contact.name}</span>,
+      render: (text, record) => <span>{
+        record.middle_name ?
+          record.last_name + " " + record.first_name + " " + record.middle_name
+          :
+          record.last_name + " " + record.first_name
+      }</span>,
     },
     {
       title: formatMessage({ id: 'core.Position', defaultMessage: 'Position' }),
       key: 'position',
-      render: (text, record) => <span>{record.contact.position}</span>,
+      render: (text, record) => <span>{record.position}</span>,
       align: 'center',
     },
     {
       title: formatMessage({ id: 'core.Phone', defaultMessage: 'Phone' }),
-      key: 'phone',
-      render: (text, record, index) => {
-        const uniqPhones = new Set();
-        [...record.contact.phone, ...record.contact.work_phone].forEach((phone) =>
-          uniqPhones.add(phone.replace(/[^A-Za-z0-9]/g, '')),
-        );
-        return [...uniqPhones].map((phone) => {
-          const phoneNumber = findPhoneNumbersInText(phone, 'RU');
-          return phone ? (
+      key: 'work_phone',
+      render: (text, record) => {
+          return record.work_phone ? (
             <Tag
-              key={`phone${index}tagDDkey${phone.replace(/[^A-Za-z0-9]/g, '')}`}
+              key={record.work_phone}
               color1={settings.primaryColor}
               style={{ marginRight: '0.5em' }}
             >
-              {phoneNumber.length > 0 ? phoneNumber[0].number.format('NATIONAL') : phone}
+              {record.work_phone}
             </Tag>
           ) : null;
-        });
       },
       align: 'center',
     },
@@ -76,40 +76,71 @@ const AccountContactApplicationsTable = (props) => {
       title: formatMessage({ id: 'core.Email', defaultMessage: 'Email' }),
       key: 'email',
       align: 'center',
-      render: (text, record, index) =>
-        [...new Set(record.contact.email)].map((email) =>
-          email ? (
+      render: (text, record) => {
+          return email ? (
             <Tag
-              key={`email${index}tagSkey${email.replace(/[^A-Za-z0-9]/g, '')}`}
+              key={record.email}
               color1={settings.primaryColor}
               style={{ marginRight: '0.5em' }}
             >
-              <a href={`mailto:${email}`}>{email}</a>
+              <a href={`mailto:${record.email}`}>{record.email}</a>
             </Tag>
-          ) : null,
+          ) : null;
+      },
+      align: 'center',
+    },
+    {
+      title: formatMessage({ id: 'core.Portal', defaultMessage: 'Portal' }),
+      key: 'brt_www',
+      align: 'center',
+      render: (text, record) =>
+        record.brt_www ? (
+          <CheckOutlined style={{ color: settings.primaryColor }} />
+        ) : (
+          <CloseOutlined style={{ color: settings.primaryColor }} />
         ),
     },
     {
-      title: formatMessage({ id: 'core.Requests_state', defaultMessage: 'Requests State' }),
-      key: 'request_state',
-      render: (text, record) => <span>{record.contact.request_state}</span>,
+      title: formatMessage({ id: 'core.TOS', defaultMessage: 'TOS' }),
+      key: 'tos_www',
+      align: 'center',
+      render: (text, record) =>
+        record.tos_www ? (
+          <CheckOutlined style={{ color: settings.primaryColor }} />
+        ) : (
+          <CloseOutlined style={{ color: settings.primaryColor }} />
+        ),
+    },
+    {
+      title: formatMessage({ id: 'core.Application_state', defaultMessage: 'State' }),
+      key: 'application_state',
+      render: (text, record) => <span>{record.application_state}</span>,
     },
   ];
 
   return (
-    <div>
-      <div className="ant-card-meta-title" style={{marginBottom: '8px', fontSize: '16px'}}>Текущие заявки</div>
+      <Card hoverable className={styles.card} {...cardProps}>
+        <Card.Meta
+          key="accountcontactaccountscardmeta"
+          title={
+           formatMessage({
+                id: 'core.Contact_applications',
+                defaultMessage: 'Contact Applications',
+              })}
+          description={
               <Table
-                key="accountcontactreqstable"
+                key="accountcontactapplicationstable"
                 rowKey={(record) => `contact_${record.id}`}
-                dataSource={dataSourceReq.data}
-                columns={columns_requests}
+                dataSource={dataSourceApp.data}
+                columns={columns_applications}
                 pagination={false}
                 showHeader
                 size="small"
                 scroll={{ x: true }}
               />
-    </div>
+          }
+        />
+      </Card>
   );
 };
 

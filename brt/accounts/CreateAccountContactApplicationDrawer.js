@@ -1,15 +1,72 @@
-import { Col, Form, Input, Row, Fragment } from 'antd';
+import { Col, Form, Input, Row, Card, Checkbox, Select, Drawer, Button } from 'antd';
 import { connect, useIntl } from 'umi';
 import React, { useState } from 'react';
-import AccountContactsReq from './AccountContactApplicationsTable';
+import AccountContactApplicationsTable from './AccountContactApplicationsTable';
+import styles from './style.less';
+import { cardProps } from '@/pages/brt-portal/utils/props';
+import { useMediaQuery } from 'react-responsive';
+import { zbrtContactApplications } from '../../services/zbrt';
 
 const CreateAccountContactApplicationDrawer = (props) => {
-  const { formRef, onFinish, user_id="" } = props;
+  console.log(props);
+  const { dispatch, isCreateDrawerVisible, setIsCreateDrawerVisible, settings, child_account } = props;
   const { formatMessage } = useIntl();
+  const isSmallDevice = useMediaQuery({ maxWidth: 991 });
+  const formRef = React.createRef();
 
   const onFinishFailed = (errorInfo) => {
     console.log('Failed:', errorInfo);
   };
+
+  const onCloseCancel = () => {
+    formRef.current.resetFields();
+    setIsCreateDrawerVisible(false);
+  };
+
+  const onCloseSubmit = () => {
+    formRef.current.submit();
+  };
+
+  const onFinish = (values) => {
+    if (typeof values.brt_www === 'undefined') {
+      values.brt_www = false;
+    }
+    if (typeof values.tos_www === 'undefined') {
+      values.tos_www = false;
+    }
+    const userDataBag = {
+      data: {
+      username: values.email,
+      first_name: values.first_name,
+      last_name: values.last_name,
+      middle_name: values.middle_name,
+      work_phone: values.phone,
+      user_id: values.user_id,
+      enabled: 'true',
+      brt_www: values.brt_www,
+      tos_www: values.tos_www,
+      role: values.role,
+      priv_level: 'admin',
+      email: values.email,
+    }};
+    zbrtContactApplications({
+      account_id: child_account?.data?.id,
+      method: 'PUT',
+      data: userDataBag,
+    }).then((uRes) => {
+      console.log('zbrtContactApplications uRes: ', uRes);
+      dispatch({
+        type: 'child_account/refresh',
+        payload: { account_id: child_account?.data?.id },
+      });
+      dispatch({
+        type: 'kz_children/refresh',
+        payload: { account_id: child_account?.data?.id, owner_id: uRes?.data?.id },
+      });
+    });
+    formRef.current.resetFields();
+    setIsCreateDrawerVisible(false);
+  }
 
   const inputStyle = { maxWidth: '100%' };
   const [phoneValue, setValue] = useState('456');
@@ -26,166 +83,231 @@ const CreateAccountContactApplicationDrawer = (props) => {
   };
 
   return (
-    <div>
-    <AccountContactsReq key="AccountContactsReq" />
-    <Form
-      layout="vertical"
-      hideRequiredMark
-      onFinish={onFinish}
-      onFinishFailed={onFinishFailed}
-      ref={formRef}
+    <Drawer
+      title={
+        <b style={{ color: settings.primaryColor }}>
+          {formatMessage({ id: 'core.Create_contact_application', defaultMessage: 'Create contact application' })}
+        </b>
+      }
+      width={isSmallDevice ? '100%' : '50%'}
+      placement="right"
+      onClose={onCloseCancel}
+      open={isCreateDrawerVisible}
+      //     bodyStyle={{ paddingBottom: 80 }}
+      styles={{
+        body: {
+          paddingBottom: 80,
+        },
+      }}
+      footer={
+        <div
+          style={{
+            textAlign: 'right',
+          }}
+        >
+          <Button onClick={onCloseSubmit} type="primary">
+            {formatMessage({ id: 'core.Create_contact_application', defaultMessage: 'Create contact application' })}
+          </Button>
+        </div>
+      }
     >
-      <Row gutter={24}>
-        <Col span={12}>
-          <Form.Item
-            name="first_name"
-            label={formatMessage({ id: 'core.First_name', defaultMessage: 'First name' })}
-            rules={[
-              {
-                required: true,
-                message: 'Please input your Name!',
-              },
-            ]}
-            hasFeedback
-          >
-            <Input
-              style={inputStyle}
-              placeholder={formatMessage({ id: 'Name', defaultMessage: 'Name' })}
-            />
-          </Form.Item>
-        </Col>
-        <Col span={12}>
-          <Form.Item
-            name="middle_name"
-            label={formatMessage({ id: 'core.Middle_name', defaultMessage: 'Middle name' })}
-            rules={[
-              {
-                required: false,
-                message: 'Please input your Middle name!',
-              },
-            ]}
-            hasFeedback
-          >
-            <Input
-              style={inputStyle}
-              placeholder={formatMessage({ id: 'core.Middle_name', defaultMessage: 'Middle name' })}
-            />
-          </Form.Item>
-        </Col>
-        <Col span={12}>
-          <Form.Item
-            name="last_name"
-            label={formatMessage({ id: 'core.Last_name', defaultMessage: 'Last name' })}
-            rules={[
-              {
-                required: true,
-                message: 'Please input your Surname!',
-              },
-            ]}
-            hasFeedback
-          >
-            <Input
-              style={inputStyle}
-              placeholder={formatMessage({ id: 'Surname', defaultMessage: 'Surname' })}
-            />
-          </Form.Item>
-        </Col>
-        <Col span={12}>
-          <Form.Item
-            name="phone"
-            label={formatMessage({ id: 'core.Phone', defaultMessage: 'Phone' })}
-            rules={[
-              {
-                required: true,
-                message: 'Please input your phone number!',
-              },
-              {
-                len: 11,
-                message: "11 Digits only!",
-              },
-              {
-                pattern: /\d{0,11}$/,
-                message: "Digits only!",
-              },
-            ]}
-            hasFeedback
-          >
-            <Input
-              style={inputStyle}
-              prefix="+"
-              value={phoneValue}
-              placeholder={"79012345678"}
-              onChange={(e) => phoneCheck(e.target.value)}
-            />
-          </Form.Item>
-        </Col>
-        <Col span={12}>
-          <Form.Item
-            name="email"
-            label={formatMessage({ id: 'core.Email', defaultMessage: 'Email' })}
-            rules={[
-              {
-                type: 'email',
-                message: 'The input is not valid E-mail!',
-              },
-              {
-                required: true,
-                message: 'Please input your email!',
-              },
-            ]}
-            hasFeedback
-          >
-            <Input
-              style={inputStyle}
-              placeholder={formatMessage({
-                id: 'core.email_address',
-                defaultMessage: 'Email address',
-              })}
-            />
-          </Form.Item>
-        </Col>
-        <Col span={12}>
-          <Form.Item
-            name="confirm_email"
-            label={formatMessage({
-              id: 'core.confirm_email_address',
-              defaultMessage: 'Confirm email',
-            })}
-            dependencies={['email']}
-            hasFeedback
-            rules={[
-              {
-                type: 'email',
-                message: 'The input is not valid E-mail!',
-              },
-              {
-                required: true,
-                message: 'Please confirm your E-mail!',
-              },
-              ({ getFieldValue }) => ({
-                validator(rule, value) {
-                  if (!value || getFieldValue('email') === value) {
-                    return Promise.resolve();
-                  }
+      <AccountContactApplicationsTable key="AccountContactApplicationsTable" isCreateDrawerVisible={isCreateDrawerVisible}/>
+      <Card hoverable className={styles.card} {...cardProps}>
+        <Form
+          layout="vertical"
+          requiredMark="false"
+          onFinish={onFinish}
+          onFinishFailed={onFinishFailed}
+          ref={formRef}
+          initialValues={{
+            remember: true,
+            ["role"]: "oplk",
+          }}
+        >
+          <Row gutter={24}>
+            <Col span={12}>
+              <Form.Item
+                name="first_name"
+                label={formatMessage({ id: 'core.First_name', defaultMessage: 'First name' })}
+                rules={[
+                  {
+                    required: true,
+                    message: 'Please input your Name!',
+                  },
+                ]}
+                hasFeedback
+              >
+                <Input
+                  style={inputStyle}
+                  placeholder={formatMessage({ id: 'Name', defaultMessage: 'Name' })}
+                />
+              </Form.Item>
+            </Col>
+            <Col span={12}>
+              <Form.Item
+                name="middle_name"
+                label={formatMessage({ id: 'core.Middle_name', defaultMessage: 'Middle name' })}
+                rules={[
+                  {
+                    required: false,
+                    message: 'Please input your Middle name!',
+                  },
+                ]}
+                hasFeedback
+              >
+                <Input
+                  style={inputStyle}
+                  placeholder={formatMessage({ id: 'core.Middle_name', defaultMessage: 'Middle name' })}
+                />
+              </Form.Item>
+            </Col>
+            <Col span={12}>
+              <Form.Item
+                name="last_name"
+                label={formatMessage({ id: 'core.Last_name', defaultMessage: 'Last name' })}
+                rules={[
+                  {
+                    required: true,
+                    message: 'Please input your Surname!',
+                  },
+                ]}
+                hasFeedback
+              >
+                <Input
+                  style={inputStyle}
+                  placeholder={formatMessage({ id: 'Surname', defaultMessage: 'Surname' })}
+                />
+              </Form.Item>
+            </Col>
+            <Col span={12}>
+              <Form.Item
+                name="work_phone"
+                label={formatMessage({ id: 'core.Phone', defaultMessage: 'Phone' })}
+                rules={[
+                  {
+                    required: true,
+                    message: 'Please input your phone number!',
+                  },
+                  {
+                    len: 11,
+                    message: "11 Digits only!",
+                  },
+                  {
+                    pattern: /\d{0,11}$/,
+                    message: "Digits only!",
+                  },
+                ]}
+                hasFeedback
+              >
+                <Input
+                  style={inputStyle}
+                  prefix="+"
+                  value={phoneValue}
+                  placeholder={"79012345678"}
+                  onChange={(e) => phoneCheck(e.target.value)}
+                />
+              </Form.Item>
+            </Col>
+            <Col span={12}>
+              <Form.Item
+                name="email"
+                label={formatMessage({ id: 'core.Email', defaultMessage: 'Email' })}
+                rules={[
+                  {
+                    type: 'email',
+                    message: 'The input is not valid E-mail!',
+                  },
+                  {
+                    required: true,
+                    message: 'Please input your email!',
+                  },
+                ]}
+                hasFeedback
+              >
+                <Input
+                  style={inputStyle}
+                  placeholder={formatMessage({
+                    id: 'core.email_address',
+                    defaultMessage: 'Email address',
+                  })}
+                />
+              </Form.Item>
+            </Col>
+            <Col span={12}>
+              <Form.Item
+                name="confirm_email"
+                label={formatMessage({
+                  id: 'core.confirm_email_address',
+                  defaultMessage: 'Confirm email',
+                })}
+                dependencies={['email']}
+                hasFeedback
+                rules={[
+                  {
+                    type: 'email',
+                    message: 'The input is not valid E-mail!',
+                  },
+                  {
+                    required: true,
+                    message: 'Please confirm your E-mail!',
+                  },
+                  ({ getFieldValue }) => ({
+                    validator(rule, value) {
+                      if (!value || getFieldValue('email') === value) {
+                            return Promise.resolve();
+                      }
 
-                  return Promise.reject(new Error('No match!'));
-                },
-              }),
-            ]}
-          >
-            <Input
-              style={inputStyle}
-              placeholder={formatMessage({
-                id: 'core.confirm_email_address',
-                defaultMessage: 'Confirm email',
-              })}
-            />
+                      return Promise.reject(new Error('No match!'));
+                    },
+                  }),
+                ]}
+              >
+                <Input
+                  style={inputStyle}
+                  placeholder={formatMessage({
+                    id: 'core.confirm_email_address',
+                    defaultMessage: 'Confirm email',
+                  })}
+                />
+              </Form.Item>
+            </Col>
+            <Col span={12}>
+              <Form.Item
+                name="brt_www"
+                valuePropName="checked"
+              >
+                <Checkbox>
+                  Portal
+                </Checkbox>
+              </Form.Item>
+              <Form.Item
+                name="tos_www"
+                valuePropName="checked"
+              >
+                <Checkbox>
+                  TOS
+                </Checkbox>
+              </Form.Item>
+            </Col>
+            <Col span={12}>
+              <Form.Item
+                name="role"
+                label="Роль"
+              >
+                <Select
+                //  defaultValue="oplk"
+                  options={[{ value: 'oplk', label: <span>Оператор личного кабинета</span> }, { value: 'gendir', label: <span>Генеральный директор</span> }]}
+                />
           </Form.Item>
         </Col>
       </Row>
     </Form>
-    </div>
+    </Card>
+    </Drawer>
   );
 };
 
-export default CreateAccountContactApplicationDrawer;
+export default connect(({ settings, child_account }) => ({
+  settings,
+  child_account,
+}))(CreateAccountContactApplicationDrawer);

@@ -1,10 +1,8 @@
 import { zbrtContacts } from '@/pages/brt-portal/services/zbrt';
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import { CheckOutlined, CloseOutlined, UserAddOutlined } from '@ant-design/icons';
-import { Card, Table, Tag, Button, Drawer } from 'antd';
+import { Card, Table, Tag } from 'antd';
 import { findPhoneNumbersInText } from 'libphonenumber-js';
-import { useMediaQuery } from 'react-responsive';
-import { zbrtContactApplications } from '../../services/zbrt';
 import React, { Fragment, useEffect, useState } from 'react';
 import { connect, useIntl } from 'umi';
 import BRTChildUserDetailsDrawer from '../components/BRTChildUserDetailsDrawer';
@@ -19,9 +17,7 @@ const AccountContacts = (props) => {
   const { formatMessage } = useIntl();
   const [isCreateDrawerVisible, setIsCreateDrawerVisible] = useState(false);
 
-  const { dispatch, settings, child_account } = props;
-  const isSmallDevice = useMediaQuery({ maxWidth: 991 });
-  const formRef = React.createRef();
+  const { settings, child_account, kz_login } = props;
 
   let isSubscribed = true;
   useEffect(() => {
@@ -142,50 +138,6 @@ const AccountContacts = (props) => {
     },
   ];
 
-  const onDrawerClose = () => {
-    setSelectedUser(false);
-  };
-
-  const onCloseCancel = () => {
-    formRef.current.resetFields();
-    setIsCreateDrawerVisible(false);
-  };
-
-  const onCloseSubmit = () => {
-    formRef.current.submit();
-  };
-
-  const onFinish = (values) => {
-    const userDataBag = {
-      username: values.email,
-      first_name: values.first_name,
-      last_name: values.last_name,
-      middle_name: values.middle_name,
-      phone: values.phone,
-      user_id: values.user_id,
-      enaled: 'true',
-      priv_level: 'admin',
-      email: values.email,
-    };
-    zbrtContactApplications({
-      method: 'PUT',
-      account_id: child_account?.data?.id,
-      data: userDataBag,
-    }).then((uRes) => {
-      console.log('zbrtContactApplications uRes: ', uRes);
-      dispatch({
-        type: 'child_account/refresh',
-        payload: { account_id: child_account?.data?.id },
-      });
-      dispatch({
-        type: 'kz_children/refresh',
-        payload: { account_id: child_account?.data?.id, owner_id: uRes?.data?.id },
-      });
-    });
-    formRef.current.resetFields();
-    setIsCreateDrawerVisible(false);
-  };
-
   const onBRTChildUserDetailsDrawerClose = () => {
     setIsBRTChildUserDetailsDrawerVisible(false);
   };
@@ -220,36 +172,7 @@ const AccountContacts = (props) => {
                 size="small"
                 scroll={{ x: true }}
               />
-             <Drawer
-                title={
-                  <b style={{ color: settings.primaryColor }}>
-                    {formatMessage({ id: 'core.Create_contact', defaultMessage: 'Create contact' })}
-                  </b>
-                }
-                width={isSmallDevice ? '100%' : '50%'}
-                placement="right"
-                onClose={onCloseCancel}
-                open={isCreateDrawerVisible}
-                  //     bodyStyle={{ paddingBottom: 80 }}
-                styles={{
-                  body: {
-                   paddingBottom: 80,
-                 },
-                }}
-                footer={
-                 <div
-                   style={{
-                     textAlign: 'right',
-                   }}
-                 >
-                    <Button onClick={onCloseSubmit} type="primary">
-                     {formatMessage({ id: 'core.Create_contact', defaultMessage: 'Create contact' })}
-                    </Button>
-                 </div>
-                }
-              >
-               <CreateUserDrawer formRef={formRef} onFinish={onFinish}/>
-              </Drawer>
+              <CreateUserDrawer isCreateDrawerVisible={isCreateDrawerVisible} setIsCreateDrawerVisible={setIsCreateDrawerVisible}/>
             </Fragment>
           }
         />
