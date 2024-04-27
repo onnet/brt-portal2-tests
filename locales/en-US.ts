@@ -34,6 +34,7 @@ export default {
   'core.Application_state': 'State',
   'core.Contact_applications': 'Contact applications',
   'core.Create_contact_application': 'Create application',
+  'core.ContactExists': 'Contact Application Exists',
   'core.Middle_name': 'Middle name',
   'core.Surname': 'Surname',
   'brt.Full_name': 'Full company name',

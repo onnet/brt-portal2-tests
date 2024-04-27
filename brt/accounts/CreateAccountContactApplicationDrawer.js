@@ -1,4 +1,4 @@
-import { Col, Form, Input, Row, Card, Checkbox, Select, Drawer, Button } from 'antd';
+import { Col, Form, Input, Row, Card, Checkbox, Select, Drawer, Button, message } from 'antd';
 import { connect, useIntl } from 'umi';
 import React, { useState } from 'react';
 import AccountContactApplicationsTable from './AccountContactApplicationsTable';
@@ -55,17 +55,27 @@ const CreateAccountContactApplicationDrawer = (props) => {
       data: userDataBag,
     }).then((uRes) => {
       console.log('zbrtContactApplications uRes: ', uRes);
-      dispatch({
-        type: 'child_account/refresh',
-        payload: { account_id: child_account?.data?.id },
-      });
-      dispatch({
-        type: 'kz_children/refresh',
-        payload: { account_id: child_account?.data?.id, owner_id: uRes?.data?.id },
-      });
+      if (uRes.data?.response === "resource_exists") {
+        console.log('zbrtContactApplications uRes: ', uRes.data?.response);
+        message.warning(
+            formatMessage({
+              id: 'core.ContactExists',
+              defaultMessage: 'This contact exists',
+            }) + '!!!'
+        )
+      } else {
+        dispatch({
+          type: 'child_account/refresh',
+          payload: { account_id: child_account?.data?.id },
+        });
+        dispatch({
+          type: 'kz_children/refresh',
+          payload: { account_id: child_account?.data?.id, owner_id: uRes?.data?.id },
+        });
+        setIsCreateDrawerVisible(false);
+    }
     });
     formRef.current.resetFields();
-    setIsCreateDrawerVisible(false);
   }
 
   const inputStyle = { maxWidth: '100%' };
