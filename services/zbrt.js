@@ -148,7 +148,7 @@ export function zbrtContactApplications(params) {
     });
   } else {
     return kzRequest(
-      `${accountsUrl(params)}/zbrt_contacts_applications`,
+      `${accountsUrl(params)}/zbrt_contact_applications`,
       params,
     );
   }
