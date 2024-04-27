@@ -17,7 +17,7 @@ const AccountContacts = (props) => {
   const { formatMessage } = useIntl();
   const [isCreateDrawerVisible, setIsCreateDrawerVisible] = useState(false);
 
-  const { settings, child_account } = props;
+  const { settings, child_account, kz_login } = props;
 
   let isSubscribed = true;
   useEffect(() => {
@@ -187,8 +187,9 @@ const AccountContacts = (props) => {
   );
 };
 
-export default connect(({ settings, kz_children, child_account }) => ({
+export default connect(({ settings, kz_login, kz_children, child_account }) => ({
   settings,
+  kz_login,
   kz_children,
   child_account,
 }))(AccountContacts);
