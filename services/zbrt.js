@@ -143,7 +143,7 @@ export function zbrtContactApplications(params) {
     const url = `${accountsUrl(params)}/zbrt_contact_applications`;
     return request(url, {
       method: params.method,
-      headers: params.headers,
+      headers: JSON_HEADERS(),
       data: params.data,
     });
   } else {

@@ -11,18 +11,19 @@ const AccountContactApplicationsTable = (props) => {
   const [dataSourceApp, setDataSourceApp] = useState([]);
   const { formatMessage } = useIntl();
 
-  const { settings, child_account } = props;
+  const { isCreateDrawerVisible, settings, child_account } = props;
 
   let isSubscribed = true;
+
   useEffect(() => {
     isSubscribed = true;
-    if (child_account?.data?.id) {
+    if (child_account?.data?.id && isCreateDrawerVisible) {
       setDataSourceStateApp();
     }
     return () => {
       isSubscribed = false;
     };
-  }, [child_account]);
+  }, [child_account, isCreateDrawerVisible]);
 
   function setDataSourceStateApp() {
     zbrtContactApplications({
