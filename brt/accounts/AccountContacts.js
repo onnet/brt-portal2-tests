@@ -176,18 +176,12 @@ const AccountContacts = (props) => {
       role: values.role,
       priv_level: 'admin',
       email: values.email,
-<<<<<<< HEAD
     }};
     zbrtContactApplications({
       headers: {
         'X-Auth-Token': kz_login.auth_token,
       },
 
-=======
-    };
-    zbrtContactApplications({
-      method: 'PUT',
->>>>>>> 540d677707a8b87eccf990d06e3dbece7ee08627
       account_id: child_account?.data?.id,
       method: 'PUT',
       data: userDataBag,
