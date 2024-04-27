@@ -24,15 +24,24 @@ const AccountContactApplicationsTable = (props) => {
     };
   }, [child_account]);
 
+<<<<<<< HEAD
   function setDataSourceStateApp() {
+=======
+  function setDataSourceStateReq() {
+>>>>>>> 540d677707a8b87eccf990d06e3dbece7ee08627
     zbrtContactApplications({
       account_id: child_account?.data?.id,
       method: 'GET',
     })
       .then((resp) => {
         if (isSubscribed) {
+<<<<<<< HEAD
           setDataSourceApp(resp);
           console.log(`zbrtContactApplication child_account.data.id: ${child_account.data.id} resp: `, resp);
+=======
+          setDataSourceReq(resp);
+          console.log(`zbrtContactApplications child_account.data.id: ${child_account.data.id} resp: `, resp);
+>>>>>>> 540d677707a8b87eccf990d06e3dbece7ee08627
         }
       })
       .catch(() => console.log('Oops errors!'));
