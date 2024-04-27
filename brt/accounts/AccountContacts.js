@@ -3,7 +3,7 @@ import { cardProps } from '@/pages/brt-portal/utils/props';
 import { CheckOutlined, CloseOutlined, UserAddOutlined } from '@ant-design/icons';
 import { Card, Table, Tag } from 'antd';
 import { findPhoneNumbersInText } from 'libphonenumber-js';
-import React, { Fragment, useEffect, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { connect, useIntl } from 'umi';
 import BRTChildUserDetailsDrawer from '../components/BRTChildUserDetailsDrawer';
 import CreateUserDrawer from './CreateAccountContactApplicationDrawer';
@@ -17,7 +17,7 @@ const AccountContacts = (props) => {
   const { formatMessage } = useIntl();
   const [isCreateDrawerVisible, setIsCreateDrawerVisible] = useState(false);
 
-  const { settings, child_account, kz_login } = props;
+  const { settings, child_account } = props;
 
   let isSubscribed = true;
   useEffect(() => {
@@ -159,7 +159,8 @@ const AccountContacts = (props) => {
                   setIsCreateDrawerVisible(true);
                 }}
               />
-            </Fragment>}
+            </Fragment>
+          }
           description={
             <Fragment>
               <Table
@@ -172,7 +173,10 @@ const AccountContacts = (props) => {
                 size="small"
                 scroll={{ x: true }}
               />
-              <CreateUserDrawer isCreateDrawerVisible={isCreateDrawerVisible} setIsCreateDrawerVisible={setIsCreateDrawerVisible}/>
+              <CreateUserDrawer
+                isCreateDrawerVisible={isCreateDrawerVisible}
+                setIsCreateDrawerVisible={setIsCreateDrawerVisible}
+              />
             </Fragment>
           }
         />
@@ -187,9 +191,8 @@ const AccountContacts = (props) => {
   );
 };
 
-export default connect(({ settings, kz_login, kz_children, child_account }) => ({
+export default connect(({ settings, kz_children, child_account }) => ({
   settings,
-  kz_login,
   kz_children,
   child_account,
 }))(AccountContacts);

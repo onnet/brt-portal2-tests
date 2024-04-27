@@ -1,15 +1,16 @@
-import { Col, Form, Input, Row, Card, Checkbox, Select, Drawer, Button } from 'antd';
-import { connect, useIntl } from 'umi';
+import { cardProps } from '@/pages/brt-portal/utils/props';
+import { Button, Card, Checkbox, Col, Drawer, Form, Input, Row, Select } from 'antd';
 import React, { useState } from 'react';
+import { useMediaQuery } from 'react-responsive';
+import { connect, useIntl } from 'umi';
+import { zbrtContactApplications } from '../../services/zbrt';
 import AccountContactApplicationsTable from './AccountContactApplicationsTable';
 import styles from './style.less';
-import { cardProps } from '@/pages/brt-portal/utils/props';
-import { useMediaQuery } from 'react-responsive';
-import { zbrtContactApplications } from '../../services/zbrt';
 
 const CreateAccountContactApplicationDrawer = (props) => {
   console.log(props);
-  const { dispatch, isCreateDrawerVisible, setIsCreateDrawerVisible, settings, child_account } = props;
+  const { dispatch, isCreateDrawerVisible, setIsCreateDrawerVisible, settings, child_account } =
+    props;
   const { formatMessage } = useIntl();
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
   const formRef = React.createRef();
@@ -36,19 +37,20 @@ const CreateAccountContactApplicationDrawer = (props) => {
     }
     const userDataBag = {
       data: {
-      username: values.email,
-      first_name: values.first_name,
-      last_name: values.last_name,
-      middle_name: values.middle_name,
-      work_phone: values.phone,
-      user_id: values.user_id,
-      enabled: 'true',
-      brt_www: values.brt_www,
-      tos_www: values.tos_www,
-      role: values.role,
-      priv_level: 'admin',
-      email: values.email,
-    }};
+        username: values.email,
+        first_name: values.first_name,
+        last_name: values.last_name,
+        middle_name: values.middle_name,
+        work_phone: values.phone,
+        user_id: values.user_id,
+        enabled: 'true',
+        brt_www: values.brt_www,
+        tos_www: values.tos_www,
+        role: values.role,
+        priv_level: 'admin',
+        email: values.email,
+      },
+    };
     zbrtContactApplications({
       account_id: child_account?.data?.id,
       method: 'PUT',
@@ -66,19 +68,21 @@ const CreateAccountContactApplicationDrawer = (props) => {
     });
     formRef.current.resetFields();
     setIsCreateDrawerVisible(false);
-  }
+  };
 
   const inputStyle = { maxWidth: '100%' };
   const [phoneValue, setValue] = useState('456');
-  
+
   const phoneCheck = (val) => {
     console.log(val);
-   
+
     if (val.match(/^\d{0,11}$/)) {
       setValue(val);
     } else {
-      setValue(val.substring(0, val.length -1));
-      console.log('Digits only, no more 11 digits' + val.substring(0, val.length -1) + " " + phoneValue);
+      setValue(val.substring(0, val.length - 1));
+      console.log(
+        'Digits only, no more 11 digits' + val.substring(0, val.length - 1) + ' ' + phoneValue,
+      );
     }
   };
 
@@ -86,7 +90,10 @@ const CreateAccountContactApplicationDrawer = (props) => {
     <Drawer
       title={
         <b style={{ color: settings.primaryColor }}>
-          {formatMessage({ id: 'core.Create_contact_application', defaultMessage: 'Create contact application' })}
+          {formatMessage({
+            id: 'core.Create_contact_application',
+            defaultMessage: 'Create contact application',
+          })}
         </b>
       }
       width={isSmallDevice ? '100%' : '50%'}
@@ -106,12 +113,18 @@ const CreateAccountContactApplicationDrawer = (props) => {
           }}
         >
           <Button onClick={onCloseSubmit} type="primary">
-            {formatMessage({ id: 'core.Create_contact_application', defaultMessage: 'Create contact application' })}
+            {formatMessage({
+              id: 'core.Create_contact_application',
+              defaultMessage: 'Create contact application',
+            })}
           </Button>
         </div>
       }
     >
-      <AccountContactApplicationsTable key="AccountContactApplicationsTable" isCreateDrawerVisible={isCreateDrawerVisible}/>
+      <AccountContactApplicationsTable
+        key="AccountContactApplicationsTable"
+        isCreateDrawerVisible={isCreateDrawerVisible}
+      />
       <Card hoverable className={styles.card} {...cardProps}>
         <Form
           layout="vertical"
@@ -121,7 +134,7 @@ const CreateAccountContactApplicationDrawer = (props) => {
           ref={formRef}
           initialValues={{
             remember: true,
-            ["role"]: "oplk",
+            ['role']: 'oplk',
           }}
         >
           <Row gutter={24}>
@@ -157,7 +170,10 @@ const CreateAccountContactApplicationDrawer = (props) => {
               >
                 <Input
                   style={inputStyle}
-                  placeholder={formatMessage({ id: 'core.Middle_name', defaultMessage: 'Middle name' })}
+                  placeholder={formatMessage({
+                    id: 'core.Middle_name',
+                    defaultMessage: 'Middle name',
+                  })}
                 />
               </Form.Item>
             </Col>
@@ -190,11 +206,11 @@ const CreateAccountContactApplicationDrawer = (props) => {
                   },
                   {
                     len: 11,
-                    message: "11 Digits only!",
+                    message: '11 Digits only!',
                   },
                   {
                     pattern: /\d{0,11}$/,
-                    message: "Digits only!",
+                    message: 'Digits only!',
                   },
                 ]}
                 hasFeedback
@@ -203,7 +219,7 @@ const CreateAccountContactApplicationDrawer = (props) => {
                   style={inputStyle}
                   prefix="+"
                   value={phoneValue}
-                  placeholder={"79012345678"}
+                  placeholder={'79012345678'}
                   onChange={(e) => phoneCheck(e.target.value)}
                 />
               </Form.Item>
@@ -254,7 +270,7 @@ const CreateAccountContactApplicationDrawer = (props) => {
                   ({ getFieldValue }) => ({
                     validator(rule, value) {
                       if (!value || getFieldValue('email') === value) {
-                            return Promise.resolve();
+                        return Promise.resolve();
                       }
 
                       return Promise.reject(new Error('No match!'));
@@ -272,37 +288,27 @@ const CreateAccountContactApplicationDrawer = (props) => {
               </Form.Item>
             </Col>
             <Col span={12}>
-              <Form.Item
-                name="brt_www"
-                valuePropName="checked"
-              >
-                <Checkbox>
-                  Portal
-                </Checkbox>
+              <Form.Item name="brt_www" valuePropName="checked">
+                <Checkbox>Portal</Checkbox>
               </Form.Item>
-              <Form.Item
-                name="tos_www"
-                valuePropName="checked"
-              >
-                <Checkbox>
-                  TOS
-                </Checkbox>
+              <Form.Item name="tos_www" valuePropName="checked">
+                <Checkbox>TOS</Checkbox>
               </Form.Item>
             </Col>
             <Col span={12}>
-              <Form.Item
-                name="role"
-                label="Роль"
-              >
+              <Form.Item name="role" label="Роль">
                 <Select
-                //  defaultValue="oplk"
-                  options={[{ value: 'oplk', label: <span>Оператор личного кабинета</span> }, { value: 'gendir', label: <span>Генеральный директор</span> }]}
+                  //  defaultValue="oplk"
+                  options={[
+                    { value: 'oplk', label: <span>Оператор личного кабинета</span> },
+                    { value: 'gendir', label: <span>Генеральный директор</span> },
+                  ]}
                 />
-          </Form.Item>
-        </Col>
-      </Row>
-    </Form>
-    </Card>
+              </Form.Item>
+            </Col>
+          </Row>
+        </Form>
+      </Card>
     </Drawer>
   );
 };

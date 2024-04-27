@@ -147,13 +147,9 @@ export function zbrtContactApplications(params) {
       data: params.data,
     });
   } else {
-    return kzRequest(
-      `${accountsUrl(params)}/zbrt_contact_applications`,
-      params,
-    );
+    return kzRequest(`${accountsUrl(params)}/zbrt_contact_applications`, params);
   }
 }
-
 
 export function zbrtMessages(params) {
   console.log('zbrtMessages params: ', params);

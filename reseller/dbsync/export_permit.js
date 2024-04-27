@@ -1,16 +1,16 @@
 import HeaderSearch from '@/pages/brt-portal/components/HeaderSearch';
 import { zbrtCustomsDeparturePlan } from '@/pages/brt-portal/services/zbrt';
+import { gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import { CheckCircleTwoTone, MinusCircleTwoTone, PlusCircleTwoTone } from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
 import { Button, Card, Checkbox, Col, Space, Table } from 'antd';
 import * as _ from 'lodash';
+import moment from 'moment/moment';
 import { Fragment, useEffect, useState } from 'react';
+import Moment from 'react-moment';
 import { connect, getDvaApp, useIntl } from 'umi';
 import PageContainerExtra from '../../brt/components/PageContainerExtra';
 import s from '../module_styles/export_permit.modules.css';
-import { gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
-import moment from 'moment/moment';
-import Moment from 'react-moment';
 
 const ExportPermit = (props) => {
   const { kz_account, authority } = props;
@@ -108,7 +108,10 @@ const ExportPermit = (props) => {
       width: 120,
     },
     {
-      title: formatMessage({ id: 'export_permit.is_hold_flag', defaultMessage: 'Blocked by customs' }),
+      title: formatMessage({
+        id: 'export_permit.is_hold_flag',
+        defaultMessage: 'Blocked by customs',
+      }),
       dataIndex: 'is_hold_flag', // Вывоз разрешен
       key: 'is_hold_flag',
       align: 'center',
@@ -186,7 +189,7 @@ const ExportPermit = (props) => {
       align: 'center',
       width: 100,
       render: (value) =>
-        value === 'f' ? <Checkbox checked={false}/> : <Checkbox checked={true}/>,
+        value === 'f' ? <Checkbox checked={false} /> : <Checkbox checked={true} />,
       sorter: (a, b) => {
         if (a.is_empty && b.is_empty) {
           return a.is_empty.localeCompare(b.is_empty);
@@ -199,14 +202,20 @@ const ExportPermit = (props) => {
       },
     },
     {
-      title: formatMessage({ id: 'export_permit.order_doc_num', defaultMessage: 'Order doc number' }),
+      title: formatMessage({
+        id: 'export_permit.order_doc_num',
+        defaultMessage: 'Order doc number',
+      }),
       dataIndex: 'order_doc_num', // Номер разнарядки
       key: 'order_doc_num',
       align: 'center',
       width: 120,
     },
     {
-      title: formatMessage({ id: 'export_permit.order_doc_date', defaultMessage: 'Order doc date' }),
+      title: formatMessage({
+        id: 'export_permit.order_doc_date',
+        defaultMessage: 'Order doc date',
+      }),
       dataIndex: 'order_doc_date', // Дата разнарядки
       key: 'order_doc_date',
       align: 'center',
@@ -238,11 +247,13 @@ const ExportPermit = (props) => {
       key: 'order_status',
       align: 'center',
       width: 120,
-      render: (value) =>
-        value === 'R' ? "Готова" : "Начальный",
+      render: (value) => (value === 'R' ? 'Готова' : 'Начальный'),
     },
     {
-      title: formatMessage({ id: 'export_permit.registry_number', defaultMessage: 'Registry date' }),
+      title: formatMessage({
+        id: 'export_permit.registry_number',
+        defaultMessage: 'Registry date',
+      }),
       dataIndex: 'registry_number', // Номер реестра
       key: 'registry_number',
       align: 'center',
@@ -288,7 +299,10 @@ const ExportPermit = (props) => {
       },
     },
     {
-      title: formatMessage({ id: 'export_permit.order_station_name', defaultMessage: 'Destination station' }),
+      title: formatMessage({
+        id: 'export_permit.order_station_name',
+        defaultMessage: 'Destination station',
+      }),
       dataIndex: 'order_station_name', // Станция назначения
       key: 'order_station_name',
       align: 'center',
@@ -302,7 +316,10 @@ const ExportPermit = (props) => {
       width: 80,
     },
     {
-      title: formatMessage({ id: 'export_permit.rw_transfer_req_end_date', defaultMessage: 'Departure plan' }),
+      title: formatMessage({
+        id: 'export_permit.rw_transfer_req_end_date',
+        defaultMessage: 'Departure plan',
+      }),
       dataIndex: 'rw_transfer_req_end_date', // Плановое отправление
       key: 'rw_transfer_req_end_date',
       align: 'center',
@@ -329,7 +346,10 @@ const ExportPermit = (props) => {
       },
     },
     {
-      title: formatMessage({ id: 'export_permit.train_close_date', defaultMessage: 'Actual departure' }),
+      title: formatMessage({
+        id: 'export_permit.train_close_date',
+        defaultMessage: 'Actual departure',
+      }),
       dataIndex: 'train_close_date', // Фактическое отправление
       key: 'train_close_date',
       align: 'center',
@@ -356,7 +376,10 @@ const ExportPermit = (props) => {
       },
     },
     {
-      title: formatMessage({ id: 'export_permit.customs_expiration_date', defaultMessage: 'Temporary import period' }),
+      title: formatMessage({
+        id: 'export_permit.customs_expiration_date',
+        defaultMessage: 'Temporary import period',
+      }),
       dataIndex: 'customs_expiration_date', // Срок временного ввоза
       key: 'customs_expiration_date',
       align: 'center',
@@ -379,8 +402,7 @@ const ExportPermit = (props) => {
     },
   ];
 
-  let columnsTomorrowTable = columnsTable.filter(
-    (el) => el.dataIndex !== 'train_close_date')
+  let columnsTomorrowTable = columnsTable.filter((el) => el.dataIndex !== 'train_close_date');
 
   const onClickDepartureHandler = () => {
     setButtonDepartureDisabled(!buttonDepartureDisabled);
