@@ -2,7 +2,7 @@ import { zbrtLedgersDebit, zbrts } from '@/pages/brt-portal/services/zbrt';
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import { branchEndObjects } from '@/pages/brt-portal/utils/subroutine';
-import { Button, Card, Collapse, Drawer, Form, Input, InputNumber, message, Table } from 'antd';
+import { Button, Card, Collapse, Drawer, Form, Input, InputNumber, Table, message } from 'antd';
 import numeral from 'numeral';
 import { Fragment, useEffect, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
