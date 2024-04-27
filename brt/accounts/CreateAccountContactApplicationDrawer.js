@@ -1,5 +1,5 @@
 import { cardProps } from '@/pages/brt-portal/utils/props';
-import { Button, Card, Checkbox, Col, Drawer, Form, Input, Row, Select } from 'antd';
+import { Button, Card, Checkbox, Col, Drawer, Form, Input, message, Row, Select } from 'antd';
 import React, { useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
@@ -57,14 +57,24 @@ const CreateAccountContactApplicationDrawer = (props) => {
       data: userDataBag,
     }).then((uRes) => {
       console.log('zbrtContactApplications uRes: ', uRes);
-      dispatch({
-        type: 'child_account/refresh',
-        payload: { account_id: child_account?.data?.id },
-      });
-      dispatch({
-        type: 'kz_children/refresh',
-        payload: { account_id: child_account?.data?.id, owner_id: uRes?.data?.id },
-      });
+      if (uRes.data?.response === "resource_exists") {
+        console.log('zbrtContactApplications uRes: ', uRes.data?.response);
+        message.warning(
+            formatMessage({
+              id: 'core.ContactExists',
+              defaultMessage: 'This contact exists',
+            }) + '!!!'
+        )
+      } else {
+        dispatch({
+          type: 'child_account/refresh',
+          payload: { account_id: child_account?.data?.id },
+        });
+        dispatch({
+          type: 'kz_children/refresh',
+          payload: { account_id: child_account?.data?.id, owner_id: uRes?.data?.id },
+        });
+      }
     });
     formRef.current.resetFields();
     setIsCreateDrawerVisible(false);

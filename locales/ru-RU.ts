@@ -28,6 +28,7 @@ export default {
   'core.Application_state': 'Состояние Запросов',
   'core.Contact_applications': 'Запросы на добавление контактов',
   'core.Create_contact_application': 'Создать заявку',
+  'core.ContactExists': 'Заявка уже создана',
   'core.Middle_name': 'Отчество',
   'core.Surname': 'Фамилия',
   'brt.Full_name': 'Полное название организации',
