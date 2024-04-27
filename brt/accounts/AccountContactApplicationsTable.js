@@ -1,6 +1,7 @@
 import { zbrtContactApplications } from '@/pages/brt-portal/services/zbrt';
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import { Card, Table, Tag, Button, Drawer } from 'antd';
+import { CheckOutlined, CloseOutlined } from '@ant-design/icons';
 import { findPhoneNumbersInText } from 'libphonenumber-js';
 import React, { useEffect, useState } from 'react';
 import { connect, useIntl } from 'umi';
@@ -43,9 +44,9 @@ const AccountContactApplicationsTable = (props) => {
       key: 'name',
       render: (text, record) => <span>{
         record.middle_name ?
-          record.first_name + " " + record.middle_name + " " + record.last_name
+          record.last_name + " " + record.first_name + " " + record.middle_name
           :
-          record.first_name + " " + record.last_name
+          record.last_name + " " + record.first_name
       }</span>,
     },
     {
@@ -56,15 +57,15 @@ const AccountContactApplicationsTable = (props) => {
     },
     {
       title: formatMessage({ id: 'core.Phone', defaultMessage: 'Phone' }),
-      key: 'phone',
+      key: 'work_phone',
       render: (text, record) => {
-          return record.phone ? (
+          return record.work_phone ? (
             <Tag
-              key={record.phone}
+              key={record.work_phone}
               color1={settings.primaryColor}
               style={{ marginRight: '0.5em' }}
             >
-              {record.phone}
+              {record.work_phone}
             </Tag>
           ) : null;
       },
@@ -86,6 +87,28 @@ const AccountContactApplicationsTable = (props) => {
           ) : null;
       },
       align: 'center',
+    },
+    {
+      title: formatMessage({ id: 'core.Portal', defaultMessage: 'Portal' }),
+      key: 'brt_www',
+      align: 'center',
+      render: (text, record) =>
+        record.brt_www ? (
+          <CheckOutlined style={{ color: settings.primaryColor }} />
+        ) : (
+          <CloseOutlined style={{ color: settings.primaryColor }} />
+        ),
+    },
+    {
+      title: formatMessage({ id: 'core.TOS', defaultMessage: 'TOS' }),
+      key: 'tos_www',
+      align: 'center',
+      render: (text, record) =>
+        record.tos_www ? (
+          <CheckOutlined style={{ color: settings.primaryColor }} />
+        ) : (
+          <CloseOutlined style={{ color: settings.primaryColor }} />
+        ),
     },
     {
       title: formatMessage({ id: 'core.Application_state', defaultMessage: 'State' }),

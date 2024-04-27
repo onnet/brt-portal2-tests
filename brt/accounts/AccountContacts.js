@@ -156,11 +156,11 @@ const AccountContacts = (props) => {
   };
 
   const onFinish = (values) => {
-    if (typeof values.portal === 'undefined'){
-      values.portal = false;
+    if (typeof values.brt_www === 'undefined') {
+      values.brt_www = false;
     }
-    if (typeof values.tos === 'undefined'){
-      values.tos = false;
+    if (typeof values.tos_www === 'undefined') {
+      values.tos_www = false;
     }
     const userDataBag = {
       data: {
@@ -168,11 +168,11 @@ const AccountContacts = (props) => {
       first_name: values.first_name,
       last_name: values.last_name,
       middle_name: values.middle_name,
-      phone: values.phone,
+      work_phone: values.phone,
       user_id: values.user_id,
       enabled: 'true',
-      portal: values.portal,
-      tos: values.tos,
+      brt_www: values.brt_www,
+      tos_www: values.tos_www,
       role: values.role,
       priv_level: 'admin',
       email: values.email,

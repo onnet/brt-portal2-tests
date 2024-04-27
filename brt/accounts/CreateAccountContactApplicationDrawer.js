@@ -99,7 +99,7 @@ const CreateAccountContactApplicationDrawer = (props) => {
         </Col>
         <Col span={12}>
           <Form.Item
-            name="phone"
+            name="work_phone"
             label={formatMessage({ id: 'core.Phone', defaultMessage: 'Phone' })}
             rules={[
               {
@@ -189,14 +189,9 @@ const CreateAccountContactApplicationDrawer = (props) => {
             />
           </Form.Item>
         </Col>
-
-
-        
-
-
         <Col span={12}>
           <Form.Item
-            name="portal"
+            name="brt_www"
             valuePropName="checked"
           >
             <Checkbox>
@@ -204,7 +199,7 @@ const CreateAccountContactApplicationDrawer = (props) => {
             </Checkbox>
           </Form.Item>
           <Form.Item
-            name="tos"
+            name="tos_www"
             valuePropName="checked"
           >
             <Checkbox>
