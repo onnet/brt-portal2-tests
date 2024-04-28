@@ -1,5 +1,5 @@
 import { cardProps } from '@/pages/brt-portal/utils/props';
-import { Button, Card, Checkbox, Col, Drawer, Form, Input, message, Row, Select } from 'antd';
+import { Button, Card, Checkbox, Col, Drawer, Form, Input, App, Row, Select } from 'antd';
 import React, { useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
@@ -7,13 +7,14 @@ import { zbrtContactApplications } from '../../services/zbrt';
 import AccountContactApplicationsTable from './AccountContactApplicationsTable';
 import styles from './style.less';
 
-const CreateAccountContactApplicationDrawer = (props) => {
+const CreateAccountContactApplicationDrawerData = (props) => {
   console.log(props);
   const { dispatch, isCreateDrawerVisible, setIsCreateDrawerVisible, settings, child_account } =
     props;
   const { formatMessage } = useIntl();
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
   const formRef = React.createRef();
+  const { message } = App.useApp();
 
   const onFinishFailed = (errorInfo) => {
     console.log('Failed:', errorInfo);
@@ -58,13 +59,13 @@ const CreateAccountContactApplicationDrawer = (props) => {
     }).then((uRes) => {
       console.log('zbrtContactApplications uRes: ', uRes);
       if (uRes.data?.response === "resource_exists") {
-        console.log('zbrtContactApplications uRes: ', uRes.data?.response);
         message.warning(
             formatMessage({
               id: 'core.ContactExists',
               defaultMessage: 'This contact exists',
             }) + '!!!'
-        )
+        );
+        setIsCreateDrawerVisible(false);
       } else {
         dispatch({
           type: 'child_account/refresh',
@@ -74,22 +75,20 @@ const CreateAccountContactApplicationDrawer = (props) => {
           type: 'kz_children/refresh',
           payload: { account_id: child_account?.data?.id, owner_id: uRes?.data?.id },
         });
+        setIsCreateDrawerVisible(false);
       }
     });
     formRef.current.resetFields();
-    setIsCreateDrawerVisible(false);
   };
 
   const inputStyle = { maxWidth: '100%' };
-  const [phoneValue, setValue] = useState('456');
+  const [phoneValue, setphoneValue] = useState('');
 
   const phoneCheck = (val) => {
-    console.log(val);
-
     if (val.match(/^\d{0,11}$/)) {
-      setValue(val);
+      setphoneValue(val);
     } else {
-      setValue(val.substring(0, val.length - 1));
+      setphoneValue(val.substring(0, val.length - 1));
       console.log(
         'Digits only, no more 11 digits' + val.substring(0, val.length - 1) + ' ' + phoneValue,
       );
@@ -145,6 +144,7 @@ const CreateAccountContactApplicationDrawer = (props) => {
           initialValues={{
             remember: true,
             ['role']: 'oplk',
+            'work_phone': phoneValue
           }}
         >
           <Row gutter={24}>
@@ -228,7 +228,6 @@ const CreateAccountContactApplicationDrawer = (props) => {
                 <Input
                   style={inputStyle}
                   prefix="+"
-                  value={phoneValue}
                   placeholder={'79012345678'}
                   onChange={(e) => phoneCheck(e.target.value)}
                 />
@@ -323,7 +322,14 @@ const CreateAccountContactApplicationDrawer = (props) => {
   );
 };
 
-export default connect(({ settings, child_account }) => ({
-  settings,
-  child_account,
-}))(CreateAccountContactApplicationDrawer);
+const CreateAccountContactApplicationDrawer = (props) => {
+  return (
+  <App>
+    <CreateAccountContactApplicationDrawerData {...props}/>
+  </App>
+  )
+}
+
+export default connect(({ settings, child_account }) => (
+  { settings, child_account }
+  ))(CreateAccountContactApplicationDrawer);
