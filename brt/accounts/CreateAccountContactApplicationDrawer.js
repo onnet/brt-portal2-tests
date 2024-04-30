@@ -1,5 +1,5 @@
 import { cardProps } from '@/pages/brt-portal/utils/props';
-import { Button, Card, Checkbox, Col, Drawer, Form, Input, App, Row, Select } from 'antd';
+import { App, Button, Card, Checkbox, Col, Drawer, Form, Input, Row, Select } from 'antd';
 import React, { useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
@@ -58,12 +58,12 @@ const CreateAccountContactApplicationDrawerData = (props) => {
       data: userDataBag,
     }).then((uRes) => {
       console.log('zbrtContactApplications uRes: ', uRes);
-      if (uRes.data?.response === "resource_exists") {
+      if (uRes.data?.response === 'resource_exists') {
         message.warning(
-            formatMessage({
-              id: 'core.ContactExists',
-              defaultMessage: 'This contact exists',
-            }) + '!!!'
+          formatMessage({
+            id: 'core.ContactExists',
+            defaultMessage: 'This contact exists',
+          }) + '!!!',
         );
         setIsCreateDrawerVisible(false);
       } else {
@@ -144,7 +144,7 @@ const CreateAccountContactApplicationDrawerData = (props) => {
           initialValues={{
             remember: true,
             ['role']: 'oplk',
-            'work_phone': phoneValue
+            work_phone: phoneValue,
           }}
         >
           <Row gutter={24}>
@@ -324,12 +324,12 @@ const CreateAccountContactApplicationDrawerData = (props) => {
 
 const CreateAccountContactApplicationDrawer = (props) => {
   return (
-  <App>
-    <CreateAccountContactApplicationDrawerData {...props}/>
-  </App>
-  )
-}
+    <App>
+      <CreateAccountContactApplicationDrawerData {...props} />
+    </App>
+  );
+};
 
-export default connect(({ settings, child_account }) => (
-  { settings, child_account }
-  ))(CreateAccountContactApplicationDrawer);
+export default connect(({ settings, child_account }) => ({ settings, child_account }))(
+  CreateAccountContactApplicationDrawer,
+);
