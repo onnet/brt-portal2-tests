@@ -42,7 +42,7 @@ const CreateAccountContactApplicationDrawerData = (props) => {
         first_name: values.first_name,
         last_name: values.last_name,
         middle_name: values.middle_name,
-        work_phone: values.phone,
+        work_phone: values.work_phone,
         user_id: values.user_id,
         enabled: 'true',
         brt_www: values.brt_www,
