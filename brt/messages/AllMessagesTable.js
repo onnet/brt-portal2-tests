@@ -25,6 +25,7 @@ import Moment from 'react-moment';
 import ReactQuill, { Quill } from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
 import { useMediaQuery } from 'react-responsive';
+import { useSearchParams } from 'react-router-dom';
 import { connect, history, useIntl } from 'umi';
 import table_styles from '../components/BRTChildrenTable.less';
 import MessageDrawer from '../components/MessageDrawer';
@@ -67,7 +68,7 @@ const AllMessagesTable = (props) => {
   const [selectedMessageId, setSelectedMessageId] = useState(false);
   const [selectedAccountId, setSelectedAccountId] = useState(false);
   const [editorSubmitting] = useState(false);
-  const [textAreaValue, setTextAreaValue] = useState('');
+  const [textAreaValue, setTextAreaValue] = useState(false);
   const [plainTextAreaValue, setPlainTextAreaValue] = useState('');
   const [subjectValue, setSubjectValue] = useState('');
   const [addMessageHidden, setAddMessageHidden] = useState(true);
@@ -76,6 +77,8 @@ const AllMessagesTable = (props) => {
   const [maybeBillingOnly, setMaybeBillingOnly] = useState('all_accounts');
   const [maybePortalUsers, setMaybePortalUsers] = useState('mailing_matrix');
   const [selectedMessageWasNotRead, setSelectedMessageWasNotRead] = useState(false);
+
+  const [searchParams] = useSearchParams();
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
 
@@ -99,7 +102,25 @@ const AllMessagesTable = (props) => {
         setIsMessageDrawerVisible(true);
       } else if (messageId && paramsMsgData?.maybe_counterpart_account_id) {
         setSubjectValue(paramsMsgData?.suffix ? `Заявка №${paramsMsgData?.suffix}` : '');
+
+        if (!textAreaValue) {
+          let MsgTxtAreaHeadInfo = '';
+          if (searchParams.get('tr_num') || searchParams.getAll('cnt_num[]'))
+            MsgTxtAreaHeadInfo += `<span>Относительно:</span><br />`;
+          if (searchParams.get('tr_num'))
+            MsgTxtAreaHeadInfo += `<span>- таможенное разрешение: ${searchParams.get(
+              'tr_num',
+            )};</span><br />`;
+          if (searchParams.getAll('cnt_num[]'))
+            MsgTxtAreaHeadInfo += `<span>- контейнеры: ${searchParams.getAll(
+              'cnt_num[]',
+            )}.</span><br /><br />`;
+          MsgTxtAreaHeadInfo += `<span>Добрый день!</span><br /><span>&nbsp</span>`;
+          setTextAreaValue(MsgTxtAreaHeadInfo);
+        }
         setAddMessageHidden(false);
+      } else {
+        setTextAreaValue('');
       }
       RefreshState();
     }
