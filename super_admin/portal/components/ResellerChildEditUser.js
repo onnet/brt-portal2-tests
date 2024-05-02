@@ -9,10 +9,6 @@ import ReactJson from 'react-json-view';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
 
-import ResellerUserCID from '@/pages/brt-portal/reseller/components/ResellerUserCID';
-import ResellerUserDiversion from '@/pages/brt-portal/reseller/components/ResellerUserDiversion';
-import ResellerUserMedia from '@/pages/brt-portal/reseller/components/ResellerUserMedia';
-import ResellerUserRestrictions from '@/pages/brt-portal/reseller/components/ResellerUserRestrictions';
 import RsUpdateUserPassword from '@/pages/brt-portal/reseller/components/RsUpdateUserPassword';
 import ResellerUserIdRoles from '@/pages/brt-portal/super_admin/portal/components/ResellerUserIdRoles';
 import ResellerUserIPACL from '@/pages/brt-portal/super_admin/portal/components/ResellerUserIPACL';
@@ -83,43 +79,11 @@ const ResellerChildEditUser = (props) => {
 
   return (
     <Collapse accordion defaultActiveKey="2">
-      {_.get(child_numbers, 'data.numbers', []).length > 0 ? (
-        <Panel
-          header={formatMessage({ id: 'core.Telephony', defaultMessage: 'Telephony' })}
-          key="1"
-        >
-          <Collapse accordion>
-            <Panel header={formatMessage({ id: 'core.CID', defaultMessage: 'CID' })} key="11">
-              <ResellerUserCID owner_id={selectedUserId} />
-            </Panel>
-            <Panel
-              header={formatMessage({ id: 'core.Diversion', defaultMessage: 'Diversion' })}
-              key="12"
-            >
-              <ResellerUserDiversion owner_id={selectedUserId} />
-            </Panel>
-            <Panel header={formatMessage({ id: 'core.Media', defaultMessage: 'Media' })} key="13">
-              <ResellerUserMedia owner_id={selectedUserId} />
-            </Panel>
-            <Panel
-              header={formatMessage({ id: 'core.Restrictions', defaultMessage: 'Restrictions' })}
-              key="14"
-            >
-              <ResellerUserRestrictions owner_id={selectedUserId} />
-            </Panel>
-          </Collapse>
-        </Panel>
-      ) : null}
       <Panel
         header={formatMessage({ id: 'core.Change_password', defaultMessage: 'Change password' })}
         key="2"
       >
         <RsUpdateUserPassword owner_id={selectedUserId} />
-      </Panel>
-      <Panel header={formatMessage({ id: 'core.UserRoles', defaultMessage: 'User roles' })} key="3">
-        <Card hoverable className={styles.card} {...cardProps} key="reselleruserroles">
-          <Card.Meta description={<ResellerUserIdRoles selectedUserId={selectedUserId} />} />
-        </Card>
       </Panel>
       <Panel
         header={formatMessage({ id: 'core.IP_ACL', defaultMessage: 'IP ACL' })}
