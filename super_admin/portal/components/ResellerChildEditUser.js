@@ -85,6 +85,11 @@ const ResellerChildEditUser = (props) => {
       >
         <RsUpdateUserPassword owner_id={selectedUserId} />
       </Panel>
+      <Panel header={formatMessage({ id: 'core.UserRoles', defaultMessage: 'User roles' })} key="3">
+        <Card hoverable className={styles.card} {...cardProps} key="reselleruserroles">
+          <Card.Meta description={<ResellerUserIdRoles selectedUserId={selectedUserId} />} />
+        </Card>
+      </Panel>
       <Panel
         header={formatMessage({ id: 'core.IP_ACL', defaultMessage: 'IP ACL' })}
         extra={
