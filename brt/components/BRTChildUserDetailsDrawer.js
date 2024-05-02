@@ -208,12 +208,12 @@ const BRTChildUserDetailsDrawer = (props) => {
           </Panel>
         ) : null}
 
-      <Panel
-        header={formatMessage({ id: 'core.Upload_mchd', defaultMessage: 'Upload MCHD' })}
-        key="upload_mchd"
-      >
-        <ResellerUploadUserMCHD owner_id={selectedUser.id} />
-      </Panel>
+        <Panel
+          header={formatMessage({ id: 'core.Upload_mchd', defaultMessage: 'Upload MCHD' })}
+          key="upload_mchd"
+        >
+          <ResellerUploadUserMCHD owner_id={selectedUser.id} />
+        </Panel>
 
         {authority?.currentAuthority?.includes('show_tech_details') ? (
           <Panel
