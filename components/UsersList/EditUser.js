@@ -31,9 +31,11 @@ const EditUser = (props) => {
           <UploadUserMCHD owner_id={selectedUser} />
         </Panel>
       ) : null}
-      <Panel header={formatMessage({ id: 'core.Details', defaultMessage: 'Details' })} key="4">
-        <ReactJson src={full_users[selectedUser].data} {...reactJsonProps} />
-      </Panel>
+      {kz_account.data?.is_reseller ? (
+        <Panel header={formatMessage({ id: 'core.Details', defaultMessage: 'Details' })} key="4">
+          <ReactJson src={full_users[selectedUser].data} {...reactJsonProps} />
+        </Panel>
+      ) : null}
     </Collapse>
   );
 };

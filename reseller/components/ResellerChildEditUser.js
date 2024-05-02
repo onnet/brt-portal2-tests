@@ -1,6 +1,6 @@
 import { Collapse } from 'antd';
-import * as _ from 'lodash';
 import { connect, useIntl } from 'umi';
+import ResellerUploadUserMCHD from './ResellerUploadUserMCHD';
 
 import RsUpdateUserPassword from '@/pages/brt-portal/reseller/components/RsUpdateUserPassword';
 
@@ -20,6 +20,12 @@ const ResellerChildEditUser = (props) => {
         key="2"
       >
         <RsUpdateUserPassword owner_id={selectedUser} />
+      </Panel>
+      <Panel
+        header={formatMessage({ id: 'core.Upload_mchd', defaultMessage: 'Upload MCHD' })}
+        key="upload_mchd"
+      >
+        <ResellerUploadUserMCHD owner_id={selectedUser} />
       </Panel>
     </Collapse>
   );
