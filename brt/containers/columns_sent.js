@@ -2,6 +2,7 @@ import { gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import Moment from 'react-moment';
 import { getDvaApp } from 'umi';
 import { mk_seals } from '../utils/subroutines';
+import numeral from 'numeral';
 
 const redux_state = getDvaApp()._store.getState();
 
@@ -72,7 +73,7 @@ export const columns = (onDrawerOpen, formatMessage) => [
         title: formatMessage({ id: 'core.NetWeight', defaultMessage: 'Net' }),
         key: 'net_weight',
         align: 'center',
-        render: (text, record) => record.container.brutto_weight - record.container.tare_weight,
+        render: (text, record) => (record.container.brutto_weight - record.container.tare_weight).format('0,0.00').replace(/,/g, ' '),
         sorter: (a, b) =>
           a.container.brutto_weight -
           a.container.tare_weight -

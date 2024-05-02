@@ -16,7 +16,7 @@ const ResellerChildEditUser = (props) => {
   return (
     <Collapse accordion defaultActiveKey="2">
       <Panel
-        header={formatMessage({ id: 'core.Change_password', defaultMessage: 'Change password' })}
+        header={formatMessage({ id: 'core.Change_password2', defaultMessage: 'Change password2' })}
         key="2"
       >
         <RsUpdateUserPassword owner_id={selectedUser} />
