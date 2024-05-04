@@ -144,7 +144,7 @@ const ServicesProvided = (props) => {
         comment: "",
       });
     }
-    if (value === "other" || value === "adjustmentBatches") {
+    if (value === "other" || value === "adjustmentBatches" || value === "adjustmentCancel") {
       setSwitchCommentForChange(true)
     } else {
       setSwitchCommentForChange(false)
@@ -194,14 +194,17 @@ const ServicesProvided = (props) => {
       label: formatMessage({ id: 'core.optionsForSwitchCheck.ExportKPVAT', defaultMessage: 'Export KP VAT 0' }),
     },
     {
-      value: "adjustmentCancel",
-      label: formatMessage({ id: 'core.optionsForSwitchCheck.AdjustmentCancel', defaultMessage: 'Adjustment cancel' }),
-    },
-    {
       value: "other",
       label: formatMessage({ id: 'core.optionsForSwitchCheck.Other', defaultMessage: 'Other. Specify the reason' }),
     },
   ];
+
+  const optionsForSwitchCheckCancel = [
+    {
+      value: "adjustmentCancel",
+      label: formatMessage({ id: 'core.optionsForSwitchCheck.AdjustmentCancel', defaultMessage: 'Adjustment cancel' }),
+    },
+  ]
 
   const setOneTimeSvcDrawerLedgersState = (crfrom, crto) => {
     if (childFnRef?.current) {
@@ -869,8 +872,14 @@ const ServicesProvided = (props) => {
                 description={
                   <Fragment>
                     <Select
-                      options={optionsForSwitchCheck}
-                      onChange={(e) => setSwitchSelect(record.id, e)}
+                      defaultValue={switchStatusForChange.selected}
+                      options={
+                        !record?.manual_services_only ?
+                          optionsForSwitchCheck
+                          :
+                          optionsForSwitchCheckCancel
+                        }
+                      onChange={(e) => {console.log(record?.manual_services_only); setSwitchSelect(record.id, e)}}
                       style={{minWidth: '200px'}}
                     />
                     {switchCommentForChange ?
@@ -1081,16 +1090,6 @@ const ServicesProvided = (props) => {
       />
     );
   };
-  
-  function onManualServicesOnlyChangeComfirm(daily_fee_doc_id) {
-    if(daily_fee_doc_id === switchStatusForChange.record_id) {
-      console.log(daily_fee_doc_id, );
-      console.log(switchStatusForChange.checked);
-      console.log(switchStatusForChange.event);
-      console.log(switchStatusForChange.select);
-      onManualServicesOnlyChange(daily_fee_doc_id, switchStatusForChange.checked, switchStatusForChange.event)
-    }
-  }
   
   function onManualServicesOnlyChangeConfirm(daily_fee_doc_id) {
     if (daily_fee_doc_id === switchStatusForChange.record_id){
