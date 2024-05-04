@@ -43,6 +43,7 @@ export default {
   'core.optionsForSwitchCheck.AdjustmentBatches': 'Adjustment of product batches. Specify the reason and whose fault it is',
   'core.optionsForSwitchCheck.ConclusionDS': 'Conclusion of the DS',
   'core.optionsForSwitchCheck.ExportKPVAT': 'Export KP VAT 0',
+  'core.optionsForSwitchCheck.AdjustmentCancel': 'Adjustment cancel',
   'core.optionsForSwitchCheck.Other': 'Other. Specify the reason',
   'core.Middle_name': 'Middle name',
   'core.Surname': 'Surname',

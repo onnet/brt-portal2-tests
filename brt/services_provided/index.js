@@ -194,6 +194,10 @@ const ServicesProvided = (props) => {
       label: formatMessage({ id: 'core.optionsForSwitchCheck.ExportKPVAT', defaultMessage: 'Export KP VAT 0' }),
     },
     {
+      value: "adjustmentCancel",
+      label: formatMessage({ id: 'core.optionsForSwitchCheck.AdjustmentCancel', defaultMessage: 'Adjustment cancel' }),
+    },
+    {
       value: "other",
       label: formatMessage({ id: 'core.optionsForSwitchCheck.Other', defaultMessage: 'Other. Specify the reason' }),
     },

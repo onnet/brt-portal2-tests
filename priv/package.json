@@ -31,6 +31,7 @@
     "start:pre": "cross-env REACT_APP_ENV=pre UMI_ENV=dev max dev",
     "start:test": "cross-env REACT_APP_ENV=test MOCK=none UMI_ENV=dev max dev",
     "start:vlad": "cross-env REACT_APP_ENV=vlad MOCK=none UMI_ENV=vlad max dev",
+    "start:133": "cross-env REACT_APP_ENV=133 MOCK=none UMI_ENV=133 max dev",
     "test": "jest",
     "test:coverage": "npm run jest -- --coverage",
     "test:update": "npm run jest -- -u",

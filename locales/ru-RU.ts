@@ -37,6 +37,7 @@ export default {
   'core.optionsForSwitchCheck.AdjustmentBatches': 'Корректировка товарных партий. Укажите причину и чья вина',
   'core.optionsForSwitchCheck.ConclusionDS': 'Заключение ДС',
   'core.optionsForSwitchCheck.ExportKPVAT': 'Экспортный КП НДС 0',
+  'core.optionsForSwitchCheck.AdjustmentCancel': 'Отмена корректировки',
   'core.optionsForSwitchCheck.Other': 'Другое. Укажите причину',
   'core.Middle_name': 'Отчество',
   'core.Surname': 'Фамилия',
