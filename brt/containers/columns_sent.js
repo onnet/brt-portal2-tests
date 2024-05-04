@@ -1,4 +1,5 @@
 import { gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
+import numeral from 'numeral';
 import Moment from 'react-moment';
 import { getDvaApp } from 'umi';
 import { mk_seals } from '../utils/subroutines';
@@ -65,14 +66,18 @@ export const columns = (onDrawerOpen, formatMessage) => [
         title: formatMessage({ id: 'core.ContainerWeight', defaultMessage: 'Container' }),
         key: 'tare_weight',
         align: 'center',
-        render: (text, record) => record.container.tare_weight,
+        render: (text, record) =>
+          numeral(record.container.tare_weight).format('0,0').replace(/,/g, ' '),
         sorter: (a, b) => a.container.tare_weight - b.container.tare_weight,
       },
       {
         title: formatMessage({ id: 'core.NetWeight', defaultMessage: 'Net' }),
         key: 'net_weight',
         align: 'center',
-        render: (text, record) => record.container.brutto_weight - record.container.tare_weight,
+        render: (text, record) =>
+          numeral(record.container.brutto_weight - record.container.tare_weight)
+            .format('0,0')
+            .replace(/,/g, ' '),
         sorter: (a, b) =>
           a.container.brutto_weight -
           a.container.tare_weight -
@@ -82,7 +87,8 @@ export const columns = (onDrawerOpen, formatMessage) => [
         title: formatMessage({ id: 'core.GrossWeight', defaultMessage: 'Gross' }),
         key: 'gross_weight',
         align: 'center',
-        render: (text, record) => record.container.brutto_weight,
+        render: (text, record) =>
+          numeral(record.container.brutto_weight).format('0,0').replace(/,/g, ' '),
         sorter: (a, b) => a.container.brutto_weight - b.container.brutto_weight,
       },
     ],

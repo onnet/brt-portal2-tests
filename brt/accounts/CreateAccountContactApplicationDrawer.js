@@ -150,6 +150,24 @@ const CreateAccountContactApplicationDrawerData = (props) => {
           <Row gutter={24}>
             <Col span={12}>
               <Form.Item
+                name="last_name"
+                label={formatMessage({ id: 'core.Last_name', defaultMessage: 'Last name' })}
+                rules={[
+                  {
+                    required: true,
+                    message: 'Please input your Surname!',
+                  },
+                ]}
+                hasFeedback
+              >
+                <Input
+                  style={inputStyle}
+                  placeholder={formatMessage({ id: 'Surname', defaultMessage: 'Surname' })}
+                />
+              </Form.Item>
+            </Col>
+            <Col span={12}>
+              <Form.Item
                 name="first_name"
                 label={formatMessage({ id: 'core.First_name', defaultMessage: 'First name' })}
                 rules={[
@@ -184,24 +202,6 @@ const CreateAccountContactApplicationDrawerData = (props) => {
                     id: 'core.Middle_name',
                     defaultMessage: 'Middle name',
                   })}
-                />
-              </Form.Item>
-            </Col>
-            <Col span={12}>
-              <Form.Item
-                name="last_name"
-                label={formatMessage({ id: 'core.Last_name', defaultMessage: 'Last name' })}
-                rules={[
-                  {
-                    required: true,
-                    message: 'Please input your Surname!',
-                  },
-                ]}
-                hasFeedback
-              >
-                <Input
-                  style={inputStyle}
-                  placeholder={formatMessage({ id: 'Surname', defaultMessage: 'Surname' })}
                 />
               </Form.Item>
             </Col>

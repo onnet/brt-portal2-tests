@@ -8,6 +8,7 @@ import { useEffect, useState } from 'react';
 import ReactJson from 'react-json-view';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
+import ResellerUploadUserMCHD from '../../components/UsersList/ResellerUploadUserMCHD';
 
 const { Panel } = Collapse;
 
@@ -206,6 +207,14 @@ const BRTChildUserDetailsDrawer = (props) => {
             </Card>
           </Panel>
         ) : null}
+
+        <Panel
+          header={formatMessage({ id: 'core.Upload_mchd', defaultMessage: 'Upload MCHD' })}
+          key="upload_mchd"
+        >
+          <ResellerUploadUserMCHD owner_id={selectedUser.id} />
+        </Panel>
+
         {authority?.currentAuthority?.includes('show_tech_details') ? (
           <Panel
             header={`${formatMessage({

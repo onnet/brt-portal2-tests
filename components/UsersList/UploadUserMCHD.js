@@ -46,7 +46,9 @@ const UploadUserMCHD = (props) => {
         type: 'kz_full_users/refresh',
         payload: { account_id: account.data.id, owner_id },
       });
-      message.info(`Password for ${full_users[owner_id].data.username} successfully updated.`);
+      message.info(
+        `Power of attorney for ${full_users[owner_id].data.username} successfully sent.`,
+      );
     });
     form.resetFields();
   };
