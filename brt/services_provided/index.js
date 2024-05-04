@@ -67,7 +67,7 @@ const ServicesProvided = (props) => {
   const [dailyFeeDocId, setDailyFeeDocId] = useState(false);
   const [dailyFeeDocDate, setDailyFeeDocDate] = useState(false);
   const [switchStatusForChange, setSwitchStatusForChange] = useState({record_id: "", checked: false, event: "", selected: "", comment: ""});
-  const [switchCommentForChange, setSwitchCommentForChange] = useState({ display: 'none' });
+  const [switchCommentForChange, setSwitchCommentForChange] = useState(false);
 
   const [otsdCreatedFrom, setOtsdCreatedFrom] = useState(
     dayjs().subtract(2, 'days').startOf('day'),
@@ -133,7 +133,7 @@ const ServicesProvided = (props) => {
     });
   }
 
-  const setSwitchSelect = (record_id, value, event) => {
+  const setSwitchSelect = (record_id, value) => {
     console.log(event);
     if (record_id === switchStatusForChange.record_id){
       setSwitchStatusForChange({
@@ -144,8 +144,10 @@ const ServicesProvided = (props) => {
         comment: "",
       });
     }
-    if (value === "") {
-      setSwitchCommentForChange({ display: 'block' })
+    if (value === "other" || value === "adjustmentBatches") {
+      setSwitchCommentForChange(true)
+    } else {
+      setSwitchCommentForChange(false)
     }
   }
 
@@ -862,17 +864,25 @@ const ServicesProvided = (props) => {
                 })}?`}
                 description={
                   <Fragment>
-                    <Select options={optionsForSwitchCheck} onChange={e => setSwitchSelect(record.id, e.target.value, e)} />
-                    <Input
-                      style={switchCommentForChange}
-                      onChange={(e) => setSwitchComment(record.id, e.target.value, e)}
+                    <Select
+                      options={optionsForSwitchCheck}
+                      onChange={(e) => setSwitchSelect(record.id, e)}
+                      style={{minWidth: '200px'}}
                     />
+                    {switchCommentForChange ?
+                      <Input
+                        onChange={(e) => setSwitchComment(record.id, e.target.value, e)}
+                        style={{minWidth: '200px', padding: '5px'}}
+                      />
+                      :
+                      <></>
+                    }
                   </Fragment>
                 }
                 okText={formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
                 cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
                 onConfirm={(e) => {
-                  onManualServicesOnlyChange(record?.id)
+                  onManualServicesOnlyChangeConfirm(record?.id)
                 }}
               >
               <Switch
@@ -1077,11 +1087,21 @@ const ServicesProvided = (props) => {
       onManualServicesOnlyChange(daily_fee_doc_id, switchStatusForChange.checked, switchStatusForChange.event)
     }
   }
+  
+  function onManualServicesOnlyChangeConfirm(daily_fee_doc_id) {
+    if (daily_fee_doc_id === switchStatusForChange.record_id){
+      onManualServicesOnlyChange(daily_fee_doc_id, switchStatusForChange.checked, switchStatusForChange.event, switchStatusForChange.selected, switchStatusForChange.comment)
+      setSwitchStatusForChange({record_id: "", checked: false, event: "", selected: "", comment: ""});
+      setSwitchCommentForChange(false);
+    }
+  }
 
-  function onManualServicesOnlyChange(daily_fee_doc_id, checked, event) {
+  function onManualServicesOnlyChange(daily_fee_doc_id, checked, event, selected, comment) {
     console.log('onManualServicesOnlyChange checked: ', checked);
     console.log('onManualServicesOnlyChange event: ', event);
     console.log('onManualServicesOnlyChange daily_fee_doc_id: ', daily_fee_doc_id);
+    console.log('onManualServicesOnlyChange selected: ', selected);
+    console.log('onManualServicesOnlyChange comment: ', comment);
     event.stopPropagation();
     setExpDataSourceLoading(true);
     zbrtDailyFeeManualServicesOnly({
@@ -1090,6 +1110,8 @@ const ServicesProvided = (props) => {
       daily_fee_doc_id,
       data: {
         manual_services_only: checked,
+        type: selected,
+        comment: comment,
       },
     })
       .then((res) => {
