@@ -9,7 +9,7 @@ import {
   SendOutlined,
   WarningOutlined,
 } from '@ant-design/icons';
-import { Button, Card, DatePicker, Popconfirm, Switch, Table, Tooltip, message } from 'antd';
+import { Button, Card, DatePicker, Popconfirm, Switch, Table, Tooltip, message, Select, Input } from 'antd';
 import dayjs from 'dayjs';
 import quarterOfYear from 'dayjs/plugin/quarterOfYear';
 import * as _ from 'lodash';
@@ -66,6 +66,8 @@ const ServicesProvided = (props) => {
   const [isOneTimeSvcDrawerVisible, setIsOneTimeSvcDrawerVisible] = useState(false);
   const [dailyFeeDocId, setDailyFeeDocId] = useState(false);
   const [dailyFeeDocDate, setDailyFeeDocDate] = useState(false);
+  const [switchStatusForChange, setSwitchStatusForChange] = useState({record_id: "", checked: false, event: "", selected: "", comment: ""});
+  const [switchCommentForChange, setSwitchCommentForChange] = useState(false);
 
   const [otsdCreatedFrom, setOtsdCreatedFrom] = useState(
     dayjs().subtract(2, 'days').startOf('day'),
@@ -120,6 +122,82 @@ const ServicesProvided = (props) => {
       })
       .catch(() => console.log('Oops zbrtsDailyFee errors!'));
   }
+  
+  const setSwitchChange = (record_id, checked, event) => {
+    setSwitchStatusForChange({
+      record_id: record_id,
+      checked: checked,
+      event: event,
+      selected: "",
+      comment: "",
+    });
+  }
+
+  const setSwitchSelect = (record_id, value) => {
+    console.log(event);
+    if (record_id === switchStatusForChange.record_id){
+      setSwitchStatusForChange({
+        record_id: record_id,
+        checked: switchStatusForChange.checked,
+        event: switchStatusForChange.event,
+        selected: value,
+        comment: "",
+      });
+    }
+    if (value === "other" || value === "adjustmentBatches") {
+      setSwitchCommentForChange(true)
+    } else {
+      setSwitchCommentForChange(false)
+    }
+  }
+
+  const setSwitchComment = (record_id, value, event) => {
+    console.log(event);
+    if (record_id === switchStatusForChange.record_id){
+      setSwitchStatusForChange({
+        record_id: record_id,
+        checked: switchStatusForChange.checked,
+        event: switchStatusForChange.event,
+        selected: switchStatusForChange.selected,
+        comment: value
+      });
+    }
+  }
+
+  const optionsForSwitchCheck = [
+    {
+      value: "reductionTerminalFault",
+      label: formatMessage({ id: 'core.optionsForSwitchCheck.ReductionTerminalFault', defaultMessage: 'Reduction of storage days due to the terminal\'s fault' }),
+    },
+    {
+      value: "reductionSVHFault",
+      label: formatMessage({ id: 'core.optionsForSwitchCheck.ReductionSVHFault', defaultMessage: 'Reduction of storage days due to the fault of the SVH (customs)' }),
+    },
+    {
+      value: "reductionStorage",
+      label: formatMessage({ id: 'core.optionsForSwitchCheck.ReductionStorage', defaultMessage: 'Reduction of storage days by agreement of the parties' }),
+    },
+    {
+      value: "increasedShelf",
+      label: formatMessage({ id: 'core.optionsForSwitchCheck.IncreasedShelf', defaultMessage: 'Increased shelf life due to the customer\'s fault' }),
+    },
+    {
+      value: "adjustmentBatches",
+      label: formatMessage({ id: 'core.optionsForSwitchCheck.AdjustmentBatches', defaultMessage: 'Adjustment of product batches. Specify the reason and whose fault it is' }),
+    },
+    {
+      value: "conclusionDS",
+      label: formatMessage({ id: 'core.optionsForSwitchCheck.ConclusionDS', defaultMessage: 'Conclusion of the DS' }),
+    },
+    {
+      value: "exportKPVAT",
+      label: formatMessage({ id: 'core.optionsForSwitchCheck.ExportKPVAT', defaultMessage: 'Export KP VAT 0' }),
+    },
+    {
+      value: "other",
+      label: formatMessage({ id: 'core.optionsForSwitchCheck.Other', defaultMessage: 'Other. Specify the reason' }),
+    },
+  ];
 
   const setOneTimeSvcDrawerLedgersState = (crfrom, crto) => {
     if (childFnRef?.current) {
@@ -779,17 +857,47 @@ const ServicesProvided = (props) => {
                     defaultMessage: 'bill manually added services only',
                   })}: `
                 : null}
+              <Popconfirm
+                title={`${formatMessage({
+                  id: 'core.selectReasonForChange',
+                  defaultMessage: 'Select reason for the change',
+                })}?`}
+                description={
+                  <Fragment>
+                    <Select
+                      options={optionsForSwitchCheck}
+                      onChange={(e) => setSwitchSelect(record.id, e)}
+                      style={{minWidth: '200px'}}
+                    />
+                    {switchCommentForChange ?
+                      <Input
+                        onChange={(e) => setSwitchComment(record.id, e.target.value, e)}
+                        style={{minWidth: '200px', padding: '5px'}}
+                      />
+                      :
+                      <></>
+                    }
+                  </Fragment>
+                }
+                okText={formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
+                cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+                onConfirm={(e) => {
+                  onManualServicesOnlyChangeConfirm(record?.id)
+                }}
+              >
               <Switch
                 key={`switch${record?.id}`}
                 checked={record?.manual_services_only}
                 onChange={(checked, event) =>
-                  onManualServicesOnlyChange(record?.id, checked, event)
+                  // onManualServicesOnlyChange(record?.id, checked, event)
+                  setSwitchChange(record?.id, checked, event)
                 }
                 loading={expDataSourceLoading}
                 style={{ marginLeft: '0.5em', marginTop: '0.2em' }}
                 size="small"
                 disabled={!authority?.currentAuthority?.includes('allow_update_requests')}
               />
+              </Popconfirm>
             </span>
             <span style={{ float: 'right', display: 'inline-flex', paddingRight: '1em' }}>
               {!isSmallDevice
@@ -969,11 +1077,31 @@ const ServicesProvided = (props) => {
       />
     );
   };
+  
+  function onManualServicesOnlyChangeComfirm(daily_fee_doc_id) {
+    if(daily_fee_doc_id === switchStatusForChange.record_id) {
+      console.log(daily_fee_doc_id, );
+      console.log(switchStatusForChange.checked);
+      console.log(switchStatusForChange.event);
+      console.log(switchStatusForChange.select);
+      onManualServicesOnlyChange(daily_fee_doc_id, switchStatusForChange.checked, switchStatusForChange.event)
+    }
+  }
+  
+  function onManualServicesOnlyChangeConfirm(daily_fee_doc_id) {
+    if (daily_fee_doc_id === switchStatusForChange.record_id){
+      onManualServicesOnlyChange(daily_fee_doc_id, switchStatusForChange.checked, switchStatusForChange.event, switchStatusForChange.selected, switchStatusForChange.comment)
+      setSwitchStatusForChange({record_id: "", checked: false, event: "", selected: "", comment: ""});
+      setSwitchCommentForChange(false);
+    }
+  }
 
-  function onManualServicesOnlyChange(daily_fee_doc_id, checked, event) {
+  function onManualServicesOnlyChange(daily_fee_doc_id, checked, event, selected, comment) {
     console.log('onManualServicesOnlyChange checked: ', checked);
     console.log('onManualServicesOnlyChange event: ', event);
     console.log('onManualServicesOnlyChange daily_fee_doc_id: ', daily_fee_doc_id);
+    console.log('onManualServicesOnlyChange selected: ', selected);
+    console.log('onManualServicesOnlyChange comment: ', comment);
     event.stopPropagation();
     setExpDataSourceLoading(true);
     zbrtDailyFeeManualServicesOnly({
@@ -982,6 +1110,8 @@ const ServicesProvided = (props) => {
       daily_fee_doc_id,
       data: {
         manual_services_only: checked,
+        type: selected,
+        comment: comment,
       },
     })
       .then((res) => {
