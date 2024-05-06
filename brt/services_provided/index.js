@@ -873,6 +873,7 @@ const ServicesProvided = (props) => {
                   <Fragment>
                     <Select
                       defaultValue={switchStatusForChange.selected}
+                      value={switchStatusForChange.selected}
                       options={
                         !record?.manual_services_only ?
                           optionsForSwitchCheck
@@ -880,12 +881,12 @@ const ServicesProvided = (props) => {
                           optionsForSwitchCheckCancel
                         }
                       onChange={(e) => {console.log(record?.manual_services_only); setSwitchSelect(record.id, e)}}
-                      style={{minWidth: '200px'}}
+                      style={{minWidth: '400px'}}
                     />
                     {switchCommentForChange ?
                       <Input
                         onChange={(e) => setSwitchComment(record.id, e.target.value, e)}
-                        style={{minWidth: '200px', padding: '5px'}}
+                        style={{minWidth: '400px', padding: '5px'}}
                       />
                       :
                       <></>
