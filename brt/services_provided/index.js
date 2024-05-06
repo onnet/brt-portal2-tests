@@ -898,6 +898,10 @@ const ServicesProvided = (props) => {
                 onConfirm={(e) => {
                   onManualServicesOnlyChangeConfirm(record?.id)
                 }}
+                onCancel={() => {
+                  setSwitchStatusForChange({record_id: "", checked: false, event: "", selected: "", comment: ""});
+                  setSwitchCommentForChange(false);
+                }}
               >
               <Switch
                 key={`switch${record?.id}`}
@@ -920,17 +924,58 @@ const ServicesProvided = (props) => {
                     defaultMessage: 'no_other_services_calc',
                   })}: `
                 : null}
+              <Popconfirm
+                title={`${formatMessage({
+                  id: 'core.selectReasonForChange',
+                  defaultMessage: 'Select reason for the change',
+                })}?`}
+                description={
+                  <Fragment>
+                    <Select
+                      defaultValue={switchStatusForChange.selected}
+                      value={switchStatusForChange.selected}
+                      options={
+                        !record?.no_other_services_calc ?
+                          optionsForSwitchCheck
+                          :
+                          optionsForSwitchCheckCancel
+                        }
+                      onChange={(e) => {console.log(record?.no_other_services_calc); setSwitchSelect(record.id, e)}}
+                      style={{minWidth: '400px'}}
+                    />
+                    {switchCommentForChange ?
+                      <Input
+                        onChange={(e) => setSwitchComment(record.id, e.target.value, e)}
+                        style={{minWidth: '400px', padding: '5px'}}
+                      />
+                      :
+                      <></>
+                    }
+                  </Fragment>
+                }
+                okText={formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
+                cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+                onConfirm={(e) => {
+                  onNoOtherServicesCalcChangeConfirm(record?.id)
+                }}
+                onCancel={() => {
+                  setSwitchStatusForChange({record_id: "", checked: false, event: "", selected: "", comment: ""});
+                  setSwitchCommentForChange(false);
+                }}
+              >
               <Switch
                 key={`switch${record?.id}`}
                 checked={record?.no_other_services_calc}
                 onChange={(checked, event) =>
-                  onNoOtherServicesCalcChange(record?.id, checked, event)
+                  // onNoOtherServicesCalcChange(record?.id, checked, event)
+                  setSwitchChange(record?.id, checked, event)
                 }
                 loading={expDataSourceLoading}
                 style={{ marginLeft: '0.5em', marginTop: '0.2em' }}
                 size="small"
                 disabled={!authority?.currentAuthority?.includes('allow_update_requests')}
               />
+              </Popconfirm>
             </span>
             <span style={{ float: 'right', display: 'inline-flex', paddingRight: '1em' }}>
               {!isSmallDevice
@@ -939,17 +984,58 @@ const ServicesProvided = (props) => {
                     defaultMessage: 'no_storage_services_calc',
                   })}: `
                 : null}
+              <Popconfirm
+                title={`${formatMessage({
+                  id: 'core.selectReasonForChange',
+                  defaultMessage: 'Select reason for the change',
+                })}?`}
+                description={
+                  <Fragment>
+                    <Select
+                      defaultValue={switchStatusForChange.selected}
+                      value={switchStatusForChange.selected}
+                      options={
+                        !record?.no_storage_services_calc ?
+                          optionsForSwitchCheck
+                          :
+                          optionsForSwitchCheckCancel
+                        }
+                      onChange={(e) => {console.log(record?.no_storage_services_calc); setSwitchSelect(record.id, e)}}
+                      style={{minWidth: '400px'}}
+                    />
+                    {switchCommentForChange ?
+                      <Input
+                        onChange={(e) => setSwitchComment(record.id, e.target.value, e)}
+                        style={{minWidth: '400px', padding: '5px'}}
+                      />
+                      :
+                      <></>
+                    }
+                  </Fragment>
+                }
+                okText={formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
+                cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+                onConfirm={(e) => {
+                  onNoStorageServicesCalcChangeConfirm(record?.id)
+                }}
+                onCancel={() => {
+                  setSwitchStatusForChange({record_id: "", checked: false, event: "", selected: "", comment: ""});
+                  setSwitchCommentForChange(false);
+                }}
+              >
               <Switch
                 key={`switch${record?.id}`}
                 checked={record?.no_storage_services_calc}
                 onChange={(checked, event) =>
-                  onNoStorageServicesCalcChange(record?.id, checked, event)
+                // onNoStorageServicesCalcChange(record?.id, checked, event)
+                  setSwitchChange(record?.id, checked, event)
                 }
                 loading={expDataSourceLoading}
                 style={{ marginLeft: '0.5em', marginTop: '0.2em' }}
                 size="small"
                 disabled={!authority?.currentAuthority?.includes('allow_update_requests')}
               />
+              </Popconfirm>
             </span>
             <span style={{ float: 'right', display: 'inline-flex', paddingRight: '1em' }}>
               {!isSmallDevice
@@ -958,17 +1044,58 @@ const ServicesProvided = (props) => {
                     defaultMessage: 'no_set_of_services_calc',
                   })}: `
                 : null}
+              <Popconfirm
+                title={`${formatMessage({
+                  id: 'core.selectReasonForChange',
+                  defaultMessage: 'Select reason for the change',
+                })}?`}
+                description={
+                  <Fragment>
+                    <Select
+                      defaultValue={switchStatusForChange.selected}
+                      value={switchStatusForChange.selected}
+                      options={
+                        !record?.no_set_of_services_calc ?
+                          optionsForSwitchCheck
+                          :
+                          optionsForSwitchCheckCancel
+                        }
+                      onChange={(e) => {console.log(record?.no_set_of_services_calc); setSwitchSelect(record.id, e)}}
+                      style={{minWidth: '400px'}}
+                    />
+                    {switchCommentForChange ?
+                      <Input
+                        onChange={(e) => setSwitchComment(record.id, e.target.value, e)}
+                        style={{minWidth: '400px', padding: '5px'}}
+                      />
+                      :
+                      <></>
+                    }
+                  </Fragment>
+                }
+                okText={formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
+                cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+                onConfirm={(e) => {
+                  onNoSetOfServicesCalcChangeConfirm(record?.id)
+                }}
+                onCancel={() => {
+                  setSwitchStatusForChange({record_id: "", checked: false, event: "", selected: "", comment: ""});
+                  setSwitchCommentForChange(false);
+                }}
+              >
               <Switch
                 key={`switch${record?.id}`}
                 checked={record?.no_set_of_services_calc}
                 onChange={(checked, event) =>
-                  onNoSetOfServicesCalcChange(record?.id, checked, event)
+                  // onNoSetOfServicesCalcChange(record?.id, checked, event)
+                  setSwitchChange(record?.id, checked, event)
                 }
                 loading={expDataSourceLoading}
                 style={{ marginLeft: '0.5em', marginTop: '0.2em' }}
                 size="small"
                 disabled={!authority?.currentAuthority?.includes('allow_update_requests')}
               />
+              </Popconfirm>
             </span>
           </Fragment>
         ),
@@ -1131,7 +1258,15 @@ const ServicesProvided = (props) => {
       });
   }
 
-  function onNoOtherServicesCalcChange(daily_fee_doc_id, checked, event) {
+  function onNoOtherServicesCalcChangeConfirm(daily_fee_doc_id) {
+    if (daily_fee_doc_id === switchStatusForChange.record_id){
+      onNoOtherServicesCalcChange(daily_fee_doc_id, switchStatusForChange.checked, switchStatusForChange.event, switchStatusForChange.selected, switchStatusForChange.comment)
+      setSwitchStatusForChange({record_id: "", checked: false, event: "", selected: "", comment: ""});
+      setSwitchCommentForChange(false);
+    }
+  }
+
+  function onNoOtherServicesCalcChange(daily_fee_doc_id, checked, event, selected, comment) {
     console.log('onNoOtherServicesCalcChange checked: ', checked);
     console.log('onNoOtherServicesCalcChange event: ', event);
     console.log('onNoOtherServicesCalcChange daily_fee_doc_id: ', daily_fee_doc_id);
@@ -1143,6 +1278,8 @@ const ServicesProvided = (props) => {
       daily_fee_doc_id,
       data: {
         no_other_services_calc: checked,
+        type: selected,
+        comment: comment,
       },
     })
       .then((res) => {
@@ -1158,7 +1295,15 @@ const ServicesProvided = (props) => {
       });
   }
 
-  function onNoStorageServicesCalcChange(daily_fee_doc_id, checked, event) {
+  function onNoStorageServicesCalcChangeConfirm(daily_fee_doc_id) {
+    if (daily_fee_doc_id === switchStatusForChange.record_id){
+      onNoStorageServicesCalcChange(daily_fee_doc_id, switchStatusForChange.checked, switchStatusForChange.event, switchStatusForChange.selected, switchStatusForChange.comment)
+      setSwitchStatusForChange({record_id: "", checked: false, event: "", selected: "", comment: ""});
+      setSwitchCommentForChange(false);
+    }
+  }
+
+  function onNoStorageServicesCalcChange(daily_fee_doc_id, checked, event, selected, comment) {
     console.log('onNoStorageServicesCalcChange checked: ', checked);
     console.log('onNoStorageServicesCalcChange event: ', event);
     console.log('onNoStorageServicesCalcChange daily_fee_doc_id: ', daily_fee_doc_id);
@@ -1170,6 +1315,8 @@ const ServicesProvided = (props) => {
       daily_fee_doc_id,
       data: {
         no_storage_services_calc: checked,
+        type: selected,
+        comment: comment,
       },
     })
       .then((res) => {
@@ -1185,7 +1332,15 @@ const ServicesProvided = (props) => {
       });
   }
 
-  function onNoSetOfServicesCalcChange(daily_fee_doc_id, checked, event) {
+  function onNoSetOfServicesCalcChangeConfirm(daily_fee_doc_id) {
+    if (daily_fee_doc_id === switchStatusForChange.record_id){
+      onNoSetOfServicesCalcChange(daily_fee_doc_id, switchStatusForChange.checked, switchStatusForChange.event, switchStatusForChange.selected, switchStatusForChange.comment)
+      setSwitchStatusForChange({record_id: "", checked: false, event: "", selected: "", comment: ""});
+      setSwitchCommentForChange(false);
+    }
+  }
+
+  function onNoSetOfServicesCalcChange(daily_fee_doc_id, checked, event, selected, comment) {
     console.log('onNoSetOfServicesCalcChange checked: ', checked);
     console.log('onNoSetOfServicesCalcChange event: ', event);
     console.log('onNoSetOfServicesCalcChange daily_fee_doc_id: ', daily_fee_doc_id);
@@ -1197,6 +1352,8 @@ const ServicesProvided = (props) => {
       daily_fee_doc_id,
       data: {
         no_set_of_services_calc: checked,
+        type: selected,
+        comment: comment,
       },
     })
       .then((res) => {
