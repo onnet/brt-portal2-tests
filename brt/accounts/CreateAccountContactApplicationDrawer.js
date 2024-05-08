@@ -309,12 +309,30 @@ const CreateAccountContactApplicationDrawerData = (props) => {
                 <Select
                   //  defaultValue="53094a97-7297-11eb-b160-00155d063500"
                   options={[
-                    { value: '53094a97-7297-11eb-b160-00155d063500', label: <span>Оператор личного кабинета</span> },
-                    { value: '8948c391-bf56-11ea-b15c-00155d063500', label: <span>Главный бухгалтер</span> },
-                    { value: '28ba08e9-bf59-11ea-b15c-00155d063500', label: <span>Руководитель</span> },
-                    { value: '3f21749d-7db4-11eb-b160-00155d063500', label: <span>Контактное лицо</span> },
-                    { value: '21bb8879-bf59-11ea-b15c-00155d063500', label: <span>Главный менеджер</span> },
-                    { value: '79c1578f-7f66-11ec-b167-00155d063500', label: <span>Подписант</span> },
+                    {
+                      value: '53094a97-7297-11eb-b160-00155d063500',
+                      label: <span>Оператор личного кабинета</span>,
+                    },
+                    {
+                      value: '8948c391-bf56-11ea-b15c-00155d063500',
+                      label: <span>Главный бухгалтер</span>,
+                    },
+                    {
+                      value: '28ba08e9-bf59-11ea-b15c-00155d063500',
+                      label: <span>Руководитель</span>,
+                    },
+                    {
+                      value: '3f21749d-7db4-11eb-b160-00155d063500',
+                      label: <span>Контактное лицо</span>,
+                    },
+                    {
+                      value: '21bb8879-bf59-11ea-b15c-00155d063500',
+                      label: <span>Главный менеджер</span>,
+                    },
+                    {
+                      value: '79c1578f-7f66-11ec-b167-00155d063500',
+                      label: <span>Подписант</span>,
+                    },
                   ]}
                 />
               </Form.Item>
