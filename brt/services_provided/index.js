@@ -66,8 +66,6 @@ const ServicesProvided = (props) => {
   const [isOneTimeSvcDrawerVisible, setIsOneTimeSvcDrawerVisible] = useState(false);
   const [dailyFeeDocId, setDailyFeeDocId] = useState(false);
   const [dailyFeeDocDate, setDailyFeeDocDate] = useState(false);
-  const [switchStatusForChange, setSwitchStatusForChange] = useState({record_id: "", checked: false, event: "", selected: "", comment: ""});
-  const [switchCommentForChange, setSwitchCommentForChange] = useState(false);
 
   const [otsdCreatedFrom, setOtsdCreatedFrom] = useState(
     dayjs().subtract(2, 'days').startOf('day'),
@@ -122,7 +120,9 @@ const ServicesProvided = (props) => {
       })
       .catch(() => console.log('Oops zbrtsDailyFee errors!'));
   }
-  
+  const [switchStatusForChange, setSwitchStatusForChange] = useState({record_id: "", checked: false, event: "", selected: "", comment: ""});
+  const [switchCommentForChange, setSwitchCommentForChange] = useState(false);
+    
   const setSwitchChange = (record_id, checked, event) => {
     setSwitchStatusForChange({
       record_id: record_id,
@@ -135,7 +135,7 @@ const ServicesProvided = (props) => {
 
   const setSwitchSelect = (record_id, value) => {
     console.log(event);
-    if (record_id === switchStatusForChange.record_id){
+    if (record_id === switchStatusForChange.record_id || record_id === ""){
       setSwitchStatusForChange({
         record_id: record_id,
         checked: switchStatusForChange.checked,
@@ -153,7 +153,7 @@ const ServicesProvided = (props) => {
 
   const setSwitchComment = (record_id, value, event) => {
     console.log(event);
-    if (record_id === switchStatusForChange.record_id){
+    if (record_id === switchStatusForChange.record_id || record_id === ""){
       setSwitchStatusForChange({
         record_id: record_id,
         checked: switchStatusForChange.checked,
