@@ -114,7 +114,13 @@ const ContainerDrawer = (props) => {
       });
   }
 
-  const [switchStatusForChange, setSwitchStatusForChange] = useState({record_id: "", checked: false, event: "", selected: "", comment: ""});
+  const [switchStatusForChange, setSwitchStatusForChange] = useState({
+    record_id: "",
+    checked: false,
+    event: "",
+    selected: "",
+    comment: ""
+  });
   const [switchCommentForChange, setSwitchCommentForChange] = useState(false);
     
   const setSwitchChange = (record_id, checked, event) => {
@@ -129,7 +135,7 @@ const ContainerDrawer = (props) => {
 
   const setSwitchSelect = (record_id, value) => {
     console.log(event);
-    if (record_id === switchStatusForChange.record_id){
+    if (record_id === switchStatusForChange.record_id) {
       setSwitchStatusForChange({
         record_id: record_id,
         checked: switchStatusForChange.checked,
@@ -147,7 +153,7 @@ const ContainerDrawer = (props) => {
 
   const setSwitchComment = (record_id, value, event) => {
     console.log(event);
-    if (record_id === switchStatusForChange.record_id){
+    if (record_id === switchStatusForChange.record_id) {
       setSwitchStatusForChange({
         record_id: record_id,
         checked: switchStatusForChange.checked,
