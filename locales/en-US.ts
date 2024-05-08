@@ -36,11 +36,15 @@ export default {
   'core.Create_contact_application': 'Create application',
   'core.ContactExists': 'Contact Application Exists',
   'core.selectReasonForChange': 'Select the reason for the change',
-  'core.optionsForSwitchCheck.ReductionTerminalFault': 'Reduction of storage days due to the terminal\'s fault',
-  'core.optionsForSwitchCheck.ReductionSVHFault': 'Reduction of storage days due to the fault of the SVH (customs)',
-  'core.optionsForSwitchCheck.ReductionStorage': 'Reduction of storage days by agreement of the parties',
-  'core.optionsForSwitchCheck.IncreasedShelf': 'Increased shelf life due to the customer\'s fault',
-  'core.optionsForSwitchCheck.AdjustmentBatches': 'Adjustment of product batches. Specify the reason and whose fault it is',
+  'core.optionsForSwitchCheck.ReductionTerminalFault':
+    "Reduction of storage days due to the terminal's fault",
+  'core.optionsForSwitchCheck.ReductionSVHFault':
+    'Reduction of storage days due to the fault of the SVH (customs)',
+  'core.optionsForSwitchCheck.ReductionStorage':
+    'Reduction of storage days by agreement of the parties',
+  'core.optionsForSwitchCheck.IncreasedShelf': "Increased shelf life due to the customer's fault",
+  'core.optionsForSwitchCheck.AdjustmentBatches':
+    'Adjustment of product batches. Specify the reason and whose fault it is',
   'core.optionsForSwitchCheck.ConclusionDS': 'Conclusion of the DS',
   'core.optionsForSwitchCheck.ExportKPVAT': 'Export KP VAT 0',
   'core.optionsForSwitchCheck.AdjustmentCancel': 'Adjustment cancel',

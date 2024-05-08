@@ -34,7 +34,8 @@ export default {
   'core.optionsForSwitchCheck.ReductionSVHFault': 'Уменьшение дней хранения по вине СВХ (таможни)',
   'core.optionsForSwitchCheck.ReductionStorage': 'Уменьшение дней хранения по согласованию сторон',
   'core.optionsForSwitchCheck.IncreasedShelf': 'Увеличение срока хранения по вине клиента',
-  'core.optionsForSwitchCheck.AdjustmentBatches': 'Корректировка товарных партий. Укажите причину и чья вина',
+  'core.optionsForSwitchCheck.AdjustmentBatches':
+    'Корректировка товарных партий. Укажите причину и чья вина',
   'core.optionsForSwitchCheck.ConclusionDS': 'Заключение ДС',
   'core.optionsForSwitchCheck.ExportKPVAT': 'Экспортный КП НДС 0',
   'core.optionsForSwitchCheck.AdjustmentCancel': 'Отмена корректировки',
