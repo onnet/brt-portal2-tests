@@ -279,45 +279,87 @@ export function zbrtContainerManualServicesOnly(params) {
 }
 
 export function zbrtContainerManualStartPermit(params) {
-  return kzRequest(
-    `${accountsUrl(params)}/zbrt_container_models/${params.cnt_id}/manual_start_permit`,
-    params,
-  );
+  if (params.method === "DELETE") {
+    return kzRequest(
+      `${accountsUrl(params)}/zbrt_container_models/${params.cnt_id}/manual_start_permit?type=${params.type}&comment=${params.comment}`,
+      params,
+    );
+  } else {
+    return kzRequest(
+      `${accountsUrl(params)}/zbrt_container_models/${params.cnt_id}/manual_start_permit`,
+      params,
+    );
+  }
 }
 
 export function zbrtContainerManualSvhIsOver(params) {
-  return kzRequest(
-    `${accountsUrl(params)}/zbrt_container_models/${params.cnt_id}/manual_svh_is_over`,
-    params,
-  );
+  if (params.method === "DELETE") {
+    return kzRequest(
+      `${accountsUrl(params)}/zbrt_container_models/${params.cnt_id}/manual_svh_is_over?type=${params.type}&comment=${params.comment}`,
+      params,
+    );
+  } else {
+    return kzRequest(
+      `${accountsUrl(params)}/zbrt_container_models/${params.cnt_id}/manual_svh_is_over`,
+      params,
+    );
+  } 
 }
 
 export function zbrtContainerManualLatestEvent(params) {
-  return kzRequest(
-    `${accountsUrl(params)}/zbrt_container_models/${params.cnt_id}/manual_latest_event`,
-    params,
-  );
+  if (params.method === "DELETE") {
+    return kzRequest(
+      `${accountsUrl(params)}/zbrt_container_models/${params.cnt_id}/manual_latest_event?type=${params.type}&comment=${params.comment}`,
+      params,
+    );
+  } else {
+    return kzRequest(
+      `${accountsUrl(params)}/zbrt_container_models/${params.cnt_id}/manual_latest_event`,
+      params,
+    );
+  }
 }
 
 export function zbrtContainerManualDischargeEvent(params) {
-  return kzRequest(
-    `${accountsUrl(params)}/zbrt_container_models/${params.cnt_id}/manual_discharge_event`,
-    params,
-  );
+  if (params.method === "DELETE") {
+    return kzRequest(
+      `${accountsUrl(params)}/zbrt_container_models/${params.cnt_id}/manual_discharge_event?type=${params.type}&comment=${params.comment}`,
+      params,
+    );
+  } else {
+    return kzRequest(
+      `${accountsUrl(params)}/zbrt_container_models/${params.cnt_id}/manual_discharge_event`,
+      params,
+    );
+  }
 }
 
 export function zbrtContainerManualStartStorage(params) {
-  return kzRequest(
-    `${accountsUrl(params)}/zbrt_container_models/${params.cnt_id}/manual_start_storage`,
-    params,
-  );
+  if (params.method === "DELETE") {
+    return kzRequest(
+      `${accountsUrl(params)}/zbrt_container_models/${params.cnt_id}/manual_start_storage?type=${params.type}&comment=${params.comment}`,
+      params,
+    );
+  } else {
+    return kzRequest(
+      `${accountsUrl(params)}/zbrt_container_models/${params.cnt_id}/manual_start_storage`,
+      params,
+    );
+  }
 }
 
 export function zbrtContainerManualStorageIsOver(params) {
-  return kzRequest(
-    `${accountsUrl(params)}/zbrt_container_models/${params.cnt_id}/manual_storage_is_over`,
-    params,
-  );
+  if (params.method === "DELETE") {
+    return kzRequest(
+      `${accountsUrl(params)}/zbrt_container_models/${params.cnt_id}/manual_storage_is_over?type=${params.type}&comment=${params.comment}`,
+      params,
+    );
+  } else {
+    return kzRequest(
+      `${accountsUrl(params)}/zbrt_container_models/${params.cnt_id}/manual_storage_is_over`,
+      params,
+    );
+  }
 }
 
 export function zbrtContainerManualMaybeGondolaCnt(params) {

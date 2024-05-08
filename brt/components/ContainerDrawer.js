@@ -18,6 +18,8 @@ import {
   Timeline,
   Tooltip,
   message,
+  Select,
+  Input
 } from 'antd';
 import dayjs from 'dayjs';
 import * as _ from 'lodash';
@@ -112,6 +114,98 @@ const ContainerDrawer = (props) => {
       });
   }
 
+  const [switchStatusForChange, setSwitchStatusForChange] = useState({
+    record_id: "",
+    checked: false,
+    event: "",
+    selected: "",
+    comment: ""
+  });
+  const [switchCommentForChange, setSwitchCommentForChange] = useState(false);
+    
+  const setSwitchChange = (record_id, checked, event) => {
+    setSwitchStatusForChange({
+      record_id: record_id,
+      checked: checked,
+      event: event,
+      selected: "",
+      comment: "",
+    });
+  }
+
+  const setSwitchSelect = (record_id, value) => {
+    console.log(event);
+    if (record_id === switchStatusForChange.record_id) {
+      setSwitchStatusForChange({
+        record_id: record_id,
+        checked: switchStatusForChange.checked,
+        event: switchStatusForChange.event,
+        selected: value,
+        comment: "",
+      });
+    }
+    if (value === "other" || value === "adjustmentBatches" || value === "adjustmentCancel") {
+      setSwitchCommentForChange(true)
+    } else {
+      setSwitchCommentForChange(false)
+    }
+  }
+
+  const setSwitchComment = (record_id, value, event) => {
+    console.log(event);
+    if (record_id === switchStatusForChange.record_id) {
+      setSwitchStatusForChange({
+        record_id: record_id,
+        checked: switchStatusForChange.checked,
+        event: switchStatusForChange.event,
+        selected: switchStatusForChange.selected,
+        comment: value
+      });
+    }
+  }
+
+  const optionsForSwitchCheck = [
+    {
+      value: "reductionTerminalFault",
+      label: formatMessage({ id: 'core.optionsForSwitchCheck.ReductionTerminalFault', defaultMessage: 'Reduction of storage days due to the terminal\'s fault' }),
+    },
+    {
+      value: "reductionSVHFault",
+      label: formatMessage({ id: 'core.optionsForSwitchCheck.ReductionSVHFault', defaultMessage: 'Reduction of storage days due to the fault of the SVH (customs)' }),
+    },
+    {
+      value: "reductionStorage",
+      label: formatMessage({ id: 'core.optionsForSwitchCheck.ReductionStorage', defaultMessage: 'Reduction of storage days by agreement of the parties' }),
+    },
+    {
+      value: "increasedShelf",
+      label: formatMessage({ id: 'core.optionsForSwitchCheck.IncreasedShelf', defaultMessage: 'Increased shelf life due to the customer\'s fault' }),
+    },
+    {
+      value: "adjustmentBatches",
+      label: formatMessage({ id: 'core.optionsForSwitchCheck.AdjustmentBatches', defaultMessage: 'Adjustment of product batches. Specify the reason and whose fault it is' }),
+    },
+    {
+      value: "conclusionDS",
+      label: formatMessage({ id: 'core.optionsForSwitchCheck.ConclusionDS', defaultMessage: 'Conclusion of the DS' }),
+    },
+    {
+      value: "exportKPVAT",
+      label: formatMessage({ id: 'core.optionsForSwitchCheck.ExportKPVAT', defaultMessage: 'Export KP VAT 0' }),
+    },
+    {
+      value: "other",
+      label: formatMessage({ id: 'core.optionsForSwitchCheck.Other', defaultMessage: 'Other. Specify the reason' }),
+    },
+  ];
+
+  const optionsForSwitchCheckCancel = [
+    {
+      value: "adjustmentCancel",
+      label: formatMessage({ id: 'core.optionsForSwitchCheck.AdjustmentCancel', defaultMessage: 'Adjustment cancel' }),
+    },
+  ]
+
   function onManualStartPermitChange(value) {
     if (value) {
       console.log('onManualStartPermitChange value: ~p', value);
@@ -188,6 +282,8 @@ const ContainerDrawer = (props) => {
       cnt_id: selectedContainerId,
       data: {
         manual_start_permit_ts: dateToGregorian(startPermitDate.toDate()),
+        type: switchStatusForChange.selected,
+        comment: switchStatusForChange.comment,
       },
     })
       .then((res) => {
@@ -199,6 +295,8 @@ const ContainerDrawer = (props) => {
         console.log('Oops zbrtContainerManualStartPermit errors!');
         message.error('Something went wrong!');
       });
+      setSwitchStatusForChange({record_id: "", checked: false, event: "", selected: "", comment: ""});
+      setSwitchCommentForChange(false);
   }
 
   function setManualSvhIsOver() {
@@ -211,6 +309,8 @@ const ContainerDrawer = (props) => {
       cnt_id: selectedContainerId,
       data: {
         manual_svh_is_over_ts: dateToGregorian(svhIsOverDate.toDate()),
+        type: switchStatusForChange.selected,
+        comment: switchStatusForChange.comment,
       },
     })
       .then((res) => {
@@ -224,6 +324,8 @@ const ContainerDrawer = (props) => {
         console.log('Oops zbrtContainerManualSvhIsOver errors!');
         message.error('Something went wrong!');
       });
+      setSwitchStatusForChange({record_id: "", checked: false, event: "", selected: "", comment: ""});
+      setSwitchCommentForChange(false);
   }
 
   function setManualLatestEvent() {
@@ -236,6 +338,8 @@ const ContainerDrawer = (props) => {
       cnt_id: selectedContainerId,
       data: {
         manual_latest_event_ts: dateToGregorian(latestEventDate.toDate()),
+        type: switchStatusForChange.selected,
+        comment: switchStatusForChange.comment,
       },
     })
       .then((res) => {
@@ -249,6 +353,8 @@ const ContainerDrawer = (props) => {
         console.log('Oops zbrtContainerManualLatestEvent errors!');
         message.error('Something went wrong!');
       });
+      setSwitchStatusForChange({record_id: "", checked: false, event: "", selected: "", comment: ""});
+      setSwitchCommentForChange(false);
   }
 
   function setManualDischargeEvent() {
@@ -261,6 +367,8 @@ const ContainerDrawer = (props) => {
       cnt_id: selectedContainerId,
       data: {
         manual_discharge_event_ts: dateToGregorian(dischargeEventDate.toDate()),
+        type: switchStatusForChange.selected,
+        comment: switchStatusForChange.comment,
       },
     })
       .then((res) => {
@@ -274,6 +382,8 @@ const ContainerDrawer = (props) => {
         console.log('Oops zbrtContainerManualDischargeEvent errors!');
         message.error('Something went wrong!');
       });
+      setSwitchStatusForChange({record_id: "", checked: false, event: "", selected: "", comment: ""});
+      setSwitchCommentForChange(false);
   }
 
   function setManualStartStorage() {
@@ -286,6 +396,8 @@ const ContainerDrawer = (props) => {
       cnt_id: selectedContainerId,
       data: {
         manual_start_storage_ts: dateToGregorian(startStorageDate.toDate()),
+        type: switchStatusForChange.selected,
+        comment: switchStatusForChange.comment,
       },
     })
       .then((res) => {
@@ -297,6 +409,8 @@ const ContainerDrawer = (props) => {
         console.log('Oops zbrtContainerManualStartStorage errors!');
         message.error('Something went wrong!');
       });
+      setSwitchStatusForChange({record_id: "", checked: false, event: "", selected: "", comment: ""});
+      setSwitchCommentForChange(false);
   }
 
   function setManualStorageIsOver() {
@@ -309,6 +423,8 @@ const ContainerDrawer = (props) => {
       cnt_id: selectedContainerId,
       data: {
         manual_storage_is_over_ts: dateToGregorian(storageIsOverDate.toDate()),
+        type: switchStatusForChange.selected,
+        comment: switchStatusForChange.comment,
       },
     })
       .then((res) => {
@@ -320,6 +436,8 @@ const ContainerDrawer = (props) => {
         console.log('Oops zbrtContainerManualStorageIsOver errors!');
         message.error('Something went wrong!');
       });
+      setSwitchStatusForChange({record_id: "", checked: false, event: "", selected: "", comment: ""});
+      setSwitchCommentForChange(false);
   }
 
   function deleteManualStartPermit() {
@@ -328,6 +446,8 @@ const ContainerDrawer = (props) => {
       method: 'DELETE',
       account_id: child_account.data?.id ? child_account.data?.id : maybe_account_id,
       cnt_id: selectedContainerId,
+      type: switchStatusForChange.selected,
+      comment: switchStatusForChange.comment,
     })
       .then((res) => {
         console.log('zbrtContainerManualStartPermit res: ', res);
@@ -338,6 +458,8 @@ const ContainerDrawer = (props) => {
         console.log('Oops zbrtContainerManualStartPermit errors!');
         message.error('Something went wrong!');
       });
+      setSwitchStatusForChange({record_id: "", checked: false, event: "", selected: "", comment: ""});
+      setSwitchCommentForChange(false);
   }
 
   function deleteManualSvhIsOver() {
@@ -346,6 +468,8 @@ const ContainerDrawer = (props) => {
       method: 'DELETE',
       account_id: child_account.data?.id ? child_account.data?.id : maybe_account_id,
       cnt_id: selectedContainerId,
+      type: switchStatusForChange.selected,
+      comment: switchStatusForChange.comment,
     })
       .then((res) => {
         console.log('zbrtContainerManualSvhIsOver res: ', res);
@@ -356,6 +480,8 @@ const ContainerDrawer = (props) => {
         console.log('Oops zbrtContainerManualSvhIsOver errors!');
         message.error('Something went wrong!');
       });
+      setSwitchStatusForChange({record_id: "", checked: false, event: "", selected: "", comment: ""});
+      setSwitchCommentForChange(false);
   }
 
   function deleteManualLatestEvent() {
@@ -364,6 +490,8 @@ const ContainerDrawer = (props) => {
       method: 'DELETE',
       account_id: child_account.data?.id ? child_account.data?.id : maybe_account_id,
       cnt_id: selectedContainerId,
+      type: switchStatusForChange.selected,
+      comment: switchStatusForChange.comment,
     })
       .then((res) => {
         console.log('zbrtContainerManualLatestEvent res: ', res);
@@ -374,14 +502,19 @@ const ContainerDrawer = (props) => {
         console.log('Oops zbrtContainerManualLatestEvent errors!');
         message.error('Something went wrong!');
       });
+      setSwitchStatusForChange({record_id: "", checked: false, event: "", selected: "", comment: ""});
+      setSwitchCommentForChange(false);
   }
 
   function deleteManualDischargeEvent() {
     console.log('deleteManualDischargeEvent selectedContainerId: ', selectedContainerId);
+    console.log('deleteManualDischargeEvent switchStatusForChange: ', selectedContainerId)
     zbrtContainerManualDischargeEvent({
       method: 'DELETE',
       account_id: child_account.data?.id ? child_account.data?.id : maybe_account_id,
       cnt_id: selectedContainerId,
+      type: switchStatusForChange.selected,
+      comment: switchStatusForChange.comment,
     })
       .then((res) => {
         console.log('zbrtContainerManualDischargeEvent res: ', res);
@@ -392,6 +525,8 @@ const ContainerDrawer = (props) => {
         console.log('Oops zbrtContainerManualDischargeEvent errors!');
         message.error('Something went wrong!');
       });
+      setSwitchStatusForChange({record_id: "", checked: false, event: "", selected: "", comment: ""});
+      setSwitchCommentForChange(false);
   }
 
   function deleteManualStartStorage() {
@@ -400,6 +535,8 @@ const ContainerDrawer = (props) => {
       method: 'DELETE',
       account_id: child_account.data?.id ? child_account.data?.id : maybe_account_id,
       cnt_id: selectedContainerId,
+      type: switchStatusForChange.selected,
+      comment: switchStatusForChange.comment,
     })
       .then((res) => {
         console.log('zbrtContainerManualStartStorage res: ', res);
@@ -410,6 +547,8 @@ const ContainerDrawer = (props) => {
         console.log('Oops zbrtContainerManualStartStorage errors!');
         message.error('Something went wrong!');
       });
+      setSwitchStatusForChange({record_id: "", checked: false, event: "", selected: "", comment: ""});
+      setSwitchCommentForChange(false);
   }
 
   function deleteManualStorageIsOver() {
@@ -418,6 +557,8 @@ const ContainerDrawer = (props) => {
       method: 'DELETE',
       account_id: child_account.data?.id ? child_account.data?.id : maybe_account_id,
       cnt_id: selectedContainerId,
+      type: switchStatusForChange.selected,
+      comment: switchStatusForChange.comment,
     })
       .then((res) => {
         console.log('zbrtContainerManualStorageIsOver res: ', res);
@@ -428,6 +569,8 @@ const ContainerDrawer = (props) => {
         console.log('Oops zbrtContainerManualStorageIsOver errors!');
         message.error('Something went wrong!');
       });
+      setSwitchStatusForChange({record_id: "", checked: false, event: "", selected: "", comment: ""});
+      setSwitchCommentForChange(false);
   }
 
   function btn_sync_container_with_tos() {
@@ -499,7 +642,15 @@ const ContainerDrawer = (props) => {
     setIsRatesDrawerEditContainerServices(false);
   };
 
-  function onManualServicesOnlyChange(checked, event) {
+  function onManualServicesOnlyChangeConfirm(selectedContainerIdConfirm) {
+    if (selectedContainerIdConfirm === switchStatusForChange.record_id){
+      onManualServicesOnlyChange(switchStatusForChange.checked, switchStatusForChange.event, switchStatusForChange.selected, switchStatusForChange.comment)
+      setSwitchStatusForChange({record_id: "", checked: false, event: "", selected: "", comment: ""});
+      setSwitchCommentForChange(false);
+    }
+  }
+
+  function onManualServicesOnlyChange(checked, event, selected, comment) {
     console.log('onManualServicesOnlyChange checked: ', checked);
     console.log('onManualServicesOnlyChange selectedContainer: ', selectedContainer);
     event.stopPropagation();
@@ -511,6 +662,8 @@ const ContainerDrawer = (props) => {
       cnt_id: selectedContainerId,
       data: {
         manual_services_only: checked,
+        type: selected,
+        comment: comment,
       },
     })
       .then((res) => {
@@ -846,22 +999,93 @@ const ContainerDrawer = (props) => {
                           {authority?.currentAuthority?.includes('allow_update_requests') ? (
                             <span>
                               {selectedContainer?.manual_discharge_event_ts ? (
-                                <DeleteOutlined
-                                  style={{ marginLeft: '1em' }}
-                                  onClick={() => {
+                                <Popconfirm
+                                  title={`${formatMessage({
+                                    id: 'core.selectReasonForChange',
+                                    defaultMessage: 'Select reason for the change',
+                                  })}?`}
+                                  description={
+                                    <Fragment>
+                                      <Select
+                                        defaultValue={switchStatusForChange.selected}
+                                        value={switchStatusForChange.selected}
+                                        options={optionsForSwitchCheckCancel}
+                                        onChange={(e) => {setSwitchSelect(selectedContainer.id, e)}}
+                                        style={{minWidth: '400px'}}
+                                      />
+                                      {switchCommentForChange ?
+                                        <Input
+                                          onChange={(e) => setSwitchComment(selectedContainer.id, e.target.value, e)}
+                                          style={{minWidth: '400px', padding: '5px'}}
+                                        />
+                                        :
+                                      null}
+                                    </Fragment>
+                                  }
+                                  okText={formatMessage({ id: 'core.Delete', defaultMessage: 'Delete' })}
+                                  cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+                                  onConfirm={(e) => {
                                     deleteManualDischargeEvent();
                                   }}
-                                />
+                                  onCancel={() => {
+                                    setSwitchStatusForChange({record_id: "", checked: false, event: "", selected: "", comment: ""});
+                                    setSwitchCommentForChange(false);
+                                  }}
+                                >
+                                  <DeleteOutlined
+                                    style={{ marginLeft: '1em' }}
+                                    onClick={(e) => {
+                                      console.log("deleteManualDischargeEvent");
+                                      setSwitchChange(selectedContainer.id, false, e)
+                                    }}
+                                  />
+                                </Popconfirm>
                               ) : null}
                               <br />
                               <span>Изменить дату </span>
                               <DatePicker onChange={onManualDischargeEventChange} />
+                              <Popconfirm
+                                title={`${formatMessage({
+                                  id: 'core.selectReasonForChange',
+                                  defaultMessage: 'Select reason for the change',
+                                })}?`}
+                                description={
+                                  <Fragment>
+                                    <Select
+                                      defaultValue={switchStatusForChange.selected}
+                                      value={switchStatusForChange.selected}
+                                      options={optionsForSwitchCheck}
+                                      onChange={(e) => { setSwitchSelect(selectedContainer.id, e)}}
+                                      style={{minWidth: '400px'}}
+                                    />
+                                    {switchCommentForChange ?
+                                      <Input
+                                        onChange={(e) => setSwitchComment(selectedContainer.id, e.target.value, e)}
+                                        style={{minWidth: '400px', padding: '5px'}}
+                                      />
+                                      :
+                                      <></>
+                                    }
+                                  </Fragment>
+                                }
+                                okText={formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
+                                cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+                                onConfirm={(e) => {
+                                  setManualDischargeEvent()
+                                }}
+                                onCancel={() => {
+                                  setSwitchStatusForChange({record_id: "", checked: false, event: "", selected: "", comment: ""});
+                                  setSwitchCommentForChange(false);
+                                }}
+                              >
                               <SaveOutlined
                                 style={{ marginLeft: '1em' }}
-                                onClick={() => {
-                                  setManualDischargeEvent();
+                                onClick={(e) => {
+                                  console.log("setManualDischargeEvent");
+                                  setSwitchChange(selectedContainer.id, false, e)
                                 }}
                               />
+                              </Popconfirm>
                             </span>
                           ) : null}
                         </Fragment>
@@ -885,22 +1109,93 @@ const ContainerDrawer = (props) => {
                           {authority?.currentAuthority?.includes('allow_update_requests') ? (
                             <span>
                               {selectedContainer?.manual_latest_event_ts ? (
+                                <Popconfirm
+                                title={`${formatMessage({
+                                  id: 'core.selectReasonForChange',
+                                  defaultMessage: 'Select reason for the change',
+                                })}?`}
+                                description={
+                                  <Fragment>
+                                    <Select
+                                      defaultValue={switchStatusForChange.selected}
+                                      value={switchStatusForChange.selected}
+                                      options={optionsForSwitchCheckCancel}
+                                      onChange={(e) => {setSwitchSelect(selectedContainer.id, e)}}
+                                      style={{minWidth: '400px'}}
+                                    />
+                                    {switchCommentForChange ?
+                                      <Input
+                                        onChange={(e) => setSwitchComment(selectedContainer.id, e.target.value, e)}
+                                        style={{minWidth: '400px', padding: '5px'}}
+                                      />
+                                      :
+                                    null}
+                                  </Fragment>
+                                }
+                                okText={formatMessage({ id: 'core.Delete', defaultMessage: 'Delete' })}
+                                cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+                                onConfirm={(e) => {
+                                  deleteManualLatestEvent();
+                                }}
+                                onCancel={() => {
+                                  setSwitchStatusForChange({record_id: "", checked: false, event: "", selected: "", comment: ""});
+                                  setSwitchCommentForChange(false);
+                                }}
+                              >
                                 <DeleteOutlined
                                   style={{ marginLeft: '1em' }}
-                                  onClick={() => {
-                                    deleteManualLatestEvent();
+                                  onClick={(e) => {
+                                    console.log("deleteManualLatestEvent");
+                                    setSwitchChange(selectedContainer.id, false, e)
                                   }}
                                 />
+                              </Popconfirm>
                               ) : null}
                               <br />
                               <span>Изменить дату </span>
                               <DatePicker onChange={onManualLatestEventChange} />
-                              <SaveOutlined
-                                style={{ marginLeft: '1em' }}
-                                onClick={() => {
-                                  setManualLatestEvent();
+                              <Popconfirm
+                                title={`${formatMessage({
+                                  id: 'core.selectReasonForChange',
+                                  defaultMessage: 'Select reason for the change',
+                                })}?`}
+                                description={
+                                  <Fragment>
+                                    <Select
+                                      defaultValue={switchStatusForChange.selected}
+                                      value={switchStatusForChange.selected}
+                                      options={optionsForSwitchCheck}
+                                      onChange={(e) => { setSwitchSelect(selectedContainer.id, e)}}
+                                      style={{minWidth: '400px'}}
+                                    />
+                                    {switchCommentForChange ?
+                                      <Input
+                                        onChange={(e) => setSwitchComment(selectedContainer.id, e.target.value, e)}
+                                        style={{minWidth: '400px', padding: '5px'}}
+                                      />
+                                      :
+                                      <></>
+                                    }
+                                  </Fragment>
+                                }
+                                okText={formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
+                                cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+                                onConfirm={(e) => {
+                                  setManualLatestEvent()
                                 }}
-                              />
+                                onCancel={() => {
+                                  setSwitchStatusForChange({record_id: "", checked: false, event: "", selected: "", comment: ""});
+                                  setSwitchCommentForChange(false);
+                                }}
+                              >
+                                <SaveOutlined
+                                  style={{ marginLeft: '1em' }}
+                                  onClick={(e) => {
+                                    console.log("setManualLatestEvent");
+                                    setSwitchChange(selectedContainer.id, false, e)
+                                  }}
+                                />
+                              </Popconfirm>
                             </span>
                           ) : null}
                         </Fragment>
@@ -926,22 +1221,93 @@ const ContainerDrawer = (props) => {
                           {authority?.currentAuthority?.includes('allow_update_requests') ? (
                             <span>
                               {selectedContainer?.manual_start_permit_ts ? (
-                                <DeleteOutlined
-                                  style={{ marginLeft: '1em' }}
-                                  onClick={() => {
-                                    deleteManualStartPermit();
-                                  }}
-                                />
+                                <Popconfirm
+                                title={`${formatMessage({
+                                  id: 'core.selectReasonForChange',
+                                  defaultMessage: 'Select reason for the change',
+                                })}?`}
+                                description={
+                                  <Fragment>
+                                    <Select
+                                      defaultValue={switchStatusForChange.selected}
+                                      value={switchStatusForChange.selected}
+                                      options={optionsForSwitchCheckCancel}
+                                      onChange={(e) => {setSwitchSelect(selectedContainer.id, e)}}
+                                      style={{minWidth: '400px'}}
+                                    />
+                                    {switchCommentForChange ?
+                                      <Input
+                                        onChange={(e) => setSwitchComment(selectedContainer.id, e.target.value, e)}
+                                        style={{minWidth: '400px', padding: '5px'}}
+                                      />
+                                      :
+                                    null}
+                                  </Fragment>
+                                }
+                                okText={formatMessage({ id: 'core.Delete', defaultMessage: 'Delete' })}
+                                cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+                                onConfirm={(e) => {
+                                  deleteManualStartPermit();
+                                }}
+                                onCancel={() => {
+                                  setSwitchStatusForChange({record_id: "", checked: false, event: "", selected: "", comment: ""});
+                                  setSwitchCommentForChange(false);
+                                }}
+                                >
+                                  <DeleteOutlined
+                                    style={{ marginLeft: '1em' }}
+                                    onClick={(e) => {
+                                      console.log("deleteManualStartPermit");
+                                      setSwitchChange(selectedContainer.id, false, e)
+                                    }}
+                                  />
+                                </Popconfirm>
                               ) : null}
                               <br />
                               <span>Изменить дату </span>
                               <DatePicker onChange={onManualStartPermitChange} />
-                              <SaveOutlined
-                                style={{ marginLeft: '1em' }}
-                                onClick={() => {
-                                  setManualStartPermit();
+                              <Popconfirm
+                                title={`${formatMessage({
+                                  id: 'core.selectReasonForChange',
+                                  defaultMessage: 'Select reason for the change',
+                                })}?`}
+                                description={
+                                  <Fragment>
+                                    <Select
+                                      defaultValue={switchStatusForChange.selected}
+                                      value={switchStatusForChange.selected}
+                                      options={optionsForSwitchCheck}
+                                      onChange={(e) => { setSwitchSelect(selectedContainer.id, e)}}
+                                      style={{minWidth: '400px'}}
+                                    />
+                                    {switchCommentForChange ?
+                                      <Input
+                                        onChange={(e) => setSwitchComment(selectedContainer.id, e.target.value, e)}
+                                        style={{minWidth: '400px', padding: '5px'}}
+                                      />
+                                      :
+                                      <></>
+                                    }
+                                  </Fragment>
+                                }
+                                okText={formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
+                                cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+                                onConfirm={(e) => {
+                                  setManualStartPermit()
                                 }}
-                              />
+                                onCancel={() => {
+                                  setSwitchStatusForChange({record_id: "", checked: false, event: "", selected: "", comment: ""});
+                                  setSwitchCommentForChange(false);
+                                }}
+                              >
+                                <SaveOutlined
+                                  style={{ marginLeft: '1em' }}
+                                  onClick={(e) => {
+                                    console.log("setManualStartPermit");
+                                    setSwitchChange(selectedContainer.id, false, e)
+                                  }}
+                                />
+                              </Popconfirm>
                             </span>
                           ) : null}
                         </Fragment>
@@ -965,22 +1331,93 @@ const ContainerDrawer = (props) => {
                           {authority?.currentAuthority?.includes('allow_update_requests') ? (
                             <span>
                               {selectedContainer?.manual_svh_is_over_ts ? (
-                                <DeleteOutlined
-                                  style={{ marginLeft: '1em' }}
-                                  onClick={() => {
-                                    deleteManualSvhIsOver();
-                                  }}
-                                />
+                                <Popconfirm
+                                title={`${formatMessage({
+                                  id: 'core.selectReasonForChange',
+                                  defaultMessage: 'Select reason for the change',
+                                })}?`}
+                                description={
+                                  <Fragment>
+                                    <Select
+                                      defaultValue={switchStatusForChange.selected}
+                                      value={switchStatusForChange.selected}
+                                      options={optionsForSwitchCheckCancel}
+                                      onChange={(e) => {setSwitchSelect(selectedContainer.id, e)}}
+                                      style={{minWidth: '400px'}}
+                                    />
+                                    {switchCommentForChange ?
+                                      <Input
+                                        onChange={(e) => setSwitchComment(selectedContainer.id, e.target.value, e)}
+                                        style={{minWidth: '400px', padding: '5px'}}
+                                      />
+                                      :
+                                    null}
+                                  </Fragment>
+                                }
+                                okText={formatMessage({ id: 'core.Delete', defaultMessage: 'Delete' })}
+                                cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+                                onConfirm={(e) => {
+                                  deleteManualSvhIsOver();
+                                }}
+                                onCancel={() => {
+                                  setSwitchStatusForChange({record_id: "", checked: false, event: "", selected: "", comment: ""});
+                                  setSwitchCommentForChange(false);
+                                }}
+                                >
+                                  <DeleteOutlined
+                                    style={{ marginLeft: '1em' }}
+                                    onClick={(e) => {
+                                      console.log("deleteManualSvhIsOver");
+                                      setSwitchChange(selectedContainer.id, false, e)
+                                    }}
+                                  />
+                                </Popconfirm>
                               ) : null}
                               <br />
                               <span>Изменить дату </span>
                               <DatePicker onChange={onManualSvhIsOverChange} />
-                              <SaveOutlined
-                                style={{ marginLeft: '1em' }}
-                                onClick={() => {
-                                  setManualSvhIsOver();
+                              <Popconfirm
+                                title={`${formatMessage({
+                                  id: 'core.selectReasonForChange',
+                                  defaultMessage: 'Select reason for the change',
+                                })}?`}
+                                description={
+                                  <Fragment>
+                                    <Select
+                                      defaultValue={switchStatusForChange.selected}
+                                      value={switchStatusForChange.selected}
+                                      options={optionsForSwitchCheck}
+                                      onChange={(e) => { setSwitchSelect(selectedContainer.id, e)}}
+                                      style={{minWidth: '400px'}}
+                                    />
+                                    {switchCommentForChange ?
+                                      <Input
+                                        onChange={(e) => setSwitchComment(selectedContainer.id, e.target.value, e)}
+                                        style={{minWidth: '400px', padding: '5px'}}
+                                      />
+                                      :
+                                      <></>
+                                    }
+                                  </Fragment>
+                                }
+                                okText={formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
+                                cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+                                onConfirm={(e) => {
+                                  setManualSvhIsOver()
                                 }}
-                              />
+                                onCancel={() => {
+                                  setSwitchStatusForChange({record_id: "", checked: false, event: "", selected: "", comment: ""});
+                                  setSwitchCommentForChange(false);
+                                }}
+                              >
+                                <SaveOutlined
+                                  style={{ marginLeft: '1em' }}
+                                  onClick={(e) => {
+                                    console.log("setManualSvhIsOver");
+                                    setSwitchChange(selectedContainer.id, false, e)
+                                  }}
+                                />
+                              </Popconfirm>
                             </span>
                           ) : null}
                         </Fragment>
@@ -1006,22 +1443,93 @@ const ContainerDrawer = (props) => {
                           {authority?.currentAuthority?.includes('allow_update_requests') ? (
                             <span>
                               {selectedContainer?.manual_start_storage_ts ? (
-                                <DeleteOutlined
-                                  style={{ marginLeft: '1em' }}
-                                  onClick={() => {
-                                    deleteManualStartStorage();
-                                  }}
-                                />
+                                <Popconfirm
+                                title={`${formatMessage({
+                                  id: 'core.selectReasonForChange',
+                                  defaultMessage: 'Select reason for the change',
+                                })}?`}
+                                description={
+                                  <Fragment>
+                                    <Select
+                                      defaultValue={switchStatusForChange.selected}
+                                      value={switchStatusForChange.selected}
+                                      options={optionsForSwitchCheckCancel}
+                                      onChange={(e) => {setSwitchSelect(selectedContainer.id, e)}}
+                                      style={{minWidth: '400px'}}
+                                    />
+                                    {switchCommentForChange ?
+                                      <Input
+                                        onChange={(e) => setSwitchComment(selectedContainer.id, e.target.value, e)}
+                                        style={{minWidth: '400px', padding: '5px'}}
+                                      />
+                                      :
+                                    null}
+                                  </Fragment>
+                                }
+                                okText={formatMessage({ id: 'core.Delete', defaultMessage: 'Delete' })}
+                                cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+                                onConfirm={(e) => {
+                                  deleteManualStartStorage();
+                                }}
+                                onCancel={() => {
+                                  setSwitchStatusForChange({record_id: "", checked: false, event: "", selected: "", comment: ""});
+                                  setSwitchCommentForChange(false);
+                                }}
+                                >
+                                  <DeleteOutlined
+                                    style={{ marginLeft: '1em' }}
+                                    onClick={(e) => {
+                                      console.log("deleteManualStartStorage");
+                                      setSwitchChange(selectedContainer.id, false, e)
+                                    }}
+                                  />
+                                </Popconfirm>
                               ) : null}
                               <br />
                               <span>Изменить дату </span>
                               <DatePicker onChange={onManualStartStorageChange} />
-                              <SaveOutlined
-                                style={{ marginLeft: '1em' }}
-                                onClick={() => {
-                                  setManualStartStorage();
+                              <Popconfirm
+                                title={`${formatMessage({
+                                  id: 'core.selectReasonForChange',
+                                  defaultMessage: 'Select reason for the change',
+                                })}?`}
+                                description={
+                                  <Fragment>
+                                    <Select
+                                      defaultValue={switchStatusForChange.selected}
+                                      value={switchStatusForChange.selected}
+                                      options={optionsForSwitchCheck}
+                                      onChange={(e) => { setSwitchSelect(selectedContainer.id, e)}}
+                                      style={{minWidth: '400px'}}
+                                    />
+                                    {switchCommentForChange ?
+                                      <Input
+                                        onChange={(e) => setSwitchComment(selectedContainer.id, e.target.value, e)}
+                                        style={{minWidth: '400px', padding: '5px'}}
+                                      />
+                                      :
+                                      <></>
+                                    }
+                                  </Fragment>
+                                }
+                                okText={formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
+                                cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+                                onConfirm={(e) => {
+                                  setManualStartStorage()
                                 }}
-                              />
+                                onCancel={() => {
+                                  setSwitchStatusForChange({record_id: "", checked: false, event: "", selected: "", comment: ""});
+                                  setSwitchCommentForChange(false);
+                                }}
+                              >
+                                <SaveOutlined
+                                  style={{ marginLeft: '1em' }}
+                                  onClick={(e) => {
+                                    console.log("setManualStartStorage");
+                                    setSwitchChange(selectedContainer.id, false, e)
+                                  }}
+                                />
+                              </Popconfirm>
                             </span>
                           ) : null}
                         </Fragment>
@@ -1045,22 +1553,93 @@ const ContainerDrawer = (props) => {
                           {authority?.currentAuthority?.includes('allow_update_requests') ? (
                             <span>
                               {selectedContainer?.manual_storage_is_over_ts ? (
-                                <DeleteOutlined
-                                  style={{ marginLeft: '1em' }}
-                                  onClick={() => {
-                                    deleteManualStorageIsOver();
-                                  }}
-                                />
+                                <Popconfirm
+                                title={`${formatMessage({
+                                  id: 'core.selectReasonForChange',
+                                  defaultMessage: 'Select reason for the change',
+                                })}?`}
+                                description={
+                                  <Fragment>
+                                    <Select
+                                      defaultValue={switchStatusForChange.selected}
+                                      value={switchStatusForChange.selected}
+                                      options={optionsForSwitchCheckCancel}
+                                      onChange={(e) => {setSwitchSelect(selectedContainer.id, e)}}
+                                      style={{minWidth: '400px'}}
+                                    />
+                                    {switchCommentForChange ?
+                                      <Input
+                                        onChange={(e) => setSwitchComment(selectedContainer.id, e.target.value, e)}
+                                        style={{minWidth: '400px', padding: '5px'}}
+                                      />
+                                      :
+                                    null}
+                                  </Fragment>
+                                }
+                                okText={formatMessage({ id: 'core.Delete', defaultMessage: 'Delete' })}
+                                cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+                                onConfirm={(e) => {
+                                  deleteManualStorageIsOver();
+                                }}
+                                onCancel={() => {
+                                  setSwitchStatusForChange({record_id: "", checked: false, event: "", selected: "", comment: ""});
+                                  setSwitchCommentForChange(false);
+                                }}
+                                >
+                                  <DeleteOutlined
+                                    style={{ marginLeft: '1em' }}
+                                    onClick={(e) => {
+                                      console.log("deleteManualStorageIsOver");
+                                      setSwitchChange(selectedContainer.id, false, e)
+                                    }}
+                                  />
+                                </Popconfirm>
                               ) : null}
                               <br />
                               <span>Изменить дату </span>
                               <DatePicker onChange={onManualStorageIsOverChange} />
-                              <SaveOutlined
-                                style={{ marginLeft: '1em' }}
-                                onClick={() => {
-                                  setManualStorageIsOver();
+                              <Popconfirm
+                                title={`${formatMessage({
+                                  id: 'core.selectReasonForChange',
+                                  defaultMessage: 'Select reason for the change',
+                                })}?`}
+                                description={
+                                  <Fragment>
+                                    <Select
+                                      defaultValue={switchStatusForChange.selected}
+                                      value={switchStatusForChange.selected}
+                                      options={optionsForSwitchCheck}
+                                      onChange={(e) => { setSwitchSelect(selectedContainer.id, e)}}
+                                      style={{minWidth: '400px'}}
+                                    />
+                                    {switchCommentForChange ?
+                                      <Input
+                                        onChange={(e) => setSwitchComment(selectedContainer.id, e.target.value, e)}
+                                        style={{minWidth: '400px', padding: '5px'}}
+                                      />
+                                      :
+                                      <></>
+                                    }
+                                  </Fragment>
+                                }
+                                okText={formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
+                                cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+                                onConfirm={(e) => {
+                                  setManualStorageIsOver()
                                 }}
-                              />
+                                onCancel={() => {
+                                  setSwitchStatusForChange({record_id: "", checked: false, event: "", selected: "", comment: ""});
+                                  setSwitchCommentForChange(false);
+                                }}
+                              >
+                                <SaveOutlined
+                                  style={{ marginLeft: '1em' }}
+                                  onClick={(e) => {
+                                    console.log("setManualStorageIsOver");
+                                    setSwitchChange(selectedContainer.id, false, e)
+                                  }}
+                                />
+                            </Popconfirm>
                             </span>
                           ) : null}
                         </Fragment>
@@ -1144,15 +1723,55 @@ const ContainerDrawer = (props) => {
                       defaultMessage: 'bill manually added services only',
                     })}: `
                   : null}
+                <Popconfirm
+                  title={`${formatMessage({
+                    id: 'core.selectReasonForChange',
+                    defaultMessage: 'Select reason for the change',
+                  })}?`}
+                  description={
+                    <Fragment>
+                      <Select
+                        defaultValue={switchStatusForChange.selected}
+                        value={switchStatusForChange.selected}
+                        options={
+                          !selectedContainer?.manual_services_only ?
+                            optionsForSwitchCheck
+                            :
+                            optionsForSwitchCheckCancel
+                          }
+                        onChange={(e) => {console.log(selectedContainer?.manual_services_only); setSwitchSelect(selectedContainer.id, e)}}
+                        style={{minWidth: '400px'}}
+                      />
+                      {switchCommentForChange ?
+                        <Input
+                          onChange={(e) => setSwitchComment(selectedContainer.id, e.target.value, e)}
+                          style={{minWidth: '400px', padding: '5px'}}
+                        />
+                        :
+                        <></>
+                      }
+                    </Fragment>
+                  }
+                  okText={formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
+                  cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+                  onConfirm={(e) => {
+                    onManualServicesOnlyChangeConfirm(selectedContainer?.id)
+                  }}
+                  onCancel={() => {
+                    setSwitchStatusForChange({record_id: "", checked: false, event: "", selected: "", comment: ""});
+                    setSwitchCommentForChange(false);
+                  }}
+                >
                 <Switch
                   key={`switch${selectedContainer?.id}`}
                   checked={selectedContainer?.manual_services_only}
-                  onChange={(checked, event) => onManualServicesOnlyChange(checked, event)}
+                  onChange={(checked, event) => setSwitchChange(selectedContainer?.id, checked, event)}
                   loading={expDataSourceLoading}
                   style={{ marginLeft: '0.5em', marginTop: '0.2em' }}
                   size="small"
                   disabled={!authority?.currentAuthority?.includes('allow_update_requests')}
                 />
+              </Popconfirm>
               </span>
             }
             key="2"
