@@ -9,72 +9,168 @@ const { confirm } = Modal;
 
 const MaybeDangerousSelector = (props) => {
   console.log('MaybeDangerousSelector props: ', props);
-  const { child_account, selectedContainer, setContainerState, maybe_account_id } = props;
+  const {
+    child_account,
+    selectedContainer,
+    setContainerState,
+    maybe_account_id,
+    setSwitchChange,
+    setSwitchComment,
+    setSwitchSelect,
+    setSwitchCommentForChange,
+    setSwitchStatusForChange,
+    switchStatusForChange,
+    switchCommentForChange,
+    optionsForSwitchCheck,
+    setSwitchEvent
+  } = props;
   console.log('MaybeDangerousSelector maybe_account_id: ', maybe_account_id);
   const { formatMessage } = useIntl();
 
   const menuDangerousItems = [
     {
       label: 'ordinary',
-      key: '0',
+      value: '0',
     },
     {
       label: 'dangerous',
-      key: '1',
+      value: '1',
     },
     {
       label: 'not set',
-      key: 'empty',
+      value: 'empty',
     },
   ];
 
-  function onDangerousSelect(event) {
-    console.log('onDangerousSelect event: ', event);
-    const { key: eventKey } = event;
+  const [open, setOpen] = useState(false);
 
-    confirm({
-      title: formatMessage({
-        id: 'core.MaybeDangerous',
-        defaultMessage: 'MaybeDangerous',
-      }),
-      content: (
-        <span style={{ paddingLeft: '6em' }}>
-          {menuDangerousItems.find(({ key }) => key === eventKey).label} ({eventKey})
-        </span>
-      ),
-
-      onOk() {
-        zbrtContainerManualMaybeDangerousCnt({
-          method: eventKey === 'empty' ? 'DELETE' : 'POST',
-          account_id: child_account.data?.id ? child_account.data?.id : maybe_account_id,
-          cnt_id: selectedContainer?.id,
-          data: { manual_is_danger: eventKey },
-        }).then(() => {
-          setContainerState();
-        });
+  function onDangerousSend() {
+    //    {menuGondolaItems.find(({ value }) => value === switchStatusForChange.event).label} ({switchStatusForChange.event})
+  if(selectedContainer?.manual_is_danger !== switchStatusForChange.event) {
+    zbrtContainerManualMaybeDangerousCnt({
+      method: switchStatusForChange.event === 'empty' ? 'DELETE' : 'POST',
+      account_id: child_account.data?.id ? child_account.data?.id : maybe_account_id,
+      cnt_id: selectedContainer?.id,
+      data: {
+        manual_is_danger: switchStatusForChange.event,
+        type: switchStatusForChange.selected,
+        comment: switchStatusForChange.comment,
       },
-      onCancel() {},
+    }).then(() => {
+      setContainerState();
     });
+    setSwitchStatusForChange({
+      record_id: "",
+      checked: false,
+      event: "",
+      selected: "",
+      comment: ""
+    });
+  } else {
+    console.log("Значение не поменялось!");
   }
+  setSwitchCommentForChange(false);
+  setSwitchStatusForChange({
+    record_id: "",
+    checked: false,
+    event: "",
+    selected: "",
+    comment: ""
+  });
+}
 
   return (
     <Fragment>
       <span>{formatMessage({ id: 'core.IsDangerous', defaultMessage: 'Dangerous goods' })}</span>
       <br />
 
-      <Dropdown
-        menu={{ onClick: onDangerousSelect, items: menuDangerousItems }}
-        trigger={['click']}
+      <Popover
+        title={`${formatMessage({
+          id: 'core.selectReasonForChange',
+          defaultMessage: 'Select reason for the change',
+        })}?`}
+        content={
+          <Fragment>
+            <Space direction="vertical">
+            <Select
+              options={menuGondolaItems}
+              value={switchStatusForChange.event}
+              onChange={(e) => {
+                setSwitchEvent(selectedContainer.id, e)
+              }}
+              style={{minWidth: '400px'}}
+            />
+
+            <Select
+              value={switchStatusForChange.selected}
+              options={optionsForSwitchCheck}
+              onChange={(e) => {
+                setSwitchSelect(selectedContainer.id, e);
+              }}
+              style={{minWidth: '400px'}}
+            />
+            {switchCommentForChange ?
+              <Input
+                onChange={(e) => setSwitchComment(selectedContainer.id, e.target.value, e)}
+                style={{minWidth: '400px', padding: '5px'}}
+              />
+              :
+              <></>
+            }
+            <Flex gap="small" size="small" justify="flex-end">
+              <Button
+                size="small"
+                onClick={() => {
+                  setSwitchStatusForChange({
+                    record_id: "",
+                    checked: false,
+                    event: "",
+                    selected: "",
+                    comment: ""
+                  });
+                  setSwitchCommentForChange(false);
+                  setOpen(false);
+                }}
+              >
+                {formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+              </Button>
+              <Button
+                type="primary"
+                size="small"
+                onClick={() => {
+                  onDangerousSend();
+                  setOpen(false);
+                }}
+              >
+                {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
+              </Button>
+            </Flex>
+
+            </Space>
+          </Fragment>
+        }
+        trigger="click"
+        open={open}
+        onOpenChange={(e) => setOpen(e)}
       >
-        <a className="ant-dropdown-link" href="#">
+        <Button
+          type="text"
+          className='ant-dropdown-link'
+          onClick={(e) => {
+            setSwitchChange(selectedContainer.id, false, selectedContainer?.manual_is_danger);
+            setOpen(true);
+          }}
+          href="#"
+          style={{ paddingLeft: "0", color: "#1677ff", height: "26px" }}
+        >
           {selectedContainer?.manual_is_danger === '0'
             ? 'ordinary'
             : selectedContainer?.manual_is_danger === '1'
             ? 'dangerous goods'
             : 'not set'}{' '}
           <DownOutlined />
-        </a>
-      </Dropdown>
+        </Button>
+      </Popover>
     </Fragment>
   );
 };
