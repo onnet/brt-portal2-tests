@@ -28,6 +28,8 @@ export default {
   'menu.account_portal.profile': 'Profile',
   'menu.export_permit': 'Export permit',
   'core.Services_provided': 'Services provided',
+  'core.select': 'Select',
+  'core.andReasonForChange': 'and reason for the change',
   'core.Manually_added_services': 'Manually added services',
   'core.New_messages': 'New messages',
   'core.Create_contact': 'Create contact',

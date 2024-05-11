@@ -134,7 +134,7 @@ const ContainerDrawer = (props) => {
   }
 
   const setSwitchSelect = (record_id, value) => {
-    console.log(event);
+    console.log(value);
     if (record_id === switchStatusForChange.record_id) {
       setSwitchStatusForChange({
         record_id: record_id,
@@ -148,6 +148,19 @@ const ContainerDrawer = (props) => {
       setSwitchCommentForChange(true)
     } else {
       setSwitchCommentForChange(false)
+    }
+  }
+
+  const setSwitchEvent = (record_id, value) => {
+    console.log(value);
+    if (record_id === switchStatusForChange.record_id) {
+      setSwitchStatusForChange({
+        record_id: record_id,
+        checked: switchStatusForChange.checked,
+        event: value,
+        selected: switchStatusForChange.selected,
+        comment: switchStatusForChange.comment,
+      });
     }
   }
 
@@ -1658,6 +1671,16 @@ const ContainerDrawer = (props) => {
                           selectedContainer={selectedContainer}
                           setContainerState={setContainerState}
                           maybe_account_id={maybe_account_id}
+                          setSwitchChange={setSwitchChange}
+                          setSwitchSelect={setSwitchSelect}
+                          setSwitchComment={setSwitchComment}
+                          setSwitchCommentForChange={setSwitchCommentForChange}
+                          setSwitchStatusForChange={setSwitchStatusForChange}
+                          switchStatusForChange={switchStatusForChange}
+                          switchCommentForChange={switchCommentForChange}
+                          optionsForSwitchCheck={optionsForSwitchCheck}
+                          setSwitchEvent={setSwitchEvent}
+                          optionsForSwitchCheckCancel={optionsForSwitchCheckCancel}
                         />
                       }
                     />
@@ -1671,6 +1694,16 @@ const ContainerDrawer = (props) => {
                           selectedContainer={selectedContainer}
                           setContainerState={setContainerState}
                           maybe_account_id={maybe_account_id}
+                          setSwitchChange={setSwitchChange}
+                          setSwitchSelect={setSwitchSelect}
+                          setSwitchComment={setSwitchComment}
+                          setSwitchCommentForChange={setSwitchCommentForChange}
+                          setSwitchStatusForChange={setSwitchStatusForChange}
+                          switchStatusForChange={switchStatusForChange}
+                          switchCommentForChange={switchCommentForChange}
+                          optionsForSwitchCheck={optionsForSwitchCheck}
+                          setSwitchEvent={setSwitchEvent}
+                          optionsForSwitchCheckCancel={optionsForSwitchCheckCancel}
                         />
                       }
                     />
@@ -1686,6 +1719,16 @@ const ContainerDrawer = (props) => {
                           selectedContainer={selectedContainer}
                           setContainerState={setContainerState}
                           maybe_account_id={maybe_account_id}
+                          setSwitchChange={setSwitchChange}
+                          setSwitchSelect={setSwitchSelect}
+                          setSwitchComment={setSwitchComment}
+                          setSwitchCommentForChange={setSwitchCommentForChange}
+                          setSwitchStatusForChange={setSwitchStatusForChange}
+                          switchStatusForChange={switchStatusForChange}
+                          switchCommentForChange={switchCommentForChange}
+                          optionsForSwitchCheck={optionsForSwitchCheck}
+                          setSwitchEvent={setSwitchEvent}
+                          optionsForSwitchCheckCancel={optionsForSwitchCheckCancel}
                         />
                       }
                     />
@@ -1699,6 +1742,16 @@ const ContainerDrawer = (props) => {
                           selectedContainer={selectedContainer}
                           setContainerState={setContainerState}
                           maybe_account_id={maybe_account_id}
+                          setSwitchChange={setSwitchChange}
+                          setSwitchSelect={setSwitchSelect}
+                          setSwitchComment={setSwitchComment}
+                          setSwitchCommentForChange={setSwitchCommentForChange}
+                          setSwitchStatusForChange={setSwitchStatusForChange}
+                          switchStatusForChange={switchStatusForChange}
+                          switchCommentForChange={switchCommentForChange}
+                          optionsForSwitchCheck={optionsForSwitchCheck}
+                          setSwitchEvent={setSwitchEvent}
+                          optionsForSwitchCheckCancel={optionsForSwitchCheckCancel}
                         />
                       }
                     />
