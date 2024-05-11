@@ -1680,6 +1680,7 @@ const ContainerDrawer = (props) => {
                           switchCommentForChange={switchCommentForChange}
                           optionsForSwitchCheck={optionsForSwitchCheck}
                           setSwitchEvent={setSwitchEvent}
+                          optionsForSwitchCheckCancel={optionsForSwitchCheckCancel}
                         />
                       }
                     />
@@ -1702,6 +1703,7 @@ const ContainerDrawer = (props) => {
                           switchCommentForChange={switchCommentForChange}
                           optionsForSwitchCheck={optionsForSwitchCheck}
                           setSwitchEvent={setSwitchEvent}
+                          optionsForSwitchCheckCancel={optionsForSwitchCheckCancel}
                         />
                       }
                     />
@@ -1726,6 +1728,7 @@ const ContainerDrawer = (props) => {
                           switchCommentForChange={switchCommentForChange}
                           optionsForSwitchCheck={optionsForSwitchCheck}
                           setSwitchEvent={setSwitchEvent}
+                          optionsForSwitchCheckCancel={optionsForSwitchCheckCancel}
                         />
                       }
                     />
@@ -1748,6 +1751,7 @@ const ContainerDrawer = (props) => {
                           switchCommentForChange={switchCommentForChange}
                           optionsForSwitchCheck={optionsForSwitchCheck}
                           setSwitchEvent={setSwitchEvent}
+                          optionsForSwitchCheckCancel={optionsForSwitchCheckCancel}
                         />
                       }
                     />

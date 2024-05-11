@@ -1,11 +1,9 @@
 import { DownOutlined } from '@ant-design/icons';
-import { Dropdown, Modal, Popover, Select, Input, Button, Space, Flex } from 'antd';
+import { Popover, Select, Input, Button, Space, Flex } from 'antd';
 import { Fragment, useState } from 'react';
 import { connect, useIntl } from 'umi';
 
 import { zbrtContainerManualMaybeGondolaCnt } from '@/pages/brt-portal/services/zbrt';
-
-const { confirm } = Modal;
 
 const MaybeGondolaSelector = (props) => {
   console.log('MaybeGondolaSelector props: ', props);
@@ -22,7 +20,8 @@ const MaybeGondolaSelector = (props) => {
     switchStatusForChange,
     switchCommentForChange,
     optionsForSwitchCheck,
-    setSwitchEvent
+    setSwitchEvent,
+    optionsForSwitchCheckCancel
   } = props;
   console.log('MaybeGondolaSelector maybe_account_id: ', maybe_account_id);
 
@@ -44,6 +43,7 @@ const MaybeGondolaSelector = (props) => {
   ];
 
   const [open, setOpen] = useState(false);
+  const [disabled, setDisabled] = useState(true);
 
   function onUserPrivilegeSend() {
       //    {menuGondolaItems.find(({ value }) => value === switchStatusForChange.event).label} ({switchStatusForChange.event})
@@ -80,6 +80,27 @@ const MaybeGondolaSelector = (props) => {
     });
   }
 
+  const checkDisabled = (type, e) => {
+    let selected = switchStatusForChange.selected;
+    let comment = switchStatusForChange.comment;
+    if (type === "select") {
+      selected = e;
+    }
+    if (type === "comment") {
+      comment = e;
+    }
+    if (selected === "other" || selected === "adjustmentBatches" || selected === "adjustmentCancel") {
+      if (comment !== "") {
+        setDisabled(false);
+      } else {
+        setDisabled(true);
+      }
+    } else if (selected !== "") {
+      setDisabled(false);
+    } else {
+      setDisabled(true);
+    }
+  }
   return (
     <Fragment>
       <span>
@@ -91,15 +112,27 @@ const MaybeGondolaSelector = (props) => {
       <br />
       <Popover
         title={`${formatMessage({
-          id: 'core.selectReasonForChange',
-          defaultMessage: 'Select reason for the change',
-        })}?`}
+          id: 'core.select',
+          defaultMessage: 'Select',
+        })} ${formatMessage({
+          id: 'core.WagonType',
+          defaultMessage: 'Wagon type',
+        })} ${formatMessage({
+          id: 'core.andReasonForChange',
+          defaultMessage: 'and reason for the change',
+        })}`}
+
         content={
           <Fragment>
             <Space direction="vertical">
             <Select
               options={menuGondolaItems}
-              value={switchStatusForChange.event}
+              value={
+                switchStatusForChange.event === undefined ?
+                "empty"
+                :
+                switchStatusForChange.event
+              }
               onChange={(e) => {
                 setSwitchEvent(selectedContainer.id, e)
               }}
@@ -108,19 +141,28 @@ const MaybeGondolaSelector = (props) => {
 
             <Select
               value={switchStatusForChange.selected}
-              options={optionsForSwitchCheck}
+              options={
+                switchStatusForChange.event === 'empty' ?
+                  optionsForSwitchCheckCancel
+                  :
+                  optionsForSwitchCheck
+                }
               onChange={(e) => {
                 setSwitchSelect(selectedContainer.id, e);
+                checkDisabled("select", e);
               }}
               style={{minWidth: '400px'}}
             />
             {switchCommentForChange ?
               <Input
-                onChange={(e) => setSwitchComment(selectedContainer.id, e.target.value, e)}
+                onChange={(e) => {
+                  setSwitchComment(selectedContainer.id, e.target.value, e);
+                  checkDisabled("comment", e.target.value);
+                }}
                 style={{minWidth: '400px', padding: '5px'}}
               />
               :
-              <></>
+              null
             }
             <Flex gap="small" size="small" justify="flex-end">
               <Button
@@ -135,6 +177,7 @@ const MaybeGondolaSelector = (props) => {
                   });
                   setSwitchCommentForChange(false);
                   setOpen(false);
+                  setDisabled(true);
                 }}
               >
                 {formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
@@ -145,7 +188,9 @@ const MaybeGondolaSelector = (props) => {
                 onClick={() => {
                   onUserPrivilegeSend();
                   setOpen(false);
+                  setDisabled(true);
                 }}
+                disabled={disabled}
               >
                 {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
               </Button>

@@ -1,11 +1,9 @@
 import { DownOutlined } from '@ant-design/icons';
-import { Dropdown, Modal } from 'antd';
-import { Fragment } from 'react';
+import { Popover, Select, Input, Button, Space, Flex } from 'antd';
+import { Fragment, useState } from 'react';
 import { connect, useIntl } from 'umi';
 
 import { zbrtContainerManualMaybeDangerousCnt } from '@/pages/brt-portal/services/zbrt';
-
-const { confirm } = Modal;
 
 const MaybeDangerousSelector = (props) => {
   console.log('MaybeDangerousSelector props: ', props);
@@ -22,7 +20,8 @@ const MaybeDangerousSelector = (props) => {
     switchStatusForChange,
     switchCommentForChange,
     optionsForSwitchCheck,
-    setSwitchEvent
+    setSwitchEvent,
+    optionsForSwitchCheckCancel
   } = props;
   console.log('MaybeDangerousSelector maybe_account_id: ', maybe_account_id);
   const { formatMessage } = useIntl();
@@ -43,6 +42,7 @@ const MaybeDangerousSelector = (props) => {
   ];
 
   const [open, setOpen] = useState(false);
+  const [disabled, setDisabled] = useState(true);
 
   function onDangerousSend() {
     //    {menuGondolaItems.find(({ value }) => value === switchStatusForChange.event).label} ({switchStatusForChange.event})
@@ -77,7 +77,29 @@ const MaybeDangerousSelector = (props) => {
     selected: "",
     comment: ""
   });
-}
+  }
+
+  const checkDisabled = (type, e) => {
+    let selected = switchStatusForChange.selected;
+    let comment = switchStatusForChange.comment;
+    if (type === "select") {
+      selected = e;
+    }
+    if (type === "comment") {
+      comment = e;
+    }
+    if (selected === "other" || selected === "adjustmentBatches" || selected === "adjustmentCancel") {
+      if (comment !== "") {
+        setDisabled(false);
+      } else {
+        setDisabled(true);
+      }
+    } else if (selected !== "") {
+      setDisabled(false);
+    } else {
+      setDisabled(true);
+    }
+  }
 
   return (
     <Fragment>
@@ -86,15 +108,26 @@ const MaybeDangerousSelector = (props) => {
 
       <Popover
         title={`${formatMessage({
-          id: 'core.selectReasonForChange',
-          defaultMessage: 'Select reason for the change',
-        })}?`}
+          id: 'core.select',
+          defaultMessage: 'Select',
+        })} ${formatMessage({
+          id: 'core.MaybeDangerous',
+          defaultMessage: 'Dangerous',
+        })} ${formatMessage({
+          id: 'core.andReasonForChange',
+          defaultMessage: 'and reason for the change',
+        })}`}
         content={
           <Fragment>
             <Space direction="vertical">
             <Select
-              options={menuGondolaItems}
-              value={switchStatusForChange.event}
+              options={menuDangerousItems}
+              value={
+                switchStatusForChange.event === undefined ?
+                "empty"
+                :
+                switchStatusForChange.event
+              }
               onChange={(e) => {
                 setSwitchEvent(selectedContainer.id, e)
               }}
@@ -103,15 +136,24 @@ const MaybeDangerousSelector = (props) => {
 
             <Select
               value={switchStatusForChange.selected}
-              options={optionsForSwitchCheck}
+              options={
+                switchStatusForChange.event === 'empty' ?
+                  optionsForSwitchCheckCancel
+                  :
+                  optionsForSwitchCheck
+                }
               onChange={(e) => {
                 setSwitchSelect(selectedContainer.id, e);
+                checkDisabled("select", e);
               }}
               style={{minWidth: '400px'}}
             />
             {switchCommentForChange ?
               <Input
-                onChange={(e) => setSwitchComment(selectedContainer.id, e.target.value, e)}
+                onChange={(e) => {
+                  setSwitchComment(selectedContainer.id, e.target.value, e);
+                  checkDisabled("comment", e.target.value);
+                }}
                 style={{minWidth: '400px', padding: '5px'}}
               />
               :
@@ -141,6 +183,7 @@ const MaybeDangerousSelector = (props) => {
                   onDangerousSend();
                   setOpen(false);
                 }}
+                disabled={disabled}
               >
                 {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
               </Button>
@@ -159,6 +202,7 @@ const MaybeDangerousSelector = (props) => {
           onClick={(e) => {
             setSwitchChange(selectedContainer.id, false, selectedContainer?.manual_is_danger);
             setOpen(true);
+            setDisabled(true);
           }}
           href="#"
           style={{ paddingLeft: "0", color: "#1677ff", height: "26px" }}

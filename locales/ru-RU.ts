@@ -22,6 +22,8 @@ export default {
   'menu.account_portal.profile': ' Профиль',
   'menu.export_permit': 'Разрешение на экспорт',
   'core.Services_provided': 'Оказанные услуги',
+  'core.select': 'Укажите',
+  'core.andReasonForChange': 'и причину изменения',
   'core.Manually_added_services': 'Услуги, добавленные вручную',
   'core.New_messages': 'Новые сообщения',
   'core.Create_contact': 'Создать контакт',
