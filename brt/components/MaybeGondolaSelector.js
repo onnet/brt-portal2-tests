@@ -21,7 +21,8 @@ const MaybeGondolaSelector = (props) => {
     switchCommentForChange,
     optionsForSwitchCheck,
     setSwitchEvent,
-    optionsForSwitchCheckCancel
+    optionsForSwitchCheckCancel,
+    authority
   } = props;
   console.log('MaybeGondolaSelector maybe_account_id: ', maybe_account_id);
 
@@ -110,121 +111,131 @@ const MaybeGondolaSelector = (props) => {
         })}
       </span>
       <br />
-      <Popover
-        title={`${formatMessage({
-          id: 'core.select',
-          defaultMessage: 'Select',
-        })} ${formatMessage({
-          id: 'core.WagonType',
-          defaultMessage: 'Wagon type',
-        })} ${formatMessage({
-          id: 'core.andReasonForChange',
-          defaultMessage: 'and reason for the change',
-        })}`}
+      {authority?.currentAuthority?.includes('customer_support_billing_corrections') ||
+       authority?.currentAuthority?.includes('all_billing_corrections') ? (
+        <span>
+          <Popover
+            title={`${formatMessage({
+              id: 'core.select',
+              defaultMessage: 'Select',
+            })} ${formatMessage({
+              id: 'core.WagonType',
+              defaultMessage: 'Wagon type',
+            })} ${formatMessage({
+              id: 'core.andReasonForChange',
+              defaultMessage: 'and reason for the change',
+            })}`}
+            content={
+              <Space direction="vertical">
+                <Select
+                  options={menuGondolaItems}
+                  value={
+                    switchStatusForChange.event === undefined ?
+                    "empty"
+                    :
+                    switchStatusForChange.event
+                  }
+                  onChange={(e) => {
+                    setSwitchEvent(selectedContainer.id, e)
+                  }}
+                  style={{minWidth: '400px'}}
+                />
 
-        content={
-          <Fragment>
-            <Space direction="vertical">
-            <Select
-              options={menuGondolaItems}
-              value={
-                switchStatusForChange.event === undefined ?
-                "empty"
-                :
-                switchStatusForChange.event
-              }
-              onChange={(e) => {
-                setSwitchEvent(selectedContainer.id, e)
-              }}
-              style={{minWidth: '400px'}}
-            />
-
-            <Select
-              value={switchStatusForChange.selected}
-              options={
-                switchStatusForChange.event === 'empty' ?
-                  optionsForSwitchCheckCancel
+                <Select
+                  value={switchStatusForChange.selected}
+                  options={
+                    switchStatusForChange.event === 'empty' ?
+                      optionsForSwitchCheckCancel
+                      :
+                      optionsForSwitchCheck
+                    }
+                  onChange={(e) => {
+                    setSwitchSelect(selectedContainer.id, e);
+                    checkDisabled("select", e);
+                  }}
+                  style={{minWidth: '400px'}}
+                />
+                {switchCommentForChange ?
+                  <Input
+                    onChange={(e) => {
+                      setSwitchComment(selectedContainer.id, e.target.value, e);
+                      checkDisabled("comment", e.target.value);
+                    }}
+                    style={{minWidth: '400px', padding: '5px'}}
+                  />
                   :
-                  optionsForSwitchCheck
+                  null
                 }
-              onChange={(e) => {
-                setSwitchSelect(selectedContainer.id, e);
-                checkDisabled("select", e);
-              }}
-              style={{minWidth: '400px'}}
-            />
-            {switchCommentForChange ?
-              <Input
-                onChange={(e) => {
-                  setSwitchComment(selectedContainer.id, e.target.value, e);
-                  checkDisabled("comment", e.target.value);
-                }}
-                style={{minWidth: '400px', padding: '5px'}}
-              />
-              :
-              null
+                <Flex gap="small" size="small" justify="flex-end">
+                  <Button
+                    size="small"
+                    onClick={() => {
+                      setSwitchStatusForChange({
+                        record_id: "",
+                        checked: false,
+                        event: "",
+                        selected: "",
+                        comment: ""
+                      });
+                      setSwitchCommentForChange(false);
+                      setOpen(false);
+                      setDisabled(true);
+                    }}
+                  >
+                    {formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+                  </Button>
+                  <Button
+                    type="primary"
+                    size="small"
+                    onClick={() => {
+                      onUserPrivilegeSend();
+                      setOpen(false);
+                      setDisabled(true);
+                    }}
+                    disabled={disabled}
+                  >
+                    {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
+                  </Button>
+                </Flex>
+              </Space>
             }
-            <Flex gap="small" size="small" justify="flex-end">
-              <Button
-                size="small"
-                onClick={() => {
-                  setSwitchStatusForChange({
-                    record_id: "",
-                    checked: false,
-                    event: "",
-                    selected: "",
-                    comment: ""
-                  });
-                  setSwitchCommentForChange(false);
-                  setOpen(false);
-                  setDisabled(true);
-                }}
-              >
-                {formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
-              </Button>
-              <Button
-                type="primary"
-                size="small"
-                onClick={() => {
-                  onUserPrivilegeSend();
-                  setOpen(false);
-                  setDisabled(true);
-                }}
-                disabled={disabled}
-              >
-                {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
-              </Button>
-            </Flex>
-
-            </Space>
-          </Fragment>
-        }
-        trigger="click"
-        open={open}
-        onOpenChange={(e) => setOpen(e)}
-      >
-        <Button
-          type="text"
-          className='ant-dropdown-link'
-          onClick={(e) => {
-            setSwitchChange(selectedContainer.id, false, selectedContainer?.manual_inv_plan_car_type_code);
-            setOpen(true);
-          }}
-          href="#"
-          style={{ paddingLeft: "0", color: "#1677ff", height: "26px" }}
-        >
-          {selectedContainer?.manual_inv_plan_car_type_code === '60'
-            ? 'gondola'
-            : selectedContainer?.manual_inv_plan_car_type_code === '96'
-            ? 'platform'
-            : 'not set'}{' '}
-          <DownOutlined /> 
-        </Button>
-      </Popover>
+            trigger="click"
+            open={open}
+            onOpenChange={(e) => setOpen(e)}
+          >
+          <Button
+            type="text"
+            className='ant-dropdown-link'
+            onClick={(e) => {
+              setSwitchChange(selectedContainer.id, false, selectedContainer?.manual_inv_plan_car_type_code);
+              setOpen(true);
+            }}
+            href="#"
+            style={{ paddingLeft: "0", color: "#1677ff", height: "26px" }}
+          >
+            {selectedContainer?.manual_inv_plan_car_type_code === '60'
+              ? 'gondola'
+              : selectedContainer?.manual_inv_plan_car_type_code === '96'
+              ? 'platform'
+              : 'not set'}{' '}
+            <DownOutlined /> 
+          </Button>
+        </Popover>
+      </span>)
+      :
+      <span>
+        {selectedContainer?.manual_inv_plan_car_type_code === '60'
+        ? 'gondola'
+        : selectedContainer?.manual_inv_plan_car_type_code === '96'
+        ? 'platform'
+        : 'not set'}
+      </span>
+      }
     </Fragment>
   );
 };
 
-export default connect(({ child_account }) => ({
+export default connect(({ child_account, authority }) => ({
   child_account,
+  authority,
 }))(MaybeGondolaSelector);

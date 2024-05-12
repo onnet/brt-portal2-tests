@@ -924,7 +924,7 @@ const ServicesProvided = (props) => {
                   title={`${formatMessage({
                     id: 'core.selectReasonForChange',
                     defaultMessage: 'Select reason for the change',
-                  })}?`}
+                  })}`}
                   description={
                     <Fragment>
                       <Select
