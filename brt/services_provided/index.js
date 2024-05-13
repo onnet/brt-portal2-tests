@@ -15,7 +15,10 @@ import {
   DatePicker,
   Input,
   Popconfirm,
+  Popover,
   Select,
+  Space,
+  Flex,
   Switch,
   Table,
   Tooltip,
@@ -77,6 +80,13 @@ const ServicesProvided = (props) => {
   const [isOneTimeSvcDrawerVisible, setIsOneTimeSvcDrawerVisible] = useState(false);
   const [dailyFeeDocId, setDailyFeeDocId] = useState(false);
   const [dailyFeeDocDate, setDailyFeeDocDate] = useState(false);
+             
+const [openManualServicesSwitch, setOpenManualServicesSwitch] = useState(false);
+const [noOtherServicesCalcSwitch, setNoOtherServicesCalcSwitch] = useState(false);
+const [noStorageServicesCalcSwitch, setNoStorageServicesCalcSwitch] = useState(false);
+const [noSetOfServicesCalcSwitch, setNoSetOfServicesCalcSwitch] = useState(false);
+const [disabled, setDisabled] = useState(true);
+
   const [switchStatusForChange, setSwitchStatusForChange] = useState({
     record_id: '',
     checked: false,
@@ -114,6 +124,27 @@ const ServicesProvided = (props) => {
   }, [kz_account, brt_child_account, child_account, createdTo, createdFrom, authority]);
 
   //  if (!child_account?.data?.id) history.push('/int/brt/general_info');
+  const checkDisabled = (type, e) => {
+    let selected = switchStatusForChange.selected;
+    let comment = switchStatusForChange.comment;
+    if (type === "select") {
+      selected = e;
+    }
+    if (type === "comment") {
+      comment = e;
+    }
+    if (selected === "other" || selected === "adjustmentBatches" || selected === "adjustmentCancel") {
+      if (comment !== "") {
+        setDisabled(false);
+      } else {
+        setDisabled(true);
+      }
+    } else if (selected !== "") {
+      setDisabled(false);
+    } else {
+      setDisabled(true);
+    }
+  }
 
   function SetSalesState() {
     setDataSourceLoading(true);
@@ -920,13 +951,13 @@ const ServicesProvided = (props) => {
                       defaultMessage: 'bill manually added services only',
                     })}: `
                   : null}
-                <Popconfirm
+                <Popover
                   title={`${formatMessage({
                     id: 'core.selectReasonForChange',
                     defaultMessage: 'Select reason for the change',
                   })}`}
-                  description={
-                    <Fragment>
+                  content={
+                    <Space direction="vertical">
                       <Select
                         defaultValue={switchStatusForChange.selected}
                         value={switchStatusForChange.selected}
@@ -936,36 +967,58 @@ const ServicesProvided = (props) => {
                             : optionsForSwitchCheckCancel
                         }
                         onChange={(e) => {
-                          console.log(record?.manual_services_only);
                           setSwitchSelect(record.id, e);
+                          checkDisabled("select", e);
                         }}
                         style={{ minWidth: '400px' }}
                       />
                       {switchCommentForChange ? (
                         <Input
-                          onChange={(e) => setSwitchComment(record.id, e.target.value, e)}
+                          onChange={(e) => {
+                            setSwitchComment(record.id, e.target.value, e);
+                            checkDisabled("comment", e.target.value);
+                          }}
                           style={{ minWidth: '400px', padding: '5px' }}
                         />
                       ) : (
                         <></>
                       )}
-                    </Fragment>
+                      <Flex gap="small" size="small" justify="flex-end">
+                        <Button
+                          size="small"
+                          onClick={() => {
+                            setSwitchStatusForChange({
+                              record_id: "",
+                              checked: false,
+                              event: "",
+                              selected: "",
+                              comment: ""
+                            });
+                            setSwitchCommentForChange(false);
+                            setOpenManualServicesSwitch(false);
+                            setDisabled(true);
+                          }}
+                        >
+                          {formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+                        </Button>
+                        <Button
+                          type="primary"
+                          size="small"
+                          onClick={() => {
+                            onManualServicesOnlyChangeConfirm(record?.id);
+                            setOpenManualServicesSwitch(false);
+                            setDisabled(true);
+                          }}
+                          disabled={disabled}
+                        >
+                          {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
+                        </Button>
+                      </Flex>
+                    </Space>
                   }
-                  okText={formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
-                  cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
-                  onConfirm={(e) => {
-                    onManualServicesOnlyChangeConfirm(record?.id);
-                  }}
-                  onCancel={() => {
-                    setSwitchStatusForChange({
-                      record_id: '',
-                      checked: false,
-                      event: '',
-                      selected: '',
-                      comment: '',
-                    });
-                    setSwitchCommentForChange(false);
-                  }}
+                  trigger="click"
+                  open={openManualServicesSwitch}
+                  onOpenChange={(e) => setOpenManualServicesSwitch(e)}
                 >
                   <Switch
                     key={`switch${record?.id}`}
@@ -979,7 +1032,7 @@ const ServicesProvided = (props) => {
                     size="small"
                     disabled={!authority?.currentAuthority?.includes('allow_update_requests')}
                   />
-                </Popconfirm>
+                </Popover>
               </span>
             ) : null}
             {authority?.currentAuthority?.includes('customer_support_billing_corrections') ||
@@ -991,13 +1044,13 @@ const ServicesProvided = (props) => {
                       defaultMessage: 'no_other_services_calc',
                     })}: `
                   : null}
-                <Popconfirm
+                <Popover
                   title={`${formatMessage({
                     id: 'core.selectReasonForChange',
                     defaultMessage: 'Select reason for the change',
                   })}?`}
-                  description={
-                    <Fragment>
+                  content={
+                    <Space direction="vertical">
                       <Select
                         defaultValue={switchStatusForChange.selected}
                         value={switchStatusForChange.selected}
@@ -1007,36 +1060,58 @@ const ServicesProvided = (props) => {
                             : optionsForSwitchCheckCancel
                         }
                         onChange={(e) => {
-                          console.log(record?.no_other_services_calc);
                           setSwitchSelect(record.id, e);
+                          checkDisabled("select", e);
                         }}
                         style={{ minWidth: '400px' }}
                       />
                       {switchCommentForChange ? (
                         <Input
-                          onChange={(e) => setSwitchComment(record.id, e.target.value, e)}
+                          onChange={(e) => {
+                            setSwitchComment(record.id, e.target.value, e);
+                            checkDisabled("comment", e.target.value);
+                          }}
                           style={{ minWidth: '400px', padding: '5px' }}
                         />
                       ) : (
                         <></>
                       )}
-                    </Fragment>
+                      <Flex gap="small" size="small" justify="flex-end">
+                        <Button
+                          size="small"
+                          onClick={() => {
+                            setSwitchStatusForChange({
+                              record_id: "",
+                              checked: false,
+                              event: "",
+                              selected: "",
+                              comment: ""
+                            });
+                            setSwitchCommentForChange(false);
+                            setNoOtherServicesCalcSwitch(false);
+                            setDisabled(true);
+                          }}
+                        >
+                          {formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+                        </Button>
+                        <Button
+                          type="primary"
+                          size="small"
+                          onClick={() => {
+                            onNoOtherServicesCalcChangeConfirm(record?.id);
+                            setNoOtherServicesCalcSwitch(false);
+                            setDisabled(true);
+                          }}
+                          disabled={disabled}
+                        >
+                          {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
+                        </Button>
+                      </Flex>
+                    </Space>
                   }
-                  okText={formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
-                  cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
-                  onConfirm={(e) => {
-                    onNoOtherServicesCalcChangeConfirm(record?.id);
-                  }}
-                  onCancel={() => {
-                    setSwitchStatusForChange({
-                      record_id: '',
-                      checked: false,
-                      event: '',
-                      selected: '',
-                      comment: '',
-                    });
-                    setSwitchCommentForChange(false);
-                  }}
+                  trigger="click"
+                  open={noOtherServicesCalcSwitch}
+                  onOpenChange={(e) => setNoOtherServicesCalcSwitch(e)}
                 >
                   <Switch
                     key={`switch${record?.id}`}
@@ -1050,7 +1125,7 @@ const ServicesProvided = (props) => {
                     size="small"
                     disabled={!authority?.currentAuthority?.includes('allow_update_requests')}
                   />
-                </Popconfirm>
+                </Popover>
               </span>
             ) : null}
             {authority?.currentAuthority?.includes('customer_support_billing_corrections') ||
@@ -1062,13 +1137,13 @@ const ServicesProvided = (props) => {
                       defaultMessage: 'no_storage_services_calc',
                     })}: `
                   : null}
-                <Popconfirm
+                <Popover
                   title={`${formatMessage({
                     id: 'core.selectReasonForChange',
                     defaultMessage: 'Select reason for the change',
                   })}?`}
-                  description={
-                    <Fragment>
+                  content={
+                    <Space direction="vertical">
                       <Select
                         defaultValue={switchStatusForChange.selected}
                         value={switchStatusForChange.selected}
@@ -1078,36 +1153,58 @@ const ServicesProvided = (props) => {
                             : optionsForSwitchCheckCancel
                         }
                         onChange={(e) => {
-                          console.log(record?.no_storage_services_calc);
                           setSwitchSelect(record.id, e);
+                          checkDisabled("select", e);
                         }}
                         style={{ minWidth: '400px' }}
                       />
                       {switchCommentForChange ? (
                         <Input
-                          onChange={(e) => setSwitchComment(record.id, e.target.value, e)}
+                          onChange={(e) => {
+                            setSwitchComment(record.id, e.target.value, e);
+                            checkDisabled("comment", e.target.value);
+                          }}
                           style={{ minWidth: '400px', padding: '5px' }}
                         />
                       ) : (
                         <></>
                       )}
-                    </Fragment>
+                      <Flex gap="small" size="small" justify="flex-end">
+                        <Button
+                          size="small"
+                          onClick={() => {
+                            setSwitchStatusForChange({
+                              record_id: "",
+                              checked: false,
+                              event: "",
+                              selected: "",
+                              comment: ""
+                            });
+                            setSwitchCommentForChange(false);
+                            setNoStorageServicesCalcSwitch(false);
+                            setDisabled(true);
+                          }}
+                        >
+                          {formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+                        </Button>
+                        <Button
+                          type="primary"
+                          size="small"
+                          onClick={() => {
+                            onNoStorageServicesCalcChangeConfirm(record?.id);
+                            setNoStorageServicesCalcSwitch(false);
+                            setDisabled(true);
+                          }}
+                          disabled={disabled}
+                        >
+                          {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
+                        </Button>
+                      </Flex>
+                    </Space>
                   }
-                  okText={formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
-                  cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
-                  onConfirm={(e) => {
-                    onNoStorageServicesCalcChangeConfirm(record?.id);
-                  }}
-                  onCancel={() => {
-                    setSwitchStatusForChange({
-                      record_id: '',
-                      checked: false,
-                      event: '',
-                      selected: '',
-                      comment: '',
-                    });
-                    setSwitchCommentForChange(false);
-                  }}
+                  trigger="click"
+                  open={noStorageServicesCalcSwitch}
+                  onOpenChange={(e) => setNoStorageServicesCalcSwitch(e)}
                 >
                   <Switch
                     key={`switch${record?.id}`}
@@ -1121,7 +1218,7 @@ const ServicesProvided = (props) => {
                     size="small"
                     disabled={!authority?.currentAuthority?.includes('allow_update_requests')}
                   />
-                </Popconfirm>
+                </Popover>
               </span>
             ) : null}
             {authority?.currentAuthority?.includes('customer_support_billing_corrections') ||
@@ -1133,13 +1230,13 @@ const ServicesProvided = (props) => {
                       defaultMessage: 'no_set_of_services_calc',
                     })}: `
                   : null}
-                <Popconfirm
+                <Popover
                   title={`${formatMessage({
                     id: 'core.selectReasonForChange',
                     defaultMessage: 'Select reason for the change',
                   })}?`}
-                  description={
-                    <Fragment>
+                  content={
+                    <Space direction="vertical">
                       <Select
                         defaultValue={switchStatusForChange.selected}
                         value={switchStatusForChange.selected}
@@ -1149,36 +1246,58 @@ const ServicesProvided = (props) => {
                             : optionsForSwitchCheckCancel
                         }
                         onChange={(e) => {
-                          console.log(record?.no_set_of_services_calc);
                           setSwitchSelect(record.id, e);
+                          checkDisabled("select", e);
                         }}
                         style={{ minWidth: '400px' }}
                       />
                       {switchCommentForChange ? (
                         <Input
-                          onChange={(e) => setSwitchComment(record.id, e.target.value, e)}
+                          onChange={(e) => {
+                            setSwitchComment(record.id, e.target.value, e);
+                            checkDisabled("comment", e.target.value);
+                          }}
                           style={{ minWidth: '400px', padding: '5px' }}
                         />
                       ) : (
                         <></>
                       )}
-                    </Fragment>
+                      <Flex gap="small" size="small" justify="flex-end">
+                        <Button
+                          size="small"
+                          onClick={() => {
+                            setSwitchStatusForChange({
+                              record_id: "",
+                              checked: false,
+                              event: "",
+                              selected: "",
+                              comment: ""
+                            });
+                            setSwitchCommentForChange(false);
+                            setNoSetOfServicesCalcSwitch(false);
+                            setDisabled(true);
+                          }}
+                        >
+                          {formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+                        </Button>
+                        <Button
+                          type="primary"
+                          size="small"
+                          onClick={() => {
+                            onNoSetOfServicesCalcChangeConfirm(record?.id);
+                            setNoSetOfServicesCalcSwitch(false);
+                            setDisabled(true);
+                          }}
+                          disabled={disabled}
+                        >
+                          {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
+                        </Button>
+                      </Flex>
+                    </Space>
                   }
-                  okText={formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
-                  cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
-                  onConfirm={(e) => {
-                    onNoSetOfServicesCalcChangeConfirm(record?.id);
-                  }}
-                  onCancel={() => {
-                    setSwitchStatusForChange({
-                      record_id: '',
-                      checked: false,
-                      event: '',
-                      selected: '',
-                      comment: '',
-                    });
-                    setSwitchCommentForChange(false);
-                  }}
+                  trigger="click"
+                  open={noSetOfServicesCalcSwitch}
+                  onOpenChange={(e) => setNoSetOfServicesCalcSwitch(e)}
                 >
                   <Switch
                     key={`switch${record?.id}`}
@@ -1192,7 +1311,7 @@ const ServicesProvided = (props) => {
                     size="small"
                     disabled={!authority?.currentAuthority?.includes('allow_update_requests')}
                   />
-                </Popconfirm>
+                </Popover>
               </span>
             ) : null}
           </Fragment>
