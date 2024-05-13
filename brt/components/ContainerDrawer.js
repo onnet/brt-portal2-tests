@@ -1063,163 +1063,169 @@ const ContainerDrawer = (props) => {
                           </span>
                           {authority?.currentAuthority?.includes('allow_update_requests') ? (
                             <span>
-                              {selectedContainer?.manual_discharge_event_ts ? (
-                                <Popover
-                                  title={`${formatMessage({
-                                    id: 'core.selectReasonForChange',
-                                    defaultMessage: 'Select reason for the change',
-                                  })}`}
-                                  content={
-                                    <Space direction="vertical">
-                                      <Select
-                                        defaultValue={switchStatusForChange.selected}
-                                        value={switchStatusForChange.selected}
-                                        options={optionsForSwitchCheckCancel}
-                                        onChange={(e) => {
-                                          setSwitchSelect(selectedContainer.id, e);
-                                          checkDisabled("select", e);
+                              {authority?.currentAuthority?.includes('all_billing_corrections') ? (
+                                <span>
+                                  {selectedContainer?.manual_discharge_event_ts ? (
+                                    <Popover
+                                      title={`${formatMessage({
+                                        id: 'core.selectReasonForChange',
+                                        defaultMessage: 'Select reason for the change',
+                                      })}`}
+                                      content={
+                                        <Space direction="vertical">
+                                          <Select
+                                            defaultValue={switchStatusForChange.selected}
+                                            value={switchStatusForChange.selected}
+                                            options={optionsForSwitchCheckCancel}
+                                            onChange={(e) => {
+                                              setSwitchSelect(selectedContainer.id, e);
+                                              checkDisabled("select", e);
+                                            }}
+                                            style={{minWidth: '400px'}}
+                                          />
+                                          {switchCommentForChange ?
+                                            <Input
+                                              onChange={(e) => {
+                                                setSwitchComment(selectedContainer.id, e.target.value, e);
+                                                checkDisabled("comment", e.target.value);
+                                              }}
+                                              style={{minWidth: '400px', padding: '5px'}}
+                                            />
+                                            :
+                                            null
+                                          }
+                                          <Flex gap="small" size="small" justify="flex-end">
+                                            <Button
+                                              size="small"
+                                              onClick={() => {
+                                                setSwitchStatusForChange({
+                                                  record_id: "",
+                                                  checked: false,
+                                                  event: "",
+                                                  selected: "",
+                                                  comment: ""
+                                                });
+                                                setOpenStartKTKDelete(false);
+                                                setDisabled(true);
+                                              }}
+                                            >
+                                            {formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+                                            </Button>
+                                            <Button
+                                              type="primary"
+                                              size="small"
+                                              onClick={() => {
+                                                deleteManualDischargeEvent();
+                                                setOpenStartKTKDelete(false);
+                                                setDisabled(true);
+                                              }}
+                                              disabled={disabled}
+                                            >
+                                              {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
+                                            </Button>
+                                          </Flex>
+                                        </Space>
+                                      }
+                                      trigger="click"
+                                      open={openStartKTKDelete}
+                                      onOpenChange={(e) => setOpenStartKTKDelete(e)}
+                                    >
+                                      <DeleteOutlined
+                                        style={{ marginLeft: '1em' }}
+                                        onClick={(e) => {
+                                          console.log("deleteManualDischargeEvent");
+                                          setSwitchChange(selectedContainer.id, false, e)
                                         }}
-                                        style={{minWidth: '400px'}}
                                       />
-                                      {switchCommentForChange ?
-                                        <Input
+                                    </Popover>                      
+                                  ) : null}
+                                </span>) : null}
+
+                              <br />
+                              {authority?.currentAuthority?.includes('all_billing_corrections') ? (
+                                <span>
+                                  <span>Изменить дату </span>
+                                  <DatePicker onChange={onManualDischargeEventChange} />
+                                  <Popover
+                                    title={`${formatMessage({
+                                      id: 'core.selectReasonForChange',
+                                      defaultMessage: 'Select reason for the change',
+                                    })}`}
+                                    content={
+                                      <Space direction="vertical">
+                                        <Select
+                                          defaultValue={switchStatusForChange.selected}
+                                          value={switchStatusForChange.selected}
+                                          options={optionsForSwitchCheck}
                                           onChange={(e) => {
-                                            setSwitchComment(selectedContainer.id, e.target.value, e);
-                                            checkDisabled("comment", e.target.value);
+                                            setSwitchSelect(selectedContainer.id, e);
+                                            checkDisabled("select", e);
                                           }}
-                                          style={{minWidth: '400px', padding: '5px'}}
+                                          style={{minWidth: '400px'}}
+                                        />
+                                        {switchCommentForChange ?
+                                          <Input
+                                            onChange={(e) => {
+                                              setSwitchComment(selectedContainer.id, e.target.value, e);
+                                              checkDisabled("comment", e.target.value);
+                                            }}
+                                            style={{minWidth: '400px', padding: '5px'}}
+                                          />
+                                          :
+                                          null
+                                        }
+                                        <Flex gap="small" size="small" justify="flex-end">
+                                          <Button
+                                            size="small"
+                                            onClick={() => {
+                                              setSwitchStatusForChange({
+                                                record_id: "",
+                                                checked: false,
+                                                event: "",
+                                                selected: "",
+                                                comment: ""
+                                              });
+                                              setSwitchCommentForChange(false);
+                                              setOpenStartKTKDate(false);
+                                              setDisabled(true);
+                                            }}
+                                          >
+                                            {formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+                                          </Button>
+                                          <Button
+                                            type="primary"
+                                            size="small"
+                                            onClick={() => {
+                                              setManualDischargeEvent();
+                                              setOpenStartKTKDate(false);
+                                              setDisabled(true);
+                                            }}
+                                            disabled={disabled}
+                                          >
+                                            {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
+                                          </Button>
+                                        </Flex>
+                                      </Space>
+                                    }
+                                    trigger="click"
+                                    open={openStartKTKDate}
+                                    onOpenChange={(e) => setOpenStartKTKDate(e)}
+                                  >
+                                    {
+                                      dischargeEventDate !== false ?
+                                        <SaveOutlined
+                                          style={{ marginLeft: '1em' }}
+                                          onClick={(e) => {
+                                            console.log("setManualDischargeEvent");
+                                            setSwitchChange(selectedContainer.id, false, e)
+                                          }}
                                         />
                                         :
-                                        null
-                                      }
-                                      <Flex gap="small" size="small" justify="flex-end">
-                                        <Button
-                                          size="small"
-                                          onClick={() => {
-                                            setSwitchStatusForChange({
-                                              record_id: "",
-                                              checked: false,
-                                              event: "",
-                                              selected: "",
-                                              comment: ""
-                                            });
-                                            setOpenStartKTKDelete(false);
-                                            setDisabled(true);
-                                          }}
-                                        >
-                                        {formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
-                                        </Button>
-                                        <Button
-                                          type="primary"
-                                          size="small"
-                                          onClick={() => {
-                                            deleteManualDischargeEvent();
-                                            setOpenStartKTKDelete(false);
-                                            setDisabled(true);
-                                          }}
-                                          disabled={disabled}
-                                          >
-                                          {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
-                                        </Button>
-                                      </Flex>
-                                    </Space>
-                                  }
-                                  trigger="click"
-                                  open={openStartKTKDelete}
-                                  onOpenChange={(e) => setOpenStartKTKDelete(e)}
-                                >
-                                  <DeleteOutlined
-                                    style={{ marginLeft: '1em' }}
-                                    onClick={(e) => {
-                                      console.log("deleteManualDischargeEvent");
-                                      setSwitchChange(selectedContainer.id, false, e)
-                                    }}
-                                  />
-                                </Popover>
-                              ) : null}
-                              <br />
-                              <span>Изменить дату </span>
-                              <DatePicker onChange={onManualDischargeEventChange} />
-                              <Popover
-                                title={`${formatMessage({
-                                  id: 'core.selectReasonForChange',
-                                  defaultMessage: 'Select reason for the change',
-                                })}?`}
-                                content={
-                                  <Space direction="vertical">
-                                    <Select
-                                      defaultValue={switchStatusForChange.selected}
-                                      value={switchStatusForChange.selected}
-                                      options={optionsForSwitchCheck}
-                                      onChange={(e) => {
-                                        setSwitchSelect(selectedContainer.id, e);
-                                        checkDisabled("select", e);
-                                      }}
-                                      style={{minWidth: '400px'}}
-                                    />
-                                    {switchCommentForChange ?
-                                      <Input
-                                        onChange={(e) => {
-                                          setSwitchComment(selectedContainer.id, e.target.value, e);
-                                          checkDisabled("comment", e.target.value);
-                                        }}
-                                        style={{minWidth: '400px', padding: '5px'}}
-                                      />
-                                      :
-                                      null
+                                        null                              
                                     }
-                                    <Flex gap="small" size="small" justify="flex-end">
-                                      <Button
-                                        size="small"
-                                        onClick={() => {
-                                          setSwitchStatusForChange({
-                                            record_id: "",
-                                            checked: false,
-                                            event: "",
-                                            selected: "",
-                                            comment: ""
-                                          });
-                                          setSwitchCommentForChange(false);
-                                          setOpenStartKTKDate(false);
-                                          setDisabled(true);
-                                        }}
-                                      >
-                                        {formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
-                                      </Button>
-                                      <Button
-                                        type="primary"
-                                        size="small"
-                                        onClick={() => {
-                                          setManualDischargeEvent();
-                                          setOpenStartKTKDate(false);
-                                          setDisabled(true);
-                                        }}
-                                        disabled={disabled}
-                                      >
-                                        {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
-                                      </Button>
-                                    </Flex>
-                                  </Space>
-                                }
-                                trigger="click"
-                                open={openStartKTKDate}
-                                onOpenChange={(e) => setOpenStartKTKDate(e)}
-                              >
-                                {
-                                  dischargeEventDate !== false ?
-                                    <SaveOutlined
-                                      style={{ marginLeft: '1em' }}
-                                      onClick={(e) => {
-                                        console.log("setManualDischargeEvent");
-                                        setSwitchChange(selectedContainer.id, false, e)
-                                      }}
-                                    />
-                                    :
-                                    null                              
-                                }
-                              </Popover>
-                            </span>
-                          ) : null}
+                                  </Popover>
+                                </span>) : null}
+                            </span>) : null}
                         </Fragment>
                       }
                     />
@@ -1240,161 +1246,167 @@ const ContainerDrawer = (props) => {
                           </span>
                           {authority?.currentAuthority?.includes('allow_update_requests') ? (
                             <span>
-                              {selectedContainer?.manual_latest_event_ts ? (
-                                <Popover
-                                  title={`${formatMessage({
-                                    id: 'core.selectReasonForChange',
-                                    defaultMessage: 'Select reason for the change',
-                                  })}?`}
-                                  content={
-                                    <Space direction="vertical">
-                                      <Select
-                                        defaultValue={switchStatusForChange.selected}
-                                        value={switchStatusForChange.selected}
-                                        options={optionsForSwitchCheckCancel}
-                                        onChange={(e) => {
-                                          setSwitchSelect(selectedContainer.id, e);
-                                          checkDisabled("select", e);
+                              {authority?.currentAuthority?.includes('all_billing_corrections') ? (
+                                <span>
+                                  {selectedContainer?.manual_latest_event_ts ? (
+                                    <Popover
+                                      title={`${formatMessage({
+                                        id: 'core.selectReasonForChange',
+                                        defaultMessage: 'Select reason for the change',
+                                      })}`}
+                                      content={
+                                        <Space direction="vertical">
+                                          <Select
+                                            defaultValue={switchStatusForChange.selected}
+                                            value={switchStatusForChange.selected}
+                                            options={optionsForSwitchCheckCancel}
+                                            onChange={(e) => {
+                                              setSwitchSelect(selectedContainer.id, e);
+                                              checkDisabled("select", e);
+                                            }}
+                                            style={{minWidth: '400px'}}
+                                          />
+                                          {switchCommentForChange ?
+                                          <Input
+                                            onChange={(e) => {
+                                              setSwitchComment(selectedContainer.id, e.target.value, e);
+                                              checkDisabled("comment", e.target.value);
+                                            }}
+                                            style={{minWidth: '400px', padding: '5px'}}
+                                          />
+                                          :
+                                          null}
+                                          <Flex gap="small" size="small" justify="flex-end">
+                                            <Button
+                                              size="small"
+                                              onClick={() => {
+                                                setSwitchStatusForChange({
+                                                  record_id: "",
+                                                  checked: false,
+                                                  event: "",
+                                                  selected: "",
+                                                  comment: ""
+                                                });
+                                                setSwitchCommentForChange(false);
+                                                setOpenEndKTKDelete(false);
+                                                setDisabled(true);
+                                              }}
+                                            >
+                                              {formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+                                            </Button>
+                                            <Button
+                                              type="primary"
+                                              size="small"
+                                              onClick={() => {
+                                                deleteManualLatestEvent();
+                                                setOpenEndKTKDelete(false);
+                                                setDisabled(true);
+                                              }}
+                                              disabled={disabled}
+                                            >
+                                              {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
+                                            </Button>
+                                          </Flex>
+                                        </Space>
+                                      }
+                                      trigger="click"
+                                      open={openEndKTKDelete}
+                                      onOpenChange={(e) => setOpenEndKTKDelete(e)}
+                                    >
+                                      <DeleteOutlined
+                                        style={{ marginLeft: '1em' }}
+                                        onClick={(e) => {
+                                          console.log("deleteManualLatestEvent");
+                                          setSwitchChange(selectedContainer.id, false, e)
                                         }}
-                                        style={{minWidth: '400px'}}
                                       />
-                                      {switchCommentForChange ?
-                                      <Input
-                                        onChange={(e) => {
-                                          setSwitchComment(selectedContainer.id, e.target.value, e);
-                                          checkDisabled("comment", e.target.value);
-                                        }}
-                                        style={{minWidth: '400px', padding: '5px'}}
-                                      />
-                                      :
-                                      null}
-                                      <Flex gap="small" size="small" justify="flex-end">
-                                        <Button
-                                          size="small"
-                                          onClick={() => {
-                                            setSwitchStatusForChange({
-                                              record_id: "",
-                                              checked: false,
-                                              event: "",
-                                              selected: "",
-                                              comment: ""
-                                            });
-                                            setSwitchCommentForChange(false);
-                                            setOpenEndKTKDelete(false);
-                                            setDisabled(true);
-                                          }}
-                                        >
-                                          {formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
-                                        </Button>
-                                        <Button
-                                          type="primary"
-                                          size="small"
-                                          onClick={() => {
-                                            deleteManualLatestEvent();
-                                            setOpenEndKTKDelete(false);
-                                            setDisabled(true);
-                                          }}
-                                          disabled={disabled}
-                                        >
-                                          {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
-                                        </Button>
-                                      </Flex>
-                                    </Space>
-                                  }
-                                  trigger="click"
-                                  open={openEndKTKDelete}
-                                  onOpenChange={(e) => setOpenEndKTKDelete(e)}
-                                >
-                                  <DeleteOutlined
-                                    style={{ marginLeft: '1em' }}
-                                    onClick={(e) => {
-                                      console.log("deleteManualLatestEvent");
-                                      setSwitchChange(selectedContainer.id, false, e)
-                                    }}
-                                  />
-                                </Popover>
-                              ) : null}
+                                    </Popover>
+                                  ) : null}
+                                </span>) : null}
                               <br />
-                              <span>Изменить дату </span>
-                              <DatePicker onChange={onManualLatestEventChange} />
-                              <Popover
-                                title={`${formatMessage({
-                                  id: 'core.selectReasonForChange',
-                                  defaultMessage: 'Select reason for the change',
-                                })}?`}
-                                content={
-                                  <Space direction="vertical">
-                                    <Select
-                                      defaultValue={switchStatusForChange.selected}
-                                      value={switchStatusForChange.selected}
-                                      options={optionsForSwitchCheck}
-                                      onChange={(e) => {
-                                        setSwitchSelect(selectedContainer.id, e);
-                                        checkDisabled("select", e);
-                                      }}
-                                      style={{minWidth: '400px'}}
-                                    />
-                                    {switchCommentForChange ?
-                                      <Input
-                                        onChange={(e) => {
-                                          setSwitchComment(selectedContainer.id, e.target.value, e);
-                                          checkDisabled("comment", e.target.value);
-                                        }}
-                                        style={{minWidth: '400px', padding: '5px'}}
-                                      />
-                                      :
-                                      null
+                              {authority?.currentAuthority?.includes('all_billing_corrections') ? (
+                                <span>
+                                  <span>Изменить дату </span>
+                                  <DatePicker onChange={onManualLatestEventChange} />
+                                  <Popover
+                                    title={`${formatMessage({
+                                      id: 'core.selectReasonForChange',
+                                      defaultMessage: 'Select reason for the change',
+                                    })}`}
+                                    content={
+                                      <Space direction="vertical">
+                                        <Select
+                                          defaultValue={switchStatusForChange.selected}
+                                          value={switchStatusForChange.selected}
+                                          options={optionsForSwitchCheck}
+                                          onChange={(e) => {
+                                            setSwitchSelect(selectedContainer.id, e);
+                                            checkDisabled("select", e);
+                                          }}
+                                          style={{minWidth: '400px'}}
+                                        />
+                                        {switchCommentForChange ?
+                                          <Input
+                                            onChange={(e) => {
+                                              setSwitchComment(selectedContainer.id, e.target.value, e);
+                                              checkDisabled("comment", e.target.value);
+                                            }}
+                                            style={{minWidth: '400px', padding: '5px'}}
+                                          />
+                                          :
+                                          null
+                                        }
+                                        <Flex gap="small" size="small" justify="flex-end">
+                                          <Button
+                                            size="small"
+                                            onClick={() => {
+                                              setSwitchStatusForChange({
+                                                record_id: "",
+                                                checked: false,
+                                                event: "",
+                                                selected: "",
+                                                comment: ""
+                                              });
+                                              setSwitchCommentForChange(false);
+                                              setOpenEndKTKDate(false);
+                                              setDisabled(true);
+                                            }}
+                                          >
+                                            {formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+                                          </Button>
+                                          <Button
+                                            type="primary"
+                                            size="small"
+                                            onClick={() => {
+                                              setManualLatestEvent();
+                                              setOpenEndKTKDate(false);
+                                              setDisabled(true);
+                                            }}
+                                            disabled={disabled}
+                                          >
+                                            {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
+                                          </Button>
+                                        </Flex>
+                                      </Space>
                                     }
-                                    <Flex gap="small" size="small" justify="flex-end">
-                                      <Button
-                                        size="small"
-                                        onClick={() => {
-                                          setSwitchStatusForChange({
-                                            record_id: "",
-                                            checked: false,
-                                            event: "",
-                                            selected: "",
-                                            comment: ""
-                                          });
-                                          setSwitchCommentForChange(false);
-                                          setOpenEndKTKDate(false);
-                                          setDisabled(true);
-                                        }}
-                                      >
-                                        {formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
-                                      </Button>
-                                      <Button
-                                        type="primary"
-                                        size="small"
-                                        onClick={() => {
-                                          setManualLatestEvent();
-                                          setOpenEndKTKDate(false);
-                                          setDisabled(true);
-                                        }}
-                                        disabled={disabled}
-                                      >
-                                        {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
-                                      </Button>
-                                    </Flex>
-                                  </Space>
-                                }
-                                trigger="click"
-                                open={openEndKTKDate}
-                                onOpenChange={(e) => setOpenEndKTKDate(e)}
-                              >
-                                {
-                                  latestEventDate !== false ?
-                                    <SaveOutlined
-                                      style={{ marginLeft: '1em' }}
-                                      onClick={(e) => {
-                                        console.log("setManualLatestEvent");
-                                        setSwitchChange(selectedContainer.id, false, e)
-                                      }}
-                                    />
-                                    :
-                                    null
-                                }
-                              </Popover>
+                                    trigger="click"
+                                    open={openEndKTKDate}
+                                    onOpenChange={(e) => setOpenEndKTKDate(e)}
+                                  >
+                                    {
+                                      latestEventDate !== false ?
+                                        <SaveOutlined
+                                          style={{ marginLeft: '1em' }}
+                                          onClick={(e) => {
+                                            console.log("setManualLatestEvent");
+                                            setSwitchChange(selectedContainer.id, false, e)
+                                          }}
+                                        />
+                                        :
+                                        null
+                                    }
+                                  </Popover>
+                                </span>) : null }
                             </span>
                           ) : null}
                         </Fragment>
@@ -1419,163 +1431,170 @@ const ContainerDrawer = (props) => {
                           </span>
                           {authority?.currentAuthority?.includes('allow_update_requests') ? (
                             <span>
-                              {selectedContainer?.manual_start_permit_ts ? (
-                                <Popover
-                                  title={`${formatMessage({
-                                    id: 'core.selectReasonForChange',
-                                    defaultMessage: 'Select reason for the change',
-                                  })}?`}
-                                  content={
-                                    <Space direction="vertical">
-                                      <Select
-                                        defaultValue={switchStatusForChange.selected}
-                                        value={switchStatusForChange.selected}
-                                        options={optionsForSwitchCheckCancel}
-                                        onChange={(e) => {
-                                          setSwitchSelect(selectedContainer.id, e);
-                                          checkDisabled("select", e);
+                              {authority?.currentAuthority?.includes('customer_support_billing_corrections') ||
+                               authority?.currentAuthority?.includes('all_billing_corrections') ? (
+                                <span>
+                                  {selectedContainer?.manual_start_permit_ts ? (
+                                    <Popover
+                                      title={`${formatMessage({
+                                        id: 'core.selectReasonForChange',
+                                        defaultMessage: 'Select reason for the change',
+                                      })}`}
+                                      content={
+                                        <Space direction="vertical">
+                                          <Select
+                                            defaultValue={switchStatusForChange.selected}
+                                            value={switchStatusForChange.selected}
+                                            options={optionsForSwitchCheckCancel}
+                                            onChange={(e) => {
+                                              setSwitchSelect(selectedContainer.id, e);
+                                              checkDisabled("select", e);
+                                            }}
+                                            style={{minWidth: '400px'}}
+                                          />
+                                          {switchCommentForChange ?
+                                            <Input
+                                              onChange={(e) => {
+                                                setSwitchComment(selectedContainer.id, e.target.value, e);
+                                                checkDisabled("comment", e.target.value);
+                                              }}
+                                              style={{minWidth: '400px', padding: '5px'}}
+                                            />
+                                            :
+                                            null}
+                                          <Flex gap="small" size="small" justify="flex-end">
+                                            <Button
+                                              size="small"
+                                              onClick={() => {
+                                                setSwitchStatusForChange({
+                                                  record_id: "",
+                                                  checked: false,
+                                                  event: "",
+                                                  selected: "",
+                                                  comment: ""
+                                                });
+                                                setSwitchCommentForChange(false);
+                                                setOpenAcceptVHDelete(false);
+                                                setDisabled(true);
+                                              }}
+                                            >
+                                              {formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+                                            </Button>
+                                            <Button
+                                              type="primary"
+                                              size="small"
+                                              onClick={() => {
+                                                deleteManualStartPermit();
+                                                setOpenAcceptVHDelete(false);
+                                                setDisabled(true);
+                                              }}
+                                              disabled={disabled}
+                                            >
+                                              {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
+                                            </Button>
+                                          </Flex>
+                                        </Space>
+                                      }
+                                      trigger="click"
+                                      open={openAcceptVHDelete}
+                                      onOpenChange={(e) => setOpenAcceptVHDelete(e)}
+                                    >
+                                      <DeleteOutlined
+                                        style={{ marginLeft: '1em' }}
+                                        onClick={(e) => {
+                                          console.log("deleteManualStartPermit");
+                                          setSwitchChange(selectedContainer.id, false, e)
                                         }}
-                                        style={{minWidth: '400px'}}
                                       />
-                                      {switchCommentForChange ?
-                                        <Input
+                                    </Popover>
+                                  ) : null}
+                                </span>) : null}
+                              <br />
+                              {authority?.currentAuthority?.includes('customer_support_billing_corrections') ||
+                               authority?.currentAuthority?.includes('all_billing_corrections') ? (
+                                <span>
+                                  <span>Изменить дату </span>
+                                  <DatePicker onChange={onManualStartPermitChange} />
+                                  <Popover
+                                    title={`${formatMessage({
+                                      id: 'core.selectReasonForChange',
+                                        defaultMessage: 'Select reason for the change',
+                                    })}`}
+                                    content={
+                                      <Space direction="vertical">
+                                        <Select
+                                          defaultValue={switchStatusForChange.selected}
+                                          value={switchStatusForChange.selected}
+                                          options={optionsForSwitchCheck}
                                           onChange={(e) => {
-                                            setSwitchComment(selectedContainer.id, e.target.value, e);
-                                            checkDisabled("comment", e.target.value);
+                                            setSwitchSelect(selectedContainer.id, e);
+                                            checkDisabled("select", e);
                                           }}
-                                          style={{minWidth: '400px', padding: '5px'}}
+                                          style={{minWidth: '400px'}}
+                                        />
+                                        {switchCommentForChange ?
+                                          <Input
+                                            onChange={(e) => {
+                                              setSwitchComment(selectedContainer.id, e.target.value, e);
+                                              checkDisabled("comment", e.target.value);
+                                            }}
+                                            style={{minWidth: '400px', padding: '5px'}}
+                                          />
+                                          :
+                                          null
+                                        }
+                                        <Flex gap="small" size="small" justify="flex-end">
+                                          <Button
+                                            size="small"
+                                            onClick={() => {
+                                              setSwitchStatusForChange({
+                                                record_id: "",
+                                                checked: false,
+                                                event: "",
+                                                selected: "",
+                                                comment: ""
+                                              });
+                                              setSwitchCommentForChange(false);
+                                              setOpenAcceptVHDate(false);
+                                              setDisabled(true);
+                                            }}
+                                          >
+                                            {formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+                                          </Button>
+                                          <Button
+                                            type="primary"
+                                            size="small"
+                                            onClick={() => {
+                                              setManualStartPermit();
+                                              setOpenAcceptVHDate(false);
+                                              setDisabled(true);
+                                            }}
+                                            disabled={disabled}
+                                          >
+                                            {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
+                                          </Button>
+                                        </Flex>
+                                      </Space>
+                                    }
+                                    trigger="click"
+                                    open={openAcceptVHDate}
+                                    onOpenChange={(e) => setOpenAcceptVHDate(e)}
+                                  >
+                                    {
+                                      startPermitDate !== false ?
+                                        <SaveOutlined
+                                          style={{ marginLeft: '1em' }}
+                                          onClick={(e) => {
+                                            console.log("setManualStartPermit");
+                                            setSwitchChange(selectedContainer.id, false, e)
+                                          }}
                                         />
                                         :
-                                        null}
-                                      <Flex gap="small" size="small" justify="flex-end">
-                                        <Button
-                                          size="small"
-                                          onClick={() => {
-                                            setSwitchStatusForChange({
-                                              record_id: "",
-                                              checked: false,
-                                              event: "",
-                                              selected: "",
-                                              comment: ""
-                                            });
-                                            setSwitchCommentForChange(false);
-                                            setOpenAcceptVHDelete(false);
-                                            setDisabled(true);
-                                          }}
-                                        >
-                                          {formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
-                                        </Button>
-                                        <Button
-                                          type="primary"
-                                          size="small"
-                                          onClick={() => {
-                                            deleteManualStartPermit();
-                                            setOpenAcceptVHDelete(false);
-                                            setDisabled(true);
-                                          }}
-                                          disabled={disabled}
-                                        >
-                                          {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
-                                        </Button>
-                                      </Flex>
-                                    </Space>
-                                  }
-                                  trigger="click"
-                                  open={openAcceptVHDelete}
-                                  onOpenChange={(e) => setOpenAcceptVHDelete(e)}
-                                >
-                                  <DeleteOutlined
-                                    style={{ marginLeft: '1em' }}
-                                    onClick={(e) => {
-                                      console.log("deleteManualStartPermit");
-                                      setSwitchChange(selectedContainer.id, false, e)
-                                    }}
-                                  />
-                                </Popover>
-                              ) : null}
-                              <br />
-                              <span>Изменить дату </span>
-                              <DatePicker onChange={onManualStartPermitChange} />
-                              <Popover
-                                title={`${formatMessage({
-                                  id: 'core.selectReasonForChange',
-                                  defaultMessage: 'Select reason for the change',
-                                })}?`}
-                                content={
-                                  <Space direction="vertical">
-                                    <Select
-                                      defaultValue={switchStatusForChange.selected}
-                                      value={switchStatusForChange.selected}
-                                      options={optionsForSwitchCheck}
-                                      onChange={(e) => {
-                                        setSwitchSelect(selectedContainer.id, e);
-                                        checkDisabled("select", e);
-                                      }}
-                                      style={{minWidth: '400px'}}
-                                    />
-                                    {switchCommentForChange ?
-                                      <Input
-                                        onChange={(e) => {
-                                          setSwitchComment(selectedContainer.id, e.target.value, e);
-                                          checkDisabled("comment", e.target.value);
-                                        }}
-                                        style={{minWidth: '400px', padding: '5px'}}
-                                      />
-                                      :
-                                      null
+                                        null
                                     }
-                                    <Flex gap="small" size="small" justify="flex-end">
-                                      <Button
-                                        size="small"
-                                        onClick={() => {
-                                          setSwitchStatusForChange({
-                                            record_id: "",
-                                            checked: false,
-                                            event: "",
-                                            selected: "",
-                                            comment: ""
-                                          });
-                                          setSwitchCommentForChange(false);
-                                          setOpenAcceptVHDate(false);
-                                          setDisabled(true);
-                                        }}
-                                      >
-                                        {formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
-                                      </Button>
-                                      <Button
-                                        type="primary"
-                                        size="small"
-                                        onClick={() => {
-                                          setManualStartPermit();
-                                          setOpenAcceptVHDate(false);
-                                          setDisabled(true);
-                                        }}
-                                        disabled={disabled}
-                                      >
-                                        {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
-                                      </Button>
-                                    </Flex>
-                                  </Space>
-                                }
-                                trigger="click"
-                                open={openAcceptVHDate}
-                                onOpenChange={(e) => setOpenAcceptVHDate(e)}
-                              >
-                                {
-                                  startPermitDate !== false ?
-                                    <SaveOutlined
-                                      style={{ marginLeft: '1em' }}
-                                      onClick={(e) => {
-                                        console.log("setManualStartPermit");
-                                        setSwitchChange(selectedContainer.id, false, e)
-                                      }}
-                                    />
-                                    :
-                                    null
-                                }
-                              </Popover>
-                            </span>
-                          ) : null}
+                                  </Popover>
+                                </span>) : null}
+                            </span>) : null}
                         </Fragment>
                       }
                     />
@@ -1596,163 +1615,170 @@ const ContainerDrawer = (props) => {
                           </span>
                           {authority?.currentAuthority?.includes('allow_update_requests') ? (
                             <span>
-                              {selectedContainer?.manual_svh_is_over_ts ? (
-                                <Popover
-                                  title={`${formatMessage({
-                                    id: 'core.selectReasonForChange',
-                                    defaultMessage: 'Select reason for the change',
-                                  })}?`}
-                                  content={
-                                    <Space direction="vertical">
-                                      <Select
-                                        defaultValue={switchStatusForChange.selected}
-                                        value={switchStatusForChange.selected}
-                                        options={optionsForSwitchCheckCancel}
-                                        onChange={(e) => {
-                                          setSwitchSelect(selectedContainer.id, e);
-                                          checkDisabled("select", e);
+                              {authority?.currentAuthority?.includes('customer_support_billing_corrections') ||
+                               authority?.currentAuthority?.includes('all_billing_corrections') ? (
+                                <span>
+                                  {selectedContainer?.manual_svh_is_over_ts ? (
+                                    <Popover
+                                      title={`${formatMessage({
+                                        id: 'core.selectReasonForChange',
+                                        defaultMessage: 'Select reason for the change',
+                                      })}`}
+                                      content={
+                                        <Space direction="vertical">
+                                          <Select
+                                            defaultValue={switchStatusForChange.selected}
+                                            value={switchStatusForChange.selected}
+                                            options={optionsForSwitchCheckCancel}
+                                            onChange={(e) => {
+                                              setSwitchSelect(selectedContainer.id, e);
+                                              checkDisabled("select", e);
+                                            }}
+                                            style={{minWidth: '400px'}}
+                                          />
+                                          {switchCommentForChange ?
+                                            <Input
+                                              onChange={(e) => {
+                                                setSwitchComment(selectedContainer.id, e.target.value, e);
+                                                checkDisabled("comment", e.target.value);
+                                              }}
+                                              style={{minWidth: '400px', padding: '5px'}}
+                                            />
+                                            :
+                                          null}
+                                          <Flex gap="small" size="small" justify="flex-end">
+                                            <Button
+                                              size="small"
+                                              onClick={() => {
+                                                setSwitchStatusForChange({
+                                                  record_id: "",
+                                                  checked: false,
+                                                  event: "",
+                                                  selected: "",
+                                                  comment: ""
+                                                });
+                                                setSwitchCommentForChange(false);
+                                                setOpenLastPartDelete(false);
+                                                setDisabled(true);
+                                              }}
+                                            >
+                                                {formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+                                            </Button>
+                                            <Button
+                                              type="primary"
+                                              size="small"
+                                              onClick={() => {
+                                                deleteManualSvhIsOver();
+                                                setOpenLastPartDelete(false);
+                                                setDisabled(true);
+                                              }}
+                                              disabled={disabled}
+                                            >
+                                              {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
+                                            </Button>
+                                          </Flex>
+                                        </Space>
+                                      }
+                                      trigger="click"
+                                      open={openLastPartDelete}
+                                      onOpenChange={(e) => setOpenLastPartDelete(e)}
+                                    >
+                                      <DeleteOutlined
+                                        style={{ marginLeft: '1em' }}
+                                        onClick={(e) => {
+                                          console.log("deleteManualSvhIsOver");
+                                          setSwitchChange(selectedContainer.id, false, e)
                                         }}
-                                        style={{minWidth: '400px'}}
                                       />
-                                      {switchCommentForChange ?
-                                        <Input
+                                    </Popover>
+                                  ) : null}
+                                </span>) : null}
+                                <br />
+                                {authority?.currentAuthority?.includes('customer_support_billing_corrections') ||
+                                 authority?.currentAuthority?.includes('all_billing_corrections') ? (
+                                  <span>
+                                  <span>Изменить дату </span>
+                                  <DatePicker onChange={onManualSvhIsOverChange} />
+                                  <Popover
+                                    title={`${formatMessage({
+                                      id: 'core.selectReasonForChange',
+                                      defaultMessage: 'Select reason for the change',
+                                    })}`}
+                                    content={
+                                      <Space direction="vertical">
+                                        <Select
+                                          defaultValue={switchStatusForChange.selected}
+                                          value={switchStatusForChange.selected}
+                                          options={optionsForSwitchCheck}
                                           onChange={(e) => {
-                                            setSwitchComment(selectedContainer.id, e.target.value, e);
-                                            checkDisabled("comment", e.target.value);
+                                            setSwitchSelect(selectedContainer.id, e);
+                                            checkDisabled("select", e);
                                           }}
-                                          style={{minWidth: '400px', padding: '5px'}}
+                                          style={{minWidth: '400px'}}
+                                        />
+                                        {switchCommentForChange ?
+                                          <Input
+                                            onChange={(e) => {
+                                              setSwitchComment(selectedContainer.id, e.target.value, e);
+                                              checkDisabled("comment", e.target.value);
+                                            }}
+                                            style={{minWidth: '400px', padding: '5px'}}
+                                          />
+                                          :
+                                          null
+                                        }
+                                        <Flex gap="small" size="small" justify="flex-end">
+                                          <Button
+                                            size="small"
+                                            onClick={() => {
+                                              setSwitchStatusForChange({
+                                                record_id: "",
+                                                checked: false,
+                                                event: "",
+                                                selected: "",
+                                                comment: ""
+                                              });
+                                              setSwitchCommentForChange(false);
+                                              setOpenLastPartDate(false);
+                                              setDisabled(true);
+                                            }}
+                                          >
+                                            {formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+                                          </Button>
+                                          <Button
+                                            type="primary"
+                                            size="small"
+                                            onClick={() => {
+                                              setManualSvhIsOver();
+                                              setOpenLastPartDate(false);
+                                              setDisabled(true);
+                                            }}
+                                            disabled={disabled}
+                                          >
+                                            {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
+                                          </Button>
+                                        </Flex>
+                                      </Space>
+                                    }
+                                    trigger="click"
+                                    open={openLastPartDate}
+                                    onOpenChange={(e) => setOpenLastPartDate(e)}
+                                  >
+                                    {
+                                      svhIsOverDate !== false ?
+                                        <SaveOutlined
+                                          style={{ marginLeft: '1em' }}
+                                          onClick={(e) => {
+                                            console.log("setManualSvhIsOver");
+                                            setSwitchChange(selectedContainer.id, false, e)
+                                          }}
                                         />
                                         :
-                                      null}
-                                      <Flex gap="small" size="small" justify="flex-end">
-                                        <Button
-                                          size="small"
-                                          onClick={() => {
-                                            setSwitchStatusForChange({
-                                              record_id: "",
-                                              checked: false,
-                                              event: "",
-                                              selected: "",
-                                              comment: ""
-                                            });
-                                            setSwitchCommentForChange(false);
-                                            setOpenLastPartDelete(false);
-                                            setDisabled(true);
-                                          }}
-                                        >
-                                          {formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
-                                        </Button>
-                                        <Button
-                                          type="primary"
-                                          size="small"
-                                          onClick={() => {
-                                            deleteManualSvhIsOver();
-                                            setOpenLastPartDelete(false);
-                                            setDisabled(true);
-                                          }}
-                                          disabled={disabled}
-                                        >
-                                          {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
-                                        </Button>
-                                      </Flex>
-                                    </Space>
-                                  }
-                                  trigger="click"
-                                  open={openLastPartDelete}
-                                  onOpenChange={(e) => setOpenLastPartDelete(e)}
-                                >
-                                  <DeleteOutlined
-                                    style={{ marginLeft: '1em' }}
-                                    onClick={(e) => {
-                                      console.log("deleteManualSvhIsOver");
-                                      setSwitchChange(selectedContainer.id, false, e)
-                                    }}
-                                  />
-                                </Popover>
-                              ) : null}
-                              <br />
-                              <span>Изменить дату </span>
-                              <DatePicker onChange={onManualSvhIsOverChange} />
-                              <Popover
-                                title={`${formatMessage({
-                                  id: 'core.selectReasonForChange',
-                                  defaultMessage: 'Select reason for the change',
-                                })}?`}
-                                content={
-                                  <Space direction="vertical">
-                                    <Select
-                                      defaultValue={switchStatusForChange.selected}
-                                      value={switchStatusForChange.selected}
-                                      options={optionsForSwitchCheck}
-                                      onChange={(e) => {
-                                        setSwitchSelect(selectedContainer.id, e);
-                                        checkDisabled("select", e);
-                                      }}
-                                      style={{minWidth: '400px'}}
-                                    />
-                                    {switchCommentForChange ?
-                                      <Input
-                                        onChange={(e) => {
-                                          setSwitchComment(selectedContainer.id, e.target.value, e);
-                                          checkDisabled("comment", e.target.value);
-                                        }}
-                                        style={{minWidth: '400px', padding: '5px'}}
-                                      />
-                                      :
-                                      null
+                                        null
                                     }
-                                    <Flex gap="small" size="small" justify="flex-end">
-                                      <Button
-                                        size="small"
-                                        onClick={() => {
-                                          setSwitchStatusForChange({
-                                            record_id: "",
-                                            checked: false,
-                                            event: "",
-                                            selected: "",
-                                            comment: ""
-                                          });
-                                          setSwitchCommentForChange(false);
-                                          setOpenLastPartDate(false);
-                                          setDisabled(true);
-                                        }}
-                                      >
-                                        {formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
-                                      </Button>
-                                      <Button
-                                        type="primary"
-                                        size="small"
-                                        onClick={() => {
-                                          setManualSvhIsOver();
-                                          setOpenLastPartDate(false);
-                                          setDisabled(true);
-                                        }}
-                                        disabled={disabled}
-                                      >
-                                        {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
-                                      </Button>
-                                    </Flex>
-                                  </Space>
-                                }
-                                trigger="click"
-                                open={openLastPartDate}
-                                onOpenChange={(e) => setOpenLastPartDate(e)}
-                              >
-                                {
-                                  svhIsOverDate !== false ?
-                                    <SaveOutlined
-                                      style={{ marginLeft: '1em' }}
-                                      onClick={(e) => {
-                                        console.log("setManualSvhIsOver");
-                                        setSwitchChange(selectedContainer.id, false, e)
-                                      }}
-                                    />
-                                    :
-                                    null
-                                }
-                              </Popover>
-                            </span>
-                          ) : null}
+                                  </Popover>
+                                </span>) : null}
+                            </span>) : null}
                         </Fragment>
                       }
                     />
@@ -1775,163 +1801,170 @@ const ContainerDrawer = (props) => {
                           </span>
                           {authority?.currentAuthority?.includes('allow_update_requests') ? (
                             <span>
-                              {selectedContainer?.manual_start_storage_ts ? (
-                                <Popover
-                                  title={`${formatMessage({
-                                    id: 'core.selectReasonForChange',
-                                    defaultMessage: 'Select reason for the change',
-                                  })}?`}
-                                  content={
-                                    <Space direction="vertical">
-                                      <Select
-                                        defaultValue={switchStatusForChange.selected}
-                                        value={switchStatusForChange.selected}
-                                        options={optionsForSwitchCheckCancel}
-                                        onChange={(e) => {
-                                          setSwitchSelect(selectedContainer.id, e);
-                                          checkDisabled("select", e);
+                              {authority?.currentAuthority?.includes('customer_support_billing_corrections') ||
+                               authority?.currentAuthority?.includes('all_billing_corrections') ? (
+                                <span>
+                                  {selectedContainer?.manual_start_storage_ts ? (
+                                    <Popover
+                                      title={`${formatMessage({
+                                        id: 'core.selectReasonForChange',
+                                        defaultMessage: 'Select reason for the change',
+                                      })}`}
+                                      content={
+                                        <Space direction="vertical">
+                                          <Select
+                                            defaultValue={switchStatusForChange.selected}
+                                            value={switchStatusForChange.selected}
+                                            options={optionsForSwitchCheckCancel}
+                                            onChange={(e) => {
+                                              setSwitchSelect(selectedContainer.id, e);
+                                              checkDisabled("select", e);
+                                            }}
+                                            style={{minWidth: '400px'}}
+                                          />
+                                          {switchCommentForChange ?
+                                            <Input
+                                              onChange={(e) => {
+                                                setSwitchComment(selectedContainer.id, e.target.value, e);
+                                                checkDisabled("comment", e.target.value);
+                                              }}
+                                              style={{minWidth: '400px', padding: '5px'}}
+                                            />
+                                            :
+                                          null}
+                                          <Flex gap="small" size="small" justify="flex-end">
+                                            <Button
+                                              size="small"
+                                              onClick={() => {
+                                                setSwitchStatusForChange({
+                                                  record_id: "",
+                                                  checked: false,
+                                                  event: "",
+                                                  selected: "",
+                                                  comment: ""
+                                                });
+                                                setSwitchCommentForChange(false);
+                                                setOpenStartSaveKTKDelete(false);
+                                                setDisabled(true);
+                                              }}
+                                            >
+                                              {formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+                                            </Button>
+                                            <Button
+                                              type="primary"
+                                              size="small"
+                                              onClick={() => {
+                                                deleteManualStartStorage();
+                                                setOpenStartSaveKTKDelete(false);
+                                                setDisabled(true);
+                                              }}
+                                              disabled={disabled}
+                                            >
+                                              {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
+                                            </Button>
+                                          </Flex>
+                                        </Space>
+                                      }
+                                      trigger="click"
+                                      open={openStartSaveKTKDelete}
+                                      onOpenChange={(e) => setOpenStartSaveKTKDelete(e)}
+                                    >
+                                      <DeleteOutlined
+                                        style={{ marginLeft: '1em' }}
+                                        onClick={(e) => {
+                                          console.log("deleteManualStartStorage");
+                                          setSwitchChange(selectedContainer.id, false, e)
                                         }}
-                                        style={{minWidth: '400px'}}
                                       />
-                                      {switchCommentForChange ?
-                                        <Input
+                                    </Popover>
+                                  ) : null}
+                                </span>) : null}
+                              <br />
+                              {authority?.currentAuthority?.includes('customer_support_billing_corrections') ||
+                               authority?.currentAuthority?.includes('all_billing_corrections') ? (
+                                <span>
+                                  <span>Изменить дату </span>
+                                  <DatePicker onChange={onManualStartStorageChange} />
+                                  <Popover
+                                    title={`${formatMessage({
+                                      id: 'core.selectReasonForChange',
+                                      defaultMessage: 'Select reason for the change',
+                                    })}`}
+                                    content={
+                                      <Space direction="vertical">
+                                        <Select
+                                          defaultValue={switchStatusForChange.selected}
+                                          value={switchStatusForChange.selected}
+                                          options={optionsForSwitchCheck}
                                           onChange={(e) => {
-                                            setSwitchComment(selectedContainer.id, e.target.value, e);
-                                            checkDisabled("comment", e.target.value);
+                                            setSwitchSelect(selectedContainer.id, e);
+                                            checkDisabled("select", e);
                                           }}
-                                          style={{minWidth: '400px', padding: '5px'}}
+                                          style={{minWidth: '400px'}}
+                                        />
+                                          {switchCommentForChange ?
+                                          <Input
+                                            onChange={(e) => {
+                                              setSwitchComment(selectedContainer.id, e.target.value, e);
+                                              checkDisabled("comment", e.target.value);
+                                            }}
+                                            style={{minWidth: '400px', padding: '5px'}}
+                                          />
+                                          :
+                                          null
+                                        }
+                                        <Flex gap="small" size="small" justify="flex-end">
+                                          <Button
+                                            size="small"
+                                            onClick={() => {
+                                              setSwitchStatusForChange({
+                                                record_id: "",
+                                                checked: false,
+                                                event: "",
+                                                selected: "",
+                                                comment: ""
+                                              });
+                                              setSwitchCommentForChange(false);
+                                              setOpenStartSaveKTKDate(false);
+                                              setDisabled(true);
+                                            }}
+                                          >
+                                            {formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+                                          </Button>
+                                          <Button
+                                            type="primary"
+                                            size="small"
+                                            onClick={() => {
+                                              setManualStartStorage();
+                                              setOpenStartSaveKTKDate(false);
+                                              setDisabled(true);
+                                            }}
+                                            disabled={disabled}
+                                          >
+                                            {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
+                                          </Button>
+                                        </Flex>
+                                      </Space>
+                                    }
+                                    trigger="click"
+                                    open={openStartSaveKTKDate}
+                                    onOpenChange={(e) => setOpenStartSaveKTKDate(e)}
+                                  >
+                                    {
+                                      startStorageDate !== false ?
+                                        <SaveOutlined
+                                          style={{ marginLeft: '1em' }}
+                                          onClick={(e) => {
+                                            console.log("setManualStartStorage");
+                                            setSwitchChange(selectedContainer.id, false, e)
+                                          }}
                                         />
                                         :
-                                      null}
-                                      <Flex gap="small" size="small" justify="flex-end">
-                                        <Button
-                                          size="small"
-                                          onClick={() => {
-                                            setSwitchStatusForChange({
-                                              record_id: "",
-                                              checked: false,
-                                              event: "",
-                                              selected: "",
-                                              comment: ""
-                                            });
-                                            setSwitchCommentForChange(false);
-                                            setOpenStartSaveKTKDelete(false);
-                                            setDisabled(true);
-                                          }}
-                                        >
-                                          {formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
-                                        </Button>
-                                        <Button
-                                          type="primary"
-                                          size="small"
-                                          onClick={() => {
-                                            deleteManualStartStorage();
-                                            setOpenStartSaveKTKDelete(false);
-                                            setDisabled(true);
-                                          }}
-                                          disabled={disabled}
-                                        >
-                                          {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
-                                        </Button>
-                                      </Flex>
-                                    </Space>
-                                  }
-                                  trigger="click"
-                                  open={openStartSaveKTKDelete}
-                                  onOpenChange={(e) => setOpenStartSaveKTKDelete(e)}
-                                >
-                                  <DeleteOutlined
-                                    style={{ marginLeft: '1em' }}
-                                    onClick={(e) => {
-                                      console.log("deleteManualStartStorage");
-                                      setSwitchChange(selectedContainer.id, false, e)
-                                    }}
-                                  />
-                                </Popover>
-                              ) : null}
-                              <br />
-                              <span>Изменить дату </span>
-                              <DatePicker onChange={onManualStartStorageChange} />
-                              <Popover
-                                title={`${formatMessage({
-                                  id: 'core.selectReasonForChange',
-                                  defaultMessage: 'Select reason for the change',
-                                })}?`}
-                                content={
-                                  <Space direction="vertical">
-                                    <Select
-                                      defaultValue={switchStatusForChange.selected}
-                                      value={switchStatusForChange.selected}
-                                      options={optionsForSwitchCheck}
-                                      onChange={(e) => {
-                                        setSwitchSelect(selectedContainer.id, e);
-                                        checkDisabled("select", e);
-                                      }}
-                                      style={{minWidth: '400px'}}
-                                    />
-                                    {switchCommentForChange ?
-                                      <Input
-                                        onChange={(e) => {
-                                          setSwitchComment(selectedContainer.id, e.target.value, e);
-                                          checkDisabled("comment", e.target.value);
-                                        }}
-                                        style={{minWidth: '400px', padding: '5px'}}
-                                      />
-                                      :
-                                      null
+                                        null
                                     }
-                                    <Flex gap="small" size="small" justify="flex-end">
-                                      <Button
-                                        size="small"
-                                        onClick={() => {
-                                          setSwitchStatusForChange({
-                                            record_id: "",
-                                            checked: false,
-                                            event: "",
-                                            selected: "",
-                                            comment: ""
-                                          });
-                                          setSwitchCommentForChange(false);
-                                          setOpenStartSaveKTKDate(false);
-                                          setDisabled(true);
-                                        }}
-                                      >
-                                        {formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
-                                      </Button>
-                                      <Button
-                                        type="primary"
-                                        size="small"
-                                        onClick={() => {
-                                          setManualStartStorage();
-                                          setOpenStartSaveKTKDate(false);
-                                          setDisabled(true);
-                                        }}
-                                        disabled={disabled}
-                                      >
-                                        {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
-                                      </Button>
-                                    </Flex>
-                                  </Space>
-                                }
-                                trigger="click"
-                                open={openStartSaveKTKDate}
-                                onOpenChange={(e) => setOpenStartSaveKTKDate(e)}
-                              >
-                                {
-                                  startStorageDate !== false ?
-                                    <SaveOutlined
-                                      style={{ marginLeft: '1em' }}
-                                      onClick={(e) => {
-                                        console.log("setManualStartStorage");
-                                        setSwitchChange(selectedContainer.id, false, e)
-                                      }}
-                                    />
-                                    :
-                                    null
-                                }
-                              </Popover>
-                            </span>
-                          ) : null}
+                                  </Popover>
+                                </span>) : null}
+                            </span>) : null}
                         </Fragment>
                       }
                     />
@@ -1952,163 +1985,170 @@ const ContainerDrawer = (props) => {
                           </span>
                           {authority?.currentAuthority?.includes('allow_update_requests') ? (
                             <span>
-                              {selectedContainer?.manual_storage_is_over_ts ? (
-                                <Popover
-                                  title={`${formatMessage({
-                                    id: 'core.selectReasonForChange',
-                                    defaultMessage: 'Select reason for the change',
-                                  })}?`}
-                                  content={
-                                    <Space direction="vertical">
-                                      <Select
-                                        defaultValue={switchStatusForChange.selected}
-                                        value={switchStatusForChange.selected}
-                                        options={optionsForSwitchCheckCancel}
-                                        onChange={(e) => {
-                                          setSwitchSelect(selectedContainer.id, e);
-                                          checkDisabled("select", e);
+                              {authority?.currentAuthority?.includes('customer_support_billing_corrections') ||
+                               authority?.currentAuthority?.includes('all_billing_corrections') ? (
+                                <span>
+                                  {selectedContainer?.manual_storage_is_over_ts ? (
+                                    <Popover
+                                      title={`${formatMessage({
+                                        id: 'core.selectReasonForChange',
+                                        defaultMessage: 'Select reason for the change',
+                                      })}`}
+                                      content={
+                                        <Space direction="vertical">
+                                          <Select
+                                            defaultValue={switchStatusForChange.selected}
+                                            value={switchStatusForChange.selected}
+                                            options={optionsForSwitchCheckCancel}
+                                            onChange={(e) => {
+                                              setSwitchSelect(selectedContainer.id, e);
+                                              checkDisabled("select", e);
+                                            }}
+                                            style={{minWidth: '400px'}}
+                                          />
+                                          {switchCommentForChange ?
+                                            <Input
+                                              onChange={(e) => {
+                                                setSwitchComment(selectedContainer.id, e.target.value, e);
+                                                checkDisabled("comment", e.target.value);
+                                              }}
+                                              style={{minWidth: '400px', padding: '5px'}}
+                                            />
+                                            :
+                                          null}
+                                          <Flex gap="small" size="small" justify="flex-end">
+                                            <Button
+                                              size="small"
+                                              onClick={() => {
+                                                setSwitchStatusForChange({
+                                                  record_id: "",
+                                                  checked: false,
+                                                  event: "",
+                                                  selected: "",
+                                                  comment: ""
+                                                });
+                                                setSwitchCommentForChange(false);
+                                                setOpenEndSaveKTKDelete(false);
+                                                setDisabled(true);
+                                              }}
+                                            >
+                                              {formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+                                            </Button>
+                                            <Button
+                                              type="primary"
+                                              size="small"
+                                              onClick={() => {
+                                                deleteManualStorageIsOver();
+                                                setOpenEndSaveKTKDelete(false);
+                                                setDisabled(true);
+                                              }}
+                                              disabled={disabled}
+                                            >
+                                              {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
+                                            </Button>
+                                          </Flex>
+                                        </Space>
+                                      }
+                                      trigger="click"
+                                      open={openEndSaveKTKDelete}
+                                      onOpenChange={(e) => setOpenEndSaveKTKDelete(e)}
+                                    >
+                                      <DeleteOutlined
+                                        style={{ marginLeft: '1em' }}
+                                        onClick={(e) => {
+                                          console.log("deleteManualStorageIsOver");
+                                          setSwitchChange(selectedContainer.id, false, e)
                                         }}
-                                        style={{minWidth: '400px'}}
                                       />
-                                      {switchCommentForChange ?
-                                        <Input
+                                    </Popover>
+                                  ) : null}
+                                </span>) : null}
+                              <br />
+                              {authority?.currentAuthority?.includes('customer_support_billing_corrections') ||
+                               authority?.currentAuthority?.includes('all_billing_corrections') ? (
+                                <span>
+                                  <span>Изменить дату </span>
+                                  <DatePicker onChange={onManualStorageIsOverChange} />
+                                  <Popover
+                                    title={`${formatMessage({
+                                      id: 'core.selectReasonForChange',
+                                      defaultMessage: 'Select reason for the change',
+                                    })}`}
+                                    content={
+                                      <Space direction="vertical">
+                                        <Select
+                                          defaultValue={switchStatusForChange.selected}
+                                          value={switchStatusForChange.selected}
+                                          options={optionsForSwitchCheck}
                                           onChange={(e) => {
-                                            setSwitchComment(selectedContainer.id, e.target.value, e);
-                                            checkDisabled("comment", e.target.value);
+                                            setSwitchSelect(selectedContainer.id, e);
+                                            checkDisabled("select", e);
                                           }}
-                                          style={{minWidth: '400px', padding: '5px'}}
+                                          style={{minWidth: '400px'}}
+                                        />
+                                        {switchCommentForChange ?
+                                          <Input
+                                            onChange={(e) => {
+                                              setSwitchComment(selectedContainer.id, e.target.value, e);
+                                              checkDisabled("comment", e.target.value);
+                                            }}
+                                            style={{minWidth: '400px', padding: '5px'}}
+                                          />
+                                          :
+                                          null
+                                        }
+                                        <Flex gap="small" size="small" justify="flex-end">
+                                          <Button
+                                            size="small"
+                                            onClick={() => {
+                                              setSwitchStatusForChange({
+                                                record_id: "",
+                                                checked: false,
+                                                event: "",
+                                                selected: "",
+                                                comment: ""
+                                              });
+                                              setSwitchCommentForChange(false);
+                                              setOpenEndSaveKTKDate(false);
+                                              setDisabled(true);
+                                            }}
+                                          >
+                                            {formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+                                          </Button>
+                                          <Button
+                                            type="primary"
+                                            size="small"
+                                            onClick={() => {
+                                              setManualStorageIsOver();
+                                              setOpenEndSaveKTKDate(false);
+                                              setDisabled(true);
+                                            }}
+                                            disabled={disabled}
+                                          >
+                                            {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
+                                          </Button>
+                                        </Flex>
+                                      </Space>
+                                    }
+                                    trigger="click"
+                                    open={openEndSaveKTKDate}
+                                    onOpenChange={(e) => setOpenEndSaveKTKDate(e)}
+                                  >
+                                    {
+                                      storageIsOverDate !== false ?
+                                        <SaveOutlined
+                                          style={{ marginLeft: '1em' }}
+                                          onClick={(e) => {
+                                            console.log("setManualStorageIsOver");
+                                            setSwitchChange(selectedContainer.id, false, e)
+                                          }}
                                         />
                                         :
-                                      null}
-                                      <Flex gap="small" size="small" justify="flex-end">
-                                        <Button
-                                          size="small"
-                                          onClick={() => {
-                                            setSwitchStatusForChange({
-                                              record_id: "",
-                                              checked: false,
-                                              event: "",
-                                              selected: "",
-                                              comment: ""
-                                            });
-                                            setSwitchCommentForChange(false);
-                                            setOpenEndSaveKTKDelete(false);
-                                            setDisabled(true);
-                                          }}
-                                        >
-                                          {formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
-                                        </Button>
-                                        <Button
-                                          type="primary"
-                                          size="small"
-                                          onClick={() => {
-                                            deleteManualStorageIsOver();
-                                            setOpenEndSaveKTKDelete(false);
-                                            setDisabled(true);
-                                          }}
-                                          disabled={disabled}
-                                        >
-                                          {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
-                                        </Button>
-                                      </Flex>
-                                    </Space>
-                                  }
-                                  trigger="click"
-                                  open={openEndSaveKTKDelete}
-                                  onOpenChange={(e) => setOpenEndSaveKTKDelete(e)}
-                                >
-                                  <DeleteOutlined
-                                    style={{ marginLeft: '1em' }}
-                                    onClick={(e) => {
-                                      console.log("deleteManualStorageIsOver");
-                                      setSwitchChange(selectedContainer.id, false, e)
-                                    }}
-                                  />
-                                </Popover>
-                              ) : null}
-                              <br />
-                              <span>Изменить дату </span>
-                              <DatePicker onChange={onManualStorageIsOverChange} />
-                              <Popover
-                                title={`${formatMessage({
-                                  id: 'core.selectReasonForChange',
-                                  defaultMessage: 'Select reason for the change',
-                                })}?`}
-                                content={
-                                  <Space direction="vertical">
-                                    <Select
-                                      defaultValue={switchStatusForChange.selected}
-                                      value={switchStatusForChange.selected}
-                                      options={optionsForSwitchCheck}
-                                      onChange={(e) => {
-                                        setSwitchSelect(selectedContainer.id, e);
-                                        checkDisabled("select", e);
-                                      }}
-                                      style={{minWidth: '400px'}}
-                                    />
-                                    {switchCommentForChange ?
-                                      <Input
-                                        onChange={(e) => {
-                                          setSwitchComment(selectedContainer.id, e.target.value, e);
-                                          checkDisabled("comment", e.target.value);
-                                        }}
-                                        style={{minWidth: '400px', padding: '5px'}}
-                                      />
-                                      :
-                                      null
+                                        null
                                     }
-                                    <Flex gap="small" size="small" justify="flex-end">
-                                      <Button
-                                        size="small"
-                                        onClick={() => {
-                                          setSwitchStatusForChange({
-                                            record_id: "",
-                                            checked: false,
-                                            event: "",
-                                            selected: "",
-                                            comment: ""
-                                          });
-                                          setSwitchCommentForChange(false);
-                                          setOpenEndSaveKTKDate(false);
-                                          setDisabled(true);
-                                        }}
-                                      >
-                                        {formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
-                                      </Button>
-                                      <Button
-                                        type="primary"
-                                        size="small"
-                                        onClick={() => {
-                                          setManualStorageIsOver();
-                                          setOpenEndSaveKTKDate(false);
-                                          setDisabled(true);
-                                        }}
-                                        disabled={disabled}
-                                      >
-                                        {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
-                                      </Button>
-                                    </Flex>
-                                  </Space>
-                                }
-                                trigger="click"
-                                open={openEndSaveKTKDate}
-                                onOpenChange={(e) => setOpenEndSaveKTKDate(e)}
-                              >
-                                {
-                                  storageIsOverDate !== false ?
-                                    <SaveOutlined
-                                      style={{ marginLeft: '1em' }}
-                                      onClick={(e) => {
-                                        console.log("setManualStorageIsOver");
-                                        setSwitchChange(selectedContainer.id, false, e)
-                                      }}
-                                    />
-                                    :
-                                    null
-                                }
-                            </Popover>
-                            </span>
-                          ) : null}
+                                  </Popover>
+                                </span>) : null}
+                            </span>) : null}
                         </Fragment>
                       }
                     />
@@ -2230,86 +2270,99 @@ const ContainerDrawer = (props) => {
                       defaultMessage: 'bill manually added services only',
                     })}: `
                   : null}
-                <Popover
-                  title={`${formatMessage({
-                    id: 'core.selectReasonForChange',
-                    defaultMessage: 'Select reason for the change',
-                  })}?`}
-                  content={
-                    <Space direction="vertical">
-                      <Select
-                        defaultValue={switchStatusForChange.selected}
-                        value={switchStatusForChange.selected}
-                        options={
-                          !selectedContainer?.manual_services_only ?
-                            optionsForSwitchCheck
+                {authority?.currentAuthority?.includes('customer_support_billing_corrections') ||
+                 authority?.currentAuthority?.includes('all_billing_corrections') ? (
+                  <span>  
+                    <Popover
+                      title={`${formatMessage({
+                        id: 'core.selectReasonForChange',
+                        defaultMessage: 'Select reason for the change',
+                      })}`}
+                      content={
+                        <Space direction="vertical">
+                          <Select
+                            defaultValue={switchStatusForChange.selected}
+                            value={switchStatusForChange.selected}
+                            options={
+                              !selectedContainer?.manual_services_only ?
+                                optionsForSwitchCheck
+                                :
+                                optionsForSwitchCheckCancel
+                              }
+                            onChange={(e) => {
+                              setSwitchSelect(selectedContainer.id, e);
+                              checkDisabled("select", e);
+                            }}
+                            style={{minWidth: '400px'}}
+                          />
+                          {switchCommentForChange ?
+                            <Input
+                              onChange={(e) => {
+                                setSwitchComment(selectedContainer.id, e.target.value, e);
+                                checkDisabled("comment", e.target.value);
+                              }}
+                              style={{minWidth: '400px', padding: '5px'}}
+                            />
                             :
-                            optionsForSwitchCheckCancel
+                            null
                           }
-                        onChange={(e) => {
-                          setSwitchSelect(selectedContainer.id, e);
-                          checkDisabled("select", e);
-                        }}
-                        style={{minWidth: '400px'}}
-                      />
-                      {switchCommentForChange ?
-                        <Input
-                          onChange={(e) => {
-                            setSwitchComment(selectedContainer.id, e.target.value, e);
-                            checkDisabled("comment", e.target.value);
-                          }}
-                          style={{minWidth: '400px', padding: '5px'}}
-                        />
-                        :
-                        null
+                          <Flex gap="small" size="small" justify="flex-end">
+                            <Button
+                              size="small"
+                              onClick={() => {
+                                setSwitchStatusForChange({
+                                  record_id: "",
+                                  checked: false,
+                                  event: "",
+                                  selected: "",
+                                  comment: ""
+                                });
+                                setSwitchCommentForChange(false);
+                                setOpenManualServicesSwitch(false);
+                                setDisabled(true);
+                              }}
+                            >
+                              {formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+                            </Button>
+                            <Button
+                              type="primary"
+                              size="small"
+                              onClick={() => {
+                                onManualServicesOnlyChangeConfirm(selectedContainer?.id);
+                                setOpenManualServicesSwitch(false);
+                                setDisabled(true);
+                              }}
+                              disabled={disabled}
+                            >
+                              {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
+                            </Button>
+                          </Flex>
+                        </Space>
                       }
-                      <Flex gap="small" size="small" justify="flex-end">
-                        <Button
-                          size="small"
-                          onClick={() => {
-                            setSwitchStatusForChange({
-                              record_id: "",
-                              checked: false,
-                              event: "",
-                              selected: "",
-                              comment: ""
-                            });
-                            setSwitchCommentForChange(false);
-                            setOpenManualServicesSwitch(false);
-                            setDisabled(true);
-                          }}
-                        >
-                          {formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
-                        </Button>
-                        <Button
-                          type="primary"
-                          size="small"
-                          onClick={() => {
-                            onManualServicesOnlyChangeConfirm(selectedContainer?.id);
-                            setOpenManualServicesSwitch(false);
-                            setDisabled(true);
-                          }}
-                          disabled={disabled}
-                        >
-                          {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
-                        </Button>
-                      </Flex>
-                    </Space>
+                      trigger="click"
+                      open={openManualServicesSwitch}
+                      onOpenChange={(e) => setOpenManualServicesSwitch(e)}
+                    >
+                      <Switch
+                        key={`switch${selectedContainer?.id}`}
+                        checked={selectedContainer?.manual_services_only}
+                        onChange={(checked, event) => setSwitchChange(selectedContainer?.id, checked, event)}
+                        loading={expDataSourceLoading}
+                        style={{ marginLeft: '0.5em', marginTop: '0.2em' }}
+                        size="small"
+                        disabled={!authority?.currentAuthority?.includes('allow_update_requests')}
+                      />
+                    </Popover>
+                  </span>) : 
+                    <Switch
+                      key={`switch${selectedContainer?.id}`}
+                      checked={selectedContainer?.manual_services_only}
+                      loading={expDataSourceLoading}
+                      style={{ marginLeft: '0.5em', marginTop: '0.2em' }}
+                      size="small"
+                      disabled={true}
+                    />
                   }
-                  trigger="click"
-                  open={openManualServicesSwitch}
-                  onOpenChange={(e) => setOpenManualServicesSwitch(e)}
-                >
-                <Switch
-                  key={`switch${selectedContainer?.id}`}
-                  checked={selectedContainer?.manual_services_only}
-                  onChange={(checked, event) => setSwitchChange(selectedContainer?.id, checked, event)}
-                  loading={expDataSourceLoading}
-                  style={{ marginLeft: '0.5em', marginTop: '0.2em' }}
-                  size="small"
-                  disabled={!authority?.currentAuthority?.includes('allow_update_requests')}
-                />
-              </Popover>
               </span>
             }
             key="2"

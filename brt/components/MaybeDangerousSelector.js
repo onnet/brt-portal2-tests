@@ -21,7 +21,8 @@ const MaybeDangerousSelector = (props) => {
     switchCommentForChange,
     optionsForSwitchCheck,
     setSwitchEvent,
-    optionsForSwitchCheckCancel
+    optionsForSwitchCheckCancel,
+    authority
   } = props;
   console.log('MaybeDangerousSelector maybe_account_id: ', maybe_account_id);
   const { formatMessage } = useIntl();
@@ -105,120 +106,129 @@ const MaybeDangerousSelector = (props) => {
     <Fragment>
       <span>{formatMessage({ id: 'core.IsDangerous', defaultMessage: 'Dangerous goods' })}</span>
       <br />
-
-      <Popover
-        title={`${formatMessage({
-          id: 'core.select',
-          defaultMessage: 'Select',
-        })} ${formatMessage({
-          id: 'core.MaybeDangerous',
-          defaultMessage: 'Dangerous',
-        })} ${formatMessage({
-          id: 'core.andReasonForChange',
-          defaultMessage: 'and reason for the change',
-        })}`}
-        content={
-          <Fragment>
-            <Space direction="vertical">
-            <Select
-              options={menuDangerousItems}
-              value={
-                switchStatusForChange.event === undefined ?
-                "empty"
-                :
-                switchStatusForChange.event
-              }
-              onChange={(e) => {
-                setSwitchEvent(selectedContainer.id, e)
-              }}
-              style={{minWidth: '400px'}}
-            />
-
-            <Select
-              value={switchStatusForChange.selected}
-              options={
-                switchStatusForChange.event === 'empty' ?
-                  optionsForSwitchCheckCancel
+      {authority?.currentAuthority?.includes('customer_support_billing_corrections') ||
+       authority?.currentAuthority?.includes('all_billing_corrections') ? (
+        <span>
+          <Popover
+            title={`${formatMessage({
+              id: 'core.select',
+              defaultMessage: 'Select',
+            })} ${formatMessage({
+              id: 'core.MaybeDangerous',
+              defaultMessage: 'Dangerous',
+            })} ${formatMessage({
+              id: 'core.andReasonForChange',
+              defaultMessage: 'and reason for the change',
+            })}`}
+            content={
+              <Space direction="vertical">
+                <Select
+                  options={menuDangerousItems}
+                  value={
+                    switchStatusForChange.event === undefined ?
+                    "empty"
+                    :
+                    switchStatusForChange.event
+                  }
+                  onChange={(e) => {
+                    setSwitchEvent(selectedContainer.id, e)
+                  }}
+                  style={{minWidth: '400px'}}
+                />
+                <Select
+                  value={switchStatusForChange.selected}
+                  options={
+                    switchStatusForChange.event === 'empty' ?
+                      optionsForSwitchCheckCancel
+                      :
+                      optionsForSwitchCheck
+                    }
+                  onChange={(e) => {
+                    setSwitchSelect(selectedContainer.id, e);
+                    checkDisabled("select", e);
+                  }}
+                  style={{minWidth: '400px'}}
+                />
+                {switchCommentForChange ?
+                  <Input
+                    onChange={(e) => {
+                      setSwitchComment(selectedContainer.id, e.target.value, e);
+                      checkDisabled("comment", e.target.value);
+                    }}
+                    style={{minWidth: '400px', padding: '5px'}}
+                  />
                   :
-                  optionsForSwitchCheck
+                  null
                 }
-              onChange={(e) => {
-                setSwitchSelect(selectedContainer.id, e);
-                checkDisabled("select", e);
-              }}
-              style={{minWidth: '400px'}}
-            />
-            {switchCommentForChange ?
-              <Input
-                onChange={(e) => {
-                  setSwitchComment(selectedContainer.id, e.target.value, e);
-                  checkDisabled("comment", e.target.value);
-                }}
-                style={{minWidth: '400px', padding: '5px'}}
-              />
-              :
-              <></>
+                <Flex gap="small" size="small" justify="flex-end">
+                  <Button
+                    size="small"
+                    onClick={() => {
+                      setSwitchStatusForChange({
+                        record_id: "",
+                        checked: false,
+                        event: "",
+                        selected: "",
+                        comment: ""
+                      });
+                      setSwitchCommentForChange(false);
+                      setOpen(false);
+                    }}
+                  >
+                    {formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+                  </Button>
+                  <Button
+                    type="primary"
+                    size="small"
+                    onClick={() => {
+                      onDangerousSend();
+                      setOpen(false);
+                    }}
+                    disabled={disabled}
+                  >
+                    {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
+                  </Button>
+                </Flex>             
+              </Space>
             }
-            <Flex gap="small" size="small" justify="flex-end">
-              <Button
-                size="small"
-                onClick={() => {
-                  setSwitchStatusForChange({
-                    record_id: "",
-                    checked: false,
-                    event: "",
-                    selected: "",
-                    comment: ""
-                  });
-                  setSwitchCommentForChange(false);
-                  setOpen(false);
-                }}
-              >
-                {formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
-              </Button>
-              <Button
-                type="primary"
-                size="small"
-                onClick={() => {
-                  onDangerousSend();
-                  setOpen(false);
-                }}
-                disabled={disabled}
-              >
-                {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
-              </Button>
-            </Flex>
-
-            </Space>
-          </Fragment>
-        }
-        trigger="click"
-        open={open}
-        onOpenChange={(e) => setOpen(e)}
-      >
-        <Button
-          type="text"
-          className='ant-dropdown-link'
-          onClick={(e) => {
-            setSwitchChange(selectedContainer.id, false, selectedContainer?.manual_is_danger);
-            setOpen(true);
-            setDisabled(true);
-          }}
-          href="#"
-          style={{ paddingLeft: "0", color: "#1677ff", height: "26px" }}
-        >
-          {selectedContainer?.manual_is_danger === '0'
-            ? 'ordinary'
-            : selectedContainer?.manual_is_danger === '1'
-            ? 'dangerous goods'
-            : 'not set'}{' '}
-          <DownOutlined />
-        </Button>
-      </Popover>
+            trigger="click"
+            open={open}
+            onOpenChange={(e) => setOpen(e)}
+          >
+            <Button
+              type="text"
+              className='ant-dropdown-link'
+              onClick={(e) => {
+                setSwitchChange(selectedContainer.id, false, selectedContainer?.manual_is_danger);
+                setOpen(true);
+                setDisabled(true);
+              }}
+              href="#"
+              style={{ paddingLeft: "0", color: "#1677ff", height: "26px" }}
+            >
+              {selectedContainer?.manual_is_danger === '0'
+                ? 'ordinary'
+                : selectedContainer?.manual_is_danger === '1'
+                ? 'dangerous goods'
+                : 'not set'}{' '}
+              <DownOutlined />
+            </Button>
+          </Popover>
+      </span>)
+      :
+      <span>
+        {selectedContainer?.manual_is_danger === '0'
+          ? 'ordinary'
+          : selectedContainer?.manual_is_danger === '1'
+          ? 'dangerous goods'
+          : 'not set'}
+      </span>
+      }
     </Fragment>
   );
 };
 
-export default connect(({ child_account }) => ({
+export default connect(({ child_account, authority }) => ({
   child_account,
+  authority,
 }))(MaybeDangerousSelector);
