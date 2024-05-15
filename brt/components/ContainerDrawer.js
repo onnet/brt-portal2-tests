@@ -698,8 +698,8 @@ const ContainerDrawer = (props) => {
         )
         }
     ));
-  console.log(items);
-  const manservs = selectedContainer?.manual_services
+
+    const manservs = selectedContainer?.manual_services
     ? Object.values(selectedContainer?.manual_services)
     : [];
 
