@@ -10,7 +10,7 @@ import {
   } from '@ant-design/icons';
 import { useMediaQuery } from 'react-responsive';
 
-const ContactChangesLogDrawer = (props) => {
+const ServicesProvidedChangesLogDrawer = (props) => {
   const [fees, setFees] = useState(false);
   const [servicesLoading, setServicesLoading] = useState(false);
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
@@ -184,4 +184,4 @@ export default connect(({ settings, kz_account, child_account }) => ({
   settings,
   kz_account,
   child_account,
-}))(ContactChangesLogDrawer);
+}))(ServicesProvidedChangesLogDrawer);

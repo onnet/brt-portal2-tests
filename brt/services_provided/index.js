@@ -35,7 +35,7 @@ import { connect, useIntl } from 'umi';
 import PageContainerExtra from '../components/PageContainerExtra';
 import PageContainerSubTitle from '../components/PageContainerSubTitle';
 import ServiceDiscountField from './ServiceDiscountField';
-import ContactChangesLogDrawer from '../components/ContactChangesLogDrawer';
+import ServicesProvidedChangesLogDrawer from '../components/ServicesProvidedChangesLogDrawer';
 
 import HeaderSearch from '@/pages/brt-portal/components/HeaderSearch';
 import gh_styles from '@/pages/brt-portal/components/HeaderSearch/globhead.less';
@@ -784,7 +784,7 @@ const [isContactChangesLogVisible, setIsContactChangesLogVisible] = useState(fal
               }}
               style={{ cursor: 'pointer' }}
             >{formatMessage({ id: 'core.Reason', defaultMessage: 'Reason' })}</span>
-            <ContactChangesLogDrawer
+            <ServicesProvidedChangesLogDrawer
                 isContactChangesLogVisible={isContactChangesLogVisible}
                 setIsContactChangesLogVisible={setIsContactChangesLogVisible}
                 dataSourceContact={record}
