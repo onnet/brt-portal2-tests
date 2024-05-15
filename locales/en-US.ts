@@ -62,6 +62,7 @@ export default {
   'core.manual_is_cont_train': 'КОНТЕЙНЕРНЫЙ ПОЕЗД / ВАГОНЫ ГРУППАМИ',
   'core.manual_is_danger': 'Dangerous goods',
   'core.manual_inv_plan_car_type_code': 'Fitting platform / Gondola rail car',
+  'core.manual_services_only': 'Manual Services Only',
   'core.Value': "Value",
   'core.Middle_name': 'Middle name',
   'core.Surname': 'Surname',

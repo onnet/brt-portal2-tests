@@ -35,6 +35,7 @@ import { connect, useIntl } from 'umi';
 import PageContainerExtra from '../components/PageContainerExtra';
 import PageContainerSubTitle from '../components/PageContainerSubTitle';
 import ServiceDiscountField from './ServiceDiscountField';
+import ContactChangesLogDrawer from '../components/ContactChangesLogDrawer';
 
 import HeaderSearch from '@/pages/brt-portal/components/HeaderSearch';
 import gh_styles from '@/pages/brt-portal/components/HeaderSearch/globhead.less';
@@ -86,6 +87,7 @@ const [noOtherServicesCalcSwitch, setNoOtherServicesCalcSwitch] = useState(false
 const [noStorageServicesCalcSwitch, setNoStorageServicesCalcSwitch] = useState(false);
 const [noSetOfServicesCalcSwitch, setNoSetOfServicesCalcSwitch] = useState(false);
 const [disabled, setDisabled] = useState(true);
+const [isContactChangesLogVisible, setIsContactChangesLogVisible] = useState(false);
 
   const [switchStatusForChange, setSwitchStatusForChange] = useState({
     record_id: '',
@@ -775,7 +777,18 @@ const [disabled, setDisabled] = useState(true);
       {
         title: (
           <Fragment>
-            <>{formatMessage({ id: 'core.Reason', defaultMessage: 'Reason' })}</>
+            <span
+              onClick={() => {
+                console.log("Change");
+                setIsContactChangesLogVisible(true);
+              }}
+              style={{ cursor: 'pointer' }}
+            >{formatMessage({ id: 'core.Reason', defaultMessage: 'Reason' })}</span>
+            <ContactChangesLogDrawer
+                isContactChangesLogVisible={isContactChangesLogVisible}
+                setIsContactChangesLogVisible={setIsContactChangesLogVisible}
+                dataSourceContact={record}
+            />
             {record.held?.toString() === 'true' ? (
               <Button
                 danger
