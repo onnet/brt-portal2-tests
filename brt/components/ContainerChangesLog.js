@@ -147,11 +147,9 @@ const ContainerChangesLog = (props) => {
           });
           if(record["req_verb"] !== "DELETE") {
             const param = record.req_data[record.reason];
-            console.log(record.reason);
             switch(record.reason) {
               case "manual_amount_parti":
                 work_data["param"] = param;
-                console.log(work_data["param"]);
                 break;
               case "manual_discharge_event_ts":
               case "manual_latest_event_ts":
@@ -159,19 +157,14 @@ const ContainerChangesLog = (props) => {
               case "manual_svh_is_over_ts":
               case "manual_start_storage_ts":
               case "manual_storage_is_over_ts":
-                  console.log(param);
                   work_data["param"] = gregorianToDate(param);
-                  console.log(work_data["param"]);
                 break;
               case "manual_is_cont_train":
               case "manual_is_danger":
               case "manual_inv_plan_car_type_code":
-                  console.log(record.reason + "." + param);
                   work_data["param"] = labelsForEvents.find(({ value }) => value === record.reason + "." + param).label;
-                  console.log(work_data["param"]);
                   break;
               default:
-                console.log( "Default: " + param);
                 work_data["param"] = record.req_data[record.reason];
             }
             work_data["type"] = labelsForEvents.find(({ value }) => value === record.req_data.type).label;
@@ -184,7 +177,6 @@ const ContainerChangesLog = (props) => {
             record["work_data"] = work_data;
           }
           NewHistory.push(record);
-          console.log(NewHistory);
         }
         setFees(NewHistory);
       }
