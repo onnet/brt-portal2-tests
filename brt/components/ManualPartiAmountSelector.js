@@ -94,7 +94,13 @@ const ManualPartiAmountSelector = (props) => {
 
   return (
     <Fragment>
-      <span>КОЛИЧЕСТВО ВЫПУЩЕННЫХ ПАРТИЙ</span>
+      <span>
+        {
+          formatMessage({
+            id: 'core.manual_amount_parti',
+            defaultMessage: 'КОЛИЧЕСТВО ВЫПУЩЕННЫХ ПАРТИЙ'
+          })
+        }:</span>
       <br />
       {authority?.currentAuthority?.includes('customer_support_billing_corrections') ||
        authority?.currentAuthority?.includes('all_billing_corrections') ? (

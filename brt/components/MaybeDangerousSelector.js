@@ -104,7 +104,7 @@ const MaybeDangerousSelector = (props) => {
 
   return (
     <Fragment>
-      <span>{formatMessage({ id: 'core.IsDangerous', defaultMessage: 'Dangerous goods' })}</span>
+      <span>{formatMessage({ id: 'core.manual_is_danger', defaultMessage: 'Dangerous goods' })}</span>
       <br />
       {authority?.currentAuthority?.includes('customer_support_billing_corrections') ||
        authority?.currentAuthority?.includes('all_billing_corrections') ? (

@@ -49,7 +49,8 @@ import styles from '@/pages/brt-portal/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import ContainerActionDrawer from './ContainerActionDrawer';
-import ContainerServicesCostPredictions from './ContainerServicesCostPredictions';
+import ContainerServicesCostPredictions from './ContainerServicesCostPredictions';ContainerChangesLog
+import ContainerChangesLog from './ContainerChangesLog';
 import ManualPartiAmountSelector from './ManualPartiAmountSelector';
 import MaybeContTrainSelector from './MaybeContTrainSelector';
 import MaybeDangerousSelector from './MaybeDangerousSelector';
@@ -670,30 +671,34 @@ const ContainerDrawer = (props) => {
   const items = _.keys(selectedContainer?.events_history)
     .sort()
     .map((key) => (
-      <Timeline.Item key={key}>
-        <Moment format="YYYY-MM-DD HH:mm:ss">{gregorianToDate(key)}</Moment>{' '}
-        <span
-          style={{ cursor: 'pointer', color: settings.primaryColor }}
-          onClick={() => {
-            console.log('onClick key: ', key);
-            setSelectedAction(selectedContainer.events_history[key]);
-            setIsActionDrawerVisible(true);
-          }}
-        >
-          {formatMessage({
-            id: `brt.${checkEventName(
-              selectedContainer,
-              selectedContainer.events_history[key].event_name,
-            )}`,
-            defaultMessage: checkEventName(
-              selectedContainer,
-              selectedContainer.events_history[key].event_name,
-            ),
-          })}
+      {
+        children: (
+          <span>
+            <Moment format="YYYY-MM-DD HH:mm:ss">{gregorianToDate(key)}</Moment>{' '}
+            <span
+              style={{ cursor: 'pointer', color: settings.primaryColor }}
+              onClick={() => {
+                console.log('onClick key: ', key);
+                setSelectedAction(selectedContainer.events_history[key]);
+                setIsActionDrawerVisible(true);
+              }}
+            >
+              {formatMessage({
+                id: `brt.${checkEventName(
+                  selectedContainer,
+                  selectedContainer.events_history[key].event_name,
+                )}`,
+                defaultMessage: checkEventName(
+                  selectedContainer,
+                  selectedContainer.events_history[key].event_name,
+                ),
+              })}
+          </span>
         </span>
-      </Timeline.Item>
+        )
+        }
     ));
-
+  console.log(items);
   const manservs = selectedContainer?.manual_services
     ? Object.values(selectedContainer?.manual_services)
     : [];
@@ -1026,7 +1031,7 @@ const ContainerDrawer = (props) => {
                 <Card.Meta
                   description={
                     <Fragment>
-                      <Timeline style={{ marginTop: '1em' }}>{items}</Timeline>
+                      <Timeline style={{ marginTop: '1em' }} items={items} />
                       <ContainerActionDrawer
                         eventName={checkEventName(selectedContainer, selectedAction.event_name)}
                         selectedAction={selectedAction}
@@ -1053,7 +1058,13 @@ const ContainerDrawer = (props) => {
                     <Card.Meta
                       description={
                         <Fragment>
-                          <span>НАЧАЛО ОБРАБОТКИ КТК:</span>
+                          <span>
+                            {
+                              formatMessage({
+                                id: 'core.manual_discharge_event_ts',
+                                defaultMessage: 'НАЧАЛО ОБРАБОТКИ КТК'
+                              })
+                            }:</span>
                           <span style={{ marginLeft: '0.7em', color: settings.primaryColor }}>
                             {selectedContainer?.manual_discharge_event_ts ? (
                               <Moment format="YYYY-MM-DD">
@@ -1236,7 +1247,13 @@ const ContainerDrawer = (props) => {
                     <Card.Meta
                       description={
                         <Fragment>
-                          <span>ЗАВЕРШЕНИЕ ОБРАБОТКИ КТК:</span>
+                          <span>
+                            {
+                              formatMessage({
+                                id: 'core.manual_latest_event_ts',
+                                defaultMessage: 'ЗАВЕРШЕНИЕ ОБРАБОТКИ КТК'
+                              })
+                            }:</span>
                           <span style={{ marginLeft: '0.7em', color: settings.primaryColor }}>
                             {selectedContainer?.manual_latest_event_ts ? (
                               <Moment format="YYYY-MM-DD">
@@ -1421,7 +1438,13 @@ const ContainerDrawer = (props) => {
                     <Card.Meta
                       description={
                         <Fragment>
-                          <span>РАЗРЕШЕНИЕ ПОМЕЩЕНИЯ НА ВХ:</span>
+                          <span>
+                            {
+                              formatMessage({
+                                id: 'core.manual_start_permit_ts',
+                                defaultMessage: 'РАЗРЕШЕНИЕ ПОМЕЩЕНИЯ НА ВХ'
+                              })
+                            }:</span>
                           <span style={{ marginLeft: '0.7em', color: settings.primaryColor }}>
                             {selectedContainer?.manual_start_permit_ts ? (
                               <Moment format="YYYY-MM-DD">
@@ -1605,7 +1628,13 @@ const ContainerDrawer = (props) => {
                     <Card.Meta
                       description={
                         <Fragment>
-                          <span>ВЫПУСК ПОСЛЕДНЕЙ ПАРТИИ ТОВАРА:</span>
+                          <span>
+                            {
+                              formatMessage({
+                                id: 'core.manual_svh_is_over_ts',
+                                defaultMessage: 'ВЫПУСК ПОСЛЕДНЕЙ ПАРТИИ ТОВАРА'
+                              })
+                            }:</span>
                           <span style={{ marginLeft: '0.7em', color: settings.primaryColor }}>
                             {selectedContainer?.manual_svh_is_over_ts ? (
                               <Moment format="YYYY-MM-DD">
@@ -1791,7 +1820,13 @@ const ContainerDrawer = (props) => {
                     <Card.Meta
                       description={
                         <Fragment>
-                          <span>НАЧАЛО ХРАНЕНИЯ КТК:</span>
+                          <span>
+                            {
+                              formatMessage({
+                                id: 'core.manual_start_storage_ts',
+                                defaultMessage: 'НАЧАЛО ХРАНЕНИЯ КТК'
+                              })
+                            }:</span>
                           <span style={{ marginLeft: '0.7em', color: settings.primaryColor }}>
                             {selectedContainer?.manual_start_storage_ts ? (
                               <Moment format="YYYY-MM-DD">
@@ -1975,7 +2010,13 @@ const ContainerDrawer = (props) => {
                     <Card.Meta
                       description={
                         <Fragment>
-                          <span>ЗАВЕРШЕНИЕ ХРАНЕНИЯ КТК:</span>
+                          <span>
+                            {
+                              formatMessage({
+                                id: 'core.manual_storage_is_over_ts',
+                                defaultMessage: 'ЗАВЕРШЕНИЕ ХРАНЕНИЯ КТК'
+                              })
+                            }:</span>
                           <span style={{ marginLeft: '0.7em', color: settings.primaryColor }}>
                             {selectedContainer?.manual_storage_is_over_ts ? (
                               <Moment format="YYYY-MM-DD">
@@ -2458,6 +2499,24 @@ const ContainerDrawer = (props) => {
               </Card>
             </Panel>
           )}
+          <Panel
+              header={formatMessage({
+                id: 'core.Container_changes_log',
+                defaultMessage: 'Container Changes Log',
+              })}
+              key="5"
+            >
+              <Card hoverable className={styles.card} {...cardProps} key="cntchangeslog">
+                <Card.Meta
+                  description={
+                    <ContainerChangesLog
+                      selectedContainer={selectedContainer}
+                      expDataSourceLoading={expDataSourceLoading}
+                    />
+                  }
+                />
+              </Card>
+            </Panel>
         </Collapse>
       </Drawer>
     </>

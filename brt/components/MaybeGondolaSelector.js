@@ -106,7 +106,7 @@ const MaybeGondolaSelector = (props) => {
     <Fragment>
       <span>
         {formatMessage({
-          id: 'core.FittingPlatformOrGondolaCar',
+          id: 'core.manual_inv_plan_car_type_code',
           defaultMessage: 'Fitting platform / Gondola rail car',
         })}
       </span>
