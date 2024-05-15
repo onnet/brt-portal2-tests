@@ -278,6 +278,13 @@ export function zbrtContainerManualServicesOnly(params) {
   );
 }
 
+export function zbrtContainerManualServicesRecalc(params) {
+  return kzRequest(
+    `${accountsUrl(params)}/zbrt_containers/${params.cnt_id}/manual_services_recalc`,
+    params,
+  );
+}
+
 export function zbrtContainerManualStartPermit(params) {
   if (params.method === "DELETE") {
     return kzRequest(

@@ -63,6 +63,8 @@ export default {
   'core.manual_is_danger': 'Dangerous goods',
   'core.manual_inv_plan_car_type_code': 'Fitting platform / Gondola rail car',
   'core.manual_services_only': 'Manual Services Only',
+  'core.recalc_container': 'Recalc container',
+  'core.Recalc': 'Recalc',
   'core.Value': "Value",
   'core.Middle_name': 'Middle name',
   'core.Surname': 'Surname',
