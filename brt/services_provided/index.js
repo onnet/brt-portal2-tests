@@ -135,7 +135,7 @@ const [isContactChangesLogVisible, setIsContactChangesLogVisible] = useState(fal
     if (type === "comment") {
       comment = e;
     }
-    if (selected === "other" || selected === "adjustmentBatches" || selected === "adjustmentCancel") {
+    if (selected === "other" || selected === "adjustmentBatches" || selected === "adjustmentCancel" || selected === "conclusionDS") {
       if (comment !== "") {
         setDisabled(false);
       } else {
@@ -194,7 +194,7 @@ const [isContactChangesLogVisible, setIsContactChangesLogVisible] = useState(fal
         comment: '',
       });
     }
-    if (value === 'other' || value === 'adjustmentBatches' || value === 'adjustmentCancel') {
+    if (value === 'other' || value === 'adjustmentBatches' || value === 'adjustmentCancel' || value === 'conclusionDS') {
       setSwitchCommentForChange(true);
     } else {
       setSwitchCommentForChange(false);

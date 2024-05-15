@@ -3,6 +3,7 @@ import {
   DeleteOutlined,
   PlusCircleOutlined,
   SaveOutlined,
+  ReloadOutlined,
 } from '@ant-design/icons';
 import {
   Button,
@@ -44,6 +45,7 @@ import {
   zbrtLedgersByCnt,
   zbrtLedgersPredictionsByCnt,
   zbrtSyncContainerWithTOS,
+  zbrtContainerManualServicesRecalc,
 } from '@/pages/brt-portal/services/zbrt';
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';
@@ -151,7 +153,7 @@ const ContainerDrawer = (props) => {
     if (type === "comment") {
       comment = e;
     }
-    if (selected === "other" || selected === "adjustmentBatches" || selected === "adjustmentCancel") {
+    if (selected === "other" || selected === "adjustmentBatches" || selected === "adjustmentCancel" || selected === "conclusionDS") {
       if (comment !== "") {
         setDisabled(false);
       } else {
@@ -185,7 +187,7 @@ const ContainerDrawer = (props) => {
         comment: "",
       });
     }
-    if (value === "other" || value === "adjustmentBatches" || value === "adjustmentCancel") {
+    if (value === "other" || value === "adjustmentBatches" || value === "adjustmentCancel" || value === "conclusionDS") {
       setSwitchCommentForChange(true)
     } else {
       setSwitchCommentForChange(false)
@@ -750,6 +752,31 @@ const ContainerDrawer = (props) => {
       });
   }
 
+  function btnRecalcContainer() {
+    setExpDataSourceLoading(true);
+    setServicesLoading(true);
+    zbrtContainerManualServicesRecalc({
+      method: 'POST',
+      account_id: child_account.data?.id ? child_account.data?.id : maybe_account_id,
+      cnt_id: selectedContainerId,
+      data: {
+        cnt_id: selectedContainerId,
+      },
+    })
+      .then((res) => {
+        console.log('zbrtsContainerRecalc res: ', res);
+        setContainerState();
+        setExpDataSourceLoading(false);
+        setServicesLoading(false);
+      })
+      .catch(() => {
+        console.log('Oops onManualServicesRecalc errors!');
+        message.error('Something went wrong!');
+        setExpDataSourceLoading(false);
+        setServicesLoading(false);
+      });
+  }
+
   const columns_manual_services = [
     {
       title: (
@@ -991,6 +1018,35 @@ const ContainerDrawer = (props) => {
                 onClick={(e) => e.stopPropagation()}
                 style={{ float: 'right', display: 'inline-flex' }}
               >
+                <Popconfirm
+                  placement="topLeft"
+                  title={`${formatMessage({
+                    id: 'core.recalc_container',
+                    defaultMessage: 'Recalc container',
+                  })}?`}
+                  okText={formatMessage({ id: 'core.Recalc', defaultMessage: 'Recalc' })}
+                  cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+                  onConfirm={() => {
+                    btnRecalcContainer();
+                  }}
+                >
+                  <Tooltip
+                    placement="bottom"
+                    title={formatMessage({
+                      id: 'core.recalc_container',
+                      defaultMessage: 'Recalc container',
+                    })}
+                    arrow={{ pointAtCenter: true }}
+                    color={settings.primaryColor}
+                  >
+                    <Button
+                      danger
+                      type="link"
+                      size="small"
+                      icon={<ReloadOutlined style={{ color: settings.primaryColor }} />}
+                    />
+                  </Tooltip>
+                </Popconfirm>
                 <Popconfirm
                   placement="topLeft"
                   title={`${formatMessage({
