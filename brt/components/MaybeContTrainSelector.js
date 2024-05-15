@@ -104,7 +104,13 @@ const MaybeContTrainSelector = (props) => {
 
   return (
     <Fragment>
-      <span>КОНТЕЙНЕРНЫЙ ПОЕЗД / ВАГОНЫ ГРУППАМИ</span>
+      <span>
+        {
+          formatMessage({
+            id: 'core.manual_amount_parti',
+            defaultMessage: 'КОНТЕЙНЕРНЫЙ ПОЕЗД / ВАГОНЫ ГРУППАМИ'
+          })
+        }:</span>
       <br />
       {authority?.currentAuthority?.includes('customer_support_billing_corrections') ||
        authority?.currentAuthority?.includes('all_billing_corrections') ? (
