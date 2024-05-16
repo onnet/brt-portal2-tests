@@ -278,9 +278,9 @@ export function zbrtContainerManualServicesOnly(params) {
   );
 }
 
-export function zbrtContainerManualServicesRecalc(params) {
+export function zbrtContainerServicesRecalc(params) {
   return kzRequest(
-    `${accountsUrl(params)}/zbrt_containers/${params.cnt_id}/manual_services_recalc`,
+    `${accountsUrl(params)}/zbrt_containers/${params.cnt_id}/services_recalc`,
     params,
   );
 }

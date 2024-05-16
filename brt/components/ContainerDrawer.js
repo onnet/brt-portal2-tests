@@ -45,7 +45,7 @@ import {
   zbrtLedgersByCnt,
   zbrtLedgersPredictionsByCnt,
   zbrtSyncContainerWithTOS,
-  zbrtContainerManualServicesRecalc,
+  zbrtContainerServicesRecalc,
 } from '@/pages/brt-portal/services/zbrt';
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';
@@ -755,7 +755,7 @@ const ContainerDrawer = (props) => {
   function btnRecalcContainer() {
     setExpDataSourceLoading(true);
     setServicesLoading(true);
-    zbrtContainerManualServicesRecalc({
+    zbrtContainerServicesRecalc({
       method: 'POST',
       account_id: child_account.data?.id ? child_account.data?.id : maybe_account_id,
       cnt_id: selectedContainerId,
