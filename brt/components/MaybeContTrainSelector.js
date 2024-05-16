@@ -107,7 +107,7 @@ const MaybeContTrainSelector = (props) => {
       <span>
         {
           formatMessage({
-            id: 'core.manual_amount_parti',
+            id: 'core.manual_is_cont_train',
             defaultMessage: 'КОНТЕЙНЕРНЫЙ ПОЕЗД / ВАГОНЫ ГРУППАМИ'
           })
         }:</span>
