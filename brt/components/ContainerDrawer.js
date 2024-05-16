@@ -55,6 +55,7 @@ import ContainerServicesCostPredictions from './ContainerServicesCostPredictions
 import ContainerChangesLog from './ContainerChangesLog';
 import ManualPartiAmountSelector from './ManualPartiAmountSelector';
 import MaybeContTrainSelector from './MaybeContTrainSelector';
+import MaybeContTrainOutSelector from './MaybeContTrainOutSelector';
 import MaybeDangerousSelector from './MaybeDangerousSelector';
 import MaybeGondolaSelector from './MaybeGondolaSelector';
 import RatesDrawerEditContainerServices from './RatesDrawerEditContainerServices';
@@ -2327,6 +2328,31 @@ const ContainerDrawer = (props) => {
                 </Col>
                 <Col span={12}>
                   <Card hoverable className={styles.card} {...cardProps} key="cntmanualoverrides10">
+                    <Card.Meta
+                      description={
+                        <MaybeContTrainOutSelector
+                          selectedContainer={selectedContainer}
+                          setContainerState={setContainerState}
+                          maybe_account_id={maybe_account_id}
+                          setSwitchChange={setSwitchChange}
+                          setSwitchSelect={setSwitchSelect}
+                          setSwitchComment={setSwitchComment}
+                          setSwitchCommentForChange={setSwitchCommentForChange}
+                          setSwitchStatusForChange={setSwitchStatusForChange}
+                          switchStatusForChange={switchStatusForChange}
+                          switchCommentForChange={switchCommentForChange}
+                          optionsForSwitchCheck={optionsForSwitchCheck}
+                          setSwitchEvent={setSwitchEvent}
+                          optionsForSwitchCheckCancel={optionsForSwitchCheckCancel}
+                        />
+                      }
+                    />
+                  </Card>
+                </Col>
+              </Row>
+              <Row gutter={16}>
+                <Col span={12}>
+                  <Card hoverable className={styles.card} {...cardProps} key="cntmanualoverrides11">
                     <Card.Meta
                       description={
                         <MaybeDangerousSelector

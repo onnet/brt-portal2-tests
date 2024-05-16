@@ -397,6 +397,20 @@ export function zbrtContainerManualMaybeContTrainCnt(params) {
   }
 }
 
+export function zbrtContainerManualMaybeContTrainOutCnt(params) {
+  if (params.method === "DELETE") {
+    return kzRequest(
+      `${accountsUrl(params)}/zbrt_container_models/${params.cnt_id}/manual_is_cont_train_out?type=${params.data.type}&comment=${params.data.comment}`,
+      params,
+    );
+  } else {
+    return kzRequest(
+      `${accountsUrl(params)}/zbrt_container_models/${params.cnt_id}/manual_is_cont_train_out`,
+      params,
+    );
+  }
+}
+
 export function zbrtContainerManualPartiAmount(params) {
   if (params.method === "DELETE") {
     return kzRequest(
