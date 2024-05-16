@@ -66,7 +66,7 @@ export default {
   'core.manual_services_only': 'Manual Services Only',
   'core.recalc_container': 'Recalc container',
   'core.Recalc': 'Recalc',
-  'core.Value': "Value",
+  'core.Value': 'Value',
   'core.Middle_name': 'Middle name',
   'core.Surname': 'Surname',
   'brt.Full_name': 'Full company name',

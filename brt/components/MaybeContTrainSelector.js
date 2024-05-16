@@ -1,5 +1,5 @@
 import { DownOutlined } from '@ant-design/icons';
-import { Popover, Select, Input, Button, Space, Flex } from 'antd';
+import { Button, Flex, Input, Popover, Select, Space } from 'antd';
 import { Fragment, useState } from 'react';
 import { connect, useIntl } from 'umi';
 
@@ -22,7 +22,7 @@ const MaybeContTrainSelector = (props) => {
     optionsForSwitchCheck,
     setSwitchEvent,
     optionsForSwitchCheckCancel,
-    authority
+    authority,
   } = props;
   console.log('MaybeContTrainSelector maybe_account_id: ', maybe_account_id);
   const { formatMessage } = useIntl();
@@ -47,7 +47,7 @@ const MaybeContTrainSelector = (props) => {
 
   function onContTrainSend() {
     console.log('onContTrainSelect eventKay: ', switchStatusForChange.event);
-    if(selectedContainer?.manual_is_cont_train !== switchStatusForChange.event) {
+    if (selectedContainer?.manual_is_cont_train !== switchStatusForChange.event) {
       zbrtContainerManualMaybeContTrainCnt({
         method: switchStatusForChange.event === 'empty' ? 'DELETE' : 'POST',
         account_id: child_account.data?.id ? child_account.data?.id : maybe_account_id,
@@ -61,59 +61,63 @@ const MaybeContTrainSelector = (props) => {
         setContainerState();
       });
       setSwitchStatusForChange({
-        record_id: "",
+        record_id: '',
         checked: false,
-        event: "",
-        selected: "",
-        comment: ""
+        event: '',
+        selected: '',
+        comment: '',
       });
     } else {
-      console.log("Значение не поменялось!");
+      console.log('Значение не поменялось!');
     }
     setSwitchCommentForChange(false);
     setSwitchStatusForChange({
-      record_id: "",
+      record_id: '',
       checked: false,
-      event: "",
-      selected: "",
-      comment: ""
+      event: '',
+      selected: '',
+      comment: '',
     });
   }
-  
+
   const checkDisabled = (type, e) => {
     let selected = switchStatusForChange.selected;
     let comment = switchStatusForChange.comment;
-    if (type === "select") {
+    if (type === 'select') {
       selected = e;
     }
-    if (type === "comment") {
+    if (type === 'comment') {
       comment = e;
     }
-    if (selected === "other" || selected === "adjustmentBatches" || selected === "adjustmentCancel") {
-      if (comment !== "") {
+    if (
+      selected === 'other' ||
+      selected === 'adjustmentBatches' ||
+      selected === 'adjustmentCancel'
+    ) {
+      if (comment !== '') {
         setDisabled(false);
       } else {
         setDisabled(true);
       }
-    } else if (selected !== "") {
+    } else if (selected !== '') {
       setDisabled(false);
     } else {
       setDisabled(true);
     }
-  }
+  };
 
   return (
     <Fragment>
       <span>
-        {
-          formatMessage({
-            id: 'core.manual_is_cont_train',
-            defaultMessage: 'КОНТЕЙНЕРНЫЙ ПОЕЗД / ВАГОНЫ ГРУППАМИ (по прибытию)'
-          })
-        }:</span>
+        {formatMessage({
+          id: 'core.manual_is_cont_train',
+          defaultMessage: 'КОНТЕЙНЕРНЫЙ ПОЕЗД / ВАГОНЫ ГРУППАМИ (по прибытию)',
+        })}
+        :
+      </span>
       <br />
       {authority?.currentAuthority?.includes('customer_support_billing_corrections') ||
-       authority?.currentAuthority?.includes('all_billing_corrections') ? (
+      authority?.currentAuthority?.includes('all_billing_corrections') ? (
         <span>
           <Popover
             title={`${formatMessage({
@@ -131,51 +135,47 @@ const MaybeContTrainSelector = (props) => {
                 <Select
                   options={menuContTrainItems}
                   value={
-                    switchStatusForChange.event === undefined ?
-                    "empty"
-                    :
-                    switchStatusForChange.event
+                    switchStatusForChange.event === undefined
+                      ? 'empty'
+                      : switchStatusForChange.event
                   }
                   onChange={(e) => {
-                    setSwitchEvent(selectedContainer.id, e)
+                    setSwitchEvent(selectedContainer.id, e);
                   }}
-                  style={{minWidth: '400px'}}
+                  style={{ minWidth: '400px' }}
                 />
                 <Select
                   value={switchStatusForChange.selected}
                   options={
-                    switchStatusForChange.event === 'empty' ?
-                      optionsForSwitchCheckCancel
-                      :
-                      optionsForSwitchCheck
-                    }
+                    switchStatusForChange.event === 'empty'
+                      ? optionsForSwitchCheckCancel
+                      : optionsForSwitchCheck
+                  }
                   onChange={(e) => {
                     setSwitchSelect(selectedContainer.id, e);
-                    checkDisabled("select", e);
+                    checkDisabled('select', e);
                   }}
-                  style={{minWidth: '400px'}}
+                  style={{ minWidth: '400px' }}
                 />
-                {switchCommentForChange ?
+                {switchCommentForChange ? (
                   <Input
                     onChange={(e) => {
                       setSwitchComment(selectedContainer.id, e.target.value, e);
-                      checkDisabled("comment", e.target.value);
+                      checkDisabled('comment', e.target.value);
                     }}
-                    style={{minWidth: '400px', padding: '5px'}}
+                    style={{ minWidth: '400px', padding: '5px' }}
                   />
-                  :
-                  null
-                }
+                ) : null}
                 <Flex gap="small" size="small" justify="flex-end">
                   <Button
                     size="small"
                     onClick={() => {
                       setSwitchStatusForChange({
-                        record_id: "",
+                        record_id: '',
                         checked: false,
-                        event: "",
-                        selected: "",
-                        comment: ""
+                        event: '',
+                        selected: '',
+                        comment: '',
                       });
                       setSwitchCommentForChange(false);
                       setOpen(false);
@@ -204,13 +204,17 @@ const MaybeContTrainSelector = (props) => {
           >
             <Button
               type="text"
-              className='ant-dropdown-link'
+              className="ant-dropdown-link"
               onClick={(e) => {
-                setSwitchChange(selectedContainer.id, false, selectedContainer?.manual_is_cont_train);
+                setSwitchChange(
+                  selectedContainer.id,
+                  false,
+                  selectedContainer?.manual_is_cont_train,
+                );
                 setOpen(true);
               }}
               href="#"
-              style={{ paddingLeft: "0", color: "#1677ff", height: "26px" }}
+              style={{ paddingLeft: '0', color: '#1677ff', height: '26px' }}
             >
               {selectedContainer?.manual_is_cont_train === 'f'
                 ? 'wagon group'
@@ -220,8 +224,8 @@ const MaybeContTrainSelector = (props) => {
               <DownOutlined />
             </Button>
           </Popover>
-        </span>)
-        :
+        </span>
+      ) : (
         <span>
           {selectedContainer?.manual_is_cont_train === 'f'
             ? 'wagon group'
@@ -229,7 +233,7 @@ const MaybeContTrainSelector = (props) => {
             ? 'container train'
             : 'not set'}
         </span>
-      }
+      )}
     </Fragment>
   );
 };

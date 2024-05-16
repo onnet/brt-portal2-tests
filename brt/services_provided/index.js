@@ -13,12 +13,12 @@ import {
   Button,
   Card,
   DatePicker,
+  Flex,
   Input,
   Popconfirm,
   Popover,
   Select,
   Space,
-  Flex,
   Switch,
   Table,
   Tooltip,
@@ -34,8 +34,8 @@ import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
 import PageContainerExtra from '../components/PageContainerExtra';
 import PageContainerSubTitle from '../components/PageContainerSubTitle';
-import ServiceDiscountField from './ServiceDiscountField';
 import ServicesProvidedChangesLogDrawer from '../components/ServicesProvidedChangesLogDrawer';
+import ServiceDiscountField from './ServiceDiscountField';
 
 import HeaderSearch from '@/pages/brt-portal/components/HeaderSearch';
 import gh_styles from '@/pages/brt-portal/components/HeaderSearch/globhead.less';
@@ -81,13 +81,13 @@ const ServicesProvided = (props) => {
   const [isOneTimeSvcDrawerVisible, setIsOneTimeSvcDrawerVisible] = useState(false);
   const [dailyFeeDocId, setDailyFeeDocId] = useState(false);
   const [dailyFeeDocDate, setDailyFeeDocDate] = useState(false);
-             
-const [openManualServicesSwitch, setOpenManualServicesSwitch] = useState(false);
-const [noOtherServicesCalcSwitch, setNoOtherServicesCalcSwitch] = useState(false);
-const [noStorageServicesCalcSwitch, setNoStorageServicesCalcSwitch] = useState(false);
-const [noSetOfServicesCalcSwitch, setNoSetOfServicesCalcSwitch] = useState(false);
-const [disabled, setDisabled] = useState(true);
-const [isContactChangesLogVisible, setIsContactChangesLogVisible] = useState(false);
+
+  const [openManualServicesSwitch, setOpenManualServicesSwitch] = useState(false);
+  const [noOtherServicesCalcSwitch, setNoOtherServicesCalcSwitch] = useState(false);
+  const [noStorageServicesCalcSwitch, setNoStorageServicesCalcSwitch] = useState(false);
+  const [noSetOfServicesCalcSwitch, setNoSetOfServicesCalcSwitch] = useState(false);
+  const [disabled, setDisabled] = useState(true);
+  const [isContactChangesLogVisible, setIsContactChangesLogVisible] = useState(false);
 
   const [switchStatusForChange, setSwitchStatusForChange] = useState({
     record_id: '',
@@ -129,24 +129,29 @@ const [isContactChangesLogVisible, setIsContactChangesLogVisible] = useState(fal
   const checkDisabled = (type, e) => {
     let selected = switchStatusForChange.selected;
     let comment = switchStatusForChange.comment;
-    if (type === "select") {
+    if (type === 'select') {
       selected = e;
     }
-    if (type === "comment") {
+    if (type === 'comment') {
       comment = e;
     }
-    if (selected === "other" || selected === "adjustmentBatches" || selected === "adjustmentCancel" || selected === "conclusionDS") {
-      if (comment !== "") {
+    if (
+      selected === 'other' ||
+      selected === 'adjustmentBatches' ||
+      selected === 'adjustmentCancel' ||
+      selected === 'conclusionDS'
+    ) {
+      if (comment !== '') {
         setDisabled(false);
       } else {
         setDisabled(true);
       }
-    } else if (selected !== "") {
+    } else if (selected !== '') {
       setDisabled(false);
     } else {
       setDisabled(true);
     }
-  }
+  };
 
   function SetSalesState() {
     setDataSourceLoading(true);
@@ -194,7 +199,12 @@ const [isContactChangesLogVisible, setIsContactChangesLogVisible] = useState(fal
         comment: '',
       });
     }
-    if (value === 'other' || value === 'adjustmentBatches' || value === 'adjustmentCancel' || value === 'conclusionDS') {
+    if (
+      value === 'other' ||
+      value === 'adjustmentBatches' ||
+      value === 'adjustmentCancel' ||
+      value === 'conclusionDS'
+    ) {
       setSwitchCommentForChange(true);
     } else {
       setSwitchCommentForChange(false);
@@ -779,15 +789,17 @@ const [isContactChangesLogVisible, setIsContactChangesLogVisible] = useState(fal
           <Fragment>
             <span
               onClick={() => {
-                console.log("Change");
+                console.log('Change');
                 setIsContactChangesLogVisible(true);
               }}
               style={{ cursor: 'pointer' }}
-            >{formatMessage({ id: 'core.Reason', defaultMessage: 'Reason' })}</span>
+            >
+              {formatMessage({ id: 'core.Reason', defaultMessage: 'Reason' })}
+            </span>
             <ServicesProvidedChangesLogDrawer
-                isContactChangesLogVisible={isContactChangesLogVisible}
-                setIsContactChangesLogVisible={setIsContactChangesLogVisible}
-                dataSourceContact={record}
+              isContactChangesLogVisible={isContactChangesLogVisible}
+              setIsContactChangesLogVisible={setIsContactChangesLogVisible}
+              dataSourceContact={record}
             />
             {record.held?.toString() === 'true' ? (
               <Button
@@ -981,7 +993,7 @@ const [isContactChangesLogVisible, setIsContactChangesLogVisible] = useState(fal
                         }
                         onChange={(e) => {
                           setSwitchSelect(record.id, e);
-                          checkDisabled("select", e);
+                          checkDisabled('select', e);
                         }}
                         style={{ minWidth: '400px' }}
                       />
@@ -989,7 +1001,7 @@ const [isContactChangesLogVisible, setIsContactChangesLogVisible] = useState(fal
                         <Input
                           onChange={(e) => {
                             setSwitchComment(record.id, e.target.value, e);
-                            checkDisabled("comment", e.target.value);
+                            checkDisabled('comment', e.target.value);
                           }}
                           style={{ minWidth: '400px', padding: '5px' }}
                         />
@@ -1001,11 +1013,11 @@ const [isContactChangesLogVisible, setIsContactChangesLogVisible] = useState(fal
                           size="small"
                           onClick={() => {
                             setSwitchStatusForChange({
-                              record_id: "",
+                              record_id: '',
                               checked: false,
-                              event: "",
-                              selected: "",
-                              comment: ""
+                              event: '',
+                              selected: '',
+                              comment: '',
                             });
                             setSwitchCommentForChange(false);
                             setOpenManualServicesSwitch(false);
@@ -1074,7 +1086,7 @@ const [isContactChangesLogVisible, setIsContactChangesLogVisible] = useState(fal
                         }
                         onChange={(e) => {
                           setSwitchSelect(record.id, e);
-                          checkDisabled("select", e);
+                          checkDisabled('select', e);
                         }}
                         style={{ minWidth: '400px' }}
                       />
@@ -1082,7 +1094,7 @@ const [isContactChangesLogVisible, setIsContactChangesLogVisible] = useState(fal
                         <Input
                           onChange={(e) => {
                             setSwitchComment(record.id, e.target.value, e);
-                            checkDisabled("comment", e.target.value);
+                            checkDisabled('comment', e.target.value);
                           }}
                           style={{ minWidth: '400px', padding: '5px' }}
                         />
@@ -1094,11 +1106,11 @@ const [isContactChangesLogVisible, setIsContactChangesLogVisible] = useState(fal
                           size="small"
                           onClick={() => {
                             setSwitchStatusForChange({
-                              record_id: "",
+                              record_id: '',
                               checked: false,
-                              event: "",
-                              selected: "",
-                              comment: ""
+                              event: '',
+                              selected: '',
+                              comment: '',
                             });
                             setSwitchCommentForChange(false);
                             setNoOtherServicesCalcSwitch(false);
@@ -1167,7 +1179,7 @@ const [isContactChangesLogVisible, setIsContactChangesLogVisible] = useState(fal
                         }
                         onChange={(e) => {
                           setSwitchSelect(record.id, e);
-                          checkDisabled("select", e);
+                          checkDisabled('select', e);
                         }}
                         style={{ minWidth: '400px' }}
                       />
@@ -1175,7 +1187,7 @@ const [isContactChangesLogVisible, setIsContactChangesLogVisible] = useState(fal
                         <Input
                           onChange={(e) => {
                             setSwitchComment(record.id, e.target.value, e);
-                            checkDisabled("comment", e.target.value);
+                            checkDisabled('comment', e.target.value);
                           }}
                           style={{ minWidth: '400px', padding: '5px' }}
                         />
@@ -1187,11 +1199,11 @@ const [isContactChangesLogVisible, setIsContactChangesLogVisible] = useState(fal
                           size="small"
                           onClick={() => {
                             setSwitchStatusForChange({
-                              record_id: "",
+                              record_id: '',
                               checked: false,
-                              event: "",
-                              selected: "",
-                              comment: ""
+                              event: '',
+                              selected: '',
+                              comment: '',
                             });
                             setSwitchCommentForChange(false);
                             setNoStorageServicesCalcSwitch(false);
@@ -1260,7 +1272,7 @@ const [isContactChangesLogVisible, setIsContactChangesLogVisible] = useState(fal
                         }
                         onChange={(e) => {
                           setSwitchSelect(record.id, e);
-                          checkDisabled("select", e);
+                          checkDisabled('select', e);
                         }}
                         style={{ minWidth: '400px' }}
                       />
@@ -1268,7 +1280,7 @@ const [isContactChangesLogVisible, setIsContactChangesLogVisible] = useState(fal
                         <Input
                           onChange={(e) => {
                             setSwitchComment(record.id, e.target.value, e);
-                            checkDisabled("comment", e.target.value);
+                            checkDisabled('comment', e.target.value);
                           }}
                           style={{ minWidth: '400px', padding: '5px' }}
                         />
@@ -1280,11 +1292,11 @@ const [isContactChangesLogVisible, setIsContactChangesLogVisible] = useState(fal
                           size="small"
                           onClick={() => {
                             setSwitchStatusForChange({
-                              record_id: "",
+                              record_id: '',
                               checked: false,
-                              event: "",
-                              selected: "",
-                              comment: ""
+                              event: '',
+                              selected: '',
+                              comment: '',
                             });
                             setSwitchCommentForChange(false);
                             setNoSetOfServicesCalcSwitch(false);

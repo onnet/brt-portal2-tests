@@ -286,9 +286,11 @@ export function zbrtContainerServicesRecalc(params) {
 }
 
 export function zbrtContainerManualStartPermit(params) {
-  if (params.method === "DELETE") {
+  if (params.method === 'DELETE') {
     return kzRequest(
-      `${accountsUrl(params)}/zbrt_container_models/${params.cnt_id}/manual_start_permit?type=${params.type}&comment=${params.comment}`,
+      `${accountsUrl(params)}/zbrt_container_models/${params.cnt_id}/manual_start_permit?type=${
+        params.type
+      }&comment=${params.comment}`,
       params,
     );
   } else {
@@ -300,9 +302,11 @@ export function zbrtContainerManualStartPermit(params) {
 }
 
 export function zbrtContainerManualSvhIsOver(params) {
-  if (params.method === "DELETE") {
+  if (params.method === 'DELETE') {
     return kzRequest(
-      `${accountsUrl(params)}/zbrt_container_models/${params.cnt_id}/manual_svh_is_over?type=${params.type}&comment=${params.comment}`,
+      `${accountsUrl(params)}/zbrt_container_models/${params.cnt_id}/manual_svh_is_over?type=${
+        params.type
+      }&comment=${params.comment}`,
       params,
     );
   } else {
@@ -310,13 +314,15 @@ export function zbrtContainerManualSvhIsOver(params) {
       `${accountsUrl(params)}/zbrt_container_models/${params.cnt_id}/manual_svh_is_over`,
       params,
     );
-  } 
+  }
 }
 
 export function zbrtContainerManualLatestEvent(params) {
-  if (params.method === "DELETE") {
+  if (params.method === 'DELETE') {
     return kzRequest(
-      `${accountsUrl(params)}/zbrt_container_models/${params.cnt_id}/manual_latest_event?type=${params.type}&comment=${params.comment}`,
+      `${accountsUrl(params)}/zbrt_container_models/${params.cnt_id}/manual_latest_event?type=${
+        params.type
+      }&comment=${params.comment}`,
       params,
     );
   } else {
@@ -328,9 +334,11 @@ export function zbrtContainerManualLatestEvent(params) {
 }
 
 export function zbrtContainerManualDischargeEvent(params) {
-  if (params.method === "DELETE") {
+  if (params.method === 'DELETE') {
     return kzRequest(
-      `${accountsUrl(params)}/zbrt_container_models/${params.cnt_id}/manual_discharge_event?type=${params.type}&comment=${params.comment}`,
+      `${accountsUrl(params)}/zbrt_container_models/${params.cnt_id}/manual_discharge_event?type=${
+        params.type
+      }&comment=${params.comment}`,
       params,
     );
   } else {
@@ -342,9 +350,11 @@ export function zbrtContainerManualDischargeEvent(params) {
 }
 
 export function zbrtContainerManualStartStorage(params) {
-  if (params.method === "DELETE") {
+  if (params.method === 'DELETE') {
     return kzRequest(
-      `${accountsUrl(params)}/zbrt_container_models/${params.cnt_id}/manual_start_storage?type=${params.type}&comment=${params.comment}`,
+      `${accountsUrl(params)}/zbrt_container_models/${params.cnt_id}/manual_start_storage?type=${
+        params.type
+      }&comment=${params.comment}`,
       params,
     );
   } else {
@@ -356,9 +366,11 @@ export function zbrtContainerManualStartStorage(params) {
 }
 
 export function zbrtContainerManualStorageIsOver(params) {
-  if (params.method === "DELETE") {
+  if (params.method === 'DELETE') {
     return kzRequest(
-      `${accountsUrl(params)}/zbrt_container_models/${params.cnt_id}/manual_storage_is_over?type=${params.type}&comment=${params.comment}`,
+      `${accountsUrl(params)}/zbrt_container_models/${params.cnt_id}/manual_storage_is_over?type=${
+        params.type
+      }&comment=${params.comment}`,
       params,
     );
   } else {
@@ -370,9 +382,11 @@ export function zbrtContainerManualStorageIsOver(params) {
 }
 
 export function zbrtContainerManualMaybeGondolaCnt(params) {
-  if (params.method === "DELETE") {
+  if (params.method === 'DELETE') {
     return kzRequest(
-      `${accountsUrl(params)}/zbrt_container_models/${params.cnt_id}/manual_inv_plan_car_type_code?type=${params.data.type}&comment=${params.data.comment}`,
+      `${accountsUrl(params)}/zbrt_container_models/${
+        params.cnt_id
+      }/manual_inv_plan_car_type_code?type=${params.data.type}&comment=${params.data.comment}`,
       params,
     );
   } else {
@@ -384,9 +398,11 @@ export function zbrtContainerManualMaybeGondolaCnt(params) {
 }
 
 export function zbrtContainerManualMaybeContTrainCnt(params) {
-  if (params.method === "DELETE") {
+  if (params.method === 'DELETE') {
     return kzRequest(
-      `${accountsUrl(params)}/zbrt_container_models/${params.cnt_id}/manual_is_cont_train?type=${params.data.type}&comment=${params.data.comment}`,
+      `${accountsUrl(params)}/zbrt_container_models/${params.cnt_id}/manual_is_cont_train?type=${
+        params.data.type
+      }&comment=${params.data.comment}`,
       params,
     );
   } else {
@@ -398,9 +414,11 @@ export function zbrtContainerManualMaybeContTrainCnt(params) {
 }
 
 export function zbrtContainerManualMaybeContTrainOutCnt(params) {
-  if (params.method === "DELETE") {
+  if (params.method === 'DELETE') {
     return kzRequest(
-      `${accountsUrl(params)}/zbrt_container_models/${params.cnt_id}/manual_is_cont_train_out?type=${params.data.type}&comment=${params.data.comment}`,
+      `${accountsUrl(params)}/zbrt_container_models/${
+        params.cnt_id
+      }/manual_is_cont_train_out?type=${params.data.type}&comment=${params.data.comment}`,
       params,
     );
   } else {
@@ -412,9 +430,11 @@ export function zbrtContainerManualMaybeContTrainOutCnt(params) {
 }
 
 export function zbrtContainerManualPartiAmount(params) {
-  if (params.method === "DELETE") {
+  if (params.method === 'DELETE') {
     return kzRequest(
-      `${accountsUrl(params)}/zbrt_container_models/${params.cnt_id}/manual_amount_parti?type=${params.data.type}&comment=${params.data.comment}`,
+      `${accountsUrl(params)}/zbrt_container_models/${params.cnt_id}/manual_amount_parti?type=${
+        params.data.type
+      }&comment=${params.data.comment}`,
       params,
     );
   } else {
@@ -426,9 +446,11 @@ export function zbrtContainerManualPartiAmount(params) {
 }
 
 export function zbrtContainerManualMaybeDangerousCnt(params) {
-  if (params.method === "DELETE") {
+  if (params.method === 'DELETE') {
     return kzRequest(
-      `${accountsUrl(params)}/zbrt_container_models/${params.cnt_id}/manual_is_danger?type=${params.data.type}&comment=${params.data.comment}`,
+      `${accountsUrl(params)}/zbrt_container_models/${params.cnt_id}/manual_is_danger?type=${
+        params.data.type
+      }&comment=${params.data.comment}`,
       params,
     );
   } else {
