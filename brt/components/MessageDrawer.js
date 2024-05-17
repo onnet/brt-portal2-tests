@@ -14,9 +14,9 @@ import {
   Drawer,
   Form,
   List,
-  message as ant_message,
   Tooltip,
   Upload,
+  message as ant_message,
 } from 'antd';
 import { Fragment, useEffect, useState } from 'react';
 import ReactHtmlParser from 'react-html-parser';
@@ -195,9 +195,7 @@ const MessageDrawer = (props) => {
       account_id: selectedAccountId,
       doc_id: selectedMessageId,
       method: 'POST',
-      data: { comment_txt: editorValue,
-	      comment_plain_txt: editorPlainTxtValue, 
-            },
+      data: { comment_txt: editorValue, comment_plain_txt: editorPlainTxtValue },
     })
       .then((resp) => {
         console.log('zbrtMessagesComments resp: ', resp);

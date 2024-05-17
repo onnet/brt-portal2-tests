@@ -1,11 +1,12 @@
 import { zbrtContacts } from '@/pages/brt-portal/services/zbrt';
 import { cardProps } from '@/pages/brt-portal/utils/props';
-import { CheckOutlined, CloseOutlined } from '@ant-design/icons';
+import { CheckOutlined, CloseOutlined, UserAddOutlined } from '@ant-design/icons';
 import { Card, Table, Tag } from 'antd';
 import { findPhoneNumbersInText } from 'libphonenumber-js';
 import { Fragment, useEffect, useState } from 'react';
 import { connect, useIntl } from 'umi';
 import BRTChildUserDetailsDrawer from '../components/BRTChildUserDetailsDrawer';
+import CreateUserDrawer from './CreateAccountContactApplicationDrawer';
 import styles from './style.less';
 
 const AccountContacts = (props) => {
@@ -14,6 +15,7 @@ const AccountContacts = (props) => {
     useState(false);
   const [selectedUser, setSelectedUser] = useState(false);
   const { formatMessage } = useIntl();
+  const [isCreateDrawerVisible, setIsCreateDrawerVisible] = useState(false);
 
   const { settings, child_account } = props;
 
@@ -145,21 +147,37 @@ const AccountContacts = (props) => {
       <Card hoverable className={styles.card} {...cardProps}>
         <Card.Meta
           key="accountcontactscardmeta"
-          title={formatMessage({
-            id: 'core.Contacts',
-            defaultMessage: 'Contacts',
-          })}
+          title={
+            <Fragment>
+              {formatMessage({
+                id: 'core.Contacts',
+                defaultMessage: 'Contacts',
+              })}
+              <UserAddOutlined
+                style={{ color: settings.primaryColor, marginLeft: '1em' }}
+                onClick={() => {
+                  setIsCreateDrawerVisible(true);
+                }}
+              />
+            </Fragment>
+          }
           description={
-            <Table
-              key="accountcontactstable"
-              rowKey={(record) => `contact_${record.id}`}
-              dataSource={dataSource.data}
-              columns={columns}
-              pagination={false}
-              showHeader
-              size="small"
-              scroll={{ x: true }}
-            />
+            <Fragment>
+              <Table
+                key="accountcontactstable"
+                rowKey={(record) => `contact_${record.id}`}
+                dataSource={dataSource.data}
+                columns={columns}
+                pagination={false}
+                showHeader
+                size="small"
+                scroll={{ x: true }}
+              />
+              <CreateUserDrawer
+                isCreateDrawerVisible={isCreateDrawerVisible}
+                setIsCreateDrawerVisible={setIsCreateDrawerVisible}
+              />
+            </Fragment>
           }
         />
       </Card>
@@ -173,9 +191,8 @@ const AccountContacts = (props) => {
   );
 };
 
-export default connect(({ settings, kz_login, kz_children, child_account }) => ({
+export default connect(({ settings, kz_children, child_account }) => ({
   settings,
-  kz_login,
   kz_children,
   child_account,
 }))(AccountContacts);
