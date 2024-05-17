@@ -7,7 +7,7 @@ import * as _ from 'lodash';
 import { Fragment, useEffect, useState } from 'react';
 import { connect, getDvaApp, useIntl } from 'umi';
 import PageContainerExtra from '../../brt/components/PageContainerExtra';
-import s from '../module_styles/export_permit.modules.css';
+import s from '../module_styles/export_permit.module.css';
 import { gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import moment from 'moment/moment';
 import Moment from 'react-moment';
@@ -361,21 +361,45 @@ const ExportPermit = (props) => {
       key: 'customs_expiration_date',
       align: 'center',
       width: 150,
-      render: (text, record) => {
-        if (record.customs_expiration_date) {
-          const date = gregorianToDate(text);
-          const dateWithOffset = moment(date).subtract(3, 'hours').utcOffset(moment().utcOffset());
-          return <Moment format="DD-MM-YYYY">{dateWithOffset}</Moment>;
+      sorter: (a, b) => {
+        if (a.customs_expiration_date && b.customs_expiration_date) {
+          return a.customs_expiration_date - b.customs_expiration_date;
         }
+        if (a.customs_expiration_date) {
+          return 1;
+        }
+        if (b.customs_expiration_date) {
+          return -1;
+        }
+        return 0;
+      },
+      render: (text, record) => {
+        if (text === 31795200) {
+          return 'ЕАЭС';
+        }
+
+        if (record.customs_expiration_date && record.rw_transfer_req_end_date) {
+          const customsExpirationDate = gregorianToDate(record.customs_expiration_date);
+          const customsExpirationMoment = moment(customsExpirationDate).subtract(3, 'hours').utcOffset(moment().utcOffset());
+
+          const transferReqEndDate = gregorianToDate(record.rw_transfer_req_end_date);
+          const transferReqEndMoment = moment(transferReqEndDate).subtract(3, 'hours').utcOffset(moment().utcOffset());
+
+          const diffInDays = customsExpirationMoment.diff(transferReqEndMoment, 'days');
+
+          const dateElement = (
+            <Moment format="DD-MM-YYYY">{customsExpirationMoment}</Moment>
+          );
+
+          if (diffInDays <= 14) {
+            return <div className={s.brtRedBackground}>{dateElement}</div>;
+          } else {
+            return dateElement;
+          }
+        }
+
         return null;
       },
-      // render: (text, record) => {
-      //   // Проверяем, если tip равен 28-03-2024, применяем красный фон
-      //   if (text === '28-03-2024') {
-      //     return <div style={{ backgroundColor: 'red' }}>{text}</div>;
-      //   }
-      //   return text;
-      // },
     },
   ];
 
