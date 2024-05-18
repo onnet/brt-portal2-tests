@@ -474,7 +474,7 @@ const ExportPermit = (props) => {
               <HeaderSearch onChange={onSearchChange} />
             </Col>
             <Table
-              rowKey="id"
+              rowKey={record => record.cnt_id}
               className={s.table}
               columns={columnsTable}
               dataSource={dataSource}
@@ -532,7 +532,7 @@ const ExportPermit = (props) => {
               <HeaderSearch onChange={onSearchChange} />
             </Col>
             <Table
-              rowKey="id"
+              rowKey={record => record.cnt_id}
               className={s.table}
               columns={columnsTomorrowTable}
               dataSource={dataSourceTomorrow}
