@@ -5,15 +5,12 @@ import { CheckCircleTwoTone, MinusCircleTwoTone, PlusCircleTwoTone } from '@ant-
 import { PageContainer } from '@ant-design/pro-components';
 import { Button, Card, Checkbox, Col, Space, Table } from 'antd';
 import * as _ from 'lodash';
-import moment from 'moment/moment';
 import { Fragment, useEffect, useState } from 'react';
 import Moment from 'react-moment';
 import { connect, getDvaApp, useIntl } from 'umi';
 import PageContainerExtra from '../../brt/components/PageContainerExtra';
 import s from '../module_styles/export_permit.module.css';
-import { gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import moment from 'moment/moment';
-import Moment from 'react-moment';
 
 const ExportPermit = (props) => {
   const { kz_account, authority } = props;
