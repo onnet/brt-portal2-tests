@@ -220,6 +220,22 @@ export function zbrtMessagesAtt(params) {
   });
 }
 
+export function zbrtCargo(params) {
+  return kzRequest(`${accountsUrl(params)}/zbrt_cargoes/${params.cargo_id}`, params);
+}
+
+export function zbrtCargoes(params) {
+  if (params.cargo_lookup_key) {
+    return kzRequest(
+      `${accountsUrl(params)}/zbrt_cargoes/${params.cargo_lookup_key}${timeRange(
+        params,
+      )}&page_size=100000`,
+      params,
+    );
+  }
+  return kzRequest(`${accountsUrl(params)}/zbrt_cargoes`, params);
+}
+
 export function zbrtContainer(params) {
   return kzRequest(`${accountsUrl(params)}/zbrt_containers/${params.cnt_id}`, params);
 }

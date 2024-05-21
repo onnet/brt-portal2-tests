@@ -5,7 +5,7 @@ import { Fragment, useEffect, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
 
-import { zbrtContainers } from '@/pages/brt-portal/services/zbrt';
+import { zbrtCargoes } from '@/pages/brt-portal/services/zbrt';
 import { PageContainer } from '@ant-design/pro-components';
 import PageContainerExtra from '../components/PageContainerExtra';
 import PageContainerSubTitle from '../components/PageContainerSubTitle';
@@ -17,16 +17,16 @@ import { cardProps } from '@/pages/brt-portal/utils/props';
 import { dateToGregorian } from '@/pages/brt-portal/utils/subroutine';
 import BRTChildrenTable from '../components/BRTChildrenTable';
 import ContainerDrawer from '../components/ContainerDrawer';
-import DownloadCntListCSV from '../components/DownloadCntListCSV';
-import DownloadCntListPDF from '../components/DownloadCntListPDF';
+import DownloadCargoListCSV from '../components/DownloadCargoListCSV';
+import DownloadCargoListPDF from '../components/DownloadCargoListPDF';
 import { columns } from './columns_at_terminal';
 
 const BRTContainers = (props) => {
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
   const [dataSource, setDataSource] = useState([]);
-  const [dataCnts, setDataCnts] = useState([]);
-  const [dataCntsQty, setDataCntsQty] = useState(0);
-  const [isCntDrawerVisible, setIsCntDrawerVisible] = useState(false);
+  const [dataCargoes, setDataCargoes] = useState([]);
+  const [dataCargoesQty, setDataCargoesQty] = useState(0);
+  const [isCargoDrawerVisible, setIsCargoDrawerVisible] = useState(false);
   const [selectedContainer, setSelectedContainer] = useState(false);
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
 
@@ -51,20 +51,20 @@ const BRTContainers = (props) => {
 
   function setContainersState() {
     setDataSourceLoading(true);
-    setDataCnts([]);
-    setDataCntsQty(0);
+    setDataCargoes([]);
+    setDataCargoesQty(0);
     setDataSource([]);
-    zbrtContainers({
+    zbrtCargoes({
       account_id: child_account.data.id,
-      cnt_lookup_key: 'at_terminal',
+      cargo_lookup_key: 'at_terminal',
       method: 'GET',
       created_from: dateToGregorian(dayjs().year(2015).month(1).date(1).toDate()),
       created_to: dateToGregorian(dayjs().toDate()),
     })
       .then((resp) => {
-        console.log('zbrtContainers resp: ', resp);
-        setDataCnts(resp.data);
-        setDataCntsQty(resp.data.length);
+        console.log('zbrtCargoes resp: ', resp);
+        setDataCargoes(resp.data);
+        setDataCargoesQty(resp.data.length);
         setDataSource(resp.data);
         setDataSourceLoading(false);
       })
@@ -73,12 +73,12 @@ const BRTContainers = (props) => {
 
   const onSearchChange = (value) => {
     if (value.length > 1) {
-      const searchRes = _.filter(dataCnts, (o) =>
+      const searchRes = _.filter(dataCargoes, (o) =>
         _.includes(_.toString(Object.values(o.container)).toLowerCase(), value.toLowerCase()),
       );
       setDataSource(searchRes);
     } else {
-      setDataSource(dataCnts);
+      setDataSource(dataCargoes);
     }
   };
 
@@ -92,11 +92,11 @@ const BRTContainers = (props) => {
 
   const onDrawerOpen = (record) => {
     setSelectedContainer(record);
-    setIsCntDrawerVisible(true);
+    setIsCargoDrawerVisible(true);
   };
 
   const onDrawerClose = () => {
-    setIsCntDrawerVisible(false);
+    setIsCargoDrawerVisible(false);
     setSelectedContainer(false);
   };
 
@@ -123,7 +123,7 @@ const BRTContainers = (props) => {
                 id: 'brt.Containers_at_terminal',
                 defaultMessage: 'Containers at terminal',
               })}{' '}
-              ({dataCntsQty})
+              ({dataCargoesQty})
             </span>
             <PageContainerSubTitle />
           </>
@@ -138,7 +138,7 @@ const BRTContainers = (props) => {
             <Card.Meta
               title={
                 <Fragment>
-                  <DownloadCntListCSV
+                  <DownloadCargoListCSV
                     style={{ cursor: 'pointer' }}
                     account_id={child_account?.data?.id}
                     cnt_lookup_key="at_terminal"
@@ -146,7 +146,7 @@ const BRTContainers = (props) => {
                     created_from={dateToGregorian(dayjs().year(2015).month(1).date(1).toDate())}
                     created_to={dateToGregorian(dayjs().toDate())}
                   />
-                  <DownloadCntListPDF
+                  <DownloadCargoListPDF
                     style={{ cursor: 'pointer' }}
                     account_id={child_account?.data?.id}
                     cnt_lookup_key="at_terminal"
@@ -196,7 +196,7 @@ const BRTContainers = (props) => {
           <ContainerDrawer
             selectedContainerId={selectedContainer.id}
             onDrawerClose={onDrawerClose}
-            isCntDrawerVisible={isCntDrawerVisible}
+            isCargoDrawerVisible={isCargoDrawerVisible}
           />
         </Fragment>
       ) : (
