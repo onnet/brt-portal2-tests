@@ -122,6 +122,25 @@ export default [
           },
         ],
       },
+
+      {
+        name: 'cargoes',
+        path: '/int/brt/cargoes',
+        authority: ['brt_child_selected'],
+        routes: [
+          {
+            name: 'at_terminal',
+            path: '/int/brt/cargoes/at_terminal',
+            component: './brt-portal/brt/cargoes',
+          },
+          {
+            name: 'sent',
+            path: '/int/brt/cargoes/sent',
+            component: './brt-portal/brt/containers/sent',
+          },
+        ],
+      },
+
       {
         authority: ['reseller_messages'],
         name: 'messages',
