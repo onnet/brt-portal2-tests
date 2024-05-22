@@ -217,6 +217,7 @@ export default {
   'brt.nominee_order_confirm': 'НОМИНАЦИЯ КОНТЕЙНЕРА',
   'brt.nominee_with_reincarnation_order_confirm_in': 'ПРИЕМ КОНТЕЙНЕРА ОТ ДРУГОГО ЭКСПЕДИТОРА',
   'brt.nominee_with_reincarnation_order_confirm_out': 'ПЕРЕДАЧА КОНТЕЙНЕРА ДРУГОМУ ЭКСПЕДИТОРУ',
+  'brt.unstuff_discharge_cargo': 'ВЫГРУЗКА ГРУЗА',
   Name: 'Имя',
   Surname: 'Фамилия',
   Password: 'Пароль',
