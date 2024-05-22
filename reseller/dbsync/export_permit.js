@@ -5,12 +5,12 @@ import { CheckCircleTwoTone, MinusCircleTwoTone, PlusCircleTwoTone } from '@ant-
 import { PageContainer } from '@ant-design/pro-components';
 import { Button, Card, Checkbox, Col, Space, Table } from 'antd';
 import * as _ from 'lodash';
+import moment from 'moment/moment';
 import { Fragment, useEffect, useState } from 'react';
 import Moment from 'react-moment';
 import { connect, getDvaApp, useIntl } from 'umi';
 import PageContainerExtra from '../../brt/components/PageContainerExtra';
 import s from '../module_styles/export_permit.module.css';
-import moment from 'moment/moment';
 
 const ExportPermit = (props) => {
   const { kz_account, authority } = props;
@@ -403,16 +403,18 @@ const ExportPermit = (props) => {
 
         if (record.customs_expiration_date && record.rw_transfer_req_end_date) {
           const customsExpirationDate = gregorianToDate(record.customs_expiration_date);
-          const customsExpirationMoment = moment(customsExpirationDate).subtract(3, 'hours').utcOffset(moment().utcOffset());
+          const customsExpirationMoment = moment(customsExpirationDate)
+            .subtract(3, 'hours')
+            .utcOffset(moment().utcOffset());
 
           const transferReqEndDate = gregorianToDate(record.rw_transfer_req_end_date);
-          const transferReqEndMoment = moment(transferReqEndDate).subtract(3, 'hours').utcOffset(moment().utcOffset());
+          const transferReqEndMoment = moment(transferReqEndDate)
+            .subtract(3, 'hours')
+            .utcOffset(moment().utcOffset());
 
           const diffInDays = customsExpirationMoment.diff(transferReqEndMoment, 'days');
 
-          const dateElement = (
-            <Moment format="DD-MM-YYYY">{customsExpirationMoment}</Moment>
-          );
+          const dateElement = <Moment format="DD-MM-YYYY">{customsExpirationMoment}</Moment>;
 
           if (diffInDays <= 14) {
             return <div className={s.brtRedBackground}>{dateElement}</div>;
@@ -471,7 +473,7 @@ const ExportPermit = (props) => {
               <HeaderSearch onChange={onSearchChange} />
             </Col>
             <Table
-              rowKey={record => record.cnt_id}
+              rowKey={(record) => record.cnt_id}
               className={s.table}
               columns={columnsTable}
               dataSource={dataSource}
@@ -529,7 +531,7 @@ const ExportPermit = (props) => {
               <HeaderSearch onChange={onSearchChange} />
             </Col>
             <Table
-              rowKey={record => record.cnt_id}
+              rowKey={(record) => record.cnt_id}
               className={s.table}
               columns={columnsTomorrowTable}
               dataSource={dataSourceTomorrow}

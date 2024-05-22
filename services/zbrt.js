@@ -236,6 +236,146 @@ export function zbrtCargoes(params) {
   return kzRequest(`${accountsUrl(params)}/zbrt_cargoes`, params);
 }
 
+export function zbrtCargoManualStartPermit(params) {
+  if (params.method === 'DELETE') {
+    return kzRequest(
+      `${accountsUrl(params)}/zbrt_cargo_models/${params.cargo_id}/manual_start_permit?type=${
+        params.type
+      }&comment=${params.comment}`,
+      params,
+    );
+  } else {
+    return kzRequest(
+      `${accountsUrl(params)}/zbrt_cargo_models/${params.cargo_id}/manual_start_permit`,
+      params,
+    );
+  }
+}
+
+export function zbrtCargoManualSvhIsOver(params) {
+  if (params.method === 'DELETE') {
+    return kzRequest(
+      `${accountsUrl(params)}/zbrt_cargo_models/${params.cargo_id}/manual_svh_is_over?type=${
+        params.type
+      }&comment=${params.comment}`,
+      params,
+    );
+  } else {
+    return kzRequest(
+      `${accountsUrl(params)}/zbrt_cargo_models/${params.cargo_id}/manual_svh_is_over`,
+      params,
+    );
+  }
+}
+
+export function zbrtCargoManualLatestEvent(params) {
+  if (params.method === 'DELETE') {
+    return kzRequest(
+      `${accountsUrl(params)}/zbrt_cargo_models/${params.cargo_id}/manual_latest_event?type=${
+        params.type
+      }&comment=${params.comment}`,
+      params,
+    );
+  } else {
+    return kzRequest(
+      `${accountsUrl(params)}/zbrt_cargo_models/${params.cargo_id}/manual_latest_event`,
+      params,
+    );
+  }
+}
+
+export function zbrtCargoManualDischargeEvent(params) {
+  if (params.method === 'DELETE') {
+    return kzRequest(
+      `${accountsUrl(params)}/zbrt_cargo_models/${params.cargo_id}/manual_discharge_event?type=${
+        params.type
+      }&comment=${params.comment}`,
+      params,
+    );
+  } else {
+    return kzRequest(
+      `${accountsUrl(params)}/zbrt_cargo_models/${params.cargo_id}/manual_discharge_event`,
+      params,
+    );
+  }
+}
+
+export function zbrtCargoManualStartStorage(params) {
+  if (params.method === 'DELETE') {
+    return kzRequest(
+      `${accountsUrl(params)}/zbrt_cargo_models/${params.cargo_id}/manual_start_storage?type=${
+        params.type
+      }&comment=${params.comment}`,
+      params,
+    );
+  } else {
+    return kzRequest(
+      `${accountsUrl(params)}/zbrt_cargo_models/${params.cargo_id}/manual_start_storage`,
+      params,
+    );
+  }
+}
+
+export function zbrtCargoManualStorageIsOver(params) {
+  if (params.method === 'DELETE') {
+    return kzRequest(
+      `${accountsUrl(params)}/zbrt_cargo_models/${params.cargo_id}/manual_storage_is_over?type=${
+        params.type
+      }&comment=${params.comment}`,
+      params,
+    );
+  } else {
+    return kzRequest(
+      `${accountsUrl(params)}/zbrt_cargo_models/${params.cargo_id}/manual_storage_is_over`,
+      params,
+    );
+  }
+}
+
+export function zbrtCargoManualServicesOnly(params) {
+  return kzRequest(
+    `${accountsUrl(params)}/zbrt_cargoes/${params.cargo_id}/manual_services_only`,
+    params,
+  );
+}
+
+export function zbrtCargoServicesRecalc(params) {
+  return kzRequest(
+    `${accountsUrl(params)}/zbrt_cargoes/${params.cargo_id}/services_recalc`,
+    params,
+  );
+}
+
+export function zbrtCargoManualService(params) {
+  return kzRequest(
+    `${accountsUrl(params)}/zbrt_cargoes/${params.cargo_id}/manual_services/${params.service_id}`,
+    params,
+  );
+}
+
+export function zbrtCargoManualPartiAmount(params) {
+  if (params.method === 'DELETE') {
+    return kzRequest(
+      `${accountsUrl(params)}/zbrt_cargo_models/${params.cnt_id}/manual_amount_parti?type=${
+        params.data.type
+      }&comment=${params.data.comment}`,
+      params,
+    );
+  } else {
+    return kzRequest(
+      `${accountsUrl(params)}/zbrt_cargo_models/${params.cnt_id}/manual_amount_parti`,
+      params,
+    );
+  }
+}
+
+export function zbrtCargoManualServices(params) {
+  return kzRequest(
+    `${accountsUrl(params)}/zbrt_cargoes/${params.cargo_id}/manual_services`,
+    params,
+  );
+}
+
 export function zbrtContainer(params) {
   return kzRequest(`${accountsUrl(params)}/zbrt_containers/${params.cnt_id}`, params);
 }

@@ -31,6 +31,8 @@ export default {
   'menu.account_portal.settings': 'Account Settings',
   'menu.account_portal.profile': 'Profile',
   'menu.export_permit': 'Export permit',
+  'core.Cargoes': 'Cargoes',
+  'core.Cargo': 'Cargo',
   'core.Services_provided': 'Services provided',
   'core.select': 'Select',
   'core.Container_changes_log': 'Containers Changes Log',

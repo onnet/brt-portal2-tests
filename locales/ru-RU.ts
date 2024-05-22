@@ -25,6 +25,8 @@ export default {
   'menu.account_portal.settings': 'Учетная запись',
   'menu.account_portal.profile': ' Профиль',
   'menu.export_permit': 'Разрешение на экспорт',
+  'core.Cargoes': 'Грузы',
+  'core.Cargo': 'Груз',
   'core.Services_provided': 'Оказанные услуги',
   'core.select': 'Укажите',
   'core.Container_changes_log': 'Лог изменения назначений Контейнера',

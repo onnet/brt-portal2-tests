@@ -16,10 +16,10 @@ import styles from '@/pages/brt-portal/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import { dateToGregorian } from '@/pages/brt-portal/utils/subroutine';
 import BRTChildrenTable from '../components/BRTChildrenTable';
-import ContainerDrawer from '../components/ContainerDrawer';
 import DownloadCargoListCSV from '../components/DownloadCargoListCSV';
 import DownloadCargoListPDF from '../components/DownloadCargoListPDF';
-import { columns } from './columns_at_terminal';
+import CargoDrawer from './CargoDrawer';
+import { columns } from './cargo_columns_at_terminal';
 
 const BRTContainers = (props) => {
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
@@ -193,8 +193,8 @@ const BRTContainers = (props) => {
               }
             />
           </Card>
-          <ContainerDrawer
-            selectedContainerId={selectedContainer.id}
+          <CargoDrawer
+            selectedCargoId={selectedContainer.id}
             onDrawerClose={onDrawerClose}
             isCargoDrawerVisible={isCargoDrawerVisible}
           />
