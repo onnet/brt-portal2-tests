@@ -255,7 +255,7 @@ const RatesDrawerEditCargoServices = (props) => {
                           defaultMessage: 'Other services registry',
                         })}
                       </Radio>
-                      <Radio value="cnt_storage_services">
+                      <Radio value="cargo_storage_services">
                         {formatMessage({
                           id: 'core.StorageRegistry',
                           defaultMessage: 'Storage registry',

@@ -142,7 +142,7 @@ const BRTCargoes = (props) => {
                   <DownloadCargoListCSV
                     style={{ cursor: 'pointer' }}
                     account_id={child_account?.data?.id}
-                    cnt_lookup_key="at_terminal"
+                    cargo_lookup_key="at_terminal"
                     filename="at_terminal.csv"
                     created_from={dateToGregorian(dayjs().year(2015).month(1).date(1).toDate())}
                     created_to={dateToGregorian(dayjs().toDate())}
@@ -150,7 +150,7 @@ const BRTCargoes = (props) => {
                   <DownloadCargoListPDF
                     style={{ cursor: 'pointer' }}
                     account_id={child_account?.data?.id}
-                    cnt_lookup_key="at_terminal"
+                    cargo_lookup_key="at_terminal"
                     filename="at_terminal.pdf"
                     created_from={dateToGregorian(dayjs().year(2015).month(1).date(1).toDate())}
                     created_to={dateToGregorian(dayjs().toDate())}

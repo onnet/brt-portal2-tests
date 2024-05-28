@@ -121,9 +121,9 @@ const CargoDrawer = (props) => {
       cargo_id: selectedCargoId,
       method: 'GET',
     })
-      .then((cnt_resp) => {
-        console.log('setCargoState zbrtCargo resp: ', cnt_resp);
-        setSelectedCargo(cnt_resp.data);
+      .then((cargo_resp) => {
+        console.log('setCargoState zbrtCargo resp: ', cargo_resp);
+        setSelectedCargo(cargo_resp.data);
       })
       .catch(() => {
         console.log('Oops errors!');
@@ -767,8 +767,8 @@ const CargoDrawer = (props) => {
       });
   }
 
-  function checkEventName(cntDoc, eventName) {
-    if (eventName === 'waggon_discharge_container' && cntDoc?.container?.is_danger === '1') {
+  function checkEventName(cargoDoc, eventName) {
+    if (eventName === 'waggon_discharge_container' && cargoDoc?.container?.is_danger === '1') {
       return 'waggon_arrival_dangerous_container';
     } else {
       return eventName;
@@ -1106,7 +1106,7 @@ const CargoDrawer = (props) => {
             <>
               <b style={{ color: settings.primaryColor }}>
                 {`${formatMessage({ id: 'core.Cargo', defaultMessage: 'Cargo' })}: `}
-                {`${selectedCargo?.container?.cnt_name} (${selectedCargo?.container?.iso_code})`}
+                {`${selectedCargo?.load?.load_name} (${selectedCargo?.container?.cnt_name})`}
               </b>
             </>
           ) : (
@@ -1132,8 +1132,8 @@ const CargoDrawer = (props) => {
                 <Popconfirm
                   placement="topLeft"
                   title={`${formatMessage({
-                    id: 'core.recalc_container',
-                    defaultMessage: 'Recalc container',
+                    id: 'core.recalc_cargo',
+                    defaultMessage: 'Recalc cargo',
                   })}?`}
                   okText={formatMessage({ id: 'core.Recalc', defaultMessage: 'Recalc' })}
                   cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
@@ -1144,8 +1144,8 @@ const CargoDrawer = (props) => {
                   <Tooltip
                     placement="bottom"
                     title={formatMessage({
-                      id: 'core.recalc_container',
-                      defaultMessage: 'Recalc container',
+                      id: 'core.recalc_cargo',
+                      defaultMessage: 'Recalc cargo',
                     })}
                     arrow={{ pointAtCenter: true }}
                     color={settings.primaryColor}
@@ -1161,22 +1161,22 @@ const CargoDrawer = (props) => {
                 <Popconfirm
                   placement="topLeft"
                   title={`${formatMessage({
-                    id: 'core.sync_container_with_tos',
-                    defaultMessage: 'sync container with tos',
+                    id: 'core.sync_cargo',
+                    defaultMessage: 'sync cargo',
                   })}?`}
                   okText={formatMessage({ id: 'core.Syncronise', defaultMessage: 'Syncronise' })}
                   cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
                   onConfirm={() => {
-                    console.log('Syncronise container clicked: ', selectedCargo?.id);
-                    console.log('Syncronise container clicked2: ', selectedCargoId);
+                    console.log('Syncronise cargo clicked: ', selectedCargo?.id);
+                    console.log('Syncronise cargo clicked2: ', selectedCargoId);
                     btn_sync_container_with_tos();
                   }}
                 >
                   <Tooltip
                     placement="bottom"
                     title={formatMessage({
-                      id: 'core.sync_container_with_tos',
-                      defaultMessage: 'sync container with tos',
+                      id: 'core.sync_cargo',
+                      defaultMessage: 'sync cargo',
                     })}
                     arrow={{ pointAtCenter: true }}
                     color={settings.primaryColor}
@@ -1194,7 +1194,7 @@ const CargoDrawer = (props) => {
             key="1"
           >
             <Fragment>
-              <Card hoverable className={styles.card} {...cardProps} key="cntoperations">
+              <Card hoverable className={styles.card} {...cardProps} key="cargooperations">
                 <Card.Meta
                   description={
                     <Fragment>
@@ -1221,7 +1221,7 @@ const CargoDrawer = (props) => {
             <Fragment>
               <Row gutter={16}>
                 <Col span={12}>
-                  <Card hoverable className={styles.card} {...cardProps} key="cntmanualoverrides3">
+                  <Card hoverable className={styles.card} {...cardProps} key="cargomanualoverrides3">
                     <Card.Meta
                       description={
                         <Fragment>
@@ -1422,7 +1422,7 @@ const CargoDrawer = (props) => {
                   </Card>
                 </Col>
                 <Col span={12}>
-                  <Card hoverable className={styles.card} {...cardProps} key="cntmanualoverrides4">
+                  <Card hoverable className={styles.card} {...cardProps} key="cargomanualoverrides4">
                     <Card.Meta
                       description={
                         <Fragment>
@@ -1625,7 +1625,7 @@ const CargoDrawer = (props) => {
               </Row>
               <Row gutter={16}>
                 <Col span={12}>
-                  <Card hoverable className={styles.card} {...cardProps} key="cntmanualoverrides">
+                  <Card hoverable className={styles.card} {...cardProps} key="cargomanualoverrides">
                     <Card.Meta
                       description={
                         <Fragment>
@@ -1832,7 +1832,7 @@ const CargoDrawer = (props) => {
                   </Card>
                 </Col>
                 <Col span={12}>
-                  <Card hoverable className={styles.card} {...cardProps} key="cntmanualoverrides2">
+                  <Card hoverable className={styles.card} {...cardProps} key="cargomanualoverrides2">
                     <Card.Meta
                       description={
                         <Fragment>
@@ -2041,7 +2041,7 @@ const CargoDrawer = (props) => {
               </Row>
               <Row gutter={16}>
                 <Col span={12}>
-                  <Card hoverable className={styles.card} {...cardProps} key="cntmanualoverrides5">
+                  <Card hoverable className={styles.card} {...cardProps} key="cargomanualoverrides5">
                     <Card.Meta
                       description={
                         <Fragment>
@@ -2248,7 +2248,7 @@ const CargoDrawer = (props) => {
                   </Card>
                 </Col>
                 <Col span={12}>
-                  <Card hoverable className={styles.card} {...cardProps} key="cntmanualoverrides6">
+                  <Card hoverable className={styles.card} {...cardProps} key="cargomanualoverrides6">
                     <Card.Meta
                       description={
                         <Fragment>
@@ -2458,7 +2458,7 @@ const CargoDrawer = (props) => {
 
               <Row gutter={16}>
                 <Col span={12}>
-                  <Card hoverable className={styles.card} {...cardProps} key="cntmanualoverrides8">
+                  <Card hoverable className={styles.card} {...cardProps} key="cargomanualoverrides8">
                     <Card.Meta
                       description={
                         <ManualPartiAmountSelector
@@ -2596,7 +2596,7 @@ const CargoDrawer = (props) => {
             }
             key="2"
           >
-            <Card hoverable className={styles.card} {...cardProps} key="cntmanualservices">
+            <Card hoverable className={styles.card} {...cardProps} key="cargomanualservices">
               <Card.Meta
                 description={
                   <Fragment>
@@ -2625,7 +2625,7 @@ const CargoDrawer = (props) => {
               />
             </Card>
           </Panel>
-          {selectedCargo?.id?.startsWith('cnt-') ? (
+          {selectedCargo?.id?.startsWith('cargo-') ? (
             <Panel
               header={formatMessage({
                 id: 'core.Cargo_services_cost_predictions',
@@ -2654,7 +2654,7 @@ const CargoDrawer = (props) => {
               }
               key="3"
             >
-              <Card hoverable className={styles.card} {...cardProps} key="cntservicespredictions">
+              <Card hoverable className={styles.card} {...cardProps} key="cargoservicespredictions">
                 <Card.Meta
                   description={
                     <CargoServicesCostPredictions
@@ -2674,7 +2674,7 @@ const CargoDrawer = (props) => {
               })}
               key="4"
             >
-              <Card hoverable className={styles.card} {...cardProps} key="cntservices">
+              <Card hoverable className={styles.card} {...cardProps} key="cargoservices">
                 <Card.Meta
                   description={
                     <CargoServicesCostPredictions
@@ -2694,7 +2694,7 @@ const CargoDrawer = (props) => {
             })}
             key="5"
           >
-            <Card hoverable className={styles.card} {...cardProps} key="cntchangeslog">
+            <Card hoverable className={styles.card} {...cardProps} key="cargochangeslog">
               <Card.Meta
                 description={
                   <CargoChangesLog
