@@ -9,7 +9,7 @@ const CargoChangesLog = (props) => {
   const [fees, setFees] = useState(false);
   const [servicesLoading, setServicesLoading] = useState(false);
 
-  const { settings, kz_account, child_account, selectedContainer, expDataSourceLoading } = props;
+  const { settings, kz_account, child_account, selectedCargo, expDataSourceLoading } = props;
 
   const { formatMessage } = useIntl();
 
@@ -176,10 +176,10 @@ const CargoChangesLog = (props) => {
 
   useEffect(() => {
     if (kz_account.data) {
-      if (selectedContainer.adjustments_history) {
+      if (selectedCargo.adjustments_history) {
         const NewHistory = [];
-        for (let key in selectedContainer.adjustments_history) {
-          let record = selectedContainer.adjustments_history[key];
+        for (let key in selectedCargo.adjustments_history) {
+          let record = selectedCargo.adjustments_history[key];
           record['create_date'] = key;
           //  work_data = [create_date, username, reason, reason_value, type, comment];
           let work_data = [];
@@ -231,7 +231,7 @@ const CargoChangesLog = (props) => {
         setFees(NewHistory);
       }
     }
-  }, [kz_account, child_account, selectedContainer]);
+  }, [kz_account, child_account, selectedCargo]);
 
   const columns = [
     {

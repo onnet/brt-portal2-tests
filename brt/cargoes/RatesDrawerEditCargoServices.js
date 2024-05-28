@@ -44,12 +44,12 @@ const RatesDrawerEditCargoServices = (props) => {
     brt_child_account,
     onRatesDrawerClose,
     isRatesDrawerVisible,
-    selectedContainer,
-    setSelectedContainer,
+    selectedCargo,
+    setSelectedCargo,
     setExpDataSourceLoading,
     setServicesLoading,
-    setIsRatesDrawerEditContainerServices,
-    setContainerState,
+    setIsRatesDrawerEditCargoServices,
+    setCargoState,
   } = props;
 
   const [form] = Form.useForm();
@@ -94,11 +94,11 @@ const RatesDrawerEditCargoServices = (props) => {
     console.log('Submit values: ', values);
     setExpDataSourceLoading(true);
     setServicesLoading(true);
-    setIsRatesDrawerEditContainerServices(false);
+    setIsRatesDrawerEditCargoServices(false);
     zbrtCargoManualServices({
       method: 'POST',
       account_id: child_account.data?.id,
-      cargo_id: selectedContainer.id,
+      cargo_id: selectedCargo.id,
       data: {
         nomenclature_key: selectedService.nomenclature_key,
         quantity: values.quantity,
@@ -109,14 +109,14 @@ const RatesDrawerEditCargoServices = (props) => {
       .then((res) => {
         console.log('zbrtCargoManualServices res: ', res);
         if (res.status === 'success') {
-          setSelectedContainer(res.data);
+          setSelectedCargo(res.data);
         } else {
           const err_obj = { name: 'ResponseNotOkError', message: 'message', status: res.status };
           throw err_obj;
         }
         setExpDataSourceLoading(false);
         setServicesLoading(false);
-        setContainerState();
+        setCargoState();
       })
       .catch(() => {
         console.log('Oops add service_line errors!');
@@ -210,13 +210,14 @@ const RatesDrawerEditCargoServices = (props) => {
                       //    disabled={dailyFeeDocId ? true : false}
                       disabledDate={(current) => {
                         console.log('current: ', current);
-                        console.log('selectedContainer: ', selectedContainer);
+                        console.log('selectedCargo: ', selectedCargo);
                         return (
                           current &&
-                          (dayjs(
-                            gregorianToDate(selectedContainer.discharge_event_timestamp),
-                          ).subtract(1, 'days') >= current ||
-                            dayjs(gregorianToDate(selectedContainer.discharge_event_timestamp)).add(
+                          (dayjs(gregorianToDate(selectedCargo.discharge_event_timestamp)).subtract(
+                            1,
+                            'days',
+                          ) >= current ||
+                            dayjs(gregorianToDate(selectedCargo.discharge_event_timestamp)).add(
                               30,
                               'days',
                             ) <= current)

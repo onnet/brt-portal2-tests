@@ -21,13 +21,13 @@ import DownloadCargoListPDF from '../components/DownloadCargoListPDF';
 import CargoDrawer from './CargoDrawer';
 import { columns } from './cargo_columns_at_terminal';
 
-const BRTContainers = (props) => {
+const BRTCargoes = (props) => {
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
   const [dataSource, setDataSource] = useState([]);
   const [dataCargoes, setDataCargoes] = useState([]);
   const [dataCargoesQty, setDataCargoesQty] = useState(0);
   const [isCargoDrawerVisible, setIsCargoDrawerVisible] = useState(false);
-  const [selectedContainer, setSelectedContainer] = useState(false);
+  const [selectedCargo, setSelectedCargo] = useState(false);
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
 
   const { dispatch, kz_account, child_account, brt_child_account } = props;
@@ -37,7 +37,7 @@ const BRTContainers = (props) => {
 
   useEffect(() => {
     if (kz_account.data) {
-      if (child_account.data && brt_child_account.data) setContainersState();
+      if (child_account.data && brt_child_account.data) setCargoesState();
       dispatch({
         type: 'kz_children/refresh',
         payload: { account_id: kz_account.data.id, method: 'GET' },
@@ -49,7 +49,7 @@ const BRTContainers = (props) => {
     }
   }, [kz_account, brt_child_account, child_account]);
 
-  function setContainersState() {
+  function setCargoesState() {
     setDataSourceLoading(true);
     setDataCargoes([]);
     setDataCargoesQty(0);
@@ -91,13 +91,14 @@ const BRTContainers = (props) => {
   };
 
   const onDrawerOpen = (record) => {
-    setSelectedContainer(record);
+    console.log('onDrawerOpen record :', record);
+    setSelectedCargo(record);
     setIsCargoDrawerVisible(true);
   };
 
   const onDrawerClose = () => {
     setIsCargoDrawerVisible(false);
-    setSelectedContainer(false);
+    setSelectedCargo(false);
   };
 
   const myOnChange = (pagination, filters, sorter, currentDataSource) => {
@@ -120,8 +121,8 @@ const BRTContainers = (props) => {
           <>
             <span style={{ paddingRight: '0.7em' }}>
               {formatMessage({
-                id: 'brt.Containers_at_terminal',
-                defaultMessage: 'Containers at terminal',
+                id: 'brt.Cargoes_at_terminal',
+                defaultMessage: 'Cargoes at terminal',
               })}{' '}
               ({dataCargoesQty})
             </span>
@@ -194,7 +195,7 @@ const BRTContainers = (props) => {
             />
           </Card>
           <CargoDrawer
-            selectedCargoId={selectedContainer.id}
+            selectedCargoId={selectedCargo.id}
             onDrawerClose={onDrawerClose}
             isCargoDrawerVisible={isCargoDrawerVisible}
           />
@@ -214,4 +215,4 @@ export default connect(
     child_account,
     brt_child_account,
   }),
-)(BRTContainers);
+)(BRTCargoes);

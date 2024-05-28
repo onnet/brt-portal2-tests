@@ -13,7 +13,7 @@ const CargoServicesCostPredictions = (props) => {
     settings,
     kz_account,
     child_account,
-    selectedContainer,
+    selectedCargo,
     getLedgersFun,
     predictionDate,
     expDataSourceLoading,
@@ -28,7 +28,7 @@ const CargoServicesCostPredictions = (props) => {
         setServicesLoading(true);
         getLedgersFun({
           account_id: child_account.data.id,
-          cargo_id: selectedContainer.id,
+          cargo_id: selectedCargo.id,
           out_ts: predictionDate ? dateToGregorian(predictionDate.toDate()) : null,
           method: 'GET',
         })
@@ -54,7 +54,7 @@ const CargoServicesCostPredictions = (props) => {
           });
       }
     }
-  }, [kz_account, child_account, selectedContainer, predictionDate]);
+  }, [kz_account, child_account, selectedCargo, predictionDate]);
 
   const columns = [
     {

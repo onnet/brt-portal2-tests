@@ -9,8 +9,8 @@ const ManualPartiAmountSelector = (props) => {
   console.log('ManualPartiAmountSelector props: ', props);
   const {
     child_account,
-    selectedContainer,
-    setContainerState,
+    selectedCargo,
+    setCargoState,
     maybe_account_id,
     setSwitchChange,
     setSwitchComment,
@@ -37,18 +37,18 @@ const ManualPartiAmountSelector = (props) => {
 
   function onPartiAmountSend(event) {
     console.log('on Parti Amount Select event: ', event);
-    if (selectedContainer?.manual_amount_parti !== switchStatusForChange.event) {
+    if (selectedCargo?.manual_amount_parti !== switchStatusForChange.event) {
       zbrtCargoManualPartiAmount({
         method: switchStatusForChange.event === 'empty' ? 'DELETE' : 'POST',
         account_id: child_account.data?.id ? child_account.data?.id : maybe_account_id,
-        cargo_id: selectedContainer?.id,
+        cargo_id: selectedCargo?.id,
         data: {
           manual_amount_parti: switchStatusForChange.event,
           type: switchStatusForChange.selected,
           comment: switchStatusForChange.comment,
         },
       }).then(() => {
-        setContainerState();
+        setCargoState();
       });
       setSwitchStatusForChange({
         record_id: '',
@@ -130,7 +130,7 @@ const ManualPartiAmountSelector = (props) => {
                       : switchStatusForChange.event
                   }
                   onChange={(e) => {
-                    setSwitchEvent(selectedContainer.id, e);
+                    setSwitchEvent(selectedCargo.id, e);
                   }}
                   style={{ minWidth: '400px' }}
                 />
@@ -142,7 +142,7 @@ const ManualPartiAmountSelector = (props) => {
                       : optionsForSwitchCheck
                   }
                   onChange={(e) => {
-                    setSwitchSelect(selectedContainer.id, e);
+                    setSwitchSelect(selectedCargo.id, e);
                     checkDisabled('select', e);
                   }}
                   style={{ minWidth: '400px' }}
@@ -150,7 +150,7 @@ const ManualPartiAmountSelector = (props) => {
                 {switchCommentForChange ? (
                   <Input
                     onChange={(e) => {
-                      setSwitchComment(selectedContainer.id, e.target.value, e);
+                      setSwitchComment(selectedCargo.id, e.target.value, e);
                       checkDisabled('comment', e.target.value);
                     }}
                     style={{ minWidth: '400px', padding: '5px' }}
@@ -196,28 +196,22 @@ const ManualPartiAmountSelector = (props) => {
               type="text"
               className="ant-dropdown-link"
               onClick={(e) => {
-                setSwitchChange(
-                  selectedContainer.id,
-                  false,
-                  selectedContainer?.manual_amount_parti,
-                );
+                setSwitchChange(selectedCargo.id, false, selectedCargo?.manual_amount_parti);
                 setOpen(true);
               }}
               href="#"
               style={{ paddingLeft: '0', color: '#1677ff', height: '26px' }}
             >
-              {selectedContainer?.manual_amount_parti
-                ? selectedContainer?.manual_amount_parti
-                : 'not set'}{' '}
+              {selectedCargo?.manual_amount_parti ? selectedCargo?.manual_amount_parti : 'not set'}{' '}
               <DownOutlined />
             </Button>
           </Popover>
         </span>
       ) : (
         <span>
-          {selectedContainer?.manual_is_cont_train === 'f'
+          {selectedCargo?.manual_is_cont_train === 'f'
             ? 'wagon group'
-            : selectedContainer?.manual_is_cont_train === 't'
+            : selectedCargo?.manual_is_cont_train === 't'
             ? 'container train'
             : 'not set'}
         </span>

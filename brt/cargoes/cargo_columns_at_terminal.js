@@ -23,16 +23,6 @@ export const columns = (onDrawerOpen, formatMessage) => [
       };
     },
   },
-  //  {
-  //    title: formatMessage({ id: 'core.ContainerSize', defaultMessage: 'Container Size' }),
-  //    key: 'cnt_size',
-  //    align: 'center',
-  //    render: (text, record) =>
-  //      `${record.container.cnt_length}"\n
-  //         ${record.container.cnt_type} /\n
-  //         ${record.container.iso_code}`,
-  //    sorter: (a, b) => a.container.cnt_length - b.container.cnt_length,
-  //  },
   {
     title: formatMessage({ id: 'core.AdmissionDate', defaultMessage: 'Admission date' }),
     dataIndex: 'created',

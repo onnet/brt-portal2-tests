@@ -376,6 +376,35 @@ export function zbrtCargoManualServices(params) {
   );
 }
 
+export function zbrtSyncCargoWithTOS(params) {
+  return kzRequest(
+    `${accountsUrl(params)}/zbrt_cargo_models/${params.cnt_id}/tos_sync_cargo`,
+    params,
+  );
+}
+
+export function zbrtLedgersByCargo(params) {
+  return kzRequest(`${accountsUrl(params)}/zbrt_ledgers/${params.cargo_id}`, params);
+}
+
+export function zbrtFeePredictionsByCargo(params) {
+  return kzRequest(
+    `${accountsUrl(params)}/zbrt_predictions/predict_fees/${params.cargo_id}?out_ts=${
+      params.out_ts
+    }`,
+    params,
+  );
+}
+
+export function zbrtLedgersPredictionsByCargo(params) {
+  return kzRequest(
+    `${accountsUrl(params)}/zbrt_predictions/predict_ledgers/${params.cargo_id}?out_ts=${
+      params.out_ts
+    }`,
+    params,
+  );
+}
+
 export function zbrtContainer(params) {
   return kzRequest(`${accountsUrl(params)}/zbrt_containers/${params.cnt_id}`, params);
 }

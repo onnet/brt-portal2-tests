@@ -7,7 +7,7 @@ import ReactJson from 'react-json-view';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
 
-const ContainerActionDrawer = (props) => {
+const CargoActionDrawer = (props) => {
   const [actionData, setActionData] = useState({});
 
   const {
@@ -74,4 +74,4 @@ export default connect(({ settings, kz_account, child_account, brt_child_account
   kz_account,
   child_account,
   brt_child_account,
-}))(ContainerActionDrawer);
+}))(CargoActionDrawer);

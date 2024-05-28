@@ -43,9 +43,9 @@ import {
   zbrtCargoManualStorageIsOver,
   zbrtCargoManualSvhIsOver,
   zbrtCargoServicesRecalc,
-  zbrtLedgersByCnt,
-  zbrtLedgersPredictionsByCnt,
-  zbrtSyncContainerWithTOS,
+  zbrtLedgersByCargo,
+  zbrtLedgersPredictionsByCargo,
+  zbrtSyncCargoWithTOS,
 } from '@/pages/brt-portal/services/zbrt';
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';
@@ -59,14 +59,13 @@ import RatesDrawerEditCargoServices from './RatesDrawerEditCargoServices';
 const { Panel } = Collapse;
 const dateFormat = 'YYYY-MM-DD';
 
-const ContainerDrawer = (props) => {
+const CargoDrawer = (props) => {
   const [isActionDrawerVisible, setIsActionDrawerVisible] = useState(false);
-  const [isRatesDrawerEditContainerServices, setIsRatesDrawerEditContainerServices] =
-    useState(false);
+  const [isRatesDrawerEditCargoServices, setIsRatesDrawerEditCargoServices] = useState(false);
   const [expDataSourceLoading, setExpDataSourceLoading] = useState(false);
   const [servicesLoading, setServicesLoading] = useState(false);
   const [selectedAction, setSelectedAction] = useState(false);
-  const [selectedContainer, setSelectedContainer] = useState(false);
+  const [selectedCargo, setSelectedCargo] = useState(false);
 
   const [startPermitDate, setStartPermitDate] = useState(false);
   const [svhIsOverDate, setSvhIsOverDate] = useState(false);
@@ -100,35 +99,35 @@ const ContainerDrawer = (props) => {
     authority,
     selectedCargoId,
     onDrawerClose,
-    isCntDrawerVisible,
+    isCargoDrawerVisible,
   } = props;
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
   const { formatMessage } = useIntl();
 
   useEffect(() => {
-    console.log('Inside useEffect selectedContainer', selectedContainer);
+    console.log('Inside useEffect selectedCargo', selectedCargo);
     console.log('Inside useEffect selectedCargoId', selectedCargoId);
     if (kz_account.data && selectedCargoId) {
       console.log('Inside useEffect 2');
-      setContainerState();
+      setCargoState();
     }
   }, [kz_account, brt_child_account, child_account, selectedCargoId]);
 
-  function setContainerState() {
-    console.log('Inside setContainerState selectedCargoId:', selectedCargoId);
+  function setCargoState() {
+    console.log('Inside setCargoState selectedCargoId:', selectedCargoId);
     zbrtCargo({
       account_id: child_account.data?.id ? child_account.data?.id : maybe_account_id,
       cargo_id: selectedCargoId,
       method: 'GET',
     })
       .then((cnt_resp) => {
-        console.log('setContainerState zbrtCargo resp: ', cnt_resp);
-        setSelectedContainer(cnt_resp.data);
+        console.log('setCargoState zbrtCargo resp: ', cnt_resp);
+        setSelectedCargo(cnt_resp.data);
       })
       .catch(() => {
         console.log('Oops errors!');
-        setSelectedContainer(false);
+        setSelectedCargo(false);
       });
   }
 
@@ -391,7 +390,7 @@ const ContainerDrawer = (props) => {
       .then((res) => {
         console.log('zbrtCargoManualStartPermit res: ', res);
         if (!(res.status === 'success')) message.error('Something went wrong!');
-        setContainerState();
+        setCargoState();
       })
       .catch(() => {
         console.log('Oops zbrtCargoManualStartPermit errors!');
@@ -426,7 +425,7 @@ const ContainerDrawer = (props) => {
         console.log('zbrtCargoManualSvhIsOver res.ok: ', res.ok);
         console.log('zbrtCargoManualSvhIsOver res.status: ', res.status);
         if (!(res.status === 'success')) message.error('Something went wrong!');
-        setContainerState();
+        setCargoState();
       })
       .catch(() => {
         console.log('Oops zbrtCargoManualSvhIsOver errors!');
@@ -461,7 +460,7 @@ const ContainerDrawer = (props) => {
         console.log('zbrtCargoManualLatestEvent res.ok: ', res.ok);
         console.log('zbrtCargoManualLatestEvent res.status: ', res.status);
         if (!(res.status === 'success')) message.error('Something went wrong!');
-        setContainerState();
+        setCargoState();
       })
       .catch(() => {
         console.log('Oops zbrtCargoManualLatestEvent errors!');
@@ -496,7 +495,7 @@ const ContainerDrawer = (props) => {
         console.log('zbrtCargoManualDischargeEvent res.ok: ', res.ok);
         console.log('zbrtCargoManualDischargeEvent res.status: ', res.status);
         if (!(res.status === 'success')) message.error('Something went wrong!');
-        setContainerState();
+        setCargoState();
       })
       .catch(() => {
         console.log('Oops zbrtCargoManualDischargeEvent errors!');
@@ -529,7 +528,7 @@ const ContainerDrawer = (props) => {
       .then((res) => {
         console.log('zbrtCargoManualStartStorage res: ', res);
         if (!(res.status === 'success')) message.error('Something went wrong!');
-        setContainerState();
+        setCargoState();
       })
       .catch(() => {
         console.log('Oops zbrtCargoManualStartStorage errors!');
@@ -562,7 +561,7 @@ const ContainerDrawer = (props) => {
       .then((res) => {
         console.log('zbrtCargoManualStorageIsOver res: ', res);
         if (!(res.status === 'success')) message.error('Something went wrong!');
-        setContainerState();
+        setCargoState();
       })
       .catch(() => {
         console.log('Oops zbrtCargoManualStorageIsOver errors!');
@@ -590,7 +589,7 @@ const ContainerDrawer = (props) => {
       .then((res) => {
         console.log('zbrtCargoManualStartPermit res: ', res);
         if (!(res.status === 'success')) message.error('Something went wrong!');
-        setContainerState();
+        setCargoState();
       })
       .catch(() => {
         console.log('Oops zbrtCargoManualStartPermit errors!');
@@ -618,7 +617,7 @@ const ContainerDrawer = (props) => {
       .then((res) => {
         console.log('zbrtCargoManualSvhIsOver res: ', res);
         if (!(res.status === 'success')) message.error('Something went wrong!');
-        setContainerState();
+        setCargoState();
       })
       .catch(() => {
         console.log('Oops zbrtCargoManualSvhIsOver errors!');
@@ -646,7 +645,7 @@ const ContainerDrawer = (props) => {
       .then((res) => {
         console.log('zbrtCargoManualLatestEvent res: ', res);
         if (!(res.status === 'success')) message.error('Something went wrong!');
-        setContainerState();
+        setCargoState();
       })
       .catch(() => {
         console.log('Oops zbrtCargoManualLatestEvent errors!');
@@ -675,7 +674,7 @@ const ContainerDrawer = (props) => {
       .then((res) => {
         console.log('zbrtCargoManualDischargeEvent res: ', res);
         if (!(res.status === 'success')) message.error('Something went wrong!');
-        setContainerState();
+        setCargoState();
       })
       .catch(() => {
         console.log('Oops zbrtCargoManualDischargeEvent errors!');
@@ -703,7 +702,7 @@ const ContainerDrawer = (props) => {
       .then((res) => {
         console.log('zbrtCargoManualStartStorage res: ', res);
         if (!(res.status === 'success')) message.error('Something went wrong!');
-        setContainerState();
+        setCargoState();
       })
       .catch(() => {
         console.log('Oops zbrtCargoManualStartStorage errors!');
@@ -731,7 +730,7 @@ const ContainerDrawer = (props) => {
       .then((res) => {
         console.log('zbrtCargoManualStorageIsOver res: ', res);
         if (!(res.status === 'success')) message.error('Something went wrong!');
-        setContainerState();
+        setCargoState();
       })
       .catch(() => {
         console.log('Oops zbrtCargoManualStorageIsOver errors!');
@@ -749,7 +748,7 @@ const ContainerDrawer = (props) => {
 
   function btn_sync_container_with_tos() {
     console.log('btn_sync_container_with_tos selectedCargoId: ', selectedCargoId);
-    zbrtSyncContainerWithTOS({
+    zbrtSyncCargoWithTOS({
       method: 'PUT',
       account_id: child_account.data?.id ? child_account.data?.id : maybe_account_id,
       cargo_id: selectedCargoId,
@@ -758,12 +757,12 @@ const ContainerDrawer = (props) => {
       },
     })
       .then((res) => {
-        console.log('zbrtSyncContainerWithTOS res: ', res);
+        console.log('zbrtSyncCargoWithTOS res: ', res);
         if (!(res.status === 'success')) message.error('Something went wrong!');
-        setContainerState();
+        setCargoState();
       })
       .catch(() => {
-        console.log('Oops zbrtSyncContainerWithTOS errors!');
+        console.log('Oops zbrtSyncCargoWithTOS errors!');
         message.error('Something went wrong!');
       });
   }
@@ -776,7 +775,7 @@ const ContainerDrawer = (props) => {
     }
   }
 
-  const items = _.keys(selectedContainer?.events_history)
+  const items = _.keys(selectedCargo?.events_history)
     .sort()
     .map((key) => ({
       children: (
@@ -786,18 +785,18 @@ const ContainerDrawer = (props) => {
             style={{ cursor: 'pointer', color: settings.primaryColor }}
             onClick={() => {
               console.log('onClick key: ', key);
-              setSelectedAction(selectedContainer.events_history[key]);
+              setSelectedAction(selectedCargo.events_history[key]);
               setIsActionDrawerVisible(true);
             }}
           >
             {formatMessage({
               id: `brt.${checkEventName(
-                selectedContainer,
-                selectedContainer.events_history[key].event_name,
+                selectedCargo,
+                selectedCargo.events_history[key].event_name,
               )}`,
               defaultMessage: checkEventName(
-                selectedContainer,
-                selectedContainer.events_history[key].event_name,
+                selectedCargo,
+                selectedCargo.events_history[key].event_name,
               ),
             })}
           </span>
@@ -805,8 +804,8 @@ const ContainerDrawer = (props) => {
       ),
     }));
 
-  const manservs = selectedContainer?.manual_services
-    ? Object.values(selectedContainer?.manual_services)
+  const manservs = selectedCargo?.manual_services
+    ? Object.values(selectedCargo?.manual_services)
     : [];
 
   const onActionDrawerClose = () => {
@@ -815,7 +814,7 @@ const ContainerDrawer = (props) => {
   };
 
   const onRatesDrawerClose = () => {
-    setIsRatesDrawerEditContainerServices(false);
+    setIsRatesDrawerEditCargoServices(false);
   };
 
   function onManualServicesOnlyChangeConfirm(selectedCargoIdConfirm) {
@@ -839,7 +838,7 @@ const ContainerDrawer = (props) => {
 
   function onManualServicesOnlyChange(checked, event, selected, comment) {
     console.log('onManualServicesOnlyChange checked: ', checked);
-    console.log('onManualServicesOnlyChange selectedContainer: ', selectedContainer);
+    console.log('onManualServicesOnlyChange selectedCargo: ', selectedCargo);
     event.stopPropagation();
     setExpDataSourceLoading(true);
     setServicesLoading(true);
@@ -855,7 +854,7 @@ const ContainerDrawer = (props) => {
     })
       .then((res) => {
         console.log('zbrtsDailyFeeDoc res: ', res);
-        setContainerState();
+        setCargoState();
         setExpDataSourceLoading(false);
         setServicesLoading(false);
       })
@@ -867,7 +866,7 @@ const ContainerDrawer = (props) => {
       });
   }
 
-  function btnRecalcContainer() {
+  function btnRecalcCargo() {
     setExpDataSourceLoading(true);
     setServicesLoading(true);
     zbrtCargoServicesRecalc({
@@ -879,8 +878,8 @@ const ContainerDrawer = (props) => {
       },
     })
       .then((res) => {
-        console.log('zbrtsContainerRecalc res: ', res);
-        setContainerState();
+        console.log('zbrtsCargoRecalc res: ', res);
+        setCargoState();
         setExpDataSourceLoading(false);
         setServicesLoading(false);
       })
@@ -913,8 +912,8 @@ const ContainerDrawer = (props) => {
                 size="small"
                 icon={<PlusCircleOutlined style={{ color: settings.primaryColor }} />}
                 onClick={() => {
-                  setIsRatesDrawerEditContainerServices(true);
-                  console.log('Add service clicked: ', selectedContainer);
+                  setIsRatesDrawerEditCargoServices(true);
+                  console.log('Add service clicked: ', selectedCargo);
                 }}
               />
             </Tooltip>
@@ -1007,7 +1006,7 @@ const ContainerDrawer = (props) => {
     })
       .then((res) => {
         console.log('zbrtsDailyFeeDoc res: ', res);
-        setContainerState();
+        setCargoState();
         setExpDataSourceLoading(false);
         setServicesLoading(false);
       })
@@ -1103,11 +1102,11 @@ const ContainerDrawer = (props) => {
     <>
       <Drawer
         title={
-          selectedContainer ? (
+          selectedCargo ? (
             <>
               <b style={{ color: settings.primaryColor }}>
-                {`${formatMessage({ id: 'core.Container', defaultMessage: 'Container' })}: `}
-                {`${selectedContainer?.container?.cnt_name} (${selectedContainer?.container?.iso_code})`}
+                {`${formatMessage({ id: 'core.Cargo', defaultMessage: 'Cargo' })}: `}
+                {`${selectedCargo?.container?.cnt_name} (${selectedCargo?.container?.iso_code})`}
               </b>
             </>
           ) : (
@@ -1117,13 +1116,13 @@ const ContainerDrawer = (props) => {
         width={isSmallDevice ? '100%' : '50%'}
         placement="right"
         onClose={onDrawerClose}
-        open={isCntDrawerVisible}
+        open={isCargoDrawerVisible}
       >
         <Collapse defaultActiveKey={['1']} accordion>
           <Panel
             header={formatMessage({
-              id: 'core.Container_operations',
-              defaultMessage: 'Container operations',
+              id: 'core.Cargo_operations',
+              defaultMessage: 'Cargo operations',
             })}
             extra={
               <span
@@ -1139,7 +1138,7 @@ const ContainerDrawer = (props) => {
                   okText={formatMessage({ id: 'core.Recalc', defaultMessage: 'Recalc' })}
                   cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
                   onConfirm={() => {
-                    btnRecalcContainer();
+                    btnRecalcCargo();
                   }}
                 >
                   <Tooltip
@@ -1168,7 +1167,7 @@ const ContainerDrawer = (props) => {
                   okText={formatMessage({ id: 'core.Syncronise', defaultMessage: 'Syncronise' })}
                   cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
                   onConfirm={() => {
-                    console.log('Syncronise container clicked: ', selectedContainer?.id);
+                    console.log('Syncronise container clicked: ', selectedCargo?.id);
                     console.log('Syncronise container clicked2: ', selectedCargoId);
                     btn_sync_container_with_tos();
                   }}
@@ -1201,7 +1200,7 @@ const ContainerDrawer = (props) => {
                     <Fragment>
                       <Timeline style={{ marginTop: '1em' }} items={items} />
                       <CargoActionDrawer
-                        eventName={checkEventName(selectedContainer, selectedAction.event_name)}
+                        eventName={checkEventName(selectedCargo, selectedAction.event_name)}
                         selectedAction={selectedAction}
                         onActionDrawerClose={onActionDrawerClose}
                         isActionDrawerVisible={isActionDrawerVisible}
@@ -1234,9 +1233,9 @@ const ContainerDrawer = (props) => {
                             :
                           </span>
                           <span style={{ marginLeft: '0.7em', color: settings.primaryColor }}>
-                            {selectedContainer?.manual_discharge_event_ts ? (
+                            {selectedCargo?.manual_discharge_event_ts ? (
                               <Moment format="YYYY-MM-DD">
-                                {gregorianToDate(selectedContainer?.manual_discharge_event_ts)}
+                                {gregorianToDate(selectedCargo?.manual_discharge_event_ts)}
                               </Moment>
                             ) : null}
                           </span>
@@ -1244,7 +1243,7 @@ const ContainerDrawer = (props) => {
                             <span>
                               {authority?.currentAuthority?.includes('all_billing_corrections') ? (
                                 <span>
-                                  {selectedContainer?.manual_discharge_event_ts ? (
+                                  {selectedCargo?.manual_discharge_event_ts ? (
                                     <Popover
                                       title={`${formatMessage({
                                         id: 'core.selectReasonForChange',
@@ -1257,7 +1256,7 @@ const ContainerDrawer = (props) => {
                                             value={switchStatusForChange.selected}
                                             options={optionsForSwitchCheckCancel}
                                             onChange={(e) => {
-                                              setSwitchSelect(selectedContainer.id, e);
+                                              setSwitchSelect(selectedCargo.id, e);
                                               checkDisabled('select', e);
                                             }}
                                             style={{ minWidth: '400px' }}
@@ -1266,7 +1265,7 @@ const ContainerDrawer = (props) => {
                                             <Input
                                               onChange={(e) => {
                                                 setSwitchComment(
-                                                  selectedContainer.id,
+                                                  selectedCargo.id,
                                                   e.target.value,
                                                   e,
                                                 );
@@ -1321,7 +1320,7 @@ const ContainerDrawer = (props) => {
                                         style={{ marginLeft: '1em' }}
                                         onClick={(e) => {
                                           console.log('deleteManualDischargeEvent');
-                                          setSwitchChange(selectedContainer.id, false, e);
+                                          setSwitchChange(selectedCargo.id, false, e);
                                         }}
                                       />
                                     </Popover>
@@ -1346,7 +1345,7 @@ const ContainerDrawer = (props) => {
                                           value={switchStatusForChange.selected}
                                           options={optionsForSwitchCheck}
                                           onChange={(e) => {
-                                            setSwitchSelect(selectedContainer.id, e);
+                                            setSwitchSelect(selectedCargo.id, e);
                                             checkDisabled('select', e);
                                           }}
                                           style={{ minWidth: '400px' }}
@@ -1354,11 +1353,7 @@ const ContainerDrawer = (props) => {
                                         {switchCommentForChange ? (
                                           <Input
                                             onChange={(e) => {
-                                              setSwitchComment(
-                                                selectedContainer.id,
-                                                e.target.value,
-                                                e,
-                                              );
+                                              setSwitchComment(selectedCargo.id, e.target.value, e);
                                               checkDisabled('comment', e.target.value);
                                             }}
                                             style={{ minWidth: '400px', padding: '5px' }}
@@ -1412,7 +1407,7 @@ const ContainerDrawer = (props) => {
                                         style={{ marginLeft: '1em' }}
                                         onClick={(e) => {
                                           console.log('setManualDischargeEvent');
-                                          setSwitchChange(selectedContainer.id, false, e);
+                                          setSwitchChange(selectedCargo.id, false, e);
                                         }}
                                       />
                                     ) : null}
@@ -1439,9 +1434,9 @@ const ContainerDrawer = (props) => {
                             :
                           </span>
                           <span style={{ marginLeft: '0.7em', color: settings.primaryColor }}>
-                            {selectedContainer?.manual_latest_event_ts ? (
+                            {selectedCargo?.manual_latest_event_ts ? (
                               <Moment format="YYYY-MM-DD">
-                                {gregorianToDate(selectedContainer?.manual_latest_event_ts)}
+                                {gregorianToDate(selectedCargo?.manual_latest_event_ts)}
                               </Moment>
                             ) : null}
                           </span>
@@ -1449,7 +1444,7 @@ const ContainerDrawer = (props) => {
                             <span>
                               {authority?.currentAuthority?.includes('all_billing_corrections') ? (
                                 <span>
-                                  {selectedContainer?.manual_latest_event_ts ? (
+                                  {selectedCargo?.manual_latest_event_ts ? (
                                     <Popover
                                       title={`${formatMessage({
                                         id: 'core.selectReasonForChange',
@@ -1462,7 +1457,7 @@ const ContainerDrawer = (props) => {
                                             value={switchStatusForChange.selected}
                                             options={optionsForSwitchCheckCancel}
                                             onChange={(e) => {
-                                              setSwitchSelect(selectedContainer.id, e);
+                                              setSwitchSelect(selectedCargo.id, e);
                                               checkDisabled('select', e);
                                             }}
                                             style={{ minWidth: '400px' }}
@@ -1471,7 +1466,7 @@ const ContainerDrawer = (props) => {
                                             <Input
                                               onChange={(e) => {
                                                 setSwitchComment(
-                                                  selectedContainer.id,
+                                                  selectedCargo.id,
                                                   e.target.value,
                                                   e,
                                                 );
@@ -1527,7 +1522,7 @@ const ContainerDrawer = (props) => {
                                         style={{ marginLeft: '1em' }}
                                         onClick={(e) => {
                                           console.log('deleteManualLatestEvent');
-                                          setSwitchChange(selectedContainer.id, false, e);
+                                          setSwitchChange(selectedCargo.id, false, e);
                                         }}
                                       />
                                     </Popover>
@@ -1551,7 +1546,7 @@ const ContainerDrawer = (props) => {
                                           value={switchStatusForChange.selected}
                                           options={optionsForSwitchCheck}
                                           onChange={(e) => {
-                                            setSwitchSelect(selectedContainer.id, e);
+                                            setSwitchSelect(selectedCargo.id, e);
                                             checkDisabled('select', e);
                                           }}
                                           style={{ minWidth: '400px' }}
@@ -1559,11 +1554,7 @@ const ContainerDrawer = (props) => {
                                         {switchCommentForChange ? (
                                           <Input
                                             onChange={(e) => {
-                                              setSwitchComment(
-                                                selectedContainer.id,
-                                                e.target.value,
-                                                e,
-                                              );
+                                              setSwitchComment(selectedCargo.id, e.target.value, e);
                                               checkDisabled('comment', e.target.value);
                                             }}
                                             style={{ minWidth: '400px', padding: '5px' }}
@@ -1617,7 +1608,7 @@ const ContainerDrawer = (props) => {
                                         style={{ marginLeft: '1em' }}
                                         onClick={(e) => {
                                           console.log('setManualLatestEvent');
-                                          setSwitchChange(selectedContainer.id, false, e);
+                                          setSwitchChange(selectedCargo.id, false, e);
                                         }}
                                       />
                                     ) : null}
@@ -1646,9 +1637,9 @@ const ContainerDrawer = (props) => {
                             :
                           </span>
                           <span style={{ marginLeft: '0.7em', color: settings.primaryColor }}>
-                            {selectedContainer?.manual_start_permit_ts ? (
+                            {selectedCargo?.manual_start_permit_ts ? (
                               <Moment format="YYYY-MM-DD">
-                                {gregorianToDate(selectedContainer?.manual_start_permit_ts)}
+                                {gregorianToDate(selectedCargo?.manual_start_permit_ts)}
                               </Moment>
                             ) : null}
                           </span>
@@ -1659,7 +1650,7 @@ const ContainerDrawer = (props) => {
                               ) ||
                               authority?.currentAuthority?.includes('all_billing_corrections') ? (
                                 <span>
-                                  {selectedContainer?.manual_start_permit_ts ? (
+                                  {selectedCargo?.manual_start_permit_ts ? (
                                     <Popover
                                       title={`${formatMessage({
                                         id: 'core.selectReasonForChange',
@@ -1672,7 +1663,7 @@ const ContainerDrawer = (props) => {
                                             value={switchStatusForChange.selected}
                                             options={optionsForSwitchCheckCancel}
                                             onChange={(e) => {
-                                              setSwitchSelect(selectedContainer.id, e);
+                                              setSwitchSelect(selectedCargo.id, e);
                                               checkDisabled('select', e);
                                             }}
                                             style={{ minWidth: '400px' }}
@@ -1681,7 +1672,7 @@ const ContainerDrawer = (props) => {
                                             <Input
                                               onChange={(e) => {
                                                 setSwitchComment(
-                                                  selectedContainer.id,
+                                                  selectedCargo.id,
                                                   e.target.value,
                                                   e,
                                                 );
@@ -1737,7 +1728,7 @@ const ContainerDrawer = (props) => {
                                         style={{ marginLeft: '1em' }}
                                         onClick={(e) => {
                                           console.log('deleteManualStartPermit');
-                                          setSwitchChange(selectedContainer.id, false, e);
+                                          setSwitchChange(selectedCargo.id, false, e);
                                         }}
                                       />
                                     </Popover>
@@ -1764,7 +1755,7 @@ const ContainerDrawer = (props) => {
                                           value={switchStatusForChange.selected}
                                           options={optionsForSwitchCheck}
                                           onChange={(e) => {
-                                            setSwitchSelect(selectedContainer.id, e);
+                                            setSwitchSelect(selectedCargo.id, e);
                                             checkDisabled('select', e);
                                           }}
                                           style={{ minWidth: '400px' }}
@@ -1772,11 +1763,7 @@ const ContainerDrawer = (props) => {
                                         {switchCommentForChange ? (
                                           <Input
                                             onChange={(e) => {
-                                              setSwitchComment(
-                                                selectedContainer.id,
-                                                e.target.value,
-                                                e,
-                                              );
+                                              setSwitchComment(selectedCargo.id, e.target.value, e);
                                               checkDisabled('comment', e.target.value);
                                             }}
                                             style={{ minWidth: '400px', padding: '5px' }}
@@ -1830,7 +1817,7 @@ const ContainerDrawer = (props) => {
                                         style={{ marginLeft: '1em' }}
                                         onClick={(e) => {
                                           console.log('setManualStartPermit');
-                                          setSwitchChange(selectedContainer.id, false, e);
+                                          setSwitchChange(selectedCargo.id, false, e);
                                         }}
                                       />
                                     ) : null}
@@ -1857,9 +1844,9 @@ const ContainerDrawer = (props) => {
                             :
                           </span>
                           <span style={{ marginLeft: '0.7em', color: settings.primaryColor }}>
-                            {selectedContainer?.manual_svh_is_over_ts ? (
+                            {selectedCargo?.manual_svh_is_over_ts ? (
                               <Moment format="YYYY-MM-DD">
-                                {gregorianToDate(selectedContainer?.manual_svh_is_over_ts)}
+                                {gregorianToDate(selectedCargo?.manual_svh_is_over_ts)}
                               </Moment>
                             ) : null}
                           </span>
@@ -1870,7 +1857,7 @@ const ContainerDrawer = (props) => {
                               ) ||
                               authority?.currentAuthority?.includes('all_billing_corrections') ? (
                                 <span>
-                                  {selectedContainer?.manual_svh_is_over_ts ? (
+                                  {selectedCargo?.manual_svh_is_over_ts ? (
                                     <Popover
                                       title={`${formatMessage({
                                         id: 'core.selectReasonForChange',
@@ -1883,7 +1870,7 @@ const ContainerDrawer = (props) => {
                                             value={switchStatusForChange.selected}
                                             options={optionsForSwitchCheckCancel}
                                             onChange={(e) => {
-                                              setSwitchSelect(selectedContainer.id, e);
+                                              setSwitchSelect(selectedCargo.id, e);
                                               checkDisabled('select', e);
                                             }}
                                             style={{ minWidth: '400px' }}
@@ -1892,7 +1879,7 @@ const ContainerDrawer = (props) => {
                                             <Input
                                               onChange={(e) => {
                                                 setSwitchComment(
-                                                  selectedContainer.id,
+                                                  selectedCargo.id,
                                                   e.target.value,
                                                   e,
                                                 );
@@ -1948,7 +1935,7 @@ const ContainerDrawer = (props) => {
                                         style={{ marginLeft: '1em' }}
                                         onClick={(e) => {
                                           console.log('deleteManualSvhIsOver');
-                                          setSwitchChange(selectedContainer.id, false, e);
+                                          setSwitchChange(selectedCargo.id, false, e);
                                         }}
                                       />
                                     </Popover>
@@ -1975,7 +1962,7 @@ const ContainerDrawer = (props) => {
                                           value={switchStatusForChange.selected}
                                           options={optionsForSwitchCheck}
                                           onChange={(e) => {
-                                            setSwitchSelect(selectedContainer.id, e);
+                                            setSwitchSelect(selectedCargo.id, e);
                                             checkDisabled('select', e);
                                           }}
                                           style={{ minWidth: '400px' }}
@@ -1983,11 +1970,7 @@ const ContainerDrawer = (props) => {
                                         {switchCommentForChange ? (
                                           <Input
                                             onChange={(e) => {
-                                              setSwitchComment(
-                                                selectedContainer.id,
-                                                e.target.value,
-                                                e,
-                                              );
+                                              setSwitchComment(selectedCargo.id, e.target.value, e);
                                               checkDisabled('comment', e.target.value);
                                             }}
                                             style={{ minWidth: '400px', padding: '5px' }}
@@ -2041,7 +2024,7 @@ const ContainerDrawer = (props) => {
                                         style={{ marginLeft: '1em' }}
                                         onClick={(e) => {
                                           console.log('setManualSvhIsOver');
-                                          setSwitchChange(selectedContainer.id, false, e);
+                                          setSwitchChange(selectedCargo.id, false, e);
                                         }}
                                       />
                                     ) : null}
@@ -2070,9 +2053,9 @@ const ContainerDrawer = (props) => {
                             :
                           </span>
                           <span style={{ marginLeft: '0.7em', color: settings.primaryColor }}>
-                            {selectedContainer?.manual_start_storage_ts ? (
+                            {selectedCargo?.manual_start_storage_ts ? (
                               <Moment format="YYYY-MM-DD">
-                                {gregorianToDate(selectedContainer?.manual_start_storage_ts)}
+                                {gregorianToDate(selectedCargo?.manual_start_storage_ts)}
                               </Moment>
                             ) : null}
                           </span>
@@ -2083,7 +2066,7 @@ const ContainerDrawer = (props) => {
                               ) ||
                               authority?.currentAuthority?.includes('all_billing_corrections') ? (
                                 <span>
-                                  {selectedContainer?.manual_start_storage_ts ? (
+                                  {selectedCargo?.manual_start_storage_ts ? (
                                     <Popover
                                       title={`${formatMessage({
                                         id: 'core.selectReasonForChange',
@@ -2096,7 +2079,7 @@ const ContainerDrawer = (props) => {
                                             value={switchStatusForChange.selected}
                                             options={optionsForSwitchCheckCancel}
                                             onChange={(e) => {
-                                              setSwitchSelect(selectedContainer.id, e);
+                                              setSwitchSelect(selectedCargo.id, e);
                                               checkDisabled('select', e);
                                             }}
                                             style={{ minWidth: '400px' }}
@@ -2105,7 +2088,7 @@ const ContainerDrawer = (props) => {
                                             <Input
                                               onChange={(e) => {
                                                 setSwitchComment(
-                                                  selectedContainer.id,
+                                                  selectedCargo.id,
                                                   e.target.value,
                                                   e,
                                                 );
@@ -2161,7 +2144,7 @@ const ContainerDrawer = (props) => {
                                         style={{ marginLeft: '1em' }}
                                         onClick={(e) => {
                                           console.log('deleteManualStartStorage');
-                                          setSwitchChange(selectedContainer.id, false, e);
+                                          setSwitchChange(selectedCargo.id, false, e);
                                         }}
                                       />
                                     </Popover>
@@ -2188,7 +2171,7 @@ const ContainerDrawer = (props) => {
                                           value={switchStatusForChange.selected}
                                           options={optionsForSwitchCheck}
                                           onChange={(e) => {
-                                            setSwitchSelect(selectedContainer.id, e);
+                                            setSwitchSelect(selectedCargo.id, e);
                                             checkDisabled('select', e);
                                           }}
                                           style={{ minWidth: '400px' }}
@@ -2196,11 +2179,7 @@ const ContainerDrawer = (props) => {
                                         {switchCommentForChange ? (
                                           <Input
                                             onChange={(e) => {
-                                              setSwitchComment(
-                                                selectedContainer.id,
-                                                e.target.value,
-                                                e,
-                                              );
+                                              setSwitchComment(selectedCargo.id, e.target.value, e);
                                               checkDisabled('comment', e.target.value);
                                             }}
                                             style={{ minWidth: '400px', padding: '5px' }}
@@ -2254,7 +2233,7 @@ const ContainerDrawer = (props) => {
                                         style={{ marginLeft: '1em' }}
                                         onClick={(e) => {
                                           console.log('setManualStartStorage');
-                                          setSwitchChange(selectedContainer.id, false, e);
+                                          setSwitchChange(selectedCargo.id, false, e);
                                         }}
                                       />
                                     ) : null}
@@ -2281,9 +2260,9 @@ const ContainerDrawer = (props) => {
                             :
                           </span>
                           <span style={{ marginLeft: '0.7em', color: settings.primaryColor }}>
-                            {selectedContainer?.manual_storage_is_over_ts ? (
+                            {selectedCargo?.manual_storage_is_over_ts ? (
                               <Moment format="YYYY-MM-DD">
-                                {gregorianToDate(selectedContainer?.manual_storage_is_over_ts)}
+                                {gregorianToDate(selectedCargo?.manual_storage_is_over_ts)}
                               </Moment>
                             ) : null}
                           </span>
@@ -2294,7 +2273,7 @@ const ContainerDrawer = (props) => {
                               ) ||
                               authority?.currentAuthority?.includes('all_billing_corrections') ? (
                                 <span>
-                                  {selectedContainer?.manual_storage_is_over_ts ? (
+                                  {selectedCargo?.manual_storage_is_over_ts ? (
                                     <Popover
                                       title={`${formatMessage({
                                         id: 'core.selectReasonForChange',
@@ -2307,7 +2286,7 @@ const ContainerDrawer = (props) => {
                                             value={switchStatusForChange.selected}
                                             options={optionsForSwitchCheckCancel}
                                             onChange={(e) => {
-                                              setSwitchSelect(selectedContainer.id, e);
+                                              setSwitchSelect(selectedCargo.id, e);
                                               checkDisabled('select', e);
                                             }}
                                             style={{ minWidth: '400px' }}
@@ -2316,7 +2295,7 @@ const ContainerDrawer = (props) => {
                                             <Input
                                               onChange={(e) => {
                                                 setSwitchComment(
-                                                  selectedContainer.id,
+                                                  selectedCargo.id,
                                                   e.target.value,
                                                   e,
                                                 );
@@ -2372,7 +2351,7 @@ const ContainerDrawer = (props) => {
                                         style={{ marginLeft: '1em' }}
                                         onClick={(e) => {
                                           console.log('deleteManualStorageIsOver');
-                                          setSwitchChange(selectedContainer.id, false, e);
+                                          setSwitchChange(selectedCargo.id, false, e);
                                         }}
                                       />
                                     </Popover>
@@ -2399,7 +2378,7 @@ const ContainerDrawer = (props) => {
                                           value={switchStatusForChange.selected}
                                           options={optionsForSwitchCheck}
                                           onChange={(e) => {
-                                            setSwitchSelect(selectedContainer.id, e);
+                                            setSwitchSelect(selectedCargo.id, e);
                                             checkDisabled('select', e);
                                           }}
                                           style={{ minWidth: '400px' }}
@@ -2407,11 +2386,7 @@ const ContainerDrawer = (props) => {
                                         {switchCommentForChange ? (
                                           <Input
                                             onChange={(e) => {
-                                              setSwitchComment(
-                                                selectedContainer.id,
-                                                e.target.value,
-                                                e,
-                                              );
+                                              setSwitchComment(selectedCargo.id, e.target.value, e);
                                               checkDisabled('comment', e.target.value);
                                             }}
                                             style={{ minWidth: '400px', padding: '5px' }}
@@ -2465,7 +2440,7 @@ const ContainerDrawer = (props) => {
                                         style={{ marginLeft: '1em' }}
                                         onClick={(e) => {
                                           console.log('setManualStorageIsOver');
-                                          setSwitchChange(selectedContainer.id, false, e);
+                                          setSwitchChange(selectedCargo.id, false, e);
                                         }}
                                       />
                                     ) : null}
@@ -2487,8 +2462,8 @@ const ContainerDrawer = (props) => {
                     <Card.Meta
                       description={
                         <ManualPartiAmountSelector
-                          selectedContainer={selectedContainer}
-                          setContainerState={setContainerState}
+                          selectedCargo={selectedCargo}
+                          setCargoState={setCargoState}
                           maybe_account_id={maybe_account_id}
                           setSwitchChange={setSwitchChange}
                           setSwitchSelect={setSwitchSelect}
@@ -2538,12 +2513,12 @@ const ContainerDrawer = (props) => {
                             defaultValue={switchStatusForChange.selected}
                             value={switchStatusForChange.selected}
                             options={
-                              !selectedContainer?.manual_services_only
+                              !selectedCargo?.manual_services_only
                                 ? optionsForSwitchCheck
                                 : optionsForSwitchCheckCancel
                             }
                             onChange={(e) => {
-                              setSwitchSelect(selectedContainer.id, e);
+                              setSwitchSelect(selectedCargo.id, e);
                               checkDisabled('select', e);
                             }}
                             style={{ minWidth: '400px' }}
@@ -2551,7 +2526,7 @@ const ContainerDrawer = (props) => {
                           {switchCommentForChange ? (
                             <Input
                               onChange={(e) => {
-                                setSwitchComment(selectedContainer.id, e.target.value, e);
+                                setSwitchComment(selectedCargo.id, e.target.value, e);
                                 checkDisabled('comment', e.target.value);
                               }}
                               style={{ minWidth: '400px', padding: '5px' }}
@@ -2579,7 +2554,7 @@ const ContainerDrawer = (props) => {
                               type="primary"
                               size="small"
                               onClick={() => {
-                                onManualServicesOnlyChangeConfirm(selectedContainer?.id);
+                                onManualServicesOnlyChangeConfirm(selectedCargo?.id);
                                 setOpenManualServicesSwitch(false);
                                 setDisabled(true);
                               }}
@@ -2595,10 +2570,10 @@ const ContainerDrawer = (props) => {
                       onOpenChange={(e) => setOpenManualServicesSwitch(e)}
                     >
                       <Switch
-                        key={`switch${selectedContainer?.id}`}
-                        checked={selectedContainer?.manual_services_only}
+                        key={`switch${selectedCargo?.id}`}
+                        checked={selectedCargo?.manual_services_only}
                         onChange={(checked, event) =>
-                          setSwitchChange(selectedContainer?.id, checked, event)
+                          setSwitchChange(selectedCargo?.id, checked, event)
                         }
                         loading={expDataSourceLoading}
                         style={{ marginLeft: '0.5em', marginTop: '0.2em' }}
@@ -2609,8 +2584,8 @@ const ContainerDrawer = (props) => {
                   </span>
                 ) : (
                   <Switch
-                    key={`switch${selectedContainer?.id}`}
-                    checked={selectedContainer?.manual_services_only}
+                    key={`switch${selectedCargo?.id}`}
+                    checked={selectedCargo?.manual_services_only}
                     loading={expDataSourceLoading}
                     style={{ marginLeft: '0.5em', marginTop: '0.2em' }}
                     size="small"
@@ -2637,24 +2612,24 @@ const ContainerDrawer = (props) => {
 
                     <RatesDrawerEditCargoServices
                       onRatesDrawerClose={onRatesDrawerClose}
-                      isRatesDrawerVisible={isRatesDrawerEditContainerServices}
+                      isRatesDrawerVisible={isRatesDrawerEditCargoServices}
                       setExpDataSourceLoading={setExpDataSourceLoading}
                       setServicesLoading={setServicesLoading}
-                      setIsRatesDrawerEditContainerServices={setIsRatesDrawerEditContainerServices}
-                      selectedContainer={selectedContainer}
-                      setSelectedContainer={setSelectedContainer}
-                      setContainerState={setContainerState}
+                      setIsRatesDrawerEditCargoServices={setIsRatesDrawerEditCargoServices}
+                      selectedCargo={selectedCargo}
+                      setSelectedCargo={setSelectedCargo}
+                      setCargoState={setCargoState}
                     />
                   </Fragment>
                 }
               />
             </Card>
           </Panel>
-          {selectedContainer?.id?.startsWith('cnt-') ? (
+          {selectedCargo?.id?.startsWith('cnt-') ? (
             <Panel
               header={formatMessage({
-                id: 'core.Container_services_cost_predictions',
-                defaultMessage: 'Container services cost predictions',
+                id: 'core.Cargo_services_cost_predictions',
+                defaultMessage: 'Cargo services cost predictions',
               })}
               extra={
                 <span
@@ -2683,9 +2658,9 @@ const ContainerDrawer = (props) => {
                 <Card.Meta
                   description={
                     <CargoServicesCostPredictions
-                      getLedgersFun={zbrtLedgersPredictionsByCnt}
+                      getLedgersFun={zbrtLedgersPredictionsByCargo}
                       predictionDate={predictionDate}
-                      selectedContainer={selectedContainer}
+                      selectedCargo={selectedCargo}
                     />
                   }
                 />
@@ -2694,8 +2669,8 @@ const ContainerDrawer = (props) => {
           ) : (
             <Panel
               header={formatMessage({
-                id: 'core.Container_services',
-                defaultMessage: 'Container services',
+                id: 'core.Cargo_services',
+                defaultMessage: 'Cargo services',
               })}
               key="4"
             >
@@ -2703,8 +2678,8 @@ const ContainerDrawer = (props) => {
                 <Card.Meta
                   description={
                     <CargoServicesCostPredictions
-                      selectedContainer={selectedContainer}
-                      getLedgersFun={zbrtLedgersByCnt}
+                      selectedCargo={selectedCargo}
+                      getLedgersFun={zbrtLedgersByCargo}
                       expDataSourceLoading={expDataSourceLoading}
                     />
                   }
@@ -2714,8 +2689,8 @@ const ContainerDrawer = (props) => {
           )}
           <Panel
             header={formatMessage({
-              id: 'core.Container_changes_log',
-              defaultMessage: 'Container Changes Log',
+              id: 'core.Cargo_changes_log',
+              defaultMessage: 'Cargo Changes Log',
             })}
             key="5"
           >
@@ -2723,7 +2698,7 @@ const ContainerDrawer = (props) => {
               <Card.Meta
                 description={
                   <CargoChangesLog
-                    selectedContainer={selectedContainer}
+                    selectedCargo={selectedCargo}
                     expDataSourceLoading={expDataSourceLoading}
                   />
                 }
@@ -2742,4 +2717,4 @@ export default connect(({ settings, kz_account, child_account, brt_child_account
   child_account,
   brt_child_account,
   authority,
-}))(ContainerDrawer);
+}))(CargoDrawer);
