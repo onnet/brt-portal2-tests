@@ -136,7 +136,7 @@ export default [
           {
             name: 'sent',
             path: '/int/brt/cargoes/sent',
-            component: './brt-portal/brt/containers/sent',
+            component: './brt-portal/brt/cargoes/cargoes_sent',
           },
         ],
       },
