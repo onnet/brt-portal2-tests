@@ -16,9 +16,9 @@ import gh_styles from '@/pages/brt-portal/components/HeaderSearch/globhead.less'
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import BRTChildrenTable from '../components/BRTChildrenTable';
-import CargoDrawer from './CargoDrawer';
 import DownloadCargoListCSV from '../components/DownloadCargoListCSV';
 import DownloadCargoListPDF from '../components/DownloadCargoListPDF';
+import CargoDrawer from './CargoDrawer';
 import { columns } from './cargo_columns_sent';
 
 const { RangePicker } = DatePicker;
@@ -59,7 +59,7 @@ const BRTCargoes = (props) => {
     setDataSource([]);
     zbrtCargoes({
       account_id: child_account.data.id,
-      cnt_lookup_key: 'modb',
+      cargo_lookup_key: 'modb',
       lookup_field: 'latest_event',
       created_to: dateToGregorian(createdTo.toDate()),
       created_from: dateToGregorian(createdFrom.toDate()),
@@ -157,7 +157,7 @@ const BRTCargoes = (props) => {
                     style={{ cursor: 'pointer' }}
                     account_id={child_account?.data?.id}
                     lookup_field="latest_event"
-                    cnt_lookup_key="sent"
+                    cargo_lookup_key="sent"
                     created_to={dateToGregorian(createdTo.toDate())}
                     created_from={dateToGregorian(createdFrom.toDate())}
                     filename="sent.csv"
@@ -166,7 +166,7 @@ const BRTCargoes = (props) => {
                     style={{ cursor: 'pointer' }}
                     account_id={child_account?.data?.id}
                     lookup_field="latest_event"
-                    cnt_lookup_key="sent"
+                    cargo_lookup_key="sent"
                     created_to={dateToGregorian(createdTo.toDate())}
                     created_from={dateToGregorian(createdFrom.toDate())}
                     filename="sent.pdf"
@@ -225,7 +225,7 @@ const BRTCargoes = (props) => {
             />
           </Card>
           <CargoDrawer
-            selectedCCargoId={selectedCargo.id}
+            selectedCargoId={selectedCargo.id}
             onDrawerClose={onDrawerClose}
             isCargoDrawerVisible={isCargoDrawerVisible}
           />

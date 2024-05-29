@@ -41,6 +41,13 @@ export const columns = (onDrawerOpen, formatMessage) => [
     sorter: (a, b) => a.created - b.created,
   },
   {
+    title: formatMessage({ id: 'core.DepartureDate', defaultMessage: 'Departure date' }),
+    dataIndex: 'latest_event',
+    key: 'latest_event',
+    render: (text) => <Moment format="DD.MM.YYYY HH:mm">{gregorianToDate(text)}</Moment>,
+    sorter: (a, b) => a.modified - b.modified,
+  },
+  {
     title: formatMessage({ id: 'core.Weight', defaultMessage: 'Weight' }),
     // title: formatMessage({ id: 'core.GrossWeight', defaultMessage: 'Gross' }),
     align: 'center',

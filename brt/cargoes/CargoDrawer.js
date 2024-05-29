@@ -2658,14 +2658,8 @@ const CargoDrawer = (props) => {
     extra: 1,
   };
 
-  const item8 = {
-    key: '8',
-    label: 'This is panel header 1',
-    children: <div></div>,
-    extra: 1,
-  };
-
-  const collapse_items = [item1, item2, item3, item5, item6];
+  //  const collapse_items = [item1, item2, item3, item5, item6];
+  const collapse_items = [item1, item5];
 
   return (
     <Drawer
