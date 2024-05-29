@@ -70,7 +70,7 @@ export default {
   'core.Middle_name': 'Отчество',
   'core.Surname': 'Фамилия',
   'core.Cargo_operations': 'Cargo operations',
-  'brt.Cargoes_at_terminal': 'Cargoes at terminal',
+  'brt.Cargoes_at_terminal': 'Грузы на терминале',
   'brt.Full_name': 'Полное название организации',
   'brt.INN': 'ИНН',
   'brt.KPP': 'КПП',
