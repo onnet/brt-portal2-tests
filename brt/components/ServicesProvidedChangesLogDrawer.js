@@ -108,8 +108,10 @@ const ServicesProvidedChangesLogDrawer = (props) => {
           });
           work_data['param'] = record.req_data[record.reason];
           console.log(work_data['param']);
-          work_data['type'] = labelsForEvents.find(
-            ({ value }) => value === record.req_data.type,
+          work_data['type'] = (
+            labelsForEvents.find(({ value }) => value === record.req_data.type) || {
+              label: 'non existent label',
+            }
           ).label;
           work_data['comment'] = record.req_data.comment;
           record['work_data'] = work_data;
