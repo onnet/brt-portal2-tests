@@ -110,7 +110,7 @@ const MaybeContTrainOutSelector = (props) => {
     <Fragment>
       <span>
         {formatMessage({
-          id: 'core.manual_is_cont_train_out_out',
+          id: 'core.manual_is_cont_train_out',
           defaultMessage: 'КОНТЕЙНЕРНЫЙ ПОЕЗД / ВАГОНЫ ГРУППАМИ (по отправлению)',
         })}
         :
