@@ -106,6 +106,7 @@ const MaybeGondolaSelector = (props) => {
       setDisabled(true);
     }
   };
+  
   return (
     <Fragment>
       <span>
