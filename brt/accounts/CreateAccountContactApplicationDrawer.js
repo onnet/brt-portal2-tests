@@ -36,6 +36,18 @@ const CreateAccountContactApplicationDrawerData = (props) => {
     if (typeof values.tos_www === 'undefined') {
       values.tos_www = false;
     }
+    if (typeof values.operator === 'undefined') {
+      values.operator = false;
+    }
+    if (typeof values.autoCarrier === 'undefined') {
+      values.autoCarrier = false;
+    }
+    if (typeof values.cargoOwner === 'undefined') {
+      values.cargoOwner = false;
+    }
+    if (typeof values.transportationOrganizer === 'undefined') {
+      values.transportationOrganizer = false;
+    }
     const userDataBag = {
       data: {
         username: values.email,
@@ -47,6 +59,10 @@ const CreateAccountContactApplicationDrawerData = (props) => {
         enabled: 'true',
         brt_www: values.brt_www,
         tos_www: values.tos_www,
+        operator: values.operator,
+        autoCarrier: values.autoCarrier,
+        cargoOwner: values.cargoOwner,
+        transportationOrganizer: values.transportationOrganizer,
         role: values.role,
         priv_level: 'admin',
         email: values.email,
@@ -302,6 +318,18 @@ const CreateAccountContactApplicationDrawerData = (props) => {
               </Form.Item>
               <Form.Item name="tos_www" valuePropName="checked">
                 <Checkbox>TOS</Checkbox>
+              </Form.Item>
+              <Form.Item name="operator" valuePropName="checked">
+                <Checkbox>Уполномоченный оператор заказчика</Checkbox>
+              </Form.Item>
+              <Form.Item name="autoCarrier" valuePropName="checked">
+                <Checkbox>Автоперевозчик</Checkbox>
+              </Form.Item>
+              <Form.Item name="cargoOwner" valuePropName="checked">
+                <Checkbox>Грузовладелец</Checkbox>
+              </Form.Item>
+              <Form.Item name="transportationOrganizer" valuePropName="checked">
+                <Checkbox>Организатор перевозки</Checkbox>
               </Form.Item>
             </Col>
             <Col span={12}>
