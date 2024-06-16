@@ -269,6 +269,7 @@ export default {
   'core.First_name': 'Имя',
   'core.Last_name': 'Фамилия',
   'core.Privilege': 'Уровень достуа',
+  'core.AnyDirection': 'Любое направление',
   'core.Create_user': 'Создать пользователя',
   'core.Create_new_user': 'Создать пользователя',
   'core.Create_device': 'Создать устройство',

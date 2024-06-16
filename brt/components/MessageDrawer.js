@@ -215,6 +215,170 @@ const MessageDrawer = (props) => {
     setAddCommentHidden(true);
   };
 
+  let items_mess = [];
+  for(let i=0; i<comments_ts.length;i++) {
+    let cmt_ts = comments_ts[i];
+    let item_mess={
+      key: "msg_drawer_panel_key_" + i,
+      label: (
+        <Fragment>
+          <Moment format="YYYY-MM-DD HH:mm:ss">{gregorianToDate(cmt_ts)}</Moment>{' '}
+          <small>
+            (
+            <Moment fromNow>
+              {gregorianToDate(message?.comments[cmt_ts].comment_timestamp)}
+            </Moment>
+            )
+          </small>
+          <b style={{ color: settings.primaryColor, paddingLeft: '1em' }}>
+            {message?.comments[cmt_ts].first_name} {message?.comments[cmt_ts].last_name} (
+            {message?.comments[cmt_ts].email
+              ? message?.comments[cmt_ts].email
+              : message?.comments[cmt_ts].username}
+            )
+          </b>
+          {message?.comments[cmt_ts]?.comment_attachments?.length > 0 ? (
+            <b style={{ color: settings.primaryColor, paddingLeft: '1em' }}>
+              <FileOutlined />
+            </b>
+          ) : null}
+        </Fragment>
+      ),
+      children: (
+        <Card hoverable className={styles.card} {...cardProps} key="cntoperations">
+        <Card.Meta
+          description={
+            <Fragment>
+              <span style={{ color: '#2a2f49', paddingBottom: '2em' }}>
+                {ReactHtmlParser(message?.comments[cmt_ts].comment_txt)}
+              </span>
+              {att_to_list(message, cmt_ts).length > 0 ? (
+                <Fragment>
+                  <div
+                    style={{
+                      paddingTop: '0em',
+                      paddingLeft: '1.5em',
+                      paddingBottom: '0.5em',
+                    }}
+                  >
+                    {formatMessage({
+                      id: 'core.Files',
+                      defaultMessage: 'Files',
+                    })}
+                  </div>
+                  <List
+                    grid={
+                      {
+                        //                            gutter: 8,
+                        //                            xs: 1,
+                        //                            sm: 2,
+                        //                            md: 4,
+                        //                            lg: 4,
+                        //                            xl: 6,
+                        //                            xxl: 3,
+                      }
+                    }
+                    size="small"
+                    dataSource={att_to_list(message, cmt_ts)}
+                    renderItem={(item) =>
+                      item.upload_ts ? (
+                        <List.Item>
+                          <Card
+                            size="small"
+                            title={
+                              <div style={{ textAlign: 'center' }}>
+                                <Moment format="YYYY-MM-DD HH:mm:ss">
+                                  {gregorianToDate(item.upload_ts)}
+                                </Moment>
+                              </div>
+                            }
+                          >
+                            <div style={{ textAlign: 'center' }}>
+                              <DownloadMsgAtt
+                                style={{ textAlign: 'center' }}
+                                account_id={selectedAccountId}
+                                doc_id={selectedMessageId}
+                                filename={item.filename}
+                                comment_id={cmt_ts}
+                                attachment_id={item.upload_ts}
+                                content_type={item.content_type}
+                              />
+                            </div>
+                          </Card>
+                        </List.Item>
+                      ) : (
+                        <List.Item>
+                          <Card
+                            size="small"
+                            title={
+                              <div style={{ textAlign: 'center' }}>
+                                {formatMessage({
+                                  id: 'core.Upload_file',
+                                  defaultMessage: 'Upload file',
+                                })}
+                              </div>
+                            }
+                          >
+                            <div style={{ textAlign: 'center' }}>
+                              <Upload {...upload_props}>
+                                <Tooltip
+                                  placement="bottom"
+                                  title={formatMessage({
+                                    id: 'core.add_document',
+                                    defaultMessage: 'add document',
+                                  })}
+                                  arrow={{ pointAtCenter: true }}
+                                  color={settings.primaryColor}
+                                >
+                                  <Button
+                                    danger
+                                    type="link"
+                                    size="small"
+                                    icon={
+                                      <UploadOutlined
+                                        style={{ color: settings.primaryColor }}
+                                      />
+                                    }
+                                    onClick={() => {
+                                      setCommentId(cmt_ts);
+                                      //   setIsRatesDrawerEditDailyServices(true);
+                                      console.log('Add document clicked');
+                                    }}
+                                  />
+                                </Tooltip>
+                              </Upload>
+                            </div>
+                          </Card>
+                        </List.Item>
+                      )
+                    }
+                  />
+                </Fragment>
+              ) : null}
+            </Fragment>
+          }
+        />
+      </Card>
+      )
+    }
+    items_mess.push(item_mess);
+  }
+  if (authority?.currentAuthority?.includes('show_tech_details')) {
+    const item_mess = {
+      key: "33",
+      label: formatMessage({
+        id: 'core.Details',
+        defaultMessage: 'Details',
+      }),
+      children: (
+        <Card hoverable className={styles.card} {...cardProps} key="craneoperations">
+          <Card.Meta description={<ReactJson src={message} {...reactJsonProps} />} />
+        </Card>
+      )
+    };
+    items_mess.push(item_mess);
+  }
+
   return (
     <Drawer
       title={
@@ -302,165 +466,8 @@ const MessageDrawer = (props) => {
       open={isMessageDrawerVisible}
     >
       <Fragment>
-        <Collapse accordion defaultActiveKey={['msg_drawer_panel_key_0']}>
-          {comments_ts.map((cmt_ts, index) => (
-            <Panel
-              header={
-                <Fragment>
-                  <Moment format="YYYY-MM-DD HH:mm:ss">{gregorianToDate(cmt_ts)}</Moment>{' '}
-                  <small>
-                    (
-                    <Moment fromNow>
-                      {gregorianToDate(message?.comments[cmt_ts].comment_timestamp)}
-                    </Moment>
-                    )
-                  </small>
-                  <b style={{ color: settings.primaryColor, paddingLeft: '1em' }}>
-                    {message?.comments[cmt_ts].first_name} {message?.comments[cmt_ts].last_name} (
-                    {message?.comments[cmt_ts].email
-                      ? message?.comments[cmt_ts].email
-                      : message?.comments[cmt_ts].username}
-                    )
-                  </b>
-                  {message?.comments[cmt_ts]?.comment_attachments?.length > 0 ? (
-                    <b style={{ color: settings.primaryColor, paddingLeft: '1em' }}>
-                      <FileOutlined />
-                    </b>
-                  ) : null}
-                </Fragment>
-              }
-              key={`msg_drawer_panel_key_${index}`}
-            >
-              <Card hoverable className={styles.card} {...cardProps} key="cntoperations">
-                <Card.Meta
-                  description={
-                    <Fragment>
-                      <span style={{ color: '#2a2f49', paddingBottom: '2em' }}>
-                        {ReactHtmlParser(message?.comments[cmt_ts].comment_txt)}
-                      </span>
-                      {att_to_list(message, cmt_ts).length > 0 ? (
-                        <Fragment>
-                          <div
-                            style={{
-                              paddingTop: '0em',
-                              paddingLeft: '1.5em',
-                              paddingBottom: '0.5em',
-                            }}
-                          >
-                            {formatMessage({
-                              id: 'core.Files',
-                              defaultMessage: 'Files',
-                            })}
-                          </div>
-                          <List
-                            grid={
-                              {
-                                //                            gutter: 8,
-                                //                            xs: 1,
-                                //                            sm: 2,
-                                //                            md: 4,
-                                //                            lg: 4,
-                                //                            xl: 6,
-                                //                            xxl: 3,
-                              }
-                            }
-                            size="small"
-                            dataSource={att_to_list(message, cmt_ts)}
-                            renderItem={(item) =>
-                              item.upload_ts ? (
-                                <List.Item>
-                                  <Card
-                                    size="small"
-                                    title={
-                                      <div style={{ textAlign: 'center' }}>
-                                        <Moment format="YYYY-MM-DD HH:mm:ss">
-                                          {gregorianToDate(item.upload_ts)}
-                                        </Moment>
-                                      </div>
-                                    }
-                                  >
-                                    <div style={{ textAlign: 'center' }}>
-                                      <DownloadMsgAtt
-                                        style={{ textAlign: 'center' }}
-                                        account_id={selectedAccountId}
-                                        doc_id={selectedMessageId}
-                                        filename={item.filename}
-                                        comment_id={cmt_ts}
-                                        attachment_id={item.upload_ts}
-                                        content_type={item.content_type}
-                                      />
-                                    </div>
-                                  </Card>
-                                </List.Item>
-                              ) : (
-                                <List.Item>
-                                  <Card
-                                    size="small"
-                                    title={
-                                      <div style={{ textAlign: 'center' }}>
-                                        {formatMessage({
-                                          id: 'core.Upload_file',
-                                          defaultMessage: 'Upload file',
-                                        })}
-                                      </div>
-                                    }
-                                  >
-                                    <div style={{ textAlign: 'center' }}>
-                                      <Upload {...upload_props}>
-                                        <Tooltip
-                                          placement="bottom"
-                                          title={formatMessage({
-                                            id: 'core.add_document',
-                                            defaultMessage: 'add document',
-                                          })}
-                                          arrow={{ pointAtCenter: true }}
-                                          color={settings.primaryColor}
-                                        >
-                                          <Button
-                                            danger
-                                            type="link"
-                                            size="small"
-                                            icon={
-                                              <UploadOutlined
-                                                style={{ color: settings.primaryColor }}
-                                              />
-                                            }
-                                            onClick={() => {
-                                              setCommentId(cmt_ts);
-                                              //   setIsRatesDrawerEditDailyServices(true);
-                                              console.log('Add document clicked');
-                                            }}
-                                          />
-                                        </Tooltip>
-                                      </Upload>
-                                    </div>
-                                  </Card>
-                                </List.Item>
-                              )
-                            }
-                          />
-                        </Fragment>
-                      ) : null}
-                    </Fragment>
-                  }
-                />
-              </Card>
-            </Panel>
-          ))}
-          {authority?.currentAuthority?.includes('show_tech_details') ? (
-            <Panel
-              header={`${formatMessage({
-                id: 'core.Details',
-                defaultMessage: 'Details',
-              })}`}
-              key="33"
-            >
-              <Card hoverable className={styles.card} {...cardProps} key="craneoperations">
-                <Card.Meta description={<ReactJson src={message} {...reactJsonProps} />} />
-              </Card>
-            </Panel>
-          ) : null}
-        </Collapse>
+        <Collapse accordion defaultActiveKey={['msg_drawer_panel_key_0']} items={items_mess} />
+          
         <Button
           style={{
             marginTop: '1em',
