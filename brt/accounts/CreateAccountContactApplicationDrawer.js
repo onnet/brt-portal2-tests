@@ -60,9 +60,9 @@ const CreateAccountContactApplicationDrawerData = (props) => {
         brt_www: values.brt_www,
         tos_www: values.tos_www,
         operator: values.operator,
-        autoCarrier: values.autoCarrier,
-        cargoOwner: values.cargoOwner,
-        transportationOrganizer: values.transportationOrganizer,
+        auto_carrier: values.auto_carrier,
+        cargo_owner: values.cargo_owner,
+        transportation_organizer: values.transportation_organizer,
         role: values.role,
         priv_level: 'admin',
         email: values.email,
@@ -322,13 +322,13 @@ const CreateAccountContactApplicationDrawerData = (props) => {
               <Form.Item name="operator" valuePropName="checked">
                 <Checkbox>Уполномоченный оператор заказчика</Checkbox>
               </Form.Item>
-              <Form.Item name="autoCarrier" valuePropName="checked">
+              <Form.Item name="auto_carrier" valuePropName="checked">
                 <Checkbox>Автоперевозчик</Checkbox>
               </Form.Item>
-              <Form.Item name="cargoOwner" valuePropName="checked">
+              <Form.Item name="cargo_owner" valuePropName="checked">
                 <Checkbox>Грузовладелец</Checkbox>
               </Form.Item>
-              <Form.Item name="transportationOrganizer" valuePropName="checked">
+              <Form.Item name="transportation_organizer" valuePropName="checked">
                 <Checkbox>Организатор перевозки</Checkbox>
               </Form.Item>
             </Col>
