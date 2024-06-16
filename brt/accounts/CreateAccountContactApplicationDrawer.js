@@ -39,14 +39,14 @@ const CreateAccountContactApplicationDrawerData = (props) => {
     if (typeof values.operator === 'undefined') {
       values.operator = false;
     }
-    if (typeof values.autoCarrier === 'undefined') {
-      values.autoCarrier = false;
+    if (typeof values.auto_carrier === 'undefined') {
+      values.auto_carrier = false;
     }
-    if (typeof values.cargoOwner === 'undefined') {
-      values.cargoOwner = false;
+    if (typeof values.cargo_owner === 'undefined') {
+      values.cargo_owner = false;
     }
-    if (typeof values.transportationOrganizer === 'undefined') {
-      values.transportationOrganizer = false;
+    if (typeof values.transportation_organizer === 'undefined') {
+      values.transportation_organizer = false;
     }
     const userDataBag = {
       data: {
