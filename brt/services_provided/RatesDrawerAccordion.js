@@ -535,9 +535,7 @@ const RatesDrawerAccordion = (props) => {
   }
 
   return rates ? (
-    <Collapse accordion items={items}>
-      
-    </Collapse>
+    <Collapse accordion items={items} />
   ) : (
     <div className="centerspin">
       <Spin size="large" />

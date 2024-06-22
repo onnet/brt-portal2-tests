@@ -290,9 +290,7 @@ const StorageServicesCollapse = (props) => {
   const items = [item1, item2, item333, item444]
 
   return (
-    <Collapse accordion items={items}>
-      
-    </Collapse>
+    <Collapse accordion items={items} />
   );
 };
 
