@@ -39,7 +39,7 @@ const BRTPortal = (props) => {
           columnClassName="my-masonry-grid_column"
         >
           <AccountDetails key="AccountDetails" />
-          {brt_user?.contact?.account_superuser != "false"?
+          {brt_user?.contact?.account_superuser == "true"?
             <AccountContacts key="AccountContacts" />
             :
             null
