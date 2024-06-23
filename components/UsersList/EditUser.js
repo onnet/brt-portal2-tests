@@ -1,46 +1,198 @@
-import { Collapse } from 'antd';
+import { Collapse, Table, Tag } from 'antd';
 import { connect } from 'dva';
 import ReactJson from 'react-json-view';
 import { useIntl } from 'umi';
+import { useEffect, useState } from 'react';
 import { reactJsonProps } from '../../utils/props';
 import UploadUserMCHD from './UploadUserMCHD';
 import UserPassword from './UserPassword';
+import { CheckOutlined, CloseOutlined } from '@ant-design/icons';
+import { findPhoneNumbersInText } from 'libphonenumber-js';
 
 const { Panel } = Collapse;
 
 const EditUser = (props) => {
-  const { selectedUser, full_users, kz_account, account_numbers, brief_devices } = props;
+  const { selectedUser, full_users, kz_account, account_numbers, brief_devices, brt_user, settings } = props;
   const { formatMessage } = useIntl();
+  const [dataSource, setDataSource] = useState([]);
+  
+  useEffect(() => {
+    if(brt_user.contact) {
+      setDataSource([brt_user]);
+    } else {
+      setDataSource([]);
+    }
+  }, [brt_user]);
 
   if (!selectedUser) return null;
   if (!full_users[selectedUser]) return null;
 
+  const columns = [
+    {
+      title: formatMessage({ id: 'core.Full_name', defaultMessage: 'Full name' }),
+      key: 'name',
+      render: (text, record) => <span>{record.contact.name}</span>,
+    },
+    {
+      title: formatMessage({ id: 'core.Position', defaultMessage: 'Position' }),
+      key: 'position',
+      render: (text, record) => <span>{record.contact.position}</span>,
+      align: 'center',
+    },
+    {
+      title: formatMessage({ id: 'core.Phone', defaultMessage: 'Phone' }),
+      key: 'phone',
+      render: (text, record, index) => {
+        const uniqPhones = new Set();
+        [...record.contact.phone, ...record.contact.work_phone].forEach((phone) =>
+          uniqPhones.add(phone.replace(/[^A-Za-z0-9]/g, '')),
+        );
+        return [...uniqPhones].map((phone) => {
+          const phoneNumber = findPhoneNumbersInText(phone, 'RU');
+          return phone ? (
+            <Tag
+              key={`phone${index}tagDDkey${phone.replace(/[^A-Za-z0-9]/g, '')}`}
+              color1={settings.primaryColor}
+              style={{ marginRight: '0.5em' }}
+            >
+              {phoneNumber.length > 0 ? phoneNumber[0].number.format('NATIONAL') : phone}
+            </Tag>
+          ) : null;
+        });
+      },
+      align: 'center',
+    },
+    {
+      title: formatMessage({ id: 'core.Email', defaultMessage: 'Email' }),
+      key: 'email',
+      align: 'center',
+      render: (text, record, index) =>
+        [...new Set(record.contact.email)].map((email) =>
+          email ? (
+            <Tag
+              key={`email${index}tagSkey${email.replace(/[^A-Za-z0-9]/g, '')}`}
+              color1={settings.primaryColor}
+              style={{ marginRight: '0.5em' }}
+            >
+              <a href={`mailto:${email}`}>{email}</a>
+            </Tag>
+          ) : null,
+        ),
+    },
+    {
+      title: formatMessage({ id: 'core.Portal', defaultMessage: 'Portal' }),
+      key: 'brt_www',
+      align: 'center',
+      render: (text, record) =>
+        record.contact.brt_www === 'true' ? (
+          <CheckOutlined
+            style={{ color: settings.primaryColor }}
+            onClick={(event) => {
+              console.log('event', event);
+              console.log('record', record);
+              console.log('record.id: ', record.id);
+              setSelectedUser(record);
+              setIsBRTChildUserDetailsDrawerVisible(true);
+            }}
+          />
+        ) : (
+          <CloseOutlined
+            style={{ color: settings.primaryColor }}
+            onClick={(event) => {
+              console.log('event', event);
+              console.log('record', record);
+              console.log('record.id: ', record.id);
+              setSelectedUser(record);
+              setIsBRTChildUserDetailsDrawerVisible(true);
+            }}
+          />
+        ),
+    },
+    {
+      title: formatMessage({ id: 'core.TOS', defaultMessage: 'TOS' }),
+      key: 'tos_www',
+      align: 'center',
+      render: (text, record) =>
+        record.contact.tos_www === 'true' ? (
+          <CheckOutlined style={{ color: settings.primaryColor }} />
+        ) : (
+          <CloseOutlined style={{ color: settings.primaryColor }} />
+        ),
+    },
+  ];
+
+  let items = [];
+  if(brt_user.contact) {
+    const item_contact = {
+      key: "1",
+      label: formatMessage({
+        id: 'core.User',
+        defaultMessage: 'User',
+      }),
+      children: (
+        <Table
+          key="accountcontacttable"
+          rowKey={(record) => `contact_${record.user_id}`}
+          dataSource={dataSource}
+          columns={columns}
+          pagination={false}
+          showHeader
+          size="small"
+          scroll={{ x: true }}
+        />
+      )
+    };
+    items.push(item_contact);
+  }
+  
+  const item2 = {
+    key: "2",
+    label: formatMessage({
+      id: 'core.Change_password',
+      defaultMessage: 'Change password',
+    }),
+    children: (
+      <UserPassword owner_id={selectedUser} />
+    )
+  };
+  items.push(item2);
+
+  if (!kz_account.data?.is_reseller) {
+    const item_upload_mchd = {
+      key: "upload_mchd",
+      label: formatMessage({
+        id: 'core.Upload_mchd',
+        defaultMessage: 'Change password',
+      }),
+      children: (
+        <UploadUserMCHD owner_id={selectedUser} />
+      )
+    };
+    items.push(item_upload_mchd);
+  }
+
+  if (kz_account.data?.is_reseller) {
+    const item4 = {
+      key: "4",
+      label: formatMessage({
+        id: 'core.Details',
+        defaultMessage: 'Details',
+      }),
+      children: (
+        <ReactJson src={full_users[selectedUser].data} {...reactJsonProps} />
+      )
+    };
+    items.push(item4);
+  }
+
   return (
-    <Collapse accordion defaultActiveKey="1">
-      <Panel
-        header={formatMessage({ id: 'core.Change_password', defaultMessage: 'Change password' })}
-        key="2"
-      >
-        <UserPassword owner_id={selectedUser} />
-      </Panel>
-      {!kz_account.data?.is_reseller ? (
-        <Panel
-          header={formatMessage({ id: 'core.Upload_mchd', defaultMessage: 'Upload MCHD' })}
-          key="upload_mchd"
-        >
-          <UploadUserMCHD owner_id={selectedUser} />
-        </Panel>
-      ) : null}
-      {kz_account.data?.is_reseller ? (
-        <Panel header={formatMessage({ id: 'core.Details', defaultMessage: 'Details' })} key="4">
-          <ReactJson src={full_users[selectedUser].data} {...reactJsonProps} />
-        </Panel>
-      ) : null}
-    </Collapse>
+    <Collapse accordion defaultActiveKey="1" items={items} />
   );
 };
 
-export default connect(({ kz_full_users, kz_account }) => ({
+export default connect(({ kz_full_users, kz_account, brt_user, settings }) => ({
   full_users: kz_full_users,
   kz_account,
+  brt_user,
+  settings,
 }))(EditUser);
