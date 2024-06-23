@@ -48,6 +48,102 @@ const AccountDetailsDrawer = (props) => {
     }
   }, [kz_account, brt_child_account, child_account]);
 
+  let items = [];
+
+  const item1 = {
+    key: "1",
+    label: formatMessage({
+      id: 'core.AccountsRates',
+      defaultMessage: "Account's rates",
+    }),
+    children: (
+      <Card hoverable className={styles.card} {...cardProps} key="cntoperations">
+        <Card.Meta
+          description={
+            <RatesDrawerAccordion
+              onServiceSelect={() => console.log('RatesDrawerAccordion onServiceSelect')}
+              show_all_rates
+            />
+          }
+        />
+      </Card>
+    )
+  };
+  items.push(item1);
+
+  const item2 = {
+    key: "2",
+    label: formatMessage({
+      id: 'core.Roles',
+      defaultMessage: "Roles",
+    }),
+    children: (
+      <Card hoverable className={styles.card} {...cardProps} key="rolescardkey">
+        <Card.Meta
+          description={<ResellerAccountIdRoles selectedAccountId={child_account?.data?.id} />}
+        />
+      </Card>
+    )
+  };
+  items.push(item2);
+
+  const item3 = {
+    key: "3",
+    label: formatMessage({
+      id: 'core.Tags',
+      defaultMessage: "Tags",
+    }),
+    children: (
+      <Card hoverable className={styles.card} {...cardProps} key="tagscardkey">
+        <Card.Meta
+          description={<ResellerAccountIdTags selectedAccountId={child_account?.data?.id} />}
+        />
+      </Card>
+    )
+  };
+  items.push(item3);
+
+  if (authority?.currentAuthority?.includes('show_tech_details')) {
+    const item4 = {
+      key: "4",
+      label: formatMessage({
+        id: 'core.Details',
+        defaultMessage: "Details",
+      }),
+      children: (
+        <Card hoverable className={styles.card} {...cardProps} key="craneoperations">
+          <Card.Meta
+            description={
+              <ReactJson src={_.omit(brt_child_account, 'auth_token')} {...reactJsonProps} />
+            }
+          />
+        </Card>
+      )
+    };
+    items.push(item4);
+  }
+
+  const item5 = {
+    key: "5",
+    label: formatMessage({
+      id: 'core.SMTPLogs',
+      defaultMessage: "SMTP logs",
+    }),
+    children: (
+      <Card hoverable className={styles.card} {...cardProps} key="cntoperations">
+        <Card.Meta
+          description={
+            <SMTPLogsDrawerAccordion
+              onServiceSelect={() => console.log('SMTPLogsDrawerAccordion onServiceSelect')}
+              show_all_rates
+            />
+          }
+        />
+      </Card>
+    )
+  };
+  items.push(item5);
+
   return (
     <Drawer
       title={
@@ -61,87 +157,7 @@ const AccountDetailsDrawer = (props) => {
       open={isAccountDetailsDrawerVisible}
     >
       {rates ? (
-        <Collapse accordion>
-          <Panel
-            header={`${formatMessage({
-              id: 'core.AccountsRates',
-              defaultMessage: "Account's rates",
-            })}`}
-            key="1"
-          >
-            <Card hoverable className={styles.card} {...cardProps} key="cntoperations">
-              <Card.Meta
-                description={
-                  <RatesDrawerAccordion
-                    onServiceSelect={() => console.log('RatesDrawerAccordion onServiceSelect')}
-                    show_all_rates
-                  />
-                }
-              />
-            </Card>
-          </Panel>
-          <Panel
-            header={`${formatMessage({
-              id: 'core.Roles',
-              defaultMessage: 'Roles',
-            })}`}
-            key="2"
-          >
-            <Card hoverable className={styles.card} {...cardProps} key="rolescardkey">
-              <Card.Meta
-                description={<ResellerAccountIdRoles selectedAccountId={child_account?.data?.id} />}
-              />
-            </Card>
-          </Panel>
-          <Panel
-            header={`${formatMessage({
-              id: 'core.Tags',
-              defaultMessage: 'Tags',
-            })}`}
-            key="3"
-          >
-            <Card hoverable className={styles.card} {...cardProps} key="tagscardkey">
-              <Card.Meta
-                description={<ResellerAccountIdTags selectedAccountId={child_account?.data?.id} />}
-              />
-            </Card>
-          </Panel>
-          {authority?.currentAuthority?.includes('show_tech_details') ? (
-            <Panel
-              header={`${formatMessage({
-                id: 'core.Details',
-                defaultMessage: 'Details',
-              })}`}
-              key="4"
-            >
-              <Card hoverable className={styles.card} {...cardProps} key="craneoperations">
-                <Card.Meta
-                  description={
-                    <ReactJson src={_.omit(brt_child_account, 'auth_token')} {...reactJsonProps} />
-                  }
-                />
-              </Card>
-            </Panel>
-          ) : null}
-          <Panel
-            header={`${formatMessage({
-              id: 'core.SMTPLogs',
-              defaultMessage: 'SMTP logs',
-            })}`}
-            key="5"
-          >
-            <Card hoverable className={styles.card} {...cardProps} key="cntoperations">
-              <Card.Meta
-                description={
-                  <SMTPLogsDrawerAccordion
-                    onServiceSelect={() => console.log('SMTPLogsDrawerAccordion onServiceSelect')}
-                    show_all_rates
-                  />
-                }
-              />
-            </Card>
-          </Panel>
-        </Collapse>
+        <Collapse accordion items={items} />          
       ) : null}
     </Drawer>
   );

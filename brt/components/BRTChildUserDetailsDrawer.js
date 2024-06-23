@@ -124,6 +124,142 @@ const BRTChildUserDetailsDrawer = (props) => {
       });
   };
 
+  let items = [];
+  if(selectedUser.contact?.brt_www === 'true') {
+    const item1 = {
+      key: "1",
+      label: formatMessage({
+        id: 'core.WebAccess',
+        defaultMessage: 'Web access',
+      }),
+      children: (
+        <Card hoverable className={styles.card} {...cardProps} key="redouser">
+          <Card.Meta
+            description={
+              <>
+                <span>{`${formatMessage({
+                  id: 'core.Rebuild_webuser',
+                  defaultMessage: 'Rebuild webuser',
+                })}: `}</span>
+                <Popconfirm
+                  title={`${formatMessage({
+                    id: 'core.Rebuild_webuser',
+                    defaultMessage: 'Rebuild webuser',
+                  })}?`}
+                  okText={formatMessage({ id: 'core.Rebuild_btn', defaultMessage: 'Rebuild' })}
+                  cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+                  onConfirm={() => {
+                    console.log('Rebuild webuser clicked: ', selectedUser.id);
+                    btn_rebuild_web_portal_user_clicked(selectedUser.id);
+                  }}
+                >
+                  <Button
+                    type="primary"
+                    icon={<RedoOutlined />}
+                    onClick={() => console.log('clicked')}
+                  />
+                </Popconfirm>
+              </>
+            }
+          />
+        </Card>
+      )
+    };
+    items.push(item1);
+  }
+
+  if(selectedUser.contact?.brt_www === 'true111') {
+    const item2 = {
+      key: "2",
+      label: formatMessage({
+        id: 'core.Roles',
+        defaultMessage: 'Roles',
+      }),
+      children: (
+        <Card hoverable className={styles.card} {...cardProps} key="cntoperations">
+          <Card.Meta
+            description={
+              <>
+                {brt_child_account.data?.available_roles.map((role) => (
+                  <Card.Grid style={gridStyle} key={`cardgrid${role}`}>
+                    <Switch
+                      key={`switch${role}`}
+                      checkedChildren={role}
+                      unCheckedChildren={role}
+                      checked={roles.includes(role)}
+                      onChange={(checked) => onRoleChange(checked, role)}
+                      loading={isLoading[{ role }]}
+                    />
+                  </Card.Grid>
+                ))}
+              </>
+            }
+          />
+        </Card>
+      )
+    };
+    items.push(item2);
+  }
+
+  const item_upload_mchd = {
+    key: "upload_mchd",
+    label: formatMessage({
+      id: 'core.Upload_mchd',
+      defaultMessage: 'Upload MCHD',
+    }),
+    children: (
+      <ResellerUploadUserMCHD owner_id={selectedUser.id} />
+    )
+  };
+  items.push(item_upload_mchd);
+
+  if(authority?.currentAuthority?.includes('show_tech_details')) {
+    const item3 = {
+      key: "3",
+      label: formatMessage({
+        id: 'core.Details',
+        defaultMessage: 'Details',
+      }),
+      children: (
+        <>
+          <Card hoverable className={styles.card} {...cardProps} key="zbrtjsonvars">
+            <Card.Meta description={<ReactJson src={zbrtUserVars} {...reactJsonProps} />} />
+          </Card>
+          {kz_login?.data?.is_master_account ? (
+            <Popconfirm
+              title={`${formatMessage({
+                id: 'core.Delete_contact',
+                defaultMessage: 'Delete contact',
+              })}?`}
+              okText={formatMessage({ id: 'core.Delete', defaultMessage: 'Delete' })}
+              cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+              onConfirm={() => {
+                console.log('Delete contact clicked: ', selectedUser.id);
+                btn_delete_contact_clicked(selectedUser.id);
+              }}
+            >
+              <Button
+                style={{
+                  backgroundColor: settings.primaryColor,
+                  width: '-webkit-fill-available',
+                  width: '-moz-available',
+                  width: 'fill-available',
+                  width: '100%',
+                }}
+                onClick={() => console.log('clicked')}
+              >
+                <b style={{ color: 'white' }}>
+                  Delete contact {selectedUser?.contact?.name} ({selectedUser?.contact?.email})
+                </b>
+              </Button>
+            </Popconfirm>
+          ) : null}
+        </>
+      )
+    };
+    items.push(item3);
+  }
+
   return (
     <Drawer
       title={
@@ -136,130 +272,7 @@ const BRTChildUserDetailsDrawer = (props) => {
       onClose={onBRTChildUserDetailsDrawerClose}
       open={isBRTChildUserDetailsDrawerVisible}
     >
-      <Collapse accordion>
-        {selectedUser.contact?.brt_www === 'true' ? (
-          <Panel
-            header={`${formatMessage({
-              id: 'core.WebAccess',
-              defaultMessage: 'Web access',
-            })}`}
-            key="1"
-          >
-            <Card hoverable className={styles.card} {...cardProps} key="redouser">
-              <Card.Meta
-                description={
-                  <>
-                    <span>{`${formatMessage({
-                      id: 'core.Rebuild_webuser',
-                      defaultMessage: 'Rebuild webuser',
-                    })}: `}</span>
-                    <Popconfirm
-                      title={`${formatMessage({
-                        id: 'core.Rebuild_webuser',
-                        defaultMessage: 'Rebuild webuser',
-                      })}?`}
-                      okText={formatMessage({ id: 'core.Rebuild_btn', defaultMessage: 'Rebuild' })}
-                      cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
-                      onConfirm={() => {
-                        console.log('Rebuild webuser clicked: ', selectedUser.id);
-                        btn_rebuild_web_portal_user_clicked(selectedUser.id);
-                      }}
-                    >
-                      <Button
-                        type="primary"
-                        icon={<RedoOutlined />}
-                        onClick={() => console.log('clicked')}
-                      />
-                    </Popconfirm>
-                  </>
-                }
-              />
-            </Card>
-          </Panel>
-        ) : null}
-        {selectedUser.contact?.brt_www === 'true111' ? (
-          <Panel
-            header={`${formatMessage({
-              id: 'core.Roles',
-              defaultMessage: 'Roles',
-            })}`}
-            key="2"
-          >
-            <Card hoverable className={styles.card} {...cardProps} key="cntoperations">
-              <Card.Meta
-                description={
-                  <>
-                    {brt_child_account.data?.available_roles.map((role) => (
-                      <Card.Grid style={gridStyle} key={`cardgrid${role}`}>
-                        <Switch
-                          key={`switch${role}`}
-                          checkedChildren={role}
-                          unCheckedChildren={role}
-                          checked={roles.includes(role)}
-                          onChange={(checked) => onRoleChange(checked, role)}
-                          loading={isLoading[{ role }]}
-                        />
-                      </Card.Grid>
-                    ))}
-                  </>
-                }
-              />
-            </Card>
-          </Panel>
-        ) : null}
-
-        <Panel
-          header={formatMessage({ id: 'core.Upload_mchd', defaultMessage: 'Upload MCHD' })}
-          key="upload_mchd"
-        >
-          <ResellerUploadUserMCHD owner_id={selectedUser.id} />
-        </Panel>
-
-        {authority?.currentAuthority?.includes('show_tech_details') ? (
-          <Panel
-            header={`${formatMessage({
-              id: 'core.Details',
-              defaultMessage: 'Details',
-            })}`}
-            key="3"
-          >
-            <>
-              <Card hoverable className={styles.card} {...cardProps} key="zbrtjsonvars">
-                <Card.Meta description={<ReactJson src={zbrtUserVars} {...reactJsonProps} />} />
-              </Card>
-              {kz_login?.data?.is_master_account ? (
-                <Popconfirm
-                  title={`${formatMessage({
-                    id: 'core.Delete_contact',
-                    defaultMessage: 'Delete contact',
-                  })}?`}
-                  okText={formatMessage({ id: 'core.Delete', defaultMessage: 'Delete' })}
-                  cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
-                  onConfirm={() => {
-                    console.log('Delete contact clicked: ', selectedUser.id);
-                    btn_delete_contact_clicked(selectedUser.id);
-                  }}
-                >
-                  <Button
-                    style={{
-                      backgroundColor: settings.primaryColor,
-                      width: '-webkit-fill-available',
-                      width: '-moz-available',
-                      width: 'fill-available',
-                      width: '100%',
-                    }}
-                    onClick={() => console.log('clicked')}
-                  >
-                    <b style={{ color: 'white' }}>
-                      Delete contact {selectedUser?.contact?.name} ({selectedUser?.contact?.email})
-                    </b>
-                  </Button>
-                </Popconfirm>
-              ) : null}
-            </>
-          </Panel>
-        ) : null}
-      </Collapse>
+      <Collapse accordion items={items} />        
     </Drawer>
   );
 };
