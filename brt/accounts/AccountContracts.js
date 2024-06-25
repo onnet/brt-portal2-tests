@@ -206,7 +206,6 @@ const AccountContracts = (props) => {
         rowKey={(rec) => `agrm_${rec.id}`}
         dataSource={record?.current_balance_jobj?.debts_normalized}
         pagination={false}
-        rowKey="id"
         footer={() => <p />}
         bordered
         style={{ margin: '2em' }}
