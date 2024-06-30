@@ -1,7 +1,7 @@
-import { zbrtContacts } from '@/pages/brt-portal/services/zbrt';
+import { zbrtContacts, zbrtContactApplications } from '@/pages/brt-portal/services/zbrt';
 import { cardProps } from '@/pages/brt-portal/utils/props';
-import { UserAddOutlined } from '@ant-design/icons';
-import { Button, Card, Drawer, Table, Tag } from 'antd';
+import { UserAddOutlined, DeleteOutlined } from '@ant-design/icons';
+import { Button, Card, Drawer, Table, Tag, Popconfirm } from 'antd';
 import { findPhoneNumbersInText } from 'libphonenumber-js';
 import React, { useEffect, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
@@ -23,6 +23,10 @@ const AccountContacts = (props) => {
   const { formatMessage } = useIntl();
   const formRef = React.createRef();
 
+  const getUser = function () {
+    
+  }
+
   useEffect(() => {
     let isSubscribed = true;
     if (kz_account?.data?.id) {
@@ -42,6 +46,38 @@ const AccountContacts = (props) => {
       isSubscribed = false;
     };
   }, [kz_account]);
+
+  function deleteAccountUser(id) {
+    let isSubscribed = true;
+    if (typeof(id) !== "undefined") {
+      zbrtContactApplications({
+        account_id: kz_account.data.id,
+        method: 'DELETE',
+        data: {
+          user_id: id,
+        },
+      })
+        .then((resp) => {
+          if (isSubscribed) {
+            if (kz_account?.data?.id) {
+              zbrtContacts({
+                account_id: kz_account.data.id,
+                method: 'GET',
+              })
+                .then((resp) => {
+                  if (isSubscribed) {
+                    setDataSource(resp);
+                    console.log(`zbrtContacts kz_account.data.id: ${kz_account.data.id} resp: `, resp);
+                  }
+                })
+                .catch(() => console.log('Oops errors!'));
+            }
+            console.log(`zbrtContactApplications kz_account.data.id: ${kz_account.data.id} resp: `, resp);
+          }
+        })
+        .catch(() => console.log('Oops errors!')); 
+    }
+  }
 
   const columns = [
     {
@@ -95,6 +131,37 @@ const AccountContacts = (props) => {
           ) : null,
         ),
     },
+    {
+      title: formatMessage({ id: 'core.Delete', defaultMessage: 'Delete' }),
+      key: 'delete',
+      align: 'center',
+      render: (text, record) =>
+        record.is_delete_sent !== true ? (
+          <Popconfirm
+            title={`${formatMessage({
+              id: 'core.DeleteUser',
+              defaultMessage: 'Do you want to delete this user',
+            })}?`}
+            okText={formatMessage({ id: 'core.Delete', defaultMessage: 'Delete' })}
+            cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+            onConfirm={() => {
+              console.log('Confirmed delete record: ', record);
+              console.log(
+                'Confirmed delete user record.id: ',
+                record.id,
+              );
+              deleteAccountUser(record.id);
+            }}
+          >
+            <Button
+              danger
+              type="link"
+              size="small"
+              icon={<DeleteOutlined style={{ color: settings.primaryColor }} />}
+            />
+          </Popconfirm>
+        ) : null,
+  },
   ];
 
   const onCloseCancel = () => {
