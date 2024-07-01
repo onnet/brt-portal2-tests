@@ -802,7 +802,11 @@ const ServicesProvided = (props) => {
               setIsContactChangesLogVisible={setIsContactChangesLogVisible}
               dataSourceContact={record}
             />
-            {record?.calculation_in_process ? null : (
+            {record?.calculation_in_process ? (
+              <span style={{ color: settings.primaryColor, paddingLeft: '2em' }}>
+                Recalculation in progress. Please reload page in several minutes!!!
+              </span>
+            ) : (
               <>
                 {record.held?.toString() === 'true' ? (
                   <Button
