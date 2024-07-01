@@ -32,7 +32,7 @@ ln -s pages/brt-portal/priv/config/requestErrorConfig.ts
 cd ..
 
 yarn install
-yarn add crypto-random-string@3.3.1 react-responsive react-json-view react-number-format@4.9.4 fetch-suspense raphael react-json-pretty react-masonry-css md5 libphonenumber-js react-moment downloadjs moment-timezone react-highlight-words @ant-design/compatible is-ip use-merge-value babel-plugin-transform-remove-console numeral react-google-recaptcha react-quill react-html-parser babel-plugin-module-resolver dompurify react-zoom-pan-pinch react-xml-parser is-xml warning
+yarn add crypto-random-string@3.3.1 react-responsive react-json-view react-number-format@4.9.4 fetch-suspense raphael react-json-pretty react-masonry-css md5 libphonenumber-js react-moment downloadjs moment-timezone react-highlight-words @ant-design/compatible is-ip use-merge-value babel-plugin-transform-remove-console numeral react-google-recaptcha react-quill react-html-parser babel-plugin-module-resolver dompurify react-zoom-pan-pinch react-xml-parser is-xml warning datejs
 
 npm update --legacy-peer-deps
 

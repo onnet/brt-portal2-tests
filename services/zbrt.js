@@ -139,16 +139,27 @@ export function zbrtContacts(params) {
 }
 
 export function zbrtContactApplications(params) {
-  if (params.method === 'PUT' || params.method === 'POST' || params.method === 'DELETE') {
+  if (params.method === 'PUT' || params.method === 'POST') {
     const url = `${accountsUrl(params)}/zbrt_contact_applications`;
     return request(url, {
       method: params.method,
       headers: JSON_HEADERS(),
       data: params.data,
     });
-  } else {
-    return kzRequest(`${accountsUrl(params)}/zbrt_contact_applications`, params);
   }
+
+  if (params.method === 'DELETE') {
+    const url = `${accountsUrl(params)}/zbrt_contact_applications`;
+    return request(url, {
+      method: params.method,
+      headers: JSON_HEADERS(),
+      data: {
+        data: params.data,
+      }
+    });
+  }
+  
+  return kzRequest(`${accountsUrl(params)}/zbrt_contact_applications`, params);
 }
 
 export function zbrtMessages(params) {
