@@ -1,5 +1,5 @@
-import { SaveOutlined, DeleteOutlined } from '@ant-design/icons';
-import { Button, Flex, Input, Popover, Select, Space, DatePicker, message, } from 'antd';
+import { DeleteOutlined, SaveOutlined } from '@ant-design/icons';
+import { Button, DatePicker, Flex, Input, Popover, Select, Space, message } from 'antd';
 import { Fragment, useState } from 'react';
 import { connect, useIntl } from 'umi';
 
@@ -47,7 +47,7 @@ const ManualSvhIsOverTs = (props) => {
       setSvhIsOverDate(false);
     }
   }
-  
+
   function setManualSvhIsOver() {
     if (!svhIsOverDate) return;
     console.log('setManualSvhIsOver svhIsOverDate: ', svhIsOverDate);
@@ -155,9 +155,7 @@ const ManualSvhIsOverTs = (props) => {
       </span>
       {authority?.currentAuthority?.includes('allow_update_requests') ? (
         <span>
-          {authority?.currentAuthority?.includes(
-            'customer_support_billing_corrections',
-          ) ||
+          {authority?.currentAuthority?.includes('customer_support_billing_corrections') ||
           authority?.currentAuthority?.includes('all_billing_corrections') ? (
             <span>
               {selectedContainer?.manual_svh_is_over_ts ? (
@@ -181,11 +179,7 @@ const ManualSvhIsOverTs = (props) => {
                       {switchCommentForChange ? (
                         <Input
                           onChange={(e) => {
-                            setSwitchComment(
-                              selectedContainer.id,
-                              e.target.value,
-                              e,
-                            );
+                            setSwitchComment(selectedContainer.id, e.target.value, e);
                             checkDisabled('comment', e.target.value);
                           }}
                           style={{ minWidth: '400px', padding: '5px' }}
@@ -246,9 +240,7 @@ const ManualSvhIsOverTs = (props) => {
             </span>
           ) : null}
           <br />
-          {authority?.currentAuthority?.includes(
-            'customer_support_billing_corrections',
-          ) ||
+          {authority?.currentAuthority?.includes('customer_support_billing_corrections') ||
           authority?.currentAuthority?.includes('all_billing_corrections') ? (
             <span>
               <span>Изменить дату </span>
@@ -273,11 +265,7 @@ const ManualSvhIsOverTs = (props) => {
                     {switchCommentForChange ? (
                       <Input
                         onChange={(e) => {
-                          setSwitchComment(
-                            selectedContainer.id,
-                            e.target.value,
-                            e,
-                          );
+                          setSwitchComment(selectedContainer.id, e.target.value, e);
                           checkDisabled('comment', e.target.value);
                         }}
                         style={{ minWidth: '400px', padding: '5px' }}
@@ -343,9 +331,9 @@ const ManualSvhIsOverTs = (props) => {
     </Fragment>
   );
 };
-                
+
 export default connect(({ child_account, authority, settings }) => ({
   child_account,
   authority,
-  settings
+  settings,
 }))(ManualSvhIsOverTs);

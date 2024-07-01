@@ -201,16 +201,20 @@ const RatesDrawerAccordion = (props) => {
       render: (text, record) => numeral(record?.rate).format('0,0.00').replace(/,/g, ' '),
     },
   ];
-  
+
   let items = [];
   let key = 0;
-  if(servicesPack?.length > 0) {
+  if (servicesPack?.length > 0) {
     const item = {
-      key: key+1,
-      label: key+1 + ". " + formatMessage({
-        id: 'core.ServicesPack',
-        defaultMessage: 'Services pack',
-      }),
+      key: key + 1,
+      label:
+        key +
+        1 +
+        '. ' +
+        formatMessage({
+          id: 'core.ServicesPack',
+          defaultMessage: 'Services pack',
+        }),
       children: (
         <Card hoverable className={styles.card} {...cardProps} key="cntoperations">
           <Card.Meta
@@ -224,19 +228,23 @@ const RatesDrawerAccordion = (props) => {
             }
           />
         </Card>
-      )
-    }
+      ),
+    };
     key++;
     items.push(item);
   }
 
-  if(craneOperations?.length > 0) { 
+  if (craneOperations?.length > 0) {
     const item = {
       key: key + 1,
-      label: key + 1 + ". " + formatMessage({
-        id: 'core.CraneOperations',
-        defaultMessage: 'Crane operations',
-      }),
+      label:
+        key +
+        1 +
+        '. ' +
+        formatMessage({
+          id: 'core.CraneOperations',
+          defaultMessage: 'Crane operations',
+        }),
       children: (
         <Card hoverable className={styles.card} {...cardProps} key="craneoperations">
           <Card.Meta
@@ -260,19 +268,23 @@ const RatesDrawerAccordion = (props) => {
             }
           />
         </Card>
-      )
-    }
+      ),
+    };
     key++;
     items.push(item);
   }
-  
-  if(loadDischargeOperations?.length > 0) { 
+
+  if (loadDischargeOperations?.length > 0) {
     const item = {
       key: key + 1,
-      label: key + 1 + ". " + formatMessage({
-        id: 'core.LoadDischargeOperations',
-        defaultMessage: 'Loading and unloading operations',
-      }),
+      label:
+        key +
+        1 +
+        '. ' +
+        formatMessage({
+          id: 'core.LoadDischargeOperations',
+          defaultMessage: 'Loading and unloading operations',
+        }),
       children: (
         <Card hoverable className={styles.card} {...cardProps} key="loaddischargeoperations">
           <Card.Meta
@@ -286,19 +298,23 @@ const RatesDrawerAccordion = (props) => {
             }
           />
         </Card>
-      )
-    }
+      ),
+    };
     key++;
     items.push(item);
   }
 
-  if(terminalStorageServices?.length > 0) { 
+  if (terminalStorageServices?.length > 0) {
     const item = {
       key: key + 1,
-      label: key + 1 + ". " + formatMessage({
-        id: 'core.StorageServices',
-        defaultMessage: 'Storage services',
-      }),
+      label:
+        key +
+        1 +
+        '. ' +
+        formatMessage({
+          id: 'core.StorageServices',
+          defaultMessage: 'Storage services',
+        }),
       children: (
         <Card hoverable className={styles.card} {...cardProps} key="cntstorservices">
           <Card.Meta
@@ -312,19 +328,23 @@ const RatesDrawerAccordion = (props) => {
             }
           />
         </Card>
-      )
-    }
+      ),
+    };
     key++;
     items.push(item);
   }
-  
-  if(customsStorageServices?.length > 0) { 
+
+  if (customsStorageServices?.length > 0) {
     const item = {
       key: key + 1,
-      label: key + 1 + ". " + formatMessage({
-        id: 'core.CustomsStorageServices',
-        defaultMessage: 'Customs storage services',
-      }),
+      label:
+        key +
+        1 +
+        '. ' +
+        formatMessage({
+          id: 'core.CustomsStorageServices',
+          defaultMessage: 'Customs storage services',
+        }),
       children: (
         <Card hoverable className={styles.card} {...cardProps} key="customsstorageservices">
           <Card.Meta
@@ -348,19 +368,23 @@ const RatesDrawerAccordion = (props) => {
             }
           />
         </Card>
-      )
-    }
+      ),
+    };
     key++;
     items.push(item);
   }
-  
-  if(transportationServices?.length > 0) { 
+
+  if (transportationServices?.length > 0) {
     const item = {
       key: key + 1,
-      label: key + 1 + ". " + formatMessage({
-        id: 'core.TransportationServices',
-        defaultMessage: 'Transportation services',
-      }),
+      label:
+        key +
+        1 +
+        '. ' +
+        formatMessage({
+          id: 'core.TransportationServices',
+          defaultMessage: 'Transportation services',
+        }),
       children: (
         <Card hoverable className={styles.card} {...cardProps} key="transportationservices">
           <Card.Meta
@@ -384,19 +408,23 @@ const RatesDrawerAccordion = (props) => {
             }
           />
         </Card>
-      )
-    }
+      ),
+    };
     key++;
     items.push(item);
   }
-  
-  if(otherServices?.length > 0) { 
+
+  if (otherServices?.length > 0) {
     const item = {
       key: key + 1,
-      label: key + 1 + ". " + formatMessage({
-        id: 'core.OtherServices',
-        defaultMessage: 'Other services',
-      }),
+      label:
+        key +
+        1 +
+        '. ' +
+        formatMessage({
+          id: 'core.OtherServices',
+          defaultMessage: 'Other services',
+        }),
       children: (
         <Card hoverable className={styles.card} {...cardProps} key="otherservices">
           <Card.Meta
@@ -420,19 +448,23 @@ const RatesDrawerAccordion = (props) => {
             }
           />
         </Card>
-      )
-    }
+      ),
+    };
     key++;
     items.push(item);
   }
-  
-  if(waggonTerminalParkingServices?.length > 0) { 
+
+  if (waggonTerminalParkingServices?.length > 0) {
     const item = {
       key: key + 1,
-      label: key + 1 + ". " + formatMessage({
-        id: 'core.WaggonTerminalParkingServices',
-        defaultMessage: 'Waggon Terminal Parking Services',
-      }),
+      label:
+        key +
+        1 +
+        '. ' +
+        formatMessage({
+          id: 'core.WaggonTerminalParkingServices',
+          defaultMessage: 'Waggon Terminal Parking Services',
+        }),
       children: (
         <Card hoverable className={styles.card} {...cardProps} key="waggon_terminal_parking">
           <Card.Meta
@@ -456,19 +488,23 @@ const RatesDrawerAccordion = (props) => {
             }
           />
         </Card>
-      )
-    }
+      ),
+    };
     key++;
     items.push(item);
   }
-  
-  if(contrailersServices?.length > 0) { 
+
+  if (contrailersServices?.length > 0) {
     const item = {
       key: key + 1,
-      label: key + 1 + ". " + formatMessage({
-        id: 'core.ContrailersServices',
-        defaultMessage: 'Contrailers',
-      }),
+      label:
+        key +
+        1 +
+        '. ' +
+        formatMessage({
+          id: 'core.ContrailersServices',
+          defaultMessage: 'Contrailers',
+        }),
       children: (
         <Card hoverable className={styles.card} {...cardProps} key="contrailers">
           <Card.Meta
@@ -492,19 +528,23 @@ const RatesDrawerAccordion = (props) => {
             }
           />
         </Card>
-      )
-    }
+      ),
+    };
     key++;
     items.push(item);
   }
 
-  if(repairServices?.length > 0) { 
+  if (repairServices?.length > 0) {
     const item = {
       key: key + 1,
-      label: key + 1 + ". " + formatMessage({
-        id: 'core.RepairServices',
-        defaultMessage: 'Repair services',
-      }),
+      label:
+        key +
+        1 +
+        '. ' +
+        formatMessage({
+          id: 'core.RepairServices',
+          defaultMessage: 'Repair services',
+        }),
       children: (
         <Card hoverable className={styles.card} {...cardProps} key="contrailers">
           <Card.Meta
@@ -528,8 +568,8 @@ const RatesDrawerAccordion = (props) => {
             }
           />
         </Card>
-      )
-    }
+      ),
+    };
     key++;
     items.push(item);
   }

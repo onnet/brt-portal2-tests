@@ -5,7 +5,6 @@ import { Card, Table, Tag } from 'antd';
 import { useEffect, useState } from 'react';
 import { connect, useIntl } from 'umi';
 import styles from './style.less';
-import { reduce } from 'lodash';
 
 const AccountContactApplicationsTable = (props) => {
   const [dataSourceApp, setDataSourceApp] = useState([]);
@@ -47,24 +46,15 @@ const AccountContactApplicationsTable = (props) => {
       title: formatMessage({ id: 'core.Full_name', defaultMessage: 'Full name' }),
       key: 'name',
       render: (text, record) => (
-        <span
-          style={{color: 
-            record.delete_mark ?
-              '#e30613'
-            :
-              'black'
-          }}>
+        <span style={{ color: record.delete_mark ? '#e30613' : 'black' }}>
           {record.middle_name
             ? record.last_name + ' ' + record.first_name + ' ' + record.middle_name
             : record.last_name + ' ' + record.first_name}
         </span>
       ),
       className: (text, record) => {
-        record.delete_mark ?
-        "textRed"
-        :
-        "textBlack"
-      }
+        record.delete_mark ? 'textRed' : 'textBlack';
+      },
     },
     {
       title: formatMessage({ id: 'core.Position', defaultMessage: 'Position' }),

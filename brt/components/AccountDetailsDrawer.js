@@ -51,7 +51,7 @@ const AccountDetailsDrawer = (props) => {
   let items = [];
 
   const item1 = {
-    key: "1",
+    key: '1',
     label: formatMessage({
       id: 'core.AccountsRates',
       defaultMessage: "Account's rates",
@@ -67,15 +67,15 @@ const AccountDetailsDrawer = (props) => {
           }
         />
       </Card>
-    )
+    ),
   };
   items.push(item1);
 
   const item2 = {
-    key: "2",
+    key: '2',
     label: formatMessage({
       id: 'core.Roles',
-      defaultMessage: "Roles",
+      defaultMessage: 'Roles',
     }),
     children: (
       <Card hoverable className={styles.card} {...cardProps} key="rolescardkey">
@@ -83,15 +83,15 @@ const AccountDetailsDrawer = (props) => {
           description={<ResellerAccountIdRoles selectedAccountId={child_account?.data?.id} />}
         />
       </Card>
-    )
+    ),
   };
   items.push(item2);
 
   const item3 = {
-    key: "3",
+    key: '3',
     label: formatMessage({
       id: 'core.Tags',
-      defaultMessage: "Tags",
+      defaultMessage: 'Tags',
     }),
     children: (
       <Card hoverable className={styles.card} {...cardProps} key="tagscardkey">
@@ -99,16 +99,16 @@ const AccountDetailsDrawer = (props) => {
           description={<ResellerAccountIdTags selectedAccountId={child_account?.data?.id} />}
         />
       </Card>
-    )
+    ),
   };
   items.push(item3);
 
   if (authority?.currentAuthority?.includes('show_tech_details')) {
     const item4 = {
-      key: "4",
+      key: '4',
       label: formatMessage({
         id: 'core.Details',
-        defaultMessage: "Details",
+        defaultMessage: 'Details',
       }),
       children: (
         <Card hoverable className={styles.card} {...cardProps} key="craneoperations">
@@ -118,16 +118,16 @@ const AccountDetailsDrawer = (props) => {
             }
           />
         </Card>
-      )
+      ),
     };
     items.push(item4);
   }
 
   const item5 = {
-    key: "5",
+    key: '5',
     label: formatMessage({
       id: 'core.SMTPLogs',
-      defaultMessage: "SMTP logs",
+      defaultMessage: 'SMTP logs',
     }),
     children: (
       <Card hoverable className={styles.card} {...cardProps} key="cntoperations">
@@ -140,7 +140,7 @@ const AccountDetailsDrawer = (props) => {
           }
         />
       </Card>
-    )
+    ),
   };
   items.push(item5);
 
@@ -156,9 +156,7 @@ const AccountDetailsDrawer = (props) => {
       onClose={onAccountDetailsDrawerClose}
       open={isAccountDetailsDrawerVisible}
     >
-      {rates ? (
-        <Collapse accordion items={items} />          
-      ) : null}
+      {rates ? <Collapse accordion items={items} /> : null}
     </Drawer>
   );
 };

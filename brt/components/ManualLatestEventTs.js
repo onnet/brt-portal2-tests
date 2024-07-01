@@ -1,5 +1,5 @@
-import { SaveOutlined, DeleteOutlined } from '@ant-design/icons';
-import { Button, Flex, Input, Popover, Select, Space, DatePicker, message, } from 'antd';
+import { DeleteOutlined, SaveOutlined } from '@ant-design/icons';
+import { Button, DatePicker, Flex, Input, Popover, Select, Space, message } from 'antd';
 import { Fragment, useState } from 'react';
 import { connect, useIntl } from 'umi';
 
@@ -178,11 +178,7 @@ const ManualLatestEventTs = (props) => {
                       {switchCommentForChange ? (
                         <Input
                           onChange={(e) => {
-                            setSwitchComment(
-                              selectedContainer.id,
-                              e.target.value,
-                              e,
-                            );
+                            setSwitchComment(selectedContainer.id, e.target.value, e);
                             checkDisabled('comment', e.target.value);
                           }}
                           style={{ minWidth: '400px', padding: '5px' }}
@@ -267,11 +263,7 @@ const ManualLatestEventTs = (props) => {
                     {switchCommentForChange ? (
                       <Input
                         onChange={(e) => {
-                          setSwitchComment(
-                            selectedContainer.id,
-                            e.target.value,
-                            e,
-                          );
+                          setSwitchComment(selectedContainer.id, e.target.value, e);
                           checkDisabled('comment', e.target.value);
                         }}
                         style={{ minWidth: '400px', padding: '5px' }}
@@ -337,9 +329,9 @@ const ManualLatestEventTs = (props) => {
     </Fragment>
   );
 };
-                
+
 export default connect(({ child_account, authority, settings }) => ({
   child_account,
   authority,
-  settings
+  settings,
 }))(ManualLatestEventTs);

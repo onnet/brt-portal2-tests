@@ -125,9 +125,9 @@ const BRTChildUserDetailsDrawer = (props) => {
   };
 
   let items = [];
-  if(selectedUser.contact?.brt_www === 'true') {
+  if (selectedUser.contact?.brt_www === 'true') {
     const item1 = {
-      key: "1",
+      key: '1',
       label: formatMessage({
         id: 'core.WebAccess',
         defaultMessage: 'Web access',
@@ -163,14 +163,14 @@ const BRTChildUserDetailsDrawer = (props) => {
             }
           />
         </Card>
-      )
+      ),
     };
     items.push(item1);
   }
 
-  if(selectedUser.contact?.brt_www === 'true111') {
+  if (selectedUser.contact?.brt_www === 'true111') {
     const item2 = {
-      key: "2",
+      key: '2',
       label: formatMessage({
         id: 'core.Roles',
         defaultMessage: 'Roles',
@@ -196,26 +196,24 @@ const BRTChildUserDetailsDrawer = (props) => {
             }
           />
         </Card>
-      )
+      ),
     };
     items.push(item2);
   }
 
   const item_upload_mchd = {
-    key: "upload_mchd",
+    key: 'upload_mchd',
     label: formatMessage({
       id: 'core.Upload_mchd',
       defaultMessage: 'Upload MCHD',
     }),
-    children: (
-      <ResellerUploadUserMCHD owner_id={selectedUser.id} />
-    )
+    children: <ResellerUploadUserMCHD owner_id={selectedUser.id} />,
   };
   items.push(item_upload_mchd);
 
-  if(authority?.currentAuthority?.includes('show_tech_details')) {
+  if (authority?.currentAuthority?.includes('show_tech_details')) {
     const item3 = {
-      key: "3",
+      key: '3',
       label: formatMessage({
         id: 'core.Details',
         defaultMessage: 'Details',
@@ -255,7 +253,7 @@ const BRTChildUserDetailsDrawer = (props) => {
             </Popconfirm>
           ) : null}
         </>
-      )
+      ),
     };
     items.push(item3);
   }
@@ -272,7 +270,7 @@ const BRTChildUserDetailsDrawer = (props) => {
       onClose={onBRTChildUserDetailsDrawerClose}
       open={isBRTChildUserDetailsDrawerVisible}
     >
-      <Collapse accordion items={items} />        
+      <Collapse accordion items={items} />
     </Drawer>
   );
 };

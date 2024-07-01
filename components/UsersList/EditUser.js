@@ -1,23 +1,31 @@
+import { CheckOutlined, CloseOutlined } from '@ant-design/icons';
 import { Collapse, Table, Tag } from 'antd';
 import { connect } from 'dva';
+import { findPhoneNumbersInText } from 'libphonenumber-js';
+import { useEffect, useState } from 'react';
 import ReactJson from 'react-json-view';
 import { useIntl } from 'umi';
-import { useEffect, useState } from 'react';
 import { reactJsonProps } from '../../utils/props';
 import UploadUserMCHD from './UploadUserMCHD';
 import UserPassword from './UserPassword';
-import { CheckOutlined, CloseOutlined } from '@ant-design/icons';
-import { findPhoneNumbersInText } from 'libphonenumber-js';
 
 const { Panel } = Collapse;
 
 const EditUser = (props) => {
-  const { selectedUser, full_users, kz_account, account_numbers, brief_devices, brt_user, settings } = props;
+  const {
+    selectedUser,
+    full_users,
+    kz_account,
+    account_numbers,
+    brief_devices,
+    brt_user,
+    settings,
+  } = props;
   const { formatMessage } = useIntl();
   const [dataSource, setDataSource] = useState([]);
-  
+
   useEffect(() => {
-    if(brt_user.contact) {
+    if (brt_user.contact) {
       setDataSource([brt_user]);
     } else {
       setDataSource([]);
@@ -122,9 +130,9 @@ const EditUser = (props) => {
   ];
 
   let items = [];
-  if(brt_user.contact) {
+  if (brt_user.contact) {
     const item_contact = {
-      key: "1",
+      key: '1',
       label: formatMessage({
         id: 'core.User',
         defaultMessage: 'User',
@@ -140,54 +148,46 @@ const EditUser = (props) => {
           size="small"
           scroll={{ x: true }}
         />
-      )
+      ),
     };
     items.push(item_contact);
   }
-  
+
   const item2 = {
-    key: "2",
+    key: '2',
     label: formatMessage({
       id: 'core.Change_password',
       defaultMessage: 'Change password',
     }),
-    children: (
-      <UserPassword owner_id={selectedUser} />
-    )
+    children: <UserPassword owner_id={selectedUser} />,
   };
   items.push(item2);
 
   if (!kz_account.data?.is_reseller) {
     const item_upload_mchd = {
-      key: "upload_mchd",
+      key: 'upload_mchd',
       label: formatMessage({
         id: 'core.Upload_mchd',
         defaultMessage: 'Change password',
       }),
-      children: (
-        <UploadUserMCHD owner_id={selectedUser} />
-      )
+      children: <UploadUserMCHD owner_id={selectedUser} />,
     };
     items.push(item_upload_mchd);
   }
 
   if (kz_account.data?.is_reseller) {
     const item4 = {
-      key: "4",
+      key: '4',
       label: formatMessage({
         id: 'core.Details',
         defaultMessage: 'Details',
       }),
-      children: (
-        <ReactJson src={full_users[selectedUser].data} {...reactJsonProps} />
-      )
+      children: <ReactJson src={full_users[selectedUser].data} {...reactJsonProps} />,
     };
     items.push(item4);
   }
 
-  return (
-    <Collapse accordion defaultActiveKey="1" items={items} />
-  );
+  return <Collapse accordion defaultActiveKey="1" items={items} />;
 };
 
 export default connect(({ kz_full_users, kz_account, brt_user, settings }) => ({

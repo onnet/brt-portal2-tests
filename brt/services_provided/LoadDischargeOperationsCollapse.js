@@ -23,9 +23,9 @@ const LoadDischargeOperationsCollapse = (props) => {
       branchEndObjects(stRates?.share_percentage_calculation, []).slice(),
     );
   }, [stRates]);
-  
+
   const item1 = {
-    key: "331",
+    key: '331',
     label: formatMessage({
       id: 'core.WeightCalculationMethod',
       defaultMessage: 'Weight calculation method',
@@ -53,11 +53,11 @@ const LoadDischargeOperationsCollapse = (props) => {
           }
         />
       </Card>
-    )
+    ),
   };
 
   const item2 = {
-    key: "332",
+    key: '332',
     label: formatMessage({
       id: 'core.VolumeCalculationMethod',
       defaultMessage: 'Volume calculation method',
@@ -85,11 +85,11 @@ const LoadDischargeOperationsCollapse = (props) => {
           }
         />
       </Card>
-    )
+    ),
   };
 
   const item3 = {
-    key: "333",
+    key: '333',
     label: formatMessage({
       id: 'core.SharePercentageCalculation',
       defaultMessage: 'Share percentage calculation method',
@@ -117,13 +117,11 @@ const LoadDischargeOperationsCollapse = (props) => {
           }
         />
       </Card>
-    )
+    ),
   };
-  
-  const items=[item1, item2, item3];
-  return (
-    <Collapse accordion items={items} />
-  );
+
+  const items = [item1, item2, item3];
+  return <Collapse accordion items={items} />;
 };
 
 export default LoadDischargeOperationsCollapse;

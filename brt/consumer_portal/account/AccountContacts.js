@@ -1,7 +1,7 @@
-import { zbrtContacts, zbrtContactApplications } from '@/pages/brt-portal/services/zbrt';
+import { zbrtContactApplications, zbrtContacts } from '@/pages/brt-portal/services/zbrt';
 import { cardProps } from '@/pages/brt-portal/utils/props';
-import { UserAddOutlined, DeleteOutlined } from '@ant-design/icons';
-import { Button, Card, Drawer, Table, Tag, Popconfirm } from 'antd';
+import { DeleteOutlined, UserAddOutlined } from '@ant-design/icons';
+import { Button, Card, Drawer, Popconfirm, Table, Tag } from 'antd';
 import { findPhoneNumbersInText } from 'libphonenumber-js';
 import React, { useEffect, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
@@ -23,9 +23,7 @@ const AccountContacts = (props) => {
   const { formatMessage } = useIntl();
   const formRef = React.createRef();
 
-  const getUser = function () {
-    
-  }
+  const getUser = function () {};
 
   useEffect(() => {
     let isSubscribed = true;
@@ -49,7 +47,7 @@ const AccountContacts = (props) => {
 
   function deleteAccountUser(id) {
     let isSubscribed = true;
-    if (typeof(id) !== "undefined") {
+    if (typeof id !== 'undefined') {
       zbrtContactApplications({
         account_id: kz_account.data.id,
         method: 'DELETE',
@@ -67,15 +65,21 @@ const AccountContacts = (props) => {
                 .then((resp) => {
                   if (isSubscribed) {
                     setDataSource(resp);
-                    console.log(`zbrtContacts kz_account.data.id: ${kz_account.data.id} resp: `, resp);
+                    console.log(
+                      `zbrtContacts kz_account.data.id: ${kz_account.data.id} resp: `,
+                      resp,
+                    );
                   }
                 })
                 .catch(() => console.log('Oops errors!'));
             }
-            console.log(`zbrtContactApplications kz_account.data.id: ${kz_account.data.id} resp: `, resp);
+            console.log(
+              `zbrtContactApplications kz_account.data.id: ${kz_account.data.id} resp: `,
+              resp,
+            );
           }
         })
-        .catch(() => console.log('Oops errors!')); 
+        .catch(() => console.log('Oops errors!'));
     }
   }
 
@@ -146,10 +150,7 @@ const AccountContacts = (props) => {
             cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
             onConfirm={() => {
               console.log('Confirmed delete record: ', record);
-              console.log(
-                'Confirmed delete user record.id: ',
-                record.id,
-              );
+              console.log('Confirmed delete user record.id: ', record.id);
               deleteAccountUser(record.id);
             }}
           >
@@ -161,7 +162,7 @@ const AccountContacts = (props) => {
             />
           </Popconfirm>
         ) : null,
-  },
+    },
   ];
 
   const onCloseCancel = () => {

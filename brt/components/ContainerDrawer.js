@@ -3,7 +3,6 @@ import {
   DeleteOutlined,
   PlusCircleOutlined,
   ReloadOutlined,
-  SaveOutlined,
 } from '@ant-design/icons';
 import {
   Button,
@@ -47,17 +46,17 @@ import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subro
 import ContainerActionDrawer from './ContainerActionDrawer';
 import ContainerChangesLog from './ContainerChangesLog';
 import ContainerServicesCostPredictions from './ContainerServicesCostPredictions';
+import ManualDischargeEventTs from './ManualDischargeEventTs';
+import ManualLatestEventTs from './ManualLatestEventTs';
 import ManualPartiAmountSelector from './ManualPartiAmountSelector';
+import ManualStartPermitTs from './ManualStartPermitTs';
+import ManualStartStorageTs from './ManualStartStorageTs';
+import ManualStorageIsOverTs from './ManualStorageIsOverTs';
+import ManualSvhIsOverTs from './ManualSvhIsOverTs';
 import MaybeContTrainOutSelector from './MaybeContTrainOutSelector';
 import MaybeContTrainSelector from './MaybeContTrainSelector';
 import MaybeDangerousSelector from './MaybeDangerousSelector';
 import MaybeGondolaSelector from './MaybeGondolaSelector';
-import ManualDischargeEventTs from './ManualDischargeEventTs';
-import ManualLatestEventTs from './ManualLatestEventTs';
-import ManualStartPermitTs from './ManualStartPermitTs';
-import ManualSvhIsOverTs from './ManualSvhIsOverTs';
-import ManualStartStorageTs from './ManualStartStorageTs';
-import ManualStorageIsOverTs from './ManualStorageIsOverTs';
 import RatesDrawerEditContainerServices from './RatesDrawerEditContainerServices';
 
 const { Panel } = Collapse;
@@ -70,7 +69,7 @@ const ContainerDrawer = (props) => {
   const [expDataSourceLoading, setExpDataSourceLoading] = useState(false);
   const [servicesLoading, setServicesLoading] = useState(false);
   const [selectedAction, setSelectedAction] = useState(false);
-  const [selectedContainer, setSelectedContainer] = useState(false);  
+  const [selectedContainer, setSelectedContainer] = useState(false);
   const [predictionDate, setPredictionDate] = useState(dayjs().startOf('day'));
   const [openManualServicesSwitch, setOpenManualServicesSwitch] = useState(false);
   const [disabled, setDisabled] = useState(true);
@@ -634,7 +633,6 @@ const ContainerDrawer = (props) => {
       );
     }
   }
-  
 
   const item1 = {
     key: '1',
@@ -660,10 +658,7 @@ const ContainerDrawer = (props) => {
       </Card>
     ),
     extra: (
-      <span
-        onClick={(e) => e.stopPropagation()}
-        style={{ float: 'right', display: 'inline-flex' }}
-      >
+      <span onClick={(e) => e.stopPropagation()} style={{ float: 'right', display: 'inline-flex' }}>
         <Popconfirm
           placement="topLeft"
           title={`${formatMessage({
@@ -725,7 +720,7 @@ const ContainerDrawer = (props) => {
           </Tooltip>
         </Popconfirm>
       </span>
-    ),      
+    ),
   };
 
   const item2 = {
@@ -1009,7 +1004,7 @@ const ContainerDrawer = (props) => {
           </Col>
         </Row>
       </Fragment>
-    )
+    ),
   };
   const item3 = {
     key: '3',
@@ -1048,10 +1043,7 @@ const ContainerDrawer = (props) => {
       </Card>
     ),
     extra: (
-      <span
-        onClick={(e) => e.stopPropagation()}
-        style={{ float: 'right', display: 'inline-flex' }}
-      >
+      <span onClick={(e) => e.stopPropagation()} style={{ float: 'right', display: 'inline-flex' }}>
         {!isSmallDevice
           ? `${formatMessage({
               id: 'core.bill_manually_added_services_only',
@@ -1119,7 +1111,7 @@ const ContainerDrawer = (props) => {
                       }}
                       disabled={disabled}
                     >
-                        {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
+                      {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
                     </Button>
                   </Flex>
                 </Space>
@@ -1173,7 +1165,7 @@ const ContainerDrawer = (props) => {
               }
             />
           </Card>
-        ),        
+        ),
         extra: (
           <span
             onClick={(e) => e.stopPropagation()}
@@ -1195,48 +1187,47 @@ const ContainerDrawer = (props) => {
         ),
       }
     : {
-      key: '4',
-      label: formatMessage({
-        id: 'core.Container_services',
-        defaultMessage: 'Container services',
-      }),
-      children: (
-        <Card hoverable className={styles.card} {...cardProps} key="cntservices">
-          <Card.Meta
-            description={
-              <ContainerServicesCostPredictions
-                selectedContainer={selectedContainer}
-                getLedgersFun={zbrtLedgersByCnt}
-                expDataSourceLoading={expDataSourceLoading}
-              />
-            }
-          />
-        </Card>
-      ),
-    };
+        key: '4',
+        label: formatMessage({
+          id: 'core.Container_services',
+          defaultMessage: 'Container services',
+        }),
+        children: (
+          <Card hoverable className={styles.card} {...cardProps} key="cntservices">
+            <Card.Meta
+              description={
+                <ContainerServicesCostPredictions
+                  selectedContainer={selectedContainer}
+                  getLedgersFun={zbrtLedgersByCnt}
+                  expDataSourceLoading={expDataSourceLoading}
+                />
+              }
+            />
+          </Card>
+        ),
+      };
 
-    const item5 = {
-      key: '5',
-      label: formatMessage({
-        id: 'core.Container_changes_log',
-        defaultMessage: 'Container Changes Log',
-      }),
-      children: (
-        <Card hoverable className={styles.card} {...cardProps} key="cntchangeslog">
-          <Card.Meta
-            description={
-              <ContainerChangesLog
-                selectedContainer={selectedContainer}
-                expDataSourceLoading={expDataSourceLoading}
-              />
-            }
-          />
-        </Card>
-      )
-    };
+  const item5 = {
+    key: '5',
+    label: formatMessage({
+      id: 'core.Container_changes_log',
+      defaultMessage: 'Container Changes Log',
+    }),
+    children: (
+      <Card hoverable className={styles.card} {...cardProps} key="cntchangeslog">
+        <Card.Meta
+          description={
+            <ContainerChangesLog
+              selectedContainer={selectedContainer}
+              expDataSourceLoading={expDataSourceLoading}
+            />
+          }
+        />
+      </Card>
+    ),
+  };
 
-    const collapse_items = [item1, item2, item3, item4, item5];
-
+  const collapse_items = [item1, item2, item3, item4, item5];
 
   return (
     <>

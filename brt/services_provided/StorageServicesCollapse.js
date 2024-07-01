@@ -27,9 +27,9 @@ const StorageServicesCollapse = (props) => {
     setOnAutoOnly(branchEndObjects(stRates?.only_automobile, []).slice());
     setOnAnyDirection(branchEndObjects(stRates?.any_direction, []).slice());
   }, [stRates]);
-  
+
   const item11 = {
-    key: "11",
+    key: '11',
     label: formatMessage({
       id: 'core.General-purposeCnts',
       defaultMessage: 'General-purpose containers',
@@ -54,18 +54,16 @@ const StorageServicesCollapse = (props) => {
                   },
                 };
               }}
-              rowClassName={
-                rowCN === 'cursorpointer' ? () => styles.cursorpointer : null
-              }
+              rowClassName={rowCN === 'cursorpointer' ? () => styles.cursorpointer : null}
             />
           }
         />
       </Card>
-    )
-  }
+    ),
+  };
 
   const item12 = {
-    key: "12",
+    key: '12',
     label: formatMessage({
       id: 'core.SpecializedCnts',
       defaultMessage: 'Specialized containers',
@@ -90,48 +88,36 @@ const StorageServicesCollapse = (props) => {
                   },
                 };
               }}
-              rowClassName={
-                rowCN === 'cursorpointer' ? () => styles.cursorpointer : null
-              }
+              rowClassName={rowCN === 'cursorpointer' ? () => styles.cursorpointer : null}
             />
           }
         />
       </Card>
-    )
-  }
-    const items1 = [item11, item12]
-
+    ),
+  };
+  const items1 = [item11, item12];
 
   const item1 = {
-    key: "1",
+    key: '1',
     label: formatMessage({
       id: 'core.OnArrival',
       defaultMessage: 'On arrival',
     }),
     children: (
       <Card hoverable className={styles.card} {...cardProps} key="arrivalcntset">
-          <Card.Meta
-            description={
-              <Collapse accordion items={items1} />
-            }
-          />
-        </Card>
-    )
+        <Card.Meta description={<Collapse accordion items={items1} />} />
+      </Card>
+    ),
   };
 
   const item21 = {
-    key: "21",
+    key: '21',
     label: formatMessage({
       id: 'core.General-purposeCnts',
       defaultMessage: 'General-purpose containers',
     }),
     children: (
-      <Card
-        hoverable
-        className={styles.card}
-        {...cardProps}
-        key="departurecntsetgeneral"
-      >
+      <Card hoverable className={styles.card} {...cardProps} key="departurecntsetgeneral">
         <Card.Meta
           description={
             <Table
@@ -150,77 +136,64 @@ const StorageServicesCollapse = (props) => {
                   },
                 };
               }}
-              rowClassName={
-                rowCN === 'cursorpointer' ? () => styles.cursorpointer : null
-              }
+              rowClassName={rowCN === 'cursorpointer' ? () => styles.cursorpointer : null}
             />
           }
         />
       </Card>
-    )
-  }
+    ),
+  };
 
   const item22 = {
-    key: "22",
+    key: '22',
     label: formatMessage({
       id: 'core.SpecializedCnts',
       defaultMessage: 'Specialized containers',
     }),
     children: (
-      <Card
-          hoverable
-          className={styles.card}
-          {...cardProps}
-          key="departurecntsetspecial"
-        >
-          <Card.Meta
-            description={
-              <Table
-                rowKey={(record) => record.nomenclature_key}
-                dataSource={onDepartureSpecial}
-                columns={columns}
-                pagination={false}
-                showHeader
-                size="small"
-                onRow={(record) => {
-                  return {
-                    onClick: () => {
-                      if (typeof onServiceSelect === 'function') {
-                        onServiceSelect(record);
-                      }
-                    },
-                  };
-                }}
-                rowClassName={
-                  rowCN === 'cursorpointer' ? () => styles.cursorpointer : null
-                }
-              />
-            }
-          />
-        </Card>
-    )
-  }
-    const items2 = [item21, item22]
+      <Card hoverable className={styles.card} {...cardProps} key="departurecntsetspecial">
+        <Card.Meta
+          description={
+            <Table
+              rowKey={(record) => record.nomenclature_key}
+              dataSource={onDepartureSpecial}
+              columns={columns}
+              pagination={false}
+              showHeader
+              size="small"
+              onRow={(record) => {
+                return {
+                  onClick: () => {
+                    if (typeof onServiceSelect === 'function') {
+                      onServiceSelect(record);
+                    }
+                  },
+                };
+              }}
+              rowClassName={rowCN === 'cursorpointer' ? () => styles.cursorpointer : null}
+            />
+          }
+        />
+      </Card>
+    ),
+  };
+  const items2 = [item21, item22];
 
   const item2 = {
-    key: "2",
+    key: '2',
     label: formatMessage({
       id: 'core.OnDeparture',
       defaultMessage: 'On departure',
     }),
     children: (
       <Card hoverable className={styles.card} {...cardProps} key="arrivalcntset">
-        <Card.Meta
-          description={
-            <Collapse accordion items={items2} />
-          }
-        />
+        <Card.Meta description={<Collapse accordion items={items2} />} />
       </Card>
-    )
+    ),
   };
 
   const item333 = {
-    key: "333",
+    key: '333',
     label: formatMessage({
       id: 'core.AutoOnly',
       defaultMessage: 'Auto only',
@@ -250,11 +223,11 @@ const StorageServicesCollapse = (props) => {
           }
         />
       </Card>
-    )
+    ),
   };
-     
+
   const item444 = {
-    key: "444",
+    key: '444',
     label: formatMessage({
       id: 'core.AnyDirection',
       defaultMessage: 'Any Direction',
@@ -284,14 +257,12 @@ const StorageServicesCollapse = (props) => {
           }
         />
       </Card>
-    )
+    ),
   };
 
-  const items = [item1, item2, item333, item444]
+  const items = [item1, item2, item333, item444];
 
-  return (
-    <Collapse accordion items={items} />
-  );
+  return <Collapse accordion items={items} />;
 };
 
 export default StorageServicesCollapse;

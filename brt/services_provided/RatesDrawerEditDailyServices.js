@@ -4,7 +4,7 @@ import { cardProps } from '@/pages/brt-portal/utils/props';
 import { branchEndObjects } from '@/pages/brt-portal/utils/subroutine';
 import { Button, Card, Collapse, Drawer, Form, Input, InputNumber, Table, message } from 'antd';
 import numeral from 'numeral';
-import { Children, Fragment, useEffect, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
 import ServicesPackCollapse from './ServicesPackCollapse';
@@ -146,11 +146,13 @@ const RatesDrawerEditDailyServices = (props) => {
   ];
 
   const item1 = {
-    key: "1",
-    label: "1. " + formatMessage({
-      id: 'core.ServicesPack',
-      defaultMessage: 'Services pack',
-    }),
+    key: '1',
+    label:
+      '1. ' +
+      formatMessage({
+        id: 'core.ServicesPack',
+        defaultMessage: 'Services pack',
+      }),
     children: (
       <Card hoverable className={styles.card} {...cardProps} key="cntoperations">
         <Card.Meta
@@ -163,15 +165,17 @@ const RatesDrawerEditDailyServices = (props) => {
           }
         />
       </Card>
-    )
+    ),
   };
-  
+
   const item2 = {
-    key: "2",
-    label: "2. " + formatMessage({
-      id: 'core.CraneOperations',
-      defaultMessage: 'Crane operations',
-    }),
+    key: '2',
+    label:
+      '2. ' +
+      formatMessage({
+        id: 'core.CraneOperations',
+        defaultMessage: 'Crane operations',
+      }),
     children: (
       <Card hoverable className={styles.card} {...cardProps} key="craneoperations">
         <Card.Meta
@@ -195,15 +199,17 @@ const RatesDrawerEditDailyServices = (props) => {
           }
         />
       </Card>
-    )
+    ),
   };
 
   const item3 = {
-    key: "3",
-    label: "3. " + formatMessage({
-      id: 'core.StorageServices',
-      defaultMessage: 'Storage services',
-    }),
+    key: '3',
+    label:
+      '3. ' +
+      formatMessage({
+        id: 'core.StorageServices',
+        defaultMessage: 'Storage services',
+      }),
     children: (
       <Card hoverable className={styles.card} {...cardProps} key="cntservices">
         <Card.Meta
@@ -216,15 +222,17 @@ const RatesDrawerEditDailyServices = (props) => {
           }
         />
       </Card>
-    )
+    ),
   };
 
   const item4 = {
-    key: "4",
-    label: "4. " + formatMessage({
-      id: 'core.CustomsStorageServices',
-      defaultMessage: 'Customs storage services',
-    }),
+    key: '4',
+    label:
+      '4. ' +
+      formatMessage({
+        id: 'core.CustomsStorageServices',
+        defaultMessage: 'Customs storage services',
+      }),
     children: (
       <Card hoverable className={styles.card} {...cardProps} key="svh_services">
         <Card.Meta
@@ -248,15 +256,17 @@ const RatesDrawerEditDailyServices = (props) => {
           }
         />
       </Card>
-    )
+    ),
   };
 
   const item5 = {
-    key: "5",
-    label: "5. " + formatMessage({
-      id: 'core.TransportationServices',
-      defaultMessage: 'Transportation services',
-    }),
+    key: '5',
+    label:
+      '5. ' +
+      formatMessage({
+        id: 'core.TransportationServices',
+        defaultMessage: 'Transportation services',
+      }),
     children: (
       <Card hoverable className={styles.card} {...cardProps} key="transportationservices">
         <Card.Meta
@@ -280,15 +290,17 @@ const RatesDrawerEditDailyServices = (props) => {
           }
         />
       </Card>
-    )
+    ),
   };
 
   const item6 = {
-    key: "6",
-    label: "6. " + formatMessage({
-      id: 'core.OtherServices',
-      defaultMessage: 'Other services',
-    }),
+    key: '6',
+    label:
+      '6. ' +
+      formatMessage({
+        id: 'core.OtherServices',
+        defaultMessage: 'Other services',
+      }),
     children: (
       <Card hoverable className={styles.card} {...cardProps} key="otherservices">
         <Card.Meta
@@ -312,15 +324,17 @@ const RatesDrawerEditDailyServices = (props) => {
           }
         />
       </Card>
-    )
+    ),
   };
 
   const item7 = {
-    key: "7",
-    label: "7. " + formatMessage({
-      id: 'core.WaggonTerminalParkingServices',
-      defaultMessage: 'Waggon Terminal Parking Services',
-    }),
+    key: '7',
+    label:
+      '7. ' +
+      formatMessage({
+        id: 'core.WaggonTerminalParkingServices',
+        defaultMessage: 'Waggon Terminal Parking Services',
+      }),
     children: (
       <Card hoverable className={styles.card} {...cardProps} key="waggon_terminal_parking">
         <Card.Meta
@@ -344,15 +358,17 @@ const RatesDrawerEditDailyServices = (props) => {
           }
         />
       </Card>
-    )
+    ),
   };
 
   const item8 = {
-    key: "8",
-    label: "8. " + formatMessage({
-      id: 'core.ContrailersServices',
-      defaultMessage: 'Contrailers',
-    }),
+    key: '8',
+    label:
+      '8. ' +
+      formatMessage({
+        id: 'core.ContrailersServices',
+        defaultMessage: 'Contrailers',
+      }),
     children: (
       <Card hoverable className={styles.card} {...cardProps} key="contrailers">
         <Card.Meta
@@ -376,11 +392,11 @@ const RatesDrawerEditDailyServices = (props) => {
           }
         />
       </Card>
-    )
+    ),
   };
 
-  const items = [item1, item2, item3, item4, item5, item6, item7, item8]
-  
+  const items = [item1, item2, item3, item4, item5, item6, item7, item8];
+
   return (
     <Drawer
       title={
@@ -471,11 +487,7 @@ const RatesDrawerEditDailyServices = (props) => {
         </Card>
       ) : null}
 
-      {rates && !selectedService ? (
-        <Collapse accordion items={items}>
-          
-        </Collapse>
-      ) : null}
+      {rates && !selectedService ? <Collapse accordion items={items}></Collapse> : null}
     </Drawer>
   );
 };

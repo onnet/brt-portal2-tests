@@ -155,10 +155,10 @@ export function zbrtContactApplications(params) {
       headers: JSON_HEADERS(),
       data: {
         data: params.data,
-      }
+      },
     });
   }
-  
+
   return kzRequest(`${accountsUrl(params)}/zbrt_contact_applications`, params);
 }
 
