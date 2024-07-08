@@ -1,12 +1,13 @@
 import { zbrtContactApplications, zbrtContacts } from '@/pages/brt-portal/services/zbrt';
 import { cardProps } from '@/pages/brt-portal/utils/props';
-import { CheckOutlined, CloseOutlined, UserAddOutlined, DeleteOutlined } from '@ant-design/icons';
-import { Card, Table, Tag, Popconfirm, Button } from 'antd';
+import { CheckOutlined, CloseOutlined, UserAddOutlined, DeleteOutlined, EditOutlined, StopOutlined } from '@ant-design/icons';
+import { Card, Table, Tag, Popconfirm, Button, Space, Tooltip } from 'antd';
 import { findPhoneNumbersInText } from 'libphonenumber-js';
 import { Fragment, useEffect, useState } from 'react';
 import { connect, useIntl } from 'umi';
 import BRTChildUserDetailsDrawer from '../components/BRTChildUserDetailsDrawer';
 import CreateUserDrawer from './CreateAccountContactApplicationDrawer';
+import EditUserDrawer from './EditAccountContactApplicationDrawer';
 import styles from './style.less';
 
 const AccountContacts = (props) => {
@@ -16,6 +17,8 @@ const AccountContacts = (props) => {
   const [selectedUser, setSelectedUser] = useState(false);
   const { formatMessage } = useIntl();
   const [isCreateDrawerVisible, setIsCreateDrawerVisible] = useState(false);
+  const [isEditDrawerVisible, setIsEditDrawerVisible] = useState(false);
+  const [isEditUser, setIsEditUser] = useState([]);
 
   const { settings, child_account } = props;
 
@@ -53,6 +56,47 @@ const AccountContacts = (props) => {
         method: 'DELETE',
         data: {
           user_id: id,
+          type: "delete",
+        },
+      })
+        .then((resp) => {
+          if (isSubscribed) {
+            if (kz_account?.data?.id) {
+              zbrtContacts({
+                account_id: kz_account.data.id,
+                method: 'GET',
+              })
+                .then((resp) => {
+                  if (isSubscribed) {
+                    setDataSource(resp);
+                    console.log(
+                      `zbrtContacts kz_account.data.id: ${kz_account.data.id} resp: `,
+                      resp,
+                    );
+                  }
+                })
+                .catch(() => console.log('Oops errors!'));
+            }
+            console.log(
+              `zbrtContactApplications kz_account.data.id: ${kz_account.data.id} resp: `,
+              resp,
+            );
+          }
+        })
+        .catch(() => console.log('Oops errors!'));
+    }
+  }
+
+  function blockAccountUser(id) {
+    let isSubscribed = true;
+    if (typeof id !== 'undefined') {
+      zbrtContactApplications({
+        account_id: child_account.data.id,
+      //  account_id: kz_account.data.id,
+        method: 'DELETE',
+        data: {
+          user_id: id,
+          type: "block",
         },
       })
         .then((resp) => {
@@ -176,31 +220,84 @@ const AccountContacts = (props) => {
         ),
     },
     {
-      title: formatMessage({ id: 'core.Delete', defaultMessage: 'Delete' }),
+      title: "",
       key: 'delete',
       align: 'center',
       render: (text, record) =>
         record.is_delete_sent !== true ? (
-          <Popconfirm
-            title={`${formatMessage({
-              id: 'core.DeleteUser',
-              defaultMessage: 'Do you want to delete this user',
-            })}?`}
-            okText={formatMessage({ id: 'core.Delete', defaultMessage: 'Delete' })}
-            cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
-            onConfirm={() => {
-              console.log('Confirmed delete record: ', record);
-              console.log('Confirmed delete user record.id: ', record.id);
-              deleteAccountUser(record.id);
-            }}
-          >
-            <Button
-              danger
-              type="link"
-              size="small"
-              icon={<DeleteOutlined style={{ color: settings.primaryColor }} />}
-            />
-          </Popconfirm>
+          <Space>
+            <Tooltip title={formatMessage({
+                id: 'core.EditUser',
+                defaultMessage: 'Edit user',
+              })}
+            >
+              <Button
+                danger
+                type="link"
+                size="small"
+                icon={
+                  <EditOutlined
+                    style={{ color: settings.primaryColor }}
+                    onClick={() => {
+                      setIsEditDrawerVisible(true);
+                      setIsEditUser(record);
+                    }}
+                  />}
+              />
+            </Tooltip>
+            <Popconfirm
+              title={formatMessage({
+                id: 'core.BlockUserAsk',
+                defaultMessage: 'Do you want to block this user?',
+              })}
+              okText={formatMessage({ id: 'core.Block', defaultMessage: 'Block' })}
+              cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+              onConfirm={() => {
+                console.log('Confirmed block record: ', record);
+                console.log('Confirmed block user record.id: ', record.id);
+                blockAccountUser(record.id);
+              }}
+            >
+              <Tooltip title={formatMessage({
+                id: 'core.BlockUser',
+                defaultMessage: 'Block user',
+              })}
+              >
+                <Button
+                  danger
+                  type="link"
+                  size="small"
+                  icon={<StopOutlined style={{ color: settings.primaryColor }} />}
+                />
+              </Tooltip>
+            </Popconfirm>
+            <Popconfirm
+             title={formatMessage({
+                id: 'core.DeleteUserAsk',
+                defaultMessage: 'Do you want to delete this user?',
+              })}
+              okText={formatMessage({ id: 'core.Delete', defaultMessage: 'Delete' })}
+              cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+              onConfirm={() => {
+                console.log('Confirmed delete record: ', record);
+                console.log('Confirmed delete user record.id: ', record.id);
+                deleteAccountUser(record.id);
+              }}
+            >
+              <Tooltip title={formatMessage({
+                  id: 'core.DeleteUser',
+                  defaultMessage: 'Delete user',
+                })}
+              >
+                <Button
+                  danger
+                  type="link"
+                  size="small"
+                  icon={<DeleteOutlined style={{ color: settings.primaryColor }} />}
+                />
+              </Tooltip>
+            </Popconfirm>
+          </Space>  
         ) : null,
     },
   ];
@@ -243,6 +340,12 @@ const AccountContacts = (props) => {
               <CreateUserDrawer
                 isCreateDrawerVisible={isCreateDrawerVisible}
                 setIsCreateDrawerVisible={setIsCreateDrawerVisible}
+              />
+              <EditUserDrawer
+                isEditDrawerVisible={isEditDrawerVisible}
+                setIsEditDrawerVisible={setIsEditDrawerVisible}
+                isEditUser={isEditUser}
+                setIsEditUser={setIsEditUser}
               />
             </Fragment>
           }
