@@ -139,7 +139,16 @@ export function zbrtContacts(params) {
 }
 
 export function zbrtContactApplications(params) {
-  if (params.method === 'PUT' || params.method === 'POST') {
+  if (params.method === 'PUT') {
+    const url = `${accountsUrl(params)}/zbrt_contact_applications`;
+    return request(url, {
+      method: params.method,
+      headers: JSON_HEADERS(),
+      data: params.data,
+    });
+  }
+
+  if (params.method === 'POST') {
     const url = `${accountsUrl(params)}/zbrt_contact_applications`;
     return request(url, {
       method: params.method,
