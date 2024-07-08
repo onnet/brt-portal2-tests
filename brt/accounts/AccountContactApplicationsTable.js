@@ -83,7 +83,7 @@ const AccountContactApplicationsTable = (props) => {
       key: 'email',
       align: 'center',
       render: (text, record) => {
-        return email ? (
+        return record.email ? (
           <Tag key={record.email} color1={settings.primaryColor} style={{ marginRight: '0.5em' }}>
             <a href={`mailto:${record.email}`}>{record.email}</a>
           </Tag>

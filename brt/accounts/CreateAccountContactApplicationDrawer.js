@@ -1,5 +1,5 @@
 import { cardProps } from '@/pages/brt-portal/utils/props';
-import { App, Button, Card, Checkbox, Col, Drawer, Form, Input, Row, Select } from 'antd';
+import { App, Button, Card, Checkbox, Col, Drawer, Form, Input, Row, Select, Tabs } from 'antd';
 import React, { useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
@@ -111,45 +111,10 @@ const CreateAccountContactApplicationDrawerData = (props) => {
     }
   };
 
-  return (
-    <Drawer
-      title={
-        <b style={{ color: settings.primaryColor }}>
-          {formatMessage({
-            id: 'core.Create_contact_application',
-            defaultMessage: 'Create contact application',
-          })}
-        </b>
-      }
-      width={isSmallDevice ? '100%' : '50%'}
-      placement="right"
-      onClose={onCloseCancel}
-      open={isCreateDrawerVisible}
-      //     bodyStyle={{ paddingBottom: 80 }}
-      styles={{
-        body: {
-          paddingBottom: 80,
-        },
-      }}
-      footer={
-        <div
-          style={{
-            textAlign: 'right',
-          }}
-        >
-          <Button onClick={onCloseSubmit} type="primary">
-            {formatMessage({
-              id: 'core.Create_contact_application',
-              defaultMessage: 'Create contact application',
-            })}
-          </Button>
-        </div>
-      }
-    >
-      <AccountContactApplicationsTable
-        key="AccountContactApplicationsTable"
-        isCreateDrawerVisible={isCreateDrawerVisible}
-      />
+  const item1={
+    key: '1',
+    label: 'Create',
+    children: (
       <Card hoverable className={styles.card} {...cardProps}>
         <Form
           layout="vertical"
@@ -367,7 +332,60 @@ const CreateAccountContactApplicationDrawerData = (props) => {
             </Col>
           </Row>
         </Form>
+        <div
+          style={{
+            textAlign: 'right',
+          }}
+        >
+          <Button onClick={onCloseSubmit} type="primary">
+            {formatMessage({
+              id: 'core.Create_contact_application',
+              defaultMessage: 'Create contact application',
+            })}
+          </Button>
+        </div>
       </Card>
+    )
+  }
+
+  const item2={
+    key: '2',
+    label: 'Requests',
+    children: (
+      <AccountContactApplicationsTable
+        key="AccountContactApplicationsTable"
+        isCreateDrawerVisible={isCreateDrawerVisible}
+      />
+    )
+  } 
+
+  const items = [item1, item2];
+
+  return (
+    <Drawer
+      title={
+        <b style={{ color: settings.primaryColor }}>
+          {formatMessage({
+            id: 'core.Create_contact_application',
+            defaultMessage: 'Create contact application',
+          })}
+        </b>
+      }
+      width={isSmallDevice ? '100%' : '50%'}
+      placement="right"
+      onClose={onCloseCancel}
+      open={isCreateDrawerVisible}
+      //     bodyStyle={{ paddingBottom: 80 }}
+      styles={{
+        body: {
+          paddingBottom: 80,
+        },
+      }}
+    >
+      <Tabs
+        type="card"
+        items={items}
+      />
     </Drawer>
   );
 };
