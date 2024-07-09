@@ -38,22 +38,22 @@ const EditAccountContactApplicationDrawerData = (props) => {
 
   const onFinish = (values) => {
     console.log(values);
-    if (typeof values.brt_www === 'undefined') {
+    if (typeof values.brt_www === 'undefined' || values.brt_www === null) {
       values.brt_www = false;
     }
-    if (typeof values.tos_www === 'undefined') {
+    if (typeof values.tos_www === 'undefined' || values.tos_www === null) {
       values.tos_www = false;
     }
-    if (typeof values.operator === 'undefined') {
+    if (typeof values.operator === 'undefined' || values.operator === null) {
       values.operator = false;
     }
-    if (typeof values.auto_carrier === 'undefined') {
+    if (typeof values.auto_carrier === 'undefined' || values.auto_carrier === null) {
       values.auto_carrier = false;
     }
-    if (typeof values.cargo_owner === 'undefined') {
+    if (typeof values.cargo_owner === 'undefined' || values.cargo_owner === null) {
       values.cargo_owner = false;
     }
-    if (typeof values.transportation_organizer === 'undefined') {
+    if (typeof values.transportation_organizer === 'undefined' || values.transportation_organizer === null) {
       values.transportation_organizer = false;
     }
     const userDataBag = {
@@ -105,7 +105,7 @@ const EditAccountContactApplicationDrawerData = (props) => {
         setIsEditDrawerVisible(false);
     //  }
     });
-    formRef.current.resetFields();
+    formRef.resetFields();
   };
 
   const inputStyle = { maxWidth: '100%' };
@@ -168,37 +168,44 @@ const EditAccountContactApplicationDrawerData = (props) => {
           ref={formRef}
           initialValues={{
             remember: true,
-            ['role']: isEditUser.contact?.roles.MDM_Key,
+            ['role']: isEditUser.contact?.roles?.MDM_Key,
             last_name: isEditUser.contact?.surname,
             first_name: isEditUser.contact?.first_name,
             middle_name: isEditUser.contact?.patronymic,
-            work_phone: isEditUser.contact?.phone[0].replace(/[^\d.]/ig, ''),
+            work_phone: isEditUser.contact?.phone.length > 0 ?
+              isEditUser.contact?.phone[0].replace(/[^\d.]/ig, '')
+              :
+              null,
             email: isEditUser.contact?.email,
             confirm_email: isEditUser.contact?.email,
             brt_www: isEditUser.contact?.brt_www ?
-                "checked"
+                true
                 :
-                null,
+                false,
             tos_www: isEditUser.contact?.tos_www ?
-                "checked"
+                true
                 :
-                null,
+                false,
             operator: isEditUser.contact?.operator ?
-                "checked"
+                true
                 :
-                null,
+                false,
             auto_carrier: isEditUser.contact?.auto_carrier ?
-                "checked"
+                true
                 :
-                null,
+                false,
             cargo_owner: isEditUser.contact?.cargo_owner ?
-                "checked"
+                true
                 :
-                null,
+                false,
             auto_carrier: isEditUser.contact?.auto_carrier ?
-                "checked"
+                true
                 :
-                null          
+                false,
+            transportation_organizer: isEditUser.contact?.transportation_organizer ?
+                true
+                :
+                false          
           }}
         >
           <Row gutter={24}>
@@ -263,7 +270,12 @@ const EditAccountContactApplicationDrawerData = (props) => {
               <Form.Item
                 name="work_phone"
                 label={formatMessage({ id: 'core.Phone', defaultMessage: 'Phone' })}
-                value={isEditUser.contact?.phone[0].replace(/[^\d.]/ig, '')}
+                value={
+                  isEditUser.contact?.phone.length > 0 ?
+                    isEditUser.contact?.phone[0].replace(/[^\d.]/ig, '')
+                    :
+                    null
+                  }
                 rules={[
                   {
                     required: true,
@@ -292,7 +304,7 @@ const EditAccountContactApplicationDrawerData = (props) => {
               <Form.Item
                 name="email"
                 label={formatMessage({ id: 'core.Email', defaultMessage: 'Email' })}
-                value={isEditUser.contact?.email}
+                
                 rules={[
                   {
                     type: 'email',
