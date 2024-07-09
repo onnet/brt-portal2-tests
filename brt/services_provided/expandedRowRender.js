@@ -1,4 +1,3 @@
-import { zbrtDailyFeeManualDiscount } from '@/pages/brt-portal/services/zbrt';
 import { CheckOutlined,
     ClearOutlined,
     DeleteOutlined,
@@ -6,11 +5,8 @@ import { CheckOutlined,
     EyeInvisibleOutlined,
     EyeOutlined,
     ReloadOutlined,
-    SendOutlined,
-    WarningOutlined, } from '@ant-design/icons';
+} from '@ant-design/icons';
 import { Button,
-    Card,
-    DatePicker,
     Flex,
     Input,
     Popconfirm,
@@ -28,21 +24,14 @@ import {
   zbrtDailyFeeNoOtherServicesCalc,
   zbrtDailyFeeNoSetOfServicesCalc,
   zbrtDailyFeeNoStorageServicesCalc,
-  zbrtDailyFeeTo1C,
-  zbrtDailyFeeToDv,
-  zbrtsDailyFee,
   zbrtsDailyFeeDoc,
 } from '@/pages/brt-portal/services/zbrt';
 import dayjs from 'dayjs';
-import quarterOfYear from 'dayjs/plugin/quarterOfYear';
 import * as _ from 'lodash';
 import numeral from 'numeral';
 import { Fragment, useEffect, useRef, useState } from 'react';
-import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
-import PageContainerExtra from '../components/PageContainerExtra';
-import PageContainerSubTitle from '../components/PageContainerSubTitle';
 import ServicesProvidedChangesLogDrawer from '../components/ServicesProvidedChangesLogDrawer';
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import ServiceDiscountField from './ServiceDiscountField';
