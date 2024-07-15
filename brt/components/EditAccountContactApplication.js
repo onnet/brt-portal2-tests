@@ -1,5 +1,5 @@
 import { cardProps } from '@/pages/brt-portal/utils/props';
-import { App, Button, Card, Checkbox, Col, Drawer, Form, Input, Row, Select, Space, Table, Popconfirm } from 'antd';
+import { App, Button, Card, Checkbox, Col, Form, Input, Row, Select, Space, Flex, Table, Popover, Popconfirm } from 'antd';
 import React, { useEffect, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
@@ -25,6 +25,10 @@ const EditAccountContactApplicationData = (props) => {
   const [phoneSource, setPhoneSource] = useState([]);
   const [workPhoneSource, setWorkPhoneSource] = useState([]);
   const [addPhoneValue, setAddPhoneValue] = useState("");
+  const [addPhoneOpen, setAddPhoneOpen] = useState(false);
+  const [addPhoneButtonDisabled, setAddPhoneButtonDisabled] = useState(true);
+  const [addWorkPhoneOpen, setAddWorkPhoneOpen] = useState(false);
+  const [addWorkPhoneButtonDisabled, setAddWorkPhoneButtonDisabled] = useState(true);
   const [emailChange, setEmailChange] = useState("");
   const [selectedContact, setSelectedContact] = useState(false);
 
@@ -71,9 +75,12 @@ const EditAccountContactApplicationData = (props) => {
       }
       setWorkPhoneSource(tmpWorkPhone);
     }
-  if(formRef.current !== null) {
+    if(formRef.current !== null) {
       formRef.current.resetFields();
     }
+    setAddPhoneValue("");
+    setAddPhoneButtonDisabled(true);
+    setAddWorkPhoneButtonDisabled(true);
   }, [selectedContact])
   
     console.log(phoneSource);
@@ -85,6 +92,11 @@ const EditAccountContactApplicationData = (props) => {
 
   const onCloseSubmit = () => {
     formRef.current.submit();
+    setAddPhoneValue("");
+    setWorkPhoneSource([]);
+    setPhoneSource([]);
+    setAddPhoneButtonDisabled(true);
+    setAddWorkPhoneButtonDisabled(true);
     onBRTChildUserDetailsDrawerClose();
   };
 
@@ -176,6 +188,11 @@ const EditAccountContactApplicationData = (props) => {
         }) + '!',
       );
     }
+    setAddPhoneValue("");
+    setWorkPhoneSource([]);
+    setPhoneSource([]);
+    setAddPhoneButtonDisabled(true);
+    setAddWorkPhoneButtonDisabled(true);
     onBRTChildUserDetailsDrawerClose();
   //  formRef.current.resetFields();
   };
@@ -186,14 +203,22 @@ const EditAccountContactApplicationData = (props) => {
   const phoneCheck = (val) => {
     if (val.match(/^\d{0,11}$/)) {
       setAddPhoneValue(val);
+      if (val.length === 11) {
+        setAddPhoneButtonDisabled(false);
+        setAddWorkPhoneButtonDisabled(false);
+      } else {
+        setAddPhoneButtonDisabled(true);
+        setAddWorkPhoneButtonDisabled(true);
+      }
     } else {
       setAddPhoneValue(val.substring(0, val.length - 1));
+      setAddPhoneButtonDisabled(true);
+      setAddWorkPhoneButtonDisabled(true);
       console.log(
         'Digits only, no more 11 digits' + val.substring(0, val.length - 1) + ' ' + addPhoneValue,
       );
     }
   };
-
 
 const addPhone = (phone) => {
   if (phone.substring(0,1) !== "+" && phone.length === 11) {
@@ -262,60 +287,82 @@ const columns = [
           id: 'core.Phone',
           defaultMessage: 'Phone',
         })}
-        <Popconfirm
-          title={formatMessage({
-            id: 'core.AddPhone',
-            defaultMessage: 'Insert Phone Number',
-          })}
-          description={
-            <Form
-              ref={formRefPhone}
-            >
-              <Form.Item
-                name="phone"
-                label={formatMessage({ id: 'core.Phone', defaultMessage: 'Phone' })}
-                value={
-                  selectedContact.contact?.phone.length > 0 ?
-                    selectedContact.contact?.phone[0].replace(/[^\d.]/ig, '')
-                    :
-                    null
-                  }
-                rules={[
-                  {
-                    required: true,
-                    message: 'Please input your phone number!',
-                  },
-                  {
-                    len: 11,
-                    message: '11 Digits only!',
-                  },
-                  {
-                    pattern: /\d{0,11}$/,
-                    message: 'Digits only!',
-                  },
-                ]}
-                hasFeedback
+        <Popover
+            title={formatMessage({
+              id: 'core.AddPhone',
+              defaultMessage: 'Insert Phone Number',
+            })}
+            content={
+              <Space direction="vertical">
+                <Form
+                ref={formRefPhone}
               >
-                <Input
-                  style={inputStyle}
-                  prefix="+"
-                  placeholder={'79012345678'}
-                  onChange={(e) => phoneCheck(e.target.value)}
-                  value={addPhoneValue}
-                />
-              </Form.Item>
-            </Form>
-          }
-          onConfirm={() => { addPhone(addPhoneValue)} }
-          onCancel={() => {
-            setAddPhoneValue("");
-            formRefPhone.current.resetFields();
-          }}
-        >
-          <PlusCircleOutlined
-            style={{ color: settings.primaryColor }}
-          />
-        </Popconfirm>
+                <Form.Item
+                  name="phone"
+                  label={formatMessage({ id: 'core.Phone', defaultMessage: 'Phone' })}
+                  rules={[
+                    {
+                      required: true,
+                      message: 'Please input your phone number!',
+                    },
+                    {
+                      len: 11,
+                      message: '11 Digits only!',
+                    },
+                    {
+                      pattern: new RegExp(/^[0-9]+$/),
+                      message: 'Digits only!',
+                    },
+                  ]}
+                  hasFeedback
+                >
+                  <Input
+                    style={inputStyle}
+                    prefix="+"
+                    placeholder={'79012345678'}
+                    onChange={(e) => phoneCheck(e.target.value)}
+                    value={addPhoneValue}
+                  />
+                </Form.Item>
+              </Form>
+              <Flex gap="small" size="small" justify="flex-end">
+              <Button
+                size="small"
+                onClick={() => {
+                  setAddPhoneValue("");
+                  formRefPhone.current.resetFields();
+                  setAddPhoneOpen(false);
+                  setAddPhoneButtonDisabled(true);
+                }}
+              >
+                {formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+              </Button>
+              <Button
+                type="primary"
+                size="small"
+                onClick={() => {
+                  addPhone(addPhoneValue);
+                  setAddPhoneOpen(false);
+                  setAddPhoneButtonDisabled(true);
+                }}
+                disabled={addPhoneButtonDisabled}
+              >
+                {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
+              </Button>
+              </Flex>
+              </Space>
+            }
+            trigger="click"
+            open={addPhoneOpen}
+            onOpenChange={(e) => {
+              setAddPhoneOpen(e);
+              setAddPhoneButtonDisabled(true);
+            }}
+          >
+            <PlusCircleOutlined
+              style={{ color: settings.primaryColor }}
+            />
+          </Popover>
       </Space>
     ),
     key: 'phone',
@@ -342,60 +389,82 @@ const work_columns = [
         id: 'core.WorkPhone',
         defaultMessage: 'Work Phone',
       })}
-        <Popconfirm
-          title={formatMessage({
-            id: 'core.AddWorkPhone',
-            defaultMessage: 'Insert Work Phone Number',
-          })}
-          description={
-            <Form
-              ref={formRefPhone}
-            >
-              <Form.Item
-                name="work_phone"
-                label={formatMessage({ id: 'core.WorkPhone', defaultMessage: 'Work Phone' })}
-                value={
-                  selectedContact.contact?.phone.length > 0 ?
-                    selectedContact.contact?.phone[0].replace(/[^\d.]/ig, '')
-                    :
-                    null
-                  }
-                rules={[
-                  {
-                    required: true,
-                    message: 'Please input your work phone number!',
-                  },
-                  {
-                    len: 11,
-                    message: '11 Digits only!',
-                  },
-                  {
-                    pattern: /\d{0,11}$/,
-                    message: 'Digits only!',
-                  },
-                ]}
-                hasFeedback
+        <Popover
+            title={formatMessage({
+              id: 'core.AddWorkPhone',
+              defaultMessage: 'Insert Work Phone Number',
+            })}
+            content={
+              <Space direction="vertical">
+                <Form
+                ref={formRefPhone}
               >
-                <Input
-                  style={inputStyle}
-                  prefix="+"
-                  placeholder={'79012345678'}
-                  onChange={(e) => phoneCheck(e.target.value)}
-                  value={addPhoneValue}
-                />
-              </Form.Item>
-            </Form>
-          }
-          onConfirm={() => { addWorkPhone(addPhoneValue)} }
-          onCancel={() => {
-            setAddPhoneValue("");
-            formRefPhone.current.resetFields();
-          }}
-        >
-          <PlusCircleOutlined
-            style={{ color: settings.primaryColor }}
-          />
-        </Popconfirm>
+                <Form.Item
+                  name="phone"
+                  label={formatMessage({ id: 'core.WorkPhone', defaultMessage: 'Work Phone' })}
+                  rules={[
+                    {
+                      required: true,
+                      message: 'Please input your work phone number!',
+                    },
+                    {
+                      len: 11,
+                      message: '11 Digits only!',
+                    },
+                    {
+                      pattern: new RegExp(/^[0-9]+$/),
+                      message: 'Digits only!',
+                    },
+                  ]}
+                  hasFeedback
+                >
+                  <Input
+                    style={inputStyle}
+                    prefix="+"
+                    placeholder={'79012345678'}
+                    onChange={(e) => phoneCheck(e.target.value)}
+                    value={addPhoneValue}
+                  />
+                </Form.Item>
+              </Form>
+              <Flex gap="small" size="small" justify="flex-end">
+              <Button
+                size="small"
+                onClick={() => {
+                  setAddPhoneValue("");
+                  formRefPhone.current.resetFields();
+                  setAddWorkPhoneOpen(false);
+                  setAddWorkPhoneButtonDisabled(true);
+                }}
+              >
+                {formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+              </Button>
+              <Button
+                type="primary"
+                size="small"
+                onClick={() => {
+                  addWorkPhone(addPhoneValue);
+                  setAddWorkPhoneOpen(false);
+                  setAddWorkPhoneButtonDisabled(true);
+                }}
+                disabled={addWorkPhoneButtonDisabled}
+              >
+                {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
+              </Button>
+              </Flex>
+              </Space>
+            }
+            trigger="click"
+            open={addWorkPhoneOpen}
+            onOpenChange={(e) => {
+              setAddWorkPhoneOpen(e);
+              setAddWorkPhoneButtonDisabled(true);
+            }}
+          >
+            <PlusCircleOutlined
+              style={{ color: settings.primaryColor }}
+            />
+          </Popover>
       </Space>
     ),
     key: 'work_phone',
