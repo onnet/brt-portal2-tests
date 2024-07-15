@@ -1,14 +1,16 @@
-import { zbrtUser, zbrtUserBRT, zbrtUserVariables } from '@/pages/brt-portal/services/zbrt';
+import { zbrtUser, zbrtUserBRT, zbrtUserVariables, zbrtContactApplications } from '@/pages/brt-portal/services/zbrt';
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps, reactJsonProps } from '@/pages/brt-portal/utils/props';
-import { RedoOutlined } from '@ant-design/icons';
-import { Button, Card, Collapse, Drawer, Popconfirm, Switch, message } from 'antd';
+import { RedoOutlined, StopOutlined, DeleteOutlined } from '@ant-design/icons';
+import { Button, Card, Collapse, Drawer, Popconfirm, Switch, message, Space, Tooltip } from 'antd';
 import * as _ from 'lodash';
 import { useEffect, useState } from 'react';
 import ReactJson from 'react-json-view';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
 import ResellerUploadUserMCHD from '../../components/UsersList/ResellerUploadUserMCHD';
+import EditUserDrawer from './EditAccountContactApplication';
+
 
 const { Panel } = Collapse;
 
@@ -61,6 +63,86 @@ const BRTChildUserDetailsDrawer = (props) => {
     width: '50%',
     textAlign: 'center',
   };
+
+  function deleteAccountUser(id) {
+    let isSubscribed = true;
+    if (typeof id !== 'undefined') {
+      zbrtContactApplications({
+        account_id: child_account.data.id,
+      //  account_id: kz_account.data.id,
+        method: 'DELETE',
+        data: {
+          user_id: id,
+          type: "delete",
+        },
+      })
+        .then((resp) => {
+          if (isSubscribed) {
+            if (kz_account?.data?.id) {
+              zbrtContacts({
+                account_id: kz_account.data.id,
+                method: 'GET',
+              })
+                .then((resp) => {
+                  if (isSubscribed) {
+                    setDataSource(resp);
+                    console.log(
+                      `zbrtContacts kz_account.data.id: ${kz_account.data.id} resp: `,
+                      resp,
+                    );
+                  }
+                })
+                .catch(() => console.log('Oops errors!'));
+            }
+            console.log(
+              `zbrtContactApplications kz_account.data.id: ${kz_account.data.id} resp: `,
+              resp,
+            );
+          }
+        })
+        .catch(() => console.log('Oops errors!'));
+    }
+  }
+
+  function blockAccountUser(id) {
+    let isSubscribed = true;
+    if (typeof id !== 'undefined') {
+      zbrtContactApplications({
+        account_id: child_account.data.id,
+      //  account_id: kz_account.data.id,
+        method: 'DELETE',
+        data: {
+          user_id: id,
+          type: "block",
+        },
+      })
+        .then((resp) => {
+          if (isSubscribed) {
+            if (kz_account?.data?.id) {
+              zbrtContacts({
+                account_id: kz_account.data.id,
+                method: 'GET',
+              })
+                .then((resp) => {
+                  if (isSubscribed) {
+                    setDataSource(resp);
+                    console.log(
+                      `zbrtContacts kz_account.data.id: ${kz_account.data.id} resp: `,
+                      resp,
+                    );
+                  }
+                })
+                .catch(() => console.log('Oops errors!'));
+            }
+            console.log(
+              `zbrtContactApplications kz_account.data.id: ${kz_account.data.id} resp: `,
+              resp,
+            );
+          }
+        })
+        .catch(() => console.log('Oops errors!'));
+    }
+  }
 
   const onRoleChange = (checked, role) => {
     setIsLoading({ [role]: true });
@@ -210,6 +292,76 @@ const BRTChildUserDetailsDrawer = (props) => {
     children: <ResellerUploadUserMCHD owner_id={selectedUser.id} />,
   };
   items.push(item_upload_mchd);
+
+  const item_edit_contact = {
+    key: 'edit_contact',
+    label: (
+      <Space>
+        {formatMessage({
+          id: 'core.EditUser',
+          defaultMessage: 'Edit User',
+        })}
+        <Popconfirm
+          title={formatMessage({
+            id: 'core.BlockUserAsk',
+            defaultMessage: 'Do you want to block this user?',
+          })}
+          okText={formatMessage({ id: 'core.Block', defaultMessage: 'Block' })}
+          cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+          onConfirm={() => {
+            console.log('Confirmed block selectedUser: ', selectedUser);
+            console.log('Confirmed block user selectedUser.id: ', selectedUser.id);
+            blockAccountUser(selectedUser.id);
+          }}
+        >
+          <Tooltip title={
+            formatMessage({
+              id: 'core.BlockUser',
+              defaultMessage: 'Block user',
+            })}
+          >
+            <Button
+              danger
+              type="link"
+              size="small"
+              icon={<StopOutlined style={{ color: settings.primaryColor }} />}
+            />
+          </Tooltip>
+        </Popconfirm>
+        <Popconfirm
+          title={formatMessage({
+            id: 'core.DeleteUserAsk',
+            defaultMessage: 'Do you want to delete this user?',
+          })}
+          okText={formatMessage({ id: 'core.Delete', defaultMessage: 'Delete' })}
+          cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+          onConfirm={() => {
+            console.log('Confirmed delete selectedUser: ', selectedUser);
+            console.log('Confirmed delete user selectedUser.id: ', selectedUser.id);
+            deleteAccountUser(selectedUser.id);
+          }}
+        >
+          <Tooltip title={formatMessage({
+              id: 'core.DeleteUser',
+              defaultMessage: 'Delete user',
+            })}
+          >
+            <Button
+              danger
+              type="link"
+              size="small"
+              icon={<DeleteOutlined style={{ color: settings.primaryColor }} />}
+            />
+          </Tooltip>
+        </Popconfirm>
+      </Space>
+      ),
+    children: <EditUserDrawer
+      selectedUser={selectedUser}
+      onBRTChildUserDetailsDrawerClose={onBRTChildUserDetailsDrawerClose}
+    />,
+  };
+  items.push(item_edit_contact);
 
   if (authority?.currentAuthority?.includes('show_tech_details')) {
     const item3 = {

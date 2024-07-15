@@ -167,6 +167,12 @@ export function zbrtContactApplications(params) {
       },
     });
   }
+  console.log(params.method);
+  console.log(params.contact_id);
+  if (params.method === 'GET' && params.contact_id) {
+    console.log(params.contact_id);
+    return kzRequest(`${accountsUrl(params)}/zbrt_contact_applications?contact_id=${params.contact_id}`, params);
+  }
 
   return kzRequest(`${accountsUrl(params)}/zbrt_contact_applications`, params);
 }
