@@ -1,0 +1,739 @@
+import { cardProps } from '@/pages/brt-portal/utils/props';
+import { App, Button, Card, Checkbox, Col, Drawer, Form, Input, Row, Select, Space, Table, Popconfirm } from 'antd';
+import React, { useEffect, useState } from 'react';
+import { useMediaQuery } from 'react-responsive';
+import { connect, useIntl } from 'umi';
+import { zbrtContactApplications } from '../../services/zbrt';
+import { PlusCircleOutlined, DeleteOutlined, EditOutlined } from '@ant-design/icons';
+import styles from '../style.less';
+
+const EditAccountContactApplicationData = (props) => {
+  console.log(props);
+  const {
+    dispatch,
+    selectedUser,
+    settings,
+    child_account,
+    onBRTChildUserDetailsDrawerClose
+  } = props;
+  
+  const { formatMessage } = useIntl();
+  const formRef = React.createRef();
+  const formRefPhone = React.createRef();
+  const formRefEmail = React.createRef();
+  const { message } = App.useApp();
+  const [phoneSource, setPhoneSource] = useState([]);
+  const [workPhoneSource, setWorkPhoneSource] = useState([]);
+  const [addPhoneValue, setAddPhoneValue] = useState("");
+  const [emailChange, setEmailChange] = useState("");
+  const [selectedContact, setSelectedContact] = useState(false);
+
+  function setContactData() {
+    console.log('Inside setContact selectedContactId:', selectedUser.id);
+    if (selectedUser !== false) {
+      zbrtContactApplications({
+        account_id: child_account.data?.id ? child_account.data?.id : maybe_account_id,
+        contact_id: selectedUser.id,
+        method: 'GET',
+      })
+        .then((contact_resp) => {
+          console.log('setContact zbrtContactApplications resp: ', contact_resp);
+          setSelectedContact(contact_resp.data);
+        })
+        .catch(() => {
+          console.log('Oops errors!');
+          setSelectedContact(false);
+        });
+    }
+  }
+
+  useEffect(() => {
+    setContactData();
+  }, [selectedUser])
+
+  useEffect(() => {
+    console.log(selectedContact);
+    console.log(phoneSource.length);
+    console.log(selectedContact.contact?.phone);
+    if(Array.isArray(selectedContact.contact?.phone) && selectedContact.contact?.phone?.length > 0) {
+      let tmpPhone=[];
+      for(let i=0;i<selectedContact.contact?.phone.length;i++){
+        tmpPhone.push({key: `phone_${i}`, value: selectedContact.contact?.phone[i]});
+      }
+      setPhoneSource(tmpPhone);
+    }
+    console.log(workPhoneSource.length);
+    console.log(selectedContact.contact?.work_phone);
+    if(Array.isArray(selectedContact.contact?.work_phone) && selectedContact.contact?.work_phone?.length > 0) {
+      let tmpWorkPhone=[];
+      for(let i=0;i<selectedContact.contact?.work_phone.length;i++){
+        tmpWorkPhone.push({key: `work_phone_${i}`, value: selectedContact.contact?.work_phone[i]});
+      }
+      setWorkPhoneSource(tmpWorkPhone);
+    }
+  if(formRef.current !== null) {
+      formRef.current.resetFields();
+    }
+  }, [selectedContact])
+  
+    console.log(phoneSource);
+    console.log(workPhoneSource);
+
+  const onFinishFailed = (errorInfo) => {
+    console.log('Failed:', errorInfo);
+  };
+
+  const onCloseSubmit = () => {
+    formRef.current.submit();
+    onBRTChildUserDetailsDrawerClose();
+  };
+
+  const onFinish = (values) => {
+    console.log(values);
+    if (typeof values.brt_www === 'undefined' || values.brt_www === null) {
+      values.brt_www = false;
+    }
+    if (typeof values.tos_www === 'undefined' || values.tos_www === null) {
+      values.tos_www = false;
+    }
+    if (typeof values.operator === 'undefined' || values.operator === null) {
+      values.operator = false;
+    }
+    if (typeof values.auto_carrier === 'undefined' || values.auto_carrier === null) {
+      values.auto_carrier = false;
+    }
+    if (typeof values.cargo_owner === 'undefined' || values.cargo_owner === null) {
+      values.cargo_owner = false;
+    }
+    if (typeof values.transportation_organizer === 'undefined' || values.transportation_organizer === null) {
+      values.transportation_organizer = false;
+    }
+    let phoneArr = [];
+    let work_phoneArr = [];
+    for(let i=0;i<phoneSource.length;i++) {
+      phoneArr.push(phoneSource[i].value);
+    }
+    for(let i=0;i<workPhoneSource.length;i++) {
+      work_phoneArr.push(workPhoneSource[i].value);
+    }
+    const userDataBag = {
+      data: {
+        username: values.email,
+        first_name: values.first_name,
+        last_name: values.last_name,
+        middle_name: values.middle_name,
+        work_phone: work_phoneArr,
+        phone: phoneArr,
+        user_id: selectedUser.user_id,
+        enabled: 'true',
+        brt_www: values.brt_www,
+        tos_www: values.tos_www,
+        operator: values.operator,
+        auto_carrier: values.auto_carrier,
+        cargo_owner: values.cargo_owner,
+        transportation_organizer: values.transportation_organizer,
+        role: values.role,
+        priv_level: 'admin',
+        email: values.email,
+        mdm: selectedContact.contact?.MDM_Key,
+        id: selectedUser.id
+      },
+    };
+
+    console.log(userDataBag);
+    if (checkFormValuesChange(userDataBag.data)) {
+      zbrtContactApplications({
+        account_id: child_account?.data?.id,
+        method: 'POST',
+        data: userDataBag,
+      }).then((uRes) => {
+        console.log('zbrtContactApplications uRes: ', uRes);
+      //  if (uRes.data?.response === 'resource_exists') {
+          message.warning(
+            formatMessage({
+              id: 'core.RequestSent',
+              defaultMessage: 'Request Sent',
+            }) + '!',
+          );
+   //   } else {
+          dispatch({
+            type: 'child_account/refresh',
+            payload: { account_id: child_account?.data?.id },
+          });
+          dispatch({
+            type: 'kz_children/refresh',
+            payload: { account_id: child_account?.data?.id, owner_id: uRes?.data?.id },
+          });
+        //  setSelectedContact(false);
+    //  }
+      });
+    //  formRef.current.resetFields();
+    } else {
+      message.warning(
+        formatMessage({
+          id: 'core.NoChanges',
+          defaultMessage: "Don't have Changes",
+        }) + '!',
+      );
+    }
+    onBRTChildUserDetailsDrawerClose();
+  //  formRef.current.resetFields();
+  };
+
+  const inputStyle = { maxWidth: '100%' };
+//  const [phoneValue, setphoneValue] = useState('');
+
+  const phoneCheck = (val) => {
+    if (val.match(/^\d{0,11}$/)) {
+      setAddPhoneValue(val);
+    } else {
+      setAddPhoneValue(val.substring(0, val.length - 1));
+      console.log(
+        'Digits only, no more 11 digits' + val.substring(0, val.length - 1) + ' ' + addPhoneValue,
+      );
+    }
+  };
+
+
+const addPhone = (phone) => {
+  if (phone.substring(0,1) !== "+" && phone.length === 11) {
+    phone = "+" + phone;
+  }
+  console.log('Phone Add: ', phone);
+  if(typeof phoneSource === "undefined"){
+    setPhoneSource([{key: "phone_0", value: phone}]);
+  } else {
+    setPhoneSource([...phoneSource, {key: `phone_${phoneSource.length}`, value: phone}]);
+  }
+  setAddPhoneValue("");
+  formRefPhone.current.resetFields();
+}
+
+const deletePhone = (key) => {
+  console.log('Phone Delete: ', key);
+    const newPhones = phoneSource.filter((item) => item.key !== key);
+  setPhoneSource(newPhones);
+}
+
+const addWorkPhone = (phone) => {
+  if (phone.substring(0,1) !== "+" && phone.length === 11) {
+    phone = "+" + phone;
+  }
+  console.log('Work Phone Add: ', phone);
+  if(typeof workPhoneSource === "undefined"){
+    setWorkPhoneSource([{key: "work_phone_0", value: phone}]);
+  } else {
+    setWorkPhoneSource([...workPhoneSource, {key: `work_phone_${workPhoneSource.length}`, value: phone}]);
+  }
+  setAddPhoneValue("");
+  formRefPhone.current.resetFields();
+}
+
+const deleteWorkPhone = (key) => {
+  console.log('Work Phone Delete: ', key);
+    const newPhones = workPhoneSource.filter((item) => item.key !== key);
+    setWorkPhoneSource(newPhones);
+}
+
+const checkFormValuesChange = (newData) => {
+  if (newData.username != selectedContact.contact?.email.toString()) { return true;}
+  if (newData.first_name != selectedContact.contact?.first_name) { return true;}
+  if (newData.last_name != selectedContact.contact?.surname) { return true;}
+  if (newData.middle_name != selectedContact.contact?.patronymic) { return true;}
+  if (newData.work_phone.toString() != selectedContact.contact?.work_phone?.toString()) { return true;}
+  if (newData.phone.toString() != selectedContact.contact.phone?.toString()) { return true;}
+  if (newData.brt_www.toString() != selectedContact.contact?.brt_www && (newData.brt_www.toString() == "false" && typeof selectedUser.contact.brt_www == undefined) ) { return true;}
+  if (newData.tos_www.toString() != selectedContact.contact?.tos_www && (newData.tos_www.toString() == "false" && typeof selectedUser.contact.tos_www == undefined) ) { return true;}
+  if (newData.operator.toString() != selectedContact.contact?.operator && !(newData.operator.toString() == "false" && typeof selectedUser.contact.operator == "undefined") ) { return true;}
+  if (newData.auto_carrier.toString() != selectedContact.contact?.auto_carrier && !(newData.auto_carrier.toString() == "false" && typeof selectedUser.contact.auto_carrier == "undefined") ) { return true;}
+  if (newData.cargo_owner.toString() != selectedContact.contact?.cargo_owner && !(newData.cargo_owner.toString() == "false" && typeof selectedUser.contact.cargo_owner == "undefined") ) { return true;}
+  if (newData.transportation_organizer.toString() != selectedContact.contact?.transportation_organizer && !(newData.transportation_organizer.toString() == "false" && typeof selectedUser.contact?.transportation_organizer == "undefined") ) { return true;}
+  if (newData.role != selectedContact.contact.roles?.MDM_Key) { return true;}
+  if (newData.email != selectedContact.contact.email.toString()) { return true; }
+  
+  return false;
+}
+
+const columns = [
+  {
+    title: (
+      <Space>
+        {formatMessage({
+          id: 'core.Phone',
+          defaultMessage: 'Phone',
+        })}
+        <Popconfirm
+          title={formatMessage({
+            id: 'core.AddPhone',
+            defaultMessage: 'Insert Phone Number',
+          })}
+          description={
+            <Form
+              ref={formRefPhone}
+            >
+              <Form.Item
+                name="phone"
+                label={formatMessage({ id: 'core.Phone', defaultMessage: 'Phone' })}
+                value={
+                  selectedContact.contact?.phone.length > 0 ?
+                    selectedContact.contact?.phone[0].replace(/[^\d.]/ig, '')
+                    :
+                    null
+                  }
+                rules={[
+                  {
+                    required: true,
+                    message: 'Please input your phone number!',
+                  },
+                  {
+                    len: 11,
+                    message: '11 Digits only!',
+                  },
+                  {
+                    pattern: /\d{0,11}$/,
+                    message: 'Digits only!',
+                  },
+                ]}
+                hasFeedback
+              >
+                <Input
+                  style={inputStyle}
+                  prefix="+"
+                  placeholder={'79012345678'}
+                  onChange={(e) => phoneCheck(e.target.value)}
+                  value={addPhoneValue}
+                />
+              </Form.Item>
+            </Form>
+          }
+          onConfirm={() => { addPhone(addPhoneValue)} }
+          onCancel={() => {
+            setAddPhoneValue("");
+            formRefPhone.current.resetFields();
+          }}
+        >
+          <PlusCircleOutlined
+            style={{ color: settings.primaryColor }}
+          />
+        </Popconfirm>
+      </Space>
+    ),
+    key: 'phone',
+    render: (text, record) => `+${record.value.replace(/[^\d.]/ig, '')}`,
+  },
+  {
+    title: "",
+    key: "delete",
+    render: (text, record) =>
+      <DeleteOutlined
+        style={{ color: settings.primaryColor }}
+        onClick={(event) => {
+          deletePhone(record.key);
+        }}
+      />
+  }
+]
+
+const work_columns = [
+  {
+    title: (
+      <Space>
+      {formatMessage({
+        id: 'core.WorkPhone',
+        defaultMessage: 'Work Phone',
+      })}
+        <Popconfirm
+          title={formatMessage({
+            id: 'core.AddWorkPhone',
+            defaultMessage: 'Insert Work Phone Number',
+          })}
+          description={
+            <Form
+              ref={formRefPhone}
+            >
+              <Form.Item
+                name="work_phone"
+                label={formatMessage({ id: 'core.WorkPhone', defaultMessage: 'Work Phone' })}
+                value={
+                  selectedContact.contact?.phone.length > 0 ?
+                    selectedContact.contact?.phone[0].replace(/[^\d.]/ig, '')
+                    :
+                    null
+                  }
+                rules={[
+                  {
+                    required: true,
+                    message: 'Please input your work phone number!',
+                  },
+                  {
+                    len: 11,
+                    message: '11 Digits only!',
+                  },
+                  {
+                    pattern: /\d{0,11}$/,
+                    message: 'Digits only!',
+                  },
+                ]}
+                hasFeedback
+              >
+                <Input
+                  style={inputStyle}
+                  prefix="+"
+                  placeholder={'79012345678'}
+                  onChange={(e) => phoneCheck(e.target.value)}
+                  value={addPhoneValue}
+                />
+              </Form.Item>
+            </Form>
+          }
+          onConfirm={() => { addWorkPhone(addPhoneValue)} }
+          onCancel={() => {
+            setAddPhoneValue("");
+            formRefPhone.current.resetFields();
+          }}
+        >
+          <PlusCircleOutlined
+            style={{ color: settings.primaryColor }}
+          />
+        </Popconfirm>
+      </Space>
+    ),
+    key: 'work_phone',
+    render: (text, record) => `+${record.value.replace(/[^\d.]/ig, '')}`,
+  },
+  {
+    title: "",
+    key: "delete",
+    render: (text, record) =>
+      <DeleteOutlined
+        style={{ color: settings.primaryColor }}
+        onClick={() => {
+          deleteWorkPhone(record.key);
+        }}
+      />
+  }
+]
+
+  console.log(selectedContact);
+
+  return (
+      <Card hoverable className={styles.card} {...cardProps}>
+        <Form
+          layout="vertical"
+          requiredMark="false"
+          onFinish={onFinish}
+          onFinishFailed={onFinishFailed}
+          ref={formRef}
+          initialValues={{
+            remember: true,
+            ['role']: selectedContact.contact?.roles?.MDM_Key,
+            last_name: selectedContact.contact?.surname,
+            first_name: selectedContact.contact?.first_name,
+            middle_name: selectedContact.contact?.patronymic,
+            email: selectedContact.contact?.email,
+            brt_www: selectedContact.contact?.brt_www == "true" ?
+                true
+                :
+                false,
+            tos_www: selectedContact.contact?.tos_www == "true" ?
+                true
+                :
+                false,
+            operator: selectedContact.contact?.operator == "true" ?
+                true
+                :
+                false,
+            auto_carrier: selectedContact.contact?.auto_carrier == "true" ?
+                true
+                :
+                false,
+            cargo_owner: selectedContact.contact?.cargo_owner == "true" ?
+                true
+                :
+                false,
+            auto_carrier: selectedContact.contact?.auto_carrier == "true" ?
+                true
+                :
+                false,
+            transportation_organizer: selectedContact.contact?.transportation_organizer == "true" ?
+                true
+                :
+                false          
+          }}
+        >
+          <Row gutter={24}>
+            <Col span={12}>
+              <Form.Item
+                name="last_name"
+                label={formatMessage({ id: 'core.Last_name', defaultMessage: 'Last name' })}
+                rules={[
+                  {
+                    required: true,
+                    message: 'Please input your Surname!',
+                  },
+                ]}
+                hasFeedback
+              >
+                <Input
+                  style={inputStyle}
+                  placeholder={formatMessage({ id: 'Surname', defaultMessage: 'Surname' })}
+                />
+              </Form.Item>
+            </Col>
+            <Col span={12}>
+              <Form.Item
+                name="first_name"
+                label={formatMessage({ id: 'core.First_name', defaultMessage: 'First name' })}
+                rules={[
+                  {
+                    required: true,
+                    message: 'Please input your Name!',
+                  },
+                ]}
+                hasFeedback
+              >
+                <Input
+                  style={inputStyle}
+                  placeholder={formatMessage({ id: 'Name', defaultMessage: 'Name' })}
+                />
+              </Form.Item>
+            </Col>
+            <Col span={12}>
+              <Form.Item
+                name="middle_name"
+                label={formatMessage({ id: 'core.Middle_name', defaultMessage: 'Middle name' })}
+                rules={[
+                  {
+                    required: false,
+                    message: 'Please input your Middle name!',
+                  },
+                ]}
+                hasFeedback
+              >
+                <Input
+                  style={inputStyle}
+                  placeholder={formatMessage({
+                    id: 'core.Middle_name',
+                    defaultMessage: 'Middle name',
+                  })}
+                />
+              </Form.Item>
+            </Col>
+            <Col span={12}>
+              <Form.Item name="role" label="Роль">
+                <Select
+                  //  defaultValue="53094a97-7297-11eb-b160-00155d063500"
+                  options={[
+                    {
+                      value: '53094a97-7297-11eb-b160-00155d063500',
+                      label: <span>Оператор личного кабинета</span>,
+                    },
+                    {
+                      value: '8948c391-bf56-11ea-b15c-00155d063500',
+                      label: <span>Главный бухгалтер</span>,
+                    },
+                    {
+                      value: '28ba08e9-bf59-11ea-b15c-00155d063500',
+                      label: <span>Руководитель</span>,
+                    },
+                    {
+                      value: '3f21749d-7db4-11eb-b160-00155d063500',
+                      label: <span>Контактное лицо</span>,
+                    },
+                    {
+                      value: '21bb8879-bf59-11ea-b15c-00155d063500',
+                      label: <span>Главный менеджер</span>,
+                    },
+                    {
+                      value: '79c1578f-7f66-11ec-b167-00155d063500',
+                      label: <span>Подписант</span>,
+                    },
+                  ]}
+                />
+              </Form.Item>
+            </Col>
+            <Col span={12}>
+              <Space direction="vertical" style={{ display: 'flex' }}>
+                <Table
+                  key="phoneNumbers"
+                  rowKey={(record) => record.key}
+                  dataSource={phoneSource}
+                  columns={columns}
+                  pagination={false}
+                  showHeader={true}
+                  size="small"
+                />
+                <br />           
+              </Space>
+            </Col>
+            <Col span={12}>
+              <Space direction="vertical" style={{ display: 'flex' }}>
+                <Table
+                  key="workPhoneNumbers"
+                  rowKey={(record) => record.key}
+                  dataSource={workPhoneSource}
+                  columns={work_columns}
+                  pagination={false}
+                  showHeader={true}
+                  size="small"
+                />
+                <br />       
+              </Space>
+            </Col>
+            <Col span={12}>
+              <Form.Item
+                name="email"
+                label={(
+                  <Space>
+                    {formatMessage({ id: 'core.Email', defaultMessage: 'Email' })}
+                    <Popconfirm
+                      title={formatMessage({
+                        id: 'core.ChangeEmail',
+                        defaultMessage: 'Insert new Email',
+                      })}
+                      description={
+                        <Form
+                          ref={formRefEmail}
+                        >
+                          <Form.Item
+                            name="email"
+                            label={formatMessage({ id: 'core.Email', defaultMessage: 'Email' })}
+                            rules={[
+                              {
+                                type: 'email',
+                                message: 'The input is not valid E-mail!',
+                              },
+                              {
+                                required: true,
+                                message: 'Please input your email!',
+                              },
+                            ]}
+                            hasFeedback
+                          >
+                            <Input
+                              style={inputStyle}
+                              placeholder={formatMessage({
+                                id: 'core.email_address',
+                                defaultMessage: 'Email address',
+                              })}
+                            />
+                          </Form.Item>
+                          <Form.Item
+                            name="confirm_email"
+                            label={formatMessage({
+                              id: 'core.confirm_email_address',
+                              defaultMessage: 'Confirm email',
+                            })}
+                            dependencies={['email']}
+                            hasFeedback
+                            rules={[
+                              {
+                                type: 'email',
+                                message: 'The input is not valid E-mail!',
+                              },
+                              {
+                                required: true,
+                                message: 'Please confirm your E-mail!',
+                              },
+                              ({ getFieldValue }) => ({
+                                validator(rule, value) {
+                                  if (!value || getFieldValue('email') === value) {
+                                    return Promise.resolve();
+                                  }
+                                  return Promise.reject(new Error('No match!'));
+                                },
+                              }),
+                            ]}
+                          >
+                            <Input
+                              style={inputStyle}
+                              placeholder={formatMessage({
+                                id: 'core.confirm_email_address',
+                                defaultMessage: 'Confirm email',
+                              })}
+                              onChange={(e) => {setEmailChange(e.target.value)}}
+                            />
+                          </Form.Item>
+                        </Form>
+                      }
+                      onConfirm={() => {
+                        formRef.current.setFieldsValue({
+                          email: emailChange,
+                         });
+                        formRefEmail.current.resetFields();
+                      } }
+                      onCancel={() => {
+                        formRefEmail.current.resetFields();
+                      }}
+                    >
+                      <EditOutlined
+                        style={{ color: settings.primaryColor }}
+                      />
+                    </Popconfirm>
+                  </Space>
+                )}
+              >
+                <Input
+                  style={inputStyle}
+                  placeholder={formatMessage({
+                    id: 'core.email_address',
+                    defaultMessage: 'Email address',
+                  })}
+                  disabled
+                />
+              </Form.Item>
+            </Col>
+            <Col span={12}>
+              
+            </Col>
+            <Col span={12}>
+              <Form.Item name="brt_www" valuePropName="checked">
+                <Checkbox>Portal</Checkbox>
+              </Form.Item>
+              <Form.Item name="tos_www" valuePropName="checked">
+                <Checkbox>TOS</Checkbox>
+              </Form.Item>
+              <Form.Item name="operator" valuePropName="checked">
+                <Checkbox>Уполномоченный оператор заказчика</Checkbox>
+              </Form.Item>
+            </Col>
+            <Col span={12}>
+              <Form.Item name="auto_carrier" valuePropName="checked">
+                <Checkbox>Автоперевозчик</Checkbox>
+              </Form.Item>
+              <Form.Item name="cargo_owner" valuePropName="checked">
+                <Checkbox>Грузовладелец</Checkbox>
+              </Form.Item>
+              <Form.Item name="transportation_organizer" valuePropName="checked">
+                <Checkbox>Организатор перевозки</Checkbox>
+              </Form.Item>
+            </Col>
+          </Row>
+        </Form>
+        <div
+          style={{
+            textAlign: 'right',
+          }}
+        >
+          <Button onClick={onCloseSubmit} type="primary">
+            {formatMessage({
+              id: 'core.Save',
+              defaultMessage: 'Save',
+            })}
+          </Button>
+        </div>
+      </Card>
+  );
+};
+
+const EditAccountContactApplication = (props) => {
+  return (
+    <App>
+      <EditAccountContactApplicationData {...props} />
+    </App>
+  );
+};
+
+export default connect(({ settings, child_account }) => ({ settings, child_account }))(
+  EditAccountContactApplication,
+);
