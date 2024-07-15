@@ -5,7 +5,7 @@ import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
 import { zbrtContactApplications } from '../../services/zbrt';
 import { PlusCircleOutlined, DeleteOutlined, EditOutlined } from '@ant-design/icons';
-import styles from '../style.less';
+import styles from '@/pages/brt-portal/style.less';
 
 const EditAccountContactApplicationData = (props) => {
   console.log(props);
@@ -555,7 +555,7 @@ const work_columns = [
             <Col span={12}>
               <Space direction="vertical" style={{ display: 'flex' }}>
                 <Table
-                  key="phoneNumbers"
+                  key="phone"
                   rowKey={(record) => record.key}
                   dataSource={phoneSource}
                   columns={columns}
@@ -569,7 +569,7 @@ const work_columns = [
             <Col span={12}>
               <Space direction="vertical" style={{ display: 'flex' }}>
                 <Table
-                  key="workPhoneNumbers"
+                  key="work_phone"
                   rowKey={(record) => record.key}
                   dataSource={workPhoneSource}
                   columns={work_columns}

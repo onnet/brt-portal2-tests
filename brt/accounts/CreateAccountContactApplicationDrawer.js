@@ -54,6 +54,7 @@ const CreateAccountContactApplicationDrawerData = (props) => {
         first_name: values.first_name,
         last_name: values.last_name,
         middle_name: values.middle_name,
+        phone: values.phone,
         work_phone: values.work_phone,
         user_id: values.user_id,
         enabled: 'true',
@@ -187,9 +188,70 @@ const CreateAccountContactApplicationDrawerData = (props) => {
               </Form.Item>
             </Col>
             <Col span={12}>
+              <Form.Item name="role" label="Роль">
+                <Select
+                  //  defaultValue="53094a97-7297-11eb-b160-00155d063500"
+                  options={[
+                    {
+                      value: '53094a97-7297-11eb-b160-00155d063500',
+                      label: <span>Оператор личного кабинета</span>,
+                    },
+                    {
+                      value: '8948c391-bf56-11ea-b15c-00155d063500',
+                      label: <span>Главный бухгалтер</span>,
+                    },
+                    {
+                      value: '28ba08e9-bf59-11ea-b15c-00155d063500',
+                      label: <span>Руководитель</span>,
+                    },
+                    {
+                      value: '3f21749d-7db4-11eb-b160-00155d063500',
+                      label: <span>Контактное лицо</span>,
+                    },
+                    {
+                      value: '21bb8879-bf59-11ea-b15c-00155d063500',
+                      label: <span>Главный менеджер</span>,
+                    },
+                    {
+                      value: '79c1578f-7f66-11ec-b167-00155d063500',
+                      label: <span>Подписант</span>,
+                    },
+                  ]}
+                />
+              </Form.Item>
+            </Col>
+            <Col span={12}>
+              <Form.Item
+                name="phone"
+                label={formatMessage({ id: 'core.Phone', defaultMessage: 'Phone' })}
+                rules={[
+                  {
+                    required: true,
+                    message: 'Please input your phone number!',
+                  },
+                  {
+                    len: 11,
+                    message: '11 Digits only!',
+                  },
+                  {
+                    pattern: /\d{0,11}$/,
+                    message: 'Digits only!',
+                  },
+                ]}
+                hasFeedback
+              >
+                <Input
+                  style={inputStyle}
+                  prefix="+"
+                  placeholder={'79012345678'}
+                  onChange={(e) => phoneCheck(e.target.value)}
+                />
+              </Form.Item>
+            </Col>
+            <Col span={12}>
               <Form.Item
                 name="work_phone"
-                label={formatMessage({ id: 'core.Phone', defaultMessage: 'Phone' })}
+                label={formatMessage({ id: 'core.WorkPhone', defaultMessage: 'Work Phone' })}
                 rules={[
                   {
                     required: true,
@@ -287,6 +349,8 @@ const CreateAccountContactApplicationDrawerData = (props) => {
               <Form.Item name="operator" valuePropName="checked">
                 <Checkbox>Уполномоченный оператор заказчика</Checkbox>
               </Form.Item>
+            </Col>
+            <Col span={12}>
               <Form.Item name="auto_carrier" valuePropName="checked">
                 <Checkbox>Автоперевозчик</Checkbox>
               </Form.Item>
@@ -295,39 +359,6 @@ const CreateAccountContactApplicationDrawerData = (props) => {
               </Form.Item>
               <Form.Item name="transportation_organizer" valuePropName="checked">
                 <Checkbox>Организатор перевозки</Checkbox>
-              </Form.Item>
-            </Col>
-            <Col span={12}>
-              <Form.Item name="role" label="Роль">
-                <Select
-                  //  defaultValue="53094a97-7297-11eb-b160-00155d063500"
-                  options={[
-                    {
-                      value: '53094a97-7297-11eb-b160-00155d063500',
-                      label: <span>Оператор личного кабинета</span>,
-                    },
-                    {
-                      value: '8948c391-bf56-11ea-b15c-00155d063500',
-                      label: <span>Главный бухгалтер</span>,
-                    },
-                    {
-                      value: '28ba08e9-bf59-11ea-b15c-00155d063500',
-                      label: <span>Руководитель</span>,
-                    },
-                    {
-                      value: '3f21749d-7db4-11eb-b160-00155d063500',
-                      label: <span>Контактное лицо</span>,
-                    },
-                    {
-                      value: '21bb8879-bf59-11ea-b15c-00155d063500',
-                      label: <span>Главный менеджер</span>,
-                    },
-                    {
-                      value: '79c1578f-7f66-11ec-b167-00155d063500',
-                      label: <span>Подписант</span>,
-                    },
-                  ]}
-                />
               </Form.Item>
             </Col>
           </Row>
