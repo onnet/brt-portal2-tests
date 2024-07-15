@@ -77,28 +77,10 @@ const BRTChildUserDetailsDrawer = (props) => {
         },
       })
         .then((resp) => {
-          if (isSubscribed) {
-            if (kz_account?.data?.id) {
-              zbrtContacts({
-                account_id: kz_account.data.id,
-                method: 'GET',
-              })
-                .then((resp) => {
-                  if (isSubscribed) {
-                    setDataSource(resp);
-                    console.log(
-                      `zbrtContacts kz_account.data.id: ${kz_account.data.id} resp: `,
-                      resp,
-                    );
-                  }
-                })
-                .catch(() => console.log('Oops errors!'));
-            }
-            console.log(
-              `zbrtContactApplications kz_account.data.id: ${kz_account.data.id} resp: `,
-              resp,
-            );
-          }
+          console.log(
+            `zbrtContactApplications kz_account.data.id: ${kz_account.data.id} resp: `,
+            resp,
+          );
         })
         .catch(() => console.log('Oops errors!'));
     }
@@ -117,30 +99,12 @@ const BRTChildUserDetailsDrawer = (props) => {
         },
       })
         .then((resp) => {
-          if (isSubscribed) {
-            if (kz_account?.data?.id) {
-              zbrtContacts({
-                account_id: kz_account.data.id,
-                method: 'GET',
-              })
-                .then((resp) => {
-                  if (isSubscribed) {
-                    setDataSource(resp);
-                    console.log(
-                      `zbrtContacts kz_account.data.id: ${kz_account.data.id} resp: `,
-                      resp,
-                    );
-                  }
-                })
-                .catch(() => console.log('Oops errors!'));
-            }
-            console.log(
-              `zbrtContactApplications kz_account.data.id: ${kz_account.data.id} resp: `,
-              resp,
-            );
-          }
+          console.log(
+            `zbrtContactApplications kz_account.data.id: ${kz_account.data.id} resp: `,
+            resp,
+          );
         })
-        .catch(() => console.log('Oops errors!'));
+        .catch((e) => console.log('Oops errors!', e));
     }
   }
 
@@ -295,12 +259,12 @@ const BRTChildUserDetailsDrawer = (props) => {
 
   const item_edit_contact = {
     key: 'edit_contact',
-    label: (
-      <Space>
-        {formatMessage({
-          id: 'core.EditUser',
-          defaultMessage: 'Edit User',
-        })}
+    label:formatMessage({
+        id: 'core.EditUser',
+        defaultMessage: 'Edit User',
+      }),
+    extra: (
+      <Space onClick={(e) => e.stopPropagation()}>
         <Popconfirm
           title={formatMessage({
             id: 'core.BlockUserAsk',
@@ -308,9 +272,10 @@ const BRTChildUserDetailsDrawer = (props) => {
           })}
           okText={formatMessage({ id: 'core.Block', defaultMessage: 'Block' })}
           cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
-          onConfirm={() => {
+          onConfirm={(e) => {
             console.log('Confirmed block selectedUser: ', selectedUser);
             console.log('Confirmed block user selectedUser.id: ', selectedUser.id);
+            e.stopPropagation();
             blockAccountUser(selectedUser.id);
           }}
         >
@@ -325,6 +290,7 @@ const BRTChildUserDetailsDrawer = (props) => {
               type="link"
               size="small"
               icon={<StopOutlined style={{ color: settings.primaryColor }} />}
+              onClick={(e) => e.stopPropagation()}
             />
           </Tooltip>
         </Popconfirm>
@@ -335,9 +301,10 @@ const BRTChildUserDetailsDrawer = (props) => {
           })}
           okText={formatMessage({ id: 'core.Delete', defaultMessage: 'Delete' })}
           cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
-          onConfirm={() => {
+          onConfirm={(e) => {
             console.log('Confirmed delete selectedUser: ', selectedUser);
             console.log('Confirmed delete user selectedUser.id: ', selectedUser.id);
+            e.stopPropagation();
             deleteAccountUser(selectedUser.id);
           }}
         >
@@ -351,6 +318,7 @@ const BRTChildUserDetailsDrawer = (props) => {
               type="link"
               size="small"
               icon={<DeleteOutlined style={{ color: settings.primaryColor }} />}
+              onClick={(e) => e.stopPropagation()}
             />
           </Tooltip>
         </Popconfirm>
