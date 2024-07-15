@@ -529,7 +529,7 @@ export default {
   'core.DeleteServiceLine': 'Do you want to delete this service',
   'core.DeleteUserAsk': 'Do you want to delete this user?',
   'core.BlockUserAsk': 'Do you want to block this user?',
-  'core.EditUserAsk': 'Do you want to block this user?',
+  'core.EditUserAsk': 'Do you want to edit this user?',
   'core.DeleteUser': 'Delete user',
   'core.BlockUser': 'Block user',
   'core.EditUser': 'Edit user',
