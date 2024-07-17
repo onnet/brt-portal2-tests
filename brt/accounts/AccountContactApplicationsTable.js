@@ -1,18 +1,51 @@
 import { zbrtContactApplications } from '@/pages/brt-portal/services/zbrt';
+import { gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import { cardProps } from '@/pages/brt-portal/utils/props';
-import { CheckOutlined, CloseOutlined } from '@ant-design/icons';
-import { Card, Table, Tag } from 'antd';
-import { useEffect, useState } from 'react';
+import { EditOutlined, DeleteOutlined, StopOutlined, UserAddOutlined, InfoCircleOutlined } from '@ant-design/icons';
+import { Card, Table, Tag, Space, Switch, Radio, Drawer } from 'antd';
+import Moment from 'react-moment';
+import { useMediaQuery } from 'react-responsive';
+import { Fragment, useEffect, useState } from 'react';
 import { connect, useIntl } from 'umi';
 import styles from './style.less';
+import ReactJson from 'react-json-view';
 
 const AccountContactApplicationsTable = (props) => {
   const [dataSourceApp, setDataSourceApp] = useState([]);
+  const [switchFinishedChecked, setSwitchFinishedChecked] = useState(false);
+  const [radioTypeCheck, setRadioTypeCheck] = useState("all");
+  const [isRequestDetailsDrawerVisible, setIsRequestDetailsDrawerVisible] = useState(false);
   const { formatMessage } = useIntl();
+  const [requestData, setRequestData] = useState([]);
 
   const { isCreateDrawerVisible, settings, child_account } = props;
 
   let isSubscribed = true;
+  const isSmallDevice = useMediaQuery({ maxWidth: 991 });
+  const onIsRequestDetailsDrawerVisible = () => {
+    setRequestData([]);
+    setIsRequestDetailsDrawerVisible(false)
+  }
+
+  const onSwitchStateChange = (checked) => {
+    console.log(checked);
+    setSwitchFinishedChecked(checked);
+  };
+
+  const onRadioTypeChange = (value) => {
+    console.log(value);
+    setRadioTypeCheck(value);
+  };
+
+  useEffect(() => {
+    isSubscribed = true;
+    if (child_account?.data?.id && isCreateDrawerVisible) {
+      setDataSourceStateApp();
+    }
+    return () => {
+      isSubscribed = false;
+    };
+  }, [switchFinishedChecked, radioTypeCheck]);
 
   useEffect(() => {
     isSubscribed = true;
@@ -25,10 +58,19 @@ const AccountContactApplicationsTable = (props) => {
   }, [child_account, isCreateDrawerVisible]);
 
   function setDataSourceStateApp() {
-    zbrtContactApplications({
+    let req_data = {
       account_id: child_account?.data?.id,
       method: 'GET',
-    })
+    }
+    if (!switchFinishedChecked) {
+      req_data.state = "pending";
+    }
+    console.log(radioTypeCheck);
+    if (radioTypeCheck !== "all") {
+      req_data.type = radioTypeCheck;
+    }
+  //  req_data.type = "block";
+    zbrtContactApplications(req_data)
       .then((resp) => {
         if (isSubscribed) {
           setDataSourceApp(resp);
@@ -40,8 +82,27 @@ const AccountContactApplicationsTable = (props) => {
       })
       .catch(() => console.log('Oops errors!'));
   }
-
+  
   const columns_applications = [
+    {
+      title: "",
+      key: 'type',
+      render: (text, record) => (
+        record.type && record.type === "create" ?
+          <UserAddOutlined />
+          :
+          record.type && record.type === "edit" ?
+            <EditOutlined />
+            :
+            record.type && record.type === "delete" ?
+              <DeleteOutlined />
+              :
+              record.type && record.type === "block" ?
+                <StopOutlined />
+                :
+                null
+      )
+    },
     {
       title: formatMessage({ id: 'core.Full_name', defaultMessage: 'Full name' }),
       key: 'name',
@@ -57,24 +118,19 @@ const AccountContactApplicationsTable = (props) => {
       },
     },
     {
-      title: formatMessage({ id: 'core.Position', defaultMessage: 'Position' }),
-      key: 'position',
-      render: (text, record) => <span>{record.position}</span>,
+      title: formatMessage({ id: 'core.CreatedDate', defaultMessage: 'Created' }),
+      key: 'created',
+      render: (text, record) => <Moment format="YYYY-MM-DD HH:MM">{gregorianToDate(record?.created)}</Moment>,
       align: 'center',
     },
     {
-      title: formatMessage({ id: 'core.Phone', defaultMessage: 'Phone' }),
-      key: 'work_phone',
+      title: formatMessage({ id: 'core.LastEditDate', defaultMessage: 'Edited Date' }),
+      key: 'modified',
       render: (text, record) => {
-        return record.work_phone ? (
-          <Tag
-            key={record.work_phone}
-            color1={settings.primaryColor}
-            style={{ marginRight: '0.5em' }}
-          >
-            {record.work_phone}
-          </Tag>
-        ) : null;
+        return record.modified ? 
+         <Moment format="YYYY-MM-DD HH:MM">{gregorianToDate(record?.modified)}</Moment>
+        : 
+         <Moment format="YYYY-MM-DD HH:MM">{gregorianToDate(record?.created)}</Moment>
       },
       align: 'center',
     },
@@ -89,45 +145,69 @@ const AccountContactApplicationsTable = (props) => {
           </Tag>
         ) : null;
       },
-      align: 'center',
-    },
-    {
-      title: formatMessage({ id: 'core.Portal', defaultMessage: 'Portal' }),
-      key: 'brt_www',
-      align: 'center',
-      render: (text, record) =>
-        record.brt_www ? (
-          <CheckOutlined style={{ color: settings.primaryColor }} />
-        ) : (
-          <CloseOutlined style={{ color: settings.primaryColor }} />
-        ),
-    },
-    {
-      title: formatMessage({ id: 'core.TOS', defaultMessage: 'TOS' }),
-      key: 'tos_www',
-      align: 'center',
-      render: (text, record) =>
-        record.tos_www ? (
-          <CheckOutlined style={{ color: settings.primaryColor }} />
-        ) : (
-          <CloseOutlined style={{ color: settings.primaryColor }} />
-        ),
     },
     {
       title: formatMessage({ id: 'core.Application_state', defaultMessage: 'State' }),
       key: 'application_state',
       render: (text, record) => <span>{record.application_state}</span>,
+      align: 'center',
+    },
+    {
+      title: "",
+      key: 'info',
+      render: (text, record) => (
+        <InfoCircleOutlined
+          style={{ color: settings.primaryColor, marginLeft: '1em' }}
+          onClick={() => {
+            setRequestData(record);
+            setIsRequestDetailsDrawerVisible(true);
+          }          }
+        />
+      )
     },
   ];
 
   return (
-    <Card hoverable className={styles.card} {...cardProps}>
+    <Fragment>
+    <Card hoverable className={styles.card} {...cardProps}
+      extra={
+        <Space align="center">
+          <Switch
+                key={`switch_finished`}
+                checked={switchFinishedChecked}
+                onChange={(checked) => {
+                  console.log(checked);
+                  onSwitchStateChange(checked);
+                }}
+              //  loading={expDataSourceLoading}
+              //  style={{ marginLeft: '0.5em', marginTop: '0.2em' }}
+                size="middle"
+                checkedChildren={formatMessage({
+                  id: 'core.Pending',
+                  defaultMessage: 'Pending',
+                })}
+                unCheckedChildren={formatMessage({
+                  id: 'core.All',
+                  defaultMessage: 'All',
+                })}
+              //  disabled={!authority?.currentAuthority?.includes('allow_update_requests')}
+          />
+          <Radio.Group onChange={(e) => onRadioTypeChange(e.target.value)} value={radioTypeCheck}>
+            <Radio value="all">All</Radio>
+            <Radio value="create">Create</Radio>
+            <Radio value="edit">Edit</Radio>
+            <Radio value="delete">Delete</Radio>
+            <Radio value="block">Block</Radio>
+          </Radio.Group>
+        </Space>
+      }
+      title={formatMessage({
+        id: 'core.Contact_applications_requests',
+        defaultMessage: 'Contact Applications Requests',
+      })}
+    >
       <Card.Meta
         key="accountcontactaccountscardmeta"
-        title={formatMessage({
-          id: 'core.Contact_applications',
-          defaultMessage: 'Contact Applications',
-        })}
         description={
           <Table
             key="accountcontactapplicationstable"
@@ -140,8 +220,25 @@ const AccountContactApplicationsTable = (props) => {
             scroll={{ x: true }}
           />
         }
+        
       />
     </Card>
+    <Drawer
+      title={
+        <b style={{ color: settings.primaryColor }}>
+          {requestData.middle_name
+            ? requestData.last_name + ' ' + requestData.first_name + ' ' + requestData.middle_name
+            : requestData.last_name + ' ' + requestData.first_name}
+        </b>
+      }
+      width={isSmallDevice ? '100%' : '50%'}
+      placement="right"
+      onClose={onIsRequestDetailsDrawerVisible}
+      open={isRequestDetailsDrawerVisible}
+    >
+      <ReactJson src={requestData} />
+    </Drawer>
+    </Fragment>
   );
 };
 

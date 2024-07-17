@@ -327,6 +327,7 @@ const BRTChildUserDetailsDrawer = (props) => {
     children: <EditUserDrawer
       selectedUser={selectedUser}
       onBRTChildUserDetailsDrawerClose={onBRTChildUserDetailsDrawerClose}
+      isBRTChildUserDetailsDrawerVisible={isBRTChildUserDetailsDrawerVisible}
     />,
   };
   items.push(item_edit_contact);
@@ -385,7 +386,7 @@ const BRTChildUserDetailsDrawer = (props) => {
           {selectedUser?.contact?.name} ({selectedUser?.contact?.email})
         </b>
       }
-      width={isSmallDevice ? '100%' : '70%'}
+      width={isSmallDevice ? '100%' : '75%'}
       placement="right"
       onClose={onBRTChildUserDetailsDrawerClose}
       open={isBRTChildUserDetailsDrawerVisible}

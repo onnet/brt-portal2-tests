@@ -42,8 +42,6 @@ const CreateAccountContactApplicationDrawerData = (props) => {
   const onCloseSubmit = () => {
     formRef.current.submit();
     setAddPhoneValue("");
-    setWorkPhoneSource([]);
-    setPhoneSource([]);
     setAddPhoneButtonDisabled(true);
     setAddWorkPhoneButtonDisabled(true);
   };
@@ -75,6 +73,11 @@ const CreateAccountContactApplicationDrawerData = (props) => {
     for(let i=0;i<workPhoneSource.length;i++) {
       work_phoneArr.push(workPhoneSource[i].value);
     }
+    console.log(phoneSource);
+    console.log(workPhoneSource);
+    console.log(phoneArr);
+    console.log(work_phoneArr);
+    console.log(values.email);
     const userDataBag = {
       data: {
         username: values.email,
@@ -109,12 +112,6 @@ const CreateAccountContactApplicationDrawerData = (props) => {
             defaultMessage: 'This contact exists',
           }) + '!!!',
         );
-        setAddPhoneValue("");
-        setWorkPhoneSource([]);
-        setPhoneSource([]);
-        setAddPhoneButtonDisabled(true);
-        setAddWorkPhoneButtonDisabled(true);
-        setIsCreateDrawerVisible(false);
       } else {
         dispatch({
           type: 'child_account/refresh',
@@ -126,6 +123,12 @@ const CreateAccountContactApplicationDrawerData = (props) => {
         });
         setIsCreateDrawerVisible(false);
       }
+      setAddPhoneValue("");
+      setWorkPhoneSource([]);
+      setPhoneSource([]);
+      setAddPhoneButtonDisabled(true);
+      setAddWorkPhoneButtonDisabled(true);
+      setIsCreateDrawerVisible(false);
     });
     formRef.current.resetFields();
   };
@@ -657,7 +660,7 @@ const CreateAccountContactApplicationDrawerData = (props) => {
           })}
         </b>
       }
-      width={isSmallDevice ? '100%' : '50%'}
+      width={isSmallDevice ? '100%' : '75%'}
       placement="right"
       onClose={onCloseCancel}
       open={isCreateDrawerVisible}

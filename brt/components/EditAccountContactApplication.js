@@ -1,11 +1,12 @@
 import { cardProps } from '@/pages/brt-portal/utils/props';
-import { App, Button, Card, Checkbox, Col, Form, Input, Row, Select, Space, Flex, Table, Popover, Popconfirm } from 'antd';
+import { App, Button, Card, Checkbox, Col, Form, Input, Row, Select, Space, Flex, Table, Popover, Popconfirm, Tabs } from 'antd';
 import React, { useEffect, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
 import { zbrtContactApplications } from '../../services/zbrt';
 import { PlusCircleOutlined, DeleteOutlined, EditOutlined } from '@ant-design/icons';
 import styles from '@/pages/brt-portal/style.less';
+import AccountContactApplicationsTable from '../accounts/AccountContactApplicationsTable';
 
 const EditAccountContactApplicationData = (props) => {
   console.log(props);
@@ -14,9 +15,9 @@ const EditAccountContactApplicationData = (props) => {
     selectedUser,
     settings,
     child_account,
-    onBRTChildUserDetailsDrawerClose
+    onBRTChildUserDetailsDrawerClose,
+    isBRTChildUserDetailsDrawerVisible
   } = props;
-  
   const { formatMessage } = useIntl();
   const formRef = React.createRef();
   const formRefPhone = React.createRef();
@@ -92,12 +93,6 @@ const EditAccountContactApplicationData = (props) => {
 
   const onCloseSubmit = () => {
     formRef.current.submit();
-    setAddPhoneValue("");
-    setWorkPhoneSource([]);
-    setPhoneSource([]);
-    setAddPhoneButtonDisabled(true);
-    setAddWorkPhoneButtonDisabled(true);
-    onBRTChildUserDetailsDrawerClose();
   };
 
   const onFinish = (values) => {
@@ -147,7 +142,7 @@ const EditAccountContactApplicationData = (props) => {
         role: values.role,
         priv_level: 'admin',
         email: values.email,
-        mdm: selectedContact.contact?.MDM_Key,
+        contact_mdm_key: selectedContact.contact?.MDM_Key,
         id: selectedUser.id
       },
     };
@@ -485,7 +480,10 @@ const work_columns = [
 
   console.log(selectedContact);
 
-  return (
+  const item1={
+    key: '1',
+    label: 'Edit',
+    children: (
       <Card hoverable className={styles.card} {...cardProps}>
         <Form
           layout="vertical"
@@ -792,6 +790,27 @@ const work_columns = [
           </Button>
         </div>
       </Card>
+    )
+  }
+
+  const item2={
+    key: '2',
+    label: 'Requests',
+    children: (
+      <AccountContactApplicationsTable
+        key="AccountContactApplicationsTable"
+        isCreateDrawerVisible={isBRTChildUserDetailsDrawerVisible}
+      />
+    )
+  }
+
+  const items = [item1, item2];
+
+  return (
+    <Tabs
+        type="card"
+        items={items}
+    />
   );
 };
 
