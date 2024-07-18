@@ -127,7 +127,9 @@ const AccountContactApplicationsTable = (props) => {
     {
       title: formatMessage({ id: 'core.CreatedDate', defaultMessage: 'Created' }),
       key: 'created',
-      render: (text, record) => <Moment format="YYYY-MM-DD HH:MM:SS">{gregorianToDate(record?.created)}</Moment>,
+      render: (text, record) => { 
+        return (<Moment format="YYYY-MM-DD HH:mm">{gregorianToDate(record?.created)}</Moment>)
+      },
       sorter: (a, b) => a.created - b.created,
       filteredValue: filteredInfo.created || null,
       onFilter: (value, record) => {
@@ -142,12 +144,12 @@ const AccountContactApplicationsTable = (props) => {
     {
       title: formatMessage({ id: 'core.LastEditDate', defaultMessage: 'Edited Date' }),
       key: 'modified',
-      render: (text, record) => {
-        return record.modified ? 
-         <Moment format="YYYY-MM-DD HH:MM:SS">{gregorianToDate(record?.modified)}</Moment>
-        : 
-         <Moment format="YYYY-MM-DD HH:MM:SS">{gregorianToDate(record?.created)}</Moment>
-      },
+      render: (text, record) => (
+          record.modified ? 
+          <Moment format="YYYY-MM-DD HH:mm">{gregorianToDate(record.modified)}</Moment>
+         : 
+          <Moment format="YYYY-MM-DD HH:mm">{gregorianToDate(record.created)}</Moment>
+    ),
       align: 'center',
     },
     {
