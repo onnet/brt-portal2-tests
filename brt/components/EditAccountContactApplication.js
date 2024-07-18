@@ -141,7 +141,7 @@ const EditAccountContactApplicationData = (props) => {
         transportation_organizer: values.transportation_organizer,
         role: values.role,
         priv_level: 'admin',
-        email: values.email,
+      //  email: values.email,
         contact_mdm_key: selectedContact.contact?.MDM_Key,
         id: selectedUser.id
       },
@@ -155,14 +155,14 @@ const EditAccountContactApplicationData = (props) => {
         data: userDataBag,
       }).then((uRes) => {
         console.log('zbrtContactApplications uRes: ', uRes);
-      //  if (uRes.data?.response === 'resource_exists') {
+        if (uRes.data?.response === 'resource_exists') {
           message.warning(
             formatMessage({
-              id: 'core.RequestSent',
-              defaultMessage: 'Request Sent',
+              id: 'core.RequestExists',
+              defaultMessage: 'Request exists',
             }) + '!',
           );
-   //   } else {
+      } else {
           dispatch({
             type: 'child_account/refresh',
             payload: { account_id: child_account?.data?.id },
@@ -172,7 +172,7 @@ const EditAccountContactApplicationData = (props) => {
             payload: { account_id: child_account?.data?.id, owner_id: uRes?.data?.id },
           });
         //  setSelectedContact(false);
-    //  }
+      }
       });
     //  formRef.current.resetFields();
     } else {
@@ -269,7 +269,7 @@ const checkFormValuesChange = (newData) => {
   if (newData.cargo_owner.toString() != selectedContact.contact?.cargo_owner && !(newData.cargo_owner.toString() == "false" && typeof selectedUser.contact.cargo_owner == "undefined") ) { return true;}
   if (newData.transportation_organizer.toString() != selectedContact.contact?.transportation_organizer && !(newData.transportation_organizer.toString() == "false" && typeof selectedUser.contact?.transportation_organizer == "undefined") ) { return true;}
   if (newData.role != selectedContact.contact.roles?.MDM_Key) { return true;}
-  if (newData.email != selectedContact.contact.email.toString()) { return true; }
+//  if (newData.email != selectedContact.contact.email.toString()) { return true; }
   
   return false;
 }
@@ -647,7 +647,7 @@ const work_columns = [
                 <br />       
               </Space>
             </Col>
-            <Col span={12}>
+          {/*  <Col span={12}>
               <Form.Item
                 name="email"
                 label={(
@@ -749,10 +749,7 @@ const work_columns = [
                   disabled
                 />
               </Form.Item>
-            </Col>
-            <Col span={12}>
-              
-            </Col>
+            </Col> */}
             <Col span={12}>
               <Form.Item name="brt_www" valuePropName="checked">
                 <Checkbox>Portal</Checkbox>
