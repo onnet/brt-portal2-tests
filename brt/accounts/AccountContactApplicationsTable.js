@@ -145,10 +145,10 @@ const AccountContactApplicationsTable = (props) => {
       title: formatMessage({ id: 'core.LastEditDate', defaultMessage: 'Edited Date' }),
       key: 'modified',
       render: (text, record) => (
-          record.modified ? 
-          <Moment format="YYYY-MM-DD HH:mm">{gregorianToDate(record.modified)}</Moment>
+          record?.modified ? 
+          <Moment format="YYYY-MM-DD HH:mm">{gregorianToDate(record?.modified)}</Moment>
          : 
-          <Moment format="YYYY-MM-DD HH:mm">{gregorianToDate(record.created)}</Moment>
+          <Moment format="YYYY-MM-DD HH:mm">{gregorianToDate(record?.created)}</Moment>
     ),
       align: 'center',
     },
