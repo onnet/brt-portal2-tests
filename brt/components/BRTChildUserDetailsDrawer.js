@@ -279,20 +279,13 @@ const BRTChildUserDetailsDrawer = (props) => {
             blockAccountUser(selectedUser.id);
           }}
         >
-          <Tooltip title={
-            formatMessage({
-              id: 'core.BlockUser',
-              defaultMessage: 'Block user',
-            })}
-          >
-            <Button
-              danger
-              type="link"
-              size="small"
-              icon={<StopOutlined style={{ color: settings.primaryColor }} />}
-              onClick={(e) => e.stopPropagation()}
-            />
-          </Tooltip>
+          <Button
+            danger
+            type="link"
+            size="small"
+            icon={<StopOutlined style={{ color: settings.primaryColor }} />}
+            onClick={(e) => e.stopPropagation()}
+          />
         </Popconfirm>
         <Popconfirm
           title={formatMessage({
@@ -308,19 +301,13 @@ const BRTChildUserDetailsDrawer = (props) => {
             deleteAccountUser(selectedUser.id);
           }}
         >
-          <Tooltip title={formatMessage({
-              id: 'core.DeleteUser',
-              defaultMessage: 'Delete user',
-            })}
-          >
-            <Button
-              danger
-              type="link"
-              size="small"
-              icon={<DeleteOutlined style={{ color: settings.primaryColor }} />}
-              onClick={(e) => e.stopPropagation()}
-            />
-          </Tooltip>
+          <Button
+            danger
+            type="link"
+            size="small"
+            icon={<DeleteOutlined style={{ color: settings.primaryColor }} />}
+            onClick={(e) => e.stopPropagation()}
+          />
         </Popconfirm>
       </Space>
       ),

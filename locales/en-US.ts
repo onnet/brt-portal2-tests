@@ -725,4 +725,5 @@ export default {
   'core.Container_services_cost_predictions': 'Estimated cost by container removal date',
   'core.no_billing_calc': 'Billing disabled',
   'core.num_tp': '#TP',
+  'core.RequestExists': 'Request Exists',
 };

@@ -656,4 +656,5 @@ export default {
   'core.no_billing_calc': 'Биллинг отключен',
   'core.num_tp': '#ТП',
   'core.Contact_applications_requests': 'Запросы на создание/изменение КЛ',
+  'core.RequestExists': 'Запрос уже есть',
 };
