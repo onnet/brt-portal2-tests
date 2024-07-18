@@ -688,37 +688,43 @@ const ContainerDrawer = (props) => {
             />
           </Tooltip>
         </Popconfirm>
-        <Popconfirm
-          placement="topLeft"
-          title={`${formatMessage({
-            id: 'core.sync_container_with_tos',
-            defaultMessage: 'sync container with tos',
-          })}?`}
-          okText={formatMessage({ id: 'core.Syncronise', defaultMessage: 'Syncronise' })}
-          cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
-          onConfirm={() => {
-            console.log('Syncronise container clicked: ', selectedContainer?.id);
-            console.log('Syncronise container clicked2: ', selectedContainerId);
-            btn_sync_container_with_tos();
-          }}
-        >
-          <Tooltip
-            placement="bottom"
-            title={formatMessage({
+        {
+        authority?.currentAuthority?.includes('all_billing_corrections') ?
+          ( <Popconfirm
+            placement="topLeft"
+            title={`${formatMessage({
               id: 'core.sync_container_with_tos',
               defaultMessage: 'sync container with tos',
-            })}
-            arrow={{ pointAtCenter: true }}
-            color={settings.primaryColor}
+            })}?`}
+            okText={formatMessage({ id: 'core.Syncronise', defaultMessage: 'Syncronise' })}
+            cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+            onConfirm={() => {
+              console.log('Syncronise container clicked: ', selectedContainer?.id);
+              console.log('Syncronise container clicked2: ', selectedContainerId);
+              btn_sync_container_with_tos();
+            }}
           >
-            <Button
-              danger
-              type="link"
-              size="small"
-              icon={<CloudDownloadOutlined style={{ color: settings.primaryColor }} />}
-            />
-          </Tooltip>
-        </Popconfirm>
+            <Tooltip
+              placement="bottom"
+              title={formatMessage({
+                id: 'core.sync_container_with_tos',
+                defaultMessage: 'sync container with tos',
+              })}
+              arrow={{ pointAtCenter: true }}
+              color={settings.primaryColor}
+            >
+              <Button
+                danger
+                type="link"
+                size="small"
+                icon={<CloudDownloadOutlined style={{ color: settings.primaryColor }} />}
+              />
+            </Tooltip>
+          </Popconfirm>
+          )
+          :
+          null
+        }
       </span>
     ),
   };
