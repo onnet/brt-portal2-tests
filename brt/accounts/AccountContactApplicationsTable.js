@@ -1,5 +1,6 @@
 import { zbrtContactApplications } from '@/pages/brt-portal/services/zbrt';
 import { gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
+import { dateToGregorian } from '@/pages/brt-portal/utils/subroutine';
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import { EditOutlined, DeleteOutlined, StopOutlined, UserAddOutlined, InfoCircleOutlined } from '@ant-design/icons';
 import { Card, Table, Tag, Space, Switch, Radio, Drawer } from 'antd';
@@ -17,6 +18,8 @@ const AccountContactApplicationsTable = (props) => {
   const [isRequestDetailsDrawerVisible, setIsRequestDetailsDrawerVisible] = useState(false);
   const { formatMessage } = useIntl();
   const [requestData, setRequestData] = useState([]);
+  const DateNow = new Date();
+  const [filteredInfo, setFilteredInfo] = useState({application_state: ["filter"], created: null});
 
   const { isCreateDrawerVisible, settings, child_account } = props;
 
@@ -29,11 +32,16 @@ const AccountContactApplicationsTable = (props) => {
 
   const onSwitchStateChange = (checked) => {
     console.log(checked);
+    if (!checked) {
+      setFilteredInfo({application_state: ["filter"], created: null});
+    } else {
+      setFilteredInfo({application_state: null, created: [dateToGregorian(DateNow) - 604800]});
+    }
     setSwitchFinishedChecked(checked);
+    
   };
 
   const onRadioTypeChange = (value) => {
-    console.log(value);
     setRadioTypeCheck(value);
   };
 
@@ -45,7 +53,7 @@ const AccountContactApplicationsTable = (props) => {
     return () => {
       isSubscribed = false;
     };
-  }, [switchFinishedChecked, radioTypeCheck]);
+  }, [radioTypeCheck]);
 
   useEffect(() => {
     isSubscribed = true;
@@ -62,10 +70,9 @@ const AccountContactApplicationsTable = (props) => {
       account_id: child_account?.data?.id,
       method: 'GET',
     }
-    if (!switchFinishedChecked) {
-      req_data.state = "pending";
-    }
-    console.log(radioTypeCheck);
+  //  if (!switchFinishedChecked) {
+  //    req_data.state = "pending";
+  //  }
     if (radioTypeCheck !== "all") {
       req_data.type = radioTypeCheck;
     }
@@ -120,7 +127,16 @@ const AccountContactApplicationsTable = (props) => {
     {
       title: formatMessage({ id: 'core.CreatedDate', defaultMessage: 'Created' }),
       key: 'created',
-      render: (text, record) => <Moment format="YYYY-MM-DD HH:MM">{gregorianToDate(record?.created)}</Moment>,
+      render: (text, record) => <Moment format="YYYY-MM-DD HH:MM:SS">{gregorianToDate(record?.created)}</Moment>,
+      sorter: (a, b) => a.created - b.created,
+      filteredValue: filteredInfo.created || null,
+      onFilter: (value, record) => {
+        if ((record?.application_state.includes("success") || record?.application_state.includes("reject")) && record?.created < value) {
+          return false;
+        } else {
+          return true;
+        }
+      },
       align: 'center',
     },
     {
@@ -128,9 +144,9 @@ const AccountContactApplicationsTable = (props) => {
       key: 'modified',
       render: (text, record) => {
         return record.modified ? 
-         <Moment format="YYYY-MM-DD HH:MM">{gregorianToDate(record?.modified)}</Moment>
+         <Moment format="YYYY-MM-DD HH:MM:SS">{gregorianToDate(record?.modified)}</Moment>
         : 
-         <Moment format="YYYY-MM-DD HH:MM">{gregorianToDate(record?.created)}</Moment>
+         <Moment format="YYYY-MM-DD HH:MM:SS">{gregorianToDate(record?.created)}</Moment>
       },
       align: 'center',
     },
@@ -150,6 +166,10 @@ const AccountContactApplicationsTable = (props) => {
       title: formatMessage({ id: 'core.Application_state', defaultMessage: 'State' }),
       key: 'application_state',
       render: (text, record) => <span>{record.application_state}</span>,
+      filteredValue: filteredInfo.application_state || null,
+      onFilter: (value, record) => {
+        return !(record.application_state.includes("success") || record.application_state.includes("reject"));
+      },
       align: 'center',
     },
     {
