@@ -699,6 +699,13 @@ export function zbrtContainerLookupByName(params) {
   );
 }
 
+export function zbrtCargoLookupByName(params) {
+  return kzRequest(
+    `${accountsUrl(params)}/zbrt_cargoes/lookup_by_name/${params.cargo_name}`,
+    params,
+  );
+}
+
 export function zbrts(params) {
   if (params.doc_id) {
     return kzRequest(`${accountsUrl(params)}/zbrts/${params.doc_id}`, params);

@@ -6,7 +6,7 @@ import { Fragment, useEffect, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
 
-import { zbrtContainerLookupByName, zbrtContainers } from '@/pages/brt-portal/services/zbrt';
+import { zbrtCargoLookupByName, zbrtCargoes } from '@/pages/brt-portal/services/zbrt';
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import { PageContainer } from '@ant-design/pro-components';
@@ -47,11 +47,11 @@ const BRTCargoes = (props) => {
     }
   }, [kz_account, brt_child_account, child_account, createdTo, createdFrom]);
 
-  function SetContainersList(cnt_name) {
+  function SetContainersList(cargo_name) {
     setDataSourceLoading(true);
-    zbrtContainerLookupByName({
+    zbrtCargoLookupByName({
       account_id: kz_account.data?.id,
-      cnt_name,
+      cargo_name,
       method: 'GET',
     })
       .then((resp) => {
@@ -67,9 +67,9 @@ const BRTCargoes = (props) => {
     setDataCnts([]);
     setDataCntsQty(0);
     setDataSource([]);
-    zbrtContainers({
+    zbrtCargoes({
       account_id: child_account.data.id,
-      cnt_lookup_key: 'modb',
+      cargo_lookup_key: 'modb',
       lookup_field: 'latest_event',
       created_to: dateToGregorian(createdTo.toDate()),
       created_from: dateToGregorian(createdFrom.toDate()),
