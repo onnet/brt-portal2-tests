@@ -446,6 +446,8 @@ export default {
   'reseller_portal.contract': 'Contract',
   'menu.cards-list': 'Cards List',
   'menu.containers_lookup': 'Containers lookup',
+  'menu.cargoes_lookup': 'Cargoes lookup',
+  'menu.lookup': 'Lookup',
   'menu.reseller_portal.monitor.amqp_messages': 'AMQP messages',
   'menu.dbsync': 'DB sync',
   'menu.dbsync.portal_mdm': 'Portal - MDM',
