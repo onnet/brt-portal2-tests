@@ -145,7 +145,7 @@ const BRTCargoes = (props) => {
                 {!isSmallDevice ? (
                   <>
                     <Form
-                      name="cnt_name_form"
+                      name="cargo_name_form"
                       layout="inline"
                       onFinish={(value) => {
                         console.log('onFinish: ', value);
