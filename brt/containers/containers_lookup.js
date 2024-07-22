@@ -9,9 +9,9 @@ import { connect, useIntl } from 'umi';
 import { zbrtContainerLookupByName, zbrtContainers } from '@/pages/brt-portal/services/zbrt';
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';
-import { PageContainer } from '@ant-design/pro-components';
+//import { PageContainer } from '@ant-design/pro-components';
 import ContainerDrawer from '../components/ContainerDrawer';
-import PageContainerExtra from '../components/PageContainerExtra';
+//import PageContainerExtra from '../components/PageContainerExtra';
 import { columns } from './columns_lookup';
 
 const { RangePicker } = DatePicker;
@@ -125,18 +125,20 @@ const BRTContainers = (props) => {
 
   if (!brt_child_account) return null;
 
+// title={formatMessage({
+//  id: 'menu.containers_lookup',
+//  defaultMessage: 'Lookup',
+//})}
+
   return (
-    <PageContainer
-      breadcrumb={false}
-      title={formatMessage({
-        id: 'menu.containers_lookup',
-        defaultMessage: 'Containers lookup',
-      })}
-      extra={<PageContainerExtra />}
-      key="pagewrapper"
-    >
-      <Fragment>
-        <Card hoverable className={styles.card} {...cardProps}>
+    <Fragment>
+        <Card
+          title={formatMessage({
+              id: 'menu.containers_lookup',
+              defaultMessage: 'Containers Lookup',
+            })}
+          hoverable className={styles.card} {...cardProps}
+        >
           <Card.Meta
             title={
               <Fragment>
@@ -185,7 +187,6 @@ const BRTContainers = (props) => {
           isCntDrawerVisible={isCntDrawerVisible}
         />
       </Fragment>
-    </PageContainer>
   );
 };
 

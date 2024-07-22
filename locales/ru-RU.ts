@@ -432,6 +432,8 @@ export default {
   'navBar.lang': 'Выбрать язык',
   'menu.home': 'Начало',
   'menu.containers_lookup': 'Поиск контейнеров',
+  'menu.cargoes_lookup': 'Поиск грузов',
+  'menu.lookup': 'Поиск',
   'menu.account.logout': 'Выйти',
   'menu.cards-list': 'Cards List',
   'user-login.login.tab-login-credentials': 'Личный кабинет',

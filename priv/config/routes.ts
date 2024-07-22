@@ -170,6 +170,13 @@ export default [
     authority: ['reseller', '!superduper_admin'],
   },
   {
+    name: 'lookup',
+    icon: 'search',
+    path: '/int/lookup',
+    component: './brt-portal/brt/entities_lookup',
+    authority: ['reseller', '!superduper_admin'],
+  },
+  {
     name: 'new_applications',
     icon: 'container',
     path: '/int/new_applications',
