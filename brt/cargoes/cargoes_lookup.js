@@ -21,7 +21,7 @@ const BRTCargoes = (props) => {
   const { formatMessage } = useIntl();
 
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
-  const [containersList, setContainersList] = useState([]);
+  const [cargoesList, setCargoesList] = useState([]);
   const [dataSource, setDataSource] = useState([]);
   const [dataCnts, setDataCnts] = useState([]);
   const [dataCntsQty, setDataCntsQty] = useState(0);
@@ -35,7 +35,7 @@ const BRTCargoes = (props) => {
 
   useEffect(() => {
     if (kz_account.data) {
-      if (child_account.data && brt_child_account.data) setContainersState();
+      if (child_account.data && brt_child_account.data) setCargoesState();
       dispatch({
         type: 'kz_children/refresh',
         payload: { account_id: kz_account.data.id, method: 'GET' },
@@ -47,7 +47,7 @@ const BRTCargoes = (props) => {
     }
   }, [kz_account, brt_child_account, child_account, createdTo, createdFrom]);
 
-  function SetContainersList(cargo_name) {
+  function SetCargoesList(cargo_name) {
     setDataSourceLoading(true);
     zbrtCargoLookupByName({
       account_id: kz_account.data?.id,
@@ -56,13 +56,13 @@ const BRTCargoes = (props) => {
     })
       .then((resp) => {
         console.log('zbrtContainerLookupByName: ', resp);
-        setContainersList(resp.data);
+        setCargoesList(resp.data);
         setDataSourceLoading(false);
       })
       .catch(() => console.log('Oops errors!'));
   }
 
-  function setContainersState() {
+  function setCargoesState() {
     setDataSourceLoading(true);
     setDataCnts([]);
     setDataCntsQty(0);
@@ -76,7 +76,7 @@ const BRTCargoes = (props) => {
       method: 'GET',
     })
       .then((resp) => {
-        console.log('zbrtContainers resp: ', resp);
+        console.log('zbrtCargoes resp: ', resp);
         setDataCnts(resp.data);
         setDataCntsQty(resp.page_size);
         setDataSource(resp.data);
@@ -126,7 +126,7 @@ const BRTCargoes = (props) => {
   if (!brt_child_account) return null;
 
 // title={formatMessage({
-//  id: 'menu.containers_lookup',
+//  id: 'menu.cargoes_lookup',
 //  defaultMessage: 'Lookup',
 //})}
 
@@ -149,7 +149,7 @@ const BRTCargoes = (props) => {
                       layout="inline"
                       onFinish={(value) => {
                         console.log('onFinish: ', value);
-                        SetContainersList(value.cnt_name);
+                        SetCargoesList(value.cnt_name);
                       }}
                     >
                       <Form.Item
@@ -170,7 +170,7 @@ const BRTCargoes = (props) => {
             }
             description={
               <Table
-                dataSource={containersList}
+                dataSource={cargoesList}
                 columns={columns(onDrawerOpen, formatMessage)}
                 pagination={isPaginated}
                 loading={dataSourceLoading}
