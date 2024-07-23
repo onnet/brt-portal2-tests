@@ -7,12 +7,12 @@ const redux_state = getDvaApp()._store.getState();
 
 export const columns = (onDrawerOpen, formatMessage) => [
   {
-    title: formatMessage({ id: 'core.Container', defaultMessage: 'Container' }),
-    dataIndex: 'cnt_name',
-    key: 'cnt_name',
+    title: formatMessage({ id: 'core.Cargo', defaultMessage: 'Cargo' }),
+    dataIndex: 'cargo_name',
+    key: 'cargo_name',
     render: (text, record) => (
       <div style={{ color: redux_state.settings.primaryColor, cursor: 'pointer' }}>
-        {record.container.cnt_name}
+        {record.load.load_name}
       </div>
     ),
     onCell: (record) => {
@@ -32,22 +32,18 @@ export const columns = (onDrawerOpen, formatMessage) => [
     },
   },
   {
-    title: formatMessage({ id: 'core.ContainerSize', defaultMessage: 'Container Size' }),
-    key: 'cnt_size',
+    title: formatMessage({ id: 'core.Name', defaultMessage: 'Name' }),
+    key: 'nomenclature_name',
     align: 'center',
     render: (text, record) =>
-      `${record.container.cnt_length}"\n
-         ${record.container.cnt_type} /\n
-         ${record.container.iso_code}`,
+         `${record.load.nomenclature_name}`,
   },
   {
-    title: formatMessage({ id: 'core.EmptyLoaded', defaultMessage: 'Empty/Loaded' }),
-    key: 'empty_loaded',
+    title: formatMessage({ id: 'core.Qty', defaultMessage: 'Qty' }),
+    key: 'qty',
     align: 'center',
     render: (text, record) =>
-      record.container.cnt_cargo_type === 'E'
-        ? formatMessage({ id: 'core.Empty', defaultMessage: 'Empty' })
-        : formatMessage({ id: 'core.Loaded', defaultMessage: 'Loaded' }),
+         `${record.load.qty}`,
   },
   {
     title: formatMessage({ id: 'core.AdmissionDate', defaultMessage: 'Admission date' }),
