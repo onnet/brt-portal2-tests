@@ -12,7 +12,7 @@ import { cardProps } from '@/pages/brt-portal/utils/props';
 import { PageContainer } from '@ant-design/pro-components';
 import CargoDrawer from '../components/CargoDrawer';
 import PageContainerExtra from '../components/PageContainerExtra';
-import { columns } from './columns_lookup';
+import { columns } from './cargo_columns_lookup';
 
 const { RangePicker } = DatePicker;
 
