@@ -746,8 +746,8 @@ const CargoDrawer = (props) => {
     setSwitchCommentForChange(false);
   }
 
-  function btn_sync_container_with_tos() {
-    console.log('btn_sync_container_with_tos selectedCargoId: ', selectedCargoId);
+  function btn_sync_load_with_tos() {
+    console.log('btn_sync_load_with_tos selectedCargoId: ', selectedCargoId);
     zbrtSyncCargoWithTOS({
       method: 'PUT',
       account_id: child_account.data?.id ? child_account.data?.id : maybe_account_id,
@@ -1163,7 +1163,7 @@ const CargoDrawer = (props) => {
           onConfirm={() => {
             console.log('Syncronise cargo clicked: ', selectedCargo?.id);
             console.log('Syncronise cargo clicked2: ', selectedCargoId);
-            btn_sync_container_with_tos();
+            btn_sync_load_with_tos();
           }}
         >
           <Tooltip
@@ -2668,7 +2668,7 @@ const CargoDrawer = (props) => {
           <>
             <b style={{ color: settings.primaryColor }}>
               {`${formatMessage({ id: 'core.Cargo', defaultMessage: 'Cargo' })}: `}
-              {`${selectedCargo?.load?.load_name} (${selectedCargo?.container?.cnt_name})`}
+              {`${selectedCargo?.load?.load_name} (${selectedCargo?.load?.load_name})`}
             </b>
           </>
         ) : (

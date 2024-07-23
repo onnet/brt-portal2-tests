@@ -28,7 +28,7 @@ const BRTCargoes = (props) => {
   const [createdFrom, setCreatedFrom] = useState(dayjs().subtract(1, 'weeks').startOf('day'));
   const [createdTo, setCreatedTo] = useState(dayjs().endOf('day'));
   const [isCntDrawerVisible, setIsCntDrawerVisible] = useState(false);
-  const [selectedContainer, setSelectedContainer] = useState(false);
+  const [selectedCargo, setSelectedCargo] = useState(false);
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
@@ -55,7 +55,7 @@ const BRTCargoes = (props) => {
       method: 'GET',
     })
       .then((resp) => {
-        console.log('zbrtContainerLookupByName: ', resp);
+        console.log('zbrtCargoLookupByName: ', resp);
         setCargoesList(resp.data);
         setDataSourceLoading(false);
       })
@@ -88,7 +88,7 @@ const BRTCargoes = (props) => {
   const onSearchChange = (value) => {
     if (value.length > 1) {
       const searchRes = _.filter(dataCnts, (o) =>
-        _.includes(_.toString(Object.values(o.container)).toLowerCase(), value.toLowerCase()),
+        _.includes(_.toString(Object.values(o.load)).toLowerCase(), value.toLowerCase()),
       );
       setDataSource(searchRes);
     } else {
@@ -105,13 +105,13 @@ const BRTCargoes = (props) => {
   };
 
   const onDrawerOpen = (record) => {
-    setSelectedContainer(record);
+    setSelectedCargo(record);
     setIsCntDrawerVisible(true);
   };
 
   const onDrawerClose = () => {
     setIsCntDrawerVisible(false);
-    setSelectedContainer(false);
+    setSelectedCargo(false);
   };
 
   function onRangeChange(value, dateString) {
@@ -181,8 +181,8 @@ const BRTCargoes = (props) => {
           />
         </Card>
         <CargoDrawer
-          selectedContainerId={selectedContainer.id}
-          maybe_account_id={selectedContainer.account_id}
+          selectedCargoId={selectedCargo.id}
+          maybe_account_id={selectedCargo.account_id}
           onDrawerClose={onDrawerClose}
           isCntDrawerVisible={isCntDrawerVisible}
         />
