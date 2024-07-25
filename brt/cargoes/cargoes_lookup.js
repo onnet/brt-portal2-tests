@@ -23,8 +23,8 @@ const BRTCargoes = (props) => {
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
   const [cargoesList, setCargoesList] = useState([]);
   const [dataSource, setDataSource] = useState([]);
-  const [dataCnts, setDataCnts] = useState([]);
-  const [dataCntsQty, setDataCntsQty] = useState(0);
+  const [dataCargos, setDataCargos] = useState([]);
+  const [dataCargosQty, setDataCargosQty] = useState(0);
   const [createdFrom, setCreatedFrom] = useState(dayjs().subtract(1, 'weeks').startOf('day'));
   const [createdTo, setCreatedTo] = useState(dayjs().endOf('day'));
   const [isCargoDrawerVisible, setIsCargoDrawerVisible] = useState(false);
@@ -48,24 +48,26 @@ const BRTCargoes = (props) => {
   }, [kz_account, brt_child_account, child_account, createdTo, createdFrom]);
 
   function SetCargoesList(cargo_name) {
-    setDataSourceLoading(true);
-    zbrtCargoLookupByName({
-      account_id: kz_account.data?.id,
-      cargo_name,
-      method: 'GET',
-    })
-      .then((resp) => {
-        console.log('zbrtCargoLookupByName: ', resp);
-        setCargoesList(resp.data);
-        setDataSourceLoading(false);
+    if(typeof cargo_name !== "undefined" && cargo_name !== "") {
+      setDataSourceLoading(true);
+      zbrtCargoLookupByName({
+        account_id: kz_account.data?.id,
+        cargo_name,
+        method: 'GET',
       })
-      .catch(() => console.log('Oops errors!'));
+        .then((resp) => {
+          console.log('zbrtCargoLookupByName: ', resp);
+          setCargoesList(resp.data);
+          setDataSourceLoading(false);
+        })
+        .catch(() => console.log('Oops errors!'));
+    }
   }
 
   function setCargoesState() {
     setDataSourceLoading(true);
-    setDataCnts([]);
-    setDataCntsQty(0);
+    setDataCargos([]);
+    setDataCargosQty(0);
     setDataSource([]);
     zbrtCargoes({
       account_id: child_account.data.id,
@@ -77,8 +79,8 @@ const BRTCargoes = (props) => {
     })
       .then((resp) => {
         console.log('zbrtCargoes resp: ', resp);
-        setDataCnts(resp.data);
-        setDataCntsQty(resp.page_size);
+        setDataCargos(resp.data);
+        setDataCargosQty(resp.page_size);
         setDataSource(resp.data);
         setDataSourceLoading(false);
       })
@@ -87,12 +89,12 @@ const BRTCargoes = (props) => {
 
   const onSearchChange = (value) => {
     if (value.length > 1) {
-      const searchRes = _.filter(dataCnts, (o) =>
+      const searchRes = _.filter(dataCargos, (o) =>
         _.includes(_.toString(Object.values(o.load)).toLowerCase(), value.toLowerCase()),
       );
       setDataSource(searchRes);
     } else {
-      setDataSource(dataCnts);
+      setDataSource(dataCargos);
     }
   };
 
@@ -149,11 +151,11 @@ const BRTCargoes = (props) => {
                       layout="inline"
                       onFinish={(value) => {
                         console.log('onFinish: ', value);
-                        SetCargoesList(value.cnt_name);
+                        SetCargoesList(value.cargo_name);
                       }}
                     >
                       <Form.Item
-                        name="cnt_name"
+                        name="cargo_name"
                         label={formatMessage({ id: 'core.Cargo', defaultMessage: 'Cargo' })}
                       >
                         <Input />
