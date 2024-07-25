@@ -130,6 +130,59 @@ const ContainerDrawer = (props) => {
     },
   ];
 
+  const collapseItem1 = {
+    key: '1',
+    label: formatMessage({
+      id: 'core.Container_operations',
+      defaultMessage: 'Container operations',
+    }),
+    children: (
+      <Card hoverable className={styles.card} {...cardProps} key="cntoperations">
+        <Card.Meta
+          description={
+            <Fragment>
+              <Timeline style={{ marginTop: '1em' }}>{items}</Timeline>
+              <ContainerActionDrawer
+                eventName={checkEventName(selectedContainer, selectedAction.event_name)}
+                selectedAction={selectedAction}
+                onActionDrawerClose={onActionDrawerClose}
+                isActionDrawerVisible={isActionDrawerVisible}
+              />
+            </Fragment>
+          }
+        />
+      </Card>
+    ),
+  };
+  
+  const collapseItem2 = {
+    key: '2',
+    label: formatMessage({
+      id: 'core.Container_services',
+      defaultMessage: 'Container services',
+    }),
+    children: (
+      <Card hoverable className={styles.card} {...cardProps} key="cntservices">
+        <Card.Meta
+          description={
+            <Table
+              dataSource={cntLedgers}
+              columns={columns}
+              pagination={false}
+              rowKey={(record) =>
+                record.source?.id + record.metadata?.rate_jobj?.nomenclature_key
+              }
+              showHeader
+              size="small"
+            />
+          }
+        />
+      </Card>
+    ),
+  };
+  
+  const collapseItems=[collapseItem1, collapseItem2];
+
   return (
     <>
       <Drawer
@@ -148,55 +201,7 @@ const ContainerDrawer = (props) => {
         onClose={onDrawerClose}
         open={isCntDrawerVisible}
       >
-        <Collapse defaultActiveKey={['1']} accordion>
-          <Panel
-            header={formatMessage({
-              id: 'core.Container_operations',
-              defaultMessage: 'Container operations',
-            })}
-            key="1"
-          >
-            <Card hoverable className={styles.card} {...cardProps} key="cntoperations">
-              <Card.Meta
-                description={
-                  <Fragment>
-                    <Timeline style={{ marginTop: '1em' }}>{items}</Timeline>
-                    <ContainerActionDrawer
-                      eventName={checkEventName(selectedContainer, selectedAction.event_name)}
-                      selectedAction={selectedAction}
-                      onActionDrawerClose={onActionDrawerClose}
-                      isActionDrawerVisible={isActionDrawerVisible}
-                    />
-                  </Fragment>
-                }
-              />
-            </Card>
-          </Panel>
-          <Panel
-            header={formatMessage({
-              id: 'core.Container_services',
-              defaultMessage: 'Container services',
-            })}
-            key="2"
-          >
-            <Card hoverable className={styles.card} {...cardProps} key="cntservices">
-              <Card.Meta
-                description={
-                  <Table
-                    dataSource={cntLedgers}
-                    columns={columns}
-                    pagination={false}
-                    rowKey={(record) =>
-                      record.source?.id + record.metadata?.rate_jobj?.nomenclature_key
-                    }
-                    showHeader
-                    size="small"
-                  />
-                }
-              />
-            </Card>
-          </Panel>
-        </Collapse>
+        <Collapse defaultActiveKey={['1']} accordion items={collapseItems} />         
       </Drawer>
     </>
   );
