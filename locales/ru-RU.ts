@@ -109,6 +109,8 @@ export default {
   'core.TruckNumber': '№ а/м',
   'core.Driver': 'ФИО',
   'core.CargoName': 'наименование груза',
+  'core.Qty': 'Количество',
+  'core.Name': 'Наименование',
   'core.Container_operations': 'Операции',
   'core.Container_services': 'Услуги',
   'core.Seals': 'Пломбы',

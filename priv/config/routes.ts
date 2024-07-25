@@ -162,13 +162,13 @@ export default [
       },
     ],
   },
-  {
+/*  {
     name: 'containers_lookup',
     icon: 'search',
     path: '/int/containers_lookup',
     component: './brt-portal/brt/containers/containers_lookup',
     authority: ['reseller', '!superduper_admin'],
-  },
+  }, */
   {
     name: 'lookup',
     icon: 'search',
