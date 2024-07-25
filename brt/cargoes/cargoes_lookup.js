@@ -10,7 +10,7 @@ import { zbrtCargoLookupByName, zbrtCargoes } from '@/pages/brt-portal/services/
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import { PageContainer } from '@ant-design/pro-components';
-import CargoDrawer from '../components/CargoDrawer';
+import CargoDrawer from './CargoDrawer';
 import PageContainerExtra from '../components/PageContainerExtra';
 import { columns } from './cargo_columns_lookup';
 
@@ -27,7 +27,7 @@ const BRTCargoes = (props) => {
   const [dataCntsQty, setDataCntsQty] = useState(0);
   const [createdFrom, setCreatedFrom] = useState(dayjs().subtract(1, 'weeks').startOf('day'));
   const [createdTo, setCreatedTo] = useState(dayjs().endOf('day'));
-  const [isCntDrawerVisible, setIsCntDrawerVisible] = useState(false);
+  const [isCargoDrawerVisible, setIsCargoDrawerVisible] = useState(false);
   const [selectedCargo, setSelectedCargo] = useState(false);
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
 
@@ -106,11 +106,11 @@ const BRTCargoes = (props) => {
 
   const onDrawerOpen = (record) => {
     setSelectedCargo(record);
-    setIsCntDrawerVisible(true);
+    setIsCargoDrawerVisible(true);
   };
 
   const onDrawerClose = () => {
-    setIsCntDrawerVisible(false);
+    setIsCargoDrawerVisible(false);
     setSelectedCargo(false);
   };
 
@@ -184,7 +184,7 @@ const BRTCargoes = (props) => {
           selectedCargoId={selectedCargo.id}
           maybe_account_id={selectedCargo.account_id}
           onDrawerClose={onDrawerClose}
-          isCntDrawerVisible={isCntDrawerVisible}
+          isCargoDrawerVisible={isCargoDrawerVisible}
         />
       </Fragment>
   );
