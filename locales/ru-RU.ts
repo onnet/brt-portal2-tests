@@ -336,6 +336,7 @@ export default {
   'core.ProformaInvoice': 'Счёт',
   'core.ServicesReport': 'Отчет об услугах',
   'core.RegistryType': 'Тип реестра',
+  'core.ComprehensiveServiceRegistry': 'Реестры комплексных услуг',
   'core.DepartureRegistry': 'Реестр по отправлению',
   'core.ArrivalRegistry': 'Реестр по прибытию',
   'core.StorageRegistry': 'Реестр по хранению',

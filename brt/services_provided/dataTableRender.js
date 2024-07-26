@@ -142,7 +142,7 @@ const DataTableRender = (props) => {
         ) : null,
     },
     {
-      title: formatMessage({ id: 'core.ComprehensiveServiceRegistry', defaultMessage: 'Реестр комплексных услуг' }),
+      title: formatMessage({ id: 'core.ComprehensiveServiceRegistry', defaultMessage: 'Comprehensive services registry' }),
       dataIndex: 'departure_registry',
       key: 'departure_registry',
       align: 'center',
@@ -188,7 +188,7 @@ const DataTableRender = (props) => {
         ) : null}
 	    </>,
     },
-    {
+ /*   {
       title: formatMessage({ id: 'core.DepartureRegistry', defaultMessage: 'Departure registry' }),
       dataIndex: 'departure_registry',
       key: 'departure_registry',
@@ -240,6 +240,7 @@ const DataTableRender = (props) => {
           </span>
         ) : null,
     },
+  */
     {
       title: formatMessage({ id: 'core.StorageRegistry', defaultMessage: 'Storage registry' }),
       dataIndex: 'storage_registry',
