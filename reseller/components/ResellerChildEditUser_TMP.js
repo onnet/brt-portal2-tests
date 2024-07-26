@@ -13,21 +13,32 @@ const ResellerChildEditUser = (props) => {
   if (!selectedUser) return null;
   if (!child_full_users[selectedUser]) return null;
 
+  const collapseItem1 = {
+    key: '1',
+    label: formatMessage({
+      id: 'core.Change_password2',
+      defaultMessage: 'Change password2',
+    }),
+    children: (
+      <RsUpdateUserPassword owner_id={selectedUser} />
+    ),
+  };
+
+  const collapseItem2 = {
+    key: 'upload_mchd',
+    label: formatMessage({
+      id: 'core.Upload_mchd',
+      defaultMessage: 'Upload MCHD',
+    }),
+    children: (
+      <ResellerUploadUserMCHD owner_id={selectedUser} />
+    ),
+  };
+
+  const collapseItems = [collapseItem1, collapseItem2];
+
   return (
-    <Collapse accordion defaultActiveKey="2">
-      <Panel
-        header={formatMessage({ id: 'core.Change_password2', defaultMessage: 'Change password2' })}
-        key="2"
-      >
-        <RsUpdateUserPassword owner_id={selectedUser} />
-      </Panel>
-      <Panel
-        header={formatMessage({ id: 'core.Upload_mchd', defaultMessage: 'Upload MCHD' })}
-        key="upload_mchd"
-      >
-        <ResellerUploadUserMCHD owner_id={selectedUser} />
-      </Panel>
-    </Collapse>
+    <Collapse accordion defaultActiveKey="1" items={collapseItems} />
   );
 };
 
