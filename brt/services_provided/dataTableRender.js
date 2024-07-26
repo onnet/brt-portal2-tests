@@ -142,6 +142,53 @@ const DataTableRender = (props) => {
         ) : null,
     },
     {
+      title: formatMessage({ id: 'core.ComprehensiveServiceRegistry', defaultMessage: 'Реестр комплексных услуг' }),
+      dataIndex: 'departure_registry',
+      key: 'departure_registry',
+      align: 'center',
+      render: (text, record) =>
+	    <>
+	    {record?.docs_attached?.cnts_departure_registry ? (
+          <span>
+            {record?.docs_attached?.cnts_departure_registry?.csv_ledgers ? (
+              <DownloadDailyFeeCSV
+                account_id={child_account?.data?.id}
+                doc_id={record?.id}
+                registry_type="cnts_departure_registry"
+                filename="cnts_departure_registry.csv"
+              />
+            ) : null}
+            {formatMessage({ id: 'core.number_sign', defaultMessage: '#' })}{' '}
+            {record?.docs_attached?.cnts_departure_registry?.doc_number}
+            <DownloadDailyFeeDoc
+              account_id={child_account?.data?.id}
+              doc_id={record?.id}
+              filename={record?.docs_attached?.cnts_departure_registry.doc_id}
+            />
+          </span>
+        ) : null}
+	    {record?.docs_attached?.cnts_arrival_registry ? (
+          <span>
+            {record?.docs_attached?.cnts_arrival_registry?.csv_ledgers ? (
+              <DownloadDailyFeeCSV
+                account_id={child_account?.data?.id}
+                doc_id={record?.id}
+                registry_type="cnts_arrival_registry"
+                filename="cnts_arrival_registry.csv"
+              />
+            ) : null}
+            {formatMessage({ id: 'core.number_sign', defaultMessage: '#' })}{' '}
+            {record?.docs_attached?.cnts_arrival_registry?.doc_number}
+            <DownloadDailyFeeDoc
+              account_id={child_account?.data?.id}
+              doc_id={record?.id}
+              filename={record?.docs_attached?.cnts_arrival_registry.doc_id}
+            />
+          </span>
+        ) : null}
+	    </>,
+    },
+    {
       title: formatMessage({ id: 'core.DepartureRegistry', defaultMessage: 'Departure registry' }),
       dataIndex: 'departure_registry',
       key: 'departure_registry',
