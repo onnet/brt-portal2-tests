@@ -30,24 +30,28 @@ const SMTPLogsDrawerAccordion = (props) => {
     }
   }, [kz_account, brt_child_account, child_account]);
 
-  return logs ? (
-    <Collapse accordion>
-      {logs?.map((message) => (
-        <Panel
-          header={
-            <span>
+  let items_mess = [];
+  for (let i = 0; i < logs.length; i++) {
+    let message = logs[i];
+    let item_mess = {
+      key: `panel_${message.created}_${message.template_id}`,
+      label: (
+        <span>
               <Moment format="DD.MM.YYYY HH:mm">{gregorianToDate(message.created)}</Moment>
               <span style={{ paddingLeft: '1em', color: settings.primaryColor }}>
                 {message.subject}
               </span>
             </span>
-          }
-          key={`panel_${message.created}_${message.template_id}`}
-        >
-          <SMTPLogByIdCard smtp_log_id={message.id} />
-        </Panel>
-      ))}
-    </Collapse>
+      ),
+      children: (
+        <SMTPLogByIdCard smtp_log_id={message.id} />
+      ),
+    };
+    items_mess.push(item_mess);
+  }
+
+  return logs ? (
+    <Collapse accordion items={items_mess} />
   ) : (
     <div className="centerspin">
       <Spin size="large" />

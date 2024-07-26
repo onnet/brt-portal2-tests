@@ -77,68 +77,89 @@ const ResellerChildEditUser = (props) => {
     });
   };
 
-  return (
-    <Collapse accordion defaultActiveKey="2">
-      <Panel
-        header={formatMessage({ id: 'core.Change_password', defaultMessage: 'Change password' })}
-        key="2"
-      >
+  const item1 = {
+    key: '1',
+    label: formatMessage({
+      id: 'core.Change_password',
+      defaultMessage: 'Change password',
+    }),
+    children: (
         <RsUpdateUserPassword owner_id={selectedUserId} />
-      </Panel>
-      <Panel header={formatMessage({ id: 'core.UserRoles', defaultMessage: 'User roles' })} key="3">
-        <Card hoverable className={styles.card} {...cardProps} key="reselleruserroles">
-          <Card.Meta description={<ResellerUserIdRoles selectedUserId={selectedUserId} />} />
-        </Card>
-      </Panel>
-      <Panel
-        header={formatMessage({ id: 'core.IP_ACL', defaultMessage: 'IP ACL' })}
-        extra={
-          <span
-            onClick={(e) => e.stopPropagation()}
-            style={{ float: 'right', display: 'inline-flex' }}
-          >
-            {!isSmallDevice
-              ? `${formatMessage({
-                  id: 'core.allow_update_requests',
-                  defaultMessage: 'allow update requests',
-                })}: `
-              : null}
-            <Switch
-              key={`switch${selectedUserId}`}
-              checked={!!zbrtUserData?.roles?.includes('allow_update_requests')}
-              onChange={(checked) => onAllowUpdateRequestsChange(checked)}
-              loading={isLoading}
-              style={{ marginLeft: '0.5em', marginTop: '0.2em' }}
-              size="small"
-            />
-          </span>
-        }
-        key="4"
+    ),
+  };
+
+  const item2 = {
+    key: '2',
+    label: formatMessage({
+      id: 'core.UserRoles',
+      defaultMessage: 'User roles',
+    }),
+    children: (
+      <Card hoverable className={styles.card} {...cardProps} key="reselleruserroles">
+        <Card.Meta description={<ResellerUserIdRoles selectedUserId={selectedUserId} />} />
+      </Card>
+    ),
+  };
+
+  const item3 = {
+    key: '3',
+    label: formatMessage({
+      id: 'core.IP_ACL',
+      defaultMessage: 'IP ACL',
+    }),
+    extra: (
+      <span
+        onClick={(e) => e.stopPropagation()}
+        style={{ float: 'right', display: 'inline-flex' }}
       >
-        <Card hoverable className={styles.card} {...cardProps} key="ipaclcard">
-          <Card.Meta description={<ResellerUserIPACL selectedUserId={selectedUserId} />} />
-        </Card>
-      </Panel>
-      <Panel
-        header={`${formatMessage({
-          id: 'core.Details',
-          defaultMessage: 'Details',
-        })}`}
-        key="5"
-      >
-        <Card hoverable className={styles.card} {...cardProps} key="userdetails">
-          <Card.Meta
-            description={
-              <>
-                <ReactJson src={kzUserData} {...reactJsonProps} />
-                <br />
-                <ReactJson src={_.omit(zbrtUserData, 'tosweb')} {...reactJsonProps} />
-              </>
-            }
-          />
-        </Card>
-      </Panel>
-    </Collapse>
+        {!isSmallDevice
+          ? `${formatMessage({
+              id: 'core.allow_update_requests',
+              defaultMessage: 'allow update requests',
+            })}: `
+          : null}
+        <Switch
+          key={`switch${selectedUserId}`}
+          checked={!!zbrtUserData?.roles?.includes('allow_update_requests')}
+          onChange={(checked) => onAllowUpdateRequestsChange(checked)}
+          loading={isLoading}
+          style={{ marginLeft: '0.5em', marginTop: '0.2em' }}
+          size="small"
+        />
+      </span>
+    ),
+    children: (
+      <Card hoverable className={styles.card} {...cardProps} key="ipaclcard">
+        <Card.Meta description={<ResellerUserIPACL selectedUserId={selectedUserId} />} />
+      </Card>
+    ),
+  };
+
+  const item4 = {
+    key: '4',
+    label: formatMessage({
+      id: 'core.Details',
+      defaultMessage: 'Details',
+    }),
+    children: (
+      <Card hoverable className={styles.card} {...cardProps} key="userdetails">
+        <Card.Meta
+          description={
+            <>
+              <ReactJson src={kzUserData} {...reactJsonProps} />
+              <br />
+              <ReactJson src={_.omit(zbrtUserData, 'tosweb')} {...reactJsonProps} />
+            </>
+          }
+        />
+      </Card>
+    ),
+  };
+
+  const items = [item1, item2, item3, item4];
+
+  return (
+    <Collapse accordion defaultActiveKey="1" items={items} />
   );
 };
 

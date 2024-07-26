@@ -121,6 +121,8 @@ export default {
   'core.TruckNumber': 'Truck #',
   'core.Driver': 'Driver',
   'core.CargoName': 'Cargo name',
+  'core.Qty': 'Quantity',
+  'core.Name': 'Name',
   'core.Seals': 'Seals',
   'core.CustomerSeal': 'Customer',
   'core.TerminalSeal': 'Terminal',
