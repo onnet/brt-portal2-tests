@@ -550,6 +550,7 @@ export default {
   'core.ProformaInvoice': 'Proforma invoice',
   'core.ServicesReport': 'Services report',
   'core.RegistryType': 'Registry type',
+  'core.ComprehensiveServiceRegistry': 'Comprehensive services registry',
   'core.DepartureRegistry': 'Departure registry',
   'core.ArrivalRegistry': 'Arrival registry',
   'core.AnyDirection': 'Any Direction',
