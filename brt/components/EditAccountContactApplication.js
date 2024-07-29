@@ -118,10 +118,16 @@ const EditAccountContactApplicationData = (props) => {
     let phoneArr = [];
     let work_phoneArr = [];
     for(let i=0;i<phoneSource.length;i++) {
-      phoneArr.push(phoneSource[i].value);
+    //  const regex = /\D/i;
+      console.log("+" + phoneSource[i].value.replace(/\D/ig, ''));
+      if (phoneSource[i].value != "" && phoneSource[i].value.length >= 11) {
+        phoneArr.push("+" + phoneSource[i].value.replace(/\D/ig, ''));
+      }
     }
     for(let i=0;i<workPhoneSource.length;i++) {
-      work_phoneArr.push(workPhoneSource[i].value);
+      if (workPhoneSource[i].value != "" && workPhoneSource[i].value.length >= 11) {
+        work_phoneArr.push("+" + workPhoneSource[i].value.replace(/\D/ig, ''));
+      }
     }
     const userDataBag = {
       data: {
