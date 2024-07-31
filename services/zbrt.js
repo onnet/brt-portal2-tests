@@ -132,7 +132,8 @@ export function zbrtContacts(params) {
     });
   } else {
     return kzRequest(
-      `${accountsUrl(params)}/zbrt_contacts?foo[]=val1&foo[]=val2&foo[]=val3&bar=val4`,
+    //  `${accountsUrl(params)}/zbrt_contacts?foo[]=val1&foo[]=val2&foo[]=val3&bar=val4`,
+      `${accountsUrl(params)}/zbrt_contacts`,
       params,
     );
   }
