@@ -370,7 +370,12 @@ const BRTChildUserDetailsDrawer = (props) => {
     <Drawer
       title={
         <b style={{ color: settings.primaryColor }}>
-          {selectedUser?.contact?.name} ({selectedUser?.contact?.email})
+          {selectedUser?.contact?.name}
+          { selectedUser?.contact?.email && selectedUser?.contact?.email !== "" ?
+            " (" + selectedUser?.contact?.email + ")"
+            :
+            ""
+          }
         </b>
       }
       width={isSmallDevice ? '100%' : '75%'}

@@ -544,6 +544,7 @@ export default {
   'core.Pending': 'Pending',
   'core.All': 'All',
   'core.RequestSent': "Edit Request Sent",
+  'core.Requests': "Requests",
   'core.1c_approved': 'Approved',
   'core.SendTo1C': 'Send daily services to 1C',
   'core.SendToDv': 'Send reports to Docsvision',

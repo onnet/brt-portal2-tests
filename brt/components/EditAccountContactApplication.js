@@ -118,8 +118,6 @@ const EditAccountContactApplicationData = (props) => {
     let phoneArr = [];
     let work_phoneArr = [];
     for(let i=0;i<phoneSource.length;i++) {
-    //  const regex = /\D/i;
-      console.log("+" + phoneSource[i].value.replace(/\D/ig, ''));
       if (phoneSource[i].value != "" && phoneSource[i].value.length >= 11) {
         phoneArr.push("+" + phoneSource[i].value.replace(/\D/ig, ''));
       }
@@ -168,7 +166,7 @@ const EditAccountContactApplicationData = (props) => {
               defaultMessage: 'Request exists',
             }) + '!',
           );
-      } else {
+        } else {
           dispatch({
             type: 'child_account/refresh',
             payload: { account_id: child_account?.data?.id },
@@ -177,6 +175,12 @@ const EditAccountContactApplicationData = (props) => {
             type: 'kz_children/refresh',
             payload: { account_id: child_account?.data?.id, owner_id: uRes?.data?.id },
           });
+          message.success(
+            formatMessage({
+              id: 'core.RequestSent',
+              defaultMessage: 'Request sent',
+            }) + '!',
+          );
         //  setSelectedContact(false);
       }
       });
@@ -488,7 +492,10 @@ const work_columns = [
 
   const item1={
     key: '1',
-    label: 'Edit',
+    label: formatMessage({
+      id: 'core.Edit',
+      defaultMessage: 'Edit',
+    }),
     children: (
       <Card hoverable className={styles.card} {...cardProps}>
         <Form
@@ -798,7 +805,10 @@ const work_columns = [
 
   const item2={
     key: '2',
-    label: 'Requests',
+    label: formatMessage({
+      id: 'core.Requests',
+      defaultMessage: 'Requests',
+    }),
     children: (
       <AccountContactApplicationsTable
         key="AccountContactApplicationsTable"
