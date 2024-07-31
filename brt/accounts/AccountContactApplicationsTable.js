@@ -131,6 +131,7 @@ const AccountContactApplicationsTable = (props) => {
         return (<Moment format="YYYY-MM-DD HH:mm">{gregorianToDate(record?.created)}</Moment>)
       },
       sorter: (a, b) => a.created - b.created,
+      defaultSortOrder: ['descend'],
       filteredValue: filteredInfo.created || null,
       onFilter: (value, record) => {
         if ((record?.application_state.includes("success") || record?.application_state.includes("reject")) && record?.created < value) {
@@ -149,7 +150,8 @@ const AccountContactApplicationsTable = (props) => {
           <Moment format="YYYY-MM-DD HH:mm">{gregorianToDate(record?.modified)}</Moment>
          : 
           <Moment format="YYYY-MM-DD HH:mm">{gregorianToDate(record?.created)}</Moment>
-    ),
+      ),
+      sorter: (a, b) => a.modified - b.modified,
       align: 'center',
     },
     {
