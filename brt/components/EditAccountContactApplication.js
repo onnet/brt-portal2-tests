@@ -813,6 +813,7 @@ const work_columns = [
       <AccountContactApplicationsTable
         key="AccountContactApplicationsTable"
         isCreateDrawerVisible={isBRTChildUserDetailsDrawerVisible}
+        isFilter={() => (user) => user.req_data.id === selectedUser.id}
       />
     )
   }

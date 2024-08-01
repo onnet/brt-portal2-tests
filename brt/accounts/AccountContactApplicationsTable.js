@@ -21,7 +21,7 @@ const AccountContactApplicationsTable = (props) => {
   const DateNow = new Date();
   const [filteredInfo, setFilteredInfo] = useState({application_state: ["filter"], created: null});
 
-  const { isCreateDrawerVisible, settings, child_account } = props;
+  const { isCreateDrawerVisible, isFilter, settings, child_account } = props;
 
   let isSubscribed = true;
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
@@ -236,7 +236,7 @@ const AccountContactApplicationsTable = (props) => {
           <Table
             key="accountcontactapplicationstable"
             rowKey={(record) => `contact_${record.id}`}
-            dataSource={dataSourceApp.data}
+            dataSource={dataSourceApp?.data?.filter(isFilter())}
             columns={columns_applications}
             pagination={false}
             showHeader
