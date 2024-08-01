@@ -401,7 +401,10 @@ const CreateAccountContactApplicationDrawerData = (props) => {
 
   const item1={
     key: '1',
-    label: 'Create',
+    label: formatMessage({
+      id: 'core.Create',
+      defaultMessage: 'Create',
+    }),
     children: (
       <Card hoverable className={styles.card} {...cardProps}>
         <Form
@@ -639,11 +642,15 @@ const CreateAccountContactApplicationDrawerData = (props) => {
 
   const item2={
     key: '2',
-    label: 'Requests',
+    label: formatMessage({
+      id: 'core.Requests',
+      defaultMessage: 'Requests',
+    }),
     children: (
       <AccountContactApplicationsTable
         key="AccountContactApplicationsTable"
         isCreateDrawerVisible={isCreateDrawerVisible}
+        isFilter={() => (user) => user.id === user.id}
       />
     )
   } 
