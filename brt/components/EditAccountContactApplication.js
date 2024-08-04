@@ -1,10 +1,10 @@
 import { cardProps } from '@/pages/brt-portal/utils/props';
-import { App, Button, Card, Checkbox, Col, Form, Input, Row, Select, Space, Flex, Table, Popover, Popconfirm, Tabs } from 'antd';
+import { App, Button, Card, Checkbox, Col, Form, Input, Row, Select, Space, Flex, Table, Popover, Popconfirm, Tabs, Tooltip } from 'antd';
 import React, { useEffect, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
 import { zbrtContactApplications } from '../../services/zbrt';
-import { PlusCircleOutlined, DeleteOutlined, EditOutlined } from '@ant-design/icons';
+import { PlusCircleOutlined, DeleteOutlined, InfoCircleOutlined } from '@ant-design/icons';
 import styles from '@/pages/brt-portal/style.less';
 import AccountContactApplicationsTable from '../accounts/AccountContactApplicationsTable';
 
@@ -109,11 +109,11 @@ const EditAccountContactApplicationData = (props) => {
     if (typeof values.auto_carrier === 'undefined' || values.auto_carrier === null) {
       values.auto_carrier = false;
     }
-    if (typeof values.cargo_owner === 'undefined' || values.cargo_owner === null) {
-      values.cargo_owner = false;
+    if (typeof values.cargo_owner_TOS === 'undefined' || values.cargo_owner_TOS === null) {
+      values.cargo_owner_TOS = false;
     }
-    if (typeof values.transportation_organizer === 'undefined' || values.transportation_organizer === null) {
-      values.transportation_organizer = false;
+    if (typeof values.cargo_owner_WMS === 'undefined' || values.cargo_owner_WMS === null) {
+      values.cargo_owner_WMS = false;
     }
     let phoneArr = [];
     let work_phoneArr = [];
@@ -141,8 +141,8 @@ const EditAccountContactApplicationData = (props) => {
         tos_www: values.tos_www,
         operator: values.operator,
         auto_carrier: values.auto_carrier,
-        cargo_owner: values.cargo_owner,
-        transportation_organizer: values.transportation_organizer,
+        cargo_owner_TOS: values.cargo_owner_TOS,
+        cargo_owner_WMS: values.cargo_owner_WMS,
         role: values.role,
         priv_level: 'admin',
       //  email: values.email,
@@ -177,8 +177,8 @@ const EditAccountContactApplicationData = (props) => {
           });
           message.success(
             formatMessage({
-              id: 'core.RequestSent',
-              defaultMessage: 'Request sent',
+              id: 'core.RequestOnEditSent',
+              defaultMessage: 'Request on Edit sent',
             }) + '!',
           );
         //  setSelectedContact(false);
@@ -276,8 +276,8 @@ const checkFormValuesChange = (newData) => {
   if (newData.tos_www.toString() != selectedContact.contact?.tos_www && (newData.tos_www.toString() == "false" && typeof selectedUser.contact.tos_www == undefined) ) { return true;}
   if (newData.operator.toString() != selectedContact.contact?.operator && !(newData.operator.toString() == "false" && typeof selectedUser.contact.operator == "undefined") ) { return true;}
   if (newData.auto_carrier.toString() != selectedContact.contact?.auto_carrier && !(newData.auto_carrier.toString() == "false" && typeof selectedUser.contact.auto_carrier == "undefined") ) { return true;}
-  if (newData.cargo_owner.toString() != selectedContact.contact?.cargo_owner && !(newData.cargo_owner.toString() == "false" && typeof selectedUser.contact.cargo_owner == "undefined") ) { return true;}
-  if (newData.transportation_organizer.toString() != selectedContact.contact?.transportation_organizer && !(newData.transportation_organizer.toString() == "false" && typeof selectedUser.contact?.transportation_organizer == "undefined") ) { return true;}
+  if (newData.cargo_owner_TOS.toString() != selectedContact.contact?.cargo_owner_TOS && !(newData.cargo_owner_TOS.toString() == "false" && typeof selectedUser.contact.cargo_owner_TOS == "undefined") ) { return true;}
+  if (newData.cargo_owner_WMS.toString() != selectedContact.contact?.cargo_owner_WMS && !(newData.cargo_owner_WMS.toString() == "false" && typeof selectedUser.contact?.cargo_owner_WMS == "undefined") ) { return true;}
   if (newData.role != selectedContact.contact.roles?.MDM_Key) { return true;}
 //  if (newData.email != selectedContact.contact.email.toString()) { return true; }
   
@@ -527,15 +527,11 @@ const work_columns = [
                 true
                 :
                 false,
-            cargo_owner: selectedContact.contact?.cargo_owner == "true" ?
+            cargo_owner_TOS: selectedContact.contact?.cargo_owner_TOS == "true" ?
                 true
                 :
                 false,
-            auto_carrier: selectedContact.contact?.auto_carrier == "true" ?
-                true
-                :
-                false,
-            transportation_organizer: selectedContact.contact?.transportation_organizer == "true" ?
+            cargo_owner_WMS: selectedContact.contact?.cargo_owner_WMS == "true" ?
                 true
                 :
                 false          
@@ -660,129 +656,98 @@ const work_columns = [
                 <br />       
               </Space>
             </Col>
-          {/*  <Col span={12}>
-              <Form.Item
-                name="email"
-                label={(
-                  <Space>
-                    {formatMessage({ id: 'core.Email', defaultMessage: 'Email' })}
-                    <Popconfirm
-                      title={formatMessage({
-                        id: 'core.ChangeEmail',
-                        defaultMessage: 'Insert new Email',
-                      })}
-                      description={
-                        <Form
-                          ref={formRefEmail}
-                        >
-                          <Form.Item
-                            name="email"
-                            label={formatMessage({ id: 'core.Email', defaultMessage: 'Email' })}
-                            rules={[
-                              {
-                                type: 'email',
-                                message: 'The input is not valid E-mail!',
-                              },
-                              {
-                                required: true,
-                                message: 'Please input your email!',
-                              },
-                            ]}
-                            hasFeedback
-                          >
-                            <Input
-                              style={inputStyle}
-                              placeholder={formatMessage({
-                                id: 'core.email_address',
-                                defaultMessage: 'Email address',
-                              })}
-                            />
-                          </Form.Item>
-                          <Form.Item
-                            name="confirm_email"
-                            label={formatMessage({
-                              id: 'core.confirm_email_address',
-                              defaultMessage: 'Confirm email',
-                            })}
-                            dependencies={['email']}
-                            hasFeedback
-                            rules={[
-                              {
-                                type: 'email',
-                                message: 'The input is not valid E-mail!',
-                              },
-                              {
-                                required: true,
-                                message: 'Please confirm your E-mail!',
-                              },
-                              ({ getFieldValue }) => ({
-                                validator(rule, value) {
-                                  if (!value || getFieldValue('email') === value) {
-                                    return Promise.resolve();
-                                  }
-                                  return Promise.reject(new Error('No match!'));
-                                },
-                              }),
-                            ]}
-                          >
-                            <Input
-                              style={inputStyle}
-                              placeholder={formatMessage({
-                                id: 'core.confirm_email_address',
-                                defaultMessage: 'Confirm email',
-                              })}
-                              onChange={(e) => {setEmailChange(e.target.value)}}
-                            />
-                          </Form.Item>
-                        </Form>
-                      }
-                      onConfirm={() => {
-                        formRef.current.setFieldsValue({
-                          email: emailChange,
-                         });
-                        formRefEmail.current.resetFields();
-                      } }
-                      onCancel={() => {
-                        formRefEmail.current.resetFields();
-                      }}
-                    >
-                      <EditOutlined
-                        style={{ color: settings.primaryColor }}
-                      />
-                    </Popconfirm>
-                  </Space>
-                )}
-              >
-                <Input
-                  style={inputStyle}
-                  placeholder={formatMessage({
-                    id: 'core.email_address',
-                    defaultMessage: 'Email address',
-                  })}
-                  disabled
-                />
-              </Form.Item>
-            </Col> */}
             <Col span={12}>
               <Form.Item name="brt_www" valuePropName="checked">
-                <Checkbox>Portal</Checkbox>
+                <Checkbox>{formatMessage({
+                    id: 'account.brt_www',
+                    defaultMessage: 'Доступ в ЛК',
+                  })} 
+                  <Tooltip placement="topLeft"
+                    title={formatMessage({
+                      id: 'account.brt_www_tip',
+                      defaultMessage: 'Определяет статус КЛа в ЛК как актиный или заблокированный.',
+                    })}
+                  >
+                    <InfoCircleOutlined style={{ color: settings.primaryColor, marginLeft: '10px' }} />
+                  </Tooltip>
+                </Checkbox>
               </Form.Item>
               <Form.Item name="tos_www" valuePropName="checked">
-                <Checkbox>TOS</Checkbox>
+                <Checkbox>{formatMessage({
+                    id: 'account.tos_www',
+                    defaultMessage: 'Управление контейнерами ТЭО (ТОС)',
+                  })}
+                  <Tooltip placement="topLeft"
+                    title={formatMessage({
+                      id: 'account.tos_www_tip',
+                      defaultMessage: 'Совершать действия в ИС ТОС от имени контрагента по договору 12ТЭО.',
+                    })}
+                  >
+                    <InfoCircleOutlined style={{ color: settings.primaryColor, marginLeft: '10px' }} />
+                  </Tooltip>
+                </Checkbox>
               </Form.Item>
               <Form.Item name="operator" valuePropName="checked">
-                <Checkbox>Уполномоченный оператор заказчика</Checkbox>
+                <Checkbox>{formatMessage({
+                    id: 'account.operator',
+                    defaultMessage: 'Уполномоченный представитель',
+                  })}
+                  <Tooltip placement="topLeft"
+                    title={formatMessage({
+                      id: 'account.operator_tip',
+                      defaultMessage: 'Выполнять от имени Контрагента в Личном кабинете ТЛЦ «Белый раст» администрирование (создание, изменение, удаление) учетных записей Контактных лиц, принадлежащих этому контрагенту.',
+                    })}
+                  >
+                    <InfoCircleOutlined style={{ color: settings.primaryColor, marginLeft: '10px' }} />
+                  </Tooltip>
+                </Checkbox>
               </Form.Item>
             </Col>
             <Col span={12}>
               <Form.Item name="auto_carrier" valuePropName="checked">
-                <Checkbox>Автоперевозчик</Checkbox>
+                <Checkbox>{formatMessage({
+                    id: 'account.auto_carrier',
+                    defaultMessage: 'Доступ автоперевозчика (ЛК, ТОС)',
+                  })}
+                  <Tooltip placement="topLeft"
+                    title={formatMessage({
+                      id: 'account.auto_carrier_tip',
+                      defaultMessage: 'Совершать действия от имени контрагента направленные на фомирование заявки на получение и вывоз груза в ИС ТОС (доверенность на лицо получающее груз не требуется).',
+                    })}
+                  >
+                    <InfoCircleOutlined style={{ color: settings.primaryColor, marginLeft: '10px' }} />
+                  </Tooltip>
+                </Checkbox>
               </Form.Item>
-              <Form.Item name="cargo_owner" valuePropName="checked">
-                <Checkbox>Грузовладелец</Checkbox>
+              <Form.Item name="cargo_owner_TOS" valuePropName="checked">
+                <Checkbox>{formatMessage({
+                    id: 'account.cargo_owner_TOS',
+                    defaultMessage: 'Управление грузами ТЭО (ТОС)',
+                  })}
+                  <Tooltip placement="topLeft"
+                    title={formatMessage({
+                      id: 'account.cargo_owner_TOS_tip',
+                      defaultMessage: 'Совершать действия от имени контрагента по договору ТЭО  направленные на получение, перевозку и доставку груза грузополучателю, в том числе право использования ИС ТЛЦ БР в части оформления заявок, регистрации ТС, оформления, получения и предоставления транспортных и иных документов.',
+                    })}
+                  >
+                    <InfoCircleOutlined style={{ color: settings.primaryColor, marginLeft: '10px' }} />
+                  </Tooltip>
+                </Checkbox>
               </Form.Item>
-              <Form.Item name="transportation_organizer" valuePropName="checked">
-                <Checkbox>Организатор перевозки</Checkbox>
+              <Form.Item name="cargo_owner_WMS" valuePropName="checked">
+                <Checkbox>{formatMessage({
+                    id: 'account.cargo_owner_WMS',
+                    defaultMessage: 'Управление грузами ТС (WMS)',
+                  })}
+                  <Tooltip placement="topLeft"
+                    title={formatMessage({
+                      id: 'account.cargo_owner_WMS_tip',
+                      defaultMessage: 'Совершать действия от имени контрагента в ИС WMS по договору 13ТС направленные на получение, перевозку и доставку груза грузополучателю, в том числе при оформлении таможенных документов, заявок, регистрации ТС, оформления, получения и предоставления иных документов.',
+                    })}
+                  >
+                    <InfoCircleOutlined style={{ color: settings.primaryColor, marginLeft: '10px' }} />
+                  </Tooltip>
+                </Checkbox>
               </Form.Item>
             </Col>
           </Row>

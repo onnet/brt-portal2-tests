@@ -1,6 +1,6 @@
 import { cardProps } from '@/pages/brt-portal/utils/props';
-import { App, Button, Card, Checkbox, Col, Drawer, Form, Input, Row, Select, Tabs, Space, Popconfirm, Popover, Flex, Table } from 'antd';
-import { PlusCircleOutlined, DeleteOutlined } from '@ant-design/icons';
+import { App, Button, Card, Checkbox, Col, Drawer, Form, Input, Row, Select, Tabs, Space, Popconfirm, Popover, Flex, Table, Tooltip } from 'antd';
+import { PlusCircleOutlined, DeleteOutlined, InfoCircleOutlined } from '@ant-design/icons';
 import React, { useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
@@ -47,6 +47,7 @@ const CreateAccountContactApplicationDrawerData = (props) => {
   };
 
   const onFinish = (values) => {
+    console.log("Values: ", values);
     if (typeof values.brt_www === 'undefined') {
       values.brt_www = false;
     }
@@ -58,12 +59,12 @@ const CreateAccountContactApplicationDrawerData = (props) => {
     }
     if (typeof values.auto_carrier === 'undefined') {
       values.auto_carrier = false;
+    }    
+    if (typeof values.cargo_owner_TOS === 'undefined') {
+      values.cargo_owner_TOS = false;
     }
-    if (typeof values.cargo_owner === 'undefined') {
-      values.cargo_owner = false;
-    }
-    if (typeof values.transportation_organizer === 'undefined') {
-      values.transportation_organizer = false;
+    if (typeof values.cargo_owner_WMS === 'undefined') {
+      values.cargo_owner_WMS = false;
     }
     let phoneArr = [];
     let work_phoneArr = [];
@@ -73,11 +74,6 @@ const CreateAccountContactApplicationDrawerData = (props) => {
     for(let i=0;i<workPhoneSource.length;i++) {
       work_phoneArr.push(workPhoneSource[i].value);
     }
-    console.log(phoneSource);
-    console.log(workPhoneSource);
-    console.log(phoneArr);
-    console.log(work_phoneArr);
-    console.log(values.email);
     const userDataBag = {
       data: {
         username: values.email,
@@ -92,8 +88,8 @@ const CreateAccountContactApplicationDrawerData = (props) => {
         tos_www: values.tos_www,
         operator: values.operator,
         auto_carrier: values.auto_carrier,
-        cargo_owner: values.cargo_owner,
-        transportation_organizer: values.transportation_organizer,
+        cargo_owner_TOS: values.cargo_owner_TOS,
+        cargo_owner_WMS: values.cargo_owner_WMS,
         role: values.role,
         priv_level: 'admin',
         email: values.email,
@@ -602,24 +598,96 @@ const CreateAccountContactApplicationDrawerData = (props) => {
             </Col>
             <Col span={12}>
               <Form.Item name="brt_www" valuePropName="checked">
-                <Checkbox>Portal</Checkbox>
+                <Checkbox>{formatMessage({
+                    id: 'account.brt_www',
+                    defaultMessage: 'Доступ в ЛК',
+                  })} 
+                  <Tooltip placement="topLeft"
+                    title={formatMessage({
+                      id: 'account.brt_www_tip',
+                      defaultMessage: 'Определяет статус КЛа в ЛК как актиный или заблокированный.',
+                    })}
+                  >
+                    <InfoCircleOutlined style={{ color: settings.primaryColor, marginLeft: '10px' }} />
+                  </Tooltip>
+                </Checkbox>
               </Form.Item>
               <Form.Item name="tos_www" valuePropName="checked">
-                <Checkbox>TOS</Checkbox>
+                <Checkbox>{formatMessage({
+                    id: 'account.tos_www',
+                    defaultMessage: 'Управление контейнерами ТЭО (ТОС)',
+                  })}
+                  <Tooltip placement="topLeft"
+                    title={formatMessage({
+                      id: 'account.tos_www_tip',
+                      defaultMessage: 'Совершать действия в ИС ТОС от имени контрагента по договору 12ТЭО.',
+                    })}
+                  >
+                    <InfoCircleOutlined style={{ color: settings.primaryColor, marginLeft: '10px' }} />
+                  </Tooltip>
+                </Checkbox>
               </Form.Item>
               <Form.Item name="operator" valuePropName="checked">
-                <Checkbox>Уполномоченный оператор заказчика</Checkbox>
+                <Checkbox>{formatMessage({
+                    id: 'account.operator',
+                    defaultMessage: 'Уполномоченный представитель',
+                  })}
+                  <Tooltip placement="topLeft"
+                    title={formatMessage({
+                      id: 'account.operator_tip',
+                      defaultMessage: 'Выполнять от имени Контрагента в Личном кабинете ТЛЦ «Белый раст» администрирование (создание, изменение, удаление) учетных записей Контактных лиц, принадлежащих этому контрагенту.',
+                    })}
+                  >
+                    <InfoCircleOutlined style={{ color: settings.primaryColor, marginLeft: '10px' }} />
+                  </Tooltip>
+                </Checkbox>
               </Form.Item>
             </Col>
             <Col span={12}>
               <Form.Item name="auto_carrier" valuePropName="checked">
-                <Checkbox>Автоперевозчик</Checkbox>
+                <Checkbox>{formatMessage({
+                    id: 'account.auto_carrier',
+                    defaultMessage: 'Доступ автоперевозчика (ЛК, ТОС)',
+                  })}
+                  <Tooltip placement="topLeft"
+                    title={formatMessage({
+                      id: 'account.auto_carrier_tip',
+                      defaultMessage: 'Совершать действия от имени контрагента направленные на фомирование заявки на получение и вывоз груза в ИС ТОС (доверенность на лицо получающее груз не требуется).',
+                    })}
+                  >
+                    <InfoCircleOutlined style={{ color: settings.primaryColor, marginLeft: '10px' }} />
+                  </Tooltip>
+                </Checkbox>
               </Form.Item>
-              <Form.Item name="cargo_owner" valuePropName="checked">
-                <Checkbox>Грузовладелец</Checkbox>
+              <Form.Item name="cargo_owner_TOS" valuePropName="checked">
+                <Checkbox>{formatMessage({
+                    id: 'account.cargo_owner_TOS',
+                    defaultMessage: 'Управление грузами ТЭО (ТОС)',
+                  })}
+                  <Tooltip placement="topLeft"
+                    title={formatMessage({
+                      id: 'account.cargo_owner_TOS_tip',
+                      defaultMessage: 'Совершать действия от имени контрагента по договору ТЭО  направленные на получение, перевозку и доставку груза грузополучателю, в том числе право использования ИС ТЛЦ БР в части оформления заявок, регистрации ТС, оформления, получения и предоставления транспортных и иных документов.',
+                    })}
+                  >
+                    <InfoCircleOutlined style={{ color: settings.primaryColor, marginLeft: '10px' }} />
+                  </Tooltip>
+                </Checkbox>
               </Form.Item>
-              <Form.Item name="transportation_organizer" valuePropName="checked">
-                <Checkbox>Организатор перевозки</Checkbox>
+              <Form.Item name="cargo_owner_WMS" valuePropName="checked">
+                <Checkbox>{formatMessage({
+                    id: 'account.cargo_owner_WMS',
+                    defaultMessage: 'Управление грузами ТС (WMS)',
+                  })}
+                  <Tooltip placement="topLeft"
+                    title={formatMessage({
+                      id: 'account.cargo_owner_WMS_tip',
+                      defaultMessage: 'Совершать действия от имени контрагента в ИС WMS по договору 13ТС направленные на получение, перевозку и доставку груза грузополучателю, в том числе при оформлении таможенных документов, заявок, регистрации ТС, оформления, получения и предоставления иных документов.',
+                    })}
+                  >
+                    <InfoCircleOutlined style={{ color: settings.primaryColor, marginLeft: '10px' }} />
+                  </Tooltip>
+                </Checkbox>
               </Form.Item>
             </Col>
           </Row>
