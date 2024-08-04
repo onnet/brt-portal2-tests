@@ -81,6 +81,12 @@ const BRTChildUserDetailsDrawer = (props) => {
             `zbrtContactApplications kz_account.data.id: ${kz_account.data.id} resp: `,
             resp,
           );
+          message.success(
+            formatMessage({
+              id: 'core.RequestOnDeleteSent',
+              defaultMessage: 'Request on Delete sent',
+            }) + '!',
+          );
         })
         .catch(() => console.log('Oops errors!'));
     }
@@ -102,6 +108,12 @@ const BRTChildUserDetailsDrawer = (props) => {
           console.log(
             `zbrtContactApplications kz_account.data.id: ${kz_account.data.id} resp: `,
             resp,
+          );
+          message.success(
+            formatMessage({
+              id: 'core.RequestOnBlockSent',
+              defaultMessage: 'Request on Block sent',
+            }) + '!',
           );
         })
         .catch((e) => console.log('Oops errors!', e));
