@@ -60,11 +60,11 @@ const CreateAccountContactApplicationDrawerData = (props) => {
     if (typeof values.auto_carrier === 'undefined') {
       values.auto_carrier = false;
     }    
-    if (typeof values.cargo_owner_TOS === 'undefined') {
-      values.cargo_owner_TOS = false;
+    if (typeof values.cargo_owner_tos === 'undefined') {
+      values.cargo_owner_tos = false;
     }
-    if (typeof values.cargo_owner_WMS === 'undefined') {
-      values.cargo_owner_WMS = false;
+    if (typeof values.cargo_owner_wms === 'undefined') {
+      values.cargo_owner_wms = false;
     }
     let phoneArr = [];
     let work_phoneArr = [];
@@ -88,8 +88,8 @@ const CreateAccountContactApplicationDrawerData = (props) => {
         tos_www: values.tos_www,
         operator: values.operator,
         auto_carrier: values.auto_carrier,
-        cargo_owner_TOS: values.cargo_owner_TOS,
-        cargo_owner_WMS: values.cargo_owner_WMS,
+        cargo_owner_tos: values.cargo_owner_tos,
+        cargo_owner_wms: values.cargo_owner_wms,
         role: values.role,
         priv_level: 'admin',
         email: values.email,
@@ -659,14 +659,14 @@ const CreateAccountContactApplicationDrawerData = (props) => {
                   </Tooltip>
                 </Checkbox>
               </Form.Item>
-              <Form.Item name="cargo_owner_TOS" valuePropName="checked">
+              <Form.Item name="cargo_owner_tos" valuePropName="checked">
                 <Checkbox>{formatMessage({
-                    id: 'account.cargo_owner_TOS',
+                    id: 'account.cargo_owner_tos',
                     defaultMessage: 'Управление грузами ТЭО (ТОС)',
                   })}
                   <Tooltip placement="topLeft"
                     title={formatMessage({
-                      id: 'account.cargo_owner_TOS_tip',
+                      id: 'account.cargo_owner_tos_tip',
                       defaultMessage: 'Совершать действия от имени контрагента по договору ТЭО  направленные на получение, перевозку и доставку груза грузополучателю, в том числе право использования ИС ТЛЦ БР в части оформления заявок, регистрации ТС, оформления, получения и предоставления транспортных и иных документов.',
                     })}
                   >
@@ -674,14 +674,14 @@ const CreateAccountContactApplicationDrawerData = (props) => {
                   </Tooltip>
                 </Checkbox>
               </Form.Item>
-              <Form.Item name="cargo_owner_WMS" valuePropName="checked">
+              <Form.Item name="cargo_owner_wms" valuePropName="checked">
                 <Checkbox>{formatMessage({
-                    id: 'account.cargo_owner_WMS',
+                    id: 'account.cargo_owner_wms',
                     defaultMessage: 'Управление грузами ТС (WMS)',
                   })}
                   <Tooltip placement="topLeft"
                     title={formatMessage({
-                      id: 'account.cargo_owner_WMS_tip',
+                      id: 'account.cargo_owner_wms_tip',
                       defaultMessage: 'Совершать действия от имени контрагента в ИС WMS по договору 13ТС направленные на получение, перевозку и доставку груза грузополучателю, в том числе при оформлении таможенных документов, заявок, регистрации ТС, оформления, получения и предоставления иных документов.',
                     })}
                   >

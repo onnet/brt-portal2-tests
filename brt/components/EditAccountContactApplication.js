@@ -109,11 +109,11 @@ const EditAccountContactApplicationData = (props) => {
     if (typeof values.auto_carrier === 'undefined' || values.auto_carrier === null) {
       values.auto_carrier = false;
     }
-    if (typeof values.cargo_owner_TOS === 'undefined' || values.cargo_owner_TOS === null) {
-      values.cargo_owner_TOS = false;
+    if (typeof values.cargo_owner_tos === 'undefined' || values.cargo_owner_tos === null) {
+      values.cargo_owner_tos = false;
     }
-    if (typeof values.cargo_owner_WMS === 'undefined' || values.cargo_owner_WMS === null) {
-      values.cargo_owner_WMS = false;
+    if (typeof values.cargo_owner_wms === 'undefined' || values.cargo_owner_wms === null) {
+      values.cargo_owner_wms = false;
     }
     let phoneArr = [];
     let work_phoneArr = [];
@@ -141,8 +141,8 @@ const EditAccountContactApplicationData = (props) => {
         tos_www: values.tos_www,
         operator: values.operator,
         auto_carrier: values.auto_carrier,
-        cargo_owner_TOS: values.cargo_owner_TOS,
-        cargo_owner_WMS: values.cargo_owner_WMS,
+        cargo_owner_tos: values.cargo_owner_tos,
+        cargo_owner_wms: values.cargo_owner_wms,
         role: values.role,
         priv_level: 'admin',
       //  email: values.email,
@@ -276,8 +276,8 @@ const checkFormValuesChange = (newData) => {
   if (newData.tos_www.toString() != selectedContact.contact?.tos_www && (newData.tos_www.toString() == "false" && typeof selectedUser.contact.tos_www == undefined) ) { return true;}
   if (newData.operator.toString() != selectedContact.contact?.operator && !(newData.operator.toString() == "false" && typeof selectedUser.contact.operator == "undefined") ) { return true;}
   if (newData.auto_carrier.toString() != selectedContact.contact?.auto_carrier && !(newData.auto_carrier.toString() == "false" && typeof selectedUser.contact.auto_carrier == "undefined") ) { return true;}
-  if (newData.cargo_owner_TOS.toString() != selectedContact.contact?.cargo_owner_TOS && !(newData.cargo_owner_TOS.toString() == "false" && typeof selectedUser.contact.cargo_owner_TOS == "undefined") ) { return true;}
-  if (newData.cargo_owner_WMS.toString() != selectedContact.contact?.cargo_owner_WMS && !(newData.cargo_owner_WMS.toString() == "false" && typeof selectedUser.contact?.cargo_owner_WMS == "undefined") ) { return true;}
+  if (newData.cargo_owner_tos.toString() != selectedContact.contact?.cargo_owner_tos && !(newData.cargo_owner_tos.toString() == "false" && typeof selectedUser.contact.cargo_owner_tos == "undefined") ) { return true;}
+  if (newData.cargo_owner_wms.toString() != selectedContact.contact?.cargo_owner_wms && !(newData.cargo_owner_wms.toString() == "false" && typeof selectedUser.contact?.cargo_owner_wms == "undefined") ) { return true;}
   if (newData.role != selectedContact.contact.roles?.MDM_Key) { return true;}
 //  if (newData.email != selectedContact.contact.email.toString()) { return true; }
   
@@ -527,11 +527,11 @@ const work_columns = [
                 true
                 :
                 false,
-            cargo_owner_TOS: selectedContact.contact?.cargo_owner_TOS == "true" ?
+            cargo_owner_tos: selectedContact.contact?.cargo_owner_tos == "true" ?
                 true
                 :
                 false,
-            cargo_owner_WMS: selectedContact.contact?.cargo_owner_WMS == "true" ?
+            cargo_owner_wms: selectedContact.contact?.cargo_owner_wms == "true" ?
                 true
                 :
                 false          
@@ -719,14 +719,14 @@ const work_columns = [
                   </Tooltip>
                 </Checkbox>
               </Form.Item>
-              <Form.Item name="cargo_owner_TOS" valuePropName="checked">
+              <Form.Item name="cargo_owner_tos" valuePropName="checked">
                 <Checkbox>{formatMessage({
-                    id: 'account.cargo_owner_TOS',
+                    id: 'account.cargo_owner_tos',
                     defaultMessage: 'Управление грузами ТЭО (ТОС)',
                   })}
                   <Tooltip placement="topLeft"
                     title={formatMessage({
-                      id: 'account.cargo_owner_TOS_tip',
+                      id: 'account.cargo_owner_tos_tip',
                       defaultMessage: 'Совершать действия от имени контрагента по договору ТЭО  направленные на получение, перевозку и доставку груза грузополучателю, в том числе право использования ИС ТЛЦ БР в части оформления заявок, регистрации ТС, оформления, получения и предоставления транспортных и иных документов.',
                     })}
                   >
@@ -734,14 +734,14 @@ const work_columns = [
                   </Tooltip>
                 </Checkbox>
               </Form.Item>
-              <Form.Item name="cargo_owner_WMS" valuePropName="checked">
+              <Form.Item name="cargo_owner_wms" valuePropName="checked">
                 <Checkbox>{formatMessage({
-                    id: 'account.cargo_owner_WMS',
+                    id: 'account.cargo_owner_wms',
                     defaultMessage: 'Управление грузами ТС (WMS)',
                   })}
                   <Tooltip placement="topLeft"
                     title={formatMessage({
-                      id: 'account.cargo_owner_WMS_tip',
+                      id: 'account.cargo_owner_wms_tip',
                       defaultMessage: 'Совершать действия от имени контрагента в ИС WMS по договору 13ТС направленные на получение, перевозку и доставку груза грузополучателю, в том числе при оформлении таможенных документов, заявок, регистрации ТС, оформления, получения и предоставления иных документов.',
                     })}
                   >
