@@ -251,6 +251,36 @@ export default [
       },
     ],
   },
+
+  {
+    path: '/int/isugdp',
+    name: 'isugdp',
+    icon: 'SafetyOutlined',
+    authority: ['show_syncronisation'],
+    routes: [
+      {
+        path: '/int/isugdp/catalogs',
+        name: 'catalogs',
+        component: './brt-portal/isugdp/catalogs',
+      },
+      {
+        path: '/int/isugdp/invoices',
+        name: 'invoice-calculation',
+        component: './brt-portal/isugdp/invoices',
+      },
+      {
+        path: '/int/isugdp/calculationControlCard',
+        name: 'calculation-control',
+        component: './brt-portal/isugdp/calculationControlCard',
+      },
+      {
+        path: '/int/isugdp/deliveryRemoveStatement',
+        name: 'delivery-remove-statement',
+        component: './brt-portal/isugdp/deliveryRemoveStatement',
+      },
+    ],
+  },
+
   {
     path: '/int/railway_feed',
     name: 'railway_feed',
