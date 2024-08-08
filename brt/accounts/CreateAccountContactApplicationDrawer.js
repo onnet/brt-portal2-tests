@@ -117,6 +117,12 @@ const CreateAccountContactApplicationDrawerData = (props) => {
           type: 'kz_children/refresh',
           payload: { account_id: child_account?.data?.id, owner_id: uRes?.data?.id },
         });
+        message.success(
+          formatMessage({
+            id: 'core.RequestSent',
+            defaultMessage: 'Request Sent',
+          }) + '!',
+        );
         setIsCreateDrawerVisible(false);
       }
       setAddPhoneValue("");
