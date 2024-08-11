@@ -9,9 +9,7 @@ import { connect, useIntl } from 'umi';
 import { zbrtCargoLookupByName, zbrtCargoes } from '@/pages/brt-portal/services/zbrt';
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';
-import { PageContainer } from '@ant-design/pro-components';
 import CargoDrawer from './CargoDrawer';
-import PageContainerExtra from '../components/PageContainerExtra';
 import { columns } from './cargo_columns_lookup';
 
 const { RangePicker } = DatePicker;
@@ -48,7 +46,7 @@ const BRTCargoes = (props) => {
   }, [kz_account, brt_child_account, child_account, createdTo, createdFrom]);
 
   function SetCargoesList(cargo_name) {
-    if(typeof cargo_name !== "undefined" && cargo_name !== "") {
+    if (typeof cargo_name !== 'undefined' && cargo_name !== '') {
       setDataSourceLoading(true);
       zbrtCargoLookupByName({
         account_id: kz_account.data?.id,
@@ -127,68 +125,70 @@ const BRTCargoes = (props) => {
 
   if (!brt_child_account) return null;
 
-// title={formatMessage({
-//  id: 'menu.cargoes_lookup',
-//  defaultMessage: 'Lookup',
-//})}
+  // title={formatMessage({
+  //  id: 'menu.cargoes_lookup',
+  //  defaultMessage: 'Lookup',
+  //})}
 
   return (
     <Fragment>
-        <Card
-          title={formatMessage({
-              id: 'menu.cargoes_lookup',
-              defaultMessage: 'Cargoes Lookup',
-            })}
-          hoverable className={styles.card} {...cardProps}
-        >
-          <Card.Meta
-            title={
-              <Fragment>
-                {!isSmallDevice ? (
-                  <>
-                    <Form
-                      name="cargo_name_form"
-                      layout="inline"
-                      onFinish={(value) => {
-                        console.log('onFinish: ', value);
-                        SetCargoesList(value.cargo_name);
-                      }}
+      <Card
+        title={formatMessage({
+          id: 'menu.cargoes_lookup',
+          defaultMessage: 'Cargoes Lookup',
+        })}
+        hoverable
+        className={styles.card}
+        {...cardProps}
+      >
+        <Card.Meta
+          title={
+            <Fragment>
+              {!isSmallDevice ? (
+                <>
+                  <Form
+                    name="cargo_name_form"
+                    layout="inline"
+                    onFinish={(value) => {
+                      console.log('onFinish: ', value);
+                      SetCargoesList(value.cargo_name);
+                    }}
+                  >
+                    <Form.Item
+                      name="cargo_name"
+                      label={formatMessage({ id: 'core.Cargo', defaultMessage: 'Cargo' })}
                     >
-                      <Form.Item
-                        name="cargo_name"
-                        label={formatMessage({ id: 'core.Cargo', defaultMessage: 'Cargo' })}
-                      >
-                        <Input />
-                      </Form.Item>
-                      <Form.Item>
-                        <Button type="primary" htmlType="submit">
-                          Submit
-                        </Button>
-                      </Form.Item>
-                    </Form>
-                  </>
-                ) : null}
-              </Fragment>
-            }
-            description={
-              <Table
-                dataSource={cargoesList}
-                columns={columns(onDrawerOpen, formatMessage)}
-                pagination={isPaginated}
-                loading={dataSourceLoading}
-                size="small"
-                rowKey={(record) => record.id}
-              />
-            }
-          />
-        </Card>
-        <CargoDrawer
-          selectedCargoId={selectedCargo.id}
-          maybe_account_id={selectedCargo.account_id}
-          onDrawerClose={onDrawerClose}
-          isCargoDrawerVisible={isCargoDrawerVisible}
+                      <Input />
+                    </Form.Item>
+                    <Form.Item>
+                      <Button type="primary" htmlType="submit">
+                        Submit
+                      </Button>
+                    </Form.Item>
+                  </Form>
+                </>
+              ) : null}
+            </Fragment>
+          }
+          description={
+            <Table
+              dataSource={cargoesList}
+              columns={columns(onDrawerOpen, formatMessage)}
+              pagination={isPaginated}
+              loading={dataSourceLoading}
+              size="small"
+              rowKey={(record) => record.id}
+            />
+          }
         />
-      </Fragment>
+      </Card>
+      <CargoDrawer
+        selectedCargoId={selectedCargo.id}
+        maybe_account_id={selectedCargo.account_id}
+        onDrawerClose={onDrawerClose}
+        isCargoDrawerVisible={isCargoDrawerVisible}
+      />
+    </Fragment>
   );
 };
 

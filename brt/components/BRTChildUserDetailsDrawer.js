@@ -1,8 +1,13 @@
-import { zbrtUser, zbrtUserBRT, zbrtUserVariables, zbrtContactApplications } from '@/pages/brt-portal/services/zbrt';
+import {
+  zbrtContactApplications,
+  zbrtUser,
+  zbrtUserBRT,
+  zbrtUserVariables,
+} from '@/pages/brt-portal/services/zbrt';
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps, reactJsonProps } from '@/pages/brt-portal/utils/props';
-import { RedoOutlined, StopOutlined, DeleteOutlined } from '@ant-design/icons';
-import { Button, Card, Collapse, Drawer, Popconfirm, Switch, message, Space, Tooltip } from 'antd';
+import { DeleteOutlined, RedoOutlined, StopOutlined } from '@ant-design/icons';
+import { Button, Card, Collapse, Drawer, Popconfirm, Space, Switch, message } from 'antd';
 import * as _ from 'lodash';
 import { useEffect, useState } from 'react';
 import ReactJson from 'react-json-view';
@@ -10,7 +15,6 @@ import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
 import ResellerUploadUserMCHD from '../../components/UsersList/ResellerUploadUserMCHD';
 import EditUserDrawer from './EditAccountContactApplication';
-
 
 const { Panel } = Collapse;
 
@@ -69,11 +73,11 @@ const BRTChildUserDetailsDrawer = (props) => {
     if (typeof id !== 'undefined') {
       zbrtContactApplications({
         account_id: child_account.data.id,
-      //  account_id: kz_account.data.id,
+        //  account_id: kz_account.data.id,
         method: 'DELETE',
         data: {
           user_id: id,
-          type: "delete",
+          type: 'delete',
         },
       })
         .then((resp) => {
@@ -97,11 +101,11 @@ const BRTChildUserDetailsDrawer = (props) => {
     if (typeof id !== 'undefined') {
       zbrtContactApplications({
         account_id: child_account.data.id,
-      //  account_id: kz_account.data.id,
+        //  account_id: kz_account.data.id,
         method: 'DELETE',
         data: {
           user_id: id,
-          type: "block",
+          type: 'block',
         },
       })
         .then((resp) => {
@@ -271,10 +275,10 @@ const BRTChildUserDetailsDrawer = (props) => {
 
   const item_edit_contact = {
     key: 'edit_contact',
-    label:formatMessage({
-        id: 'core.EditUser',
-        defaultMessage: 'Edit User',
-      }),
+    label: formatMessage({
+      id: 'core.EditUser',
+      defaultMessage: 'Edit User',
+    }),
     extra: (
       <Space onClick={(e) => e.stopPropagation()}>
         <Popconfirm
@@ -322,12 +326,14 @@ const BRTChildUserDetailsDrawer = (props) => {
           />
         </Popconfirm>
       </Space>
-      ),
-    children: <EditUserDrawer
-      selectedUser={selectedUser}
-      onBRTChildUserDetailsDrawerClose={onBRTChildUserDetailsDrawerClose}
-      isBRTChildUserDetailsDrawerVisible={isBRTChildUserDetailsDrawerVisible}
-    />,
+    ),
+    children: (
+      <EditUserDrawer
+        selectedUser={selectedUser}
+        onBRTChildUserDetailsDrawerClose={onBRTChildUserDetailsDrawerClose}
+        isBRTChildUserDetailsDrawerVisible={isBRTChildUserDetailsDrawerVisible}
+      />
+    ),
   };
   items.push(item_edit_contact);
 
@@ -383,11 +389,9 @@ const BRTChildUserDetailsDrawer = (props) => {
       title={
         <b style={{ color: settings.primaryColor }}>
           {selectedUser?.contact?.name}
-          { selectedUser?.contact?.email && selectedUser?.contact?.email !== "" ?
-            " (" + selectedUser?.contact?.email + ")"
-            :
-            ""
-          }
+          {selectedUser?.contact?.email && selectedUser?.contact?.email !== ''
+            ? ' (' + selectedUser?.contact?.email + ')'
+            : ''}
         </b>
       }
       width={isSmallDevice ? '100%' : '75%'}

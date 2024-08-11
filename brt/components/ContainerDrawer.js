@@ -688,9 +688,8 @@ const ContainerDrawer = (props) => {
             />
           </Tooltip>
         </Popconfirm>
-        {
-        authority?.currentAuthority?.includes('all_billing_corrections') ?
-          ( <Popconfirm
+        {authority?.currentAuthority?.includes('all_billing_corrections') ? (
+          <Popconfirm
             placement="topLeft"
             title={`${formatMessage({
               id: 'core.sync_container_with_tos',
@@ -721,10 +720,7 @@ const ContainerDrawer = (props) => {
               />
             </Tooltip>
           </Popconfirm>
-          )
-          :
-          null
-        }
+        ) : null}
       </span>
     ),
   };

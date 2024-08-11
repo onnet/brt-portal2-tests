@@ -1,25 +1,33 @@
 import { zbrtContactApplications } from '@/pages/brt-portal/services/zbrt';
-import { gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
-import { dateToGregorian } from '@/pages/brt-portal/utils/subroutine';
 import { cardProps } from '@/pages/brt-portal/utils/props';
-import { EditOutlined, DeleteOutlined, StopOutlined, UserAddOutlined, InfoCircleOutlined } from '@ant-design/icons';
-import { Card, Table, Tag, Space, Switch, Radio, Drawer } from 'antd';
+import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
+import {
+  DeleteOutlined,
+  EditOutlined,
+  InfoCircleOutlined,
+  StopOutlined,
+  UserAddOutlined,
+} from '@ant-design/icons';
+import { Card, Drawer, Radio, Space, Switch, Table, Tag } from 'antd';
+import { Fragment, useEffect, useState } from 'react';
+import ReactJson from 'react-json-view';
 import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
-import { Fragment, useEffect, useState } from 'react';
 import { connect, useIntl } from 'umi';
 import styles from './style.less';
-import ReactJson from 'react-json-view';
 
 const AccountContactApplicationsTable = (props) => {
   const [dataSourceApp, setDataSourceApp] = useState([]);
   const [switchFinishedChecked, setSwitchFinishedChecked] = useState(false);
-  const [radioTypeCheck, setRadioTypeCheck] = useState("all");
+  const [radioTypeCheck, setRadioTypeCheck] = useState('all');
   const [isRequestDetailsDrawerVisible, setIsRequestDetailsDrawerVisible] = useState(false);
   const { formatMessage } = useIntl();
   const [requestData, setRequestData] = useState([]);
   const DateNow = new Date();
-  const [filteredInfo, setFilteredInfo] = useState({application_state: ["filter"], created: null});
+  const [filteredInfo, setFilteredInfo] = useState({
+    application_state: ['filter'],
+    created: null,
+  });
 
   const { isCreateDrawerVisible, isFilter, settings, child_account } = props;
 
@@ -27,18 +35,17 @@ const AccountContactApplicationsTable = (props) => {
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
   const onIsRequestDetailsDrawerVisible = () => {
     setRequestData([]);
-    setIsRequestDetailsDrawerVisible(false)
-  }
+    setIsRequestDetailsDrawerVisible(false);
+  };
 
   const onSwitchStateChange = (checked) => {
     console.log(checked);
     if (!checked) {
-      setFilteredInfo({application_state: ["filter"], created: null});
+      setFilteredInfo({ application_state: ['filter'], created: null });
     } else {
-      setFilteredInfo({application_state: null, created: [dateToGregorian(DateNow) - 604800]});
+      setFilteredInfo({ application_state: null, created: [dateToGregorian(DateNow) - 604800] });
     }
     setSwitchFinishedChecked(checked);
-    
   };
 
   const onRadioTypeChange = (value) => {
@@ -69,14 +76,14 @@ const AccountContactApplicationsTable = (props) => {
     let req_data = {
       account_id: child_account?.data?.id,
       method: 'GET',
-    }
-  //  if (!switchFinishedChecked) {
-  //    req_data.state = "pending";
-  //  }
-    if (radioTypeCheck !== "all") {
+    };
+    //  if (!switchFinishedChecked) {
+    //    req_data.state = "pending";
+    //  }
+    if (radioTypeCheck !== 'all') {
       req_data.type = radioTypeCheck;
     }
-  //  req_data.type = "block";
+    //  req_data.type = "block";
     zbrtContactApplications(req_data)
       .then((resp) => {
         if (isSubscribed) {
@@ -89,26 +96,21 @@ const AccountContactApplicationsTable = (props) => {
       })
       .catch(() => console.log('Oops errors!'));
   }
-  
+
   const columns_applications = [
     {
-      title: "",
+      title: '',
       key: 'type',
-      render: (text, record) => (
-        record.type && record.type === "create" ?
+      render: (text, record) =>
+        record.type && record.type === 'create' ? (
           <UserAddOutlined />
-          :
-          record.type && record.type === "edit" ?
-            <EditOutlined />
-            :
-            record.type && record.type === "delete" ?
-              <DeleteOutlined />
-              :
-              record.type && record.type === "block" ?
-                <StopOutlined />
-                :
-                null
-      )
+        ) : record.type && record.type === 'edit' ? (
+          <EditOutlined />
+        ) : record.type && record.type === 'delete' ? (
+          <DeleteOutlined />
+        ) : record.type && record.type === 'block' ? (
+          <StopOutlined />
+        ) : null,
     },
     {
       title: formatMessage({ id: 'core.Full_name', defaultMessage: 'Full name' }),
@@ -127,14 +129,18 @@ const AccountContactApplicationsTable = (props) => {
     {
       title: formatMessage({ id: 'core.CreatedDate', defaultMessage: 'Created' }),
       key: 'created',
-      render: (text, record) => { 
-        return (<Moment format="YYYY-MM-DD HH:mm">{gregorianToDate(record?.created)}</Moment>)
+      render: (text, record) => {
+        return <Moment format="YYYY-MM-DD HH:mm">{gregorianToDate(record?.created)}</Moment>;
       },
       sorter: (a, b) => a.created - b.created,
       defaultSortOrder: ['descend'],
       filteredValue: filteredInfo.created || null,
       onFilter: (value, record) => {
-        if ((record?.application_state.includes("success") || record?.application_state.includes("reject")) && record?.created < value) {
+        if (
+          (record?.application_state.includes('success') ||
+            record?.application_state.includes('reject')) &&
+          record?.created < value
+        ) {
           return false;
         } else {
           return true;
@@ -145,12 +151,12 @@ const AccountContactApplicationsTable = (props) => {
     {
       title: formatMessage({ id: 'core.LastEditDate', defaultMessage: 'Edited Date' }),
       key: 'modified',
-      render: (text, record) => (
-          record?.modified ? 
+      render: (text, record) =>
+        record?.modified ? (
           <Moment format="YYYY-MM-DD HH:mm">{gregorianToDate(record?.modified)}</Moment>
-         : 
+        ) : (
           <Moment format="YYYY-MM-DD HH:mm">{gregorianToDate(record?.created)}</Moment>
-      ),
+        ),
       sorter: (a, b) => a.modified - b.modified,
       align: 'center',
     },
@@ -172,12 +178,15 @@ const AccountContactApplicationsTable = (props) => {
       render: (text, record) => <span>{record.application_state}</span>,
       filteredValue: filteredInfo.application_state || null,
       onFilter: (value, record) => {
-        return !(record.application_state.includes("success") || record.application_state.includes("reject"));
+        return !(
+          record.application_state.includes('success') ||
+          record.application_state.includes('reject')
+        );
       },
       align: 'center',
     },
     {
-      title: "",
+      title: '',
       key: 'info',
       render: (text, record) => (
         <InfoCircleOutlined
@@ -185,83 +194,85 @@ const AccountContactApplicationsTable = (props) => {
           onClick={() => {
             setRequestData(record);
             setIsRequestDetailsDrawerVisible(true);
-          }          }
+          }}
         />
-      )
+      ),
     },
   ];
 
   return (
     <Fragment>
-    <Card hoverable className={styles.card} {...cardProps}
-      extra={
-        <Space align="center">
-          <Switch
-                key={`switch_finished`}
-                checked={switchFinishedChecked}
-                onChange={(checked) => {
-                  console.log(checked);
-                  onSwitchStateChange(checked);
-                }}
+      <Card
+        hoverable
+        className={styles.card}
+        {...cardProps}
+        extra={
+          <Space align="center">
+            <Switch
+              key={`switch_finished`}
+              checked={switchFinishedChecked}
+              onChange={(checked) => {
+                console.log(checked);
+                onSwitchStateChange(checked);
+              }}
               //  loading={expDataSourceLoading}
               //  style={{ marginLeft: '0.5em', marginTop: '0.2em' }}
-                size="middle"
-                checkedChildren={formatMessage({
-                  id: 'core.Pending',
-                  defaultMessage: 'Pending',
-                })}
-                unCheckedChildren={formatMessage({
-                  id: 'core.All',
-                  defaultMessage: 'All',
-                })}
+              size="middle"
+              checkedChildren={formatMessage({
+                id: 'core.Pending',
+                defaultMessage: 'Pending',
+              })}
+              unCheckedChildren={formatMessage({
+                id: 'core.All',
+                defaultMessage: 'All',
+              })}
               //  disabled={!authority?.currentAuthority?.includes('allow_update_requests')}
-          />
-          <Radio.Group onChange={(e) => onRadioTypeChange(e.target.value)} value={radioTypeCheck}>
-            <Radio value="all">All</Radio>
-            <Radio value="create">Create</Radio>
-            <Radio value="edit">Edit</Radio>
-            <Radio value="delete">Delete</Radio>
-            <Radio value="block">Block</Radio>
-          </Radio.Group>
-        </Space>
-      }
-      title={formatMessage({
-        id: 'core.Contact_applications_requests',
-        defaultMessage: 'Contact Applications Requests',
-      })}
-    >
-      <Card.Meta
-        key="accountcontactaccountscardmeta"
-        description={
-          <Table
-            key="accountcontactapplicationstable"
-            rowKey={(record) => `contact_${record.id}`}
-            dataSource={dataSourceApp?.data?.filter(isFilter())}
-            columns={columns_applications}
-            pagination={false}
-            showHeader
-            size="small"
-            scroll={{ x: true }}
-          />
+            />
+            <Radio.Group onChange={(e) => onRadioTypeChange(e.target.value)} value={radioTypeCheck}>
+              <Radio value="all">All</Radio>
+              <Radio value="create">Create</Radio>
+              <Radio value="edit">Edit</Radio>
+              <Radio value="delete">Delete</Radio>
+              <Radio value="block">Block</Radio>
+            </Radio.Group>
+          </Space>
         }
-        
-      />
-    </Card>
-    <Drawer
-      title={
-        <b style={{ color: settings.primaryColor }}>
-          {requestData.middle_name
-            ? requestData.last_name + ' ' + requestData.first_name + ' ' + requestData.middle_name
-            : requestData.last_name + ' ' + requestData.first_name}
-        </b>
-      }
-      width={isSmallDevice ? '100%' : '50%'}
-      placement="right"
-      onClose={onIsRequestDetailsDrawerVisible}
-      open={isRequestDetailsDrawerVisible}
-    >
-      <ReactJson src={requestData} />
-    </Drawer>
+        title={formatMessage({
+          id: 'core.Contact_applications_requests',
+          defaultMessage: 'Contact Applications Requests',
+        })}
+      >
+        <Card.Meta
+          key="accountcontactaccountscardmeta"
+          description={
+            <Table
+              key="accountcontactapplicationstable"
+              rowKey={(record) => `contact_${record.id}`}
+              dataSource={dataSourceApp?.data?.filter(isFilter())}
+              columns={columns_applications}
+              pagination={false}
+              showHeader
+              size="small"
+              scroll={{ x: true }}
+            />
+          }
+        />
+      </Card>
+      <Drawer
+        title={
+          <b style={{ color: settings.primaryColor }}>
+            {requestData.middle_name
+              ? requestData.last_name + ' ' + requestData.first_name + ' ' + requestData.middle_name
+              : requestData.last_name + ' ' + requestData.first_name}
+          </b>
+        }
+        width={isSmallDevice ? '100%' : '50%'}
+        placement="right"
+        onClose={onIsRequestDetailsDrawerVisible}
+        open={isRequestDetailsDrawerVisible}
+      >
+        <ReactJson src={requestData} />
+      </Drawer>
     </Fragment>
   );
 };

@@ -83,9 +83,7 @@ const ResellerChildEditUser = (props) => {
       id: 'core.Change_password',
       defaultMessage: 'Change password',
     }),
-    children: (
-        <RsUpdateUserPassword owner_id={selectedUserId} />
-    ),
+    children: <RsUpdateUserPassword owner_id={selectedUserId} />,
   };
 
   const item2 = {
@@ -108,10 +106,7 @@ const ResellerChildEditUser = (props) => {
       defaultMessage: 'IP ACL',
     }),
     extra: (
-      <span
-        onClick={(e) => e.stopPropagation()}
-        style={{ float: 'right', display: 'inline-flex' }}
-      >
+      <span onClick={(e) => e.stopPropagation()} style={{ float: 'right', display: 'inline-flex' }}>
         {!isSmallDevice
           ? `${formatMessage({
               id: 'core.allow_update_requests',
@@ -158,9 +153,7 @@ const ResellerChildEditUser = (props) => {
 
   const items = [item1, item2, item3, item4];
 
-  return (
-    <Collapse accordion defaultActiveKey="1" items={items} />
-  );
+  return <Collapse accordion defaultActiveKey="1" items={items} />;
 };
 
 export default connect(({ child_numbers, child_account }) => ({

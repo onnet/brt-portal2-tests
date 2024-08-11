@@ -1,22 +1,25 @@
-import { CheckOutlined,
-    ClearOutlined,
-    DeleteOutlined,
-    EditOutlined,
-    EyeInvisibleOutlined,
-    EyeOutlined,
-    ReloadOutlined,
+import {
+  CheckOutlined,
+  ClearOutlined,
+  DeleteOutlined,
+  EditOutlined,
+  EyeInvisibleOutlined,
+  EyeOutlined,
+  ReloadOutlined,
 } from '@ant-design/icons';
-import { Button,
-    Flex,
-    Input,
-    Popconfirm,
-    Popover,
-    Select,
-    Space,
-    Switch,
-    Table,
-    Tooltip,
-    message, } from 'antd';
+import {
+  Button,
+  Flex,
+  Input,
+  Popconfirm,
+  Popover,
+  Select,
+  Space,
+  Switch,
+  Table,
+  Tooltip,
+  message,
+} from 'antd';
 
 import {
   zbrtDailyFeeHideFromCustomers,
@@ -26,14 +29,13 @@ import {
   zbrtDailyFeeNoStorageServicesCalc,
   zbrtsDailyFeeDoc,
 } from '@/pages/brt-portal/services/zbrt';
+import { gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import dayjs from 'dayjs';
-import * as _ from 'lodash';
 import numeral from 'numeral';
-import { Fragment, useEffect, useRef, useState } from 'react';
+import { Fragment, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
 import ServicesProvidedChangesLogDrawer from '../components/ServicesProvidedChangesLogDrawer';
-import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import ServiceDiscountField from './ServiceDiscountField';
 
 const ExpandedRowRender = (props) => {
@@ -60,7 +62,6 @@ const ExpandedRowRender = (props) => {
   const [isContactChangesLogVisible, setIsContactChangesLogVisible] = useState(false);
 
   const [disabled, setDisabled] = useState(true);
-  
 
   const [switchStatusForChange, setSwitchStatusForChange] = useState({
     record_id: '',
@@ -245,7 +246,7 @@ const ExpandedRowRender = (props) => {
       .catch(() => console.log('Oops zbrtDailyFeeToDv errors!'));
   };
 
- // const expandedRowRender = (record) => 
+  // const expandedRowRender = (record) =>
 
   function onManualServicesOnlyChangeConfirm(daily_fee_doc_id) {
     if (daily_fee_doc_id === switchStatusForChange.record_id) {
@@ -1221,18 +1222,11 @@ const ExpandedRowRender = (props) => {
         style={{ margin: '2em' }}
       />
     );
-  };
-
+  }
 };
 
-export default connect(
-    ({
-      settings,
-      authority,
-      child_account,
-    }) => ({
-      settings,
-      authority,
-      child_account,
-    }),
-)(ExpandedRowRender);
+export default connect(({ settings, authority, child_account }) => ({
+  settings,
+  authority,
+  child_account,
+}))(ExpandedRowRender);

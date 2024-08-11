@@ -158,9 +158,7 @@ const ContainerDrawer = (props) => {
         onClose={onDrawerClose}
         open={isCntDrawerVisible}
       >
-        <Collapse defaultActiveKey={['1']} accordion items={collapseItems}/>
-          
-          
+        <Collapse defaultActiveKey={['1']} accordion items={collapseItems} />
       </Drawer>
     </>
   );

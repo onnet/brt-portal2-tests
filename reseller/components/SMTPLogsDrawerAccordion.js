@@ -37,15 +37,13 @@ const SMTPLogsDrawerAccordion = (props) => {
       key: `panel_${message.created}_${message.template_id}`,
       label: (
         <span>
-              <Moment format="DD.MM.YYYY HH:mm">{gregorianToDate(message.created)}</Moment>
-              <span style={{ paddingLeft: '1em', color: settings.primaryColor }}>
-                {message.subject}
-              </span>
-            </span>
+          <Moment format="DD.MM.YYYY HH:mm">{gregorianToDate(message.created)}</Moment>
+          <span style={{ paddingLeft: '1em', color: settings.primaryColor }}>
+            {message.subject}
+          </span>
+        </span>
       ),
-      children: (
-        <SMTPLogByIdCard smtp_log_id={message.id} />
-      ),
+      children: <SMTPLogByIdCard smtp_log_id={message.id} />,
     };
     items_mess.push(item_mess);
   }

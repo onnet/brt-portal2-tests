@@ -1,6 +1,23 @@
 import { cardProps } from '@/pages/brt-portal/utils/props';
-import { App, Button, Card, Checkbox, Col, Drawer, Form, Input, Row, Select, Tabs, Space, Popconfirm, Popover, Flex, Table, Tooltip } from 'antd';
-import { PlusCircleOutlined, DeleteOutlined, InfoCircleOutlined } from '@ant-design/icons';
+import { DeleteOutlined, InfoCircleOutlined, PlusCircleOutlined } from '@ant-design/icons';
+import {
+  App,
+  Button,
+  Card,
+  Checkbox,
+  Col,
+  Drawer,
+  Flex,
+  Form,
+  Input,
+  Popover,
+  Row,
+  Select,
+  Space,
+  Table,
+  Tabs,
+  Tooltip,
+} from 'antd';
 import React, { useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
@@ -18,7 +35,7 @@ const CreateAccountContactApplicationDrawerData = (props) => {
   const { message } = App.useApp();
   const [phoneSource, setPhoneSource] = useState([]);
   const [workPhoneSource, setWorkPhoneSource] = useState([]);
-  const [addPhoneValue, setAddPhoneValue] = useState("");
+  const [addPhoneValue, setAddPhoneValue] = useState('');
   const [addPhoneOpen, setAddPhoneOpen] = useState(false);
   const [addPhoneButtonDisabled, setAddPhoneButtonDisabled] = useState(true);
   const [addWorkPhoneOpen, setAddWorkPhoneOpen] = useState(false);
@@ -31,7 +48,7 @@ const CreateAccountContactApplicationDrawerData = (props) => {
 
   const onCloseCancel = () => {
     formRef.current.resetFields();
-    setAddPhoneValue("");
+    setAddPhoneValue('');
     setWorkPhoneSource([]);
     setPhoneSource([]);
     setAddPhoneButtonDisabled(true);
@@ -41,13 +58,13 @@ const CreateAccountContactApplicationDrawerData = (props) => {
 
   const onCloseSubmit = () => {
     formRef.current.submit();
-    setAddPhoneValue("");
+    setAddPhoneValue('');
     setAddPhoneButtonDisabled(true);
     setAddWorkPhoneButtonDisabled(true);
   };
 
   const onFinish = (values) => {
-    console.log("Values: ", values);
+    console.log('Values: ', values);
     if (typeof values.brt_www === 'undefined') {
       values.brt_www = false;
     }
@@ -59,7 +76,7 @@ const CreateAccountContactApplicationDrawerData = (props) => {
     }
     if (typeof values.auto_carrier === 'undefined') {
       values.auto_carrier = false;
-    }    
+    }
     if (typeof values.cargo_owner_tos === 'undefined') {
       values.cargo_owner_tos = false;
     }
@@ -68,10 +85,10 @@ const CreateAccountContactApplicationDrawerData = (props) => {
     }
     let phoneArr = [];
     let work_phoneArr = [];
-    for(let i=0;i<phoneSource.length;i++) {
+    for (let i = 0; i < phoneSource.length; i++) {
       phoneArr.push(phoneSource[i].value);
     }
-    for(let i=0;i<workPhoneSource.length;i++) {
+    for (let i = 0; i < workPhoneSource.length; i++) {
       work_phoneArr.push(workPhoneSource[i].value);
     }
     const userDataBag = {
@@ -125,7 +142,7 @@ const CreateAccountContactApplicationDrawerData = (props) => {
         );
         setIsCreateDrawerVisible(false);
       }
-      setAddPhoneValue("");
+      setAddPhoneValue('');
       setWorkPhoneSource([]);
       setPhoneSource([]);
       setAddPhoneButtonDisabled(true);
@@ -158,44 +175,47 @@ const CreateAccountContactApplicationDrawerData = (props) => {
   };
 
   const addPhone = (phone) => {
-    if (phone.substring(0,1) !== "+" && phone.length === 11) {
-      phone = "+" + phone;
+    if (phone.substring(0, 1) !== '+' && phone.length === 11) {
+      phone = '+' + phone;
     }
     console.log('Phone Add: ', phone);
-    if(typeof phoneSource === "undefined"){
-      setPhoneSource([{key: "phone_0", value: phone}]);
+    if (typeof phoneSource === 'undefined') {
+      setPhoneSource([{ key: 'phone_0', value: phone }]);
     } else {
-      setPhoneSource([...phoneSource, {key: `phone_${phoneSource.length}`, value: phone}]);
+      setPhoneSource([...phoneSource, { key: `phone_${phoneSource.length}`, value: phone }]);
     }
-    setAddPhoneValue("");
+    setAddPhoneValue('');
     formRefPhone.current.resetFields();
-  }
-  
+  };
+
   const deletePhone = (key) => {
     console.log('Phone Delete: ', key);
-      const newPhones = phoneSource.filter((item) => item.key !== key);
+    const newPhones = phoneSource.filter((item) => item.key !== key);
     setPhoneSource(newPhones);
-  }
-  
+  };
+
   const addWorkPhone = (phone) => {
-    if (phone.substring(0,1) !== "+" && phone.length === 11) {
-      phone = "+" + phone;
+    if (phone.substring(0, 1) !== '+' && phone.length === 11) {
+      phone = '+' + phone;
     }
     console.log('Work Phone Add: ', phone);
-    if(typeof workPhoneSource === "undefined"){
-      setWorkPhoneSource([{key: "work_phone_0", value: phone}]);
+    if (typeof workPhoneSource === 'undefined') {
+      setWorkPhoneSource([{ key: 'work_phone_0', value: phone }]);
     } else {
-      setWorkPhoneSource([...workPhoneSource, {key: `work_phone_${workPhoneSource.length}`, value: phone}]);
+      setWorkPhoneSource([
+        ...workPhoneSource,
+        { key: `work_phone_${workPhoneSource.length}`, value: phone },
+      ]);
     }
-    setAddPhoneValue("");
+    setAddPhoneValue('');
     formRefPhone.current.resetFields();
-  }
-  
+  };
+
   const deleteWorkPhone = (key) => {
     console.log('Work Phone Delete: ', key);
-      const newPhones = workPhoneSource.filter((item) => item.key !== key);
-      setWorkPhoneSource(newPhones);
-  }
+    const newPhones = workPhoneSource.filter((item) => item.key !== key);
+    setWorkPhoneSource(newPhones);
+  };
 
   const columns = [
     {
@@ -212,101 +232,98 @@ const CreateAccountContactApplicationDrawerData = (props) => {
             })}
             content={
               <Space direction="vertical">
-                <Form
-                ref={formRefPhone}
-              >
-                <Form.Item
-                  name="phone"
-                  label={formatMessage({ id: 'core.Phone', defaultMessage: 'Phone' })}
-                  rules={[
-                    {
-                      required: true,
-                      message: 'Please input your phone number!',
-                    },
-                    {
-                      len: 11,
-                      message: '11 Digits only!',
-                    },
-                    {
-                      pattern: new RegExp(/^[0-9]+$/),
-                      message: 'Digits only!',
-                    },
-                  ]}
-                  hasFeedback
-                >
-                  <Input
-                    style={inputStyle}
-                    prefix="+"
-                    placeholder={'79012345678'}
-                    onChange={(e) => phoneCheck(e.target.value)}
-                    value="{addPhoneValue}"
-                  />
-                </Form.Item>
-              </Form>
-              <Flex gap="small" size="small" justify="flex-end">
-              <Button
-                size="small"
-                onClick={() => {
-                  setAddPhoneValue("");
-                  formRefPhone.current.resetFields();
-                  setAddPhoneOpen(false);
-                  setAddPhoneButtonDisabled(true);
-                }}
-              >
-                {formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
-              </Button>
-              <Button
-                type="primary"
-                size="small"
-                onClick={() => {
-                  addPhone(addPhoneValue);
-                  setAddPhoneOpen(false);
-                  setAddPhoneButtonDisabled(true);
-                }}
-                disabled={addPhoneButtonDisabled}
-              >
-                {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
-              </Button>
-              </Flex>
+                <Form ref={formRefPhone}>
+                  <Form.Item
+                    name="phone"
+                    label={formatMessage({ id: 'core.Phone', defaultMessage: 'Phone' })}
+                    rules={[
+                      {
+                        required: true,
+                        message: 'Please input your phone number!',
+                      },
+                      {
+                        len: 11,
+                        message: '11 Digits only!',
+                      },
+                      {
+                        pattern: new RegExp(/^[0-9]+$/),
+                        message: 'Digits only!',
+                      },
+                    ]}
+                    hasFeedback
+                  >
+                    <Input
+                      style={inputStyle}
+                      prefix="+"
+                      placeholder={'79012345678'}
+                      onChange={(e) => phoneCheck(e.target.value)}
+                      value="{addPhoneValue}"
+                    />
+                  </Form.Item>
+                </Form>
+                <Flex gap="small" size="small" justify="flex-end">
+                  <Button
+                    size="small"
+                    onClick={() => {
+                      setAddPhoneValue('');
+                      formRefPhone.current.resetFields();
+                      setAddPhoneOpen(false);
+                      setAddPhoneButtonDisabled(true);
+                    }}
+                  >
+                    {formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+                  </Button>
+                  <Button
+                    type="primary"
+                    size="small"
+                    onClick={() => {
+                      addPhone(addPhoneValue);
+                      setAddPhoneOpen(false);
+                      setAddPhoneButtonDisabled(true);
+                    }}
+                    disabled={addPhoneButtonDisabled}
+                  >
+                    {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
+                  </Button>
+                </Flex>
               </Space>
             }
             trigger="click"
             open={addPhoneOpen}
             onOpenChange={(e) => {
               setAddPhoneOpen(e);
-                setAddPhoneButtonDisabled(true);
+              setAddPhoneButtonDisabled(true);
             }}
           >
-            <PlusCircleOutlined
-              style={{ color: settings.primaryColor }}
-            />
+            <PlusCircleOutlined style={{ color: settings.primaryColor }} />
           </Popover>
         </Space>
       ),
       key: 'phone',
-      render: (text, record) => `+${record.value.replace(/[^\d.]/ig, '')}`,
+      render: (text, record) => `+${record.value.replace(/[^\d.]/gi, '')}`,
     },
     {
-      title: "",
-      key: "delete",
-      render: (text, record) =>
+      title: '',
+      key: 'delete',
+      render: (text, record) => (
         <DeleteOutlined
           style={{ color: settings.primaryColor }}
           onClick={(event) => {
             deletePhone(record.key);
           }}
         />
-    }
-  ]
-  
+      ),
+    },
+  ];
+
   const work_columns = [
     {
       title: (
         <Space>
-        {formatMessage({
-          id: 'core.WorkPhone',
-          defaultMessage: 'Work Phone',
-        })}
+          {formatMessage({
+            id: 'core.WorkPhone',
+            defaultMessage: 'Work Phone',
+          })}
           <Popover
             title={formatMessage({
               id: 'core.AddWorkPhone',
@@ -314,62 +331,60 @@ const CreateAccountContactApplicationDrawerData = (props) => {
             })}
             content={
               <Space direction="vertical">
-                <Form
-                ref={formRefPhone}
-              >
-                <Form.Item
-                  name="phone"
-                  label={formatMessage({ id: 'core.WorkPhone', defaultMessage: 'Work Phone' })}
-                  rules={[
-                    {
-                      required: true,
-                      message: 'Please input your work phone number!',
-                    },
-                    {
-                      len: 11,
-                      message: '11 Digits only!',
-                    },
-                    {
-                      pattern: new RegExp(/^[0-9]+$/),
-                      message: 'Digits only!',
-                    },
-                  ]}
-                  hasFeedback
-                >
-                  <Input
-                    style={inputStyle}
-                    prefix="+"
-                    placeholder={'79012345678'}
-                    onChange={(e) => phoneCheck(e.target.value)}
-                    value={addPhoneValue}
-                  />
-                </Form.Item>
-              </Form>
-              <Flex gap="small" size="small" justify="flex-end">
-              <Button
-                size="small"
-                onClick={() => {
-                  setAddPhoneValue("");
-                  formRefPhone.current.resetFields();
-                  setAddWorkPhoneOpen(false);
-                  setAddWorkPhoneButtonDisabled(true);
-                }}
-              >
-                {formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
-              </Button>
-              <Button
-                type="primary"
-                size="small"
-                onClick={() => {
-                  addWorkPhone(addPhoneValue);
-                  setAddWorkPhoneOpen(false);
-                  setAddWorkPhoneButtonDisabled(true);
-                }}
-                disabled={addWorkPhoneButtonDisabled}
-              >
-                {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
-              </Button>
-              </Flex>
+                <Form ref={formRefPhone}>
+                  <Form.Item
+                    name="phone"
+                    label={formatMessage({ id: 'core.WorkPhone', defaultMessage: 'Work Phone' })}
+                    rules={[
+                      {
+                        required: true,
+                        message: 'Please input your work phone number!',
+                      },
+                      {
+                        len: 11,
+                        message: '11 Digits only!',
+                      },
+                      {
+                        pattern: new RegExp(/^[0-9]+$/),
+                        message: 'Digits only!',
+                      },
+                    ]}
+                    hasFeedback
+                  >
+                    <Input
+                      style={inputStyle}
+                      prefix="+"
+                      placeholder={'79012345678'}
+                      onChange={(e) => phoneCheck(e.target.value)}
+                      value={addPhoneValue}
+                    />
+                  </Form.Item>
+                </Form>
+                <Flex gap="small" size="small" justify="flex-end">
+                  <Button
+                    size="small"
+                    onClick={() => {
+                      setAddPhoneValue('');
+                      formRefPhone.current.resetFields();
+                      setAddWorkPhoneOpen(false);
+                      setAddWorkPhoneButtonDisabled(true);
+                    }}
+                  >
+                    {formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+                  </Button>
+                  <Button
+                    type="primary"
+                    size="small"
+                    onClick={() => {
+                      addWorkPhone(addPhoneValue);
+                      setAddWorkPhoneOpen(false);
+                      setAddWorkPhoneButtonDisabled(true);
+                    }}
+                    disabled={addWorkPhoneButtonDisabled}
+                  >
+                    {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
+                  </Button>
+                </Flex>
               </Space>
             }
             trigger="click"
@@ -379,29 +394,28 @@ const CreateAccountContactApplicationDrawerData = (props) => {
               setAddWorkPhoneButtonDisabled(true);
             }}
           >
-            <PlusCircleOutlined
-              style={{ color: settings.primaryColor }}
-            />
+            <PlusCircleOutlined style={{ color: settings.primaryColor }} />
           </Popover>
         </Space>
       ),
       key: 'work_phone',
-      render: (text, record) => `+${record.value.replace(/[^\d.]/ig, '')}`,
+      render: (text, record) => `+${record.value.replace(/[^\d.]/gi, '')}`,
     },
     {
-      title: "",
-      key: "delete",
-      render: (text, record) =>
+      title: '',
+      key: 'delete',
+      render: (text, record) => (
         <DeleteOutlined
           style={{ color: settings.primaryColor }}
           onClick={() => {
             deleteWorkPhone(record.key);
           }}
         />
-    }
-  ]
+      ),
+    },
+  ];
 
-  const item1={
+  const item1 = {
     key: '1',
     label: formatMessage({
       id: 'core.Create',
@@ -522,7 +536,7 @@ const CreateAccountContactApplicationDrawerData = (props) => {
                   showHeader={true}
                   size="small"
                 />
-                <br />           
+                <br />
               </Space>
             </Col>
             <Col span={12}>
@@ -536,7 +550,7 @@ const CreateAccountContactApplicationDrawerData = (props) => {
                   showHeader={true}
                   size="small"
                 />
-                <br />       
+                <br />
               </Space>
             </Col>
             <Col span={12}>
@@ -604,94 +618,123 @@ const CreateAccountContactApplicationDrawerData = (props) => {
             </Col>
             <Col span={12}>
               <Form.Item name="brt_www" valuePropName="checked">
-                <Checkbox>{formatMessage({
+                <Checkbox>
+                  {formatMessage({
                     id: 'account.brt_www',
                     defaultMessage: 'Доступ в ЛК',
-                  })} 
-                  <Tooltip placement="topLeft"
+                  })}
+                  <Tooltip
+                    placement="topLeft"
                     title={formatMessage({
                       id: 'account.brt_www_tip',
                       defaultMessage: 'Определяет статус КЛа в ЛК как актиный или заблокированный.',
                     })}
                   >
-                    <InfoCircleOutlined style={{ color: settings.primaryColor, marginLeft: '10px' }} />
+                    <InfoCircleOutlined
+                      style={{ color: settings.primaryColor, marginLeft: '10px' }}
+                    />
                   </Tooltip>
                 </Checkbox>
               </Form.Item>
               <Form.Item name="tos_www" valuePropName="checked">
-                <Checkbox>{formatMessage({
+                <Checkbox>
+                  {formatMessage({
                     id: 'account.tos_www',
                     defaultMessage: 'Управление контейнерами ТЭО (ТОС)',
                   })}
-                  <Tooltip placement="topLeft"
+                  <Tooltip
+                    placement="topLeft"
                     title={formatMessage({
                       id: 'account.tos_www_tip',
-                      defaultMessage: 'Совершать действия в ИС ТОС от имени контрагента по договору 12ТЭО.',
+                      defaultMessage:
+                        'Совершать действия в ИС ТОС от имени контрагента по договору 12ТЭО.',
                     })}
                   >
-                    <InfoCircleOutlined style={{ color: settings.primaryColor, marginLeft: '10px' }} />
+                    <InfoCircleOutlined
+                      style={{ color: settings.primaryColor, marginLeft: '10px' }}
+                    />
                   </Tooltip>
                 </Checkbox>
               </Form.Item>
               <Form.Item name="operator" valuePropName="checked">
-                <Checkbox>{formatMessage({
+                <Checkbox>
+                  {formatMessage({
                     id: 'account.operator',
                     defaultMessage: 'Уполномоченный представитель',
                   })}
-                  <Tooltip placement="topLeft"
+                  <Tooltip
+                    placement="topLeft"
                     title={formatMessage({
                       id: 'account.operator_tip',
-                      defaultMessage: 'Выполнять от имени Контрагента в Личном кабинете ТЛЦ «Белый раст» администрирование (создание, изменение, удаление) учетных записей Контактных лиц, принадлежащих этому контрагенту.',
+                      defaultMessage:
+                        'Выполнять от имени Контрагента в Личном кабинете ТЛЦ «Белый раст» администрирование (создание, изменение, удаление) учетных записей Контактных лиц, принадлежащих этому контрагенту.',
                     })}
                   >
-                    <InfoCircleOutlined style={{ color: settings.primaryColor, marginLeft: '10px' }} />
+                    <InfoCircleOutlined
+                      style={{ color: settings.primaryColor, marginLeft: '10px' }}
+                    />
                   </Tooltip>
                 </Checkbox>
               </Form.Item>
             </Col>
             <Col span={12}>
               <Form.Item name="auto_carrier" valuePropName="checked">
-                <Checkbox>{formatMessage({
+                <Checkbox>
+                  {formatMessage({
                     id: 'account.auto_carrier',
                     defaultMessage: 'Доступ автоперевозчика (ЛК, ТОС)',
                   })}
-                  <Tooltip placement="topLeft"
+                  <Tooltip
+                    placement="topLeft"
                     title={formatMessage({
                       id: 'account.auto_carrier_tip',
-                      defaultMessage: 'Совершать действия от имени контрагента направленные на фомирование заявки на получение и вывоз груза в ИС ТОС (доверенность на лицо получающее груз не требуется).',
+                      defaultMessage:
+                        'Совершать действия от имени контрагента направленные на фомирование заявки на получение и вывоз груза в ИС ТОС (доверенность на лицо получающее груз не требуется).',
                     })}
                   >
-                    <InfoCircleOutlined style={{ color: settings.primaryColor, marginLeft: '10px' }} />
+                    <InfoCircleOutlined
+                      style={{ color: settings.primaryColor, marginLeft: '10px' }}
+                    />
                   </Tooltip>
                 </Checkbox>
               </Form.Item>
               <Form.Item name="cargo_owner_tos" valuePropName="checked">
-                <Checkbox>{formatMessage({
+                <Checkbox>
+                  {formatMessage({
                     id: 'account.cargo_owner_tos',
                     defaultMessage: 'Управление грузами ТЭО (ТОС)',
                   })}
-                  <Tooltip placement="topLeft"
+                  <Tooltip
+                    placement="topLeft"
                     title={formatMessage({
                       id: 'account.cargo_owner_tos_tip',
-                      defaultMessage: 'Совершать действия от имени контрагента по договору ТЭО  направленные на получение, перевозку и доставку груза грузополучателю, в том числе право использования ИС ТЛЦ БР в части оформления заявок, регистрации ТС, оформления, получения и предоставления транспортных и иных документов.',
+                      defaultMessage:
+                        'Совершать действия от имени контрагента по договору ТЭО  направленные на получение, перевозку и доставку груза грузополучателю, в том числе право использования ИС ТЛЦ БР в части оформления заявок, регистрации ТС, оформления, получения и предоставления транспортных и иных документов.',
                     })}
                   >
-                    <InfoCircleOutlined style={{ color: settings.primaryColor, marginLeft: '10px' }} />
+                    <InfoCircleOutlined
+                      style={{ color: settings.primaryColor, marginLeft: '10px' }}
+                    />
                   </Tooltip>
                 </Checkbox>
               </Form.Item>
               <Form.Item name="cargo_owner_wms" valuePropName="checked">
-                <Checkbox>{formatMessage({
+                <Checkbox>
+                  {formatMessage({
                     id: 'account.cargo_owner_wms',
                     defaultMessage: 'Управление грузами ТС (WMS)',
                   })}
-                  <Tooltip placement="topLeft"
+                  <Tooltip
+                    placement="topLeft"
                     title={formatMessage({
                       id: 'account.cargo_owner_wms_tip',
-                      defaultMessage: 'Совершать действия от имени контрагента в ИС WMS по договору 13ТС направленные на получение, перевозку и доставку груза грузополучателю, в том числе при оформлении таможенных документов, заявок, регистрации ТС, оформления, получения и предоставления иных документов.',
+                      defaultMessage:
+                        'Совершать действия от имени контрагента в ИС WMS по договору 13ТС направленные на получение, перевозку и доставку груза грузополучателю, в том числе при оформлении таможенных документов, заявок, регистрации ТС, оформления, получения и предоставления иных документов.',
                     })}
                   >
-                    <InfoCircleOutlined style={{ color: settings.primaryColor, marginLeft: '10px' }} />
+                    <InfoCircleOutlined
+                      style={{ color: settings.primaryColor, marginLeft: '10px' }}
+                    />
                   </Tooltip>
                 </Checkbox>
               </Form.Item>
@@ -711,10 +754,10 @@ const CreateAccountContactApplicationDrawerData = (props) => {
           </Button>
         </div>
       </Card>
-    )
-  }
+    ),
+  };
 
-  const item2={
+  const item2 = {
     key: '2',
     label: formatMessage({
       id: 'core.Requests',
@@ -726,8 +769,8 @@ const CreateAccountContactApplicationDrawerData = (props) => {
         isCreateDrawerVisible={isCreateDrawerVisible}
         isFilter={() => (user) => user.id === user.id}
       />
-    )
-  } 
+    ),
+  };
 
   const items = [item1, item2];
 
@@ -752,10 +795,7 @@ const CreateAccountContactApplicationDrawerData = (props) => {
         },
       }}
     >
-      <Tabs
-        type="card"
-        items={items}
-      />
+      <Tabs type="card" items={items} />
     </Drawer>
   );
 };
