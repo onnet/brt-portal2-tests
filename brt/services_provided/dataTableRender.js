@@ -208,6 +208,25 @@ const DataTableRender = (props) => {
               />
             </span>
           ) : null}
+          {record?.docs_attached?.cargoes_storage_registry ? (
+            <span>
+              {record?.docs_attached?.cargoes_storage_registry?.csv_ledgers ? (
+                <DownloadDailyFeeCSV
+                  account_id={child_account?.data?.id}
+                  doc_id={record?.id}
+                  registry_type="cargoes_storage_registry"
+                  filename="cargoes_storage_registry.csv"
+                />
+              ) : null}
+              {formatMessage({ id: 'core.number_sign', defaultMessage: '#' })}{' '}
+              {record?.docs_attached?.cargoes_storage_registry?.doc_number}
+              <DownloadDailyFeeDoc
+                account_id={child_account?.data?.id}
+                doc_id={record?.id}
+                filename={record?.docs_attached?.cargoes_storage_registry?.doc_id}
+              />
+            </span>
+          ) : null}
         </>
       ),
     },
