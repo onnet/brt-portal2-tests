@@ -253,7 +253,7 @@ export default {
   'core.Realm': 'Realm',
   'core.Email': 'Email',
   'account.brt_www': 'Доступ в ЛК',
-  'account.brt_www_tip': 'Определяет статус КЛа в ЛК как актиный или заблокированный.',
+  'account.brt_www_tip': 'Определяет статус КЛа в ЛК как активный или заблокированный.',
   'account.tos_www': 'Управление контейнерами ТЭО (ТОС)',
   'account.tos_www_tip': 'Совершать действия в ИС ТОС от имени контрагента по договору 12ТЭО.',
   'account.operator': 'Уполномоченный представитель',
@@ -752,4 +752,5 @@ export default {
   'core.no_billing_calc': 'Billing disabled',
   'core.num_tp': '#TP',
   'core.RequestExists': 'Request Exists',
+  'core.Filter': 'Filter',
 };

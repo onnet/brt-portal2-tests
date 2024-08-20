@@ -358,7 +358,7 @@ export default {
   'core.Create': 'Создать',
   'core.All': 'Все',
   'account.brt_www': 'Доступ в ЛК',
-  'account.brt_www_tip': 'Определяет статус КЛа в ЛК как актиный или заблокированный.',
+  'account.brt_www_tip': 'Определяет статус КЛа в ЛК как активный или заблокированный.',
   'account.tos_www': 'Управление контейнерами ТЭО (ТОС)',
   'account.tos_www_tip': 'Совершать действия в ИС ТОС от имени контрагента по договору 12ТЭО.',
   'account.operator': 'Уполномоченный представитель',
@@ -683,4 +683,5 @@ export default {
   'core.num_tp': '#ТП',
   'core.Contact_applications_requests': 'Запросы на создание/изменение КЛ',
   'core.RequestExists': 'Запрос уже есть',
+  'core.Filter': 'Фильтр',
 };
