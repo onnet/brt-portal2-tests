@@ -184,7 +184,6 @@ const CreateAccountContactApplicationDrawerData = (props) => {
     if (phone.substring(0,1) !== "+" && phone.length >= 9 && phone.length <= 15) {
       phone = "+" + phone;
     }
-    console.log('Phone Add: ', phone);
     if (typeof phoneSource === 'undefined') {
       setPhoneSource([{ key: 'phone_0', value: phone }]);
     } else {
@@ -195,7 +194,6 @@ const CreateAccountContactApplicationDrawerData = (props) => {
   };
 
   const deletePhone = (key) => {
-    console.log('Phone Delete: ', key);
     const newPhones = phoneSource.filter((item) => item.key !== key);
     setPhoneSource(newPhones);
   };
@@ -204,7 +202,6 @@ const CreateAccountContactApplicationDrawerData = (props) => {
     if (phone.substring(0, 1) !== '+' && phone.length === 11) {
       phone = '+' + phone;
     }
-    console.log('Work Phone Add: ', phone);
     if (typeof workPhoneSource === 'undefined') {
       setWorkPhoneSource([{ key: 'work_phone_0', value: phone }]);
     } else {
@@ -218,7 +215,6 @@ const CreateAccountContactApplicationDrawerData = (props) => {
   };
 
   const deleteWorkPhone = (key) => {
-    console.log('Work Phone Delete: ', key);
     const newPhones = workPhoneSource.filter((item) => item.key !== key);
     setWorkPhoneSource(newPhones);
   };

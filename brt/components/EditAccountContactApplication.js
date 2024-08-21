@@ -72,9 +72,6 @@ const EditAccountContactApplicationData = (props) => {
   }, [selectedUser]);
 
   useEffect(() => {
-    console.log(selectedContact);
-    console.log(phoneSource.length);
-    console.log(selectedContact.contact?.phone);
     if (
       Array.isArray(selectedContact.contact?.phone) &&
       selectedContact.contact?.phone?.length > 0
@@ -85,8 +82,6 @@ const EditAccountContactApplicationData = (props) => {
       }
       setPhoneSource(tmpPhone);
     }
-    console.log(workPhoneSource.length);
-    console.log(selectedContact.contact?.work_phone);
     if (
       Array.isArray(selectedContact.contact?.work_phone) &&
       selectedContact.contact?.work_phone?.length > 0
@@ -107,9 +102,6 @@ const EditAccountContactApplicationData = (props) => {
     setAddPhoneButtonDisabled(true);
     setAddWorkPhoneButtonDisabled(true);
   }, [selectedContact]);
-
-  console.log(phoneSource);
-  console.log(workPhoneSource);
 
   const onFinishFailed = (errorInfo) => {
     console.log('Failed:', errorInfo);
@@ -142,12 +134,10 @@ const EditAccountContactApplicationData = (props) => {
     let phoneArr = [];
     let work_phoneArr = [];
     for(let i=0;i<phoneSource.length;i++) {
-      console.log(phoneSource[i].value);
       if (phoneSource[i].value != "" && phoneSource[i].value.length >= 9 ) {
         phoneArr.push("+" + phoneSource[i].value.replace(/\D/ig, ''));
       }
     }
-    console.log(phoneArr);
     for(let i=0;i<workPhoneSource.length;i++) {
       if (workPhoneSource[i].value != "" && workPhoneSource[i].value.length >= 9) {
         work_phoneArr.push("+" + workPhoneSource[i].value.replace(/\D/ig, ''));
@@ -255,7 +245,6 @@ const addPhone = (phone) => {
   if (phone.substring(0,1) !== "+" && phone.length >= 9 && phone.length <= 15) {
     phone = "+" + phone;
   }
-  console.log('Phone Add: ', phone);
   if(typeof phoneSource === "undefined"){
     setPhoneSource([{key: "phone_0", value: phone}]);
   } else {
@@ -266,7 +255,6 @@ const addPhone = (phone) => {
 }
 
   const deletePhone = (key) => {
-    console.log('Phone Delete: ', key);
     const newPhones = phoneSource.filter((item) => item.key !== key);
     setPhoneSource(newPhones);
   };
@@ -275,7 +263,6 @@ const addWorkPhone = (phone) => {
   if (phone.substring(0,1) !== "+" && phone.length >= 9 && phone.length <= 15) {
     phone = "+" + phone;
   }
-  console.log('Work Phone Add: ', phone);
   if(typeof workPhoneSource === "undefined"){
     setWorkPhoneSource([{key: "work_phone_0", value: phone}]);
   } else {
@@ -286,7 +273,6 @@ const addWorkPhone = (phone) => {
 }
 
   const deleteWorkPhone = (key) => {
-    console.log('Work Phone Delete: ', key);
     const newPhones = workPhoneSource.filter((item) => item.key !== key);
     setWorkPhoneSource(newPhones);
   };
