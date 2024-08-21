@@ -69,10 +69,16 @@ const CreateAccountContactApplicationDrawerData = (props) => {
     let phoneArr = [];
     let work_phoneArr = [];
     for(let i=0;i<phoneSource.length;i++) {
-      phoneArr.push(phoneSource[i].value);
+      if (phoneSource[i].value != "" && phoneSource[i].value.length >= 9) {
+        phoneArr.push("+" + phoneSource[i].value.replace(/\D/ig, ''));
+      }
+    //  phoneArr.push(phoneSource[i].value);
     }
     for(let i=0;i<workPhoneSource.length;i++) {
-      work_phoneArr.push(workPhoneSource[i].value);
+      if (workPhoneSource[i].value != "" && workPhoneSource[i].value.length >= 9) {
+        work_phoneArr.push("+" + workPhoneSource[i].value.replace(/\D/ig, ''));
+      }
+    //  work_phoneArr.push(workPhoneSource[i].value);
     }
     const userDataBag = {
       data: {
@@ -138,9 +144,9 @@ const CreateAccountContactApplicationDrawerData = (props) => {
   const inputStyle = { maxWidth: '100%' };
 
   const phoneCheck = (val) => {
-    if (val.match(/^\d{0,11}$/)) {
+    if (val.match(/^\d{0,15}$/)) {
       setAddPhoneValue(val);
-      if (val.length === 11) {
+      if (val.length >= 9 && val.length <= 15) {
         setAddPhoneButtonDisabled(false);
         setAddWorkPhoneButtonDisabled(false);
       } else {
@@ -152,13 +158,13 @@ const CreateAccountContactApplicationDrawerData = (props) => {
       setAddPhoneButtonDisabled(true);
       setAddWorkPhoneButtonDisabled(true);
       console.log(
-        'Digits only, no more 11 digits' + val.substring(0, val.length - 1) + ' ' + addPhoneValue,
+        'Digits only, no more 15 digits' + val.substring(0, val.length - 1) + ' ' + addPhoneValue,
       );
     }
   };
 
   const addPhone = (phone) => {
-    if (phone.substring(0,1) !== "+" && phone.length === 11) {
+    if (phone.substring(0,1) !== "+" && phone.length >= 9 && phone.length <= 15) {
       phone = "+" + phone;
     }
     console.log('Phone Add: ', phone);
@@ -224,8 +230,12 @@ const CreateAccountContactApplicationDrawerData = (props) => {
                       message: 'Please input your phone number!',
                     },
                     {
-                      len: 11,
-                      message: '11 Digits only!',
+                      min: 9,
+                      message: 'Phone must be minimum 9 characters.'
+                    },
+                    {
+                      max: 15,
+                      message: 'Phone must be maximum 15 characters.'
                     },
                     {
                       pattern: new RegExp(/^[0-9]+$/),
@@ -326,8 +336,12 @@ const CreateAccountContactApplicationDrawerData = (props) => {
                       message: 'Please input your work phone number!',
                     },
                     {
-                      len: 11,
-                      message: '11 Digits only!',
+                      min: 9,
+                      message: 'Phone must be minimum 9 characters.'
+                    },
+                    {
+                      max: 15,
+                      message: 'Phone must be maximum 15 characters.'
                     },
                     {
                       pattern: new RegExp(/^[0-9]+$/),
