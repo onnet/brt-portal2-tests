@@ -1,25 +1,15 @@
-import { CheckOutlined,
-    SendOutlined,
-    WarningOutlined, } from '@ant-design/icons';
-import { Button,
-    Popconfirm,
-    Table,
-    Tooltip,
-} from 'antd';
+import { CheckOutlined, SendOutlined, WarningOutlined } from '@ant-design/icons';
+import { Button, Popconfirm, Table, Tooltip } from 'antd';
 
-import * as _ from 'lodash';
+import { zbrtDailyFeeTo1C, zbrtDailyFeeToDv } from '@/pages/brt-portal/services/zbrt';
+import { gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import numeral from 'numeral';
-import { Fragment, useEffect, useRef, useState } from 'react';
+import { Fragment } from 'react';
 import Moment from 'react-moment';
 import { connect, useIntl } from 'umi';
-import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
-import ExpandedRowRender from './expandedRowRender';
 import DownloadDailyFeeCSV from '../components/DownloadDailyFeeCSV';
 import DownloadDailyFeeDoc from '../components/DownloadDailyFeeDoc';
-import {
-  zbrtDailyFeeTo1C,
-  zbrtDailyFeeToDv
-} from '@/pages/brt-portal/services/zbrt';
+import ExpandedRowRender from './expandedRowRender';
 
 const DataTableRender = (props) => {
   const {
@@ -39,9 +29,9 @@ const DataTableRender = (props) => {
     setOtsdToday,
     setIsOneTimeSvcDrawerVisible,
   } = props;
-  
+
   const { formatMessage } = useIntl();
-  
+
   const btn_dv_clicked = (value) => {
     console.log('Daily fee doc id: ', value);
     zbrtDailyFeeToDv({
@@ -142,130 +132,103 @@ const DataTableRender = (props) => {
         ) : null,
     },
     {
-      title: formatMessage({ id: 'core.ComprehensiveServiceRegistry', defaultMessage: 'Comprehensive services registry' }),
+      title: formatMessage({
+        id: 'core.ComprehensiveServiceRegistry',
+        defaultMessage: 'Comprehensive services registry',
+      }),
       dataIndex: 'departure_registry',
       key: 'departure_registry',
       align: 'center',
-      render: (text, record) =>
-	    <>
-	    {record?.docs_attached?.cnts_departure_registry ? (
-          <span>
-            {record?.docs_attached?.cnts_departure_registry?.csv_ledgers ? (
-              <DownloadDailyFeeCSV
+      render: (text, record) => (
+        <>
+          {record?.docs_attached?.cnts_departure_registry ? (
+            <span>
+              {record?.docs_attached?.cnts_departure_registry?.csv_ledgers ? (
+                <DownloadDailyFeeCSV
+                  account_id={child_account?.data?.id}
+                  doc_id={record?.id}
+                  registry_type="cnts_departure_registry"
+                  filename="cnts_departure_registry.csv"
+                />
+              ) : null}
+              {formatMessage({ id: 'core.number_sign', defaultMessage: '#' })}{' '}
+              {record?.docs_attached?.cnts_departure_registry?.doc_number}
+              <DownloadDailyFeeDoc
                 account_id={child_account?.data?.id}
                 doc_id={record?.id}
-                registry_type="cnts_departure_registry"
-                filename="cnts_departure_registry.csv"
+                filename={record?.docs_attached?.cnts_departure_registry.doc_id}
               />
-            ) : null}
-            {formatMessage({ id: 'core.number_sign', defaultMessage: '#' })}{' '}
-            {record?.docs_attached?.cnts_departure_registry?.doc_number}
-            <DownloadDailyFeeDoc
-              account_id={child_account?.data?.id}
-              doc_id={record?.id}
-              filename={record?.docs_attached?.cnts_departure_registry.doc_id}
-            />
-          </span>
-        ) : null}
-	    {record?.docs_attached?.cnts_arrival_registry ? (
-          <span>
-            {record?.docs_attached?.cnts_arrival_registry?.csv_ledgers ? (
-              <DownloadDailyFeeCSV
+            </span>
+          ) : null}
+          {record?.docs_attached?.cnts_arrival_registry ? (
+            <span>
+              {record?.docs_attached?.cnts_arrival_registry?.csv_ledgers ? (
+                <DownloadDailyFeeCSV
+                  account_id={child_account?.data?.id}
+                  doc_id={record?.id}
+                  registry_type="cnts_arrival_registry"
+                  filename="cnts_arrival_registry.csv"
+                />
+              ) : null}
+              {formatMessage({ id: 'core.number_sign', defaultMessage: '#' })}{' '}
+              {record?.docs_attached?.cnts_arrival_registry?.doc_number}
+              <DownloadDailyFeeDoc
                 account_id={child_account?.data?.id}
                 doc_id={record?.id}
-                registry_type="cnts_arrival_registry"
-                filename="cnts_arrival_registry.csv"
+                filename={record?.docs_attached?.cnts_arrival_registry.doc_id}
               />
-            ) : null}
-            {formatMessage({ id: 'core.number_sign', defaultMessage: '#' })}{' '}
-            {record?.docs_attached?.cnts_arrival_registry?.doc_number}
-            <DownloadDailyFeeDoc
-              account_id={child_account?.data?.id}
-              doc_id={record?.id}
-              filename={record?.docs_attached?.cnts_arrival_registry.doc_id}
-            />
-          </span>
-        ) : null}
-	    </>,
+            </span>
+          ) : null}
+        </>
+      ),
     },
- /*   {
-      title: formatMessage({ id: 'core.DepartureRegistry', defaultMessage: 'Departure registry' }),
-      dataIndex: 'departure_registry',
-      key: 'departure_registry',
-      align: 'center',
-      render: (text, record) =>
-        record?.docs_attached?.cnts_departure_registry ? (
-          <span>
-            {record?.docs_attached?.cnts_departure_registry?.csv_ledgers ? (
-              <DownloadDailyFeeCSV
-                account_id={child_account?.data?.id}
-                doc_id={record?.id}
-                registry_type="cnts_departure_registry"
-                filename="cnts_departure_registry.csv"
-              />
-            ) : null}
-            {formatMessage({ id: 'core.number_sign', defaultMessage: '#' })}{' '}
-            {record?.docs_attached?.cnts_departure_registry?.doc_number}
-            <DownloadDailyFeeDoc
-              account_id={child_account?.data?.id}
-              doc_id={record?.id}
-              filename={record?.docs_attached?.cnts_departure_registry.doc_id}
-            />
-          </span>
-        ) : null,
-    },
-    {
-      title: formatMessage({ id: 'core.ArrivalRegistry', defaultMessage: 'Arrival registry' }),
-      dataIndex: 'arrival_registry',
-      key: 'arrival_registry',
-      align: 'center',
-      render: (text, record) =>
-        record?.docs_attached?.cnts_arrival_registry ? (
-          <span>
-            {record?.docs_attached?.cnts_arrival_registry?.csv_ledgers ? (
-              <DownloadDailyFeeCSV
-                account_id={child_account?.data?.id}
-                doc_id={record?.id}
-                registry_type="cnts_arrival_registry"
-                filename="cnts_arrival_registry.csv"
-              />
-            ) : null}
-            {formatMessage({ id: 'core.number_sign', defaultMessage: '#' })}{' '}
-            {record?.docs_attached?.cnts_arrival_registry?.doc_number}
-            <DownloadDailyFeeDoc
-              account_id={child_account?.data?.id}
-              doc_id={record?.id}
-              filename={record?.docs_attached?.cnts_arrival_registry.doc_id}
-            />
-          </span>
-        ) : null,
-    },
-  */
     {
       title: formatMessage({ id: 'core.StorageRegistry', defaultMessage: 'Storage registry' }),
       dataIndex: 'storage_registry',
       key: 'storage_registry',
       align: 'center',
-      render: (text, record) =>
-        record?.docs_attached?.cnts_storage_registry ? (
-          <span>
-            {record?.docs_attached?.cnts_storage_registry?.csv_ledgers ? (
-              <DownloadDailyFeeCSV
+      render: (text, record) => (
+        <>
+          {record?.docs_attached?.cnts_storage_registry ? (
+            <span>
+              {record?.docs_attached?.cnts_storage_registry?.csv_ledgers ? (
+                <DownloadDailyFeeCSV
+                  account_id={child_account?.data?.id}
+                  doc_id={record?.id}
+                  registry_type="cnts_storage_registry"
+                  filename="cnts_storage_registry.csv"
+                />
+              ) : null}
+              {formatMessage({ id: 'core.number_sign', defaultMessage: '#' })}{' '}
+              {record?.docs_attached?.cnts_storage_registry?.doc_number}
+              <DownloadDailyFeeDoc
                 account_id={child_account?.data?.id}
                 doc_id={record?.id}
-                registry_type="cnts_storage_registry"
-                filename="cnts_storage_registry.csv"
+                filename={record?.docs_attached?.cnts_storage_registry?.doc_id}
               />
-            ) : null}
-            {formatMessage({ id: 'core.number_sign', defaultMessage: '#' })}{' '}
-            {record?.docs_attached?.cnts_storage_registry?.doc_number}
-            <DownloadDailyFeeDoc
-              account_id={child_account?.data?.id}
-              doc_id={record?.id}
-              filename={record?.docs_attached?.cnts_storage_registry?.doc_id}
-            />
-          </span>
-        ) : null,
+            </span>
+          ) : null}
+          {record?.docs_attached?.cargoes_storage_registry ? (
+            <span>
+              {record?.docs_attached?.cargoes_storage_registry?.csv_ledgers ? (
+                <DownloadDailyFeeCSV
+                  account_id={child_account?.data?.id}
+                  doc_id={record?.id}
+                  registry_type="cargoes_storage_registry"
+                  filename="cargoes_storage_registry.csv"
+                />
+              ) : null}
+              {formatMessage({ id: 'core.number_sign', defaultMessage: '#' })}{' '}
+              {record?.docs_attached?.cargoes_storage_registry?.doc_number}
+              <DownloadDailyFeeDoc
+                account_id={child_account?.data?.id}
+                doc_id={record?.id}
+                filename={record?.docs_attached?.cargoes_storage_registry?.doc_id}
+              />
+            </span>
+          ) : null}
+        </>
+      ),
     },
     {
       title: formatMessage({
@@ -506,11 +469,9 @@ const DataTableRender = (props) => {
       loading={dataSourceLoading}
       size="small"
       rowKey={(record) => record?.id}
-      rowClassName={(record, index) =>
-        record.hide_from_customers ? 'table-row-dark' : null
-      }
+      rowClassName={(record, index) => (record.hide_from_customers ? 'table-row-dark' : null)}
       expandable={{
-        expandedRowRender: (record) =>
+        expandedRowRender: (record) => (
           <ExpandedRowRender
             record={record}
             expDataSourceLoading={expDataSourceLoading}
@@ -522,22 +483,17 @@ const DataTableRender = (props) => {
             setOtsdCreatedTo={setOtsdCreatedTo}
             setOtsdToday={setOtsdToday}
             setIsOneTimeSvcDrawerVisible={setIsOneTimeSvcDrawerVisible}
-          />,
-                  //  rowExpandable: true
+          />
+        ),
+        //  rowExpandable: true
       }}
       scroll={{ x: true }}
     />
   );
 };
 
-export default connect(
-    ({
-      settings,
-      authority,
-      child_account,
-    }) => ({
-      settings,
-      authority,
-      child_account,
-    }),
-)(DataTableRender);
+export default connect(({ settings, authority, child_account }) => ({
+  settings,
+  authority,
+  child_account,
+}))(DataTableRender);

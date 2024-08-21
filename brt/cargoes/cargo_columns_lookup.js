@@ -35,15 +35,13 @@ export const columns = (onDrawerOpen, formatMessage) => [
     title: formatMessage({ id: 'core.Name', defaultMessage: 'Name' }),
     key: 'nomenclature_name',
     align: 'center',
-    render: (text, record) =>
-         `${record.load.nomenclature_name}`,
+    render: (text, record) => `${record.load.nomenclature_name}`,
   },
   {
     title: formatMessage({ id: 'core.Qty', defaultMessage: 'Qty' }),
     key: 'qty',
     align: 'center',
-    render: (text, record) =>
-         `${record.load.qty}`,
+    render: (text, record) => `${record.load.qty}`,
   },
   {
     title: formatMessage({ id: 'core.AdmissionDate', defaultMessage: 'Admission date' }),

@@ -19,9 +19,7 @@ const ResellerChildEditUser = (props) => {
       id: 'core.Change_password2',
       defaultMessage: 'Change password2',
     }),
-    children: (
-      <RsUpdateUserPassword owner_id={selectedUser} />
-    ),
+    children: <RsUpdateUserPassword owner_id={selectedUser} />,
   };
 
   const collapseItem2 = {
@@ -30,16 +28,12 @@ const ResellerChildEditUser = (props) => {
       id: 'core.Upload_mchd',
       defaultMessage: 'Upload MCHD',
     }),
-    children: (
-      <ResellerUploadUserMCHD owner_id={selectedUser} />
-    ),
+    children: <ResellerUploadUserMCHD owner_id={selectedUser} />,
   };
 
   const collapseItems = [collapseItem1, collapseItem2];
 
-  return (
-    <Collapse accordion defaultActiveKey="1" items={collapseItems} />
-  );
+  return <Collapse accordion defaultActiveKey="1" items={collapseItems} />;
 };
 
 export default connect(({ child_full_users, child_numbers }) => ({

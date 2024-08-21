@@ -162,7 +162,7 @@ export default [
       },
     ],
   },
-/*  {
+  /*  {
     name: 'containers_lookup',
     icon: 'search',
     path: '/int/containers_lookup',

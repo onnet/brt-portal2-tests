@@ -154,7 +154,7 @@ const ContainerDrawer = (props) => {
       </Card>
     ),
   };
-  
+
   const collapseItem2 = {
     key: '2',
     label: formatMessage({
@@ -169,9 +169,7 @@ const ContainerDrawer = (props) => {
               dataSource={cntLedgers}
               columns={columns}
               pagination={false}
-              rowKey={(record) =>
-                record.source?.id + record.metadata?.rate_jobj?.nomenclature_key
-              }
+              rowKey={(record) => record.source?.id + record.metadata?.rate_jobj?.nomenclature_key}
               showHeader
               size="small"
             />
@@ -180,8 +178,8 @@ const ContainerDrawer = (props) => {
       </Card>
     ),
   };
-  
-  const collapseItems=[collapseItem1, collapseItem2];
+
+  const collapseItems = [collapseItem1, collapseItem2];
 
   return (
     <>
@@ -201,7 +199,7 @@ const ContainerDrawer = (props) => {
         onClose={onDrawerClose}
         open={isCntDrawerVisible}
       >
-        <Collapse defaultActiveKey={['1']} accordion items={collapseItems} />         
+        <Collapse defaultActiveKey={['1']} accordion items={collapseItems} />
       </Drawer>
     </>
   );

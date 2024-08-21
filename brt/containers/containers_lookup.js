@@ -125,68 +125,70 @@ const BRTContainers = (props) => {
 
   if (!brt_child_account) return null;
 
-// title={formatMessage({
-//  id: 'menu.containers_lookup',
-//  defaultMessage: 'Lookup',
-//})}
+  // title={formatMessage({
+  //  id: 'menu.containers_lookup',
+  //  defaultMessage: 'Lookup',
+  //})}
 
   return (
     <Fragment>
-        <Card
-          title={formatMessage({
-              id: 'menu.containers_lookup',
-              defaultMessage: 'Containers Lookup',
-            })}
-          hoverable className={styles.card} {...cardProps}
-        >
-          <Card.Meta
-            title={
-              <Fragment>
-                {!isSmallDevice ? (
-                  <>
-                    <Form
-                      name="cnt_name_form"
-                      layout="inline"
-                      onFinish={(value) => {
-                        console.log('onFinish: ', value);
-                        SetContainersList(value.cnt_name);
-                      }}
+      <Card
+        title={formatMessage({
+          id: 'menu.containers_lookup',
+          defaultMessage: 'Containers Lookup',
+        })}
+        hoverable
+        className={styles.card}
+        {...cardProps}
+      >
+        <Card.Meta
+          title={
+            <Fragment>
+              {!isSmallDevice ? (
+                <>
+                  <Form
+                    name="cnt_name_form"
+                    layout="inline"
+                    onFinish={(value) => {
+                      console.log('onFinish: ', value);
+                      SetContainersList(value.cnt_name);
+                    }}
+                  >
+                    <Form.Item
+                      name="cnt_name"
+                      label={formatMessage({ id: 'core.Container', defaultMessage: 'Container' })}
                     >
-                      <Form.Item
-                        name="cnt_name"
-                        label={formatMessage({ id: 'core.Container', defaultMessage: 'Container' })}
-                      >
-                        <Input />
-                      </Form.Item>
-                      <Form.Item>
-                        <Button type="primary" htmlType="submit">
-                          Submit
-                        </Button>
-                      </Form.Item>
-                    </Form>
-                  </>
-                ) : null}
-              </Fragment>
-            }
-            description={
-              <Table
-                dataSource={containersList}
-                columns={columns(onDrawerOpen, formatMessage)}
-                pagination={isPaginated}
-                loading={dataSourceLoading}
-                size="small"
-                rowKey={(record) => record.id}
-              />
-            }
-          />
-        </Card>
-        <ContainerDrawer
-          selectedContainerId={selectedContainer.id}
-          maybe_account_id={selectedContainer.account_id}
-          onDrawerClose={onDrawerClose}
-          isCntDrawerVisible={isCntDrawerVisible}
+                      <Input />
+                    </Form.Item>
+                    <Form.Item>
+                      <Button type="primary" htmlType="submit">
+                        Submit
+                      </Button>
+                    </Form.Item>
+                  </Form>
+                </>
+              ) : null}
+            </Fragment>
+          }
+          description={
+            <Table
+              dataSource={containersList}
+              columns={columns(onDrawerOpen, formatMessage)}
+              pagination={isPaginated}
+              loading={dataSourceLoading}
+              size="small"
+              rowKey={(record) => record.id}
+            />
+          }
         />
-      </Fragment>
+      </Card>
+      <ContainerDrawer
+        selectedContainerId={selectedContainer.id}
+        maybe_account_id={selectedContainer.account_id}
+        onDrawerClose={onDrawerClose}
+        isCntDrawerVisible={isCntDrawerVisible}
+      />
+    </Fragment>
   );
 };
 

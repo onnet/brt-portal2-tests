@@ -132,7 +132,7 @@ export function zbrtContacts(params) {
     });
   } else {
     return kzRequest(
-    //  `${accountsUrl(params)}/zbrt_contacts?foo[]=val1&foo[]=val2&foo[]=val3&bar=val4`,
+      //  `${accountsUrl(params)}/zbrt_contacts?foo[]=val1&foo[]=val2&foo[]=val3&bar=val4`,
       `${accountsUrl(params)}/zbrt_contacts`,
       params,
     );
@@ -172,20 +172,32 @@ export function zbrtContactApplications(params) {
   console.log(params.contact_id);
   if (params.method === 'GET' && params.contact_id) {
     console.log(params.contact_id);
-    return kzRequest(`${accountsUrl(params)}/zbrt_contact_applications?contact_id=${params.contact_id}`, params);
+    return kzRequest(
+      `${accountsUrl(params)}/zbrt_contact_applications?contact_id=${params.contact_id}`,
+      params,
+    );
   }
   if (params.method === 'GET' && params.type && params.state) {
     console.log(params.type);
     console.log(params.state);
-    return kzRequest(`${accountsUrl(params)}/zbrt_contact_applications?type=${params.type}&state=${params.state}`, params);
+    return kzRequest(
+      `${accountsUrl(params)}/zbrt_contact_applications?type=${params.type}&state=${params.state}`,
+      params,
+    );
   }
   if (params.method === 'GET' && params.type) {
     console.log(params.type);
-    return kzRequest(`${accountsUrl(params)}/zbrt_contact_applications?type=${params.type}`, params);
+    return kzRequest(
+      `${accountsUrl(params)}/zbrt_contact_applications?type=${params.type}`,
+      params,
+    );
   }
   if (params.method === 'GET' && params.state) {
     console.log(params.state);
-    return kzRequest(`${accountsUrl(params)}/zbrt_contact_applications?state=${params.state}`, params);
+    return kzRequest(
+      `${accountsUrl(params)}/zbrt_contact_applications?state=${params.state}`,
+      params,
+    );
   }
 
   return kzRequest(`${accountsUrl(params)}/zbrt_contact_applications`, params);

@@ -1,6 +1,6 @@
 import { zbrtContacts } from '@/pages/brt-portal/services/zbrt';
 import { cardProps } from '@/pages/brt-portal/utils/props';
-import { CheckOutlined, CloseOutlined, UserAddOutlined, EditOutlined } from '@ant-design/icons';
+import { CheckOutlined, CloseOutlined, EditOutlined, UserAddOutlined } from '@ant-design/icons';
 import { Card, Table, Tag } from 'antd';
 import { findPhoneNumbersInText } from 'libphonenumber-js';
 import { Fragment, useEffect, useState } from 'react';
@@ -137,18 +137,19 @@ const AccountContacts = (props) => {
         ),
     },
     {
-      title: "",
+      title: '',
       key: 'delete',
       align: 'center',
-      render: (text, record) =>
+      render: (text, record) => (
         <EditOutlined
-            style={{ color: settings.primaryColor }}
-            onClick={() => {
-              setSelectedUser(record);
-              setIsBRTChildUserDetailsDrawerVisible(true);
-            }}
+          style={{ color: settings.primaryColor }}
+          onClick={() => {
+            setSelectedUser(record);
+            setIsBRTChildUserDetailsDrawerVisible(true);
+          }}
         />
-    }
+      ),
+    },
   ];
 
   const onBRTChildUserDetailsDrawerClose = () => {

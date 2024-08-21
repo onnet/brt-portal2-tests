@@ -108,9 +108,7 @@ const ServicesPackSubCollapse = (props) => {
                   },
                 };
               }}
-              rowClassName={
-                rowCN === 'cursorpointer' ? () => styles.cursorpointer : null
-              }
+              rowClassName={rowCN === 'cursorpointer' ? () => styles.cursorpointer : null}
             />
           }
         />
@@ -144,9 +142,7 @@ const ServicesPackSubCollapse = (props) => {
                   },
                 };
               }}
-              rowClassName={
-                rowCN === 'cursorpointer' ? () => styles.cursorpointer : null
-              }
+              rowClassName={rowCN === 'cursorpointer' ? () => styles.cursorpointer : null}
             />
           }
         />
@@ -164,11 +160,7 @@ const ServicesPackSubCollapse = (props) => {
     }),
     children: (
       <Card hoverable className={styles.card} {...cardProps} key="arrivalcntset">
-        <Card.Meta
-          description={
-            <Collapse accordion items={items1} />
-          }
-        />
+        <Card.Meta description={<Collapse accordion items={items1} />} />
       </Card>
     ),
   };
@@ -180,12 +172,7 @@ const ServicesPackSubCollapse = (props) => {
       defaultMessage: 'General-purpose containers',
     }),
     children: (
-      <Card
-        hoverable
-        className={styles.card}
-        {...cardProps}
-        key="departurecntsetgeneral"
-      >
+      <Card hoverable className={styles.card} {...cardProps} key="departurecntsetgeneral">
         <Card.Meta
           description={
             <Table
@@ -204,9 +191,7 @@ const ServicesPackSubCollapse = (props) => {
                   },
                 };
               }}
-              rowClassName={
-                rowCN === 'cursorpointer' ? () => styles.cursorpointer : null
-              }
+              rowClassName={rowCN === 'cursorpointer' ? () => styles.cursorpointer : null}
             />
           }
         />
@@ -221,12 +206,7 @@ const ServicesPackSubCollapse = (props) => {
       defaultMessage: 'Specialized containers',
     }),
     children: (
-      <Card
-        hoverable
-        className={styles.card}
-        {...cardProps}
-        key="departurecntsetspecial"
-      >
+      <Card hoverable className={styles.card} {...cardProps} key="departurecntsetspecial">
         <Card.Meta
           description={
             <Table
@@ -245,9 +225,7 @@ const ServicesPackSubCollapse = (props) => {
                   },
                 };
               }}
-              rowClassName={
-                rowCN === 'cursorpointer' ? () => styles.cursorpointer : null
-              }
+              rowClassName={rowCN === 'cursorpointer' ? () => styles.cursorpointer : null}
             />
           }
         />
@@ -265,11 +243,7 @@ const ServicesPackSubCollapse = (props) => {
     }),
     children: (
       <Card hoverable className={styles.card} {...cardProps} key="departuresetservices">
-        <Card.Meta
-          description={
-            <Collapse accordion items={items2} />
-          }
-        />
+        <Card.Meta description={<Collapse accordion items={items2} />} />
       </Card>
     ),
   };
@@ -281,12 +255,7 @@ const ServicesPackSubCollapse = (props) => {
       defaultMessage: 'General-purpose containers',
     }),
     children: (
-      <Card
-        hoverable
-        className={styles.card}
-        {...cardProps}
-        key="wagonarrivalcntsetgeneral"
-      >
+      <Card hoverable className={styles.card} {...cardProps} key="wagonarrivalcntsetgeneral">
         <Card.Meta
           description={
             <Table
@@ -305,9 +274,7 @@ const ServicesPackSubCollapse = (props) => {
                   },
                 };
               }}
-              rowClassName={
-                rowCN === 'cursorpointer' ? () => styles.cursorpointer : null
-              }
+              rowClassName={rowCN === 'cursorpointer' ? () => styles.cursorpointer : null}
             />
           }
         />
@@ -322,12 +289,7 @@ const ServicesPackSubCollapse = (props) => {
       defaultMessage: 'Specialized containers',
     }),
     children: (
-      <Card
-        hoverable
-        className={styles.card}
-        {...cardProps}
-        key="wagonarrivalcntsetspecial"
-      >
+      <Card hoverable className={styles.card} {...cardProps} key="wagonarrivalcntsetspecial">
         <Card.Meta
           description={
             <Table
@@ -346,9 +308,7 @@ const ServicesPackSubCollapse = (props) => {
                   },
                 };
               }}
-              rowClassName={
-                rowCN === 'cursorpointer' ? () => styles.cursorpointer : null
-              }
+              rowClassName={rowCN === 'cursorpointer' ? () => styles.cursorpointer : null}
             />
           }
         />
@@ -366,11 +326,7 @@ const ServicesPackSubCollapse = (props) => {
     }),
     children: (
       <Card hoverable className={styles.card} {...cardProps} key="wagonarrivalcntset">
-        <Card.Meta
-          description={
-            <Collapse accordion items={items3} />
-          }
-        />
+        <Card.Meta description={<Collapse accordion items={items3} />} />
       </Card>
     ),
   };
@@ -382,12 +338,7 @@ const ServicesPackSubCollapse = (props) => {
       defaultMessage: 'General-purpose containers',
     }),
     children: (
-      <Card
-        hoverable
-        className={styles.card}
-        {...cardProps}
-        key="wagondeparturecntsetgeneral"
-      >
+      <Card hoverable className={styles.card} {...cardProps} key="wagondeparturecntsetgeneral">
         <Card.Meta
           description={
             <Table
@@ -406,9 +357,7 @@ const ServicesPackSubCollapse = (props) => {
                   },
                 };
               }}
-              rowClassName={
-                rowCN === 'cursorpointer' ? () => styles.cursorpointer : null
-              }
+              rowClassName={rowCN === 'cursorpointer' ? () => styles.cursorpointer : null}
             />
           }
         />
@@ -423,12 +372,7 @@ const ServicesPackSubCollapse = (props) => {
       defaultMessage: 'Specialized containers',
     }),
     children: (
-      <Card
-        hoverable
-        className={styles.card}
-        {...cardProps}
-        key="wagondeparturecntsetspecial"
-      >
+      <Card hoverable className={styles.card} {...cardProps} key="wagondeparturecntsetspecial">
         <Card.Meta
           description={
             <Table
@@ -447,9 +391,7 @@ const ServicesPackSubCollapse = (props) => {
                   },
                 };
               }}
-              rowClassName={
-                rowCN === 'cursorpointer' ? () => styles.cursorpointer : null
-              }
+              rowClassName={rowCN === 'cursorpointer' ? () => styles.cursorpointer : null}
             />
           }
         />
@@ -467,11 +409,7 @@ const ServicesPackSubCollapse = (props) => {
     }),
     children: (
       <Card hoverable className={styles.card} {...cardProps} key="wagondeparturesetservices">
-        <Card.Meta
-          description={
-            <Collapse accordion items={items4} />              
-          }
-        />
+        <Card.Meta description={<Collapse accordion items={items4} />} />
       </Card>
     ),
   };
@@ -502,9 +440,7 @@ const ServicesPackSubCollapse = (props) => {
                   },
                 };
               }}
-              rowClassName={
-                rowCN === 'cursorpointer' ? () => styles.cursorpointer : null
-              }
+              rowClassName={rowCN === 'cursorpointer' ? () => styles.cursorpointer : null}
             />
           }
         />
@@ -538,9 +474,7 @@ const ServicesPackSubCollapse = (props) => {
                   },
                 };
               }}
-              rowClassName={
-                rowCN === 'cursorpointer' ? () => styles.cursorpointer : null
-              }
+              rowClassName={rowCN === 'cursorpointer' ? () => styles.cursorpointer : null}
             />
           }
         />
@@ -558,11 +492,7 @@ const ServicesPackSubCollapse = (props) => {
     }),
     children: (
       <Card hoverable className={styles.card} {...cardProps} key="onlyautosetservices">
-        <Card.Meta
-          description={
-            <Collapse accordion items={items5} />
-          }
-        />
+        <Card.Meta description={<Collapse accordion items={items5} />} />
       </Card>
     ),
   };
@@ -574,12 +504,7 @@ const ServicesPackSubCollapse = (props) => {
       defaultMessage: 'General-purpose containers',
     }),
     children: (
-      <Card
-        hoverable
-        className={styles.card}
-        {...cardProps}
-        key="wagonexportdeparturegeneralcnt"
-      >
+      <Card hoverable className={styles.card} {...cardProps} key="wagonexportdeparturegeneralcnt">
         <Card.Meta
           description={
             <Table
@@ -598,9 +523,7 @@ const ServicesPackSubCollapse = (props) => {
                   },
                 };
               }}
-              rowClassName={
-                rowCN === 'cursorpointer' ? () => styles.cursorpointer : null
-              }
+              rowClassName={rowCN === 'cursorpointer' ? () => styles.cursorpointer : null}
             />
           }
         />
@@ -615,12 +538,7 @@ const ServicesPackSubCollapse = (props) => {
       defaultMessage: 'Specialized containers',
     }),
     children: (
-      <Card
-        hoverable
-        className={styles.card}
-        {...cardProps}
-        key="wagonexportdeparturespecialcnt"
-      >
+      <Card hoverable className={styles.card} {...cardProps} key="wagonexportdeparturespecialcnt">
         <Card.Meta
           description={
             <Table
@@ -639,9 +557,7 @@ const ServicesPackSubCollapse = (props) => {
                   },
                 };
               }}
-              rowClassName={
-                rowCN === 'cursorpointer' ? () => styles.cursorpointer : null
-              }
+              rowClassName={rowCN === 'cursorpointer' ? () => styles.cursorpointer : null}
             />
           }
         />
@@ -659,15 +575,11 @@ const ServicesPackSubCollapse = (props) => {
     }),
     children: (
       <Card hoverable className={styles.card} {...cardProps} key="wagonexportdeparture">
-        <Card.Meta
-          description={
-            <Collapse accordion items={items6} />
-          }
-        />
+        <Card.Meta description={<Collapse accordion items={items6} />} />
       </Card>
     ),
   };
-  
+
   const item71 = {
     key: '71',
     label: formatMessage({
@@ -699,9 +611,7 @@ const ServicesPackSubCollapse = (props) => {
                   },
                 };
               }}
-              rowClassName={
-                rowCN === 'cursorpointer' ? () => styles.cursorpointer : null
-              }
+              rowClassName={rowCN === 'cursorpointer' ? () => styles.cursorpointer : null}
             />
           }
         />
@@ -740,9 +650,7 @@ const ServicesPackSubCollapse = (props) => {
                   },
                 };
               }}
-              rowClassName={
-                rowCN === 'cursorpointer' ? () => styles.cursorpointer : null
-              }
+              rowClassName={rowCN === 'cursorpointer' ? () => styles.cursorpointer : null}
             />
           }
         />
@@ -760,20 +668,14 @@ const ServicesPackSubCollapse = (props) => {
     }),
     children: (
       <Card hoverable className={styles.card} {...cardProps} key="wagonpreagreedarrivalservices">
-        <Card.Meta
-          description={
-            <Collapse accordion items={items7} />
-          }
-        />
+        <Card.Meta description={<Collapse accordion items={items7} />} />
       </Card>
     ),
   };
 
   const items = [item1, item2, item3, item4, item5, item6, item7];
 
-  return (
-    <Collapse accordion items={items}/>
-  );
+  return <Collapse accordion items={items} />;
 };
 
 export default ServicesPackSubCollapse;
