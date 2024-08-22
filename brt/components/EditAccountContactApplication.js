@@ -72,9 +72,6 @@ const EditAccountContactApplicationData = (props) => {
   }, [selectedUser]);
 
   useEffect(() => {
-    console.log(selectedContact);
-    console.log(phoneSource.length);
-    console.log(selectedContact.contact?.phone);
     if (
       Array.isArray(selectedContact.contact?.phone) &&
       selectedContact.contact?.phone?.length > 0
@@ -85,8 +82,6 @@ const EditAccountContactApplicationData = (props) => {
       }
       setPhoneSource(tmpPhone);
     }
-    console.log(workPhoneSource.length);
-    console.log(selectedContact.contact?.work_phone);
     if (
       Array.isArray(selectedContact.contact?.work_phone) &&
       selectedContact.contact?.work_phone?.length > 0
@@ -107,9 +102,6 @@ const EditAccountContactApplicationData = (props) => {
     setAddPhoneButtonDisabled(true);
     setAddWorkPhoneButtonDisabled(true);
   }, [selectedContact]);
-
-  console.log(phoneSource);
-  console.log(workPhoneSource);
 
   const onFinishFailed = (errorInfo) => {
     console.log('Failed:', errorInfo);
@@ -141,14 +133,14 @@ const EditAccountContactApplicationData = (props) => {
     }
     let phoneArr = [];
     let work_phoneArr = [];
-    for (let i = 0; i < phoneSource.length; i++) {
-      if (phoneSource[i].value != '' && phoneSource[i].value.length >= 11) {
-        phoneArr.push('+' + phoneSource[i].value.replace(/\D/gi, ''));
+    for(let i=0;i<phoneSource.length;i++) {
+      if (phoneSource[i].value != "" && phoneSource[i].value.length >= 9 ) {
+        phoneArr.push("+" + phoneSource[i].value.replace(/\D/ig, ''));
       }
     }
-    for (let i = 0; i < workPhoneSource.length; i++) {
-      if (workPhoneSource[i].value != '' && workPhoneSource[i].value.length >= 11) {
-        work_phoneArr.push('+' + workPhoneSource[i].value.replace(/\D/gi, ''));
+    for(let i=0;i<workPhoneSource.length;i++) {
+      if (workPhoneSource[i].value != "" && workPhoneSource[i].value.length >= 9) {
+        work_phoneArr.push("+" + workPhoneSource[i].value.replace(/\D/ig, ''));
       }
     }
     const userDataBag = {
@@ -230,9 +222,9 @@ const EditAccountContactApplicationData = (props) => {
   //  const [phoneValue, setphoneValue] = useState('');
 
   const phoneCheck = (val) => {
-    if (val.match(/^\d{0,11}$/)) {
+    if (val.match(/^\d{0,15}$/)) {
       setAddPhoneValue(val);
-      if (val.length === 11) {
+      if (val.length >= 9 && val.length <= 15) {
         setAddPhoneButtonDisabled(false);
         setAddWorkPhoneButtonDisabled(false);
       } else {
@@ -244,50 +236,43 @@ const EditAccountContactApplicationData = (props) => {
       setAddPhoneButtonDisabled(true);
       setAddWorkPhoneButtonDisabled(true);
       console.log(
-        'Digits only, no more 11 digits' + val.substring(0, val.length - 1) + ' ' + addPhoneValue,
+        'Digits only, no more 15 digits' + val.substring(0, val.length - 1) + ' ' + addPhoneValue,
       );
     }
   };
 
-  const addPhone = (phone) => {
-    if (phone.substring(0, 1) !== '+' && phone.length === 11) {
-      phone = '+' + phone;
-    }
-    console.log('Phone Add: ', phone);
-    if (typeof phoneSource === 'undefined') {
-      setPhoneSource([{ key: 'phone_0', value: phone }]);
-    } else {
-      setPhoneSource([...phoneSource, { key: `phone_${phoneSource.length}`, value: phone }]);
-    }
-    setAddPhoneValue('');
-    formRefPhone.current.resetFields();
-  };
+const addPhone = (phone) => {
+  if (phone.substring(0,1) !== "+" && phone.length >= 9 && phone.length <= 15) {
+    phone = "+" + phone;
+  }
+  if(typeof phoneSource === "undefined"){
+    setPhoneSource([{key: "phone_0", value: phone}]);
+  } else {
+    setPhoneSource([...phoneSource, {key: `phone_${phoneSource.length}`, value: phone}]);
+  }
+  setAddPhoneValue("");
+  formRefPhone.current.resetFields();
+}
 
   const deletePhone = (key) => {
-    console.log('Phone Delete: ', key);
     const newPhones = phoneSource.filter((item) => item.key !== key);
     setPhoneSource(newPhones);
   };
 
-  const addWorkPhone = (phone) => {
-    if (phone.substring(0, 1) !== '+' && phone.length === 11) {
-      phone = '+' + phone;
-    }
-    console.log('Work Phone Add: ', phone);
-    if (typeof workPhoneSource === 'undefined') {
-      setWorkPhoneSource([{ key: 'work_phone_0', value: phone }]);
-    } else {
-      setWorkPhoneSource([
-        ...workPhoneSource,
-        { key: `work_phone_${workPhoneSource.length}`, value: phone },
-      ]);
-    }
-    setAddPhoneValue('');
-    formRefPhone.current.resetFields();
-  };
+const addWorkPhone = (phone) => {
+  if (phone.substring(0,1) !== "+" && phone.length >= 9 && phone.length <= 15) {
+    phone = "+" + phone;
+  }
+  if(typeof workPhoneSource === "undefined"){
+    setWorkPhoneSource([{key: "work_phone_0", value: phone}]);
+  } else {
+    setWorkPhoneSource([...workPhoneSource, {key: `work_phone_${workPhoneSource.length}`, value: phone}]);
+  }
+  setAddPhoneValue("");
+  formRefPhone.current.resetFields();
+}
 
   const deleteWorkPhone = (key) => {
-    console.log('Work Phone Delete: ', key);
     const newPhones = workPhoneSource.filter((item) => item.key !== key);
     setWorkPhoneSource(newPhones);
   };
@@ -394,8 +379,12 @@ const EditAccountContactApplicationData = (props) => {
                         message: 'Please input your phone number!',
                       },
                       {
-                        len: 11,
-                        message: '11 Digits only!',
+                        min: 9,
+                        message: 'Phone must be minimum 9 characters.'
+                      },
+                      {
+                        max: 15,
+                        message: 'Phone must be maximum 15 characters.'
                       },
                       {
                         pattern: new RegExp(/^[0-9]+$/),
@@ -417,7 +406,7 @@ const EditAccountContactApplicationData = (props) => {
                   <Button
                     size="small"
                     onClick={() => {
-                      setAddPhoneValue('');
+                      setAddPhoneValue("");
                       formRefPhone.current.resetFields();
                       setAddPhoneOpen(false);
                       setAddPhoneButtonDisabled(true);
@@ -493,8 +482,12 @@ const EditAccountContactApplicationData = (props) => {
                         message: 'Please input your work phone number!',
                       },
                       {
-                        len: 11,
-                        message: '11 Digits only!',
+                        min: 9,
+                        message: 'Phone must be minimum 9 characters.'
+                      },
+                      {
+                        max: 15,
+                        message: 'Phone must be maximum 15 characters.'
                       },
                       {
                         pattern: new RegExp(/^[0-9]+$/),
@@ -516,7 +509,7 @@ const EditAccountContactApplicationData = (props) => {
                   <Button
                     size="small"
                     onClick={() => {
-                      setAddPhoneValue('');
+                      setAddPhoneValue("");
                       formRefPhone.current.resetFields();
                       setAddWorkPhoneOpen(false);
                       setAddWorkPhoneButtonDisabled(true);
@@ -694,7 +687,7 @@ const EditAccountContactApplicationData = (props) => {
                 <Table
                   key="phone"
                   rowKey={(record) => record.key}
-                  dataSource={phoneSource}
+                  dataSource={phoneSource.filter((phone) => phone.value !== "")}
                   columns={columns}
                   pagination={false}
                   showHeader={true}
@@ -708,7 +701,7 @@ const EditAccountContactApplicationData = (props) => {
                 <Table
                   key="work_phone"
                   rowKey={(record) => record.key}
-                  dataSource={workPhoneSource}
+                  dataSource={workPhoneSource.filter((phone) => phone.value !== "")}
                   columns={work_columns}
                   pagination={false}
                   showHeader={true}
