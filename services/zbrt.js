@@ -40,6 +40,14 @@ export function zbrtUserUploadMCHD64(params) {
   return kzRequest(`${accountsUrl(params)}/zbrt_users/${params.owner_id}/upload_mchd`, params);
 }
 
+export function zbrtUserUploadCPoAFileSigned(params) {
+  return kzRequest(`${accountsUrl(params)}/zbrt_users/${params.owner_id}/contact_power_of_attorney_file_signed`, params);
+}
+
+export function zbrtUserUploadCPoAFileScan(params) {
+  return kzRequest(`${accountsUrl(params)}/zbrt_users/${params.owner_id}/contact_power_of_attorney_file_scan`, params);
+}
+
 export function zbrtUserAddIPNet(params) {
   return kzRequest(
     `${accountsUrl(params)}/zbrt_users/${params.user_id}/add_white_ip/${encodeURIComponent(
