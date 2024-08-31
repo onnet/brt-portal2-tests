@@ -4,6 +4,7 @@ import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subro
 import {
   InfoCircleOutlined,
   DownloadOutlined,
+  SyncOutlined,
 } from '@ant-design/icons';
 import { Card, Drawer, Radio, Space, Switch, Table, Button, Tooltip } from 'antd';
 import { Fragment, useEffect, useState } from 'react';
@@ -212,6 +213,16 @@ const AccountPowerOfAttorneysTable = (props) => {
         {...cardProps}
         extra={
           <Space align="center">
+            <Button
+              style={{ color: settings.primaryColor, marginRight: '1em' }}
+              onClick={() => {
+                console.log("Refresh Button click");
+                setDataSourceStateApp();
+              }}
+              shape="circle"
+              type="link"
+              icon={<SyncOutlined />}
+            />
             <Switch
               key={`switch_finished`}
               checked={switchFinishedChecked}
