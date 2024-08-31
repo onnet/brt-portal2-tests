@@ -128,22 +128,22 @@ export const columns = (onDrawerOpen, formatMessage) => [
     key: 'empty_loaded',
     align: 'center',
     render: (text, record) =>
-      record.container.cnt_cargo_type === 'E'
+      record.container.is_empty === 't'
         ? formatMessage({ id: 'core.Empty', defaultMessage: 'Empty' })
         : formatMessage({ id: 'core.Loaded', defaultMessage: 'Loaded' }),
     filters: [
       {
         text: formatMessage({ id: 'core.Loaded', defaultMessage: 'Loaded' }),
-        value: 'F',
+        value: 'f',
       },
       {
         text: formatMessage({ id: 'core.Empty', defaultMessage: 'Empty' }),
-        value: 'E',
+        value: 't',
       },
     ],
     onFilter: (value, record) =>
-      record.container?.cnt_cargo_type
-        ? record.container?.cnt_cargo_type?.indexOf(value) === 0
+      record.container?.is_empty
+        ? record.container?.is_empty?.indexOf(value) === 0
         : false,
   },
   {
