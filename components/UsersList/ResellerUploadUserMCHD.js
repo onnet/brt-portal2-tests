@@ -259,7 +259,7 @@ const ResellerUploadUserMCHD = (props) => {
           ]}
         >
           <Upload
-            id="power_of_attorney_file_id"
+            id="power_of_attorney_sign_file_id"
             className={'power_of_attorney_file_class'}
             beforeUpload={(file) => {
               setUplFile(file);
@@ -282,11 +282,15 @@ const ResellerUploadUserMCHD = (props) => {
             fileList={uplFile ? [uplFile] : []}
             {...upload_props}
           >
-            <Button icon={<UploadOutlined />}>Загрузить доверенность</Button>
+            <Button icon={<UploadOutlined />}>
+              {formatMessage({
+                id: 'ext.Upload_power_of_attorney_sign_file',
+                defaultMessage: 'Upload signed file',
+              })}</Button>
           </Upload>
         </Form.Item>
         <Form.Item
-          name="power_of_attorney_sig_file"
+          name="power_of_attorney_sign_sig_file"
           rules={[
             {
               required: true,
@@ -298,7 +302,7 @@ const ResellerUploadUserMCHD = (props) => {
           ]}
         >
           <Upload
-            id="power_of_attorney_sig_file_id"
+            id="power_of_attorney_sign_sig_file_id"
             className={'power_of_attorney_sig_file_class'}
             beforeUpload={(sig_file) => {
               setUplSigFile(sig_file);
@@ -316,7 +320,11 @@ const ResellerUploadUserMCHD = (props) => {
             fileList={uplSigFile ? [uplSigFile] : []}
             {...upload_props}
           >
-            <Button icon={<UploadOutlined />}>Загрузить подпись</Button>
+            <Button icon={<UploadOutlined />}>
+              {formatMessage({
+                id: 'ext.Upload_power_of_attorney_sign_sig_file',
+                defaultMessage: 'Upload Signed file Sign',
+              })}</Button>
           </Upload>
         </Form.Item>
         <Form.Item shouldUpdate>
@@ -360,7 +368,7 @@ const ResellerUploadUserMCHD = (props) => {
           ]}
         >
           <Upload
-            id="power_of_attorney_file_id"
+            id="power_of_attorney_scan_file_id"
             className={'power_of_attorney_file_class'}
             beforeUpload={(file) => {
               setUplFile(file);
@@ -383,7 +391,11 @@ const ResellerUploadUserMCHD = (props) => {
             fileList={uplFile ? [uplFile] : []}
             {...upload_props}
           >
-            <Button icon={<UploadOutlined />}>Загрузить доверенность</Button>
+            <Button icon={<UploadOutlined />}>
+              {formatMessage({
+                id: 'ext.Upload_power_of_attorney_scan_file',
+                defaultMessage: 'Upload scaned file',
+              })}</Button>
           </Upload>
         </Form.Item>
         <Form.Item shouldUpdate>
