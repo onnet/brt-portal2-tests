@@ -55,6 +55,7 @@ const ResellerUploadUserMCHD = (props) => {
       );
     });
     setUplFile(false);
+    setUplSigFile(false);
     formMCHD.resetFields();
   };
 
@@ -88,6 +89,7 @@ const ResellerUploadUserMCHD = (props) => {
       );
     });
     setUplFile(false);
+    setUplSigFile(false);
     formSigned.resetFields();
   };
 
