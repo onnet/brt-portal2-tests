@@ -40,6 +40,14 @@ export function zbrtUserUploadMCHD64(params) {
   return kzRequest(`${accountsUrl(params)}/zbrt_users/${params.owner_id}/upload_mchd`, params);
 }
 
+export function zbrtUserUploadCPoAFileSigned(params) {
+  return kzRequest(`${accountsUrl(params)}/zbrt_users/${params.owner_id}/contact_power_of_attorney_file_signed`, params);
+}
+
+export function zbrtUserUploadCPoAFileScan(params) {
+  return kzRequest(`${accountsUrl(params)}/zbrt_users/${params.owner_id}/contact_power_of_attorney_file_scan`, params);
+}
+
 export function zbrtUserAddIPNet(params) {
   return kzRequest(
     `${accountsUrl(params)}/zbrt_users/${params.user_id}/add_white_ip/${encodeURIComponent(
@@ -168,32 +176,25 @@ export function zbrtContactApplications(params) {
       },
     });
   }
-  console.log(params.method);
-  console.log(params.contact_id);
   if (params.method === 'GET' && params.contact_id) {
-    console.log(params.contact_id);
     return kzRequest(
       `${accountsUrl(params)}/zbrt_contact_applications?contact_id=${params.contact_id}`,
       params,
     );
   }
   if (params.method === 'GET' && params.type && params.state) {
-    console.log(params.type);
-    console.log(params.state);
     return kzRequest(
       `${accountsUrl(params)}/zbrt_contact_applications?type=${params.type}&state=${params.state}`,
       params,
     );
   }
   if (params.method === 'GET' && params.type) {
-    console.log(params.type);
     return kzRequest(
       `${accountsUrl(params)}/zbrt_contact_applications?type=${params.type}`,
       params,
     );
   }
   if (params.method === 'GET' && params.state) {
-    console.log(params.state);
     return kzRequest(
       `${accountsUrl(params)}/zbrt_contact_applications?state=${params.state}`,
       params,

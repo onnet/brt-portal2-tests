@@ -861,7 +861,10 @@ const addWorkPhone = (phone) => {
       <AccountContactApplicationsTable
         key="AccountContactApplicationsTable"
         isCreateDrawerVisible={isBRTChildUserDetailsDrawerVisible}
-        isFilter={() => (user) => user.req_data.id === selectedUser.id}
+        isFilter={() => (user) => {
+          return user.req_data.id === selectedUser.id && !user.type.includes("power_of_attorney");
+        }
+        }
       />
     ),
   };

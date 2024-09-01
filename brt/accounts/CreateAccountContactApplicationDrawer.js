@@ -23,6 +23,7 @@ import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
 import { zbrtContactApplications } from '../../services/zbrt';
 import AccountContactApplicationsTable from './AccountContactApplicationsTable';
+import AccountPowerOfAttorneysTable from './AccountPowerOfAttorneysTable';
 import styles from './style.less';
 
 const CreateAccountContactApplicationDrawerData = (props) => {
@@ -770,19 +771,39 @@ const CreateAccountContactApplicationDrawerData = (props) => {
   const item2 = {
     key: '2',
     label: formatMessage({
-      id: 'core.Requests',
-      defaultMessage: 'Requests',
+      id: 'core.Requests_app',
+      defaultMessage: 'Requests User Application',
     }),
     children: (
       <AccountContactApplicationsTable
         key="AccountContactApplicationsTable"
         isCreateDrawerVisible={isCreateDrawerVisible}
-        isFilter={() => (user) => user.id === user.id}
+        isFilter={() => (user) => {
+          return !user.type.includes("power_of_attorney")
+        }
+        }
       />
     ),
   };
 
-  const items = [item1, item2];
+  const item3 = {
+    key: '3',
+    label: formatMessage({
+      id: 'core.Requests_dov',
+      defaultMessage: 'Requests Powers of attorney',
+    }),
+    children: (
+      <AccountPowerOfAttorneysTable
+        key="AccountPowerOfAttorneysTable"
+        isCreateDrawerVisible={isCreateDrawerVisible}
+        isFilter={() => (user) => {
+          return user.type.includes("power_of_attorney");
+        }}
+      />
+    ),
+  };
+
+  const items = [item1, item2, item3];
 
   return (
     <Drawer

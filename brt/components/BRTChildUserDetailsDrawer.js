@@ -263,15 +263,24 @@ const BRTChildUserDetailsDrawer = (props) => {
     items.push(item2);
   }
 
-  const item_upload_mchd = {
-    key: 'upload_mchd',
+  const item_upload_dov = {
+    key: 'upload_dov',
     label: formatMessage({
-      id: 'core.Upload_mchd',
-      defaultMessage: 'Upload MCHD',
+      id: 'core.Upload_dov',
+      defaultMessage: 'Upload Powers of attorney',
     }),
-    children: <ResellerUploadUserMCHD owner_id={selectedUser.id} />,
+    children: <ResellerUploadUserMCHD owner_id={
+      typeof selectedUser.id !== "undefined" ?
+        selectedUser.id.replace("zuser-","")
+        :
+        selectedUser.id
+      }
+      selectedUser={selectedUser}
+      onBRTChildUserDetailsDrawerClose={onBRTChildUserDetailsDrawerClose}
+      isBRTChildUserDetailsDrawerVisible={isBRTChildUserDetailsDrawerVisible}
+    />,
   };
-  items.push(item_upload_mchd);
+  items.push(item_upload_dov);
 
   const item_edit_contact = {
     key: 'edit_contact',
