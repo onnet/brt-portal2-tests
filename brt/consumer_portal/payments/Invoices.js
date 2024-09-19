@@ -21,7 +21,7 @@ const Invoices = (props) => {
   const [dataSource, setDataSource] = useState([]);
   const [dataInvoices, setDataInvoices] = useState([]);
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
-  const [createdFrom] = useState(dayjs().subtract(1, 'weeks').startOf('day'));
+  const [createdFrom] = useState(dayjs().subtract(13, 'weeks').startOf('day'));
   const [createdTo] = useState(dayjs().endOf('day'));
 
   const { kz_account, brt_account } = props;
@@ -79,6 +79,21 @@ const Invoices = (props) => {
       key: 'date',
       width: '7em',
       render: (text) => <Moment format="YYYY-MM-DD">{gregorianToDate(text)}</Moment>,
+      defaultSortOrder: 'descend',
+      sorter: (a, b) => {
+        if (a.date && b.date) {
+          return dayjs(a.date).unix() - dayjs(b.date).unix();
+        }
+        if (a.date) {
+          return 1;
+        }
+        if (b.date) {
+          return -1;
+        }
+        return 0;
+      },
+
+
     },
     {
       title: formatMessage({ id: 'core.Number', defaultMessage: 'Number' }),
