@@ -1,10 +1,14 @@
 import { UploadOutlined } from '@ant-design/icons';
-import { Button, Form, message, Upload, Tabs } from 'antd';
+import { Button, Form, Tabs, Upload, message } from 'antd';
 import { connect } from 'dva';
 import { useEffect, useState } from 'react';
 import { useIntl } from 'umi';
-import { zbrtUserUploadMCHD64, zbrtUserUploadCPoAFileSigned, zbrtUserUploadCPoAFileScan } from '../../services/zbrt';
 import AccountPowerOfAttorneysTable from '../../brt/accounts/AccountPowerOfAttorneysTable';
+import {
+  zbrtUserUploadCPoAFileScan,
+  zbrtUserUploadCPoAFileSigned,
+  zbrtUserUploadMCHD64,
+} from '../../services/zbrt';
 
 const ResellerUploadUserMCHD = (props) => {
   const [, forceUpdate] = useState();
@@ -13,11 +17,18 @@ const ResellerUploadUserMCHD = (props) => {
   const [uplSigFile, setUplSigFile] = useState(false);
   const [sigBase64, setSigBase64] = useState();
 
-  const { dispatch, owner_id, account, full_users, selectedUser, onBRTChildUserDetailsDrawerClose, isBRTChildUserDetailsDrawerVisible } = props;
+  const {
+    dispatch,
+    owner_id,
+    account,
+    full_users,
+    selectedUser,
+    onBRTChildUserDetailsDrawerClose,
+    isBRTChildUserDetailsDrawerVisible,
+  } = props;
   const [formMCHD] = Form.useForm();
   const [formSigned] = Form.useForm();
   const [formScan] = Form.useForm();
-
 
   useEffect(() => {
     forceUpdate({});
@@ -35,7 +46,7 @@ const ResellerUploadUserMCHD = (props) => {
       power_of_attorney_sig_file_name: uplSigFile?.name,
       power_of_attorney_sig_file_type: uplSigFile?.type,
       power_of_attorney_sig_file_base64: sigBase64,
-      id: "zuser-" + owner_id,
+      id: 'zuser-' + owner_id,
     };
 
     console.log('DataBag: ', DataBag);
@@ -69,7 +80,7 @@ const ResellerUploadUserMCHD = (props) => {
       power_of_attorney_sig_file_name: uplSigFile?.name,
       power_of_attorney_sig_file_type: uplSigFile?.type,
       power_of_attorney_sig_file_base64: sigBase64,
-      id: "zuser-" + owner_id,
+      id: 'zuser-' + owner_id,
     };
 
     console.log('DataBag: ', DataBag);
@@ -100,7 +111,7 @@ const ResellerUploadUserMCHD = (props) => {
       power_of_attorney_file_name: uplFile?.name,
       power_of_attorney_file_type: uplFile?.type,
       power_of_attorney_file_base64: base64,
-      id: "zuser-" + owner_id,
+      id: 'zuser-' + owner_id,
     };
 
     console.log('DataBag: ', DataBag);
@@ -183,7 +194,7 @@ const ResellerUploadUserMCHD = (props) => {
           </Upload>
         </Form.Item>
         <Form.Item
-         name="power_of_attorney_mchd_sig_file"
+          name="power_of_attorney_mchd_sig_file"
           rules={[
             {
               required: true,
@@ -217,7 +228,8 @@ const ResellerUploadUserMCHD = (props) => {
               {formatMessage({
                 id: 'ext.Upload_power_of_attorney_mchd_sig_file',
                 defaultMessage: 'Upload MCHD Sign file',
-              })}</Button>
+              })}
+            </Button>
           </Upload>
         </Form.Item>
         <Form.Item shouldUpdate>
@@ -288,7 +300,8 @@ const ResellerUploadUserMCHD = (props) => {
               {formatMessage({
                 id: 'ext.Upload_power_of_attorney_sign_file',
                 defaultMessage: 'Upload signed file',
-              })}</Button>
+              })}
+            </Button>
           </Upload>
         </Form.Item>
         <Form.Item
@@ -326,7 +339,8 @@ const ResellerUploadUserMCHD = (props) => {
               {formatMessage({
                 id: 'ext.Upload_power_of_attorney_sign_sig_file',
                 defaultMessage: 'Upload Signed file Sign',
-              })}</Button>
+              })}
+            </Button>
           </Upload>
         </Form.Item>
         <Form.Item shouldUpdate>
@@ -397,7 +411,8 @@ const ResellerUploadUserMCHD = (props) => {
               {formatMessage({
                 id: 'ext.Upload_power_of_attorney_scan_file',
                 defaultMessage: 'Upload scaned file',
-              })}</Button>
+              })}
+            </Button>
           </Upload>
         </Form.Item>
         <Form.Item shouldUpdate>
@@ -430,14 +445,14 @@ const ResellerUploadUserMCHD = (props) => {
         key="AccountPowerOfAttorneysTable"
         isCreateDrawerVisible={isBRTChildUserDetailsDrawerVisible}
         isFilter={() => (user) => {
-          return user.req_data.id === selectedUser.id && user.type.includes("power_of_attorney");
+          return user.req_data.id === selectedUser.id && user.type.includes('power_of_attorney');
         }}
       />
     ),
   };
 
   const items = [item1, item2, item3, item4];
-  return ( <Tabs type="card" items={items} /> )
+  return <Tabs type="card" items={items} />;
 };
 
 export default connect(({ child_account, child_full_users }) => ({

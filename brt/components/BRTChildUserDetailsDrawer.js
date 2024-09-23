@@ -269,16 +269,18 @@ const BRTChildUserDetailsDrawer = (props) => {
       id: 'core.Upload_dov',
       defaultMessage: 'Upload Powers of attorney',
     }),
-    children: <ResellerUploadUserMCHD owner_id={
-      typeof selectedUser.id !== "undefined" ?
-        selectedUser.id.replace("zuser-","")
-        :
-        selectedUser.id
-      }
-      selectedUser={selectedUser}
-      onBRTChildUserDetailsDrawerClose={onBRTChildUserDetailsDrawerClose}
-      isBRTChildUserDetailsDrawerVisible={isBRTChildUserDetailsDrawerVisible}
-    />,
+    children: (
+      <ResellerUploadUserMCHD
+        owner_id={
+          typeof selectedUser.id !== 'undefined'
+            ? selectedUser.id.replace('zuser-', '')
+            : selectedUser.id
+        }
+        selectedUser={selectedUser}
+        onBRTChildUserDetailsDrawerClose={onBRTChildUserDetailsDrawerClose}
+        isBRTChildUserDetailsDrawerVisible={isBRTChildUserDetailsDrawerVisible}
+      />
+    ),
   };
   items.push(item_upload_dov);
 

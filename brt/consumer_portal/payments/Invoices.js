@@ -92,8 +92,6 @@ const Invoices = (props) => {
         }
         return 0;
       },
-
-
     },
     {
       title: formatMessage({ id: 'core.Number', defaultMessage: 'Number' }),

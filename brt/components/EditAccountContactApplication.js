@@ -133,14 +133,14 @@ const EditAccountContactApplicationData = (props) => {
     }
     let phoneArr = [];
     let work_phoneArr = [];
-    for(let i=0;i<phoneSource.length;i++) {
-      if (phoneSource[i].value != "" && phoneSource[i].value.length >= 9 ) {
-        phoneArr.push("+" + phoneSource[i].value.replace(/\D/ig, ''));
+    for (let i = 0; i < phoneSource.length; i++) {
+      if (phoneSource[i].value != '' && phoneSource[i].value.length >= 9) {
+        phoneArr.push('+' + phoneSource[i].value.replace(/\D/gi, ''));
       }
     }
-    for(let i=0;i<workPhoneSource.length;i++) {
-      if (workPhoneSource[i].value != "" && workPhoneSource[i].value.length >= 9) {
-        work_phoneArr.push("+" + workPhoneSource[i].value.replace(/\D/ig, ''));
+    for (let i = 0; i < workPhoneSource.length; i++) {
+      if (workPhoneSource[i].value != '' && workPhoneSource[i].value.length >= 9) {
+        work_phoneArr.push('+' + workPhoneSource[i].value.replace(/\D/gi, ''));
       }
     }
     const userDataBag = {
@@ -241,36 +241,39 @@ const EditAccountContactApplicationData = (props) => {
     }
   };
 
-const addPhone = (phone) => {
-  if (phone.substring(0,1) !== "+" && phone.length >= 9 && phone.length <= 15) {
-    phone = "+" + phone;
-  }
-  if(typeof phoneSource === "undefined"){
-    setPhoneSource([{key: "phone_0", value: phone}]);
-  } else {
-    setPhoneSource([...phoneSource, {key: `phone_${phoneSource.length}`, value: phone}]);
-  }
-  setAddPhoneValue("");
-  formRefPhone.current.resetFields();
-}
+  const addPhone = (phone) => {
+    if (phone.substring(0, 1) !== '+' && phone.length >= 9 && phone.length <= 15) {
+      phone = '+' + phone;
+    }
+    if (typeof phoneSource === 'undefined') {
+      setPhoneSource([{ key: 'phone_0', value: phone }]);
+    } else {
+      setPhoneSource([...phoneSource, { key: `phone_${phoneSource.length}`, value: phone }]);
+    }
+    setAddPhoneValue('');
+    formRefPhone.current.resetFields();
+  };
 
   const deletePhone = (key) => {
     const newPhones = phoneSource.filter((item) => item.key !== key);
     setPhoneSource(newPhones);
   };
 
-const addWorkPhone = (phone) => {
-  if (phone.substring(0,1) !== "+" && phone.length >= 9 && phone.length <= 15) {
-    phone = "+" + phone;
-  }
-  if(typeof workPhoneSource === "undefined"){
-    setWorkPhoneSource([{key: "work_phone_0", value: phone}]);
-  } else {
-    setWorkPhoneSource([...workPhoneSource, {key: `work_phone_${workPhoneSource.length}`, value: phone}]);
-  }
-  setAddPhoneValue("");
-  formRefPhone.current.resetFields();
-}
+  const addWorkPhone = (phone) => {
+    if (phone.substring(0, 1) !== '+' && phone.length >= 9 && phone.length <= 15) {
+      phone = '+' + phone;
+    }
+    if (typeof workPhoneSource === 'undefined') {
+      setWorkPhoneSource([{ key: 'work_phone_0', value: phone }]);
+    } else {
+      setWorkPhoneSource([
+        ...workPhoneSource,
+        { key: `work_phone_${workPhoneSource.length}`, value: phone },
+      ]);
+    }
+    setAddPhoneValue('');
+    formRefPhone.current.resetFields();
+  };
 
   const deleteWorkPhone = (key) => {
     const newPhones = workPhoneSource.filter((item) => item.key !== key);
@@ -380,11 +383,11 @@ const addWorkPhone = (phone) => {
                       },
                       {
                         min: 9,
-                        message: 'Phone must be minimum 9 characters.'
+                        message: 'Phone must be minimum 9 characters.',
                       },
                       {
                         max: 15,
-                        message: 'Phone must be maximum 15 characters.'
+                        message: 'Phone must be maximum 15 characters.',
                       },
                       {
                         pattern: new RegExp(/^[0-9]+$/),
@@ -406,7 +409,7 @@ const addWorkPhone = (phone) => {
                   <Button
                     size="small"
                     onClick={() => {
-                      setAddPhoneValue("");
+                      setAddPhoneValue('');
                       formRefPhone.current.resetFields();
                       setAddPhoneOpen(false);
                       setAddPhoneButtonDisabled(true);
@@ -483,11 +486,11 @@ const addWorkPhone = (phone) => {
                       },
                       {
                         min: 9,
-                        message: 'Phone must be minimum 9 characters.'
+                        message: 'Phone must be minimum 9 characters.',
                       },
                       {
                         max: 15,
-                        message: 'Phone must be maximum 15 characters.'
+                        message: 'Phone must be maximum 15 characters.',
                       },
                       {
                         pattern: new RegExp(/^[0-9]+$/),
@@ -509,7 +512,7 @@ const addWorkPhone = (phone) => {
                   <Button
                     size="small"
                     onClick={() => {
-                      setAddPhoneValue("");
+                      setAddPhoneValue('');
                       formRefPhone.current.resetFields();
                       setAddWorkPhoneOpen(false);
                       setAddWorkPhoneButtonDisabled(true);
@@ -687,7 +690,7 @@ const addWorkPhone = (phone) => {
                 <Table
                   key="phone"
                   rowKey={(record) => record.key}
-                  dataSource={phoneSource.filter((phone) => phone.value !== "")}
+                  dataSource={phoneSource.filter((phone) => phone.value !== '')}
                   columns={columns}
                   pagination={false}
                   showHeader={true}
@@ -701,7 +704,7 @@ const addWorkPhone = (phone) => {
                 <Table
                   key="work_phone"
                   rowKey={(record) => record.key}
-                  dataSource={workPhoneSource.filter((phone) => phone.value !== "")}
+                  dataSource={workPhoneSource.filter((phone) => phone.value !== '')}
                   columns={work_columns}
                   pagination={false}
                   showHeader={true}
@@ -862,9 +865,8 @@ const addWorkPhone = (phone) => {
         key="AccountContactApplicationsTable"
         isCreateDrawerVisible={isBRTChildUserDetailsDrawerVisible}
         isFilter={() => (user) => {
-          return user.req_data.id === selectedUser.id && !user.type.includes("power_of_attorney");
-        }
-        }
+          return user.req_data.id === selectedUser.id && !user.type.includes('power_of_attorney');
+        }}
       />
     ),
   };

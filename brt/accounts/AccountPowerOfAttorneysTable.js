@@ -1,12 +1,8 @@
 import { zbrtContactApplications } from '@/pages/brt-portal/services/zbrt';
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
-import {
-  InfoCircleOutlined,
-  DownloadOutlined,
-  SyncOutlined,
-} from '@ant-design/icons';
-import { Card, Drawer, Radio, Space, Switch, Table, Button, Tooltip } from 'antd';
+import { DownloadOutlined, InfoCircleOutlined, SyncOutlined } from '@ant-design/icons';
+import { Button, Card, Drawer, Space, Switch, Table, Tooltip } from 'antd';
 import { Fragment, useEffect, useState } from 'react';
 import ReactJson from 'react-json-view';
 import Moment from 'react-moment';
@@ -82,13 +78,13 @@ const AccountPowerOfAttorneysTable = (props) => {
       title: '',
       key: 'type',
       render: (text, record) =>
-        record.type && record.type === 'power_of_attorney_mchd' ? (
-          "mchd"
-        ) : record.type && record.type === 'power_of_attorney_file_signed' ? (
-          "sign"
-        ) : record.type && record.type === 'power_of_attorney_file_scan' ? (
-          "scan"
-        ) : null,
+        record.type && record.type === 'power_of_attorney_mchd'
+          ? 'mchd'
+          : record.type && record.type === 'power_of_attorney_file_signed'
+          ? 'sign'
+          : record.type && record.type === 'power_of_attorney_file_scan'
+          ? 'scan'
+          : null,
     },
     {
       title: formatMessage({ id: 'core.Full_name', defaultMessage: 'Full name' }),
@@ -145,36 +141,45 @@ const AccountPowerOfAttorneysTable = (props) => {
       render: (text, record) => {
         return (
           <div>
-            {record.req_data.power_of_attorney_file_base64 ?
-              (
-                <Button
-                  type="link"
-                  style={{ color: settings.primaryColor }}
+            {record.req_data.power_of_attorney_file_base64 ? (
+              <Button type="link" style={{ color: settings.primaryColor }}>
+                <Tooltip placement="topLeft" title={record.req_data.power_of_attorney_file_name}>
+                  <a
+                    href={
+                      'data:' +
+                      record.req_data.power_of_attorney_file_type +
+                      ';base64,' +
+                      record.req_data.power_of_attorney_file_base64
+                    }
+                    download={record.req_data.power_of_attorney_file_name}
+                  >
+                    <DownloadOutlined />
+                  </a>
+                </Tooltip>
+              </Button>
+            ) : null}
+            {record.req_data.power_of_attorney_sig_file_base64 ? (
+              <Button type="link" style={{ color: settings.primaryColor }}>
+                <Tooltip
+                  placement="topLeft"
+                  title={record.req_data.power_of_attorney_sig_file_name}
                 >
-                  <Tooltip placement="topLeft" title={record.req_data.power_of_attorney_file_name}>
-                    <a href={"data:" + record.req_data.power_of_attorney_file_type + ";base64," + record.req_data.power_of_attorney_file_base64}
-                      download={record.req_data.power_of_attorney_file_name}>
-                      <DownloadOutlined />
-                    </a>
-                  </Tooltip>
-                </Button>
-              ) : null }
-            {record.req_data.power_of_attorney_sig_file_base64 ?
-              (
-                <Button
-                  type="link"
-                  style={{ color: settings.primaryColor }}
-                >
-                  <Tooltip placement="topLeft" title={record.req_data.power_of_attorney_sig_file_name}>
-                    <a href={"data:" + record.req_data.power_of_attorney_sig_file_type + ";base64," + record.req_data.power_of_attorney_sig_file_base64}
-                      download={record.req_data.power_of_attorney_sig_file_name}>
-                      <DownloadOutlined />
-                    </a>
-                  </Tooltip>
-                </Button>
-              ) : null }
+                  <a
+                    href={
+                      'data:' +
+                      record.req_data.power_of_attorney_sig_file_type +
+                      ';base64,' +
+                      record.req_data.power_of_attorney_sig_file_base64
+                    }
+                    download={record.req_data.power_of_attorney_sig_file_name}
+                  >
+                    <DownloadOutlined />
+                  </a>
+                </Tooltip>
+              </Button>
+            ) : null}
           </div>
-        )
+        );
       },
     },
     {
@@ -216,7 +221,7 @@ const AccountPowerOfAttorneysTable = (props) => {
             <Button
               style={{ color: settings.primaryColor, marginRight: '1em' }}
               onClick={() => {
-                console.log("Refresh Button click");
+                console.log('Refresh Button click');
                 setDataSourceStateApp();
               }}
               shape="circle"

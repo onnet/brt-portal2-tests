@@ -573,7 +573,7 @@ export default {
   'ext.Upload_power_of_attorney_mchd_sig_file': 'Upload Mchd Sign File',
   'ext.Upload_power_of_attorney_sign_file': 'Upload File',
   'ext.Upload_power_of_attorney_sign_sig_file': 'Upload Sign File',
-  'ext.Upload_power_of_attorney_scan_file': 'Upload Scan File', 
+  'ext.Upload_power_of_attorney_scan_file': 'Upload Scan File',
   'core.Create': 'Create',
   'core.1c_approved': 'Approved',
   'core.SendTo1C': 'Send daily services to 1C',
