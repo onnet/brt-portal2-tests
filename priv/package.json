@@ -54,6 +54,7 @@
     "@ant-design/icons": "^4.8.1",
     "@ant-design/pro-components": "^2.6.49",
     "@umijs/route-utils": "^2.2.2",
+    "@yandex/ymaps3-types": "^0.0.28",
     "antd": "^5.18.3",
     "antd-style": "^3.6.1",
     "babel-plugin-module-resolver": "^5.0.2",
@@ -91,10 +92,12 @@
     "react-quill": "^2.0.0",
     "react-responsive": "^10.0.0",
     "react-xml-parser": "^1.1.8",
+    "react-yandex-maps": "^4.6.0",
     "react-zoom-pan-pinch": "^3.5.1",
     "update-browserslist-db": "^1.1.0",
     "use-merge-value": "^1.2.0",
-    "warning": "^4.0.3"
+    "warning": "^4.0.3",
+    "ymap3-components": "^1.1.6"
   },
   "devDependencies": {
     "@ant-design/pro-cli": "^3.2.1",

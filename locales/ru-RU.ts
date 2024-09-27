@@ -358,6 +358,8 @@ export default {
   'core.Edit': 'Редактировать',
   'core.Pending': 'В процессе',
   'core.Requests': 'Запросы',
+  'core.Address_delivery': 'Адрес доставки',
+  'core.AddressDeliveryPlaceholder': 'Введите первые три буквы адреса',
   'core.Requests_dov': 'Запросы на добавление Доверенностей',
   'core.Requests_app': 'Запросы на добавление Пользователей',
   'ext.Upload_power_of_attorney_mchd_file': 'Загрузить файл МЧД',
