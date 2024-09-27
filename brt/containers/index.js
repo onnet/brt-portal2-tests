@@ -17,6 +17,7 @@ import { cardProps } from '@/pages/brt-portal/utils/props';
 import { dateToGregorian } from '@/pages/brt-portal/utils/subroutine';
 import BRTChildrenTable from '../components/BRTChildrenTable';
 import ContainerDrawer from '../components/ContainerDrawer';
+import ContainerDrawerDelivery from '../components/ContainerDrawerDelivery';
 import DownloadCntListCSV from '../components/DownloadCntListCSV';
 import DownloadCntListPDF from '../components/DownloadCntListPDF';
 import { columns } from './columns_at_terminal';
@@ -27,6 +28,7 @@ const BRTContainers = (props) => {
   const [dataCnts, setDataCnts] = useState([]);
   const [dataCntsQty, setDataCntsQty] = useState(0);
   const [isCntDrawerVisible, setIsCntDrawerVisible] = useState(false);
+  const [isCntDrawerDeliveryVisible, setIsCntDrawerDeliveryVisible] = useState(false);
   const [selectedContainer, setSelectedContainer] = useState(false);
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
 
@@ -97,6 +99,16 @@ const BRTContainers = (props) => {
 
   const onDrawerClose = () => {
     setIsCntDrawerVisible(false);
+    setSelectedContainer(false);
+  };
+
+  const onDrawerDeliveryOpen = (record) => {
+    setSelectedContainer(record);
+    setIsCntDrawerDeliveryVisible(true);
+  };
+
+  const onDrawerDeliveryClose = () => {
+    setIsCntDrawerDeliveryVisible(false);
     setSelectedContainer(false);
   };
 
@@ -184,7 +196,7 @@ const BRTContainers = (props) => {
                   pagination={isPaginated}
                   loading={dataSourceLoading}
                   size="small"
-                  columns={columns(onDrawerOpen, formatMessage)}
+                  columns={columns(onDrawerOpen, onDrawerDeliveryOpen, formatMessage)}
                   bordered
                   onChange={myOnChange}
                   rowKey={(record) => record.id}
@@ -197,6 +209,11 @@ const BRTContainers = (props) => {
             selectedContainerId={selectedContainer.id}
             onDrawerClose={onDrawerClose}
             isCntDrawerVisible={isCntDrawerVisible}
+          />
+          <ContainerDrawerDelivery
+            selectedContainer={selectedContainer}
+            onDrawerDeliveryClose={onDrawerDeliveryClose}
+            isCntDrawerDeliveryVisible={isCntDrawerDeliveryVisible}
           />
         </Fragment>
       ) : (

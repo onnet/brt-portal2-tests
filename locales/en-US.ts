@@ -567,6 +567,8 @@ export default {
   'core.RequestOnEditSent': 'Request on Edit Sent',
   'core.RequestOnBlockSent': 'Request on Block Sent',
   'core.Requests': 'Requests',
+  'core.Address_delivery': 'Address for Delivery',
+  'core.AddressDeliveryPlaceholder': 'Insert 3 letters of Address',
   'core.Requests_dov': 'Requests Powers of attorney',
   'core.Requests_app': 'Requests User Application',
   'ext.Upload_power_of_attorney_mchd_file': 'Upload Mchd File',
