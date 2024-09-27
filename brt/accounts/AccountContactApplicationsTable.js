@@ -6,10 +6,10 @@ import {
   EditOutlined,
   InfoCircleOutlined,
   StopOutlined,
-  UserAddOutlined,
   SyncOutlined,
+  UserAddOutlined,
 } from '@ant-design/icons';
-import { Card, Drawer, Radio, Space, Switch, Table, Tag, Button } from 'antd';
+import { Button, Card, Drawer, Radio, Space, Switch, Table, Tag } from 'antd';
 import { Fragment, useEffect, useState } from 'react';
 import ReactJson from 'react-json-view';
 import Moment from 'react-moment';
@@ -212,7 +212,7 @@ const AccountContactApplicationsTable = (props) => {
             <Button
               style={{ color: settings.primaryColor, marginRight: '1em' }}
               onClick={() => {
-                console.log("Refresh Button click");
+                console.log('Refresh Button click');
                 setDataSourceStateApp();
               }}
               shape="circle"

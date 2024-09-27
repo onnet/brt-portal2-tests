@@ -26,6 +26,7 @@
     "serve": "umi-serve",
     "start": "cross-env REACT_APP_ENV=dev UMI_ENV=dev max dev",
     "start:133": "cross-env REACT_APP_ENV=133 MOCK=none UMI_ENV=133 max dev",
+    "start:134": "cross-env REACT_APP_ENV=134 MOCK=none UMI_ENV=134 max dev",
     "start:dev": "REACT_APP_ENV=dev MOCK=none UMI_ENV=dev max dev",
     "start:iam": "cross-env REACT_APP_ENV=iam MOCK=none UMI_ENV=iam max dev",
     "start:no-mock": "cross-env MOCK=none UMI_ENV=dev max dev",

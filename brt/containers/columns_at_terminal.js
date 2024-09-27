@@ -144,9 +144,7 @@ export const columns = (onDrawerOpen, onDrawerDeliveryOpen, formatMessage) => [
       },
     ],
     onFilter: (value, record) =>
-      record.container?.is_empty
-        ? record.container?.is_empty?.indexOf(value) === 0
-        : false,
+      record.container?.is_empty ? record.container?.is_empty?.indexOf(value) === 0 : false,
   },
   {
     title: formatMessage({ id: 'core.Destination', defaultMessage: 'Destination' }),

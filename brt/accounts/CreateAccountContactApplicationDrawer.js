@@ -86,17 +86,17 @@ const CreateAccountContactApplicationDrawerData = (props) => {
     }
     let phoneArr = [];
     let work_phoneArr = [];
-    for(let i=0;i<phoneSource.length;i++) {
-      if (phoneSource[i].value != "" && phoneSource[i].value.length >= 9) {
-        phoneArr.push("+" + phoneSource[i].value.replace(/\D/ig, ''));
+    for (let i = 0; i < phoneSource.length; i++) {
+      if (phoneSource[i].value != '' && phoneSource[i].value.length >= 9) {
+        phoneArr.push('+' + phoneSource[i].value.replace(/\D/gi, ''));
       }
-    //  phoneArr.push(phoneSource[i].value);
+      //  phoneArr.push(phoneSource[i].value);
     }
-    for(let i=0;i<workPhoneSource.length;i++) {
-      if (workPhoneSource[i].value != "" && workPhoneSource[i].value.length >= 9) {
-        work_phoneArr.push("+" + workPhoneSource[i].value.replace(/\D/ig, ''));
+    for (let i = 0; i < workPhoneSource.length; i++) {
+      if (workPhoneSource[i].value != '' && workPhoneSource[i].value.length >= 9) {
+        work_phoneArr.push('+' + workPhoneSource[i].value.replace(/\D/gi, ''));
       }
-    //  work_phoneArr.push(workPhoneSource[i].value);
+      //  work_phoneArr.push(workPhoneSource[i].value);
     }
     const userDataBag = {
       data: {
@@ -182,8 +182,8 @@ const CreateAccountContactApplicationDrawerData = (props) => {
   };
 
   const addPhone = (phone) => {
-    if (phone.substring(0,1) !== "+" && phone.length >= 9 && phone.length <= 15) {
-      phone = "+" + phone;
+    if (phone.substring(0, 1) !== '+' && phone.length >= 9 && phone.length <= 15) {
+      phone = '+' + phone;
     }
     if (typeof phoneSource === 'undefined') {
       setPhoneSource([{ key: 'phone_0', value: phone }]);
@@ -246,11 +246,11 @@ const CreateAccountContactApplicationDrawerData = (props) => {
                       },
                       {
                         min: 9,
-                        message: 'Phone must be minimum 9 characters.'
+                        message: 'Phone must be minimum 9 characters.',
                       },
                       {
                         max: 15,
-                        message: 'Phone must be maximum 15 characters.'
+                        message: 'Phone must be maximum 15 characters.',
                       },
                       {
                         pattern: new RegExp(/^[0-9]+$/),
@@ -265,14 +265,14 @@ const CreateAccountContactApplicationDrawerData = (props) => {
                       placeholder={'79012345678'}
                       onChange={(e) => phoneCheck(e.target.value)}
                       value="{addPhoneValue}"
-                  />
+                    />
                   </Form.Item>
                 </Form>
                 <Flex gap="small" size="small" justify="flex-end">
                   <Button
                     size="small"
                     onClick={() => {
-                      setAddPhoneValue("");
+                      setAddPhoneValue('');
                       formRefPhone.current.resetFields();
                       setAddPhoneOpen(false);
                       setAddPhoneButtonDisabled(true);
@@ -349,11 +349,11 @@ const CreateAccountContactApplicationDrawerData = (props) => {
                       },
                       {
                         min: 9,
-                        message: 'Phone must be minimum 9 characters.'
+                        message: 'Phone must be minimum 9 characters.',
                       },
                       {
                         max: 15,
-                        message: 'Phone must be maximum 15 characters.'
+                        message: 'Phone must be maximum 15 characters.',
                       },
                       {
                         pattern: new RegExp(/^[0-9]+$/),
@@ -375,7 +375,7 @@ const CreateAccountContactApplicationDrawerData = (props) => {
                   <Button
                     size="small"
                     onClick={() => {
-                      setAddPhoneValue("");
+                      setAddPhoneValue('');
                       formRefPhone.current.resetFields();
                       setAddWorkPhoneOpen(false);
                       setAddWorkPhoneButtonDisabled(true);
@@ -779,9 +779,8 @@ const CreateAccountContactApplicationDrawerData = (props) => {
         key="AccountContactApplicationsTable"
         isCreateDrawerVisible={isCreateDrawerVisible}
         isFilter={() => (user) => {
-          return !user.type.includes("power_of_attorney")
-        }
-        }
+          return !user.type.includes('power_of_attorney');
+        }}
       />
     ),
   };
@@ -797,7 +796,7 @@ const CreateAccountContactApplicationDrawerData = (props) => {
         key="AccountPowerOfAttorneysTable"
         isCreateDrawerVisible={isCreateDrawerVisible}
         isFilter={() => (user) => {
-          return user.type.includes("power_of_attorney");
+          return user.type.includes('power_of_attorney');
         }}
       />
     ),
