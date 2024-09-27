@@ -65,18 +65,17 @@ const ContainerDrawerDeliveryData = (props) => {
             options.push({
               label: value,
               value,
-              disabled: i === 10,
             });
           }
-          setAddressOptions()
+          setAddressOptions(options)
         }
       })
       .catch(error => console.error(error));
     } else {
       if(count === 1) {
-        setAddress1(value);
+        setAddress1(text);
       } else if (count === 2) {
-        setAddress2(value)
+        setAddress2(text)
       } else {
         console.log("count = ", count)
       }
