@@ -2,6 +2,7 @@ import React, {
   useCallback,
   useRef,
   useState,
+  useEffect,
   useContext,
   useMemo,
 } from "react";
@@ -53,18 +54,51 @@ const MapLocation = ({ location }) => {
   );
 };
 
-function Map() {
+function Map(props) {
+  const {terminal_point, point1, point2} = props
+  console.log(props);
   const [location, setLocation] = useState(LOCATION);
   const [ymap, setYmap] = useState();
 
   const onUpdate = React.useCallback(({ location, mapInAction }) => {
     if (!mapInAction) {
+      const t_point = terminal_point.split(",");
+      console.log(t_point, [t_point[1],t_point[0]]);
       setLocation({
-        center: location.center,
+        //center: location.center,
+        center: [t_point[1],t_point[0]],
         zoom: location.zoom,
       });
     }
   }, []);
+  useEffect(() => {
+    if(point1 === "" && point2 === ""){
+      setLocation({
+        //center: location.center,
+        center: terminal_point.split(","),
+        zoom: location.zoom,
+      });
+    }
+    if(point1 !== "" && point2 === ""){
+      setLocation({
+        //center: location.center,
+        center: terminal_point.split(","),
+        zoom: location.zoom,
+        point1: point1.split(","),
+      });
+    }
+    if(point1 !== "" && point2 !== ""){
+      const r_point1 = point1.split(",");
+      const r_point2 = point2.split(",");
+      setLocation({
+        //center: location.center,
+        center: terminal_point.split(","),
+        zoom: location.zoom,
+        point1: point1.split(","),
+        point2: point2.split(",")
+      });
+    }
+  }, [terminal_point, point1, point2]);
 
   const getHint = useCallback((object) => object?.properties?.hint, []);
  console.log("apiKey: ", apiKey);
@@ -85,6 +119,15 @@ function Map() {
         >
           <YMapDefaultSchemeLayer />
           <YMapDefaultFeaturesLayer />
+          <YMapDefaultMarker coordinates={location.center} />
+          {location.point1 ?
+            <YMapDefaultMarker coordinates={location.point1} />
+            : <></>
+          }
+          {location.point2 ?
+            <YMapDefaultMarker coordinates={location.point2} />
+            : <></>
+          }
         </YMap>
       </YMapComponentsProvider>
     </div>
