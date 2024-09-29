@@ -77,7 +77,7 @@ const ContainerDrawerDeliveryData = (props) => {
                     ', ' +
                     json.results[i].title?.text
                   : json.results[i].title.text;
-                if(json.results[i].distance.value < 300000) {
+                if(json.results[i].distance.value < 3000000) {
                   options.push({
                     key: json.results[i].uri,
                 //    url: json.results[i].uri,
