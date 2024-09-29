@@ -53,6 +53,7 @@ const ContainerDrawerDeliveryData = (props) => {
   const [point1, setPoint1] = useState('');
   const [point2, setPoint2] = useState('');
   const [point2Visible, setPoint2Visible] = useState('none');
+  const terminal_point="37.43916542550045,56.13354803584569";
 
   const addressChange = (searchText, num) => {
     console.log(searchText);
@@ -165,7 +166,6 @@ const ContainerDrawerDeliveryData = (props) => {
         point += "|" + point2;
       }
       console.log(point);
-      const terminal_point = "56.13354803584569,37.43916542550045";
       let route_url =
         'https://api.routing.yandex.net/v2/distancematrix?origins=' +
         terminal_point +
@@ -367,7 +367,11 @@ const ContainerDrawerDeliveryData = (props) => {
           </Button>
         </div>
         </Space>
-        <Map />
+        <Map
+          terminal_point={terminal_point}
+          point1={point1}
+          point2={point2}
+        />
       </Card>
     ),
   };
