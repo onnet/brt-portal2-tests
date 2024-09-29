@@ -1,6 +1,6 @@
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';
-import { DeleteOutlined, InfoCircleOutlined, PlusCircleOutlined } from '@ant-design/icons';
+import { DeleteOutlined, MinusCircleOutlined, PlusCircleOutlined } from '@ant-design/icons';
 import {
   App,
   Button,
@@ -18,6 +18,7 @@ import {
   Table,
   Tabs,
   Tooltip,
+  AutoComplete,
 } from 'antd';
 import React, { useEffect, useState } from 'react';
 import { connect, useIntl } from 'umi';
@@ -25,6 +26,7 @@ import { zbrtContactApplications } from '../../services/zbrt';
 import AccountContactApplicationsTable from '../accounts/AccountContactApplicationsTable';
 import { useMediaQuery } from 'react-responsive';
 import Map from '../../utils/map';
+import { calc } from 'antd/es/theme/internal';
 
 const ContainerDrawerDeliveryData = (props) => {
   console.log(props);
@@ -39,48 +41,176 @@ const ContainerDrawerDeliveryData = (props) => {
   const { formatMessage } = useIntl();
   const formRef = React.createRef();
   const { message } = App.useApp();
-  const [addressOptions, setAddressOptions] = useState([]);
-  const [address1, setAddress1] = useState("");
-  const [address2, setAddress2] = useState("");
+  const [autoCompleteValue1, setAutoCompleteValue1] = useState('');
+  const [autoCompleteOptions1, setAutoCompleteOptions1] = useState([]);
+  const [autoCompleteValue2, setAutoCompleteValue2] = useState('');
+  const [autoCompleteOptions2, setAutoCompleteOptions2] = useState([]);
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
+  const [delivery_mode, setDelivery_mode] = useState('truck');
+  const [avoid_tolls, setAvoid_tolls] = useState('');
+  const [time_start, setTime_start] = useState('');
+  const [truck_weight, setTruck_weight] = useState('');
+  const [point1, setPoint1] = useState('');
+  const [point2, setPoint2] = useState('');
+  const [point2Visible, setPoint2Visible] = useState('none');
 
-  useEffect(() => {
-    console.log(useEffect);
-  }, [address1, address2]);
-
-  const addressChange = (text, count) => {
-    if (text.length > 3) {
-      console.log("value: ", text);
-      const url = "https://suggest-maps.yandex.ru/v1/suggest" + 
-        "?ll=37.620941%2C55.753575&spn=0.5,0.5&attrs=uri" + 
-        "&apikey=4a8a3aba-0ff8-4e64-bafa-a7601b7404b6&results=100&text=" + text;
+  const addressChange = (searchText, num) => {
+    console.log(searchText);
+    const options = []; //Давать ли пользователю вводить ненайденный адрес?
+    if (searchText.length >= 5) {
+      console.log('value: ', searchText);
+      const url =
+        'https://suggest-maps.yandex.ru/v1/suggest' +
+        '?ll=37.620941%2C55.753575&spn=0.1,0.1&attrs=uri' +
+        '&apikey=4a8a3aba-0ff8-4e64-bafa-a7601b7404b6&results=100&text=' +
+        searchText;
       fetch(url)
-      .then(response => response.json())
-      .then((json) => {
-        console.log("Response: ", json);
-        if (json.result && json.result?.length > 0) {
-          const options = [];
-          for (let i = 0; i < json.result?.length; i++) {
-            const value = `${json.result[i].title.text}, ${json.result[i].subtitle.text}`;
-            options.push({
-              label: value,
-              value,
-            });
+        .then((response) => response.json())
+        .then((json) => {
+          console.log('Response: ', json);
+          if (json.results && json.results?.length > 0) {
+            if (json.results?.length < 30) {
+              for (let i = 0; i < json.results?.length; i++) {
+                const value = json.results[i].subtitle?.text
+                  ? json.results[i].subtitle.text +
+                    ', ' +
+                    json.results[i].title?.text
+                  : json.results[i].title.text;
+                if(json.results[i].distance.value < 300000) {
+                  options.push({
+                    key: json.results[i].uri,
+                //    url: json.results[i].uri,
+                    value,
+                  });
+                }
+                //    console.log();
+                //     options.push(value);
+              }
+              console.log('Options', options);
+              if (num === 2) {
+                setAutoCompleteOptions2(options);
+              } else {
+                setAutoCompleteOptions1(options);
+              }
+            } else {
+              if (num === 2) {
+                setAutoCompleteOptions2([]);
+              } else {
+                setAutoCompleteOptions1([]);
+              }
+            }
           }
-          setAddressOptions(options)
-        }
-      })
-      .catch(error => console.error(error));
+        })
+        .catch((error) => {
+          console.error(error);
+          if (num === 2) {
+            setAutoCompleteOptions2([]);
+          } else {
+            setAutoCompleteOptions1([]);
+          }
+        });
     } else {
-      if(count === 1) {
-        setAddress1(text);
-      } else if (count === 2) {
-        setAddress2(text)
+      if (num === 2) {
+        setAutoCompleteOptions2([]);
       } else {
-        console.log("count = ", count)
+        setAutoCompleteOptions1([]);
       }
     }
+    //return !searchText ? [] : [{value: "test"}, mockVal(searchText, 2), mockVal(searchText, 3)];
+    //  setOptions(options);
+  };
+
+  const onAutoCompleteSelect = (data, option, num) => {
+    console.log('onSelect', data, option.key);
+    const url =
+        'https://geocode-maps.yandex.ru/1.x/' +
+        '?sco=latlong&format=json' +
+        '&apikey=1015371d-ef54-46df-884d-cb707b7cb9c0&uri=' +
+        option.key;
+    !option?.key || typeof(option?.key) === "undefined" ?
+      console.log("don't have uri")
+      :
+      fetch(url)
+        .then((response) => response.json())
+        .then((json) => {
+          console.log('Response: ', json);
+        //  json.response.GeoObjectCollection?.featureMember[0]?.GeoObject?.metaDataProperty?.Point
+          if (json.response && json.response?.GeoObjectCollection?.featureMember.length > 0) {
+            let point = json.response.GeoObjectCollection?.featureMember[0]?.GeoObject?.Point ?
+              json.response.GeoObjectCollection?.featureMember[0]?.GeoObject?.Point?.pos
+              :
+              ''
+            console.log(point);
+            if (num === 2) {
+              setPoint2(point.replace(" ",","));
+            } else {
+              setPoint1(point.replace(" ",","));
+            }
+          }
+        })
+        .catch((error) => {
+          console.error(error);
+          if (num === 2) {
+            setPoint2('');
+          } else {
+            setPoint1('');
+          }
+        });
+  };
+
+  const deliveryCalc = () => {
+    if (point1 !== "" && typeof(point1) !== "undefined" ) {
+      let point = point1;
+      if (point2 !== "" && typeof(point2) !== "undefined" ) {
+        point += "|" + point2;
+      }
+      console.log(point);
+      const terminal_point = "56.13354803584569,37.43916542550045";
+      let route_url =
+        'https://api.routing.yandex.net/v2/distancematrix?origins=' +
+        terminal_point +
+        '&destinations=' +
+        point + // "25.225335,55.254270|25.230278,55.261586"
+        "&apikey=ae982859-1258-4f1e-9ca9-df550214326c" +
+        "&mode="
+        + delivery_mode;
+      if (time_start !== "") {
+        const YOUR_UNIX_TIME = Math.floor(Date.now(time_start) / 1000) + 30 * 60;
+        route_url += "&departure_time=YOUR_UNIX_TIME";
+      }
+      if (avoid_tolls !== "") {
+        route_url += "&avoid_tolls=true";
+      }
+      if (delivery_mode !== "truck" && truck_weight !== "") {
+        route_url += "&weight=" + truck_weight;
+      }
+      fetch(route_url)
+        .then((response) => response.json())
+        .then((json) => {
+          console.log('Response: ', json);
+          
+
+
+
+
+
+
+
+          
+        })
+        .catch((error) => {
+          console.error(error);
+        });
+    }
   }
+
+  const onAutoCompleteChange = (data, num) => {
+    if (num === 2) {
+      setAutoCompleteValue2(data);
+    } else {
+      setAutoCompleteValue1(data);
+    }
+  };
 
   const onFinishFailed = (errorInfo) => {
     console.log('Failed:', errorInfo);
@@ -98,26 +228,6 @@ const ContainerDrawerDeliveryData = (props) => {
   const inputStyle = { maxWidth: '100%' };
   //  const [phoneValue, setphoneValue] = useState('');
 
-  const phoneCheck = (val) => {
-    if (val.match(/^\d{0,15}$/)) {
-      setAddPhoneValue(val);
-      if (val.length >= 9 && val.length <= 15) {
-        setAddPhoneButtonDisabled(false);
-        setAddWorkPhoneButtonDisabled(false);
-      } else {
-        setAddPhoneButtonDisabled(true);
-        setAddWorkPhoneButtonDisabled(true);
-      }
-    } else {
-      setAddPhoneValue(val.substring(0, val.length - 1));
-      setAddPhoneButtonDisabled(true);
-      setAddWorkPhoneButtonDisabled(true);
-      console.log(
-        'Digits only, no more 15 digits' + val.substring(0, val.length - 1) + ' ' + addPhoneValue,
-      );
-    }
-  };
-
   const item1 = {
     key: '1',
     label: formatMessage({
@@ -126,62 +236,101 @@ const ContainerDrawerDeliveryData = (props) => {
     }),
     children: (
       <Card hoverable className={styles.card} {...cardProps}>
-        <Form
-          layout="vertical"
-          requiredMark="false"
-          onFinish={onFinish}
-          onFinishFailed={onFinishFailed}
-          ref={formRef}
-          initialValues={{
-            remember: true,
+        <Space
+          direction="vertical"
+          style={{
+            width: '100%',
+            minWidth: 200,
           }}
         >
-          <Row gutter={24}>
-            <Col span={24}>
-              <Form.Item
-                name="address"
-                label={formatMessage({ id: 'core.Address_delivery', defaultMessage: 'Address for Delivery' })}
-                rules={[
-                  {
-                    required: true,
-                    message: 'Please input 3 letters of your Address minimum!',
-                  },
-                ]}
-                hasFeedback
-              >
-                {address1.length > 3 && addressOptions.length > 0 ?
-                  <Select
-                    onChange={(e) => {addressChange(e.target.value, 1)}}
-                    options={addressOptions}
-                  />
-                  :
+          <Flex wrap>
+            <AutoComplete
+              value={autoCompleteValue1}
+              options={autoCompleteOptions1}
+              style={{
+                width: 'calc(100% - 40px)',
+                minWidth: 200,
+              }}
+              onSelect={(text, option) => {
+                onAutoCompleteSelect(text, option, 1);
+              }}
+              onSearch={(text) => addressChange(text, 1)}
+              onChange={(text) => onAutoCompleteChange(text, 1)}
+              placeholder="Enter address for delivery"
+            />
+            {point2Visible !== 'none' ?
+              <></>
+              :
+              <Button
+                onClick={() => {
+                  setPoint2Visible('block')
+                }}
+                icon={<PlusCircleOutlined />}
+              />
+            }
+          </Flex>
+          {point2Visible === 'none' ?
+            <></>
+            :
+          <Flex wrap >
+            <AutoComplete
+              value={autoCompleteValue2}
+              options={autoCompleteOptions2}
+              style={{
+                width: 'calc(100% - 40px)',
+                minWidth: 200,
+                display: {point2Visible}
+              }}
+              onSelect={(text, option) => {
+                onAutoCompleteSelect(text, option, 2);
+              }}
+              onSearch={(text) => addressChange(text, 2)}
+              onChange={(text) => onAutoCompleteChange(text, 2)}
+              placeholder="Enter address for delivery"
+            />
+            <Button
+              onClick={() => {
+                setPoint2Visible('none');
+                setAutoCompleteValue2('');
+              }}
+              icon={<MinusCircleOutlined />}
+            />
+          </Flex>
+          }
+          <Button
+            onClick={deliveryCalc}
+          >
+            Calculate
+          </Button>
+          <Form
+            layout="vertical"
+            requiredMark="false"
+            onFinish={onFinish}
+            onFinishFailed={onFinishFailed}
+            ref={formRef}
+            initialValues={{
+              remember: true,
+            }}
+          >
+            <Row gutter={24}>
+              <Col span={12}>
+                <Form.Item
+                  name="first_name"
+                  label={formatMessage({ id: 'core.First_name', defaultMessage: 'First name' })}
+                  rules={[
+                    {
+                      required: true,
+                      message: 'Please input your Name!',
+                    },
+                  ]}
+                  hasFeedback
+                >
                   <Input
                     style={inputStyle}
-                    placeholder={formatMessage({ id: 'core.AddressDeliveryPlaceholder', defaultMessage: 'Insert 3 letters of Address' })}
-                    value={address1}
-                    onChange={(e) => {addressChange(e.target.value, 1)}}
+                    placeholder={formatMessage({ id: 'Name', defaultMessage: 'Name' })}
                   />
-                }
-              </Form.Item>
-            </Col>
-            <Col span={12}>
-              <Form.Item
-                name="first_name"
-                label={formatMessage({ id: 'core.First_name', defaultMessage: 'First name' })}
-                rules={[
-                  {
-                    required: true,
-                    message: 'Please input your Name!',
-                  },
-                ]}
-                hasFeedback
-              >
-                <Input
-                  style={inputStyle}
-                  placeholder={formatMessage({ id: 'Name', defaultMessage: 'Name' })}
-                />
-              </Form.Item>
-            </Col>
+                </Form.Item>
+              </Col>
             <Col span={12}>
               <Form.Item
                 name="middle_name"
@@ -217,6 +366,7 @@ const ContainerDrawerDeliveryData = (props) => {
             })}
           </Button>
         </div>
+        </Space>
         <Map />
       </Card>
     ),
