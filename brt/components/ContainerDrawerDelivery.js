@@ -19,6 +19,8 @@ import {
   Tabs,
   Tooltip,
   AutoComplete,
+  Divider,
+  DatePicker,
 } from 'antd';
 import React, { useEffect, useState } from 'react';
 import { connect, useIntl } from 'umi';
@@ -47,7 +49,7 @@ const ContainerDrawerDeliveryData = (props) => {
   const [autoCompleteOptions2, setAutoCompleteOptions2] = useState([]);
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
   const [delivery_mode, setDelivery_mode] = useState('truck');
-  const [avoid_tolls, setAvoid_tolls] = useState('');
+  const [avoid_tolls, setAvoid_tolls] = useState(false);
   const [time_start, setTime_start] = useState('');
   const [truck_weight, setTruck_weight] = useState('');
   const [point1, setPoint1] = useState('');
@@ -171,17 +173,18 @@ const ContainerDrawerDeliveryData = (props) => {
         terminal_point +
         '&destinations=' +
         point + // "25.225335,55.254270|25.230278,55.261586"
-        "&apikey=ae982859-1258-4f1e-9ca9-df550214326c" +
+        "&apikey=2773d2c7-ed62-4f19-a901-991ccfd0a93b" +
         "&mode="
         + delivery_mode;
       if (time_start !== "") {
-        const YOUR_UNIX_TIME = Math.floor(Date.now(time_start) / 1000) + 30 * 60;
-        route_url += "&departure_time=YOUR_UNIX_TIME";
+        const departure_time_unix = Math.floor(Date.now(time_start) / 1000) + 30 * 60;
+        console.log("departure_time_unix: ", departure_time_unix);
+        route_url += "&departure_time=" + departure_time_unix;
       }
-      if (avoid_tolls !== "") {
+      if (avoid_tolls) {
         route_url += "&avoid_tolls=true";
       }
-      if (delivery_mode !== "truck" && truck_weight !== "") {
+      if (delivery_mode === "truck" && truck_weight !== "") {
         route_url += "&weight=" + truck_weight;
       }
       fetch(route_url)
@@ -243,65 +246,6 @@ const ContainerDrawerDeliveryData = (props) => {
             minWidth: 200,
           }}
         >
-          <Flex wrap>
-            <AutoComplete
-              value={autoCompleteValue1}
-              options={autoCompleteOptions1}
-              style={{
-                width: 'calc(100% - 40px)',
-                minWidth: 200,
-              }}
-              onSelect={(text, option) => {
-                onAutoCompleteSelect(text, option, 1);
-              }}
-              onSearch={(text) => addressChange(text, 1)}
-              onChange={(text) => onAutoCompleteChange(text, 1)}
-              placeholder="Enter address for delivery"
-            />
-            {point2Visible !== 'none' ?
-              <></>
-              :
-              <Button
-                onClick={() => {
-                  setPoint2Visible('block')
-                }}
-                icon={<PlusCircleOutlined />}
-              />
-            }
-          </Flex>
-          {point2Visible === 'none' ?
-            <></>
-            :
-          <Flex wrap >
-            <AutoComplete
-              value={autoCompleteValue2}
-              options={autoCompleteOptions2}
-              style={{
-                width: 'calc(100% - 40px)',
-                minWidth: 200,
-                display: {point2Visible}
-              }}
-              onSelect={(text, option) => {
-                onAutoCompleteSelect(text, option, 2);
-              }}
-              onSearch={(text) => addressChange(text, 2)}
-              onChange={(text) => onAutoCompleteChange(text, 2)}
-              placeholder="Enter address for delivery"
-            />
-            <Button
-              onClick={() => {
-                setPoint2Visible('none');
-                setAutoCompleteValue2('');
-              }}
-              icon={<MinusCircleOutlined />}
-            />
-          </Flex>
-          }
-          <Button
-            onClick={deliveryCalc}
-          >
-            Calculate
-          </Button>
           <Form
             layout="vertical"
             requiredMark="false"
@@ -309,10 +253,172 @@ const ContainerDrawerDeliveryData = (props) => {
             onFinishFailed={onFinishFailed}
             ref={formRef}
             initialValues={{
-              remember: true,
+              delivery_mode: "truck",
             }}
           >
             <Row gutter={24}>
+              <Col span={24}>
+                <Form.Item
+                  name="point1"
+                  label={formatMessage({ id: 'core.Address_delivery', defaultMessage: 'Address for delivery' })}
+                  rules={[
+                    {
+                      required: true,
+                      message: 'Please input address for delivery!',
+                    },
+                  ]}
+                  hasFeedback
+                >
+                  <Flex wrap>
+                    <AutoComplete
+                      value={autoCompleteValue1}
+                      options={autoCompleteOptions1}
+                      style={{
+                        width: 'calc(100% - 40px)',
+                        minWidth: 200,
+                      }}
+                      onSelect={(text, option) => {
+                        onAutoCompleteSelect(text, option, 1);
+                      }}
+                      onSearch={(text) => addressChange(text, 1)}
+                      onChange={(text) => onAutoCompleteChange(text, 1)}
+                      placeholder="Enter address for delivery"
+                    />
+                    {point2Visible !== 'none' ?
+                      <></>
+                      :
+                      <Button
+                        onClick={() => {
+                          setPoint2Visible('block')
+                        }}
+                        icon={<PlusCircleOutlined />}
+                      />
+                    }
+                  </Flex>
+                </Form.Item>
+              </Col>
+              <Col span={24}>
+                {point2Visible === 'none' ?
+                  <></>
+                  :
+                  <Form.Item
+                    name="point2"
+                    label=""
+                    hasFeedback
+                  >
+                    <Flex wrap >
+                      <AutoComplete
+                        value={autoCompleteValue2}
+                        options={autoCompleteOptions2}
+                        style={{
+                          width: 'calc(100% - 40px)',
+                          minWidth: 200,
+                          display: {point2Visible}
+                        }}
+                        onSelect={(text, option) => {
+                          onAutoCompleteSelect(text, option, 2);
+                        }}
+                        onSearch={(text) => addressChange(text, 2)}
+                        onChange={(text) => onAutoCompleteChange(text, 2)}
+                        placeholder="Enter address for delivery"
+                      />
+                      <Button
+                        onClick={() => {
+                          setPoint2Visible('none');
+                          setAutoCompleteValue2('');
+                        }}
+                        icon={<MinusCircleOutlined />}
+                      />
+                    </Flex>
+                  </Form.Item>
+                }
+              </Col>
+              <Col span={12}>
+                <Form.Item
+                  name="delivery_datetime"
+                  label={formatMessage({ id: 'core.Delivery_date', defaultMessage: 'Date/Time' })}
+                >
+                  <DatePicker
+      //              ref={refDatePicker}
+                    format="YYYY-MM-DD hh:mm:ss"
+                    onChange={(date, dateString) => {
+                      console.log("delivery_datetime: ", dateString);
+                      setTime_start(dateString)
+                    }}
+                    showTime={{ use12Hours: false }}
+                  />
+                </Form.Item>
+              </Col>
+              <Col span={12}>
+                <Form.Item
+                  name="avoid_tolls"
+                  label={formatMessage({ id: 'core.Delivery_avoid_tolls', defaultMessage: "Don't use Toll roads?" })}
+                >
+                  <Checkbox
+                    onChange={(e) => {
+                      console.log("avoid_tolls: ", e.target.checked);
+                      setAvoid_tolls(e.target.checked)
+                    }}
+                    checked={avoid_tolls}
+                  />
+                </Form.Item>
+              </Col>
+              <Col span={12}>
+                <Form.Item
+                  name="delivery_mode"
+                  label={formatMessage({ id: 'core.Delivery_mode', defaultMessage: 'Car type' })}
+                >
+                  <Select options={[
+                    {
+                      value: "truck",
+                      label: "truck",
+                      key: "truck"
+                    },
+                    {
+                      value: "driving",
+                      label: "driving",
+                      key: "driving"
+                    },
+                  ]}
+                    onChange={(e) => {
+                      console.log("delivery_mode: ", e);
+                      setDelivery_mode(e)
+                    }}
+                    value={delivery_mode}
+                  />
+                </Form.Item>
+              </Col>
+              <Col span={12}>
+                { delivery_mode === "truck" ?
+                  <Form.Item
+                    name="truck_weight"
+                    label={formatMessage({ id: 'core.Delivery_truck_weight', defaultMessage: 'Truck Weight (Tonns)' })}
+                    rules={[
+                      {
+                        pattern: '^([1-9]([0-9]+)?(\.[0-9]+)?)$',
+                        message: 'Please input digit only and dot!',
+                      },
+                    ]}
+                  >
+                    <Input
+                      onChange={(e) => {
+                        console.log("truck_weight: ", e.target.value.replace(",","."));
+                        setTruck_weight(e.target.value)
+                      }}
+                    />
+                  </Form.Item>
+                  :
+                  <></>
+                }
+              </Col>
+              <Col span={24}>
+                <Button
+                  onClick={deliveryCalc}
+                >
+                  Calculate
+                </Button>
+              </Col>
+              <Divider />
               <Col span={12}>
                 <Form.Item
                   name="first_name"
@@ -331,41 +437,41 @@ const ContainerDrawerDeliveryData = (props) => {
                   />
                 </Form.Item>
               </Col>
-            <Col span={12}>
-              <Form.Item
-                name="middle_name"
-                label={formatMessage({ id: 'core.Middle_name', defaultMessage: 'Middle name' })}
-                rules={[
-                  {
-                    required: false,
-                    message: 'Please input your Middle name!',
-                  },
-                ]}
-                hasFeedback
-              >
-                <Input
-                  style={inputStyle}
-                  placeholder={formatMessage({
-                    id: 'core.Middle_name',
-                    defaultMessage: 'Middle name',
-                  })}
-                />
-              </Form.Item>
-            </Col>
-          </Row>
-        </Form>
-        <div
-          style={{
-            textAlign: 'right',
-          }}
-        >
-          <Button onClick={onCloseSubmit} type="primary">
-            {formatMessage({
-              id: 'core.Save',
-              defaultMessage: 'Save',
-            })}
-          </Button>
-        </div>
+              <Col span={12}>
+                <Form.Item
+                  name="middle_name"
+                  label={formatMessage({ id: 'core.Middle_name', defaultMessage: 'Middle name' })}
+                  rules={[
+                    {
+                      required: false,
+                      message: 'Please input your Middle name!',
+                    },
+                  ]}
+                  hasFeedback
+                >
+                  <Input
+                    style={inputStyle}
+                    placeholder={formatMessage({
+                      id: 'core.Middle_name',
+                      defaultMessage: 'Middle name',
+                    })}
+                  />
+                </Form.Item>
+              </Col>
+            </Row>
+          </Form>
+          <div
+            style={{
+              textAlign: 'right',
+            }}
+          >
+            <Button onClick={onCloseSubmit} type="primary">
+              {formatMessage({
+                id: 'core.Save',
+                defaultMessage: 'Save',
+              })}
+            </Button>
+          </div>
         </Space>
         <Map
           terminal_point={terminal_point}
