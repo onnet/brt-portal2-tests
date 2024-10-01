@@ -29,11 +29,7 @@ import AccountContactApplicationsTable from '../accounts/AccountContactApplicati
 import { useMediaQuery } from 'react-responsive';
 import Map from '../../utils/map';
 import { calc } from 'antd/es/theme/internal';
-<<<<<<< HEAD
-//import reactify from '../../utils/ymap';
-=======
 import { ydxSuggestMaps } from '@/pages/brt-portal/services/zbrt';
->>>>>>> 018831521fc7a5528db06b9963155fd95aca7cbf
 
 const ContainerDrawerDeliveryData = (props) => {
   console.log(props);
