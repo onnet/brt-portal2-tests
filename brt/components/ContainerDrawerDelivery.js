@@ -74,17 +74,17 @@ const ContainerDrawerDeliveryData = (props) => {
           })
         .then((json) => {
           console.log('Response: ', json);
-          if (json.results && json.results?.length > 0) {
-            if (json.results?.length < 30) {
-              for (let i = 0; i < json.results?.length; i++) {
-                const value = json.results[i].subtitle?.text
-                  ? json.results[i].subtitle.text +
+          if (json.data.results && json.data.results?.length > 0) {
+            if (json.data.results?.length < 30) {
+              for (let i = 0; i < json.data.results?.length; i++) {
+                const value = json.data.results[i].subtitle?.text
+                  ? json.data.results[i].subtitle.text +
                     ', ' +
-                    json.results[i].title?.text
-                  : json.results[i].title.text;
-                if(json.results[i].distance.value < 3000000) {
+                    json.data.results[i].title?.text
+                  : json.data.results[i].title.text;
+                if(json.data.results[i].distance.value < 3000000) {
                   options.push({
-                    key: json.results[i].uri,
+                    key: json.data.results[i].uri,
                 //    url: json.results[i].uri,
                     value,
                   });
