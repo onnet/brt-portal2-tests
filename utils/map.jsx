@@ -26,7 +26,7 @@ import {
   YMapMarker,
   YMapClusterer,
 } from "ymap3-components";
-import { location as LOCATION, features, apiKey } from "./helpers";
+import { location as LOCATION, features, routes, apiKey } from "./helpers";
 //import * as YMaps from "@yandex/ymaps3-types";
 //import { LngLat } from "@yandex/ymaps3-types";
 
@@ -71,6 +71,7 @@ function Map(props) {
       });
     }
   }, []);
+  
   useEffect(() => {
     if(point1 === "" && point2 === ""){
       setLocation({
@@ -103,6 +104,16 @@ function Map(props) {
   const getHint = useCallback((object) => object?.properties?.hint, []);
  console.log("apiKey: ", apiKey);
  console.log("location: ", location);
+ const lineStyle = {
+  fillRule: "nonzero",
+  fill: "#333",
+  fillOpacity: 0.9,
+  stroke: [
+    { width: 6, color: "#007afce6" },
+    { width: 10, color: "#fff" },
+  ],
+  };
+  console.log(routes);
   return (
     <div className="App">
       {/* <MapLocation location={location} /> */}
@@ -113,13 +124,15 @@ function Map(props) {
             setYmap(ymap);
             console.log(ymap);
           }}
+          showScaleInCopyrights={true}
+          margin={[100, 100, 100, 100]}
           location={location}
-          mode="vector"
-          theme="dark"
+        //  theme="dark"
         >
           <YMapDefaultSchemeLayer />
           <YMapDefaultFeaturesLayer />
           <YMapDefaultMarker coordinates={location.center} />
+          <YMapFeature {...routes} style={lineStyle} />
           {location.point1 ?
             <YMapDefaultMarker coordinates={location.point1} />
             : <></>

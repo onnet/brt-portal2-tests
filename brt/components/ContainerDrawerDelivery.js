@@ -29,6 +29,7 @@ import AccountContactApplicationsTable from '../accounts/AccountContactApplicati
 import { useMediaQuery } from 'react-responsive';
 import Map from '../../utils/map';
 import { calc } from 'antd/es/theme/internal';
+//import reactify from '../../utils/ymap';
 
 const ContainerDrawerDeliveryData = (props) => {
   console.log(props);
@@ -168,6 +169,7 @@ const ContainerDrawerDeliveryData = (props) => {
         point += "|" + point2;
       }
       console.log(point);
+    //  https://api.routing.yandex.net/v2/route?waypoints=54.55854415584025%2C36.12372269794301%7C56.31112%2C38.130492%7C54.41112%2C39.230492&apikey=79140fc9-4dd1-44f8-bc71-a2d91e56d631&mode=driving
       let route_url =
         'https://api.routing.yandex.net/v2/distancematrix?origins=' +
         terminal_point +
