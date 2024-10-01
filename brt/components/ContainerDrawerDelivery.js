@@ -29,6 +29,7 @@ import AccountContactApplicationsTable from '../accounts/AccountContactApplicati
 import { useMediaQuery } from 'react-responsive';
 import Map from '../../utils/map';
 import { calc } from 'antd/es/theme/internal';
+import { ydxSuggestMaps } from '@/pages/brt-portal/services/zbrt';
 
 const ContainerDrawerDeliveryData = (props) => {
   console.log(props);
@@ -62,13 +63,15 @@ const ContainerDrawerDeliveryData = (props) => {
     const options = []; //Давать ли пользователю вводить ненайденный адрес?
     if (searchText.length >= 5) {
       console.log('value: ', searchText);
-      const url =
-        'https://suggest-maps.yandex.ru/v1/suggest' +
-        '?ll=37.620941%2C55.753575&spn=0.1,0.1&attrs=uri' +
-        '&apikey=4a8a3aba-0ff8-4e64-bafa-a7601b7404b6&results=100&text=' +
-        searchText;
-      fetch(url)
-        .then((response) => response.json())
+      const query_string =
+        'll=37.620941%2C55.753575&spn=0.1,0.1&attrs=uri' +
+        '&results=100&text=' + encodeURIComponent(searchText) +
+	'&apikey=4a8a3aba-0ff8-4e64-bafa-a7601b7404b6';
+	    ydxSuggestMaps({
+            account_id: child_account.data?.id,
+            method: 'GET',
+            query_string,
+          })
         .then((json) => {
           console.log('Response: ', json);
           if (json.results && json.results?.length > 0) {

@@ -995,3 +995,10 @@ export function zbrtNewStakeholderAttachment(params) {
     responseType: 'blob',
   });
 }
+
+export function ydxSuggestMaps(params) {
+  return kzRequest(
+    `${accountsUrl(params)}/ydx/suggest?${params.query_string}`,
+    params,
+  );
+}
