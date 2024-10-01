@@ -437,7 +437,7 @@ export function zbrtCargoManualServices(params) {
 
 export function zbrtSyncCargoWithTOS(params) {
   return kzRequest(
-    `${accountsUrl(params)}/zbrt_cargo_models/${params.cnt_id}/tos_sync_cargo`,
+    `${accountsUrl(params)}/zbrt_cargoes/${params.cargo_id}/tos_sync_cargo`,
     params,
   );
 }
