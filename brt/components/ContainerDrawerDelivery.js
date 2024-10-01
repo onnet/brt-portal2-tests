@@ -65,8 +65,7 @@ const ContainerDrawerDeliveryData = (props) => {
       console.log('value: ', searchText);
       const query_string =
         'll=37.620941%2C55.753575&spn=0.1,0.1&attrs=uri' +
-        '&results=100&text=' + encodeURIComponent(searchText) +
-	'&apikey=4a8a3aba-0ff8-4e64-bafa-a7601b7404b6';
+        '&results=100&text=' + encodeURIComponent(searchText);
 	    ydxSuggestMaps({
             account_id: child_account.data?.id,
             method: 'GET',
