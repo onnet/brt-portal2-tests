@@ -72,7 +72,7 @@ const ContainerDrawerDeliveryData = (props) => {
   const [point2, setPoint2] = useState({value: '', ll: ""});
   const [isPoint2TlcBR, setIsPoint2TlcBR] = useState(false);
   const [point2Visible, setPoint2Visible] = useState('none');
-  const [contactNamePoint2, setContactNamePoint12] = useState('');
+  const [contactNamePoint2, setContactNamePoint2] = useState('');
   const [contactPhonePoint2, setContactPhonePoint2] = useState('');
   const [downtimePoint2, setDowntimePoint2] = useState(0);
   const [point3, setPoint3] = useState({value: '', ll: ""});
