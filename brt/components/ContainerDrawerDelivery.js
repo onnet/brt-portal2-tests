@@ -365,12 +365,12 @@ const ContainerDrawerDeliveryData = (props) => {
   const carOptions = [
     {
       value: "truck",
-      label: "truck",
+      label: "Truck",
       key: "truck"
     },
     {
       value: "driving",
-      label: "driving",
+      label: "Car",
       key: "driving"
     },
   ]
