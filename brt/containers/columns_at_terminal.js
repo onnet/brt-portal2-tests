@@ -164,6 +164,7 @@ export const columns = (onDrawerOpen, onDrawerDeliveryOpen, formatMessage) => [
       >
         <TruckOutlined />
       </Button>
-    )
+    ),
+    hidden: !redux_state.kz_account?.data?.is_reseller,
   },
 ];

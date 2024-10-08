@@ -1,5 +1,5 @@
 const Settings = {
-  crossbarUrlV2: 'https://kz5134.onnet.su:8443/v2',
-  blackholeUrl: 'wss://kz5134.onnet.su:7777/',
+  crossbarUrlV2: 'http://localhost:8000/v2',
+  blackholeUrl: 'ws://localhost:555/',
 };
 export default Settings;
