@@ -1,35 +1,28 @@
+import { ydxSuggestMaps } from '@/pages/brt-portal/services/zbrt';
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';
-import { DeleteOutlined, MinusCircleOutlined, PlusCircleOutlined } from '@ant-design/icons';
+import { MinusCircleOutlined, PlusCircleOutlined } from '@ant-design/icons';
 import {
   App,
+  AutoComplete,
   Button,
   Card,
   Checkbox,
   Col,
-  Flex,
-  Form,
-  Input,
-  Popover,
-  Row,
+  DatePicker,
   Drawer,
+  Flex,
+  Input,
+  Row,
   Select,
   Space,
-  Table,
   Tabs,
-  Tooltip,
-  AutoComplete,
-  Divider,
-  DatePicker,
 } from 'antd';
 import React, { useEffect, useState } from 'react';
-import { connect, useIntl } from 'umi';
-import { zbrtContactApplications } from '../../services/zbrt';
-import AccountContactApplicationsTable from '../accounts/AccountContactApplicationsTable';
 import { useMediaQuery } from 'react-responsive';
+import { connect, useIntl } from 'umi';
 import Map from '../../utils/map1';
-import { calc } from 'antd/es/theme/internal';
-import { ydxSuggestMaps } from '@/pages/brt-portal/services/zbrt';
+import AccountContactApplicationsTable from '../accounts/AccountContactApplicationsTable';
 
 const ContainerDrawerDeliveryData = (props) => {
   console.log(props);
@@ -39,13 +32,14 @@ const ContainerDrawerDeliveryData = (props) => {
     child_account,
     selectedContainer,
     onDrawerDeliveryClose,
-    isCntDrawerDeliveryVisible
+    isCntDrawerDeliveryVisible,
   } = props;
   const { formatMessage } = useIntl();
   const formRef = React.createRef();
   const terminalBR = 'Terminal BR';
-  const terminalBRFull = 'Контейнерный терминал · Белый Раст, Белый Раст, 112с9, Терминально-логистический центр Белый Раст';
-  const terminalPoint="37.437244,56.134545";
+  const terminalBRFull =
+    'Контейнерный терминал · Белый Раст, Белый Раст, 112с9, Терминально-логистический центр Белый Раст';
+  const terminalPoint = '37.437244,56.134545';
   const { message } = App.useApp();
   const [autoCompleteValue1, setAutoCompleteValue1] = useState(terminalBRFull);
   const [autoCompleteOptions1, setAutoCompleteOptions1] = useState([]);
@@ -65,24 +59,24 @@ const ContainerDrawerDeliveryData = (props) => {
   const [timeStart, setTimeStart] = useState('');
   const [truckWeight, setTruckWeight] = useState('');
   const [truckLength, setTruckLength] = useState('');
-  const [point1, setPoint1] = useState({value: terminalBRFull, ll: terminalPoint});
+  const [point1, setPoint1] = useState({ value: terminalBRFull, ll: terminalPoint });
   const [isPoint1TlcBR, setIsPoint1TlcBR] = useState(true);
   const [contactNamePoint1, setContactNamePoint1] = useState('');
   const [contactPhonePoint1, setContactPhonePoint1] = useState('');
   const [downtimePoint1, setDowntimePoint1] = useState(0);
-  const [point2, setPoint2] = useState({value: '', ll: ""});
+  const [point2, setPoint2] = useState({ value: '', ll: '' });
   const [isPoint2TlcBR, setIsPoint2TlcBR] = useState(false);
   const [point2Visible, setPoint2Visible] = useState('none');
   const [contactNamePoint2, setContactNamePoint2] = useState('');
   const [contactPhonePoint2, setContactPhonePoint2] = useState('');
   const [downtimePoint2, setDowntimePoint2] = useState(0);
-  const [point3, setPoint3] = useState({value: '', ll: ""});
+  const [point3, setPoint3] = useState({ value: '', ll: '' });
   const [isPoint3TlcBR, setIsPoint3TlcBR] = useState(false);
   const [point3Visible, setPoint3Visible] = useState('none');
   const [contactNamePoint3, setContactNamePoint3] = useState('');
   const [contactPhonePoint3, setContactPhonePoint3] = useState('');
   const [downtimePoint3, setDowntimePoint3] = useState(0);
-  const [point4, setPoint4] = useState({value: '', ll: ''});
+  const [point4, setPoint4] = useState({ value: '', ll: '' });
   const [isPoint4TlcBR, setIsPoint4TlcBR] = useState(false);
   const [contactNamePoint4, setContactNamePoint4] = useState('');
   const [contactPhonePoint4, setContactPhonePoint4] = useState('');
@@ -90,50 +84,51 @@ const ContainerDrawerDeliveryData = (props) => {
   const [route, setRoute] = useState('');
   const [matrix, setMatrix] = useState('');
 
-  console.log("Weight", selectedContainer.container?.brutto_weight);
-  console.log("Length", selectedContainer.container?.cnt_length);
+  console.log('Weight', selectedContainer.container?.brutto_weight);
+  console.log('Length', selectedContainer.container?.cnt_length);
 
   useEffect(() => {
     setTruckWeight(selectedContainer.container?.brutto_weight);
     setTruckLength(selectedContainer.container?.cnt_length);
-  },[selectedContainer])
-  
+  }, [selectedContainer]);
+
   useEffect(() => {
-   console.log("Points changed");
-  },[terminalPoint, point1, point2, point3, point4])
-  
+    console.log('Points changed');
+  }, [terminalPoint, point1, point2, point3, point4]);
+
   const addressChange = (searchText, num) => {
     console.log(searchText);
     const options = []; //Давать ли пользователю вводить ненайденный адрес?
-    if (searchText.length >= 5 && ((num == 1 && !isPoint1TlcBR)
-                                || (num === 2 && !isPoint2TlcBR)
-                                || (num === 3 && !isPoint3TlcBR)
-                                || (num === 4 && !isPoint4TlcBR)
-                              )) {
+    if (
+      searchText.length >= 5 &&
+      ((num == 1 && !isPoint1TlcBR) ||
+        (num === 2 && !isPoint2TlcBR) ||
+        (num === 3 && !isPoint3TlcBR) ||
+        (num === 4 && !isPoint4TlcBR))
+    ) {
       console.log('value: ', searchText);
       const query_string =
         'apikey=4a8a3aba-0ff8-4e64-bafa-a7601b7404b6' +
         '&ll=37.620941%2C55.753575&spn=0.1,0.1&attrs=uri' +
-        '&results=100&text=' + encodeURIComponent(searchText);
-	    ydxSuggestMaps({
-            account_id: child_account.data?.id,
-            method: 'GET',
-            query_string,
-          })
+        '&results=100&text=' +
+        encodeURIComponent(searchText);
+      ydxSuggestMaps({
+        account_id: child_account.data?.id,
+        method: 'GET',
+        query_string,
+      })
         .then((json) => {
           console.log('Response: ', json);
           if (json.data.results && json.data.results?.length > 0) {
             if (json.data.results?.length < 30) {
               for (let i = 0; i < json.data.results?.length; i++) {
                 const value = json.data.results[i].subtitle?.text
-                  ? json.data.results[i].subtitle.text +
-                    ', ' +
-                    json.data.results[i].title?.text
+                  ? json.data.results[i].subtitle.text + ', ' + json.data.results[i].title?.text
                   : json.data.results[i].title.text;
-                if(json.data.results[i].distance.value < 3000000) {
+                if (json.data.results[i].distance.value < 3000000) {
                   options.push({
                     key: json.data.results[i].uri,
-                //    url: json.results[i].uri,
+                    //    url: json.results[i].uri,
                     value,
                   });
                 }
@@ -205,76 +200,87 @@ const ContainerDrawerDeliveryData = (props) => {
   const onAutoCompleteSelect = (data, option, num) => {
     console.log('onSelect', data, option.key);
     const url =
-        'https://geocode-maps.yandex.ru/1.x/' +
-        '?sco=latlong&format=json' +
-        '&apikey=1015371d-ef54-46df-884d-cb707b7cb9c0&uri=' +
-        option.key;
-    !option?.key || typeof(option?.key) === "undefined" ?
-      console.log("don't have uri")
-      :
-      fetch(url)
-        .then((response) => response.json())
-        .then((json) => {
-          console.log('Response: ', json);
-        //  json.response.GeoObjectCollection?.featureMember[0]?.GeoObject?.metaDataProperty?.Point
-          if (json.response && json.response?.GeoObjectCollection?.featureMember.length > 0) {
-            let point = json.response.GeoObjectCollection?.featureMember[0]?.GeoObject?.Point ?
-              json.response.GeoObjectCollection?.featureMember[0]?.GeoObject?.Point?.pos
-              :
-              ''
-            console.log(point);
+      'https://geocode-maps.yandex.ru/1.x/' +
+      '?sco=latlong&format=json' +
+      '&apikey=1015371d-ef54-46df-884d-cb707b7cb9c0&uri=' +
+      option.key;
+    !option?.key || typeof option?.key === 'undefined'
+      ? console.log("don't have uri")
+      : fetch(url)
+          .then((response) => response.json())
+          .then((json) => {
+            console.log('Response: ', json);
+            //  json.response.GeoObjectCollection?.featureMember[0]?.GeoObject?.metaDataProperty?.Point
+            if (json.response && json.response?.GeoObjectCollection?.featureMember.length > 0) {
+              let point = json.response.GeoObjectCollection?.featureMember[0]?.GeoObject?.Point
+                ? json.response.GeoObjectCollection?.featureMember[0]?.GeoObject?.Point?.pos
+                : '';
+              console.log(point);
+              if (num === 1) {
+                setPoint1({ value: option?.key, ll: point.replace(' ', ',') });
+              }
+              if (num === 2) {
+                setPoint2({ value: option?.key, ll: point.replace(' ', ',') });
+              }
+              if (num === 3) {
+                setPoint3({ value: option?.key, ll: point.replace(' ', ',') });
+              }
+              if (num === 4) {
+                setPoint4({ value: option?.key, ll: point.replace(' ', ',') });
+              }
+            }
+          })
+          .catch((error) => {
+            console.error(error);
             if (num === 1) {
-              setPoint1({value: option?.key, ll: point.replace(" ",",")});
+              setPoint1({ value: '', ll: '' });
             }
             if (num === 2) {
-              setPoint2({value: option?.key, ll: point.replace(" ",",")});
+              setPoint2({ value: '', ll: '' });
             }
             if (num === 3) {
-              setPoint3({value: option?.key, ll: point.replace(" ",",")});
+              setPoint3({ value: '', ll: '' });
             }
             if (num === 4) {
-              setPoint4({value: option?.key, ll: point.replace(" ",",")});
+              setPoint4({ value: '', ll: '' });
             }
-          }
-        })
-        .catch((error) => {
-          console.error(error);
-          if (num === 1) {
-            setPoint1({value: '', ll: ""});
-          }
-          if (num === 2) {
-            setPoint2({value: '', ll: ""});
-          }
-          if (num === 3) {
-            setPoint3({value: '', ll: ""});
-          }
-          if (num === 4) {
-            setPoint4({value: '', ll: ""});
-          }
-        });
+          });
   };
 
   const deliveryCalc = () => {
-  //  console.log(point1.ll !== "" && typeof(point1.ll) !== "undefined" && point4.ll !== "" && typeof(point4.ll) !== "undefined");
-  //  console.log(point1.ll, point4.ll);
-    if (point1.ll !== "" && typeof(point1.ll) !== "undefined" && point4.ll !== "" && typeof(point4.ll) !== "undefined") {
+    //  console.log(point1.ll !== "" && typeof(point1.ll) !== "undefined" && point4.ll !== "" && typeof(point4.ll) !== "undefined");
+    //  console.log(point1.ll, point4.ll);
+    if (
+      point1.ll !== '' &&
+      typeof point1.ll !== 'undefined' &&
+      point4.ll !== '' &&
+      typeof point4.ll !== 'undefined'
+    ) {
       let origin = point1.ll;
       let destinations = point4.ll;
-      let waypoints = point1.ll + "|" + point4.ll;
-      if (point2.ll !== "" && typeof(point2.ll) !== "undefined" && point3.ll === "") {
-        let origin = point1.ll + "|" + point2.ll;
-        destinations = point2.ll + "|" + point4.ll;
+      let waypoints = point1.ll + '|' + point4.ll;
+      if (point2.ll !== '' && typeof point2.ll !== 'undefined' && point3.ll === '') {
+        let origin = point1.ll + '|' + point2.ll;
+        destinations = point2.ll + '|' + point4.ll;
         if (point4.ll === point1.ll) {
-          point4_correct = toString(toFloat(point4.ll.split(",")[0]) + 0.01) + "," +  toString(toFloat(point4.ll.split(",")[1]) + 0.01)
-          let waypoints = point1.ll + "|" + point2.ll + "|" + point4_correct;
+          point4_correct =
+            toString(toFloat(point4.ll.split(',')[0]) + 0.01) +
+            ',' +
+            toString(toFloat(point4.ll.split(',')[1]) + 0.01);
+          let waypoints = point1.ll + '|' + point2.ll + '|' + point4_correct;
         } else {
-          let waypoints = point1.ll + "|" + point2.ll + "|" + point4.ll;
+          let waypoints = point1.ll + '|' + point2.ll + '|' + point4.ll;
         }
       }
-      if (point2.ll !== "" && typeof(point2) !== "undefined" && point3.ll !== "" && typeof(point3.ll) !== "undefined") {
-        let origin = point1.ll + "|" + point2.ll + "|" + point3.ll;
-        destinations = point2.ll + "|" + point3.ll + "|" + point4.ll;
-        let waypoints = point1.ll + "|" + point2.ll + "|" + point3.ll + "|" + point4.ll;
+      if (
+        point2.ll !== '' &&
+        typeof point2 !== 'undefined' &&
+        point3.ll !== '' &&
+        typeof point3.ll !== 'undefined'
+      ) {
+        let origin = point1.ll + '|' + point2.ll + '|' + point3.ll;
+        destinations = point2.ll + '|' + point3.ll + '|' + point4.ll;
+        let waypoints = point1.ll + '|' + point2.ll + '|' + point3.ll + '|' + point4.ll;
       }
       // Origin: Из каждой начальной точки строятся маршруты во все конечные точки.
       // Waypoints: Точки маршрутов, указанные в десятичных градусах
@@ -313,50 +319,50 @@ const ContainerDrawerDeliveryData = (props) => {
           contactName: contactNamePoint4,
           contactPhone: contactPhonePoint4,
           downtime: downtimePoint4,
-        }
-      }
+        },
+      };
 
       console.log(allData);
-    // Нужно смотреть по результатам. Возможно, нужно будет считать каждый из трех маршрутов отдельно и потом складывать. Или выдавать параметр "origins" или "waypoints" списком нескольких точек.
-    //  https://api.routing.yandex.net/v2/route?waypoints=54.55854415584025%2C36.12372269794301%7C56.31112%2C38.130492%7C54.41112%2C39.230492&apikey=79140fc9-4dd1-44f8-bc71-a2d91e56d631&mode=driving
+      // Нужно смотреть по результатам. Возможно, нужно будет считать каждый из трех маршрутов отдельно и потом складывать. Или выдавать параметр "origins" или "waypoints" списком нескольких точек.
+      //  https://api.routing.yandex.net/v2/route?waypoints=54.55854415584025%2C36.12372269794301%7C56.31112%2C38.130492%7C54.41112%2C39.230492&apikey=79140fc9-4dd1-44f8-bc71-a2d91e56d631&mode=driving
       let matrix_url =
         'https://api.routing.yandex.net/v2/distancematrix?origins=' +
         origin +
         '&destinations=' +
         destinations + // "25.225335,55.254270|25.230278,55.261586"
-        "&apikey=2773d2c7-ed62-4f19-a901-991ccfd0a93b" +
-        "&mode="
-        + deliveryMode;
+        '&apikey=2773d2c7-ed62-4f19-a901-991ccfd0a93b' +
+        '&mode=' +
+        deliveryMode;
       let route_url =
         'https://api.routing.yandex.net/v2/route?waypoints=' +
         waypoints +
-          "&apikey=2773d2c7-ed62-4f19-a901-991ccfd0a93b" +
-        "&mode="
-        + deliveryMode;
-      if (timeStart !== "" && Date.parse(timeStart) > Date.now() + 3600) {
-        console.log("timeStart: ",timeStart);
+        '&apikey=2773d2c7-ed62-4f19-a901-991ccfd0a93b' +
+        '&mode=' +
+        deliveryMode;
+      if (timeStart !== '' && Date.parse(timeStart) > Date.now() + 3600) {
+        console.log('timeStart: ', timeStart);
         console.log(Date.parse(timeStart));
         const departureTimeUnix = Math.floor(Date.parse(timeStart) / 1000);
-        console.log("departure_time_unix: ", departureTimeUnix);
-        matrix_url += "&departure_time=" + departureTimeUnix;
-        route_url += "&departure_time=" + departureTimeUnix;
+        console.log('departure_time_unix: ', departureTimeUnix);
+        matrix_url += '&departure_time=' + departureTimeUnix;
+        route_url += '&departure_time=' + departureTimeUnix;
       }
       if (avoidTolls) {
-        matrix_url += "&avoid_tolls=true";
-        route_url += "&avoid_tolls=true";
+        matrix_url += '&avoid_tolls=true';
+        route_url += '&avoid_tolls=true';
       }
-      if (deliveryMode === "truck" && truckWeight !== "") {
-        matrix_url += "&weight=" + truckWeight;
-        route_url += "&weight=" + truckWeight;
+      if (deliveryMode === 'truck' && truckWeight !== '') {
+        matrix_url += '&weight=' + truckWeight;
+        route_url += '&weight=' + truckWeight;
       }
-      if (deliveryMode === "truck" && truckWeight !== "") {
-        matrix_url += "&length=" + truckLength;
-        route_url += "&length=" + truckLength;
+      if (deliveryMode === 'truck' && truckWeight !== '') {
+        matrix_url += '&length=' + truckLength;
+        route_url += '&length=' + truckLength;
       }
       fetch(matrix_url)
         .then((response) => response.json())
         .then((json) => {
-          console.log('Response: ', json);  
+          console.log('Response: ', json);
           setMatrix(json);
         })
         .catch((error) => {
@@ -366,7 +372,7 @@ const ContainerDrawerDeliveryData = (props) => {
         .then((response) => response.json())
         .then((json) => {
           console.log('Response: ', json);
-        //  console.log('Response: ', json[0].toRoute());
+          //  console.log('Response: ', json[0].toRoute());
           console.log('Response: ', json.toRoute());
           setRoute(json);
         })
@@ -374,52 +380,52 @@ const ContainerDrawerDeliveryData = (props) => {
           console.error(error);
         });
     }
-  }
-  
+  };
+
   const downtimeOptions = [
     {
       value: 0,
-      label: "0",
-      key: "0"
+      label: '0',
+      key: '0',
     },
     {
       value: 1,
-      label: "1",
-      key: "1"
+      label: '1',
+      key: '1',
     },
     {
       value: 2,
-      label: "2",
-      key: "2"
+      label: '2',
+      key: '2',
     },
     {
       value: 3,
-      label: "3",
-      key: "3"
+      label: '3',
+      key: '3',
     },
     {
       value: 4,
-      label: "4",
-      key: "4"
+      label: '4',
+      key: '4',
     },
     {
       value: 5,
-      label: "5",
-      key: "5"
+      label: '5',
+      key: '5',
     },
-  ]
+  ];
   const carOptions = [
     {
-      value: "truck",
-      label: "Truck",
-      key: "truck"
+      value: 'truck',
+      label: 'Truck',
+      key: 'truck',
     },
     {
-      value: "driving",
-      label: "Car",
-      key: "driving"
+      value: 'driving',
+      label: 'Car',
+      key: 'driving',
     },
-  ]
+  ];
 
   const onFinishFailed = (errorInfo) => {
     console.log('Failed:', errorInfo);
@@ -452,417 +458,458 @@ const ContainerDrawerDeliveryData = (props) => {
             minWidth: 200,
           }}
         >
-            <Row gutter={24}>
-              <Col span={24}>
-                <Flex wrap justify="space-between" align="center">
-                <Space direction="vertical" style={{width: '20%'}}>
-                  {formatMessage({ id: 'core.Delivery_mode', defaultMessage: 'Car type'})}
-                  <Select options={carOptions}
+          <Row gutter={24}>
+            <Col span={24}>
+              <Flex wrap justify="space-between" align="center">
+                <Space direction="vertical" style={{ width: '20%' }}>
+                  {formatMessage({ id: 'core.Delivery_mode', defaultMessage: 'Car type' })}
+                  <Select
+                    options={carOptions}
                     onChange={(e) => {
-                      console.log("deliveryMode: ", e);
-                      setDeliveryMode(e)
+                      console.log('deliveryMode: ', e);
+                      setDeliveryMode(e);
                     }}
                     value={deliveryMode}
-                    style={{width: '100%'}}
+                    style={{ width: '100%' }}
                   />
                 </Space>
-                <Space direction="vertical" style={{width: '20%'}}>
-                  {formatMessage({ id: 'core.Delivery_truck_weight', defaultMessage: 'Truck Weight' })}
+                <Space direction="vertical" style={{ width: '20%' }}>
+                  {formatMessage({
+                    id: 'core.Delivery_truck_weight',
+                    defaultMessage: 'Truck Weight',
+                  })}
                   <Input
-                  //  defaultValue={truckWeight}
+                    //  defaultValue={truckWeight}
                     value={truckWeight}
                     onChange={(e) => {
-                      console.log("truck_weight: ", e.target.value.replace(",","."));
-                      setTruckWeight(e.target.value)
+                      console.log('truck_weight: ', e.target.value.replace(',', '.'));
+                      setTruckWeight(e.target.value);
                     }}
                   />
                 </Space>
-                <Space direction="vertical" style={{width: '20%'}}>
-                  {formatMessage({ id: 'core.Delivery_truck_length', defaultMessage: 'Truck length' })}
+                <Space direction="vertical" style={{ width: '20%' }}>
+                  {formatMessage({
+                    id: 'core.Delivery_truck_length',
+                    defaultMessage: 'Truck length',
+                  })}
                   <Input
-                  //  defaultValue={truckLength}
+                    //  defaultValue={truckLength}
                     value={truckLength}
                     onChange={(e) => {
-                      console.log("truck_length: ", e.target.value.replace(",","."));
-                      setTruckLength(e.target.value)
+                      console.log('truck_length: ', e.target.value.replace(',', '.'));
+                      setTruckLength(e.target.value);
                     }}
                   />
                 </Space>
-                <Space direction="vertical" style={{width: '40%'}}>
+                <Space direction="vertical" style={{ width: '40%' }}>
                   {formatMessage({ id: 'core.Delivery_date', defaultMessage: 'Date/Time' })}
                   <DatePicker
-          //          ref={refDatePicker}
+                    //          ref={refDatePicker}
                     format="YYYY-MM-DD hh:mm"
                     onChange={(date, dateString) => {
-                      console.log("delivery_datetime: ", dateString);
-                      setTimeStart(dateString)
+                      console.log('delivery_datetime: ', dateString);
+                      setTimeStart(dateString);
                     }}
                     showTime={{ use12Hours: false }}
                   />
                 </Space>
+              </Flex>
+            </Col>
+            <Col span={24}>
+              <Space direction="vertical" style={{ width: '100%', marginTop: 10 }}>
+                <div>Точка начала маршрута</div>
+                <Flex wrap justify="space-between" align="center">
+                  <AutoComplete
+                    value={autoCompleteValue1}
+                    options={autoCompleteOptions1}
+                    style={{
+                      width: 'calc(100% - 170px)',
+                      minWidth: 200,
+                    }}
+                    onSelect={(text, option) => {
+                      onAutoCompleteSelect(text, option, 1);
+                    }}
+                    onSearch={(text) => addressChange(text, 1)}
+                    onChange={(text) => setAutoCompleteValue1(text)}
+                    placeholder="Точка начала маршрута"
+                    disabled={autoCompleteDisabled1}
+                  />
+                  <Checkbox
+                    onChange={(e) => {
+                      console.log('point1 is TLCBR: ', e.target.checked);
+                      if (e.target.checked) {
+                        setPoint1({ value: terminalBRFull, ll: terminalPoint });
+                        setAutoCompleteValue1(terminalBRFull);
+                        setAutoCompleteDisabled1(true);
+                      } else {
+                        setPoint1({ value: '', ll: '' });
+                        setAutoCompleteValue1('');
+                        setAutoCompleteDisabled1(false);
+                      }
+                      setIsPoint1TlcBR(e.target.checked);
+                    }}
+                    checked={isPoint1TlcBR}
+                  >
+                    Terminal BR
+                  </Checkbox>
+                  {point2Visible !== 'none' ? (
+                    <></>
+                  ) : (
+                    <Button
+                      onClick={() => {
+                        setPoint2Visible('block');
+                      }}
+                      icon={<PlusCircleOutlined />}
+                    />
+                  )}
                 </Flex>
-              </Col>
-              <Col span={24}>
-                <Space direction="vertical" style={{width: '100%', marginTop: 10}}>
-                  <div>Точка начала маршрута</div>
+                <Flex wrap justify="space-between" align="center">
+                  <Space direction="vertical" style={{ width: '40%' }}>
+                    {formatMessage({
+                      id: 'core.Delivery_contact_name',
+                      defaultMessage: 'Contact Name',
+                    })}
+                    <Input
+                      //  defaultValue={truckWeight}
+                      value={contactNamePoint1}
+                      onChange={(e) => {
+                        setContactNamePoint1(e.target.value);
+                      }}
+                    />
+                  </Space>
+                  <Space direction="vertical" style={{ width: '40%' }}>
+                    {formatMessage({
+                      id: 'core.Delivery_contact_phone',
+                      defaultMessage: 'Contact Phone',
+                    })}
+                    <Input
+                      //  defaultValue={truckWeight}
+                      value={contactPhonePoint1}
+                      onChange={(e) => {
+                        setContactPhonePoint1(e.target.value);
+                      }}
+                    />
+                  </Space>
+                  <Space direction="vertical" style={{ width: '20%' }}>
+                    {formatMessage({ id: 'core.Delivery_downtime', defaultMessage: 'Downtime' })}
+                    <Select
+                      options={downtimeOptions}
+                      onChange={(e) => {
+                        console.log('deliveryMode: ', e);
+                        setDowntimePoint1(e);
+                      }}
+                      value={downtimePoint1}
+                      style={{ width: '100%' }}
+                    />
+                  </Space>
+                </Flex>
+              </Space>
+            </Col>
+
+            <Col span={24}>
+              {point2Visible === 'none' ? (
+                <></>
+              ) : (
+                <Space direction="vertical" style={{ width: '100%', marginTop: 15 }}>
+                  <div>Вторая точка маршрута</div>
                   <Flex wrap justify="space-between" align="center">
                     <AutoComplete
-                      value={autoCompleteValue1}
-                      options={autoCompleteOptions1}
+                      value={autoCompleteValue2}
+                      options={autoCompleteOptions2}
                       style={{
-                        width: 'calc(100% - 170px)',
+                        width: 'calc(100% - 200px)',
                         minWidth: 200,
                       }}
                       onSelect={(text, option) => {
-                        onAutoCompleteSelect(text, option, 1);
+                        onAutoCompleteSelect(text, option, 2);
                       }}
-                      onSearch={(text) => addressChange(text, 1)}
-                      onChange={(text) => setAutoCompleteValue1(text)}
-                      placeholder="Точка начала маршрута"
-                      disabled={autoCompleteDisabled1}
+                      onSearch={(text) => addressChange(text, 2)}
+                      onChange={(text) => setAutoCompleteValue2(text)}
+                      placeholder="Вторая точка маршрута"
+                      disabled={autoCompleteDisabled2}
                     />
                     <Checkbox
                       onChange={(e) => {
-                        console.log("point1 is TLCBR: ", e.target.checked);
-                        if(e.target.checked) {
-                          setPoint1({value: terminalBRFull, ll: terminalPoint});
-                          setAutoCompleteValue1(terminalBRFull)
-                          setAutoCompleteDisabled1(true)
+                        console.log('point1 is TLCBR: ', e.target.checked);
+                        if (e.target.checked) {
+                          setPoint2({ value: terminalBRFull, ll: terminalPoint });
+                          setAutoCompleteValue2(terminalBRFull);
+                          setAutoCompleteDisabled2(true);
                         } else {
-                          setPoint1({value: '', ll: ""});
-                          setAutoCompleteValue1('')
-                          setAutoCompleteDisabled1(false)
+                          setPoint2({ value: '', ll: '' });
+                          setAutoCompleteValue2('');
+                          setAutoCompleteDisabled2(false);
                         }
-                        setIsPoint1TlcBR(e.target.checked);
+                        setIsPoint2TlcBR(e.target.checked);
                       }}
-                      checked={isPoint1TlcBR}
+                      checked={isPoint2TlcBR}
                     >
                       Terminal BR
                     </Checkbox>
-                    {point2Visible !== 'none' ?
+                    <Button
+                      onClick={() => {
+                        setPoint2Visible('none');
+                        setAutoCompleteValue2('');
+                        setIsPoint2TlcBR(false);
+                        setPoint3Visible('none');
+                        setAutoCompleteValue3('');
+                        setIsPoint3TlcBR(false);
+                      }}
+                      icon={<MinusCircleOutlined />}
+                    />
+                    {point3Visible !== 'none' ? (
                       <></>
-                      :
+                    ) : (
                       <Button
                         onClick={() => {
-                          setPoint2Visible('block')
+                          setPoint3Visible('block');
                         }}
                         icon={<PlusCircleOutlined />}
                       />
-                    }
-                  </Flex>
-                  <Flex wrap justify="space-between" align="center">
-                    <Space direction="vertical" style={{width: '40%'}}>
-                      {formatMessage({ id: 'core.Delivery_contact_name', defaultMessage: 'Contact Name' })}
-                      <Input
-                      //  defaultValue={truckWeight}
-                        value={contactNamePoint1}
-                        onChange={(e) => {
-                          setContactNamePoint1(e.target.value)
-                        }}
-                      />
-                    </Space>
-                    <Space direction="vertical" style={{width: '40%'}}>
-                      {formatMessage({ id: 'core.Delivery_contact_phone', defaultMessage: 'Contact Phone' })}
-                      <Input
-                      //  defaultValue={truckWeight}
-                        value={contactPhonePoint1}
-                        onChange={(e) => {
-                          setContactPhonePoint1(e.target.value)
-                        }}
-                      />
-                    </Space>
-                    <Space direction="vertical" style={{width: '20%'}}>
-                      {formatMessage({ id: 'core.Delivery_downtime', defaultMessage: 'Downtime' })}
-                      <Select options={downtimeOptions}
-                        onChange={(e) => {
-                          console.log("deliveryMode: ", e);
-                          setDowntimePoint1(e)
-                        }}
-                        value={downtimePoint1}
-                        style={{width: '100%'}}
-                      />
-                    </Space>
+                    )}
+                    <Flex wrap justify="space-between" align="center">
+                      <Space direction="vertical" style={{ width: '40%' }}>
+                        {formatMessage({
+                          id: 'core.Delivery_contact_name',
+                          defaultMessage: 'Contact Name',
+                        })}
+                        <Input
+                          //  defaultValue={truckWeight}
+                          value={contactNamePoint2}
+                          onChange={(e) => {
+                            setContactNamePoint2(e.target.value);
+                          }}
+                        />
+                      </Space>
+                      <Space direction="vertical" style={{ width: '40%' }}>
+                        {formatMessage({
+                          id: 'core.Delivery_contact_phone',
+                          defaultMessage: 'Contact Phone',
+                        })}
+                        <Input
+                          //  defaultValue={truckWeight}
+                          value={contactPhonePoint2}
+                          onChange={(e) => {
+                            setContactPhonePoint2(e.target.value);
+                          }}
+                        />
+                      </Space>
+                      <Space direction="vertical" style={{ width: '20%' }}>
+                        {formatMessage({
+                          id: 'core.Delivery_downtime',
+                          defaultMessage: 'Downtime',
+                        })}
+                        <Select
+                          options={downtimeOptions}
+                          onChange={(e) => {
+                            console.log('deliveryMode: ', e);
+                            setDowntimePoint2(e);
+                          }}
+                          value={downtimePoint2}
+                          style={{ width: '100%' }}
+                        />
+                      </Space>
+                    </Flex>
                   </Flex>
                 </Space>
-              </Col>
-              
-              <Col span={24}>
-                {point2Visible === 'none' ?
-                  <></>
-                  :
-                  <Space direction="vertical" style={{width: '100%', marginTop: 15}}>
-                    <div>Вторая точка маршрута</div>
-                    <Flex wrap justify="space-between" align="center">
-                      <AutoComplete
-                        value={autoCompleteValue2}
-                        options={autoCompleteOptions2}
-                        style={{
-                          width: 'calc(100% - 200px)',
-                          minWidth: 200,
-                        }}
-                        onSelect={(text, option) => {
-                          onAutoCompleteSelect(text, option, 2);
-                        }}
-                        onSearch={(text) => addressChange(text, 2)}
-                        onChange={(text) => setAutoCompleteValue2(text)}
-                        placeholder="Вторая точка маршрута"
-                        disabled={autoCompleteDisabled2}
-                      />
-                      <Checkbox
-                        onChange={(e) => {
-                          console.log("point1 is TLCBR: ", e.target.checked);
-                          if(e.target.checked) {
-                            setPoint2({value: terminalBRFull, ll: terminalPoint});
-                            setAutoCompleteValue2(terminalBRFull)
-                            setAutoCompleteDisabled2(true)
-                          } else {
-                            setPoint2({value: '', ll: ""});
-                            setAutoCompleteValue2('')
-                            setAutoCompleteDisabled2(false)
-                          }
-                          setIsPoint2TlcBR(e.target.checked);
-                        }}
-                        checked={isPoint2TlcBR}
-                      >
-                        Terminal BR
-                      </Checkbox>
-                      <Button
-                        onClick={() => {
-                          setPoint2Visible('none');
-                          setAutoCompleteValue2('');
-                          setIsPoint2TlcBR(false);
-                          setPoint3Visible('none');
-                          setAutoCompleteValue3('');
-                          setIsPoint3TlcBR(false);
-                        }}
-                        icon={<MinusCircleOutlined />}
-                      />
-                      {point3Visible !== 'none' ?
-                        <></>
-                        :
-                        <Button
-                          onClick={() => {
-                            setPoint3Visible('block')
-                          }}
-                          icon={<PlusCircleOutlined />}
-                        />
-                      }
-                      <Flex wrap justify="space-between" align="center">
-                        <Space direction="vertical" style={{width: '40%'}}>
-                          {formatMessage({ id: 'core.Delivery_contact_name', defaultMessage: 'Contact Name' })}
-                          <Input
-                          //  defaultValue={truckWeight}
-                            value={contactNamePoint2}
-                            onChange={(e) => {
-                              setContactNamePoint2(e.target.value)
-                            }}
-                          />
-                        </Space>
-                        <Space direction="vertical" style={{width: '40%'}}>
-                          {formatMessage({ id: 'core.Delivery_contact_phone', defaultMessage: 'Contact Phone' })}
-                          <Input
-                          //  defaultValue={truckWeight}
-                            value={contactPhonePoint2}
-                            onChange={(e) => {
-                              setContactPhonePoint2(e.target.value)
-                            }}
-                          />
-                        </Space>
-                        <Space direction="vertical" style={{width: '20%'}}>
-                          {formatMessage({ id: 'core.Delivery_downtime', defaultMessage: 'Downtime' })}
-                          <Select options={downtimeOptions}
-                          onChange={(e) => {
-                              console.log("deliveryMode: ", e);
-                              setDowntimePoint2(e)
-                            }}
-                            value={downtimePoint2}
-                            style={{width: '100%'}}
-                          />
-                        </Space>
-                      </Flex>
-                    </Flex>
-                  </Space>
-                }
-              </Col>
-              <Col span={24}>
-                {point3Visible === 'none' ?
-                  <></>
-                  :
-                  <Space direction="vertical" style={{width: '100%', marginTop: 15}}>
-                    <div>Третья точка маршрута</div>
-                    <Flex wrap justify="space-between" align="center">
-                      <AutoComplete
-                        value={autoCompleteValue3}
-                        options={autoCompleteOptions3}
-                        style={{
-                          width: 'calc(100% - 200px)',
-                          minWidth: 200,
-                        }}
-                        onSelect={(text, option) => {
-                          onAutoCompleteSelect(text, option, 3);
-                        }}
-                        onSearch={(text) => addressChange(text, 3)}
-                        onChange={(text) => setAutoCompleteValue3(text)}
-                        placeholder="Третья точка маршрута"
-                        disabled={autoCompleteDisabled3}
-                      />
-                      <Checkbox
-                        onChange={(e) => {
-                          console.log("point1 is TLCBR: ", e.target.checked);
-                          if(e.target.checked) {
-                            setPoint3({value: terminalBRFull, ll: terminalPoint});
-                            setAutoCompleteValue3(terminalBRFull)
-                            setAutoCompleteDisabled3(true)
-                          } else {
-                            setPoint3({value: '', ll: ""});
-                            setAutoCompleteValue3('')
-                            setAutoCompleteDisabled3(false)
-                          }
-                          setIsPoint3TlcBR(e.target.checked);
-                        }}
-                        checked={isPoint2TlcBR}
-                      >
-                        Terminal BR
-                      </Checkbox>
-                      <Button
-                        onClick={() => {
-                          setPoint3Visible('none');
-                          setAutoCompleteValue3('');
-                          setIsPoint3TlcBR(false);
-                        }}
-                        icon={<MinusCircleOutlined />}
-                      />
-                    </Flex>
-                    <Flex wrap justify="space-between" align="center">
-                        <Space direction="vertical" style={{width: '40%'}}>
-                          {formatMessage({ id: 'core.Delivery_contact_name', defaultMessage: 'Contact Name' })}
-                          <Input
-                          //  defaultValue={truckWeight}
-                            value={contactNamePoint3}
-                            onChange={(e) => {
-                              setContactNamePoint3(e.target.value)
-                            }}
-                          />
-                        </Space>
-                        <Space direction="vertical" style={{width: '40%'}}>
-                          {formatMessage({ id: 'core.Delivery_contact_phone', defaultMessage: 'Contact Phone' })}
-                          <Input
-                          //  defaultValue={truckWeight}
-                            value={contactPhonePoint3}
-                            onChange={(e) => {
-                              setContactPhonePoint3(e.target.value)
-                            }}
-                          />
-                        </Space>
-                        <Space direction="vertical" style={{width: '20%'}}>
-                          {formatMessage({ id: 'core.Delivery_downtime', defaultMessage: 'Downtime' })}
-                          <Select options={downtimeOptions}
-                          onChange={(e) => {
-                              console.log("deliveryMode: ", e);
-                              setDowntimePoint3(e)
-                            }}
-                            value={downtimePoint3}
-                            style={{width: '100%'}}
-                          />
-                        </Space>
-                      </Flex>
-                  </Space>
-                }
-              </Col>
-              <Col span={24}>
-                <Space direction="vertical" style={{width: '100%', marginTop: 15}}>
-                  <div>Точка окончания маршрута</div>
+              )}
+            </Col>
+            <Col span={24}>
+              {point3Visible === 'none' ? (
+                <></>
+              ) : (
+                <Space direction="vertical" style={{ width: '100%', marginTop: 15 }}>
+                  <div>Третья точка маршрута</div>
                   <Flex wrap justify="space-between" align="center">
                     <AutoComplete
-                      value={autoCompleteValue4}
-                      options={autoCompleteOptions4}
+                      value={autoCompleteValue3}
+                      options={autoCompleteOptions3}
                       style={{
-                        width: 'calc(100% - 170px)',
+                        width: 'calc(100% - 200px)',
                         minWidth: 200,
                       }}
                       onSelect={(text, option) => {
-                        onAutoCompleteSelect(text, option, 4);
+                        onAutoCompleteSelect(text, option, 3);
                       }}
-                      onSearch={(text) => addressChange(text, 4)}
-                      onChange={(text) => setAutoCompleteValue4(text)}
-                      placeholder="Точка окончания маршрута"
-                      disabled={autoCompleteDisabled4}
+                      onSearch={(text) => addressChange(text, 3)}
+                      onChange={(text) => setAutoCompleteValue3(text)}
+                      placeholder="Третья точка маршрута"
+                      disabled={autoCompleteDisabled3}
                     />
                     <Checkbox
                       onChange={(e) => {
-                        console.log("point4 is TLCBR: ", e.target.checked);
-                        if(e.target.checked) {
-                          setPoint4({value: terminalBRFull, ll: terminalPoint});
-                          setAutoCompleteValue4(terminalBRFull)
-                          setAutoCompleteDisabled4(true)
+                        console.log('point1 is TLCBR: ', e.target.checked);
+                        if (e.target.checked) {
+                          setPoint3({ value: terminalBRFull, ll: terminalPoint });
+                          setAutoCompleteValue3(terminalBRFull);
+                          setAutoCompleteDisabled3(true);
                         } else {
-                          setPoint4({value: '', ll: ""});
-                          setAutoCompleteValue4('')
-                          setAutoCompleteDisabled4(false)
+                          setPoint3({ value: '', ll: '' });
+                          setAutoCompleteValue3('');
+                          setAutoCompleteDisabled3(false);
                         }
-                        setIsPoint4TlcBR(e.target.checked);
+                        setIsPoint3TlcBR(e.target.checked);
                       }}
-                      checked={isPoint4TlcBR}
+                      checked={isPoint2TlcBR}
                     >
                       Terminal BR
                     </Checkbox>
+                    <Button
+                      onClick={() => {
+                        setPoint3Visible('none');
+                        setAutoCompleteValue3('');
+                        setIsPoint3TlcBR(false);
+                      }}
+                      icon={<MinusCircleOutlined />}
+                    />
                   </Flex>
                   <Flex wrap justify="space-between" align="center">
-                        <Space direction="vertical" style={{width: '40%'}}>
-                          {formatMessage({ id: 'core.Delivery_contact_name', defaultMessage: 'Contact Name' })}
-                          <Input
-                          //  defaultValue={truckWeight}
-                            value={contactNamePoint4}
-                            onChange={(e) => {
-                              setContactNamePoint4(e.target.value)
-                            }}
-                          />
-                        </Space>
-                        <Space direction="vertical" style={{width: '40%'}}>
-                          {formatMessage({ id: 'core.Delivery_contact_phone', defaultMessage: 'Contact Phone' })}
-                          <Input
-                          //  defaultValue={truckWeight}
-                            value={contactPhonePoint4}
-                            onChange={(e) => {
-                              setContactPhonePoint4(e.target.value)
-                            }}
-                          />
-                        </Space>
-                        <Space direction="vertical" style={{width: '20%'}}>
-                          {formatMessage({ id: 'core.Delivery_downtime', defaultMessage: 'Downtime' })}
-                          <Select options={downtimeOptions}
-                          onChange={(e) => {
-                              console.log("deliveryMode: ", e);
-                              setDowntimePoint4(e)
-                            }}
-                            value={downtimePoint4}
-                            style={{width: '100%'}}
-                          />
-                        </Space>
-                      </Flex>
+                    <Space direction="vertical" style={{ width: '40%' }}>
+                      {formatMessage({
+                        id: 'core.Delivery_contact_name',
+                        defaultMessage: 'Contact Name',
+                      })}
+                      <Input
+                        //  defaultValue={truckWeight}
+                        value={contactNamePoint3}
+                        onChange={(e) => {
+                          setContactNamePoint3(e.target.value);
+                        }}
+                      />
+                    </Space>
+                    <Space direction="vertical" style={{ width: '40%' }}>
+                      {formatMessage({
+                        id: 'core.Delivery_contact_phone',
+                        defaultMessage: 'Contact Phone',
+                      })}
+                      <Input
+                        //  defaultValue={truckWeight}
+                        value={contactPhonePoint3}
+                        onChange={(e) => {
+                          setContactPhonePoint3(e.target.value);
+                        }}
+                      />
+                    </Space>
+                    <Space direction="vertical" style={{ width: '20%' }}>
+                      {formatMessage({ id: 'core.Delivery_downtime', defaultMessage: 'Downtime' })}
+                      <Select
+                        options={downtimeOptions}
+                        onChange={(e) => {
+                          console.log('deliveryMode: ', e);
+                          setDowntimePoint3(e);
+                        }}
+                        value={downtimePoint3}
+                        style={{ width: '100%' }}
+                      />
+                    </Space>
+                  </Flex>
                 </Space>
-              </Col>
-              <Col span={12}>
-                <Space direction="vertical" style={{width: '100%', marginTop: 15}}>
-                  {formatMessage({ id: 'core.Delivery_avoid_tolls', defaultMessage: "Don't use Toll roads?" })}
+              )}
+            </Col>
+            <Col span={24}>
+              <Space direction="vertical" style={{ width: '100%', marginTop: 15 }}>
+                <div>Точка окончания маршрута</div>
+                <Flex wrap justify="space-between" align="center">
+                  <AutoComplete
+                    value={autoCompleteValue4}
+                    options={autoCompleteOptions4}
+                    style={{
+                      width: 'calc(100% - 170px)',
+                      minWidth: 200,
+                    }}
+                    onSelect={(text, option) => {
+                      onAutoCompleteSelect(text, option, 4);
+                    }}
+                    onSearch={(text) => addressChange(text, 4)}
+                    onChange={(text) => setAutoCompleteValue4(text)}
+                    placeholder="Точка окончания маршрута"
+                    disabled={autoCompleteDisabled4}
+                  />
                   <Checkbox
                     onChange={(e) => {
-                      console.log("avoid_tolls: ", e.target.checked);
-                      setAvoidTolls(e.target.checked)
+                      console.log('point4 is TLCBR: ', e.target.checked);
+                      if (e.target.checked) {
+                        setPoint4({ value: terminalBRFull, ll: terminalPoint });
+                        setAutoCompleteValue4(terminalBRFull);
+                        setAutoCompleteDisabled4(true);
+                      } else {
+                        setPoint4({ value: '', ll: '' });
+                        setAutoCompleteValue4('');
+                        setAutoCompleteDisabled4(false);
+                      }
+                      setIsPoint4TlcBR(e.target.checked);
                     }}
-                    checked={avoidTolls}
-                  />
-                </Space>
-              </Col>
-              <Col span={12}>
-                  <Button onClick={deliveryCalc} type="primary" style={{marginTop: 15}}>
+                    checked={isPoint4TlcBR}
+                  >
+                    Terminal BR
+                  </Checkbox>
+                </Flex>
+                <Flex wrap justify="space-between" align="center">
+                  <Space direction="vertical" style={{ width: '40%' }}>
                     {formatMessage({
-                      id: 'core.Delivery_calc',
-                      defaultMessage: 'Calculate',
+                      id: 'core.Delivery_contact_name',
+                      defaultMessage: 'Contact Name',
                     })}
-                  </Button>
-              </Col>
-            </Row>
+                    <Input
+                      //  defaultValue={truckWeight}
+                      value={contactNamePoint4}
+                      onChange={(e) => {
+                        setContactNamePoint4(e.target.value);
+                      }}
+                    />
+                  </Space>
+                  <Space direction="vertical" style={{ width: '40%' }}>
+                    {formatMessage({
+                      id: 'core.Delivery_contact_phone',
+                      defaultMessage: 'Contact Phone',
+                    })}
+                    <Input
+                      //  defaultValue={truckWeight}
+                      value={contactPhonePoint4}
+                      onChange={(e) => {
+                        setContactPhonePoint4(e.target.value);
+                      }}
+                    />
+                  </Space>
+                  <Space direction="vertical" style={{ width: '20%' }}>
+                    {formatMessage({ id: 'core.Delivery_downtime', defaultMessage: 'Downtime' })}
+                    <Select
+                      options={downtimeOptions}
+                      onChange={(e) => {
+                        console.log('deliveryMode: ', e);
+                        setDowntimePoint4(e);
+                      }}
+                      value={downtimePoint4}
+                      style={{ width: '100%' }}
+                    />
+                  </Space>
+                </Flex>
+              </Space>
+            </Col>
+            <Col span={12}>
+              <Space direction="vertical" style={{ width: '100%', marginTop: 15 }}>
+                {formatMessage({
+                  id: 'core.Delivery_avoid_tolls',
+                  defaultMessage: "Don't use Toll roads?",
+                })}
+                <Checkbox
+                  onChange={(e) => {
+                    console.log('avoid_tolls: ', e.target.checked);
+                    setAvoidTolls(e.target.checked);
+                  }}
+                  checked={avoidTolls}
+                />
+              </Space>
+            </Col>
+            <Col span={12}>
+              <Button onClick={deliveryCalc} type="primary" style={{ marginTop: 15 }}>
+                {formatMessage({
+                  id: 'core.Delivery_calc',
+                  defaultMessage: 'Calculate',
+                })}
+              </Button>
+            </Col>
+          </Row>
           <div
             style={{
               textAlign: 'right',
@@ -899,9 +946,10 @@ const ContainerDrawerDeliveryData = (props) => {
         key="AccountContactApplicationsTable"
         isCreateDrawerVisible={isCntDrawerDeliveryVisible}
         isFilter={() => (user) => {
-          return user.req_data.id === selectedContainer.id && !user.type.includes("power_of_attorney");
-        }
-        }
+          return (
+            user.req_data.id === selectedContainer.id && !user.type.includes('power_of_attorney')
+          );
+        }}
       />
     ),
   };
@@ -929,7 +977,7 @@ const ContainerDrawerDeliveryData = (props) => {
     >
       <Tabs type="card" items={items} />
     </Drawer>
-  )
+  );
 };
 
 const ContainerDrawerDelivery = (props) => {
@@ -941,5 +989,5 @@ const ContainerDrawerDelivery = (props) => {
 };
 
 export default connect(({ settings, child_account }) => ({ settings, child_account }))(
-    ContainerDrawerDelivery,
+  ContainerDrawerDelivery,
 );

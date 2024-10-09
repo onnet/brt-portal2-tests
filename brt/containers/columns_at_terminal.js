@@ -1,10 +1,10 @@
 import { gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
+import { TruckOutlined } from '@ant-design/icons';
+import { Button } from 'antd';
 import numeral from 'numeral';
 import Moment from 'react-moment';
 import { getDvaApp } from 'umi';
 import { mk_seals } from '../utils/subroutines';
-import { TruckOutlined } from '@ant-design/icons';
-import { Button } from 'antd';
 
 const redux_state = getDvaApp()._store.getState();
 
@@ -153,14 +153,14 @@ export const columns = (onDrawerOpen, onDrawerDeliveryOpen, formatMessage) => [
     render: (text, record) => record.container.destination,
   },
   {
-    title: "",
+    title: '',
     key: 'delivery',
     align: 'center',
     render: (text, record) => (
       <Button
         onClick={() => {
           onDrawerDeliveryOpen(record);
-        }} 
+        }}
       >
         <TruckOutlined />
       </Button>
