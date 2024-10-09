@@ -21,14 +21,46 @@ const InvoiceList = (props) => {
   const [isDrawerVisible, setIsDrawerVisible] = useState(false);
   const [selectedInvoice, setSelectedInvoice] = useState(false);
 
+  const reqData = {
+    skip: 0,
+    limit: 3000,
+    filter: [
+      {
+        predicate: 8,
+        searchType: 0,
+        fieldsPredicateType: 1,
+        fields: ['documentStateName'],
+        value: [
+          'Работа с документом окончена',
+          'В пути',
+          'Груз прибыл',
+          'Получатель уведомлен',
+          'Раскредитован',
+        ],
+      },
+      {
+        predicate: 9,
+        searchType: 0,
+        fieldsPredicateType: 1,
+        fields: ['lastOperationDate'],
+        value: { from: '2024-10-07 12:36:57', to: '2024-10-08 16:25:03' },
+      },
+    ],
+  };
+
   useEffect(() => {
     if (kz_account.data) {
       setDataSourceLoading(true);
-      isugdpInvoiceList({ account_id: kz_account.data.id, data: [] }).then((respInvoiceList) => {
-        setDataOrig(_.get(respInvoiceList, 'data', []));
-        setDataSource(_.get(respInvoiceList, 'data', []));
-        setDataSourceLoading(false);
-      });
+      isugdpInvoiceList({ account_id: kz_account.data.id, data: reqData }).then(
+        (respInvoiceList) => {
+          console.log('respInvoiceList: ', respInvoiceList);
+          console.log('respInvoiceList.data: ', respInvoiceList?.data);
+          console.log('respInvoiceList.data.data: ', respInvoiceList?.data?.data);
+          setDataOrig(_.get(respInvoiceList, 'data.data', []));
+          setDataSource(_.get(respInvoiceList, 'data.data', []));
+          setDataSourceLoading(false);
+        },
+      );
     }
   }, [kz_account]);
 

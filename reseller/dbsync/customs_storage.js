@@ -81,14 +81,18 @@ const CustomsStorage = (props) => {
 
   const redux_state = getDvaApp()._store.getState();
 
+  function select_img_ref(record) {
+    return record?.img_ref ? record?.img_ref : record?.img_ref_old;
+  }
+
   const onImageOpen = (record) => {
     console.log('onImageOpen record: ', record);
-    console.log('onImageOpen record?.img_ref: ', record?.img_ref);
+    console.log('onImageOpen select_img_ref(record): ', select_img_ref(record));
     console.log(
-      'onImageOpen encodeURIComponent(record?.img_ref): ',
-      encodeURIComponent(record?.img_ref),
+      'onImageOpen encodeURIComponent(select_img_ref(record)): ',
+      encodeURIComponent(select_img_ref(record)),
     );
-    setSelectedImage(encodeURIComponent(record?.img_ref));
+    setSelectedImage(encodeURIComponent(select_img_ref(record)));
     setIsImageVisible(true);
   };
 

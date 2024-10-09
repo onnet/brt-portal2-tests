@@ -436,10 +436,7 @@ export function zbrtCargoManualServices(params) {
 }
 
 export function zbrtSyncCargoWithTOS(params) {
-  return kzRequest(
-    `${accountsUrl(params)}/zbrt_cargoes/${params.cargo_id}/tos_sync_cargo`,
-    params,
-  );
+  return kzRequest(`${accountsUrl(params)}/zbrt_cargoes/${params.cargo_id}/tos_sync_cargo`, params);
 }
 
 export function zbrtLedgersByCargo(params) {
@@ -997,8 +994,5 @@ export function zbrtNewStakeholderAttachment(params) {
 }
 
 export function ydxSuggestMaps(params) {
-  return kzRequest(
-    `${accountsUrl(params)}/ydx/suggest?${params.query_string}`,
-    params,
-  );
+  return kzRequest(`${accountsUrl(params)}/ydx/suggest?${params.query_string}`, params);
 }
