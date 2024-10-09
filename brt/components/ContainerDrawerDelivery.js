@@ -27,7 +27,7 @@ import { connect, useIntl } from 'umi';
 import { zbrtContactApplications } from '../../services/zbrt';
 import AccountContactApplicationsTable from '../accounts/AccountContactApplicationsTable';
 import { useMediaQuery } from 'react-responsive';
-import Map from '../../utils/map';
+import Map from '../../utils/map1';
 import { calc } from 'antd/es/theme/internal';
 import { ydxSuggestMaps } from '@/pages/brt-portal/services/zbrt';
 
@@ -44,9 +44,10 @@ const ContainerDrawerDeliveryData = (props) => {
   const { formatMessage } = useIntl();
   const formRef = React.createRef();
   const terminalBR = 'Terminal BR';
-  const terminalPoint="37.43916542550045,56.13354803584569";
+  const terminalBRFull = 'Контейнерный терминал · Белый Раст, Белый Раст, 112с9, Терминально-логистический центр Белый Раст';
+  const terminalPoint="37.437244,56.134545";
   const { message } = App.useApp();
-  const [autoCompleteValue1, setAutoCompleteValue1] = useState(terminalBR);
+  const [autoCompleteValue1, setAutoCompleteValue1] = useState(terminalBRFull);
   const [autoCompleteOptions1, setAutoCompleteOptions1] = useState([]);
   const [autoCompleteDisabled1, setAutoCompleteDisabled1] = useState(true);
   const [autoCompleteValue2, setAutoCompleteValue2] = useState('');
@@ -64,7 +65,7 @@ const ContainerDrawerDeliveryData = (props) => {
   const [timeStart, setTimeStart] = useState('');
   const [truckWeight, setTruckWeight] = useState('');
   const [truckLength, setTruckLength] = useState('');
-  const [point1, setPoint1] = useState({value: terminalBR, ll: terminalPoint});
+  const [point1, setPoint1] = useState({value: terminalBRFull, ll: terminalPoint});
   const [isPoint1TlcBR, setIsPoint1TlcBR] = useState(true);
   const [contactNamePoint1, setContactNamePoint1] = useState('');
   const [contactPhonePoint1, setContactPhonePoint1] = useState('');
@@ -86,6 +87,8 @@ const ContainerDrawerDeliveryData = (props) => {
   const [contactNamePoint4, setContactNamePoint4] = useState('');
   const [contactPhonePoint4, setContactPhonePoint4] = useState('');
   const [downtimePoint4, setDowntimePoint4] = useState(0);
+  const [route, setRoute] = useState('');
+  const [matrix, setMatrix] = useState('');
 
   console.log("Weight", selectedContainer.container?.brutto_weight);
   console.log("Length", selectedContainer.container?.cnt_length);
@@ -94,6 +97,10 @@ const ContainerDrawerDeliveryData = (props) => {
     setTruckWeight(selectedContainer.container?.brutto_weight);
     setTruckLength(selectedContainer.container?.cnt_length);
   },[selectedContainer])
+  
+  useEffect(() => {
+   console.log("Points changed");
+  },[terminalPoint, point1, point2, point3, point4])
   
   const addressChange = (searchText, num) => {
     console.log(searchText);
@@ -251,15 +258,27 @@ const ContainerDrawerDeliveryData = (props) => {
   //  console.log(point1.ll !== "" && typeof(point1.ll) !== "undefined" && point4.ll !== "" && typeof(point4.ll) !== "undefined");
   //  console.log(point1.ll, point4.ll);
     if (point1.ll !== "" && typeof(point1.ll) !== "undefined" && point4.ll !== "" && typeof(point4.ll) !== "undefined") {
-      let points = point4.ll;
+      let origin = point1.ll;
+      let destinations = point4.ll;
+      let waypoints = point1.ll + "|" + point4.ll;
       if (point2.ll !== "" && typeof(point2.ll) !== "undefined" && point3.ll === "") {
-        points = poins2.ll + "|" + points4.ll;
+        let origin = point1.ll + "|" + point2.ll;
+        destinations = point2.ll + "|" + point4.ll;
+        if (point4.ll === point1.ll) {
+          point4_correct = toString(toFloat(point4.ll.split(",")[0]) + 0.01) + "," +  toString(toFloat(point4.ll.split(",")[1]) + 0.01)
+          let waypoints = point1.ll + "|" + point2.ll + "|" + point4_correct;
+        } else {
+          let waypoints = point1.ll + "|" + point2.ll + "|" + point4.ll;
+        }
       }
       if (point2.ll !== "" && typeof(point2) !== "undefined" && point3.ll !== "" && typeof(point3.ll) !== "undefined") {
-        points = poins2.ll + "|" + points3.ll + "|" + points4.ll;
+        let origin = point1.ll + "|" + point2.ll + "|" + point3.ll;
+        destinations = point2.ll + "|" + point3.ll + "|" + point4.ll;
+        let waypoints = point1.ll + "|" + point2.ll + "|" + point3.ll + "|" + point4.ll;
       }
-
-      console.log(points);
+      // Origin: Из каждой начальной точки строятся маршруты во все конечные точки.
+      // Waypoints: Точки маршрутов, указанные в десятичных градусах
+      console.log(destinations);
 
       const allData = {
         deliveryMode: deliveryMode,
@@ -300,29 +319,56 @@ const ContainerDrawerDeliveryData = (props) => {
       console.log(allData);
     // Нужно смотреть по результатам. Возможно, нужно будет считать каждый из трех маршрутов отдельно и потом складывать. Или выдавать параметр "origins" или "waypoints" списком нескольких точек.
     //  https://api.routing.yandex.net/v2/route?waypoints=54.55854415584025%2C36.12372269794301%7C56.31112%2C38.130492%7C54.41112%2C39.230492&apikey=79140fc9-4dd1-44f8-bc71-a2d91e56d631&mode=driving
-      let route_url =
+      let matrix_url =
         'https://api.routing.yandex.net/v2/distancematrix?origins=' +
-        point1.ll +
+        origin +
         '&destinations=' +
-        points + // "25.225335,55.254270|25.230278,55.261586"
+        destinations + // "25.225335,55.254270|25.230278,55.261586"
         "&apikey=2773d2c7-ed62-4f19-a901-991ccfd0a93b" +
         "&mode="
         + deliveryMode;
-      if (timeStart !== "") {
-        const departureTimeUnix = Math.floor(Date.now(timeStart) / 1000) + 30 * 60 - 3600;
+      let route_url =
+        'https://api.routing.yandex.net/v2/route?waypoints=' +
+        waypoints +
+          "&apikey=2773d2c7-ed62-4f19-a901-991ccfd0a93b" +
+        "&mode="
+        + deliveryMode;
+      if (timeStart !== "" && Date.parse(timeStart) > Date.now() + 3600) {
+        console.log("timeStart: ",timeStart);
+        console.log(Date.parse(timeStart));
+        const departureTimeUnix = Math.floor(Date.parse(timeStart) / 1000);
         console.log("departure_time_unix: ", departureTimeUnix);
+        matrix_url += "&departure_time=" + departureTimeUnix;
         route_url += "&departure_time=" + departureTimeUnix;
       }
       if (avoidTolls) {
+        matrix_url += "&avoid_tolls=true";
         route_url += "&avoid_tolls=true";
       }
       if (deliveryMode === "truck" && truckWeight !== "") {
+        matrix_url += "&weight=" + truckWeight;
         route_url += "&weight=" + truckWeight;
       }
-      fetch(route_url)
+      if (deliveryMode === "truck" && truckWeight !== "") {
+        matrix_url += "&length=" + truckLength;
+        route_url += "&length=" + truckLength;
+      }
+      fetch(matrix_url)
         .then((response) => response.json())
         .then((json) => {
           console.log('Response: ', json);  
+          setMatrix(json);
+        })
+        .catch((error) => {
+          console.error(error);
+        });
+      fetch(route_url)
+        .then((response) => response.json())
+        .then((json) => {
+          console.log('Response: ', json);
+        //  console.log('Response: ', json[0].toRoute());
+          console.log('Response: ', json.toRoute());
+          setRoute(json);
         })
         .catch((error) => {
           console.error(error);
@@ -446,7 +492,7 @@ const ContainerDrawerDeliveryData = (props) => {
                   {formatMessage({ id: 'core.Delivery_date', defaultMessage: 'Date/Time' })}
                   <DatePicker
           //          ref={refDatePicker}
-                    format="YYYY-MM-DD hh:mm:ss"
+                    format="YYYY-MM-DD hh:mm"
                     onChange={(date, dateString) => {
                       console.log("delivery_datetime: ", dateString);
                       setTimeStart(dateString)
@@ -479,8 +525,8 @@ const ContainerDrawerDeliveryData = (props) => {
                       onChange={(e) => {
                         console.log("point1 is TLCBR: ", e.target.checked);
                         if(e.target.checked) {
-                          setPoint1({value: terminalBR, ll: terminalPoint});
-                          setAutoCompleteValue1(terminalBR)
+                          setPoint1({value: terminalBRFull, ll: terminalPoint});
+                          setAutoCompleteValue1(terminalBRFull)
                           setAutoCompleteDisabled1(true)
                         } else {
                           setPoint1({value: '', ll: ""});
@@ -566,8 +612,8 @@ const ContainerDrawerDeliveryData = (props) => {
                         onChange={(e) => {
                           console.log("point1 is TLCBR: ", e.target.checked);
                           if(e.target.checked) {
-                            setPoint2({value: terminalBR, ll: terminalPoint});
-                            setAutoCompleteValue2(terminalBR)
+                            setPoint2({value: terminalBRFull, ll: terminalPoint});
+                            setAutoCompleteValue2(terminalBRFull)
                             setAutoCompleteDisabled2(true)
                           } else {
                             setPoint2({value: '', ll: ""});
@@ -664,8 +710,8 @@ const ContainerDrawerDeliveryData = (props) => {
                         onChange={(e) => {
                           console.log("point1 is TLCBR: ", e.target.checked);
                           if(e.target.checked) {
-                            setPoint3({value: terminalBR, ll: terminalPoint});
-                            setAutoCompleteValue3(terminalBR)
+                            setPoint3({value: terminalBRFull, ll: terminalPoint});
+                            setAutoCompleteValue3(terminalBRFull)
                             setAutoCompleteDisabled3(true)
                           } else {
                             setPoint3({value: '', ll: ""});
@@ -746,8 +792,8 @@ const ContainerDrawerDeliveryData = (props) => {
                       onChange={(e) => {
                         console.log("point4 is TLCBR: ", e.target.checked);
                         if(e.target.checked) {
-                          setPoint4({value: terminalBR, ll: terminalPoint});
-                          setAutoCompleteValue4(terminalBR)
+                          setPoint4({value: terminalBRFull, ll: terminalPoint});
+                          setAutoCompleteValue4(terminalBRFull)
                           setAutoCompleteDisabled4(true)
                         } else {
                           setPoint4({value: '', ll: ""});
@@ -836,6 +882,7 @@ const ContainerDrawerDeliveryData = (props) => {
           point2={point2}
           point3={point3}
           point4={point4}
+          route={route}
         />
       </Card>
     ),
