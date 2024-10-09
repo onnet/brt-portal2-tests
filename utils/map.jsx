@@ -8,6 +8,7 @@ import React, {
 } from "react";
 import "./styles.css";
 import {
+  YMapComponentsProvider,
   YMap,
   YMapComponentsProvider,
   YMapDefaultSchemeLayer,
@@ -26,9 +27,15 @@ import {
   YMapMarker,
   YMapClusterer,
 } from "ymap3-components";
-import { location as LOCATION, features, routes, apiKey } from "./helpers";
+import { location as LOCATION, features, apiKey } from "./helpers";
 //import * as YMaps from "@yandex/ymaps3-types";
 //import { LngLat } from "@yandex/ymaps3-types";
+import {
+  LngLat,
+  DrawingStyle,
+  RouteOptions,
+  TruckParameters,
+} from "@yandex/ymaps3-types";
 
 function MyHint() {
   const hint = useContext(YMapHintContext);
@@ -55,7 +62,7 @@ const MapLocation = ({ location }) => {
 };
 
 function Map(props) {
-  const {terminalPoint, point1, point2, point3, point4} = props
+  const {terminalPoint, point1, point2, point3, point4, route } = props
   console.log(props);
   const [location, setLocation] = useState(LOCATION);
   const [ymap, setYmap] = useState();
@@ -135,7 +142,7 @@ function Map(props) {
   return (
     <div className="App">
       {/* <MapLocation location={location} /> */}
-      <YMapComponentsProvider apiKey={apiKey} lang="en_EN">
+      <YMapComponentsProvider>
         <YMap
           key="map"
           ref={(ymap) => {
@@ -149,8 +156,11 @@ function Map(props) {
         >
           <YMapDefaultSchemeLayer />
           <YMapDefaultFeaturesLayer />
+          {routes !== "" ?
+            <YMapFeature {...routes} style={lineStyle} />
+            : <></>
+          }
           <YMapDefaultMarker coordinates={location.center} />
-          <YMapFeature {...routes} style={lineStyle} />
           {location.point1 ?
             <YMapDefaultMarker coordinates={location.point1} />
             : <></>
