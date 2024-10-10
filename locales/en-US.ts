@@ -624,6 +624,7 @@ export default {
   'reseller_portal.release_date': 'Date of issue',
   'reseller_portal.departure_allowed': 'Departure allowed',
   'reseller_portal.date_from_tsw': 'Date of removal of the container from TSW',
+  'reseller_portal.date': 'Date',
   'reseller_portal.train': 'Train',
   'reseller_portal.train_name': 'Feed',
   'reseller_portal.departure_station': 'Departure station',

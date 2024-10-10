@@ -82,6 +82,8 @@ const CustomsStorage = (props) => {
   const redux_state = getDvaApp()._store.getState();
 
   function select_img_ref(record) {
+  //  console.log("customs_storage select_img_ref record: ", record);
+  //  console.log("customs_storage select_img_ref result : ", record?.img_ref ? record?.img_ref : record?.img_ref_old);
     return record?.img_ref ? record?.img_ref : record?.img_ref_old;
   }
 
@@ -124,9 +126,9 @@ const CustomsStorage = (props) => {
         </div>
       ),
       onCell: (record) => {
-        console.log('RECORDDDD: ', record);
         return {
           onClick: () => {
+            console.log('RECORDDDD: ', record);
             onImageOpen(record);
           },
         };

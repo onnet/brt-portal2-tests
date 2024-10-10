@@ -117,9 +117,9 @@ export const layout = ({ initialState, refresh, setInitialState }) => {
 
   const menuDataRender = (menuList) =>
     menuList.map((item) => {
-      console.log('wwwwww IAM25 menuDataRender item: ', item);
+      //console.log('wwwwww IAM25 menuDataRender item: ', item);
       const localItem = { ...item, children: item.children ? menuDataRender(item.children) : [] };
-      console.log('wwwwww IAM25 menuDataRender localItem: ', localItem);
+      //console.log('wwwwww IAM25 menuDataRender localItem: ', localItem);
       return Authorized.check(item.authority, localItem, null);
     });
 
@@ -273,13 +273,13 @@ export const layout = ({ initialState, refresh, setInitialState }) => {
     menu: {
       params: authority,
       request: async (params, defaultMenuData) => {
-        console.log('wwwwww IAM25 Inside menu request params: ', params);
-        console.log('wwwwww IAM25 Inside menu request defaultMenuData: ', defaultMenuData);
+        //console.log('wwwwww IAM25 Inside menu request params: ', params);
+        //console.log('wwwwww IAM25 Inside menu request defaultMenuData: ', defaultMenuData);
         //    return defaultMenuData;
 
         let result = menuDataRender(defaultMenuData);
 
-        console.log('wwwwww IAM25 Inside menu request result: ', result);
+        //console.log('wwwwww IAM25 Inside menu request result: ', result);
 
         return result;
       },
