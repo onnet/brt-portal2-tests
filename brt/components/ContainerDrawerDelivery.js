@@ -83,6 +83,7 @@ const ContainerDrawerDeliveryData = (props) => {
   const [downtimePoint4, setDowntimePoint4] = useState(0);
   const [route, setRoute] = useState('');
   const [matrix, setMatrix] = useState('');
+  const [routeShow, setRouteShow] = useState(false);
 
   console.log('Weight', selectedContainer.container?.brutto_weight);
   console.log('Length', selectedContainer.container?.cnt_length);
@@ -198,6 +199,7 @@ const ContainerDrawerDeliveryData = (props) => {
   };
 
   const onAutoCompleteSelect = (data, option, num) => {
+    setRouteShow(false);
     console.log('onSelect', data, option.key);
     const url =
       'https://geocode-maps.yandex.ru/1.x/' +
@@ -364,11 +366,12 @@ const ContainerDrawerDeliveryData = (props) => {
         .then((json) => {
           console.log('Response: ', json);
           setMatrix(json);
+          setRouteShow(true);
         })
         .catch((error) => {
           console.error(error);
         });
-      fetch(route_url)
+/*      fetch(route_url)
         .then((response) => response.json())
         .then((json) => {
           console.log('Response: ', json);
@@ -379,6 +382,7 @@ const ContainerDrawerDeliveryData = (props) => {
         .catch((error) => {
           console.error(error);
         });
+*/
     }
   };
 
@@ -929,7 +933,8 @@ const ContainerDrawerDeliveryData = (props) => {
           point2={point2}
           point3={point3}
           point4={point4}
-          route={route}
+          routeShow={routeShow}
+          setRouteShow={setRouteShow}
         />
       </Card>
     ),
