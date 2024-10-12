@@ -60,7 +60,11 @@ const ContainerDrawerDeliveryData = (props) => {
   const [timeStart, setTimeStart] = useState('');
   const [truckWeight, setTruckWeight] = useState('');
   const [truckLength, setTruckLength] = useState('');
-  const [point1, setPoint1] = useState({ value: terminalBRFull, ll: terminalPoint, llm: terminalPointM});
+  const [point1, setPoint1] = useState({
+    value: terminalBRFull,
+    ll: terminalPoint,
+    llm: terminalPointM,
+  });
   const [isPoint1TlcBR, setIsPoint1TlcBR] = useState(true);
   const [contactNamePoint1, setContactNamePoint1] = useState('');
   const [contactPhonePoint1, setContactPhonePoint1] = useState('');
@@ -83,7 +87,7 @@ const ContainerDrawerDeliveryData = (props) => {
   const [contactPhonePoint4, setContactPhonePoint4] = useState('');
   const [downtimePoint4, setDowntimePoint4] = useState(0);
   const [route, setRoute] = useState({});
-  const [matrix, setMatrix] = useState({rows: []});
+  const [matrix, setMatrix] = useState({ rows: [] });
   const [allData, setAllData] = useState({});
   const [routeShow, setRouteShow] = useState(false);
 
@@ -99,13 +103,13 @@ const ContainerDrawerDeliveryData = (props) => {
     console.log('Points changed: ', terminalPoint, point1, point2, point3, point4);
     console.log('Matrix: ', matrix);
     let result = {};
-    if(matrix.rows) {
+    if (matrix.rows) {
       let distSum = 0;
       let durSum = 0;
       const matrixLen = matrix.rows.length;
-      for (let i=0; i < matrix.rows.length; i++) {
-        if(matrix.rows[i].elements[i]?.status === "OK") {
-          matrix.rows[i].element
+      for (let i = 0; i < matrix.rows.length; i++) {
+        if (matrix.rows[i].elements[i]?.status === 'OK') {
+          matrix.rows[i].element;
           let newJson = {};
           newJson = {
             dest: matrix.rows[i].elements[i].distance?.value,
@@ -113,44 +117,44 @@ const ContainerDrawerDeliveryData = (props) => {
           };
           distSum += parseInt(matrix.rows[i].elements[i].distance?.value);
           durSum += parseInt(matrix.rows[i].elements[i].duration?.value);
-          if(matrixLen === 1) {
-            newJson["from"] = allData.point1;
-            newJson["to"] = allData.point4;
+          if (matrixLen === 1) {
+            newJson['from'] = allData.point1;
+            newJson['to'] = allData.point4;
           }
-          if(matrixLen === 2 && i === 0) {
-            newJson["from"] = allData.point1;
-            newJson["to"] = allData.point2;            
+          if (matrixLen === 2 && i === 0) {
+            newJson['from'] = allData.point1;
+            newJson['to'] = allData.point2;
           }
-          if(matrixLen === 2 && i === 1) {
-            newJson["from"] = allData.point2;
-            newJson["to"] = allData.point4;            
+          if (matrixLen === 2 && i === 1) {
+            newJson['from'] = allData.point2;
+            newJson['to'] = allData.point4;
           }
-          if(matrixLen === 3 && i === 0) {
-            newJson["from"] = allData.point1;
-            newJson["to"] = allData.point2;            
+          if (matrixLen === 3 && i === 0) {
+            newJson['from'] = allData.point1;
+            newJson['to'] = allData.point2;
           }
-          if(matrixLen === 3 && i === 1) {
-            newJson["from"] = allData.point2;
-            newJson["to"] = allData.point3;            
+          if (matrixLen === 3 && i === 1) {
+            newJson['from'] = allData.point2;
+            newJson['to'] = allData.point3;
           }
-          if(matrixLen === 3 && i === 2) {
-            newJson["from"] = allData.point3;
-            newJson["to"] = allData.point4;            
+          if (matrixLen === 3 && i === 2) {
+            newJson['from'] = allData.point3;
+            newJson['to'] = allData.point4;
           }
-        //  j = i+1;
-          result["route" + (i + 1)] = newJson;
+          //  j = i+1;
+          result['route' + (i + 1)] = newJson;
         }
       }
-      result["sum"] = {
+      result['sum'] = {
         dest: distSum,
         dur: durSum,
         from: allData.point1,
-        to: allData.point4
+        to: allData.point4,
       };
     }
-    console.log("Matrix Result: ", result);
-    setAllData(allData["result"] = result);
-    console.log("Matrix allData: ", allData);
+    console.log('Matrix Result: ', result);
+    setAllData((allData['result'] = result));
+    console.log('Matrix allData: ', allData);
   }, [terminalPoint, point1, point2, point3, point4, matrix]);
 
   const addressChange = (searchText, num) => {
@@ -275,16 +279,32 @@ const ContainerDrawerDeliveryData = (props) => {
                 : '';
               console.log(point);
               if (num === 1) {
-                setPoint1({ value: option?.key, ll: point.replace(' ', ','), llm:  point.split(" ").reverse().toString()});
+                setPoint1({
+                  value: option?.key,
+                  ll: point.replace(' ', ','),
+                  llm: point.split(' ').reverse().toString(),
+                });
               }
               if (num === 2) {
-                setPoint2({ value: option?.key, ll: point.replace(' ', ','), llm:  point.split(" ").reverse().toString() });
+                setPoint2({
+                  value: option?.key,
+                  ll: point.replace(' ', ','),
+                  llm: point.split(' ').reverse().toString(),
+                });
               }
               if (num === 3) {
-                setPoint3({ value: option?.key, ll: point.replace(' ', ','), llm:  point.split(" ").reverse().toString() });
+                setPoint3({
+                  value: option?.key,
+                  ll: point.replace(' ', ','),
+                  llm: point.split(' ').reverse().toString(),
+                });
               }
               if (num === 4) {
-                setPoint4({ value: option?.key, ll: point.replace(' ', ','), llm:  point.split(" ").reverse().toString() });
+                setPoint4({
+                  value: option?.key,
+                  ll: point.replace(' ', ','),
+                  llm: point.split(' ').reverse().toString(),
+                });
               }
             }
           })
@@ -314,16 +334,11 @@ const ContainerDrawerDeliveryData = (props) => {
       point4.llm !== '' &&
       point4.llm !== undefined
     ) {
-
       let origin = point1.llm;
       let destinations = point4.llm;
       let waypoints = point1.llm + '|' + point4.llm;
-      if (
-        point2.llm !== '' &&
-        point2.llm !== undefined &&
-        point3.llm === ''
-      ) {
-        console.log("point2: ", point2.ll);
+      if (point2.llm !== '' && point2.llm !== undefined && point3.llm === '') {
+        console.log('point2: ', point2.ll);
         origin = point1.llm + '|' + point2.llm;
         destinations = point2.llm + '|' + point4.llm;
         if (point4.llm === point1.llm) {
@@ -356,8 +371,8 @@ const ContainerDrawerDeliveryData = (props) => {
       }
       // Origin: Из каждой начальной точки строятся маршруты во все конечные точки.
       // Waypoints: Точки маршрутов, указанные в десятичных градусах
-      console.log("Destination: ", destinations);
-      console.log("origin: ", origin);
+      console.log('Destination: ', destinations);
+      console.log('origin: ', origin);
 
       const allData = {
         deliveryMode: deliveryMode,
@@ -443,7 +458,7 @@ const ContainerDrawerDeliveryData = (props) => {
         .catch((error) => {
           console.error(error);
         });
-/*      fetch(route_url)
+      /*      fetch(route_url)
         .then((response) => response.json())
         .then((json) => {
           console.log('Response: ', json);
@@ -999,7 +1014,7 @@ const ContainerDrawerDeliveryData = (props) => {
             </Button>
           </div>
         </Space>
-        {point1?.ll ?
+        {point1?.ll ? (
           <Map
             terminalPoint={terminalPoint}
             point1={point1}
@@ -1009,9 +1024,9 @@ const ContainerDrawerDeliveryData = (props) => {
             routeShow={routeShow}
             setRouteShow={setRouteShow}
           />
-          :
+        ) : (
           <></>
-        }
+        )}
       </Card>
     ),
   };
