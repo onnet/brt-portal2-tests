@@ -40,6 +40,7 @@ const ContainerDrawerDeliveryData = (props) => {
   const terminalBRFull =
     'Контейнерный терминал · Белый Раст, Белый Раст, 112с9, Терминально-логистический центр Белый Раст';
   const terminalPoint = '37.437244,56.134545';
+  const terminalPointM = '56.134545,37.437244';
   const { message } = App.useApp();
   const [autoCompleteValue1, setAutoCompleteValue1] = useState(terminalBRFull);
   const [autoCompleteOptions1, setAutoCompleteOptions1] = useState([]);
@@ -59,30 +60,31 @@ const ContainerDrawerDeliveryData = (props) => {
   const [timeStart, setTimeStart] = useState('');
   const [truckWeight, setTruckWeight] = useState('');
   const [truckLength, setTruckLength] = useState('');
-  const [point1, setPoint1] = useState({ value: terminalBRFull, ll: terminalPoint });
+  const [point1, setPoint1] = useState({ value: terminalBRFull, ll: terminalPoint, llm: terminalPointM});
   const [isPoint1TlcBR, setIsPoint1TlcBR] = useState(true);
   const [contactNamePoint1, setContactNamePoint1] = useState('');
   const [contactPhonePoint1, setContactPhonePoint1] = useState('');
   const [downtimePoint1, setDowntimePoint1] = useState(0);
-  const [point2, setPoint2] = useState({ value: '', ll: '' });
+  const [point2, setPoint2] = useState({ value: '', ll: '', llm: '' });
   const [isPoint2TlcBR, setIsPoint2TlcBR] = useState(false);
   const [point2Visible, setPoint2Visible] = useState('none');
   const [contactNamePoint2, setContactNamePoint2] = useState('');
   const [contactPhonePoint2, setContactPhonePoint2] = useState('');
   const [downtimePoint2, setDowntimePoint2] = useState(0);
-  const [point3, setPoint3] = useState({ value: '', ll: '' });
+  const [point3, setPoint3] = useState({ value: '', ll: '', llm: '' });
   const [isPoint3TlcBR, setIsPoint3TlcBR] = useState(false);
   const [point3Visible, setPoint3Visible] = useState('none');
   const [contactNamePoint3, setContactNamePoint3] = useState('');
   const [contactPhonePoint3, setContactPhonePoint3] = useState('');
   const [downtimePoint3, setDowntimePoint3] = useState(0);
-  const [point4, setPoint4] = useState({ value: '', ll: '' });
+  const [point4, setPoint4] = useState({ value: '', ll: '', llm: '' });
   const [isPoint4TlcBR, setIsPoint4TlcBR] = useState(false);
   const [contactNamePoint4, setContactNamePoint4] = useState('');
   const [contactPhonePoint4, setContactPhonePoint4] = useState('');
   const [downtimePoint4, setDowntimePoint4] = useState(0);
-  const [route, setRoute] = useState('');
-  const [matrix, setMatrix] = useState('');
+  const [route, setRoute] = useState({});
+  const [matrix, setMatrix] = useState({rows: []});
+  const [allData, setAllData] = useState({});
   const [routeShow, setRouteShow] = useState(false);
 
   console.log('Weight', selectedContainer.container?.brutto_weight);
@@ -94,8 +96,62 @@ const ContainerDrawerDeliveryData = (props) => {
   }, [selectedContainer]);
 
   useEffect(() => {
-    console.log('Points changed');
-  }, [terminalPoint, point1, point2, point3, point4]);
+    console.log('Points changed: ', terminalPoint, point1, point2, point3, point4);
+    console.log('Matrix: ', matrix);
+    let result = {};
+    if(matrix.rows) {
+      let distSum = 0;
+      let durSum = 0;
+      const matrixLen = matrix.rows.length;
+      for (let i=0; i < matrix.rows.length; i++) {
+        if(matrix.rows[i].elements[i]?.status === "OK") {
+          matrix.rows[i].element
+          let newJson = {};
+          newJson = {
+            dest: matrix.rows[i].elements[i].distance?.value,
+            dur: matrix.rows[i].elements[i].duration?.value,
+          };
+          distSum += parseInt(matrix.rows[i].elements[i].distance?.value);
+          durSum += parseInt(matrix.rows[i].elements[i].duration?.value);
+          if(matrixLen === 1) {
+            newJson["from"] = allData.point1;
+            newJson["to"] = allData.point4;
+          }
+          if(matrixLen === 2 && i === 0) {
+            newJson["from"] = allData.point1;
+            newJson["to"] = allData.point2;            
+          }
+          if(matrixLen === 2 && i === 1) {
+            newJson["from"] = allData.point2;
+            newJson["to"] = allData.point4;            
+          }
+          if(matrixLen === 3 && i === 0) {
+            newJson["from"] = allData.point1;
+            newJson["to"] = allData.point2;            
+          }
+          if(matrixLen === 3 && i === 1) {
+            newJson["from"] = allData.point2;
+            newJson["to"] = allData.point3;            
+          }
+          if(matrixLen === 3 && i === 2) {
+            newJson["from"] = allData.point3;
+            newJson["to"] = allData.point4;            
+          }
+        //  j = i+1;
+          result["route" + (i + 1)] = newJson;
+        }
+      }
+      result["sum"] = {
+        dest: distSum,
+        dur: durSum,
+        from: allData.point1,
+        to: allData.point4
+      };
+    }
+    console.log("Matrix Result: ", result);
+    setAllData(allData["result"] = result);
+    console.log("Matrix allData: ", allData);
+  }, [terminalPoint, point1, point2, point3, point4, matrix]);
 
   const addressChange = (searchText, num) => {
     console.log(searchText);
@@ -219,74 +275,89 @@ const ContainerDrawerDeliveryData = (props) => {
                 : '';
               console.log(point);
               if (num === 1) {
-                setPoint1({ value: option?.key, ll: point.replace(' ', ',') });
+                setPoint1({ value: option?.key, ll: point.replace(' ', ','), llm:  point.split(" ").reverse().toString()});
               }
               if (num === 2) {
-                setPoint2({ value: option?.key, ll: point.replace(' ', ',') });
+                setPoint2({ value: option?.key, ll: point.replace(' ', ','), llm:  point.split(" ").reverse().toString() });
               }
               if (num === 3) {
-                setPoint3({ value: option?.key, ll: point.replace(' ', ',') });
+                setPoint3({ value: option?.key, ll: point.replace(' ', ','), llm:  point.split(" ").reverse().toString() });
               }
               if (num === 4) {
-                setPoint4({ value: option?.key, ll: point.replace(' ', ',') });
+                setPoint4({ value: option?.key, ll: point.replace(' ', ','), llm:  point.split(" ").reverse().toString() });
               }
             }
           })
           .catch((error) => {
             console.error(error);
             if (num === 1) {
-              setPoint1({ value: '', ll: '' });
+              setPoint1({ value: '', ll: '', llm: '' });
             }
             if (num === 2) {
-              setPoint2({ value: '', ll: '' });
+              setPoint2({ value: '', ll: '', llm: '' });
             }
             if (num === 3) {
-              setPoint3({ value: '', ll: '' });
+              setPoint3({ value: '', ll: '', llm: '' });
             }
             if (num === 4) {
-              setPoint4({ value: '', ll: '' });
+              setPoint4({ value: '', ll: '', llm: '' });
             }
           });
   };
 
   const deliveryCalc = () => {
     //  console.log(point1.ll !== "" && typeof(point1.ll) !== "undefined" && point4.ll !== "" && typeof(point4.ll) !== "undefined");
-    //  console.log(point1.ll, point4.ll);
+    console.log(point1.llm, point2.llm, point3.llm, point4.llm);
     if (
-      point1.ll !== '' &&
-      typeof point1.ll !== 'undefined' &&
-      point4.ll !== '' &&
-      typeof point4.ll !== 'undefined'
+      point1.llm !== '' &&
+      point1.llm !== undefined &&
+      point4.llm !== '' &&
+      point4.llm !== undefined
     ) {
-      let origin = point1.ll;
-      let destinations = point4.ll;
-      let waypoints = point1.ll + '|' + point4.ll;
-      if (point2.ll !== '' && typeof point2.ll !== 'undefined' && point3.ll === '') {
-        let origin = point1.ll + '|' + point2.ll;
-        destinations = point2.ll + '|' + point4.ll;
-        if (point4.ll === point1.ll) {
-          point4_correct =
-            toString(toFloat(point4.ll.split(',')[0]) + 0.01) +
+
+      let origin = point1.llm;
+      let destinations = point4.llm;
+      let waypoints = point1.llm + '|' + point4.llm;
+      if (
+        point2.llm !== '' &&
+        point2.llm !== undefined &&
+        point3.llm === ''
+      ) {
+        console.log("point2: ", point2.ll);
+        origin = point1.llm + '|' + point2.llm;
+        destinations = point2.llm + '|' + point4.llm;
+        if (point4.llm === point1.llm) {
+          const point4_correct =
+            toString(parseFloat(point4.llm.split(',')[0]) + 0.01) +
             ',' +
-            toString(toFloat(point4.ll.split(',')[1]) + 0.01);
-          let waypoints = point1.ll + '|' + point2.ll + '|' + point4_correct;
+            toString(parseFloat(point4.llm.split(',')[1]) + 0.01);
+          waypoints = point1.llm + '|' + point2.llm + '|' + point4_correct;
         } else {
-          let waypoints = point1.ll + '|' + point2.ll + '|' + point4.ll;
+          waypoints = point1.llm + '|' + point2.llm + '|' + point4.llm;
         }
       }
       if (
-        point2.ll !== '' &&
-        typeof point2 !== 'undefined' &&
-        point3.ll !== '' &&
-        typeof point3.ll !== 'undefined'
+        point2.llm !== '' &&
+        point2.llm !== undefined &&
+        point3.llm !== '' &&
+        point3.llm !== undefined
       ) {
-        let origin = point1.ll + '|' + point2.ll + '|' + point3.ll;
-        destinations = point2.ll + '|' + point3.ll + '|' + point4.ll;
-        let waypoints = point1.ll + '|' + point2.ll + '|' + point3.ll + '|' + point4.ll;
+        origin = point1.llm + '|' + point2.llm + '|' + point3.llm;
+        destinations = point2.llm + '|' + point3.llm + '|' + point4.llm;
+        if (point4.llm === point1.llm) {
+          const point4_correct =
+            toString(parseFloat(point4.llm.split(',')[0]) + 0.01) +
+            ',' +
+            toString(parseFloat(point4.llm.split(',')[1]) + 0.01);
+          waypoints = point1.llm + '|' + point2.llm + '|' + point3.llm + '|' + point4_correct;
+        } else {
+          waypoints = point1.llm + '|' + point2.llm + '|' + point3.llm + '|' + point4.llm;
+        }
       }
       // Origin: Из каждой начальной точки строятся маршруты во все конечные точки.
       // Waypoints: Точки маршрутов, указанные в десятичных градусах
-      console.log(destinations);
+      console.log("Destination: ", destinations);
+      console.log("origin: ", origin);
 
       const allData = {
         deliveryMode: deliveryMode,
@@ -325,6 +396,7 @@ const ContainerDrawerDeliveryData = (props) => {
       };
 
       console.log(allData);
+      setAllData(allData);
       // Нужно смотреть по результатам. Возможно, нужно будет считать каждый из трех маршрутов отдельно и потом складывать. Или выдавать параметр "origins" или "waypoints" списком нескольких точек.
       //  https://api.routing.yandex.net/v2/route?waypoints=54.55854415584025%2C36.12372269794301%7C56.31112%2C38.130492%7C54.41112%2C39.230492&apikey=79140fc9-4dd1-44f8-bc71-a2d91e56d631&mode=driving
       let matrix_url =
@@ -927,15 +999,19 @@ const ContainerDrawerDeliveryData = (props) => {
             </Button>
           </div>
         </Space>
-        <Map
-          terminalPoint={terminalPoint}
-          point1={point1}
-          point2={point2}
-          point3={point3}
-          point4={point4}
-          routeShow={routeShow}
-          setRouteShow={setRouteShow}
-        />
+        {point1?.ll ?
+          <Map
+            terminalPoint={terminalPoint}
+            point1={point1}
+            point2={point2}
+            point3={point3}
+            point4={point4}
+            routeShow={routeShow}
+            setRouteShow={setRouteShow}
+          />
+          :
+          <></>
+        }
       </Card>
     ),
   };

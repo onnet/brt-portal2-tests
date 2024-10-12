@@ -69,9 +69,8 @@ function Map(props) {
   const { terminalPoint, point1, point2, point3, point4, routeShow, setRouteShow} = props;
   console.log(props);
   const [data, setData] = useState();
-  const [YMaps, setYMaps] = useState();
+//  const [YMaps, setYMaps] = useState();
   const [route, setRoute] = useState({});
-  const [dataCheck, setDataCheck] = useState(1);
   const [location, setLocation] = useState({
     center: terminalPoint.split(','),
     zoom: 9,
@@ -91,37 +90,76 @@ function Map(props) {
 
   const initYmap = () => {
     console.log("initYmap", data?.ymaps, window.ymaps3);
-    if (!data?.ymaps || dataCheck === 1) {
-    //  if(window.ymaps3) {
-    //    delete window.ymaps3;
-    //  }
-        const script = document.createElement('script');
-        document.body.appendChild(script);
-        script.type = 'text/javascript';
-        script.src =
-          'https://api-maps.yandex.ru/v3/?apikey=1015371d-ef54-46df-884d-cb707b7cb9c0&lang=ru_RU';
-        script.onload = async () => {
-          console.log("useMemo", data?.ymaps, window.ymaps3);
-
-          const ymaps = window.ymaps3;
-          console.log("useMemo", data?.ymaps, window.ymaps3);
-
-          await ymaps.ready;
-          console.log("useMemo", data?.ymaps, window.ymaps3);
-
-          ymaps.getDefaultConfig().setApikeys({ router: '2773d2c7-ed62-4f19-a901-991ccfd0a93b' });
-          console.log("useMemo", data?.ymaps, window.ymaps3);
-
-          const ymaps3Reactify = await ymaps.import('@yandex/ymaps3-reactify');
-          console.log("useMemo", data?.ymaps, window.ymaps3);
-
-          const reactify = ymaps3Reactify.reactify.bindTo(React, ReactDOM);
-          console.log("useMemo", data?.ymaps, window.ymaps3);
-          setData({
-            reactify,
-            ymaps,
-          });
-          setYMaps(reactify.module(ymaps));
+    if (data === undefined || data.ymaps === undefined) {
+      console.log("initYmap", data?.ymaps, window.ymaps3);
+      //  if(window.ymaps3) {
+        //    delete window.ymaps3;
+        //  }
+        if(window.ymaps3 === undefined) {
+          console.log("window.ymaps3", window.ymaps3);
+          const script = document.createElement('script');
+          document.body.appendChild(script);
+          script.type = 'text/javascript';
+          script.async = false;
+          script.src =
+            'https://api-maps.yandex.ru/v3/?apikey=1015371d-ef54-46df-884d-cb707b7cb9c0&lang=ru_RU';
+          script.onload = async () => {
+            console.log("useMemo", data?.ymaps, window.ymaps3);
+            
+            console.log("useMemo", data?.ymaps, window.ymaps3);
+            await window.ymaps3.ready;
+            console.log("useMemo", data?.ymaps, window.ymaps3);
+            try {
+            window.ymaps3.getDefaultConfig().setApikeys({ router: '2773d2c7-ed62-4f19-a901-991ccfd0a93b' });
+            console.log("useMemo", data?.ymaps, window.ymaps3);
+            //     try {
+              //     } catch (error) {
+                //       console.error(error);
+                //     }
+              } catch(error) {
+              console.log(error);
+            }
+            const ymaps3Reactify = await window.ymaps3.import('@yandex/ymaps3-reactify');
+            console.log("useMemo", data?.ymaps, window.ymaps3);
+                
+            const reactify = ymaps3Reactify.reactify.bindTo(React, ReactDOM);
+            console.log("useMemo", data?.ymaps, window.ymaps3);
+            const ymaps = window.ymaps3;
+            console.log(reactify,ymaps);
+            setData({
+              reactify,
+              ymaps,
+            });
+          }
+        } else {
+            console.log("window.ymaps3", window.ymaps3);
+            async function updateYmap() {
+            console.log("useMemo", data?.ymaps, window.ymaps3);
+            await window.ymaps3.ready;
+            console.log("useMemo", data?.ymaps, window.ymaps3);
+            try {
+            window.ymaps3.getDefaultConfig().setApikeys({ router: '2773d2c7-ed62-4f19-a901-991ccfd0a93b' });
+            console.log("useMemo", data?.ymaps, window.ymaps3);
+            } catch(error) {
+              console.log(error);
+            }
+            //     try {
+              //     } catch (error) {
+                //       console.error(error);
+                //     }
+                
+                const ymaps3Reactify = await window.ymaps3.import('@yandex/ymaps3-reactify');
+                console.log("useMemo", data?.ymaps, window.ymaps3);
+                
+                const reactify = ymaps3Reactify.reactify.bindTo(React, ReactDOM);
+                console.log("useMemo", data?.ymaps, window.ymaps3);
+                const ymaps = window.ymaps3;
+                setData({
+                  reactify,
+                  ymaps,
+                });
+            }
+            updateYmap();
         }
     }
   }
@@ -132,10 +170,23 @@ function Map(props) {
   }, [data]);
 
   useMemo(() => {
+    console.log("useMemo", data?.ymaps, window.ymaps3);
+  }, [route]);
+
+  useEffect(() => {
     console.log("useMemo1", data?.ymaps);
     let locationMemo;
     if (data?.ymaps) {
       console.log("useMemo2", data?.ymaps);
+      if (!point1) {
+        locationMemo = {
+          //center: location.center,
+          center: terminalPoint.split(','),
+          zoom: location.zoom,
+          duration: 300,
+          point1: terminalPoint.split(','),
+        };
+      }
       if (point1.ll === '' && point4.ll === '') {
         locationMemo = {
           //center: location.center,
@@ -189,7 +240,7 @@ function Map(props) {
       }
       setLocation(locationMemo)
       console.log("route", route);
-      if (locationMemo.point1 !== '' && locationMemo.point4 !== '' && routeShow && !route?.type ) {
+      if (locationMemo.point1 !== '' && locationMemo.point4 !== '' && routeShow) {
         setRoute(fetchRoute(data.ymaps, location, setRoute));
         console.log(route);
       }
@@ -200,7 +251,7 @@ function Map(props) {
 //    console.log("useEffect: route", route);
 //  }, [route]);
 
-  if (!YMaps) {
+  if (!data?.reactify?.module(data?.ymaps)) {
     console.log("No YMaps");
     console.log("data", data);
     initYmap();
@@ -208,14 +259,14 @@ function Map(props) {
     return null;
   } else {
     console.log('data: ', data);
-    console.log('YMaps: ', YMaps);
+    console.log('YMaps: ', data?.reactify?.module(data.ymaps));
     console.log('location: ', location);
     
-    const YMap = YMaps.YMap;
-    const YMapDefaultSchemeLayer = YMaps.YMapDefaultSchemeLayer;
-    const YMapDefaultFeaturesLayer = YMaps.YMapDefaultFeaturesLayer;
-    const YMapMarker = YMaps.YMapMarker;
-    const YMapFeature = YMaps.YMapFeature;
+    const YMap = data?.reactify?.module(data.ymaps).YMap;
+    const YMapDefaultSchemeLayer = data?.reactify?.module(data.ymaps).YMapDefaultSchemeLayer;
+    const YMapDefaultFeaturesLayer = data?.reactify?.module(data.ymaps).YMapDefaultFeaturesLayer;
+    const YMapMarker = data?.reactify?.module(data.ymaps).YMapMarker;
+    const YMapFeature = data?.reactify?.module(data.ymaps).YMapFeature;
     let newLocation = location;
     if (route?.properties?.bounds) {
       newLocation.bounds = route.properties?.bounds;
@@ -229,7 +280,7 @@ function Map(props) {
         <YMap location={data.reactify.useDefault(newLocation, newLocation)}>
           <YMapDefaultSchemeLayer />
           <YMapDefaultFeaturesLayer />
-          {route?.type ?
+          {route?.type === "Feature" ?
             <YMapFeature {...route} style={lineStyle} />
             :
             <></>
