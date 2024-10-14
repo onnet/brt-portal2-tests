@@ -466,7 +466,6 @@ const ContainerDrawerDeliveryData = (props) => {
         .then((json) => {
           console.log('Response: ', json);
           const legs = json.route?.legs || [];
-          console.log('Legs: ', legs);
           let routes_req = {
             route1_dur: 0.0,
             route1_dest: 0.0,
@@ -505,7 +504,6 @@ const ContainerDrawerDeliveryData = (props) => {
                 routes_req.routeall_dest = routes_req.routeall_dest + parseFloat(steps[j].length);
                 const points = steps[j].polyline.points;
                 let newPoints = [];
-                console.log(points);
                 for(let k=0; k < points.length; k++) {
                   const p = points[k].reverse();
                   if(p[0] < routes_req.minl1) {
