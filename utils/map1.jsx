@@ -67,11 +67,11 @@ const fetchRoute = async (ymaps, location, setRoute, car_type = 'truck') => {
 };
 
 function Map(props) {
-  const { terminalPoint, point1, point2, point3, point4, routeShow, setRouteShow } = props;
+  const { terminalPoint, point1, point2, point3, point4, routeShow, route, center } = props;
   console.log(props);
   const [data, setData] = useState();
   //  const [YMaps, setYMaps] = useState();
-  const [route, setRoute] = useState({});
+//  const [route, setRoute] = useState({});
   const [location, setLocation] = useState({
     center: terminalPoint.split(','),
     zoom: 9,
@@ -183,10 +183,16 @@ function Map(props) {
     let locationMemo;
     if (data?.ymaps) {
       console.log('useMemo2', data?.ymaps);
+      console.log('center', center);
+      let centerMemo = terminalPoint.split(',');
+      if (center !== undefined) {
+        centerMemo = center;
+      }
+      console.log('centerMemo', centerMemo);
       if (!point1) {
         locationMemo = {
           //center: location.center,
-          center: terminalPoint.split(','),
+          center: centerMemo,
           zoom: location.zoom,
           duration: 300,
           point1: terminalPoint.split(','),
@@ -195,7 +201,7 @@ function Map(props) {
       if (point1.ll === '' && point4.ll === '') {
         locationMemo = {
           //center: location.center,
-          center: terminalPoint.split(','),
+          center: centerMemo,
           zoom: location.zoom,
           duration: 300,
           point1: terminalPoint.split(','),
@@ -204,7 +210,7 @@ function Map(props) {
       if (point1.ll !== '' && point4.ll === '') {
         locationMemo = {
           //center: location.center,
-          center: terminalPoint.split(','),
+          center: centerMemo,
           zoom: location.zoom,
           duration: 300,
           point1: point1.ll.split(','),
@@ -213,7 +219,7 @@ function Map(props) {
       if (point1.ll !== '' && point4.ll !== '' && point2.ll === '' && point3.ll === '') {
         locationMemo = {
           //center: location.center,
-          center: terminalPoint.split(','),
+          center: centerMemo,
           zoom: location.zoom,
           duration: 300,
           point1: point1.ll.split(','),
@@ -223,7 +229,7 @@ function Map(props) {
       if (point1.ll !== '' && point4.ll !== '' && point2.ll !== '' && point3.ll === '') {
         locationMemo = {
           //center: location.center,
-          center: terminalPoint.split(','),
+          center: centerMemo,
           zoom: location.zoom,
           duration: 300,
           point1: point1.ll.split(','),
@@ -234,7 +240,7 @@ function Map(props) {
       if (point1.ll !== '' && point4.ll !== '' && point2.ll !== '' && point3.ll !== '') {
         locationMemo = {
           //center: location.center,
-          center: terminalPoint.split(','),
+          center: centerMemo,
           zoom: location.zoom,
           duration: 300,
           point1: point1.ll.split(','),
@@ -246,7 +252,7 @@ function Map(props) {
       setLocation(locationMemo);
       console.log('route', route);
       if (locationMemo.point1 !== '' && locationMemo.point4 !== '' && routeShow) {
-        setRoute(fetchRoute(data.ymaps, location, setRoute));
+      //  setRoute(fetchRoute(data.ymaps, location, setRoute));
         console.log(route);
       }
     }
@@ -278,7 +284,7 @@ function Map(props) {
       console.log(newLocation);
     }
     console.log('route', route);
-    console.log('route length', route.type);
+    console.log('route length', route?.type);
     //  const YMapLocationRequest = YMaps.YMapLocationRequest;
     return (
       <div style={{ width: '100%', height: '50vh' }}>
