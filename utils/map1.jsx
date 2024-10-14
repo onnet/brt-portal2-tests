@@ -71,7 +71,7 @@ function Map(props) {
   console.log(props);
   const [data, setData] = useState();
   //  const [YMaps, setYMaps] = useState();
-//  const [route, setRoute] = useState({});
+  //  const [route, setRoute] = useState({});
   const [location, setLocation] = useState({
     center: terminalPoint.split(','),
     zoom: 9,
@@ -252,7 +252,7 @@ function Map(props) {
       setLocation(locationMemo);
       console.log('route', route);
       if (locationMemo.point1 !== '' && locationMemo.point4 !== '' && routeShow) {
-      //  setRoute(fetchRoute(data.ymaps, location, setRoute));
+        //  setRoute(fetchRoute(data.ymaps, location, setRoute));
         console.log(route);
       }
     }
