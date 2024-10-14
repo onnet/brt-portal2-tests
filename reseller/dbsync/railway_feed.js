@@ -47,8 +47,8 @@ const RailwayFeed = (props) => {
   }
 
   function select_img_ref(record) {
-  //  console.log("railway_feed select_img_ref record: ", record);
-  //  console.log("railway_feed select_img_ref result : ", record?.img_ref ? record?.img_ref : record?.img_ref_old);
+    //  console.log("railway_feed select_img_ref record: ", record);
+    //  console.log("railway_feed select_img_ref result : ", record?.img_ref ? record?.img_ref : record?.img_ref_old);
     return record?.img_ref ? record?.img_ref : record?.img_ref_old;
   }
 
