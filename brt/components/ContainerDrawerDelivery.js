@@ -629,7 +629,11 @@ const ContainerDrawerDeliveryData = (props) => {
                     onChange={(e) => {
                       console.log('point1 is TLCBR: ', e.target.checked);
                       if (e.target.checked) {
-                        setPoint1({ value: terminalBRFull, ll: terminalPoint, llm: terminalPointM });
+                        setPoint1({
+                          value: terminalBRFull,
+                          ll: terminalPoint,
+                          llm: terminalPointM
+                        });
                         setAutoCompleteValue1(terminalBRFull);
                         setAutoCompleteDisabled1(true);
                       } else {
@@ -723,7 +727,11 @@ const ContainerDrawerDeliveryData = (props) => {
                       onChange={(e) => {
                         console.log('point1 is TLCBR: ', e.target.checked);
                         if (e.target.checked) {
-                          setPoint2({ value: terminalBRFull, ll: terminalPoint, llm: terminalPointM });
+                          setPoint2({
+                            value: terminalBRFull,
+                            ll: terminalPoint,
+                            llm: terminalPointM
+                          });
                           setAutoCompleteValue2(terminalBRFull);
                           setAutoCompleteDisabled2(true);
                         } else {
@@ -831,11 +839,15 @@ const ContainerDrawerDeliveryData = (props) => {
                       onChange={(e) => {
                         console.log('point1 is TLCBR: ', e.target.checked);
                         if (e.target.checked) {
-                          setPoint3({ value: terminalBRFull, ll: terminalPoint, llm: terminalPointM });
+                          setPoint3({
+                            value: terminalBRFull,
+                            ll: terminalPoint,
+                            llm: terminalPointM
+                          });
                           setAutoCompleteValue3(terminalBRFull);
                           setAutoCompleteDisabled3(true);
                         } else {
-                          setPoint3({ value: '', ll: '', ll: '' });
+                          setPoint3({ value: '', ll: '', llm: '' });
                           setAutoCompleteValue3('');
                           setAutoCompleteDisabled3(false);
                         }
@@ -920,7 +932,11 @@ const ContainerDrawerDeliveryData = (props) => {
                     onChange={(e) => {
                       console.log('point4 is TLCBR: ', e.target.checked);
                       if (e.target.checked) {
-                        setPoint4({ value: terminalBRFull, ll: terminalPoint, llm: terminalPointM });
+                        setPoint4({
+                          value: terminalBRFull,
+                          ll: terminalPoint,
+                          llm: terminalPointM
+                        });
                         setAutoCompleteValue4(terminalBRFull);
                         setAutoCompleteDisabled4(true);
                       } else {
