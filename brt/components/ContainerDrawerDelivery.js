@@ -1,4 +1,9 @@
-import { ydxSuggestMaps } from '@/pages/brt-portal/services/zbrt';
+import {
+  ydxDistanceMatrixMaps,
+  ydxGeocodeMaps,
+  ydxRouteMaps,
+  ydxSuggestMaps,
+} from '@/pages/brt-portal/services/zbrt';
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import { MinusCircleOutlined, PlusCircleOutlined } from '@ant-design/icons';
@@ -262,15 +267,17 @@ const ContainerDrawerDeliveryData = (props) => {
   const onAutoCompleteSelect = (data, option, num) => {
     setRouteShow(false);
     console.log('onSelect', data, option.key);
-    const url =
-      'https://geocode-maps.yandex.ru/1.x/' +
-      '?sco=latlong&format=json' +
-      '&apikey=1015371d-ef54-46df-884d-cb707b7cb9c0&uri=' +
+    const query_string =
+      'sco=latlong&format=json' +
+      //     '&apikey=1015371d-ef54-46df-884d-cb707b7cb9c0&uri=' +
       option.key;
     !option?.key || typeof option?.key === 'undefined'
       ? console.log("don't have uri")
-      : fetch(url)
-          .then((response) => response.json())
+      : ydxGeocodeMaps({
+          account_id: child_account.data?.id,
+          method: 'GET',
+          query_string,
+        })
           .then((json) => {
             console.log('Response: ', json);
             //  json.response.GeoObjectCollection?.featureMember[0]?.GeoObject?.metaDataProperty?.Point
@@ -416,18 +423,22 @@ const ContainerDrawerDeliveryData = (props) => {
 
       // Нужно смотреть по результатам. Возможно, нужно будет считать каждый из трех маршрутов отдельно и потом складывать. Или выдавать параметр "origins" или "waypoints" списком нескольких точек.
       //  https://api.routing.yandex.net/v2/route?waypoints=54.55854415584025%2C36.12372269794301%7C56.31112%2C38.130492%7C54.41112%2C39.230492&apikey=79140fc9-4dd1-44f8-bc71-a2d91e56d631&mode=driving
-      let matrix_url =
-        'https://api.routing.yandex.net/v2/distancematrix?origins=' +
+      //    let matrix_url =
+      //      'https://api.routing.yandex.net/v2/distancematrix?origins=' +
+      let matrix_qs =
+        'origins=' +
         origin +
         '&destinations=' +
         destinations + // "25.225335,55.254270|25.230278,55.261586"
-        '&apikey=2773d2c7-ed62-4f19-a901-991ccfd0a93b' +
+        //      '&apikey=2773d2c7-ed62-4f19-a901-991ccfd0a93b' +
         '&mode=' +
         deliveryMode;
-      let route_url =
-        'https://api.routing.yandex.net/v2/route?waypoints=' +
+      //    let route_url =
+      //      'https://api.routing.yandex.net/v2/route?waypoints=' +
+      let route_qs =
+        'waypoints=' +
         waypoints +
-        '&apikey=2773d2c7-ed62-4f19-a901-991ccfd0a93b' +
+        //      '&apikey=2773d2c7-ed62-4f19-a901-991ccfd0a93b' +
         '&mode=' +
         deliveryMode;
       if (timeStart !== '' && Date.parse(timeStart) > Date.now() + 3600) {
@@ -450,8 +461,14 @@ const ContainerDrawerDeliveryData = (props) => {
         matrix_url += '&length=' + truckLength;
         route_url += '&length=' + truckLength;
       }
-      fetch(matrix_url)
-        .then((response) => response.json())
+      //      fetch(matrix_url)
+      //        .then((response) => response.json())
+      //        .then((json) => {
+      ydxDistanceMatrixMaps({
+        account_id: child_account.data?.id,
+        method: 'GET',
+        matrix_qs,
+      })
         .then((json) => {
           console.log('Response: ', json);
           setMatrix(json);
@@ -461,8 +478,14 @@ const ContainerDrawerDeliveryData = (props) => {
           console.error(error);
         });
 
-      fetch(route_url)
-        .then((response) => response.json())
+      //      fetch(route_url)
+      //        .then((response) => response.json())
+      //        .then((json) => {
+      ydxRouteMaps({
+        account_id: child_account.data?.id,
+        method: 'GET',
+        route_qs,
+      })
         .then((json) => {
           console.log('Response: ', json);
           const legs = json.route?.legs || [];
