@@ -153,9 +153,14 @@ export default [
             component: './brt-portal/brt/autovizit',
           },
           {
-            name: 'delivery',
-            path: '/int/brt/applications/delivery',
-            component: './brt-portal/brt/delivery',
+            name: 'transport_services',
+            path: '/int/brt/applications/transport_services',
+            component: './brt-portal/brt/transport_services',
+          },
+          {
+            name: 'bonded_warehouse',
+            path: '/int/brt/applications/bonded_warehouse',
+            component: './brt-portal/brt/bonded_warehouse',
           },
           {
             name: 'dogovors',

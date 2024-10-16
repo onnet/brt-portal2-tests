@@ -13,7 +13,7 @@ import styles from './style.less';
 
 const { RangePicker } = DatePicker;
 
-const Delivery = (props) => {
+const TransportServices = (props) => {
   const { settings } = props;
   const { formatMessage } = useIntl();
   const [isCntDrawerDeliveryVisible, setIsCntDrawerDeliveryVisible] = useState(false);
@@ -32,8 +32,8 @@ const Delivery = (props) => {
     <PageContainer
       breadcrumb={false}
       title={formatMessage({
-        id: 'menu.accounts.applications.delivery',
-        defaultMessage: 'Delivery',
+        id: 'menu.accounts.applications.transport_services',
+        defaultMessage: 'Transport Services',
       })}
       extra={<PageContainerExtra />}
       key="pagewrapper"
@@ -111,4 +111,4 @@ export default connect(
     brt_child_account,
     settings,
   }),
-)(Delivery);
+)(TransportServices);
