@@ -58,8 +58,8 @@ const ContainerDrawerDeliveryData = (props) => {
   const [deliveryMode, setDeliveryMode] = useState('truck');
   const [avoidTolls, setAvoidTolls] = useState(false);
   const [timeStart, setTimeStart] = useState('');
-  const [truckWeight, setTruckWeight] = useState('');
-  const [truckLength, setTruckLength] = useState('');
+  const [truckWeight, setTruckWeight] = useState(0);
+  const [truckLength, setTruckLength] = useState(0);
   const [point1, setPoint1] = useState({
     value: terminalBRFull,
     ll: terminalPoint,
@@ -92,12 +92,12 @@ const ContainerDrawerDeliveryData = (props) => {
   const [allData, setAllData] = useState({});
   const [routeShow, setRouteShow] = useState(false);
 
-  console.log('Weight', selectedContainer.container?.brutto_weight);
-  console.log('Length', selectedContainer.container?.cnt_length);
+  console.log('Weight', selectedContainer?.container?.brutto_weight);
+  console.log('Length', selectedContainer?.container?.cnt_length);
 
   useEffect(() => {
-    setTruckWeight(selectedContainer.container?.brutto_weight);
-    setTruckLength(selectedContainer.container?.cnt_length);
+    setTruckWeight(selectedContainer?.container?.brutto_weight);
+    setTruckLength(selectedContainer?.container?.cnt_length);
   }, [selectedContainer]);
 
   useEffect(() => {
@@ -612,17 +612,8 @@ const ContainerDrawerDeliveryData = (props) => {
     },
   ];
 
-  const onFinishFailed = (errorInfo) => {
-    console.log('Failed:', errorInfo);
-  };
-
   const onCloseSubmit = () => {
     formRef.current.submit();
-  };
-
-  const onFinish = (values) => {
-    console.log(values);
-    //  formRef.current.resetFields();
   };
 
   const inputStyle = { maxWidth: '100%' };
@@ -1175,7 +1166,7 @@ const ContainerDrawerDeliveryData = (props) => {
             </b>
           </>
         ) : (
-          <span>null</span>
+          <span></span>
         )
       }
       width={isSmallDevice ? '100%' : '50%'}

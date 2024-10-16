@@ -140,7 +140,32 @@ export default [
           },
         ],
       },
-
+      {
+        path: '/int/brt/applications',
+        name: 'applications',
+        icon: 'UserSwitchOutlined',
+        authority: ['reseller', '!superduper_admin'],
+        //     authority: ['354c50fb268bf2da40e317dee90f7de3', 'acff8fd6047d4c81dfeb0d4719342484'],
+        routes: [
+          {
+            name: 'autovizit',
+            path: '/int/brt/applications/autovizit',
+            component: './brt-portal/brt/autovizit',
+          },
+          {
+            name: 'delivery',
+            path: '/int/brt/applications/delivery',
+            component: './brt-portal/brt/delivery',
+          },
+          {
+            name: 'dogovors',
+            icon: 'container',
+            path: '/int/brt/applications/new_applications',
+            component: './brt-portal/reseller/dbsync/new_applications',
+            authority: ['reseller', '!superduper_admin', '!brt_child_selected'],
+          },
+        ]
+      },
       {
         authority: ['reseller_messages'],
         name: 'messages',
@@ -174,13 +199,6 @@ export default [
     icon: 'search',
     path: '/int/lookup',
     component: './brt-portal/brt/entities_lookup',
-    authority: ['reseller', '!superduper_admin'],
-  },
-  {
-    name: 'new_applications',
-    icon: 'container',
-    path: '/int/new_applications',
-    component: './brt-portal/reseller/dbsync/new_applications',
     authority: ['reseller', '!superduper_admin'],
   },
   {
