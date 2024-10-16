@@ -645,16 +645,16 @@ const ContainerDrawerDeliveryData = (props) => {
       defaultMessage: 'Edit',
     }),
     children: (
-      <Card hoverable className={styles.card} {...cardProps}>
-        <Space
-          direction="vertical"
-          style={{
-            width: '100%',
-            minWidth: 200,
-          }}
-        >
-          <Row gutter={24}>
-            <Col span={24}>
+      <Space
+        direction="vertical"
+        style={{
+          width: '100%',
+          minWidth: 200,
+        }}
+      >
+        <Row gutter={24}>
+          <Col span={24}>
+            <Card hoverable className={styles.card} {...cardProps}>
               <Flex wrap justify="space-between" align="center">
                 <Space direction="vertical" style={{ width: '20%' }}>
                   {formatMessage({ id: 'core.Delivery_mode', defaultMessage: 'Car type' })}
@@ -696,21 +696,11 @@ const ContainerDrawerDeliveryData = (props) => {
                     }}
                   />
                 </Space>
-                <Space direction="vertical" style={{ width: '40%' }}>
-                  {formatMessage({ id: 'core.Delivery_date', defaultMessage: 'Date/Time' })}
-                  <DatePicker
-                    //          ref={refDatePicker}
-                    format="YYYY-MM-DD hh:mm"
-                    onChange={(date, dateString) => {
-                      console.log('delivery_datetime: ', dateString);
-                      setTimeStart(dateString);
-                    }}
-                    showTime={{ use12Hours: false }}
-                  />
-                </Space>
               </Flex>
-            </Col>
-            <Col span={24}>
+            </Card>
+          </Col>
+          <Col span={24}>
+            <Card hoverable className={styles.card} {...cardProps}>
               <Space direction="vertical" style={{ width: '100%', marginTop: 10 }}>
                 <div>Точка начала маршрута</div>
                 <Flex wrap justify="space-between" align="center">
@@ -803,12 +793,29 @@ const ContainerDrawerDeliveryData = (props) => {
                   </Space>
                 </Flex>
               </Space>
-            </Col>
-
-            <Col span={24}>
-              {point2Visible === 'none' ? (
-                <></>
-              ) : (
+            </Card>
+          </Col>
+          <Col span={24}>
+            <Card hoverable className={styles.card} {...cardProps}>
+              <Space style={{ width: '100%' }}>
+                  {formatMessage({ id: 'core.Delivery_date', defaultMessage: 'Date/Time' })}
+                  <DatePicker
+                    //          ref={refDatePicker}
+                    format="YYYY-MM-DD hh:mm"
+                    onChange={(date, dateString) => {
+                      console.log('delivery_datetime: ', dateString);
+                      setTimeStart(dateString);
+                    }}
+                    showTime={{ use12Hours: false }}
+                  />
+                </Space>
+            </Card>
+          </Col>
+          <Col span={24}>
+            {point2Visible === 'none' ? (
+              <></>
+            ) : (
+              <Card hoverable className={styles.card} {...cardProps}>
                 <Space direction="vertical" style={{ width: '100%', marginTop: 15 }}>
                   <div>Вторая точка маршрута</div>
                   <Flex wrap justify="space-between" align="center">
@@ -915,12 +922,14 @@ const ContainerDrawerDeliveryData = (props) => {
                     </Flex>
                   </Flex>
                 </Space>
-              )}
-            </Col>
-            <Col span={24}>
-              {point3Visible === 'none' ? (
-                <></>
-              ) : (
+              </Card>
+            )}
+          </Col>
+          <Col span={24}>
+            {point3Visible === 'none' ? (
+              <></>
+            ) : (
+              <Card hoverable className={styles.card} {...cardProps}>
                 <Space direction="vertical" style={{ width: '100%', marginTop: 15 }}>
                   <div>Третья точка маршрута</div>
                   <Flex wrap justify="space-between" align="center">
@@ -1011,9 +1020,11 @@ const ContainerDrawerDeliveryData = (props) => {
                     </Space>
                   </Flex>
                 </Space>
-              )}
-            </Col>
-            <Col span={24}>
+              </Card>
+            )}
+          </Col>
+          <Col span={24}>
+            <Card hoverable className={styles.card} {...cardProps}>
               <Space direction="vertical" style={{ width: '100%', marginTop: 15 }}>
                 <div>Точка окончания маршрута</div>
                 <Flex wrap justify="space-between" align="center">
@@ -1096,31 +1107,34 @@ const ContainerDrawerDeliveryData = (props) => {
                   </Space>
                 </Flex>
               </Space>
-            </Col>
-            <Col span={12}>
-              <Space direction="vertical" style={{ width: '100%', marginTop: 15 }}>
-                {formatMessage({
-                  id: 'core.Delivery_avoid_tolls',
-                  defaultMessage: "Don't use Toll roads?",
-                })}
-                <Checkbox
-                  onChange={(e) => {
-                    console.log('avoid_tolls: ', e.target.checked);
-                    setAvoidTolls(e.target.checked);
-                  }}
-                  checked={avoidTolls}
-                />
-              </Space>
-            </Col>
-            <Col span={12}>
-              <Button onClick={deliveryCalc} type="primary" style={{ marginTop: 15 }}>
-                {formatMessage({
-                  id: 'core.Delivery_calc',
-                  defaultMessage: 'Calculate',
-                })}
-              </Button>
-            </Col>
-          </Row>
+            </Card>
+          </Col>
+          <Col span={24}>
+            <Card hoverable className={styles.card} {...cardProps}>
+                <Flex justify='space-around' style={{ width: '100%', marginTop: 15 }}>
+                  <Space>
+                    {formatMessage({
+                      id: 'core.Delivery_avoid_tolls',
+                      defaultMessage: "Don't use Toll roads?",
+                    })}
+                    <Checkbox
+                      onChange={(e) => {
+                        console.log('avoid_tolls: ', e.target.checked);
+                        setAvoidTolls(e.target.checked);
+                      }}
+                      checked={avoidTolls}
+                    />
+                    </Space>
+                  <Button onClick={deliveryCalc} type="primary" style={{ marginTop: 15 }}>
+                    {formatMessage({
+                      id: 'core.Delivery_calc',
+                      defaultMessage: 'Calculate',
+                    })}
+                  </Button>
+                </Flex>
+            </Card>
+          </Col>
+        </Row>
           <div
             style={{
               textAlign: 'right',
@@ -1133,23 +1147,22 @@ const ContainerDrawerDeliveryData = (props) => {
               })}
             </Button>
           </div>
-        </Space>
         {point1?.ll ? (
           <Map
-            terminalPoint={terminalPoint}
-            point1={point1}
-            point2={point2}
-            point3={point3}
-            point4={point4}
-            routeShow={routeShow}
-            setRouteShow={setRouteShow}
-            route={route}
-            center={routes.center}
+          terminalPoint={terminalPoint}
+          point1={point1}
+          point2={point2}
+          point3={point3}
+          point4={point4}
+          routeShow={routeShow}
+          setRouteShow={setRouteShow}
+          route={route}
+          center={routes.center}
           />
         ) : (
           <></>
         )}
-      </Card>
+      </Space>
     ),
   };
 
