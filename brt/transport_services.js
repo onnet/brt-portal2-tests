@@ -1,13 +1,13 @@
-import { DatePicker, Space, Card, Table } from 'antd';
-import { connect, useIntl } from 'umi';
-import { CheckOutlined, CloseOutlined, EditOutlined, UserAddOutlined } from '@ant-design/icons';
-import { Fragment, useEffect, useState } from 'react';
+import { UserAddOutlined } from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
+import { Card, DatePicker } from 'antd';
+import { Fragment, useState } from 'react';
+import { connect, useIntl } from 'umi';
 //import ContainerDrawer from './components/ContainerDrawer';
 //import BRTCargoes from './cargoes/cargoes_lookup';
-import PageContainerExtra from './components/PageContainerExtra';
-import ContainerDrawerDelivery from './components/ContainerDrawerDelivery';
 import { cardProps } from '@/pages/brt-portal/utils/props';
+import ContainerDrawerDelivery from './components/ContainerDrawerDelivery';
+import PageContainerExtra from './components/PageContainerExtra';
 import styles from './style.less';
 //import { columns } from './containers/columns_lookup';
 
@@ -19,13 +19,13 @@ const TransportServices = (props) => {
   const [isCntDrawerDeliveryVisible, setIsCntDrawerDeliveryVisible] = useState(false);
 
   const onDrawerDeliveryOpen = (record) => {
-//    setSelectedContainer(record);
+    //    setSelectedContainer(record);
     setIsCntDrawerDeliveryVisible(true);
   };
 
   const onDrawerDeliveryClose = () => {
     setIsCntDrawerDeliveryVisible(false);
-//    setSelectedContainer(false);
+    //    setSelectedContainer(false);
   };
 
   return (
@@ -57,16 +57,14 @@ const TransportServices = (props) => {
           }
           description={
             <Fragment>
-              <dir>
-                История доставок. Можно открыть и редактировать.
-              </dir>
+              <dir>История доставок. Можно открыть и редактировать.</dir>
               <ContainerDrawerDelivery
                 onDrawerDeliveryClose={onDrawerDeliveryClose}
                 isCntDrawerDeliveryVisible={isCntDrawerDeliveryVisible}
               />
             </Fragment>
           }
-          />
+        />
       </Card>
       <Card hoverable className={styles.card} {...cardProps}>
         <Card.Meta
@@ -87,9 +85,7 @@ const TransportServices = (props) => {
           }
           description={
             <Fragment>
-              <dir>
-                История доставок. Можно открыть и редактировать.
-              </dir>
+              <dir>История доставок. Можно открыть и редактировать.</dir>
               <ContainerDrawerDelivery
                 onDrawerDeliveryClose={onDrawerDeliveryClose}
                 isCntDrawerDeliveryVisible={isCntDrawerDeliveryVisible}
