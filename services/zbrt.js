@@ -996,3 +996,19 @@ export function zbrtNewStakeholderAttachment(params) {
 export function ydxSuggestMaps(params) {
   return kzRequest(`${accountsUrl(params)}/ydx/suggest?${params.query_string}`, params);
 }
+
+export function ydxGeocodeMaps(params) {
+  return kzRequest(`${accountsUrl(params)}/ydx/geocode?${params.query_string}`, params);
+}
+
+export function ydxDistanceMatrixMaps(params) {
+  return kzRequest(`${accountsUrl(params)}/ydx/distancematrix?${params.query_string}`, params);
+}
+
+export function ydxRouteMaps(params) {
+  return kzRequest(`${accountsUrl(params)}/ydx/route?${params.query_string}`, params);
+}
+
+export function ydxAPIMaps(params) {
+  return kzRequest(`${accountsUrl(params)}/ydx/apimaps?${params.query_string}`, params);
+}

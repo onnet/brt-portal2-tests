@@ -1,4 +1,9 @@
-import { ydxSuggestMaps } from '@/pages/brt-portal/services/zbrt';
+import {
+  ydxDistanceMatrixMaps,
+  ydxGeocodeMaps,
+  ydxRouteMaps,
+  ydxSuggestMaps,
+} from '@/pages/brt-portal/services/zbrt';
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import { MinusCircleOutlined, PlusCircleOutlined } from '@ant-design/icons';
@@ -262,15 +267,17 @@ const ContainerDrawerDeliveryData = (props) => {
   const onAutoCompleteSelect = (data, option, num) => {
     setRouteShow(false);
     console.log('onSelect', data, option.key);
-    const url =
-      'https://geocode-maps.yandex.ru/1.x/' +
-      '?sco=latlong&format=json' +
-      '&apikey=1015371d-ef54-46df-884d-cb707b7cb9c0&uri=' +
+    const query_string =
+      'sco=latlong&format=json' +
+      //     '&apikey=1015371d-ef54-46df-884d-cb707b7cb9c0&uri=' +
       option.key;
     !option?.key || typeof option?.key === 'undefined'
       ? console.log("don't have uri")
-      : fetch(url)
-          .then((response) => response.json())
+      : ydxGeocodeMaps({
+          account_id: child_account.data?.id,
+          method: 'GET',
+          query_string,
+        })
           .then((json) => {
             console.log('Response: ', json);
             //  json.response.GeoObjectCollection?.featureMember[0]?.GeoObject?.metaDataProperty?.Point
@@ -416,18 +423,22 @@ const ContainerDrawerDeliveryData = (props) => {
 
       // Нужно смотреть по результатам. Возможно, нужно будет считать каждый из трех маршрутов отдельно и потом складывать. Или выдавать параметр "origins" или "waypoints" списком нескольких точек.
       //  https://api.routing.yandex.net/v2/route?waypoints=54.55854415584025%2C36.12372269794301%7C56.31112%2C38.130492%7C54.41112%2C39.230492&apikey=79140fc9-4dd1-44f8-bc71-a2d91e56d631&mode=driving
-      let matrix_url =
-        'https://api.routing.yandex.net/v2/distancematrix?origins=' +
+      //    let matrix_url =
+      //      'https://api.routing.yandex.net/v2/distancematrix?origins=' +
+      let matrix_qs =
+        'origins=' +
         origin +
         '&destinations=' +
         destinations + // "25.225335,55.254270|25.230278,55.261586"
-        '&apikey=2773d2c7-ed62-4f19-a901-991ccfd0a93b' +
+        //      '&apikey=2773d2c7-ed62-4f19-a901-991ccfd0a93b' +
         '&mode=' +
         deliveryMode;
-      let route_url =
-        'https://api.routing.yandex.net/v2/route?waypoints=' +
+      //    let route_url =
+      //      'https://api.routing.yandex.net/v2/route?waypoints=' +
+      let route_qs =
+        'waypoints=' +
         waypoints +
-        '&apikey=2773d2c7-ed62-4f19-a901-991ccfd0a93b' +
+        //      '&apikey=2773d2c7-ed62-4f19-a901-991ccfd0a93b' +
         '&mode=' +
         deliveryMode;
       if (timeStart !== '' && Date.parse(timeStart) > Date.now() + 3600) {
@@ -450,8 +461,14 @@ const ContainerDrawerDeliveryData = (props) => {
         matrix_url += '&length=' + truckLength;
         route_url += '&length=' + truckLength;
       }
-      fetch(matrix_url)
-        .then((response) => response.json())
+      //      fetch(matrix_url)
+      //        .then((response) => response.json())
+      //        .then((json) => {
+      ydxDistanceMatrixMaps({
+        account_id: child_account.data?.id,
+        method: 'GET',
+        matrix_qs,
+      })
         .then((json) => {
           console.log('Response: ', json);
           setMatrix(json);
@@ -460,9 +477,15 @@ const ContainerDrawerDeliveryData = (props) => {
         .catch((error) => {
           console.error(error);
         });
-      
-      fetch(route_url)
-        .then((response) => response.json())
+
+      //      fetch(route_url)
+      //        .then((response) => response.json())
+      //        .then((json) => {
+      ydxRouteMaps({
+        account_id: child_account.data?.id,
+        method: 'GET',
+        route_qs,
+      })
         .then((json) => {
           console.log('Response: ', json);
           const legs = json.route?.legs || [];
@@ -482,21 +505,21 @@ const ContainerDrawerDeliveryData = (props) => {
             suml1: 0.0,
             suml2: 0.0,
             coordinates: [],
-            count: 0
-          }
-          for(let i=0; i < legs.length; i++) {
-            if(legs[0].status === "OK") {
+            count: 0,
+          };
+          for (let i = 0; i < legs.length; i++) {
+            if (legs[0].status === 'OK') {
               const steps = legs[i].steps;
-              for(let j=0; j < steps.length; j++) {
-                if(i === 0) {
+              for (let j = 0; j < steps.length; j++) {
+                if (i === 0) {
                   routes_req.route1_dur = routes_req.route1_dur + parseFloat(steps[j].duration);
                   routes_req.route1_dest = routes_req.route1_dest + parseFloat(steps[j].length);
                 }
-                if(i === 1) {
+                if (i === 1) {
                   routes_req.route2_dur = routes_req.route2_dur + parseFloat(steps[j].duration);
                   routes_req.route2_dest = routes_req.route2_dest + parseFloat(steps[j].length);
                 }
-                if(i === 2) {
+                if (i === 2) {
                   routes_req.route3_dur = routes_req.route3_dur + parseFloat(steps[j].duration);
                   routes_req.route3_dest = routes_req.route3_dest + parseFloat(steps[j].length);
                 }
@@ -504,18 +527,18 @@ const ContainerDrawerDeliveryData = (props) => {
                 routes_req.routeall_dest = routes_req.routeall_dest + parseFloat(steps[j].length);
                 const points = steps[j].polyline.points;
                 let newPoints = [];
-                for(let k=0; k < points.length; k++) {
+                for (let k = 0; k < points.length; k++) {
                   const p = points[k].reverse();
-                  if(p[0] < routes_req.minl1) {
+                  if (p[0] < routes_req.minl1) {
                     routes_req.minl1 = p[0];
                   }
-                  if(p[1] < routes_req.minl2) {
+                  if (p[1] < routes_req.minl2) {
                     routes_req.minl2 = p[1];
                   }
-                  if(p[0] > routes_req.maxl1) {
+                  if (p[0] > routes_req.maxl1) {
                     routes_req.maxl1 = p[0];
                   }
-                  if(p[1] > routes_req.maxl2) {
+                  if (p[1] > routes_req.maxl2) {
                     routes_req.maxl2 = p[1];
                   }
                   routes_req.suml1 += p[0];
@@ -527,37 +550,33 @@ const ContainerDrawerDeliveryData = (props) => {
             }
           }
           routes_req.count = routes_req.coordinates.length;
-          routes_req.center = toString(routes_req.suml1/routes_req.count) + "," + toString(routes_req.suml2/routes_req.count);
+          routes_req.center =
+            toString(routes_req.suml1 / routes_req.count) +
+            ',' +
+            toString(routes_req.suml2 / routes_req.count);
           console.log(routes_req);
           setRoutes(routes_req);
 
           const routeFeature = {
-            "type": "Feature",
-            "id": "ymaps3x0-route-truck-feature-0",
-            "geometry": {
-                "type": "LineString",
-                "coordinates": routes_req.coordinates
+            type: 'Feature',
+            id: 'ymaps3x0-route-truck-feature-0',
+            geometry: {
+              type: 'LineString',
+              coordinates: routes_req.coordinates,
             },
-            "properties": {
-                "flags": {
-                    "hasTolls": avoidTolls,
-                    "hasNonTransactionalTolls": avoidTolls
-                },
-                "bounds": [
-                    [
-                      routes_req.minl1,
-                      routes_req.minl2
-                    ],
-                    [
-                      routes_req.maxl1,
-                      routes_req.maxl2
-                    ]
-                ]
-            }
-          }
+            properties: {
+              flags: {
+                hasTolls: avoidTolls,
+                hasNonTransactionalTolls: avoidTolls,
+              },
+              bounds: [
+                [routes_req.minl1, routes_req.minl2],
+                [routes_req.maxl1, routes_req.maxl2],
+              ],
+            },
+          };
           console.log(routeFeature);
           setRoute(routeFeature);
-
 
           //  setRoute(json);
         })
@@ -717,7 +736,7 @@ const ContainerDrawerDeliveryData = (props) => {
                         setPoint1({
                           value: terminalBRFull,
                           ll: terminalPoint,
-                          llm: terminalPointM
+                          llm: terminalPointM,
                         });
                         setAutoCompleteValue1(terminalBRFull);
                         setAutoCompleteDisabled1(true);
@@ -815,7 +834,7 @@ const ContainerDrawerDeliveryData = (props) => {
                           setPoint2({
                             value: terminalBRFull,
                             ll: terminalPoint,
-                            llm: terminalPointM
+                            llm: terminalPointM,
                           });
                           setAutoCompleteValue2(terminalBRFull);
                           setAutoCompleteDisabled2(true);
@@ -927,7 +946,7 @@ const ContainerDrawerDeliveryData = (props) => {
                           setPoint3({
                             value: terminalBRFull,
                             ll: terminalPoint,
-                            llm: terminalPointM
+                            llm: terminalPointM,
                           });
                           setAutoCompleteValue3(terminalBRFull);
                           setAutoCompleteDisabled3(true);
@@ -1020,7 +1039,7 @@ const ContainerDrawerDeliveryData = (props) => {
                         setPoint4({
                           value: terminalBRFull,
                           ll: terminalPoint,
-                          llm: terminalPointM
+                          llm: terminalPointM,
                         });
                         setAutoCompleteValue4(terminalBRFull);
                         setAutoCompleteDisabled4(true);
