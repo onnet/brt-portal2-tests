@@ -110,7 +110,6 @@ function Map(props) {
           query_string: 'lang=ru_RU',
         }).then((json) => {
           console.log('Response!!!!!!!!!!!!!!!!! data: ', json.data);
-          console.log('window.ymaps3', window.ymaps3);
           console.log('IAM4', window?.ymaps3);
           const script = document.createElement('script');
           console.log('IAM5', window?.ymaps3);
@@ -157,10 +156,6 @@ function Map(props) {
           } catch (error) {
             console.log(error);
           }
-          //     try {
-          //     } catch (error) {
-          //       console.error(error);
-          //     }
 
           const ymaps3Reactify = await window.ymaps3.import('@yandex/ymaps3-reactify');
           console.log('useMemo', data?.ymaps, window.ymaps3);
