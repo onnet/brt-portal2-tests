@@ -267,10 +267,7 @@ const ContainerDrawerDeliveryData = (props) => {
   const onAutoCompleteSelect = (data, option, num) => {
     setRouteShow(false);
     console.log('onSelect', data, option.key);
-    const query_string =
-      'sco=latlong&format=json' +
-      //     '&apikey=1015371d-ef54-46df-884d-cb707b7cb9c0&uri=' +
-      option.key;
+    const query_string = 'sco=latlong' + '&format=json' + '&uri=' + option.key;
     !option?.key || typeof option?.key === 'undefined'
       ? console.log("don't have uri")
       : ydxGeocodeMaps({
@@ -279,11 +276,15 @@ const ContainerDrawerDeliveryData = (props) => {
           query_string,
         })
           .then((json) => {
-            console.log('Response: ', json);
+            console.log('Response: ', json?.data);
             //  json.response.GeoObjectCollection?.featureMember[0]?.GeoObject?.metaDataProperty?.Point
-            if (json.response && json.response?.GeoObjectCollection?.featureMember.length > 0) {
-              let point = json.response.GeoObjectCollection?.featureMember[0]?.GeoObject?.Point
-                ? json.response.GeoObjectCollection?.featureMember[0]?.GeoObject?.Point?.pos
+            if (
+              json?.data?.response &&
+              json?.data?.response?.GeoObjectCollection?.featureMember.length > 0
+            ) {
+              let point = json?.data?.response.GeoObjectCollection?.featureMember[0]?.GeoObject
+                ?.Point
+                ? json?.data?.response.GeoObjectCollection?.featureMember[0]?.GeoObject?.Point?.pos
                 : '';
               console.log(point);
               if (num === 1) {
@@ -446,20 +447,20 @@ const ContainerDrawerDeliveryData = (props) => {
         console.log(Date.parse(timeStart));
         const departureTimeUnix = Math.floor(Date.parse(timeStart) / 1000);
         console.log('departure_time_unix: ', departureTimeUnix);
-        matrix_url += '&departure_time=' + departureTimeUnix;
-        route_url += '&departure_time=' + departureTimeUnix;
+        matrix_qs += '&departure_time=' + departureTimeUnix;
+        route_qs += '&departure_time=' + departureTimeUnix;
       }
       if (avoidTolls) {
-        matrix_url += '&avoid_tolls=true';
-        route_url += '&avoid_tolls=true';
+        matrix_qs += '&avoid_tolls=true';
+        route_qs += '&avoid_tolls=true';
       }
       if (deliveryMode === 'truck' && truckWeight !== '') {
-        matrix_url += '&weight=' + truckWeight;
-        route_url += '&weight=' + truckWeight;
+        matrix_qs += '&weight=' + truckWeight;
+        route_qs += '&weight=' + truckWeight;
       }
       if (deliveryMode === 'truck' && truckWeight !== '') {
-        matrix_url += '&length=' + truckLength;
-        route_url += '&length=' + truckLength;
+        matrix_qs += '&length=' + truckLength;
+        route_qs += '&length=' + truckLength;
       }
       //      fetch(matrix_url)
       //        .then((response) => response.json())

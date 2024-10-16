@@ -1,3 +1,6 @@
+import { ydxAPIMaps } from '@/pages/brt-portal/services/zbrt';
+import { getDvaApp } from 'umi';
+
 import { EnvironmentOutlined } from '@ant-design/icons';
 import React, { useEffect, useMemo, useState } from 'react';
 import * as ReactDOM from 'react-dom';
@@ -90,50 +93,56 @@ function Map(props) {
   };
 
   const initYmap = () => {
+    console.log('IAM1', window?.ymaps3);
     console.log('initYmap', data?.ymaps, window.ymaps3);
     if (data === undefined || data.ymaps === undefined) {
+      console.log('IAM2', window?.ymaps3);
       console.log('initYmap', data?.ymaps, window.ymaps3);
       //  if(window.ymaps3) {
       //    delete window.ymaps3;
       //  }
-      if (window.ymaps3 === undefined) {
-        console.log('window.ymaps3', window.ymaps3);
-        const script = document.createElement('script');
-        document.body.appendChild(script);
-        script.type = 'text/javascript';
-        script.async = false;
-        script.src =
-          'https://api-maps.yandex.ru/v3/?apikey=1015371d-ef54-46df-884d-cb707b7cb9c0&lang=ru_RU';
-        script.onload = async () => {
-          console.log('useMemo', data?.ymaps, window.ymaps3);
+      //if (window.ymaps3 === undefined) {
+      if (!window.ymaps3) {
+        console.log('IAM3', window?.ymaps3);
+        ydxAPIMaps({
+          account_id: getDvaApp()._store.getState().child_account.data?.id,
+          method: 'GET',
+          query_string: 'lang=ru_RU',
+        }).then((json) => {
+          console.log('Response!!!!!!!!!!!!!!!!! data: ', json.data);
+          console.log('window.ymaps3', window.ymaps3);
+          console.log('IAM4', window?.ymaps3);
+          const script = document.createElement('script');
+          console.log('IAM5', window?.ymaps3);
+          script.type = 'text/javascript';
+          script.innerHTML = json.data;
+          console.log('IAM6', window?.ymaps3);
+          if (!window.ymaps3) {
+            document.body.appendChild(script);
+            console.log('IAM7', window?.ymaps3);
+            window.ymaps3.ready.then(() => {
+              console.log('IAM8', window?.ymaps3);
+              try {
+                window.ymaps3
+                  .getDefaultConfig()
+                  .setApikeys({ router: '2773d2c7-ed62-4f19-a901-991ccfd0a93b' });
+                console.log('useMemo', data?.ymaps, window.ymaps3);
+              } catch (error) {
+                console.log(error);
+              }
 
-          console.log('useMemo', data?.ymaps, window.ymaps3);
-          await window.ymaps3.ready;
-          console.log('useMemo', data?.ymaps, window.ymaps3);
-          try {
-            window.ymaps3
-              .getDefaultConfig()
-              .setApikeys({ router: '2773d2c7-ed62-4f19-a901-991ccfd0a93b' });
-            console.log('useMemo', data?.ymaps, window.ymaps3);
-            //     try {
-            //     } catch (error) {
-            //       console.error(error);
-            //     }
-          } catch (error) {
-            console.log(error);
+              window.ymaps3.import('@yandex/ymaps3-reactify').then((ymaps3Reactify) => {
+                const reactify = ymaps3Reactify.reactify.bindTo(React, ReactDOM);
+                const ymaps = window.ymaps3;
+                console.log(reactify, ymaps);
+                setData({
+                  reactify,
+                  ymaps,
+                });
+              });
+            });
           }
-          const ymaps3Reactify = await window.ymaps3.import('@yandex/ymaps3-reactify');
-          console.log('useMemo', data?.ymaps, window.ymaps3);
-
-          const reactify = ymaps3Reactify.reactify.bindTo(React, ReactDOM);
-          console.log('useMemo', data?.ymaps, window.ymaps3);
-          const ymaps = window.ymaps3;
-          console.log(reactify, ymaps);
-          setData({
-            reactify,
-            ymaps,
-          });
-        };
+        });
       } else {
         console.log('window.ymaps3', window.ymaps3);
         async function updateYmap() {
