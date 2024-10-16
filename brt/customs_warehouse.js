@@ -13,7 +13,7 @@ import styles from './style.less';
 
 const { RangePicker } = DatePicker;
 
-const BondedWarehouse = (props) => {
+const СustomsWarehouse = (props) => {
   const { settings } = props;
   const { formatMessage } = useIntl();
   const [isCntDrawerDeliveryVisible, setIsCntDrawerDeliveryVisible] = useState(false);
@@ -32,8 +32,8 @@ const BondedWarehouse = (props) => {
     <PageContainer
       breadcrumb={false}
       title={formatMessage({
-        id: 'menu.accounts.applications.bonded_warehouse',
-        defaultMessage: 'Bonded Warehouse',
+        id: 'menu.accounts.applications.customs_warehouse',
+        defaultMessage: 'Сustoms Warehouse',
       })}
       extra={<PageContainerExtra />}
       key="pagewrapper"
@@ -52,4 +52,4 @@ export default connect(
     brt_child_account,
     settings,
   }),
-)(BondedWarehouse);
+)(СustomsWarehouse);

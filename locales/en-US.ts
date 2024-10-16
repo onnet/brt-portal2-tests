@@ -489,7 +489,7 @@ export default {
   'menu.accounts.applications.dogovors': 'New Dogovors',
   'menu.accounts.applications.transport_services': 'ATS',
   'menu.accounts.applications.autovizit': 'AAV',
-  'menu.accounts.applications.bonded_warehouse': 'ABW',
+  'menu.accounts.applications.customs_warehouse': 'ABW',
   'core.new_applications': 'Applications',
   'menu.dbsync.smtp_logs': 'SMTP logs',
   'menu.railway_feed': 'Railway feed',

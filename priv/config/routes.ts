@@ -158,9 +158,9 @@ export default [
             component: './brt-portal/brt/transport_services',
           },
           {
-            name: 'bonded_warehouse',
-            path: '/int/brt/applications/bonded_warehouse',
-            component: './brt-portal/brt/bonded_warehouse',
+            name: 'customs_warehouse',
+            path: '/int/brt/applications/customs_warehouse',
+            component: './brt-portal/brt/customs_warehouse',
           },
           {
             name: 'dogovors',
