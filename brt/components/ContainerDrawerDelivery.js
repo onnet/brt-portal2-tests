@@ -267,7 +267,7 @@ const ContainerDrawerDeliveryData = (props) => {
   const onAutoCompleteSelect = (data, option, num) => {
     setRouteShow(false);
     console.log('onSelect', data, option.key);
-  //  const query_string = 'sco=latlong' + '&format=json' + '&uri=' + option.key;
+    //  const query_string = 'sco=latlong' + '&format=json' + '&uri=' + option.key;
     const query_string = 'format=json&uri=' + option.key;
     !option?.key || typeof option?.key === 'undefined'
       ? console.log("don't have uri")
