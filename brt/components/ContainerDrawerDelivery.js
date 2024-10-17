@@ -267,7 +267,8 @@ const ContainerDrawerDeliveryData = (props) => {
   const onAutoCompleteSelect = (data, option, num) => {
     setRouteShow(false);
     console.log('onSelect', data, option.key);
-    const query_string = 'sco=latlong' + '&format=json' + '&uri=' + option.key;
+  //  const query_string = 'sco=latlong' + '&format=json' + '&uri=' + option.key;
+    const query_string = 'format=json&uri=' + option.key;
     !option?.key || typeof option?.key === 'undefined'
       ? console.log("don't have uri")
       : ydxGeocodeMaps({
@@ -468,7 +469,7 @@ const ContainerDrawerDeliveryData = (props) => {
       ydxDistanceMatrixMaps({
         account_id: child_account.data?.id,
         method: 'GET',
-        matrix_qs,
+        query_string: matrix_qs,
       })
         .then((json) => {
           console.log('Response: ', json);
@@ -485,11 +486,11 @@ const ContainerDrawerDeliveryData = (props) => {
       ydxRouteMaps({
         account_id: child_account.data?.id,
         method: 'GET',
-        route_qs,
+        query_string: route_qs,
       })
         .then((json) => {
           console.log('Response: ', json);
-          const legs = json.route?.legs || [];
+          const legs = json.data.route?.legs || [];
           let routes_req = {
             route1_dur: 0.0,
             route1_dest: 0.0,

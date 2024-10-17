@@ -397,7 +397,7 @@ const ExportPermit = (props) => {
         return 0;
       },
       render: (text, record) => {
-        if (text === 31795200) {
+        if (text === 31795200 || text === "01-01-0001") {
           return 'ЕАЭС';
         }
 
@@ -416,7 +416,7 @@ const ExportPermit = (props) => {
 
           const dateElement = <Moment format="DD-MM-YYYY">{customsExpirationMoment}</Moment>;
 
-          if (diffInDays <= 14) {
+          if (diffInDays <= 7) {
             return <div className={s.brtRedBackground}>{dateElement}</div>;
           } else {
             return dateElement;
