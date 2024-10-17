@@ -5,7 +5,7 @@ import { EnvironmentOutlined } from '@ant-design/icons';
 import React, { useEffect, useMemo, useState } from 'react';
 import * as ReactDOM from 'react-dom';
 //import {features, location} from './helpers'
-
+/*
 const fetchRoute = async (ymaps, location, setRoute, car_type = 'truck') => {
   let truck;
   if (car_type === 'truck') {
@@ -68,7 +68,7 @@ const fetchRoute = async (ymaps, location, setRoute, car_type = 'truck') => {
 
   // Check if a route was found
 };
-
+*/
 function Map(props) {
   const { terminalPoint, point1, point2, point3, point4, routeShow, route, center } = props;
   console.log(props);

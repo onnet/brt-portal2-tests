@@ -397,7 +397,7 @@ const ExportPermit = (props) => {
         return 0;
       },
       render: (text, record) => {
-        if (text === 31795200 || text === "01-01-0001") {
+        if (text === 31795200 || text === 31622400) {
           return 'ЕАЭС';
         }
 
