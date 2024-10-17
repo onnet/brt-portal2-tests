@@ -169,7 +169,7 @@ export default [
             component: './brt-portal/reseller/dbsync/new_applications',
             authority: ['reseller', '!superduper_admin', '!brt_child_selected'],
           },
-        ]
+        ],
       },
       {
         authority: ['reseller_messages'],

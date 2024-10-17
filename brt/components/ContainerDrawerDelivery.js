@@ -267,11 +267,8 @@ const ContainerDrawerDeliveryData = (props) => {
   const onAutoCompleteSelect = (data, option, num) => {
     setRouteShow(false);
     console.log('onSelect', data, option.key);
-    const query_string =
-      //'sco=latlong&format=json' +
-      'format=json&uri=' +
-      //     '&apikey=1015371d-ef54-46df-884d-cb707b7cb9c0&uri=' +
-      option.key;
+  //  const query_string = 'sco=latlong' + '&format=json' + '&uri=' + option.key;
+    const query_string = 'format=json&uri=' + option.key;
     !option?.key || typeof option?.key === 'undefined'
       ? console.log("don't have uri")
       : ydxGeocodeMaps({
@@ -280,11 +277,15 @@ const ContainerDrawerDeliveryData = (props) => {
           query_string,
         })
           .then((json) => {
-            console.log('Response: ', json.data);
+            console.log('Response: ', json?.data);
             //  json.response.GeoObjectCollection?.featureMember[0]?.GeoObject?.metaDataProperty?.Point
-            if (json.data.response && json.data.response?.GeoObjectCollection?.featureMember.length > 0) {
-              let point = json.data.response.GeoObjectCollection?.featureMember[0]?.GeoObject?.Point
-                ? json.data.response.GeoObjectCollection?.featureMember[0]?.GeoObject?.Point?.pos
+            if (
+              json?.data?.response &&
+              json?.data?.response?.GeoObjectCollection?.featureMember.length > 0
+            ) {
+              let point = json?.data?.response.GeoObjectCollection?.featureMember[0]?.GeoObject
+                ?.Point
+                ? json?.data?.response.GeoObjectCollection?.featureMember[0]?.GeoObject?.Point?.pos
                 : '';
               console.log(point);
               if (num === 1) {
@@ -799,17 +800,17 @@ const ContainerDrawerDeliveryData = (props) => {
           <Col span={24}>
             <Card hoverable className={styles.card} {...cardProps}>
               <Space style={{ width: '100%' }}>
-                  {formatMessage({ id: 'core.Delivery_date', defaultMessage: 'Date/Time' })}
-                  <DatePicker
-                    //          ref={refDatePicker}
-                    format="YYYY-MM-DD hh:mm"
-                    onChange={(date, dateString) => {
-                      console.log('delivery_datetime: ', dateString);
-                      setTimeStart(dateString);
-                    }}
-                    showTime={{ use12Hours: false }}
-                  />
-                </Space>
+                {formatMessage({ id: 'core.Delivery_date', defaultMessage: 'Date/Time' })}
+                <DatePicker
+                  //          ref={refDatePicker}
+                  format="YYYY-MM-DD hh:mm"
+                  onChange={(date, dateString) => {
+                    console.log('delivery_datetime: ', dateString);
+                    setTimeStart(dateString);
+                  }}
+                  showTime={{ use12Hours: false }}
+                />
+              </Space>
             </Card>
           </Col>
           <Col span={24}>
@@ -1112,53 +1113,53 @@ const ContainerDrawerDeliveryData = (props) => {
           </Col>
           <Col span={24}>
             <Card hoverable className={styles.card} {...cardProps}>
-                <Flex justify='space-around' style={{ width: '100%', marginTop: 15 }}>
-                  <Space>
-                    {formatMessage({
-                      id: 'core.Delivery_avoid_tolls',
-                      defaultMessage: "Don't use Toll roads?",
-                    })}
-                    <Checkbox
-                      onChange={(e) => {
-                        console.log('avoid_tolls: ', e.target.checked);
-                        setAvoidTolls(e.target.checked);
-                      }}
-                      checked={avoidTolls}
-                    />
-                    </Space>
-                  <Button onClick={deliveryCalc} type="primary" style={{ marginTop: 15 }}>
-                    {formatMessage({
-                      id: 'core.Delivery_calc',
-                      defaultMessage: 'Calculate',
-                    })}
-                  </Button>
-                </Flex>
+              <Flex justify="space-around" style={{ width: '100%', marginTop: 15 }}>
+                <Space>
+                  {formatMessage({
+                    id: 'core.Delivery_avoid_tolls',
+                    defaultMessage: "Don't use Toll roads?",
+                  })}
+                  <Checkbox
+                    onChange={(e) => {
+                      console.log('avoid_tolls: ', e.target.checked);
+                      setAvoidTolls(e.target.checked);
+                    }}
+                    checked={avoidTolls}
+                  />
+                </Space>
+                <Button onClick={deliveryCalc} type="primary" style={{ marginTop: 15 }}>
+                  {formatMessage({
+                    id: 'core.Delivery_calc',
+                    defaultMessage: 'Calculate',
+                  })}
+                </Button>
+              </Flex>
             </Card>
           </Col>
         </Row>
-          <div
-            style={{
-              textAlign: 'right',
-            }}
-          >
-            <Button onClick={onCloseSubmit} type="primary">
-              {formatMessage({
-                id: 'core.Save',
-                defaultMessage: 'Save',
-              })}
-            </Button>
-          </div>
+        <div
+          style={{
+            textAlign: 'right',
+          }}
+        >
+          <Button onClick={onCloseSubmit} type="primary">
+            {formatMessage({
+              id: 'core.Save',
+              defaultMessage: 'Save',
+            })}
+          </Button>
+        </div>
         {point1?.ll ? (
           <Map
-          terminalPoint={terminalPoint}
-          point1={point1}
-          point2={point2}
-          point3={point3}
-          point4={point4}
-          routeShow={routeShow}
-          setRouteShow={setRouteShow}
-          route={route}
-          center={routes.center}
+            terminalPoint={terminalPoint}
+            point1={point1}
+            point2={point2}
+            point3={point3}
+            point4={point4}
+            routeShow={routeShow}
+            setRouteShow={setRouteShow}
+            route={route}
+            center={routes.center}
           />
         ) : (
           <></>

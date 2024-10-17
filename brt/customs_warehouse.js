@@ -1,14 +1,10 @@
-import { DatePicker, Space, Card, Table } from 'antd';
-import { connect, useIntl } from 'umi';
-import { cardProps } from '@/pages/brt-portal/utils/props';
-import { CheckOutlined, CloseOutlined, EditOutlined, UserAddOutlined } from '@ant-design/icons';
-import { Fragment, useEffect, useState } from 'react';
 import { PageContainer } from '@ant-design/pro-components';
+import { DatePicker } from 'antd';
+import { useState } from 'react';
+import { connect, useIntl } from 'umi';
 //import ContainerDrawer from './components/ContainerDrawer';
 //import BRTCargoes from './cargoes/cargoes_lookup';
 import PageContainerExtra from './components/PageContainerExtra';
-import ContainerDrawerDelivery from './components/ContainerDrawerDelivery';
-import styles from './style.less';
 //import { columns } from './containers/columns_lookup';
 
 const { RangePicker } = DatePicker;
@@ -19,13 +15,13 @@ const СustomsWarehouse = (props) => {
   const [isCntDrawerDeliveryVisible, setIsCntDrawerDeliveryVisible] = useState(false);
 
   const onDrawerDeliveryOpen = (record) => {
-//    setSelectedContainer(record);
+    //    setSelectedContainer(record);
     setIsCntDrawerDeliveryVisible(true);
   };
 
   const onDrawerDeliveryClose = () => {
     setIsCntDrawerDeliveryVisible(false);
-//    setSelectedContainer(false);
+    //    setSelectedContainer(false);
   };
 
   return (
