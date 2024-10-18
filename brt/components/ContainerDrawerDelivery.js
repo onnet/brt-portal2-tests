@@ -1192,23 +1192,14 @@ const ContainerDrawerDeliveryData = (props) => {
   return (
     <Drawer
       title={
-        selectedContainer ? (
-          <>
-            <b style={{ color: settings.primaryColor }}>
-              {`${formatMessage({ id: 'core.Container', defaultMessage: 'Container' })}: `}
-              {`${selectedContainer?.container?.cnt_name} (${selectedContainer?.container?.iso_code})`}
-            </b>
-          </>
-        ) : (
-          <>
-            <b style={{ color: settings.primaryColor }}>
-              {`${formatMessage({
-                id: 'core.LastMileDeliveryApplication',
-                defaultMessage: 'Last mile delivery application',
-              })}: `}
-            </b>
-          </>
-        )
+        <>
+          <b style={{ color: settings.primaryColor }}>
+            {`${formatMessage({
+              id: 'core.LastMileDeliveryApplication',
+              defaultMessage: 'Last mile delivery application',
+            })} `}
+          </b>
+        </>
       }
       width={isSmallDevice ? '100%' : '50%'}
       placement="right"
