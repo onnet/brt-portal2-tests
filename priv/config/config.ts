@@ -167,10 +167,6 @@ export default defineConfig({
         },
       },
     ],
-<<<<<<< HEAD
   //  'transform-remove-console',
-=======
-    //'transform-remove-console',
->>>>>>> 05b0cd69316cfd08eace599cd1aa6446ad1b0c86
   ],
 });
