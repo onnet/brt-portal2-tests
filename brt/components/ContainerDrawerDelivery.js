@@ -3,6 +3,7 @@ import {
   ydxGeocodeMaps,
   ydxRouteMaps,
   ydxSuggestMaps,
+  zbrtLastMileDeliveryApplication,
 } from '@/pages/brt-portal/services/zbrt';
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';
@@ -633,8 +634,21 @@ const ContainerDrawerDeliveryData = (props) => {
     },
   ];
 
-  const onCloseSubmit = () => {
-    formRef.current.submit();
+  const onApplicationSave = () => {
+    const applicationDataBag = {
+      data: {
+        test_field: 'test_value',
+      },
+    };
+    zbrtLastMileDeliveryApplication({
+      account_id: kz_account?.data?.id,
+      method: 'PUT',
+      data: applicationDataBag,
+    }).then((result) => {
+      console.log('zbrtLastMileDeliveryApplication result: ', result);
+    });
+
+    //    formRef.current.submit();
   };
 
   const inputStyle = { maxWidth: '100%' };
@@ -1142,7 +1156,7 @@ const ContainerDrawerDeliveryData = (props) => {
             textAlign: 'right',
           }}
         >
-          <Button onClick={onCloseSubmit} type="primary">
+          <Button onClick={onApplicationSave} type="primary">
             {formatMessage({
               id: 'core.Save',
               defaultMessage: 'Save',
