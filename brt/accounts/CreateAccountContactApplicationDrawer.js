@@ -779,7 +779,7 @@ const CreateAccountContactApplicationDrawerData = (props) => {
         key="AccountContactApplicationsTable"
         isCreateDrawerVisible={isCreateDrawerVisible}
         isFilter={() => (user) => {
-          return !user.type.includes('power_of_attorney');
+          return !user?.type?.includes('power_of_attorney');
         }}
       />
     ),
@@ -796,7 +796,7 @@ const CreateAccountContactApplicationDrawerData = (props) => {
         key="AccountPowerOfAttorneysTable"
         isCreateDrawerVisible={isCreateDrawerVisible}
         isFilter={() => (user) => {
-          return user.type.includes('power_of_attorney');
+          return user?.type?.includes('power_of_attorney');
         }}
       />
     ),
