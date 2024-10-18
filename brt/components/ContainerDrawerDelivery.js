@@ -34,7 +34,7 @@ const ContainerDrawerDeliveryData = (props) => {
   const {
     dispatch,
     settings,
-    child_account,
+    kz_account,
     selectedContainer,
     onDrawerDeliveryClose,
     isCntDrawerDeliveryVisible,
@@ -180,7 +180,7 @@ const ContainerDrawerDeliveryData = (props) => {
         '&results=100&text=' +
         encodeURIComponent(searchText);
       ydxSuggestMaps({
-        account_id: child_account.data?.id,
+        account_id: kz_account.data?.id,
         method: 'GET',
         query_string,
       })
@@ -272,7 +272,7 @@ const ContainerDrawerDeliveryData = (props) => {
     !option?.key || typeof option?.key === 'undefined'
       ? console.log("don't have uri")
       : ydxGeocodeMaps({
-          account_id: child_account.data?.id,
+          account_id: kz_account.data?.id,
           method: 'GET',
           query_string,
         })
@@ -467,7 +467,7 @@ const ContainerDrawerDeliveryData = (props) => {
       //        .then((response) => response.json())
       //        .then((json) => {
       ydxDistanceMatrixMaps({
-        account_id: child_account.data?.id,
+        account_id: kz_account.data?.id,
         method: 'GET',
         query_string: matrix_qs,
       })
@@ -484,7 +484,7 @@ const ContainerDrawerDeliveryData = (props) => {
       //        .then((response) => response.json())
       //        .then((json) => {
       ydxRouteMaps({
-        account_id: child_account.data?.id,
+        account_id: kz_account.data?.id,
         method: 'GET',
         query_string: route_qs,
       })
@@ -1219,6 +1219,6 @@ const ContainerDrawerDelivery = (props) => {
   );
 };
 
-export default connect(({ settings, child_account }) => ({ settings, child_account }))(
+export default connect(({ settings, kz_account }) => ({ settings, kz_account }))(
   ContainerDrawerDelivery,
 );

@@ -105,7 +105,7 @@ function Map(props) {
       if (!window.ymaps3) {
         console.log('IAM3', window?.ymaps3);
         ydxAPIMaps({
-          account_id: getDvaApp()._store.getState().child_account.data?.id,
+          account_id: getDvaApp()._store.getState().kz_account.data?.id,
           method: 'GET',
           query_string: 'lang=ru_RU',
         }).then((json) => {
