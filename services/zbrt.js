@@ -40,6 +40,10 @@ export function zbrtUserUploadMCHD64(params) {
   return kzRequest(`${accountsUrl(params)}/zbrt_users/${params.owner_id}/upload_mchd`, params);
 }
 
+export function zbrtUploadCWApplication(params) {
+  return kzRequest(`${accountsUrl(params)}/zbrt_users/${params.owner_id}/upload_cw_application`, params);
+}
+
 export function zbrtUserUploadCPoAFileSigned(params) {
   return kzRequest(
     `${accountsUrl(params)}/zbrt_users/${params.owner_id}/contact_power_of_attorney_file_signed`,
