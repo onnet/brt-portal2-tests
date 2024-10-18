@@ -34,7 +34,6 @@ import { useMediaQuery } from 'react-responsive';
 //const { RangePicker } = DatePicker;
 
 const СustomsWarehouse = (props) => {
-  console.log(props);
   const { settings, kz_account, child_account } = props;
   const { formatMessage } = useIntl();
   const [isCWDrawerVisible, setIsCWDrawerVisible] = useState(false);
