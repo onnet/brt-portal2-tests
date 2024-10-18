@@ -34,7 +34,8 @@ import { useMediaQuery } from 'react-responsive';
 //const { RangePicker } = DatePicker;
 
 const СustomsWarehouse = (props) => {
-  const { settings } = props;
+  console.log(props);
+  const { settings, kz_account, child_account } = props;
   const { formatMessage } = useIntl();
   const [isCWDrawerVisible, setIsCWDrawerVisible] = useState(false);
 
@@ -53,31 +54,37 @@ const СustomsWarehouse = (props) => {
     console.log('values: ', values);
 
     let DataBag = {
-      power_of_attorney_file_name: uplFile?.name,
-      power_of_attorney_file_type: uplFile?.type,
-      power_of_attorney_file_base64: base64,
-      power_of_attorney_sig_file_name: uplSigFile?.name,
-      power_of_attorney_sig_file_type: uplSigFile?.type,
-      power_of_attorney_sig_file_base64: sigBase64,
+      declaration_xml_file_name: uplFile?.name,
+      declaration_xml_file_type: uplFile?.type,
+      declaration_xml_file_base64: base64,
+      declaration_xml_sig_file_name: uplSigFile?.name,
+      declaration_xml_sig_file_type: uplSigFile?.type,
+      declaration_xml_sig_file_base64: sigBase64,
+      values: values
     };
 
     console.log('DataBag: ', DataBag);
 
     zbrtUploadCWApplication({
       method: 'PUT',
-      account_id: account.data.id,
-      owner_id,
+      account_id: child_account?.data?.id || kz_account?.data?.id,
+      owner_id: kz_account?.data?.id,
       data: DataBag,
     }).then(() => {
-      dispatch({
-        type: 'kz_full_users/refresh',
-        payload: { account_id: account.data.id, owner_id },
-      });
+  //    dispatch({
+  //      type: 'kz_full_users/refresh',
+  //      payload: { account_id: child_account.data.id, owner_id },
+  //    });
       message.info(
-        `Power of attorney for ${full_users[owner_id].data.username} successfully sent.`,
+        `Application with declaration XML I70 successfully sent.`,
       );
     });
     form.resetFields();
+    setIsCWDrawerVisible(false);
+    setUplFile(false);
+    setBase64();
+    setUplSigFile(false);
+    setSigBase64();
   };
 
   const inputStyle = { maxWidth: '11em' };
@@ -85,6 +92,11 @@ const СustomsWarehouse = (props) => {
   const onisCWDrawerVisible = () => {
     setRequestData([]);
     setIsRequestDetailsDrawerVisible(false);
+    setIsCWDrawerVisible(false);
+    setUplFile(false);
+    setBase64();
+    setUplSigFile(false);
+    setSigBase64();
   };
 
   const upload_props = {

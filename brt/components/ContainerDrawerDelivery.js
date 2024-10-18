@@ -637,7 +637,10 @@ const ContainerDrawerDeliveryData = (props) => {
   const onApplicationSave = () => {
     const applicationDataBag = {
       data: {
-        test_field: 'test_value',
+        all_data: allData,
+        routes: routes,
+        route: route,
+        matrix: matrix
       },
     };
     zbrtLastMileDeliveryApplication({
@@ -718,7 +721,12 @@ const ContainerDrawerDeliveryData = (props) => {
           <Col span={24}>
             <Card hoverable className={styles.card} {...cardProps}>
               <Space direction="vertical" style={{ width: '100%', marginTop: 10 }}>
-                <div>Точка начала маршрута</div>
+                <div>
+                  {formatMessage({
+                    id: 'core.delivery.start_point',
+                    defaultMessage: 'Container delivery address',
+                  })}
+                </div>
                 <Flex wrap justify="space-between" align="center">
                   <AutoComplete
                     value={autoCompleteValue1}
@@ -732,7 +740,10 @@ const ContainerDrawerDeliveryData = (props) => {
                     }}
                     onSearch={(text) => addressChange(text, 1)}
                     onChange={(text) => setAutoCompleteValue1(text)}
-                    placeholder="Точка начала маршрута"
+                    placeholder={formatMessage({
+                      id: 'core.delivery.start_point',
+                      defaultMessage: 'Container delivery address',
+                    })}
                     disabled={autoCompleteDisabled1}
                   />
                   <Checkbox
@@ -833,7 +844,12 @@ const ContainerDrawerDeliveryData = (props) => {
             ) : (
               <Card hoverable className={styles.card} {...cardProps}>
                 <Space direction="vertical" style={{ width: '100%', marginTop: 15 }}>
-                  <div>Вторая точка маршрута</div>
+                  <div>
+                    {formatMessage({
+                      id: 'core.delivery.middle_point_1',
+                      defaultMessage: 'Unloading/loading address of cargo',
+                    })}
+                  </div>
                   <Flex wrap justify="space-between" align="center">
                     <AutoComplete
                       value={autoCompleteValue2}
@@ -847,7 +863,10 @@ const ContainerDrawerDeliveryData = (props) => {
                       }}
                       onSearch={(text) => addressChange(text, 2)}
                       onChange={(text) => setAutoCompleteValue2(text)}
-                      placeholder="Вторая точка маршрута"
+                      placeholder={formatMessage({
+                        id: 'core.delivery.middle_point_1',
+                        defaultMessage: 'Unloading/loading address of cargo',
+                      })}
                       disabled={autoCompleteDisabled2}
                     />
                     <Checkbox
@@ -882,60 +901,60 @@ const ContainerDrawerDeliveryData = (props) => {
                         setIsPoint3TlcBR(false);
                       }}
                       icon={<MinusCircleOutlined />}
-                    />
+                      />
                     {point3Visible !== 'none' ? (
                       <></>
                     ) : (
                       <Button
-                        onClick={() => {
-                          setPoint3Visible('block');
-                        }}
-                        icon={<PlusCircleOutlined />}
+                      onClick={() => {
+                        setPoint3Visible('block');
+                      }}
+                      icon={<PlusCircleOutlined />}
                       />
                     )}
-                    <Flex wrap justify="space-between" align="center">
-                      <Space direction="vertical" style={{ width: '40%' }}>
-                        {formatMessage({
-                          id: 'core.Delivery_contact_name',
-                          defaultMessage: 'Contact Name',
-                        })}
-                        <Input
-                          //  defaultValue={truckWeight}
-                          value={contactNamePoint2}
-                          onChange={(e) => {
+                  </Flex>
+                  <Flex wrap justify="space-between" align="center">
+                    <Space direction="vertical" style={{ width: '40%' }}>
+                      {formatMessage({
+                        id: 'core.Delivery_contact_name',
+                        defaultMessage: 'Contact Name',
+                      })}
+                      <Input
+                        //  defaultValue={truckWeight}
+                        value={contactNamePoint2}
+                        onChange={(e) => {
                             setContactNamePoint2(e.target.value);
-                          }}
-                        />
-                      </Space>
-                      <Space direction="vertical" style={{ width: '40%' }}>
-                        {formatMessage({
-                          id: 'core.Delivery_contact_phone',
-                          defaultMessage: 'Contact Phone',
-                        })}
-                        <Input
-                          //  defaultValue={truckWeight}
-                          value={contactPhonePoint2}
-                          onChange={(e) => {
-                            setContactPhonePoint2(e.target.value);
-                          }}
-                        />
-                      </Space>
-                      <Space direction="vertical" style={{ width: '20%' }}>
-                        {formatMessage({
-                          id: 'core.Delivery_downtime',
-                          defaultMessage: 'Downtime',
-                        })}
-                        <Select
-                          options={downtimeOptions}
-                          onChange={(e) => {
-                            console.log('deliveryMode: ', e);
-                            setDowntimePoint2(e);
-                          }}
-                          value={downtimePoint2}
-                          style={{ width: '100%' }}
-                        />
-                      </Space>
-                    </Flex>
+                        }}
+                      />
+                    </Space>
+                    <Space direction="vertical" style={{ width: '40%' }}>
+                      {formatMessage({
+                        id: 'core.Delivery_contact_phone',
+                        defaultMessage: 'Contact Phone',
+                      })}
+                      <Input
+                        //  defaultValue={truckWeight}
+                        value={contactPhonePoint2}
+                        onChange={(e) => {
+                          setContactPhonePoint2(e.target.value);
+                        }}
+                      />
+                    </Space>
+                    <Space direction="vertical" style={{ width: '20%' }}>
+                      {formatMessage({
+                        id: 'core.Delivery_downtime',
+                        defaultMessage: 'Downtime',
+                      })}
+                      <Select
+                        options={downtimeOptions}
+                        onChange={(e) => {
+                          console.log('deliveryMode: ', e);
+                          setDowntimePoint2(e);
+                        }}
+                        value={downtimePoint2}
+                        style={{ width: '100%' }}
+                      />
+                    </Space>
                   </Flex>
                 </Space>
               </Card>
@@ -947,7 +966,12 @@ const ContainerDrawerDeliveryData = (props) => {
             ) : (
               <Card hoverable className={styles.card} {...cardProps}>
                 <Space direction="vertical" style={{ width: '100%', marginTop: 15 }}>
-                  <div>Третья точка маршрута</div>
+                  <div>
+                    {formatMessage({
+                      id: 'core.delivery.middle_point_2',
+                      defaultMessage: 'Unloading/loading address of cargo',
+                    })}
+                  </div>
                   <Flex wrap justify="space-between" align="center">
                     <AutoComplete
                       value={autoCompleteValue3}
@@ -961,7 +985,10 @@ const ContainerDrawerDeliveryData = (props) => {
                       }}
                       onSearch={(text) => addressChange(text, 3)}
                       onChange={(text) => setAutoCompleteValue3(text)}
-                      placeholder="Третья точка маршрута"
+                      placeholder={formatMessage({
+                        id: 'core.delivery.middle_point_2',
+                        defaultMessage: 'Unloading/loading address of cargo',
+                      })}
                       disabled={autoCompleteDisabled3}
                     />
                     <Checkbox
@@ -1042,7 +1069,12 @@ const ContainerDrawerDeliveryData = (props) => {
           <Col span={24}>
             <Card hoverable className={styles.card} {...cardProps}>
               <Space direction="vertical" style={{ width: '100%', marginTop: 15 }}>
-                <div>Точка окончания маршрута</div>
+                <div>
+                  {formatMessage({
+                    id: 'core.delivery.finish_point',
+                    defaultMessage: 'Container delivery address',
+                  })}
+                </div>
                 <Flex wrap justify="space-between" align="center">
                   <AutoComplete
                     value={autoCompleteValue4}
@@ -1056,7 +1088,10 @@ const ContainerDrawerDeliveryData = (props) => {
                     }}
                     onSearch={(text) => addressChange(text, 4)}
                     onChange={(text) => setAutoCompleteValue4(text)}
-                    placeholder="Точка окончания маршрута"
+                    placeholder={formatMessage({
+                      id: 'core.delivery.finish_point',
+                      defaultMessage: 'Container delivery address',
+                    })}
                     disabled={autoCompleteDisabled4}
                   />
                   <Checkbox
