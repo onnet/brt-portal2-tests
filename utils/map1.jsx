@@ -105,7 +105,7 @@ function Map(props) {
       if (!window.ymaps3) {
         console.log('IAM3', window?.ymaps3);
         ydxAPIMaps({
-          account_id: getDvaApp()._store.getState().child_account.data?.id,
+          account_id: getDvaApp()._store.getState().kz_account.data?.id,
           method: 'GET',
           query_string: 'lang=ru_RU',
         }).then((json) => {
@@ -119,7 +119,7 @@ function Map(props) {
           if (!window.ymaps3) {
             document.body.appendChild(script);
             console.log('IAM7', window?.ymaps3);
-            window.ymaps3.ready.then(() => {
+            window.ymaps3?.ready?.then(() => {
               console.log('IAM8', window?.ymaps3);
               try {
                 window.ymaps3

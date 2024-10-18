@@ -3,6 +3,7 @@ import {
   ydxGeocodeMaps,
   ydxRouteMaps,
   ydxSuggestMaps,
+  zbrtLastMileDeliveryApplication,
 } from '@/pages/brt-portal/services/zbrt';
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';
@@ -34,7 +35,7 @@ const ContainerDrawerDeliveryData = (props) => {
   const {
     dispatch,
     settings,
-    child_account,
+    kz_account,
     selectedContainer,
     onDrawerDeliveryClose,
     isCntDrawerDeliveryVisible,
@@ -180,7 +181,7 @@ const ContainerDrawerDeliveryData = (props) => {
         '&results=100&text=' +
         encodeURIComponent(searchText);
       ydxSuggestMaps({
-        account_id: child_account.data?.id,
+        account_id: kz_account.data?.id,
         method: 'GET',
         query_string,
       })
@@ -267,12 +268,12 @@ const ContainerDrawerDeliveryData = (props) => {
   const onAutoCompleteSelect = (data, option, num) => {
     setRouteShow(false);
     console.log('onSelect', data, option.key);
-  //  const query_string = 'sco=latlong' + '&format=json' + '&uri=' + option.key;
+    //  const query_string = 'sco=latlong' + '&format=json' + '&uri=' + option.key;
     const query_string = 'format=json&uri=' + option.key;
     !option?.key || typeof option?.key === 'undefined'
       ? console.log("don't have uri")
       : ydxGeocodeMaps({
-          account_id: child_account.data?.id,
+          account_id: kz_account.data?.id,
           method: 'GET',
           query_string,
         })
@@ -467,7 +468,7 @@ const ContainerDrawerDeliveryData = (props) => {
       //        .then((response) => response.json())
       //        .then((json) => {
       ydxDistanceMatrixMaps({
-        account_id: child_account.data?.id,
+        account_id: kz_account.data?.id,
         method: 'GET',
         query_string: matrix_qs,
       })
@@ -484,7 +485,7 @@ const ContainerDrawerDeliveryData = (props) => {
       //        .then((response) => response.json())
       //        .then((json) => {
       ydxRouteMaps({
-        account_id: child_account.data?.id,
+        account_id: kz_account.data?.id,
         method: 'GET',
         query_string: route_qs,
       })
@@ -633,8 +634,21 @@ const ContainerDrawerDeliveryData = (props) => {
     },
   ];
 
-  const onCloseSubmit = () => {
-    formRef.current.submit();
+  const onApplicationSave = () => {
+    const applicationDataBag = {
+      data: {
+        test_field: 'test_value',
+      },
+    };
+    zbrtLastMileDeliveryApplication({
+      account_id: kz_account?.data?.id,
+      method: 'PUT',
+      data: applicationDataBag,
+    }).then((result) => {
+      console.log('zbrtLastMileDeliveryApplication result: ', result);
+    });
+
+    //    formRef.current.submit();
   };
 
   const inputStyle = { maxWidth: '100%' };
@@ -1142,7 +1156,7 @@ const ContainerDrawerDeliveryData = (props) => {
             textAlign: 'right',
           }}
         >
-          <Button onClick={onCloseSubmit} type="primary">
+          <Button onClick={onApplicationSave} type="primary">
             {formatMessage({
               id: 'core.Save',
               defaultMessage: 'Save',
@@ -1192,16 +1206,14 @@ const ContainerDrawerDeliveryData = (props) => {
   return (
     <Drawer
       title={
-        selectedContainer ? (
-          <>
-            <b style={{ color: settings.primaryColor }}>
-              {`${formatMessage({ id: 'core.Container', defaultMessage: 'Container' })}: `}
-              {`${selectedContainer?.container?.cnt_name} (${selectedContainer?.container?.iso_code})`}
-            </b>
-          </>
-        ) : (
-          <span></span>
-        )
+        <>
+          <b style={{ color: settings.primaryColor }}>
+            {`${formatMessage({
+              id: 'core.LastMileDeliveryApplication',
+              defaultMessage: 'Last mile delivery application',
+            })} `}
+          </b>
+        </>
       }
       width={isSmallDevice ? '100%' : '50%'}
       placement="right"
@@ -1221,6 +1233,6 @@ const ContainerDrawerDelivery = (props) => {
   );
 };
 
-export default connect(({ settings, child_account }) => ({ settings, child_account }))(
+export default connect(({ settings, kz_account }) => ({ settings, kz_account }))(
   ContainerDrawerDelivery,
 );

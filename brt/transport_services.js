@@ -32,8 +32,8 @@ const TransportServices = (props) => {
     <PageContainer
       breadcrumb={false}
       title={formatMessage({
-        id: 'menu.accounts.applications.transport_services',
-        defaultMessage: 'Transport Services',
+        id: 'core.LastMileDeliveryApplications',
+        defaultMessage: 'Last mile delivery applications',
       })}
       extra={<PageContainerExtra />}
       key="pagewrapper"
