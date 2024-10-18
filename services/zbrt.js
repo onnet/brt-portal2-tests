@@ -1012,3 +1012,14 @@ export function ydxRouteMaps(params) {
 export function ydxAPIMaps(params) {
   return kzRequest(`${accountsUrl(params)}/ydx/apimaps?${params.query_string}`, params);
 }
+
+export function zbrtLastMileDeliveryApplications(params) {
+  return kzRequest(`${accountsUrl(params)}/zbrt_last_mile_delivery_applications`, params);
+}
+
+export function zbrtLastMileDeliveryApplication(params) {
+  return kzRequest(
+    `${accountsUrl(params)}/zbrt_last_mile_delivery_applications/${params.application_id}`,
+    params,
+  );
+}

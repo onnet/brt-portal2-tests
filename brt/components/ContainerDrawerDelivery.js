@@ -1200,7 +1200,14 @@ const ContainerDrawerDeliveryData = (props) => {
             </b>
           </>
         ) : (
-          <span></span>
+          <>
+            <b style={{ color: settings.primaryColor }}>
+              {`${formatMessage({
+                id: 'core.LastMileDeliveryApplication',
+                defaultMessage: 'Last mile delivery application',
+              })}: `}
+            </b>
+          </>
         )
       }
       width={isSmallDevice ? '100%' : '50%'}

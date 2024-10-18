@@ -119,7 +119,7 @@ function Map(props) {
           if (!window.ymaps3) {
             document.body.appendChild(script);
             console.log('IAM7', window?.ymaps3);
-            window.ymaps3.ready.then(() => {
+            window.ymaps3?.ready?.then(() => {
               console.log('IAM8', window?.ymaps3);
               try {
                 window.ymaps3

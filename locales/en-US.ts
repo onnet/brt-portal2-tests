@@ -752,6 +752,7 @@ export default {
   'core.PortalContractsDesyncronyzation': 'Portal contracts desyncronyzation',
   'core.PortalContactsDesyncronyzation': 'Portal contacts desyncronyzation',
   'core.TOS_ContractsDesyncronyzation': 'TOS contracts desyncronyzation',
+  'core.LastMileDeliveryApplication': 'Last mile delivery application',
   'core.MDM': 'MDM',
   'core.TOS': 'TOS',
   'core.Roles': 'Roles',

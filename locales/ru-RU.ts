@@ -680,6 +680,7 @@ export default {
   'core.PortalContractsDesyncronyzation': 'Рассинхронизация договоров в портале',
   'core.PortalContactsDesyncronyzation': 'Рассинхронизация контактных лиц в портале',
   'core.TOS_ContractsDesyncronyzation': 'Рассинхронизация договоров в ТОС',
+  'core.LastMileDeliveryApplication': 'Заявка на транспортные услуги',
   'core.date': 'Дата',
   'core.MDM': 'МДМ',
   'core.TOS': 'ТОС',
