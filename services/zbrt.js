@@ -1025,17 +1025,12 @@ export function zbrtLastMileDeliveryApplication(params) {
 }
 
 export function zbrtCustomsWarehouseApplications(params) {
-  return kzRequest(
-    `${accountsUrl(params)}/zbrt_users/${params.owner_id}/zbrt_customs_warehouse_applications`,
-    params,
-  );
+  return kzRequest(`${accountsUrl(params)}/zbrt_customs_warehouse_applications`, params);
 }
 
 export function zbrtCustomsWarehouseApplication(params) {
   return kzRequest(
-    `${accountsUrl(params)}/zbrt_users/${params.owner_id}/zbrt_customs_warehouse_applications/${
-      params.application_id
-    }`,
+    `${accountsUrl(params)}/zbrt_customs_warehouse_applications/${params.application_id}`,
     params,
   );
 }

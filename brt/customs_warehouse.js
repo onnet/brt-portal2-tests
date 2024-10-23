@@ -22,7 +22,7 @@ import {
   Table,
   Upload,
 } from 'antd';
-import { Fragment, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { connect, useIntl } from 'umi';
 //import ContainerDrawer from './components/ContainerDrawer';
 //import BRTCargoes from './cargoes/cargoes_lookup';
@@ -49,6 +49,25 @@ const СustomsWarehouse = (props) => {
   const [requestData, setRequestData] = useState([]);
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
   const [isRequestDetailsDrawerVisible, setIsRequestDetailsDrawerVisible] = useState(false);
+  const [dataSourceLoading, setDataSourceLoading] = useState(false);
+
+  useEffect(() => {
+    if (kz_account.data) SetAppListState();
+  }, [kz_account, child_account]);
+
+  function SetAppListState() {
+    setDataSourceLoading(true);
+    zbrtCustomsWarehouseApplications({
+      account_id: child_account?.data?.id || kz_account?.data?.id,
+      method: 'GET',
+    })
+      .then((resp) => {
+        console.log('zbrtsDailyFee resp: ', resp);
+        setDataSourceApp(resp.data);
+        setDataSourceLoading(false);
+      })
+      .catch(() => console.log('Oops zbrtsDailyFee errors!'));
+  }
 
   const onFinish = (values) => {
     console.log('values: ', values);
@@ -322,6 +341,7 @@ const СustomsWarehouse = (props) => {
                   rowKey={(record) => `request_${record.id}`}
                   dataSource={dataSourceApp?.data?.filter(isFilter())}
                   columns={columns_applications}
+                  loading={dataSourceLoading}
                   pagination={false}
                   showHeader
                   size="small"

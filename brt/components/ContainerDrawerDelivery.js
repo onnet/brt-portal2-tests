@@ -775,7 +775,7 @@ const ContainerDrawerDeliveryData = (props) => {
       },
     };
     zbrtLastMileDeliveryApplications({
-      account_id: kz_account?.data?.id,
+      account_id: child_account?.data?.id ? child_account?.data?.id : kz_account?.data?.id,
       method: 'PUT',
       data: applicationDataBag,
     }).then((result) => {
