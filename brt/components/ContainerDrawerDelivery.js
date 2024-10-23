@@ -5,7 +5,7 @@ import {
   ydxSuggestMaps,
   zbrtCargoes,
   zbrtContainers,
-  zbrtLastMileDeliveryApplication,
+  zbrtLastMileDeliveryApplications,
 } from '@/pages/brt-portal/services/zbrt';
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';
@@ -774,12 +774,12 @@ const ContainerDrawerDeliveryData = (props) => {
         matrix: matrix,
       },
     };
-    zbrtLastMileDeliveryApplication({
+    zbrtLastMileDeliveryApplications({
       account_id: kz_account?.data?.id,
       method: 'PUT',
       data: applicationDataBag,
     }).then((result) => {
-      console.log('zbrtLastMileDeliveryApplication result: ', result);
+      console.log('zbrtLastMileDeliveryApplications result: ', result);
     });
 
     //    formRef.current.submit();
