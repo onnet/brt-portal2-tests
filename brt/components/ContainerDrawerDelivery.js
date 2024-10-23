@@ -3,14 +3,14 @@ import {
   ydxGeocodeMaps,
   ydxRouteMaps,
   ydxSuggestMaps,
-  zbrtLastMileDeliveryApplication,
-  zbrtContainers,
   zbrtCargoes,
+  zbrtContainers,
+  zbrtLastMileDeliveryApplication,
 } from '@/pages/brt-portal/services/zbrt';
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';
-import { MinusCircleOutlined, PlusCircleOutlined, DeleteOutlined } from '@ant-design/icons';
-import dayjs from 'dayjs';
+import { dateToGregorian } from '@/pages/brt-portal/utils/subroutine';
+import { DeleteOutlined, MinusCircleOutlined, PlusCircleOutlined } from '@ant-design/icons';
 import {
   App,
   AutoComplete,
@@ -25,16 +25,15 @@ import {
   Row,
   Select,
   Space,
-  Tabs,
   Table,
+  Tabs,
 } from 'antd';
+import dayjs from 'dayjs';
 import React, { useEffect, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
 import Map from '../../utils/map1';
 import AccountContactApplicationsTable from '../accounts/AccountContactApplicationsTable';
-import { dateToGregorian } from '@/pages/brt-portal/utils/subroutine';
-
 
 const ContainerDrawerDeliveryData = (props) => {
   console.log(props);
@@ -118,27 +117,27 @@ const ContainerDrawerDeliveryData = (props) => {
   const [allData, setAllData] = useState({});
   const [routeShow, setRouteShow] = useState(false);
 
-  console.log("cntSelectedData: ", cntSelectedData);
+  console.log('cntSelectedData: ', cntSelectedData);
   console.log('Weight', selectedContainer?.container?.brutto_weight);
   console.log('Length', selectedContainer?.container?.cnt_length);
 
   useEffect(() => {
-   // setContainersState();
-   console.log("cntSelectedData: ", cntSelectedData);
-  },[cntSelectedCount])
+    // setContainersState();
+    console.log('cntSelectedData: ', cntSelectedData);
+  }, [cntSelectedCount]);
 
   const onCntSelect = (e) => {
     console.log(cntDataSource);
     console.log(cntDataSource[e]);
     console.log(e);
-    const data={
+    const data = {
       name: cntDataSource[e].container.cnt_name,
       id: e,
       key: e,
       brutto_weight: cntDataSource[e].container.brutto_weight,
       cnt_length: cntDataSource[e].container.cnt_length,
     };
-    console.log("Data: ", data);
+    console.log('Data: ', data);
     let container = cntSelectedData;
     container.push(data);
     console.log(container);
@@ -146,17 +145,17 @@ const ContainerDrawerDeliveryData = (props) => {
     setCntSelectedCount(container.length);
     setCntAutoOptions([]);
     setCntAutoValue('');
-    if(container.length > 0){
+    if (container.length > 0) {
       setCntTableDisplay('block');
     } else {
       setCntTableDisplay('none');
     }
-  }
+  };
 
   const cntSearch = (value) => {
-    if(value) {
+    if (value) {
       let options = cntSelectOptions;
-      const filtered = options.filter(item => item.label.includes(value));
+      const filtered = options.filter((item) => item.label.includes(value));
       console.log(filtered);
       setCntAutoOptions(filtered);
     }
@@ -164,10 +163,10 @@ const ContainerDrawerDeliveryData = (props) => {
 
   function setContainersState() {
     setCntDataSourceLoading(true);
-//    setDataCnts([]);
-//    setDataCntsQty(0);
+    //    setDataCnts([]);
+    //    setDataCntsQty(0);
     setCntDataSource([]);
-    if(child_account.data !== undefined) {
+    if (child_account.data !== undefined) {
       zbrtContainers({
         account_id: child_account.data.id,
         cnt_lookup_key: 'at_terminal',
@@ -177,20 +176,18 @@ const ContainerDrawerDeliveryData = (props) => {
       })
         .then((resp) => {
           console.log('zbrtContainers resp: ', resp);
-//          setDataCnts(resp.data);
-//          setDataCntsQty(resp.data.length);
-//          setCntDataSource(resp.data);
+          //          setDataCnts(resp.data);
+          //          setDataCntsQty(resp.data.length);
+          //          setCntDataSource(resp.data);
           setCntDataSourceLoading(false);
           let options = [];
           let containers = [];
-          for(let i = 0; i< resp.data.length; i++){
-            options.push(
-              {
-                key: resp.data[i].id,
-                value: resp.data[i].id,
-                label: resp.data[i].container.cnt_name
-              }
-            );
+          for (let i = 0; i < resp.data.length; i++) {
+            options.push({
+              key: resp.data[i].id,
+              value: resp.data[i].id,
+              label: resp.data[i].container.cnt_name,
+            });
             containers[resp.data[i].id] = resp.data[i];
           }
           setCntSelectOptions(options);
@@ -204,10 +201,10 @@ const ContainerDrawerDeliveryData = (props) => {
 
   function setCargoesState() {
     setCrgDataSourceLoading(true);
-//    setDataCnts([]);
-//    setDataCntsQty(0);
+    //    setDataCnts([]);
+    //    setDataCntsQty(0);
     setCrgDataSource([]);
-    if(child_account.data !== undefined) {
+    if (child_account.data !== undefined) {
       zbrtCargoes({
         account_id: child_account.data.id,
         cnt_lookup_key: 'at_terminal',
@@ -217,19 +214,17 @@ const ContainerDrawerDeliveryData = (props) => {
       })
         .then((resp) => {
           console.log('zbrtContainers resp: ', resp);
-//          setDataCnts(resp.data);
-//          setDataCntsQty(resp.data.length);
+          //          setDataCnts(resp.data);
+          //          setDataCntsQty(resp.data.length);
           setCrgDataSource(resp.data);
           setCrgDataSourceLoading(false);
           let options = [];
-          for(let i = 0; i< resp.data.length; i++){
-            options.push(
-              {
-                key: resp.data[i].id,
-                value: resp.data[i].id,
-                label: resp.data[i].id
-              }
-            )
+          for (let i = 0; i < resp.data.length; i++) {
+            options.push({
+              key: resp.data[i].id,
+              value: resp.data[i].id,
+              label: resp.data[i].id,
+            });
           }
           setCrgSelectOptions(options);
         })
@@ -776,7 +771,7 @@ const ContainerDrawerDeliveryData = (props) => {
         all_data: allData,
         routes: routes,
         route: route,
-        matrix: matrix
+        matrix: matrix,
       },
     };
     zbrtLastMileDeliveryApplication({
@@ -797,67 +792,60 @@ const ContainerDrawerDeliveryData = (props) => {
     {
       title: formatMessage({ id: 'core.Id', defaultMessage: 'Id' }),
       key: 'id',
-      render: (text, record) => (
-        record.id
-      )
+      render: (text, record) => record.id,
     },
     {
       title: formatMessage({ id: 'core.Name', defaultMessage: 'Name' }),
       key: 'name',
-      render: (text, record) => (
-        record.name
-      )
+      render: (text, record) => record.name,
     },
     {
       title: formatMessage({ id: 'core.Weight', defaultMessage: 'Weight' }),
       key: 'brutto_weight',
-      render: (text, record) => (
-        record.brutto_weight
-      )
+      render: (text, record) => record.brutto_weight,
     },
     {
       title: formatMessage({ id: 'core.Length', defaultMessage: 'Length' }),
       key: 'cnt_length',
-      render: (text, record) => (
-        record.cnt_length
-      )
+      render: (text, record) => record.cnt_length,
     },
     {
-      title: "",
+      title: '',
       key: 'delete',
       render: (text, record) => (
-        <Button icon={<DeleteOutlined onClick={() => {
-            let container = cntSelectedData;
-            const filtered = container.filter(item => item.id !== record.id);
-            console.log(filtered);
-            setCntSelectedData(filtered);
-            setCntSelectedCount(filtered.length);
-            if(filtered.length > 0){
-              setCntTableDisplay('block');
-            } else {
-              setCntTableDisplay('none');
-            }
-          }}
-        />} />
-      )
-    }
+        <Button
+          icon={
+            <DeleteOutlined
+              onClick={() => {
+                let container = cntSelectedData;
+                const filtered = container.filter((item) => item.id !== record.id);
+                console.log(filtered);
+                setCntSelectedData(filtered);
+                setCntSelectedCount(filtered.length);
+                if (filtered.length > 0) {
+                  setCntTableDisplay('block');
+                } else {
+                  setCntTableDisplay('none');
+                }
+              }}
+            />
+          }
+        />
+      ),
+    },
   ];
 
   const selectedCrg = [
     {
       title: formatMessage({ id: 'core.Id', defaultMessage: 'Id' }),
       key: 'id',
-      render: (text, record) => (
-        record.id
-      )
+      render: (text, record) => record.id,
     },
     {
       title: formatMessage({ id: 'core.Name', defaultMessage: 'Name' }),
       key: 'name',
-      render: (text, record) => (
-        record.container.cnt_name
-      )
-    }
+      render: (text, record) => record.container.cnt_name,
+    },
   ];
 
   const item1 = {
@@ -879,10 +867,11 @@ const ContainerDrawerDeliveryData = (props) => {
             <Card hoverable className={styles.card} {...cardProps}>
               <Space direction="vertical">
                 <Space.Compact>
-                  <Button type='primary'
-                    style={{height: 40}}
-                    onClick={setContainersState}>
-                    {formatMessage({ id: 'core.Delivery.add_container', defaultMessage: 'Add Container' })}
+                  <Button type="primary" style={{ height: 40 }} onClick={setContainersState}>
+                    {formatMessage({
+                      id: 'core.Delivery.add_container',
+                      defaultMessage: 'Add Container',
+                    })}
                   </Button>
                   <AutoComplete
                     popupMatchSelectWidth={252}
@@ -893,25 +882,34 @@ const ContainerDrawerDeliveryData = (props) => {
                     size="small"
                     value={cntAutoValue}
                   >
-                    <Input.Search size="large" placeholder="input container name here" loading={cntDataSourceLoading} enterButton />
+                    <Input.Search
+                      size="large"
+                      placeholder="input container name here"
+                      loading={cntDataSourceLoading}
+                      enterButton
+                    />
                   </AutoComplete>
                 </Space.Compact>
-                <Table style={{display: cntTableDisplay}} dataSource={cntSelectedData} columns={selectedCnt} pagination={false} size="small" />
+                <Table
+                  style={{ display: cntTableDisplay }}
+                  dataSource={cntSelectedData}
+                  columns={selectedCnt}
+                  pagination={false}
+                  size="small"
+                />
               </Space>
             </Card>
           </Col>
           <Col span={24}>
             <Card hoverable className={styles.card} {...cardProps}>
-            <Button type='primary'
-              style={{height: 40}}
-              onClick={setCargoesState}>
-              {formatMessage({ id: 'core.Delivery.add_cargo', defaultMessage: 'Add Cargo' })}
-            </Button>
-            <Select
-              style={{ width: 120 }}
-              loading={crgDataSourceLoading}
-              options={crgSelectOptions}
-            />
+              <Button type="primary" style={{ height: 40 }} onClick={setCargoesState}>
+                {formatMessage({ id: 'core.Delivery.add_cargo', defaultMessage: 'Add Cargo' })}
+              </Button>
+              <Select
+                style={{ width: 120 }}
+                loading={crgDataSourceLoading}
+                options={crgSelectOptions}
+              />
             </Card>
           </Col>
           <Col span={24}>
@@ -1143,15 +1141,15 @@ const ContainerDrawerDeliveryData = (props) => {
                         setIsPoint3TlcBR(false);
                       }}
                       icon={<MinusCircleOutlined />}
-                      />
+                    />
                     {point3Visible !== 'none' ? (
                       <></>
                     ) : (
                       <Button
-                      onClick={() => {
-                        setPoint3Visible('block');
-                      }}
-                      icon={<PlusCircleOutlined />}
+                        onClick={() => {
+                          setPoint3Visible('block');
+                        }}
+                        icon={<PlusCircleOutlined />}
                       />
                     )}
                   </Flex>
@@ -1165,7 +1163,7 @@ const ContainerDrawerDeliveryData = (props) => {
                         //  defaultValue={truckWeight}
                         value={contactNamePoint2}
                         onChange={(e) => {
-                            setContactNamePoint2(e.target.value);
+                          setContactNamePoint2(e.target.value);
                         }}
                       />
                     </Space>
@@ -1510,6 +1508,8 @@ const ContainerDrawerDelivery = (props) => {
   );
 };
 
-export default connect(({ settings, kz_account, child_account }) => ({ settings, kz_account, child_account }))(
-  ContainerDrawerDelivery,
-);
+export default connect(({ settings, kz_account, child_account }) => ({
+  settings,
+  kz_account,
+  child_account,
+}))(ContainerDrawerDelivery);

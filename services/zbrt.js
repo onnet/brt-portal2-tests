@@ -40,10 +40,6 @@ export function zbrtUserUploadMCHD64(params) {
   return kzRequest(`${accountsUrl(params)}/zbrt_users/${params.owner_id}/upload_mchd`, params);
 }
 
-export function zbrtUploadCWApplication(params) {
-  return kzRequest(`${accountsUrl(params)}/zbrt_users/${params.owner_id}/upload_cw_application`, params);
-}
-
 export function zbrtUserUploadCPoAFileSigned(params) {
   return kzRequest(
     `${accountsUrl(params)}/zbrt_users/${params.owner_id}/contact_power_of_attorney_file_signed`,
@@ -1024,6 +1020,22 @@ export function zbrtLastMileDeliveryApplications(params) {
 export function zbrtLastMileDeliveryApplication(params) {
   return kzRequest(
     `${accountsUrl(params)}/zbrt_last_mile_delivery_applications/${params.application_id}`,
+    params,
+  );
+}
+
+export function zbrtCustomsWarehouseApplications(params) {
+  return kzRequest(
+    `${accountsUrl(params)}/zbrt_users/${params.owner_id}/zbrt_customs_warehouse_applications`,
+    params,
+  );
+}
+
+export function zbrtCustomsWarehouseApplication(params) {
+  return kzRequest(
+    `${accountsUrl(params)}/zbrt_users/${params.owner_id}/zbrt_customs_warehouse_applications/${
+      params.application_id
+    }`,
     params,
   );
 }
