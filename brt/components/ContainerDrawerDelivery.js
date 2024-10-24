@@ -3,13 +3,11 @@ import {
   ydxGeocodeMaps,
   ydxRouteMaps,
   ydxSuggestMaps,
-  zbrtCargoes,
-  zbrtContainers,
   zbrtLastMileDeliveryApplications,
 } from '@/pages/brt-portal/services/zbrt';
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';
-import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
+import { gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import { DeleteOutlined, MinusCircleOutlined, PlusCircleOutlined } from '@ant-design/icons';
 import {
   App,
@@ -29,15 +27,13 @@ import {
   Tabs,
   Tooltip,
 } from 'antd';
-import dayjs from 'dayjs';
-import React, { useEffect, useState } from 'react';
-import { useMediaQuery } from 'react-responsive';
+import { useEffect, useState } from 'react';
 import Moment from 'react-moment';
+import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
 import Map from '../../utils/map1';
-import BRTContainersDrawerDelivery from '../containers/BRTContainersDrawerDelivery';
 import BRTCargoesDrawerDelivery from '../cargoes/BRTCargoesDrawerDelivery';
-
+import BRTContainersDrawerDelivery from '../containers/BRTContainersDrawerDelivery';
 
 const ContainerDrawerDeliveryData = (props) => {
   console.log(props);
@@ -115,12 +111,13 @@ const ContainerDrawerDeliveryData = (props) => {
   const [matrix, setMatrix] = useState({ rows: [] });
   const [allData, setAllData] = useState({});
   const [routeShow, setRouteShow] = useState(false);
-  const [isBRTContainersDrawerDeliveryVisible, setIsBRTContainersDrawerDeliveryVisible] = useState(false);
+  const [isBRTContainersDrawerDeliveryVisible, setIsBRTContainersDrawerDeliveryVisible] =
+    useState(false);
   const [isBRTCargoesDrawerDeliveryVisible, setIsBRTCargoesDrawerDeliveryVisible] = useState(false);
 
   useEffect(() => {
-   // setContainersState();
-  },[cntSelectedCount])
+    // setContainersState();
+  }, [cntSelectedCount]);
 
   const onBRTContainersDrawerDeliveryClose = () => {
     setIsBRTContainersDrawerDeliveryVisible(false);
@@ -130,7 +127,7 @@ const ContainerDrawerDeliveryData = (props) => {
   };
 
   const onCntSelect = (e) => {
-    const data={
+    const data = {
       name: e.container.cnt_name,
       id: e.id,
       key: e.id,
@@ -143,52 +140,52 @@ const ContainerDrawerDeliveryData = (props) => {
     container.push(data);
     setCntSelectedData(container);
     setCntSelectedCount(container.length);
-    if(container.length > 0){
+    if (container.length > 0) {
       setCntTableDisplay('block');
       setCrgCardDisplay('none');
     }
-  }
+  };
 
   const onCntUnSelect = (e) => {
-    const filtered = cntSelectedData.filter(item => item.id !== e.id);
+    const filtered = cntSelectedData.filter((item) => item.id !== e.id);
     setCntSelectedData(filtered);
     setCntSelectedCount(filtered.length);
-    if(filtered.length === 0){
+    if (filtered.length === 0) {
       setCntTableDisplay('none');
       setCrgTableDisplay('none');
       setCrgCardDisplay('block');
     }
-  }
+  };
   const onCrgSelect = (e) => {
-    const data={
+    const data = {
       name: e.container.cnt_name,
       id: e.id,
       key: e.id,
       brutto_weight: e.container.brutto_weight,
       cnt_length: e.container.cnt_length,
       created: e.created,
-      discharge_event_timestamp: e.container.discharge_event_timestamp
+      discharge_event_timestamp: e.container.discharge_event_timestamp,
     };
     let container = cntSelectedData;
     container.push(data);
     setCrgSelectedData(container);
     setCrgSelectedCount(container.length);
-    if(container.length > 0){
+    if (container.length > 0) {
       setCrgTableDisplay('block');
       setCntCardDisplay('none');
     }
-  }
-  
+  };
+
   const onCrgUnSelect = (e) => {
-    const filtered = crgSelectedData.filter(item => item.id !== e.id);
+    const filtered = crgSelectedData.filter((item) => item.id !== e.id);
     setCrgSelectedData(filtered);
     setCntSelectedCount(filtered.length);
-    if(filtered.length === 0){
+    if (filtered.length === 0) {
       setCrgTableDisplay('none');
       setCntTableDisplay('none');
       setCntCardDisplay('block');
     }
-  }
+  };
 
   useEffect(() => {
     if (selectedContainer?.container !== undefined) {
@@ -734,7 +731,7 @@ const ContainerDrawerDeliveryData = (props) => {
         route: route,
         matrix: matrix,
         containers: cntSelectedData,
-        cargoes: crgSelectedData
+        cargoes: crgSelectedData,
       },
     };
     zbrtLastMileDeliveryApplications({
@@ -764,18 +761,14 @@ const ContainerDrawerDeliveryData = (props) => {
           <Moment format="DD.MM.YYYY HH:mm">{gregorianToDate(record.created)}</Moment>
         ) : (
           'no_date'
-        )
-      }
+        );
+      },
       //  record?.customer_notification_date
     },
     {
       title: formatMessage({ id: 'core.Name', defaultMessage: 'Name' }),
       key: 'name',
-      render: (text, record) => (
-        <Tooltip  title={record.id}>
-          {record.name}
-        </Tooltip>
-      )
+      render: (text, record) => <Tooltip title={record.id}>{record.name}</Tooltip>,
     },
     {
       title: formatMessage({ id: 'core.Weight', defaultMessage: 'Weight' }),
@@ -826,18 +819,14 @@ const ContainerDrawerDeliveryData = (props) => {
           <Moment format="DD.MM.YYYY HH:mm">{gregorianToDate(record.created)}</Moment>
         ) : (
           'no_date'
-        )
-      }
+        );
+      },
       //  record?.customer_notification_date
     },
     {
       title: formatMessage({ id: 'core.Name', defaultMessage: 'Name' }),
       key: 'name',
-      render: (text, record) => (
-        <Tooltip  title={record.id}>
-          {record.name}
-        </Tooltip>
-      )
+      render: (text, record) => <Tooltip title={record.id}>{record.name}</Tooltip>,
     },
     {
       title: formatMessage({ id: 'core.Weight', defaultMessage: 'Weight' }),
@@ -891,20 +880,28 @@ const ContainerDrawerDeliveryData = (props) => {
       >
         <Row gutter={24}>
           <Col span={24}>
-            <Card hoverable className={styles.card} {...cardProps}
+            <Card
+              hoverable
+              className={styles.card}
+              {...cardProps}
               style={{ display: cntCardDisplay }}
             >
               <Space direction="vertical">
                 <Space.Compact>
-                  <Button type='primary'
-                    style={{height: 40}}
+                  <Button
+                    type="primary"
+                    style={{ height: 40 }}
                     onClick={() => {
                       setIsBRTContainersDrawerDeliveryVisible(true);
                     }}
-                    >
-                {//    onClick={setContainersState}>
-                }
-                    {formatMessage({ id: 'core.Delivery.add_container', defaultMessage: 'Add Container' })}
+                  >
+                    {
+                      //    onClick={setContainersState}>
+                    }
+                    {formatMessage({
+                      id: 'core.Delivery.add_container',
+                      defaultMessage: 'Add Container',
+                    })}
                   </Button>
                 </Space.Compact>
                 <Table
@@ -918,20 +915,28 @@ const ContainerDrawerDeliveryData = (props) => {
             </Card>
           </Col>
           <Col span={24}>
-            <Card hoverable className={styles.card} {...cardProps}
+            <Card
+              hoverable
+              className={styles.card}
+              {...cardProps}
               style={{ display: crgCardDisplay }}
             >
               <Space direction="vertical">
                 <Space.Compact>
-                  <Button type='primary'
-                    style={{height: 40}}
+                  <Button
+                    type="primary"
+                    style={{ height: 40 }}
                     onClick={() => {
                       setIsBRTCargoesDrawerDeliveryVisible(true);
                     }}
-                    >
-                {//    onClick={setContainersState}>
-                }
-                    {formatMessage({ id: 'core.Delivery.add_cargoes', defaultMessage: 'Add Cargoes' })}
+                  >
+                    {
+                      //    onClick={setContainersState}>
+                    }
+                    {formatMessage({
+                      id: 'core.Delivery.add_cargoes',
+                      defaultMessage: 'Add Cargoes',
+                    })}
                   </Button>
                 </Space.Compact>
                 <Table
@@ -1493,79 +1498,79 @@ const ContainerDrawerDeliveryData = (props) => {
 
   return (
     <>
-    <Drawer
-      title={
-        <>
-          <b style={{ color: settings.primaryColor }}>
-            {`${formatMessage({
-              id: 'core.LastMileDeliveryApplication',
-              defaultMessage: 'Last mile delivery application',
-            })} `}
-          </b>
-        </>
-      }
-      width={isSmallDevice ? '100%' : '75%'}
-      placement="right"
-      onClose={onDrawerDeliveryClose}
-      open={isCntDrawerDeliveryVisible}
-    >
+      <Drawer
+        title={
+          <>
+            <b style={{ color: settings.primaryColor }}>
+              {`${formatMessage({
+                id: 'core.LastMileDeliveryApplication',
+                defaultMessage: 'Last mile delivery application',
+              })} `}
+            </b>
+          </>
+        }
+        width={isSmallDevice ? '100%' : '75%'}
+        placement="right"
+        onClose={onDrawerDeliveryClose}
+        open={isCntDrawerDeliveryVisible}
+      >
         <Tabs type="card" items={items} />
-    </Drawer>
-    <Drawer
-      title={
-        <>
-          <b style={{ color: settings.primaryColor }}>
-            {`${formatMessage({
-              id: 'core.BRTContainersDrawerDelivery',
-              defaultMessage: 'Containers for Delivery',
-            })} `}
-          </b>
-        </>
-      }
-      width={isSmallDevice ? '75%' : '50%'}
-      placement="right"
-      onClose={onBRTContainersDrawerDeliveryClose}
-      open={isBRTContainersDrawerDeliveryVisible}
-    >
-      <BRTContainersDrawerDelivery
-        onBRTContainersDrawerDeliveryClose={onBRTContainersDrawerDeliveryClose}
-        isCntDrawerDeliveryVisible={isBRTContainersDrawerDeliveryVisible}
-        cntSelectedData={cntSelectedData}
-        setCntSelectedData={setCntSelectedData}
-        cntSelectedCount={cntSelectedCount}
-        setCntSelectedCount={setCntSelectedCount}
-        onCntSelect={onCntSelect}
-        onCntUnSelect={onCntUnSelect}
-      />
-    </Drawer>
-    <Drawer
-      title={
-        <>
-          <b style={{ color: settings.primaryColor }}>
-            {`${formatMessage({
-              id: 'core.BRTCargoesDrawerDelivery',
-              defaultMessage: 'Cargoes for Delivery',
-            })} `}
-          </b>
-        </>
-      }
-      width={isSmallDevice ? '75%' : '50%'}
-      placement="right"
-      onClose={onBRTCargoesDrawerDeliveryClose}
-      open={isBRTCargoesDrawerDeliveryVisible}
-    >
-      <BRTCargoesDrawerDelivery
-        onBRTCargoesDrawerDeliveryClose={onBRTCargoesDrawerDeliveryClose}
-        isCrgDrawerDeliveryVisible={isBRTCargoesDrawerDeliveryVisible}
-        crgSelectedData={crgSelectedData}
-        setCrgSelectedData={setCrgSelectedData}
-        crgSelectedCount={crgSelectedCount}
-        setCrgSelectedCount={setCrgSelectedCount}
-        onCrgSelect={onCrgSelect}
-        onCrgUnSelect={onCrgUnSelect}
-      />
-    </Drawer>
-  </>
+      </Drawer>
+      <Drawer
+        title={
+          <>
+            <b style={{ color: settings.primaryColor }}>
+              {`${formatMessage({
+                id: 'core.BRTContainersDrawerDelivery',
+                defaultMessage: 'Containers for Delivery',
+              })} `}
+            </b>
+          </>
+        }
+        width={isSmallDevice ? '75%' : '50%'}
+        placement="right"
+        onClose={onBRTContainersDrawerDeliveryClose}
+        open={isBRTContainersDrawerDeliveryVisible}
+      >
+        <BRTContainersDrawerDelivery
+          onBRTContainersDrawerDeliveryClose={onBRTContainersDrawerDeliveryClose}
+          isCntDrawerDeliveryVisible={isBRTContainersDrawerDeliveryVisible}
+          cntSelectedData={cntSelectedData}
+          setCntSelectedData={setCntSelectedData}
+          cntSelectedCount={cntSelectedCount}
+          setCntSelectedCount={setCntSelectedCount}
+          onCntSelect={onCntSelect}
+          onCntUnSelect={onCntUnSelect}
+        />
+      </Drawer>
+      <Drawer
+        title={
+          <>
+            <b style={{ color: settings.primaryColor }}>
+              {`${formatMessage({
+                id: 'core.BRTCargoesDrawerDelivery',
+                defaultMessage: 'Cargoes for Delivery',
+              })} `}
+            </b>
+          </>
+        }
+        width={isSmallDevice ? '75%' : '50%'}
+        placement="right"
+        onClose={onBRTCargoesDrawerDeliveryClose}
+        open={isBRTCargoesDrawerDeliveryVisible}
+      >
+        <BRTCargoesDrawerDelivery
+          onBRTCargoesDrawerDeliveryClose={onBRTCargoesDrawerDeliveryClose}
+          isCrgDrawerDeliveryVisible={isBRTCargoesDrawerDeliveryVisible}
+          crgSelectedData={crgSelectedData}
+          setCrgSelectedData={setCrgSelectedData}
+          crgSelectedCount={crgSelectedCount}
+          setCrgSelectedCount={setCrgSelectedCount}
+          onCrgSelect={onCrgSelect}
+          onCrgUnSelect={onCrgUnSelect}
+        />
+      </Drawer>
+    </>
   );
 };
 
