@@ -3,9 +3,9 @@ import { connect, useIntl } from 'umi';
 
 import { PageContainer } from '@ant-design/pro-components';
 //import ContainerDrawer from './components/ContainerDrawer';
-import BRTCargoes from './cargoes/cargoes_lookup';
-import PageContainerExtra from './components/PageContainerExtra';
-import BRTContainers from './containers/containers_lookup';
+import BRTCargoes from '../cargoes/cargoes_lookup';
+import PageContainerExtra from '../components/PageContainerExtra';
+import BRTContainers from '../containers/containers_lookup';
 //import { columns } from './containers/columns_lookup';
 
 const { RangePicker } = DatePicker;

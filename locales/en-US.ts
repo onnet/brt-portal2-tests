@@ -509,6 +509,8 @@ export default {
   'core.delivery.middle_point_1': 'Unloading/loading address of cargo',
   'core.delivery.middle_point_2': 'Unloading/loading address of cargo',
   'core.delivery.finish_point': 'Container delivery address',
+  'core.BRTContainersDrawerDelivery': 'Containers for delivery',
+  'core.BRTCargoesDrawerDelivery': 'Cargoes for delivery',
   'menu.dbsync.smtp_logs': 'SMTP logs',
   'menu.railway_feed': 'Railway feed',
   'menu.isugdp': 'IS UGDP',

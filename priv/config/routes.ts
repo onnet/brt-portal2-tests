@@ -150,17 +150,17 @@ export default [
           {
             name: 'autovizit',
             path: '/int/brt/applications/autovizit',
-            component: './brt-portal/brt/autovizit',
+            component: './brt-portal/brt/applications/autovizit',
           },
           {
             name: 'transport_services',
             path: '/int/brt/applications/transport_services',
-            component: './brt-portal/brt/transport_services',
+            component: './brt-portal/brt/applications/transport_services',
           },
           {
             name: 'customs_warehouse',
             path: '/int/brt/applications/customs_warehouse',
-            component: './brt-portal/brt/customs_warehouse',
+            component: './brt-portal/brt/applications/customs_warehouse',
           },
           {
             name: 'dogovors',
@@ -203,7 +203,7 @@ export default [
     name: 'lookup',
     icon: 'search',
     path: '/int/lookup',
-    component: './brt-portal/brt/entities_lookup',
+    component: './brt-portal/brt/applications/entities_lookup',
     authority: ['reseller', '!superduper_admin'],
   },
   {

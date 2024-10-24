@@ -9,7 +9,7 @@ import {
 } from '@/pages/brt-portal/services/zbrt';
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';
-import { dateToGregorian } from '@/pages/brt-portal/utils/subroutine';
+import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import { DeleteOutlined, MinusCircleOutlined, PlusCircleOutlined } from '@ant-design/icons';
 import {
   App,
@@ -27,14 +27,16 @@ import {
   Space,
   Table,
   Tabs,
+  Tooltip,
 } from 'antd';
 import dayjs from 'dayjs';
 import React, { useEffect, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
+import Moment from 'react-moment';
 import { connect, useIntl } from 'umi';
 import Map from '../../utils/map1';
-import AccountContactApplicationsTable from '../accounts/AccountContactApplicationsTable';
 import BRTContainersDrawerDelivery from '../containers/BRTContainersDrawerDelivery';
+import BRTCargoesDrawerDelivery from '../cargoes/BRTCargoesDrawerDelivery';
 
 
 const ContainerDrawerDeliveryData = (props) => {
@@ -48,21 +50,16 @@ const ContainerDrawerDeliveryData = (props) => {
     isCntDrawerDeliveryVisible,
     child_account,
   } = props;
-  const [cntDataSource, setCntDataSource] = useState([]);
-  const [cntDataSourceLoading, setCntDataSourceLoading] = useState(false);
-  const [cntSelectOptions, setCntSelectOptions] = useState([]);
-  const [cntAutoOptions, setCntAutoOptions] = useState([]);
-  const [cntAutoValue, setCntAutoValue] = useState();
   const [cntSelectedData, setCntSelectedData] = useState([]);
   const [cntSelectedCount, setCntSelectedCount] = useState();
   const [cntTableDisplay, setCntTableDisplay] = useState('none');
-  const [crgSelectOptions, setCrgSelectOptions] = useState([]);
-  const [crgAutoOptions, setCrgAutoOptions] = useState([]);
+  const [cntCardDisplay, setCntCardDisplay] = useState('block');
   const [crgSelectedData, setCrgSelectedData] = useState([]);
-  const [crgDataSource, setCrgDataSource] = useState([]);
-  const [crgDataSourceLoading, setCrgDataSourceLoading] = useState(false);
+  const [crgSelectedCount, setCrgSelectedCount] = useState();
+  const [crgTableDisplay, setCrgTableDisplay] = useState('none');
+  const [crgCardDisplay, setCrgCardDisplay] = useState('block');
+
   const { formatMessage } = useIntl();
-  const formRef = React.createRef();
   const terminalBR = 'Terminal BR';
   const terminalBRFull =
     'Контейнерный терминал · Белый Раст, Белый Раст, 112с9, Терминально-логистический центр Белый Раст';
@@ -119,12 +116,7 @@ const ContainerDrawerDeliveryData = (props) => {
   const [allData, setAllData] = useState({});
   const [routeShow, setRouteShow] = useState(false);
   const [isBRTContainersDrawerDeliveryVisible, setIsBRTContainersDrawerDeliveryVisible] = useState(false);
-
-  
-
-  console.log("cntSelectedData: ", cntSelectedData);
-  console.log('Weight', selectedContainer?.container?.brutto_weight);
-  console.log('Length', selectedContainer?.container?.cnt_length);
+  const [isBRTCargoesDrawerDeliveryVisible, setIsBRTCargoesDrawerDeliveryVisible] = useState(false);
 
   useEffect(() => {
    // setContainersState();
@@ -132,6 +124,9 @@ const ContainerDrawerDeliveryData = (props) => {
 
   const onBRTContainersDrawerDeliveryClose = () => {
     setIsBRTContainersDrawerDeliveryVisible(false);
+  };
+  const onBRTCargoesDrawerDeliveryClose = () => {
+    setIsBRTCargoesDrawerDeliveryVisible(false);
   };
 
   const onCntSelect = (e) => {
@@ -141,17 +136,16 @@ const ContainerDrawerDeliveryData = (props) => {
       key: e.id,
       brutto_weight: e.container.brutto_weight,
       cnt_length: e.container.cnt_length,
+      created: e.created,
+      discharge_event_timestamp: e.container.discharge_event_timestamp,
     };
     let container = cntSelectedData;
     container.push(data);
     setCntSelectedData(container);
     setCntSelectedCount(container.length);
-  //  setCntAutoOptions([]);
-  //  setCntAutoValue('');
     if(container.length > 0){
       setCntTableDisplay('block');
-    } else {
-      setCntTableDisplay('none');
+      setCrgCardDisplay('none');
     }
   }
 
@@ -159,95 +153,49 @@ const ContainerDrawerDeliveryData = (props) => {
     const filtered = cntSelectedData.filter(item => item.id !== e.id);
     setCntSelectedData(filtered);
     setCntSelectedCount(filtered.length);
-  //  setCntAutoOptions([]);
-  //  setCntAutoValue('');
-    if(filtered.length > 0){
-      setCntTableDisplay('block');
-    } else {
+    if(filtered.length === 0){
       setCntTableDisplay('none');
+      setCrgTableDisplay('none');
+      setCrgCardDisplay('block');
     }
   }
-
-  const cntSearch = (value) => {
-    if (value) {
-      let options = cntSelectOptions;
-      const filtered = options.filter((item) => item.label.includes(value));
-      setCntAutoOptions(filtered);
-    }
-  };
-
-  function setContainersState() {
-    setCntDataSourceLoading(true);
-    //    setDataCnts([]);
-    //    setDataCntsQty(0);
-    setCntDataSource([]);
-    if (child_account.data !== undefined) {
-      zbrtContainers({
-        account_id: child_account.data.id,
-        cnt_lookup_key: 'at_terminal',
-        method: 'GET',
-        created_from: dateToGregorian(dayjs().year(2015).month(1).date(1).toDate()),
-        created_to: dateToGregorian(dayjs().toDate()),
-      })
-        .then((resp) => {
-          console.log('zbrtContainers resp: ', resp);
-          //          setDataCnts(resp.data);
-          //          setDataCntsQty(resp.data.length);
-          //          setCntDataSource(resp.data);
-          setCntDataSourceLoading(false);
-          let options = [];
-          let containers = [];
-          for (let i = 0; i < resp.data.length; i++) {
-            options.push({
-              key: resp.data[i].id,
-              value: resp.data[i].id,
-              label: resp.data[i].container.cnt_name,
-            });
-            containers[resp.data[i].id] = resp.data[i];
-          }
-          setCntSelectOptions(options);
-          setCntDataSource(containers);
-        })
-        .catch((e) => console.log('Oops errors: ', e));
+  const onCrgSelect = (e) => {
+    const data={
+      name: e.container.cnt_name,
+      id: e.id,
+      key: e.id,
+      brutto_weight: e.container.brutto_weight,
+      cnt_length: e.container.cnt_length,
+      created: e.created,
+      discharge_event_timestamp: e.container.discharge_event_timestamp
+    };
+    let container = cntSelectedData;
+    container.push(data);
+    setCrgSelectedData(container);
+    setCrgSelectedCount(container.length);
+    if(container.length > 0){
+      setCrgTableDisplay('block');
+      setCntCardDisplay('none');
     }
   }
-
-  function setCargoesState() {
-    setCrgDataSourceLoading(true);
-    //    setDataCnts([]);
-    //    setDataCntsQty(0);
-    setCrgDataSource([]);
-    if (child_account.data !== undefined) {
-      zbrtCargoes({
-        account_id: child_account.data.id,
-        cnt_lookup_key: 'at_terminal',
-        method: 'GET',
-        created_from: dateToGregorian(dayjs().year(2015).month(1).date(1).toDate()),
-        created_to: dateToGregorian(dayjs().toDate()),
-      })
-        .then((resp) => {
-          console.log('zbrtContainers resp: ', resp);
-          //          setDataCnts(resp.data);
-          //          setDataCntsQty(resp.data.length);
-          setCrgDataSource(resp.data);
-          setCrgDataSourceLoading(false);
-          let options = [];
-          for (let i = 0; i < resp.data.length; i++) {
-            options.push({
-              key: resp.data[i].id,
-              value: resp.data[i].id,
-              label: resp.data[i].id,
-            });
-          }
-          setCrgSelectOptions(options);
-        })
-        .catch(() => console.log('Oops errors!'));
+  
+  const onCrgUnSelect = (e) => {
+    const filtered = crgSelectedData.filter(item => item.id !== e.id);
+    setCrgSelectedData(filtered);
+    setCntSelectedCount(filtered.length);
+    if(filtered.length === 0){
+      setCrgTableDisplay('none');
+      setCntTableDisplay('none');
+      setCntCardDisplay('block');
     }
   }
 
   useEffect(() => {
-    setTruckWeight(selectedContainer?.container?.brutto_weight);
-    setTruckLength(selectedContainer?.container?.cnt_length);
+    if (selectedContainer?.container !== undefined) {
+      onCntSelect(selectedContainer);
+      setTruckWeight(selectedContainer?.container?.brutto_weight);
+      setTruckLength(selectedContainer?.container?.cnt_length);
+    }
   }, [selectedContainer]);
 
   useEffect(() => {
@@ -785,6 +733,8 @@ const ContainerDrawerDeliveryData = (props) => {
         routes: routes,
         route: route,
         matrix: matrix,
+        containers: cntSelectedData,
+        cargoes: crgSelectedData
       },
     };
     zbrtLastMileDeliveryApplications({
@@ -803,14 +753,29 @@ const ContainerDrawerDeliveryData = (props) => {
 
   const selectedCnt = [
     {
-      title: formatMessage({ id: 'core.Id', defaultMessage: 'Id' }),
-      key: 'id',
-      render: (text, record) => record.id,
+      title: formatMessage({ id: 'core.date', defaultMessage: 'Date' }),
+      key: 'date',
+      render: (text, record) => {
+        return record.discharge_event_timestamp ? (
+          <Moment format="DD.MM.YYYY HH:mm">
+            {gregorianToDate(record.discharge_event_timestamp)}
+          </Moment>
+        ) : record.created ? (
+          <Moment format="DD.MM.YYYY HH:mm">{gregorianToDate(record.created)}</Moment>
+        ) : (
+          'no_date'
+        )
+      }
+      //  record?.customer_notification_date
     },
     {
       title: formatMessage({ id: 'core.Name', defaultMessage: 'Name' }),
       key: 'name',
-      render: (text, record) => record.name,
+      render: (text, record) => (
+        <Tooltip  title={record.id}>
+          {record.name}
+        </Tooltip>
+      )
     },
     {
       title: formatMessage({ id: 'core.Weight', defaultMessage: 'Weight' }),
@@ -835,10 +800,10 @@ const ContainerDrawerDeliveryData = (props) => {
                 console.log(filtered);
                 setCntSelectedData(filtered);
                 setCntSelectedCount(filtered.length);
-                if (filtered.length > 0) {
-                  setCntTableDisplay('block');
-                } else {
+                if (filtered.length === 0) {
                   setCntTableDisplay('none');
+                  setCrgTableDisplay('none');
+                  setCrgCardDisplay('block');
                 }
               }}
             />
@@ -850,14 +815,63 @@ const ContainerDrawerDeliveryData = (props) => {
 
   const selectedCrg = [
     {
-      title: formatMessage({ id: 'core.Id', defaultMessage: 'Id' }),
-      key: 'id',
-      render: (text, record) => record.id,
+      title: formatMessage({ id: 'core.date', defaultMessage: 'Date' }),
+      key: 'date',
+      render: (text, record) => {
+        return record.discharge_event_timestamp ? (
+          <Moment format="DD.MM.YYYY HH:mm">
+            {gregorianToDate(record.discharge_event_timestamp)}
+          </Moment>
+        ) : record.created ? (
+          <Moment format="DD.MM.YYYY HH:mm">{gregorianToDate(record.created)}</Moment>
+        ) : (
+          'no_date'
+        )
+      }
+      //  record?.customer_notification_date
     },
     {
       title: formatMessage({ id: 'core.Name', defaultMessage: 'Name' }),
       key: 'name',
-      render: (text, record) => record.container.cnt_name,
+      render: (text, record) => (
+        <Tooltip  title={record.id}>
+          {record.name}
+        </Tooltip>
+      )
+    },
+    {
+      title: formatMessage({ id: 'core.Weight', defaultMessage: 'Weight' }),
+      key: 'brutto_weight',
+      render: (text, record) => record.brutto_weight,
+    },
+    {
+      title: formatMessage({ id: 'core.Length', defaultMessage: 'Length' }),
+      key: 'cnt_length',
+      render: (text, record) => record.cnt_length,
+    },
+    {
+      title: '',
+      key: 'delete',
+      render: (text, record) => (
+        <Button
+          icon={
+            <DeleteOutlined
+              onClick={() => {
+                let container = crgSelectedData;
+                const filtered = container.filter((item) => item.id !== record.id);
+                console.log(filtered);
+                setCrgSelectedData(filtered);
+                setCrgSelectedCount(filtered.length);
+                if (filtered.length === 0) {
+                  setCrgTableDisplay('none');
+                  setCntTableDisplay('none');
+                  setCntCardDisplay('block');
+                }
+              }}
+            />
+          }
+        />
+      ),
     },
   ];
 
@@ -877,7 +891,9 @@ const ContainerDrawerDeliveryData = (props) => {
       >
         <Row gutter={24}>
           <Col span={24}>
-            <Card hoverable className={styles.card} {...cardProps}>
+            <Card hoverable className={styles.card} {...cardProps}
+              style={{ display: cntCardDisplay }}
+            >
               <Space direction="vertical">
                 <Space.Compact>
                   <Button type='primary'
@@ -902,15 +918,30 @@ const ContainerDrawerDeliveryData = (props) => {
             </Card>
           </Col>
           <Col span={24}>
-            <Card hoverable className={styles.card} {...cardProps}>
-              <Button type="primary" style={{ height: 40 }} onClick={setCargoesState}>
-                {formatMessage({ id: 'core.Delivery.add_cargo', defaultMessage: 'Add Cargo' })}
-              </Button>
-              <Select
-                style={{ width: 120 }}
-                loading={crgDataSourceLoading}
-                options={crgSelectOptions}
-              />
+            <Card hoverable className={styles.card} {...cardProps}
+              style={{ display: crgCardDisplay }}
+            >
+              <Space direction="vertical">
+                <Space.Compact>
+                  <Button type='primary'
+                    style={{height: 40}}
+                    onClick={() => {
+                      setIsBRTCargoesDrawerDeliveryVisible(true);
+                    }}
+                    >
+                {//    onClick={setContainersState}>
+                }
+                    {formatMessage({ id: 'core.Delivery.add_cargoes', defaultMessage: 'Add Cargoes' })}
+                  </Button>
+                </Space.Compact>
+                <Table
+                  style={{ display: crgTableDisplay }}
+                  dataSource={crgSelectedData}
+                  columns={selectedCrg}
+                  pagination={false}
+                  size="small"
+                />
+              </Space>
             </Card>
           </Col>
           <Col span={24}>
@@ -1458,26 +1489,7 @@ const ContainerDrawerDeliveryData = (props) => {
     ),
   };
 
-  const item2 = {
-    key: '2',
-    label: formatMessage({
-      id: 'core.Requests',
-      defaultMessage: 'Requests',
-    }),
-    children: (
-      <AccountContactApplicationsTable
-        key="AccountContactApplicationsTable"
-        isCreateDrawerVisible={isCntDrawerDeliveryVisible}
-        isFilter={() => (user) => {
-          return (
-            user.req_data.id === selectedContainer.id && !user.type.includes('power_of_attorney')
-          );
-        }}
-      />
-    ),
-  };
-
-  const items = [item1, item2];
+  const items = [item1];
 
   return (
     <>
@@ -1497,7 +1509,7 @@ const ContainerDrawerDeliveryData = (props) => {
       onClose={onDrawerDeliveryClose}
       open={isCntDrawerDeliveryVisible}
     >
-      <Tabs type="card" items={items} />
+        <Tabs type="card" items={items} />
     </Drawer>
     <Drawer
       title={
@@ -1524,6 +1536,33 @@ const ContainerDrawerDeliveryData = (props) => {
         setCntSelectedCount={setCntSelectedCount}
         onCntSelect={onCntSelect}
         onCntUnSelect={onCntUnSelect}
+      />
+    </Drawer>
+    <Drawer
+      title={
+        <>
+          <b style={{ color: settings.primaryColor }}>
+            {`${formatMessage({
+              id: 'core.BRTCargoesDrawerDelivery',
+              defaultMessage: 'Cargoes for Delivery',
+            })} `}
+          </b>
+        </>
+      }
+      width={isSmallDevice ? '75%' : '50%'}
+      placement="right"
+      onClose={onBRTCargoesDrawerDeliveryClose}
+      open={isBRTCargoesDrawerDeliveryVisible}
+    >
+      <BRTCargoesDrawerDelivery
+        onBRTCargoesDrawerDeliveryClose={onBRTCargoesDrawerDeliveryClose}
+        isCrgDrawerDeliveryVisible={isBRTCargoesDrawerDeliveryVisible}
+        crgSelectedData={crgSelectedData}
+        setCrgSelectedData={setCrgSelectedData}
+        crgSelectedCount={crgSelectedCount}
+        setCrgSelectedCount={setCrgSelectedCount}
+        onCrgSelect={onCrgSelect}
+        onCrgUnSelect={onCrgUnSelect}
       />
     </Drawer>
   </>

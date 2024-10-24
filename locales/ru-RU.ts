@@ -371,6 +371,8 @@ export default {
   'core.Delivery_contact_name': 'Имя контакта',
   'core.Delivery_contact_phone': 'Телефон контакта',
   'core.Delivery_calc': 'Рассчитать',
+  'core.BRTContainersDrawerDelivery': 'Контейнеры для доставки',
+  'core.BRTCargoesDrawerDelivery': 'Грузы для доставки',
   'core.Requests_dov': 'Запросы на добавление Доверенностей',
   'core.Requests_app': 'Запросы на добавление Пользователей',
   'ext.Upload_power_of_attorney_mchd_file': 'Загрузить файл МЧД',

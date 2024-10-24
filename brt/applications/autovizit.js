@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { connect, useIntl } from 'umi';
 //import ContainerDrawer from './components/ContainerDrawer';
 //import BRTCargoes from './cargoes/cargoes_lookup';
-import PageContainerExtra from './components/PageContainerExtra';
+import PageContainerExtra from '../components/PageContainerExtra';
 //import { columns } from './containers/columns_lookup';
 
 const { RangePicker } = DatePicker;
