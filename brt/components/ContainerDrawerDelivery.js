@@ -750,7 +750,10 @@ const ContainerDrawerDeliveryData = (props) => {
 
   const selectedCnt = [
     {
-      title: formatMessage({ id: 'core.date', defaultMessage: 'Date' }),
+      title: formatMessage({
+        id: 'core.ContainerAdmissionDate',
+        defaultMessage: 'Container Admission Date',
+      }),
       key: 'date',
       render: (text, record) => {
         return record.discharge_event_timestamp ? (
