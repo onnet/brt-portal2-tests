@@ -34,6 +34,8 @@ import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
 import Map from '../../utils/map1';
 import AccountContactApplicationsTable from '../accounts/AccountContactApplicationsTable';
+import BRTContainersDrawerDelivery from '../containers/BRTContainersDrawerDelivery';
+
 
 const ContainerDrawerDeliveryData = (props) => {
   console.log(props);
@@ -116,47 +118,60 @@ const ContainerDrawerDeliveryData = (props) => {
   const [matrix, setMatrix] = useState({ rows: [] });
   const [allData, setAllData] = useState({});
   const [routeShow, setRouteShow] = useState(false);
+  const [isBRTContainersDrawerDeliveryVisible, setIsBRTContainersDrawerDeliveryVisible] = useState(false);
 
-  console.log('cntSelectedData: ', cntSelectedData);
+  
+
+  console.log("cntSelectedData: ", cntSelectedData);
   console.log('Weight', selectedContainer?.container?.brutto_weight);
   console.log('Length', selectedContainer?.container?.cnt_length);
 
   useEffect(() => {
-    // setContainersState();
-    console.log('cntSelectedData: ', cntSelectedData);
-  }, [cntSelectedCount]);
+   // setContainersState();
+  },[cntSelectedCount])
+
+  const onBRTContainersDrawerDeliveryClose = () => {
+    setIsBRTContainersDrawerDeliveryVisible(false);
+  };
 
   const onCntSelect = (e) => {
-    console.log(cntDataSource);
-    console.log(cntDataSource[e]);
-    console.log(e);
-    const data = {
-      name: cntDataSource[e].container.cnt_name,
-      id: e,
-      key: e,
-      brutto_weight: cntDataSource[e].container.brutto_weight,
-      cnt_length: cntDataSource[e].container.cnt_length,
+    const data={
+      name: e.container.cnt_name,
+      id: e.id,
+      key: e.id,
+      brutto_weight: e.container.brutto_weight,
+      cnt_length: e.container.cnt_length,
     };
-    console.log('Data: ', data);
     let container = cntSelectedData;
     container.push(data);
-    console.log(container);
     setCntSelectedData(container);
     setCntSelectedCount(container.length);
-    setCntAutoOptions([]);
-    setCntAutoValue('');
-    if (container.length > 0) {
+  //  setCntAutoOptions([]);
+  //  setCntAutoValue('');
+    if(container.length > 0){
       setCntTableDisplay('block');
     } else {
       setCntTableDisplay('none');
     }
-  };
+  }
+
+  const onCntUnSelect = (e) => {
+    const filtered = cntSelectedData.filter(item => item.id !== e.id);
+    setCntSelectedData(filtered);
+    setCntSelectedCount(filtered.length);
+  //  setCntAutoOptions([]);
+  //  setCntAutoValue('');
+    if(filtered.length > 0){
+      setCntTableDisplay('block');
+    } else {
+      setCntTableDisplay('none');
+    }
+  }
 
   const cntSearch = (value) => {
     if (value) {
       let options = cntSelectOptions;
       const filtered = options.filter((item) => item.label.includes(value));
-      console.log(filtered);
       setCntAutoOptions(filtered);
     }
   };
@@ -192,8 +207,6 @@ const ContainerDrawerDeliveryData = (props) => {
           }
           setCntSelectOptions(options);
           setCntDataSource(containers);
-          console.log(options);
-          console.log(containers);
         })
         .catch((e) => console.log('Oops errors: ', e));
     }
@@ -867,28 +880,16 @@ const ContainerDrawerDeliveryData = (props) => {
             <Card hoverable className={styles.card} {...cardProps}>
               <Space direction="vertical">
                 <Space.Compact>
-                  <Button type="primary" style={{ height: 40 }} onClick={setContainersState}>
-                    {formatMessage({
-                      id: 'core.Delivery.add_container',
-                      defaultMessage: 'Add Container',
-                    })}
+                  <Button type='primary'
+                    style={{height: 40}}
+                    onClick={() => {
+                      setIsBRTContainersDrawerDeliveryVisible(true);
+                    }}
+                    >
+                {//    onClick={setContainersState}>
+                }
+                    {formatMessage({ id: 'core.Delivery.add_container', defaultMessage: 'Add Container' })}
                   </Button>
-                  <AutoComplete
-                    popupMatchSelectWidth={252}
-                    style={{ width: 300 }}
-                    options={cntAutoOptions}
-                    onSelect={onCntSelect}
-                    onSearch={cntSearch}
-                    size="small"
-                    value={cntAutoValue}
-                  >
-                    <Input.Search
-                      size="large"
-                      placeholder="input container name here"
-                      loading={cntDataSourceLoading}
-                      enterButton
-                    />
-                  </AutoComplete>
                 </Space.Compact>
                 <Table
                   style={{ display: cntTableDisplay }}
@@ -1479,6 +1480,7 @@ const ContainerDrawerDeliveryData = (props) => {
   const items = [item1, item2];
 
   return (
+    <>
     <Drawer
       title={
         <>
@@ -1490,13 +1492,41 @@ const ContainerDrawerDeliveryData = (props) => {
           </b>
         </>
       }
-      width={isSmallDevice ? '100%' : '50%'}
+      width={isSmallDevice ? '100%' : '75%'}
       placement="right"
       onClose={onDrawerDeliveryClose}
       open={isCntDrawerDeliveryVisible}
     >
       <Tabs type="card" items={items} />
     </Drawer>
+    <Drawer
+      title={
+        <>
+          <b style={{ color: settings.primaryColor }}>
+            {`${formatMessage({
+              id: 'core.BRTContainersDrawerDelivery',
+              defaultMessage: 'Containers for Delivery',
+            })} `}
+          </b>
+        </>
+      }
+      width={isSmallDevice ? '75%' : '50%'}
+      placement="right"
+      onClose={onBRTContainersDrawerDeliveryClose}
+      open={isBRTContainersDrawerDeliveryVisible}
+    >
+      <BRTContainersDrawerDelivery
+        onBRTContainersDrawerDeliveryClose={onBRTContainersDrawerDeliveryClose}
+        isCntDrawerDeliveryVisible={isBRTContainersDrawerDeliveryVisible}
+        cntSelectedData={cntSelectedData}
+        setCntSelectedData={setCntSelectedData}
+        cntSelectedCount={cntSelectedCount}
+        setCntSelectedCount={setCntSelectedCount}
+        onCntSelect={onCntSelect}
+        onCntUnSelect={onCntUnSelect}
+      />
+    </Drawer>
+  </>
   );
 };
 
