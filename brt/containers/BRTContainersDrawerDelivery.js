@@ -41,16 +41,8 @@ const BRTContainersDrawerDelivery = (props) => {
   useEffect(() => {
     if (kz_account.data) {
       if (child_account.data && brt_child_account.data) setContainersState();
-      dispatch({
-        type: 'kz_children/refresh',
-        payload: { account_id: kz_account.data.id, method: 'GET' },
-      });
-      dispatch({
-        type: 'brt_children/refresh',
-        payload: { account_id: kz_account.data.id, method: 'GET' },
-      });
     }
-  }, [kz_account, brt_child_account, child_account]);
+  }, []);
 
   function setContainersState() {
     setDataSourceLoading(true);
