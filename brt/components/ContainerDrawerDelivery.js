@@ -128,7 +128,6 @@ const ContainerDrawerDeliveryData = (props) => {
 
   useEffect(() => {
    // setContainersState();
-   console.log("cntSelectedData: ", cntSelectedData);
   },[cntSelectedCount])
 
   const onBRTContainersDrawerDeliveryClose = () => {
@@ -136,8 +135,6 @@ const ContainerDrawerDeliveryData = (props) => {
   };
 
   const onCntSelect = (e) => {
-    console.log(e);
-    console.log(e.id);
     const data={
       name: e.container.cnt_name,
       id: e.id,
@@ -145,10 +142,8 @@ const ContainerDrawerDeliveryData = (props) => {
       brutto_weight: e.container.brutto_weight,
       cnt_length: e.container.cnt_length,
     };
-    console.log('Data: ', data);
     let container = cntSelectedData;
     container.push(data);
-    console.log(container);
     setCntSelectedData(container);
     setCntSelectedCount(container.length);
   //  setCntAutoOptions([]);
@@ -161,10 +156,7 @@ const ContainerDrawerDeliveryData = (props) => {
   }
 
   const onCntUnSelect = (e) => {
-    console.log(e);
-    console.log(e.id);
     const filtered = cntSelectedData.filter(item => item.id !== e.id);
-    console.log(filtered);
     setCntSelectedData(filtered);
     setCntSelectedCount(filtered.length);
   //  setCntAutoOptions([]);
@@ -180,7 +172,6 @@ const ContainerDrawerDeliveryData = (props) => {
     if (value) {
       let options = cntSelectOptions;
       const filtered = options.filter((item) => item.label.includes(value));
-      console.log(filtered);
       setCntAutoOptions(filtered);
     }
   };
@@ -216,8 +207,6 @@ const ContainerDrawerDeliveryData = (props) => {
           }
           setCntSelectOptions(options);
           setCntDataSource(containers);
-          console.log(options);
-          console.log(containers);
         })
         .catch((e) => console.log('Oops errors: ', e));
     }
