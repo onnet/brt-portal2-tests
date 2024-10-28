@@ -140,6 +140,7 @@ export default {
   'core.Container_services': 'Container services',
   'core.Reconciliation': 'Reconciliation',
   'core.ArrivalDate': 'Arrival date',
+  'core.ContainerAdmissionDate': 'Container admission date',
   'core.AdmissionDate': 'Admission date',
   'core.DepartureDate': 'Departure date',
   'core.LatestEvent': 'Latest event',

@@ -32,7 +32,7 @@ const BRTCargoesDrawerDelivery = (props) => {
     crgSelectedCount,
     setCrgSelectedCount,
     onCrgSelect,
-    onCrgUnSelect
+    onCrgUnSelect,
   } = props;
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
@@ -130,7 +130,15 @@ const BRTCargoesDrawerDelivery = (props) => {
                   pagination={isPaginated}
                   loading={dataSourceLoading}
                   size="small"
-                  columns={columns(crgSelectedData, setCrgSelectedData, crgSelectedCount, setCrgSelectedCount, onCrgSelect, onCrgUnSelect, formatMessage)}
+                  columns={columns(
+                    crgSelectedData,
+                    setCrgSelectedData,
+                    crgSelectedCount,
+                    setCrgSelectedCount,
+                    onCrgSelect,
+                    onCrgUnSelect,
+                    formatMessage,
+                  )}
                   bordered
                   onChange={myOnChange}
                   rowKey={(record) => record.id}
@@ -143,7 +151,7 @@ const BRTCargoesDrawerDelivery = (props) => {
       ) : (
         <BRTChildrenTable />
       )}
-      </>
+    </>
   );
 };
 

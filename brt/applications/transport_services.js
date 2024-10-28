@@ -1,19 +1,15 @@
 import { PlusCircleOutlined } from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
-import {
-  Card,
-  DatePicker,
-  Table,
-} from 'antd';
+import { Card, DatePicker, Table } from 'antd';
 import { Fragment, useEffect, useState } from 'react';
 import { connect, useIntl } from 'umi';
 //import ContainerDrawer from './components/ContainerDrawer';
 //import BRTCargoes from './cargoes/cargoes_lookup';
 import { cardProps } from '@/pages/brt-portal/utils/props';
+import Moment from 'react-moment';
+import { zbrtCustomsWarehouseApplications } from '../../services/zbrt'; // Поменять на другой запрос
 import ContainerDrawerDelivery from '../components/ContainerDrawerDelivery';
 import PageContainerExtra from '../components/PageContainerExtra';
-import { zbrtCustomsWarehouseApplications } from '../../services/zbrt'; // Поменять на другой запрос
-import Moment from 'react-moment';
 import styles from '../style.less';
 //import { columns } from './containers/columns_lookup';
 
@@ -27,7 +23,7 @@ const TransportServices = (props) => {
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
 
   useEffect(() => {
-    console.log("TransportServices: ", TransportServices);
+    console.log('TransportServices: ', TransportServices);
     if (kz_account.data) SetAppListState();
   }, [kz_account, child_account]);
 
@@ -131,23 +127,20 @@ const TransportServices = (props) => {
       key: 'date',
       render: (text, record) => {
         console.log(Date.parse(record?.customer_notification_date));
-        return (
-          isNaN(Date.parse(record?.customer_notification_date)) ?
+        return isNaN(Date.parse(record?.customer_notification_date)) ? (
           <></>
-          :
-          <Moment format="YYYY-MM-DD HH:mm">{Date.parse(record?.customer_notification_date)}</Moment>
-        )
-      }
+        ) : (
+          <Moment format="YYYY-MM-DD HH:mm">
+            {Date.parse(record?.customer_notification_date)}
+          </Moment>
+        );
+      },
       //  record?.customer_notification_date
     },
     {
       title: formatMessage({ id: 'core.Name', defaultMessage: 'Name' }),
       key: 'name',
-      render: (text, record) => (
-        <Tooltip  title={record.id}>
-          {record.name},
-        </Tooltip>
-      )
+      render: (text, record) => <Tooltip title={record.id}>{record.name},</Tooltip>,
     },
     {
       title: formatMessage({ id: 'core.Weight', defaultMessage: 'Weight' }),
@@ -223,45 +216,47 @@ const TransportServices = (props) => {
     >
       <Card
         hoverable
-        className={styles.card} {...cardProps}
+        className={styles.card}
+        {...cardProps}
         title={
           <Fragment>
             {formatMessage({
               id: 'core.containers',
               defaultMessage: 'Containers',
             })}
-            { child_account?.data !== undefined ?
-            <PlusCircleOutlined
-              style={{ color: settings.primaryColor, marginLeft: '1em' }}
-              onClick={() => {
-                setIsCntDrawerDeliveryVisible(true);
-              }}
+            {child_account?.data !== undefined ? (
+              <PlusCircleOutlined
+                style={{ color: settings.primaryColor, marginLeft: '1em' }}
+                onClick={() => {
+                  setIsCntDrawerDeliveryVisible(true);
+                }}
               />
-              :
+            ) : (
               <></>
-            }
+            )}
           </Fragment>
-        }>
+        }
+      >
         <Card.Meta
-              key="delivery_applications"
-              description={
-                <Table
-                  key="transport_services_table"
-                  rowKey={(record) => `request_${record.id}`}
-                  dataSource={dataSourceApp?.data?.filter(isFilter())}
-                  columns={columns_applications}
-                  loading={dataSourceLoading}
-                  pagination={false}
-                  showHeader
-                  size="small"
-                  scroll={{ x: true }}
-                />
-              }
+          key="delivery_applications"
+          description={
+            <Table
+              key="transport_services_table"
+              rowKey={(record) => `request_${record.id}`}
+              dataSource={dataSourceApp?.data?.filter(isFilter())}
+              columns={columns_applications}
+              loading={dataSourceLoading}
+              pagination={false}
+              showHeader
+              size="small"
+              scroll={{ x: true }}
             />
-          <ContainerDrawerDelivery
-            onDrawerDeliveryClose={onDrawerDeliveryClose}
-            isCntDrawerDeliveryVisible={isCntDrawerDeliveryVisible}
-          />
+          }
+        />
+        <ContainerDrawerDelivery
+          onDrawerDeliveryClose={onDrawerDeliveryClose}
+          isCntDrawerDeliveryVisible={isCntDrawerDeliveryVisible}
+        />
       </Card>
     </PageContainer>
   );

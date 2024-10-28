@@ -128,6 +128,7 @@ export default {
   'core.Destination': 'Пункт назначения',
   'core.Reconciliation': 'Сверки',
   'core.ArrivalDate': 'Дата завоза',
+  'core.ContainerAdmissionDate': 'Дата приёма контейнера',
   'core.AdmissionDate': 'Дата приёма',
   'core.DepartureDate': 'Дата отправки',
   'core.LatestEvent': 'Последнее событие',

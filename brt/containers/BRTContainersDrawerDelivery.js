@@ -32,7 +32,7 @@ const BRTContainersDrawerDelivery = (props) => {
     cntSelectedCount,
     setCntSelectedCount,
     onCntSelect,
-    onCntUnSelect
+    onCntUnSelect,
   } = props;
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
@@ -130,7 +130,15 @@ const BRTContainersDrawerDelivery = (props) => {
                   pagination={isPaginated}
                   loading={dataSourceLoading}
                   size="small"
-                  columns={columns(cntSelectedData, setCntSelectedData, cntSelectedCount, setCntSelectedCount, onCntSelect, onCntUnSelect, formatMessage)}
+                  columns={columns(
+                    cntSelectedData,
+                    setCntSelectedData,
+                    cntSelectedCount,
+                    setCntSelectedCount,
+                    onCntSelect,
+                    onCntUnSelect,
+                    formatMessage,
+                  )}
                   bordered
                   onChange={myOnChange}
                   rowKey={(record) => record.id}
@@ -143,7 +151,7 @@ const BRTContainersDrawerDelivery = (props) => {
       ) : (
         <BRTChildrenTable />
       )}
-      </>
+    </>
   );
 };
 
