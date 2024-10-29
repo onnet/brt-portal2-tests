@@ -7,20 +7,14 @@ import {
 } from '@/pages/brt-portal/services/zbrt';
 import { gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import { DeleteOutlined } from '@ant-design/icons';
-import Items from './ContainerDrawerDeliveryItems';
-import {
-  App,
-  Button,
-  Drawer,
-  Tooltip,
-} from 'antd';
-import { useEffect, useState } from 'react';
+import { App, Button, Drawer, Tooltip } from 'antd';
+import { useEffect, useRef, useState } from 'react';
 import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
 import BRTCargoesDrawerDelivery from '../cargoes/BRTCargoesDrawerDelivery';
 import BRTContainersDrawerDelivery from '../containers/BRTContainersDrawerDelivery';
-import { useRef } from 'react';
+import Items from './ContainerDrawerDeliveryItems';
 
 const ContainerDrawerDeliveryData = (props) => {
   console.log(props);
@@ -835,8 +829,8 @@ const ContainerDrawerDeliveryData = (props) => {
           setTruckWeight(0);
           setTruckLength(0);
           formItems.current.resetFields();
-  //        formRef.current.resetFields();
-  //        const formRefPhone = React.createRef();
+          //        formRef.current.resetFields();
+          //        const formRefPhone = React.createRef();
           // Добавить все поля которые нужно сбросить при закрытии
         }}
         open={isCntDrawerDeliveryVisible}
@@ -935,7 +929,7 @@ const ContainerDrawerDeliveryData = (props) => {
           terminalPoint={terminalPoint}
           terminalPointM={terminalPointM}
           truckLength={truckLength}
-          truckWeight={truckWeight}          
+          truckWeight={truckWeight}
         />
       </Drawer>
       <Drawer

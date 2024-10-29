@@ -9,13 +9,12 @@ import {
   Col,
   DatePicker,
   Flex,
+  Form,
   Input,
   Row,
   Select,
   Space,
   Table,
-  Form,
-  Tabs,
 } from 'antd';
 import { connect, useIntl } from 'umi';
 import Map from '../../utils/map1';
@@ -118,7 +117,7 @@ const Items = (props) => {
     truckLength,
     truckWeight,
   } = props;
-  
+
   const { formatMessage } = useIntl();
   const downtimeOptions = [
     {
@@ -166,13 +165,13 @@ const Items = (props) => {
     },
   ];
 
-//  const item1 = {
-//    key: '1',
-//    label: formatMessage({
-//      id: 'core.Edit',
-//      defaultMessage: 'Edit',
-//    }),
-//    children: (
+  //  const item1 = {
+  //    key: '1',
+  //    label: formatMessage({
+  //      id: 'core.Edit',
+  //      defaultMessage: 'Edit',
+  //    }),
+  //    children: (
   return (
     <Form ref={formItems}>
       <Space
@@ -784,13 +783,13 @@ const Items = (props) => {
         )}
       </Space>
     </Form>
-//    ),
-//  };
+    //    ),
+    //  };
 
-//  const items = [item1];
+    //  const items = [item1];
 
-//  return (
-//    <Tabs type="card" items={items} />
+    //  return (
+    //    <Tabs type="card" items={items} />
   );
 };
 

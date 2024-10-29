@@ -2659,7 +2659,7 @@ const CargoDrawer = (props) => {
   };
 
   //  const collapse_items = [item1, item2, item3, item5, item6];
-  const collapse_items = [item1, item5];
+  const collapse_items = [item1, item3, item5];
 
   return (
     <Drawer
