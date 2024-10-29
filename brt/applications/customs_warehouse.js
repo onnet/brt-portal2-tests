@@ -62,11 +62,11 @@ const СustomsWarehouse = (props) => {
       method: 'GET',
     })
       .then((resp) => {
-        console.log('zbrtsDailyFee resp: ', resp);
+        console.log('zbrtCustomsWarehouseApplications resp: ', resp);
         setDataSourceApp(resp.data);
         setDataSourceLoading(false);
       })
-      .catch(() => console.log('Oops zbrtsDailyFee errors!'));
+      .catch(() => console.log('Oops zbrtCustomsWarehouseApplications errors!'));
   }
 
   const onFinish = (values) => {
