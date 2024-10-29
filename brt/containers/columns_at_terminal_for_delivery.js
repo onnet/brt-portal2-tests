@@ -5,7 +5,6 @@ import numeral from 'numeral';
 import Moment from 'react-moment';
 import { getDvaApp } from 'umi';
 import { mk_seals } from '../utils/subroutines';
-import { MinusCircleOutlined, PlusCircleOutlined } from '@ant-design/icons';
 
 const redux_state = getDvaApp()._store.getState();
 
