@@ -7,7 +7,7 @@ import { connect, useIntl } from 'umi';
 //import BRTCargoes from './cargoes/cargoes_lookup';
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import Moment from 'react-moment';
-import { zbrtCustomsWarehouseApplications } from '../../services/zbrt'; // Поменять на другой запрос
+import { zbrtLastMileDeliveryApplications } from '../../services/zbrt'; // Поменять на другой запрос
 import ContainerDrawerDelivery from '../components/ContainerDrawerDelivery';
 import PageContainerExtra from '../components/PageContainerExtra';
 import styles from '../style.less';
@@ -39,16 +39,16 @@ const TransportServices = (props) => {
 
   function SetAppListState() {
     setDataSourceLoading(true);
-    zbrtCustomsWarehouseApplications({
+    zbrtLastMileDeliveryApplications({
       account_id: child_account?.data?.id || kz_account?.data?.id,
       method: 'GET',
     })
       .then((resp) => {
-        console.log('zbrtsDailyFee resp: ', resp);
+        console.log('zbrtLastMileDeliveryApplications resp: ', resp);
         setDataSourceApp(resp.data);
         setDataSourceLoading(false);
       })
-      .catch(() => console.log('Oops zbrtsDailyFee errors!'));
+      .catch(() => console.log('Oops zbrtLastMileDeliveryApplications errors!'));
   }
 
   const [filteredInfo, setFilteredInfo] = useState({
