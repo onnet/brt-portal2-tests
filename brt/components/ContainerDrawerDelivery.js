@@ -7,7 +7,7 @@ import {
 } from '@/pages/brt-portal/services/zbrt';
 import { gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import { DeleteOutlined } from '@ant-design/icons';
-import { App, Button, Drawer, Tooltip } from 'antd';
+import { App, Button, Drawer, Tooltip, Form } from 'antd';
 import { useEffect, useRef, useState } from 'react';
 import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
@@ -660,9 +660,57 @@ const ContainerDrawerDeliveryData = (props) => {
   };
 
   const onApplicationSave = () => {
+    if (timeStart === "" || truckWeight === 0 || truckLength === 0) {
+      console.log(timeStart === "", truckWeight === 0, truckLength === 0)
+      message.error(
+        formatMessage({
+          id: 'core.DeliveryFormNotEnter',
+          defaultMessage: "All fields have to be enter!",
+        }) + '!',
+      );
+      return;
+    }
+    let allDataCheck = allData;
+    if(allData.point1 === undefined) {
+      allDataCheck = {
+        deliveryMode: deliveryMode,
+        timeStart: timeStart,
+        truckWeight: truckWeight,
+        truckLength: truckLength,
+        avoidTolls: avoidTolls,
+        point1: {
+          point: point1,
+          name: autoCompleteValue1,
+          contactName: contactNamePoint1,
+          contactPhone: contactPhonePoint1,
+          downtime: downtimePoint1,
+        },
+        point2: {
+          point: point2,
+          name: autoCompleteValue2,
+          contactName: contactNamePoint2,
+          contactPhone: contactPhonePoint2,
+          downtime: downtimePoint2,
+        },
+        point3: {
+          point: point3,
+          name: autoCompleteValue3,
+          contactName: contactNamePoint3,
+          contactPhone: contactPhonePoint3,
+          downtime: downtimePoint3,
+        },
+        point4: {
+          point: point4,
+          name: autoCompleteValue4,
+          contactName: contactNamePoint4,
+          contactPhone: contactPhonePoint4,
+          downtime: downtimePoint4,
+        },
+      };
+    }
     const applicationDataBag = {
       data: {
-        all_data: allData,
+        all_data: allDataCheck,
         routes: routes,
         route: route,
         matrix: matrix,
@@ -676,6 +724,12 @@ const ContainerDrawerDeliveryData = (props) => {
       data: applicationDataBag,
     }).then((result) => {
       console.log('zbrtLastMileDeliveryApplications result: ', result);
+      message.success(
+        formatMessage({
+          id: 'core.RequestSent',
+          defaultMessage: 'Request Sent',
+        }) + '!',
+      );
     });
 
     //    formRef.current.submit();
@@ -828,6 +882,7 @@ const ContainerDrawerDeliveryData = (props) => {
           setCntCardDisplay('block');
           setTruckWeight(0);
           setTruckLength(0);
+          setTimeStart("");
           formItems.current.resetFields();
           //        formRef.current.resetFields();
           //        const formRefPhone = React.createRef();
@@ -916,6 +971,7 @@ const ContainerDrawerDeliveryData = (props) => {
           setIsPoint2TlcBR={setIsPoint2TlcBR}
           setIsPoint3TlcBR={setIsPoint3TlcBR}
           setIsPoint4TlcBR={setIsPoint4TlcBR}
+          setPoint1={setPoint1}
           setPoint2={setPoint2}
           setPoint2Visible={setPoint2Visible}
           setPoint3={setPoint3}
@@ -928,6 +984,7 @@ const ContainerDrawerDeliveryData = (props) => {
           terminalBRFull={terminalBRFull}
           terminalPoint={terminalPoint}
           terminalPointM={terminalPointM}
+          timeStart={timeStart}
           truckLength={truckLength}
           truckWeight={truckWeight}
         />
