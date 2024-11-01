@@ -1,6 +1,5 @@
 import { gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
-import { MinusCircleOutlined, PlusCircleOutlined, TruckOutlined } from '@ant-design/icons';
-import { Button } from 'antd';
+import { MinusCircleOutlined, PlusCircleOutlined } from '@ant-design/icons';
 import numeral from 'numeral';
 import Moment from 'react-moment';
 import { getDvaApp } from 'umi';
@@ -199,21 +198,6 @@ export const columns = (
       key: 'destination',
       align: 'center',
       render: (text, record) => record.container.destination,
-    },
-    {
-      title: '',
-      key: 'delivery',
-      align: 'center',
-      render: (text, record) => (
-        <Button
-          onClick={() => {
-            onDrawerDeliveryOpen(record);
-          }}
-        >
-          <TruckOutlined />
-        </Button>
-      ),
-      hidden: !redux_state.kz_account?.data?.is_reseller,
-    },
+    }
   ];
 };

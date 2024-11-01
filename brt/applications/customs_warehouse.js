@@ -24,6 +24,7 @@ import {
 } from 'antd';
 import { Fragment, useEffect, useState } from 'react';
 import { connect, useIntl } from 'umi';
+import Moment from 'react-moment';
 //import ContainerDrawer from './components/ContainerDrawer';
 //import BRTCargoes from './cargoes/cargoes_lookup';
 import PageContainerExtra from '../components/PageContainerExtra';
@@ -324,12 +325,16 @@ const СustomsWarehouse = (props) => {
                   id: 'core.customs_warehouse.requests',
                   defaultMessage: 'Сustoms Warehouse Requests',
                 })}
-                <PlusCircleOutlined
-                  style={{ color: settings.primaryColor, marginLeft: '1em' }}
-                  onClick={() => {
-                    setIsCWDrawerVisible(true);
-                  }}
-                />
+                {child_account?.data !== undefined ? (
+                  <PlusCircleOutlined
+                    style={{ color: settings.primaryColor, marginLeft: '1em' }}
+                    onClick={() => {
+                      setIsCWDrawerVisible(true);
+                    }}
+                  />
+                  ) : (
+                  <></>
+                  )}
               </Fragment>
             }
           >

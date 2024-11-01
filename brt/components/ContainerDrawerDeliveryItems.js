@@ -180,8 +180,8 @@ const Items = (props) => {
     <Form ref={formItems}
       initialValues={{
         "deliveryMode": "truck",
-        "truckWeight": 0,
-        "truckLength": 0,
+        "truckWeight": 20,
+        "truckLength": 20,
         "downtimePoint1": 0,
         "downtimePoint2": 0,
         "downtimePoint3": 0,
@@ -288,7 +288,7 @@ const Items = (props) => {
                 <Space direction="vertical" style={{ width: '20%' }}>
                   {formatMessage({
                     id: 'core.Delivery_truck_weight',
-                    defaultMessage: 'Truck Weight',
+                    defaultMessage: 'Truck Weight (tonn)',
                   })}
                   <Form.Item
                     name="truckWeight"
@@ -313,7 +313,7 @@ const Items = (props) => {
                 <Space direction="vertical" style={{ width: '20%' }}>
                   {formatMessage({
                     id: 'core.Delivery_truck_length',
-                    defaultMessage: 'Truck length',
+                    defaultMessage: 'Truck length (m.)',
                   })}
                   <Form.Item
                     name="truckLength"
