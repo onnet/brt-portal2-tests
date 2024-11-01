@@ -57,8 +57,8 @@ const ContainerDrawerDeliveryData = (props) => {
   const [deliveryMode, setDeliveryMode] = useState('truck');
   const [avoidTolls, setAvoidTolls] = useState(false);
   const [timeStart, setTimeStart] = useState('');
-  const [truckWeight, setTruckWeight] = useState(0);
-  const [truckLength, setTruckLength] = useState(0);
+  const [truckWeight, setTruckWeight] = useState(20);
+  const [truckLength, setTruckLength] = useState(20);
   const [point1, setPoint1] = useState({
     value: terminalBRFull,
     ll: terminalPoint,
@@ -171,8 +171,8 @@ const ContainerDrawerDeliveryData = (props) => {
   useEffect(() => {
     if (selectedContainer?.container !== undefined) {
       onCntSelect(selectedContainer);
-      setTruckWeight(selectedContainer?.container?.brutto_weight);
-      setTruckLength(selectedContainer?.container?.cnt_length);
+      setTruckWeight(selectedContainer?.container?.brutto_weight/1000);
+      setTruckLength(selectedContainer?.container?.cnt_length * 30 / 100);
     }
   }, [selectedContainer]);
 
@@ -526,11 +526,11 @@ const ContainerDrawerDeliveryData = (props) => {
         matrix_qs += '&avoid_tolls=true';
         route_qs += '&avoid_tolls=true';
       }
-      if (deliveryMode === 'truck' && truckWeight !== '') {
+      if (deliveryMode === 'truck' && truckWeight !== '' && truckWeight > 0 ) {
         matrix_qs += '&weight=' + truckWeight;
         route_qs += '&weight=' + truckWeight;
       }
-      if (deliveryMode === 'truck' && truckWeight !== '') {
+      if (deliveryMode === 'truck' && truckLength !== '' && truckLength > 0 ) {
         matrix_qs += '&length=' + truckLength;
         route_qs += '&length=' + truckLength;
       }
@@ -880,8 +880,8 @@ const ContainerDrawerDeliveryData = (props) => {
           setCrgTableDisplay('none');
           setCrgCardDisplay('block');
           setCntCardDisplay('block');
-          setTruckWeight(0);
-          setTruckLength(0);
+          setTruckWeight(20);
+          setTruckLength(20);
           setTimeStart("");
           formItems.current.resetFields();
           //        formRef.current.resetFields();
