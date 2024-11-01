@@ -408,6 +408,7 @@ const ContainerDrawerDeliveryData = (props) => {
 
   const deliveryCalc = () => {
     //  console.log(point1.ll !== "" && typeof(point1.ll) !== "undefined" && point4.ll !== "" && typeof(point4.ll) !== "undefined");
+    console.log("deliveryCalc2");
     console.log(point1.llm, point2.llm, point3.llm, point4.llm);
     if (
       point1.llm !== '' &&
@@ -709,14 +710,14 @@ const ContainerDrawerDeliveryData = (props) => {
       };
     }
     const applicationDataBag = {
-      data: {
+   //   data: {
         all_data: allDataCheck,
         routes: routes,
         route: route,
         matrix: matrix,
         containers: cntSelectedData,
         cargoes: crgSelectedData,
-      },
+  //    },
     };
     zbrtLastMileDeliveryApplications({
       account_id: child_account?.data?.id ? child_account?.data?.id : kz_account?.data?.id,
