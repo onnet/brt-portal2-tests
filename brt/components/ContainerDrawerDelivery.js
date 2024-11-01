@@ -407,6 +407,15 @@ const ContainerDrawerDeliveryData = (props) => {
   };
 
   const deliveryCalc = () => {
+
+    formItems.current.validateFields()
+    .then((a) => {
+      console.log(a);
+    })
+    .catch((a) => {
+      console.log(a);
+      return;
+    })
     //  console.log(point1.ll !== "" && typeof(point1.ll) !== "undefined" && point4.ll !== "" && typeof(point4.ll) !== "undefined");
     console.log(point1.llm, point2.llm, point3.llm, point4.llm);
     if (

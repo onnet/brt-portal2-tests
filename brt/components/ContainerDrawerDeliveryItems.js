@@ -187,6 +187,7 @@ const Items = (props) => {
         downtimePoint3: 0,
         downtimePoint4: 0,
       }}
+      onFinish={onApplicationSave}
     >
       <Space
         direction="vertical"
@@ -471,26 +472,34 @@ const Items = (props) => {
           </Col>
           <Col span={24}>
             <Card hoverable className={styles.card} {...cardProps}>
-              <Space style={{ width: '100%' }}>
+              <Flex wrap align='center' style={{ width: '100%' }}>
                 {formatMessage({ id: 'core.Delivery_date', defaultMessage: 'Date/Time' })}
-                <DatePicker
-                  //          ref={refDatePicker}
-                  format="YYYY-MM-DD hh:mm"
-                  onChange={(date, dateString) => {
-                    console.log('delivery_datetime: ', dateString);
-                    console.log('delivery_date: ', date);
-                    const time = new Date(dateString);
-                    console.log(time.getTime() - Date.now());
-                    if (time.getTime() - Date.now() > 43200) {
-                      setTimeStart(dateString);
-                    } else {
-                      setTimeStart('');
-                    }
-                  }}
-                  value={timeStart !== '' ? dayjs(timeStart) : null}
-                  showTime={{ use12Hours: false }}
-                />
-              </Space>
+                <Form.Item
+                      name="timeStart"
+                      rules={[{ required: true, message: 'Please, enter Date/Time!' }]}
+                      value={timeStart !== '' ? dayjs(timeStart) : null}
+                >
+                  <DatePicker
+                    // ref={refDatePicker}
+                    format="YYYY-MM-DD hh:mm"
+                    onChange={(date, dateString) => {
+                      console.log('delivery_datetime: ', dateString);
+                      console.log('delivery_date: ', date);
+                      const time = new Date(dateString);
+                      console.log(time.getTime() - Date.now());
+                      if (time.getTime() - Date.now() > 43200) {
+                        setTimeStart(dateString);
+                      } else {
+                        setTimeStart('');
+                        formItems.current.setFieldValue("timeStart","");
+                        console.log(this);
+                      }
+                    }}
+                    value={timeStart !== '' ? dayjs(timeStart) : null}
+                    showTime={{ use12Hours: false }}
+                  />
+                </Form.Item>
+              </Flex>
             </Card>
           </Col>
           <Col span={24}>
@@ -930,7 +939,8 @@ const Items = (props) => {
             textAlign: 'right',
           }}
         >
-          <Button onClick={onApplicationSave} type="primary">
+      {/*    <Button onClick={onApplicationSave} type="primary" htmlType="submit"> */}
+          <Button type="primary" htmlType="submit">
             {formatMessage({
               id: 'core.Save',
               defaultMessage: 'Save',
