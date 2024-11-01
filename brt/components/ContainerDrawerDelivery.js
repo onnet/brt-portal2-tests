@@ -7,7 +7,7 @@ import {
 } from '@/pages/brt-portal/services/zbrt';
 import { gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import { DeleteOutlined } from '@ant-design/icons';
-import { App, Button, Drawer, Tooltip, Form } from 'antd';
+import { App, Button, Drawer, Tooltip } from 'antd';
 import { useEffect, useRef, useState } from 'react';
 import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
@@ -171,8 +171,8 @@ const ContainerDrawerDeliveryData = (props) => {
   useEffect(() => {
     if (selectedContainer?.container !== undefined) {
       onCntSelect(selectedContainer);
-      setTruckWeight(selectedContainer?.container?.brutto_weight/1000);
-      setTruckLength(selectedContainer?.container?.cnt_length * 30 / 100);
+      setTruckWeight(selectedContainer?.container?.brutto_weight / 1000);
+      setTruckLength((selectedContainer?.container?.cnt_length * 30) / 100);
     }
   }, [selectedContainer]);
 
@@ -526,11 +526,11 @@ const ContainerDrawerDeliveryData = (props) => {
         matrix_qs += '&avoid_tolls=true';
         route_qs += '&avoid_tolls=true';
       }
-      if (deliveryMode === 'truck' && truckWeight !== '' && truckWeight > 0 ) {
+      if (deliveryMode === 'truck' && truckWeight !== '' && truckWeight > 0) {
         matrix_qs += '&weight=' + truckWeight;
         route_qs += '&weight=' + truckWeight;
       }
-      if (deliveryMode === 'truck' && truckLength !== '' && truckLength > 0 ) {
+      if (deliveryMode === 'truck' && truckLength !== '' && truckLength > 0) {
         matrix_qs += '&length=' + truckLength;
         route_qs += '&length=' + truckLength;
       }
@@ -660,18 +660,18 @@ const ContainerDrawerDeliveryData = (props) => {
   };
 
   const onApplicationSave = () => {
-    if (timeStart === "" || truckWeight === 0 || truckLength === 0) {
-      console.log(timeStart === "", truckWeight === 0, truckLength === 0)
+    if (timeStart === '' || truckWeight === 0 || truckLength === 0) {
+      console.log(timeStart === '', truckWeight === 0, truckLength === 0);
       message.error(
         formatMessage({
           id: 'core.DeliveryFormNotEnter',
-          defaultMessage: "All fields have to be enter!",
+          defaultMessage: 'All fields have to be enter!',
         }) + '!',
       );
       return;
     }
     let allDataCheck = allData;
-    if(allData.point1 === undefined) {
+    if (allData.point1 === undefined) {
       allDataCheck = {
         deliveryMode: deliveryMode,
         timeStart: timeStart,
@@ -882,7 +882,7 @@ const ContainerDrawerDeliveryData = (props) => {
           setCntCardDisplay('block');
           setTruckWeight(20);
           setTruckLength(20);
-          setTimeStart("");
+          setTimeStart('');
           formItems.current.resetFields();
           //        formRef.current.resetFields();
           //        const formRefPhone = React.createRef();

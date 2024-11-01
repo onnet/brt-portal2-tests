@@ -1,7 +1,6 @@
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import { MinusCircleOutlined, PlusCircleOutlined } from '@ant-design/icons';
-import dayjs from 'dayjs';
 import {
   AutoComplete,
   Button,
@@ -17,9 +16,9 @@ import {
   Space,
   Table,
 } from 'antd';
+import dayjs from 'dayjs';
 import { connect, useIntl } from 'umi';
 import Map from '../../utils/map1';
-import { isInteger } from 'lodash';
 
 const Items = (props) => {
   console.log(props);
@@ -177,16 +176,17 @@ const Items = (props) => {
   //    }),
   //    children: (
   return (
-    <Form ref={formItems}
+    <Form
+      ref={formItems}
       initialValues={{
-        "deliveryMode": "truck",
-        "truckWeight": 20,
-        "truckLength": 20,
-        "downtimePoint1": 0,
-        "downtimePoint2": 0,
-        "downtimePoint3": 0,
-        "downtimePoint4": 0
-      }}  
+        deliveryMode: 'truck',
+        truckWeight: 20,
+        truckLength: 20,
+        downtimePoint1: 0,
+        downtimePoint2: 0,
+        downtimePoint3: 0,
+        downtimePoint4: 0,
+      }}
     >
       <Space
         direction="vertical"
@@ -271,15 +271,13 @@ const Items = (props) => {
               <Flex wrap justify="space-between" align="center">
                 <Space direction="vertical" style={{ width: '20%' }}>
                   {formatMessage({ id: 'core.Delivery_mode', defaultMessage: 'Car type' })}
-                  <Form.Item
-                    name="deliveryMode"
-                  >
+                  <Form.Item name="deliveryMode">
                     <Select
                       options={carOptions}
                       onChange={(e) => {
                         console.log('deliveryMode: ', e);
                         setDeliveryMode(e);
-                        }}
+                      }}
                       value={deliveryMode}
                       style={{ width: '100%' }}
                     />
@@ -295,10 +293,10 @@ const Items = (props) => {
                     rules={[
                       { required: true, message: 'Please input truck weight!' },
                       {
-                      //  pattern: '^([-]?[1-9][0-9]*|0)$',
+                        //  pattern: '^([-]?[1-9][0-9]*|0)$',
                         pattern: '^([1-9][0-9]*|0)$',
-                        message: "Digits only!"
-                      }
+                        message: 'Digits only!',
+                      },
                     ]}
                   >
                     <Input
@@ -320,10 +318,10 @@ const Items = (props) => {
                     rules={[
                       { required: true, message: 'Please input truck Length!' },
                       {
-                      //  pattern: '^([-]?[1-9][0-9]*|0)$',
+                        //  pattern: '^([-]?[1-9][0-9]*|0)$',
                         pattern: '^([1-9][0-9]*|0)$',
-                        message: "Digits only!"
-                      }
+                        message: 'Digits only!',
+                      },
                     ]}
                   >
                     <Input
@@ -408,7 +406,10 @@ const Items = (props) => {
                     <Form.Item
                       name="contactNamePoint1"
                       rules={[
-                        { required: true, message: 'Please, enter the name of the contact person!' },
+                        {
+                          required: true,
+                          message: 'Please, enter the name of the contact person!',
+                        },
                       ]}
                     >
                       <Input
@@ -427,12 +428,15 @@ const Items = (props) => {
                     <Form.Item
                       name="contactPhonePoint1"
                       rules={[
-                        { required: true, message: 'Please, enter the phone of the contact person!' },
                         {
-                        //  pattern: '^([-]?[1-9][0-9]*|0)$',
+                          required: true,
+                          message: 'Please, enter the phone of the contact person!',
+                        },
+                        {
+                          //  pattern: '^([-]?[1-9][0-9]*|0)$',
                           pattern: '^([78][0-9]*)$',
-                          message: "Digits only! Starts at 7."
-                        }
+                          message: 'Digits only! Starts at 7.',
+                        },
                       ]}
                     >
                       <Input
@@ -448,9 +452,7 @@ const Items = (props) => {
                     {formatMessage({ id: 'core.Delivery_downtime', defaultMessage: 'Downtime' })}
                     <Form.Item
                       name="downtimePoint1"
-                      rules={[
-                        { required: true, message: 'Please, enter waiting time!' }
-                      ]}
+                      rules={[{ required: true, message: 'Please, enter waiting time!' }]}
                     >
                       <Select
                         options={downtimeOptions}
@@ -479,13 +481,13 @@ const Items = (props) => {
                     console.log('delivery_date: ', date);
                     const time = new Date(dateString);
                     console.log(time.getTime() - Date.now());
-                    if(time.getTime() - Date.now() > 43200 ) {
+                    if (time.getTime() - Date.now() > 43200) {
                       setTimeStart(dateString);
                     } else {
-                      setTimeStart("");
+                      setTimeStart('');
                     }
                   }}
-                  value={timeStart !== "" ? dayjs(timeStart) : null}
+                  value={timeStart !== '' ? dayjs(timeStart) : null}
                   showTime={{ use12Hours: false }}
                 />
               </Space>
@@ -575,7 +577,10 @@ const Items = (props) => {
                       <Form.Item
                         name="contactNamePoint2"
                         rules={[
-                          { required: true, message: 'Please, enter the name of the contact person!' },
+                          {
+                            required: true,
+                            message: 'Please, enter the name of the contact person!',
+                          },
                         ]}
                       >
                         <Input
@@ -594,12 +599,15 @@ const Items = (props) => {
                       <Form.Item
                         name="contactPhonePoint2"
                         rules={[
-                          { required: true, message: 'Please, enter the phone of the contact person!' },
                           {
-                          //  pattern: '^([-]?[1-9][0-9]*|0)$',
+                            required: true,
+                            message: 'Please, enter the phone of the contact person!',
+                          },
+                          {
+                            //  pattern: '^([-]?[1-9][0-9]*|0)$',
                             pattern: '^([78][0-9]*)$',
-                            message: "Digits only! Starts at 7."
-                          }
+                            message: 'Digits only! Starts at 7.',
+                          },
                         ]}
                       >
                         <Input
@@ -617,9 +625,7 @@ const Items = (props) => {
                       })}
                       <Form.Item
                         name="downtimePoint2"
-                        rules={[
-                          { required: true, message: 'Please, enter waiting time!' }
-                        ]}
+                        rules={[{ required: true, message: 'Please, enter waiting time!' }]}
                       >
                         <Select
                           options={downtimeOptions}
@@ -708,7 +714,10 @@ const Items = (props) => {
                       <Form.Item
                         name="contactNamePoint3"
                         rules={[
-                          { required: true, message: 'Please, enter the name of the contact person!' },
+                          {
+                            required: true,
+                            message: 'Please, enter the name of the contact person!',
+                          },
                         ]}
                       >
                         <Input
@@ -727,12 +736,15 @@ const Items = (props) => {
                       <Form.Item
                         name="contactPhonePoint3"
                         rules={[
-                          { required: true, message: 'Please, enter the phone of the contact person!' },
                           {
-                          //  pattern: '^([-]?[1-9][0-9]*|0)$',
+                            required: true,
+                            message: 'Please, enter the phone of the contact person!',
+                          },
+                          {
+                            //  pattern: '^([-]?[1-9][0-9]*|0)$',
                             pattern: '^([78][0-9]*)$',
-                            message: "Digits only! Starts at 7."
-                          }
+                            message: 'Digits only! Starts at 7.',
+                          },
                         ]}
                       >
                         <Input
@@ -747,9 +759,7 @@ const Items = (props) => {
                       {formatMessage({ id: 'core.Delivery_downtime', defaultMessage: 'Downtime' })}
                       <Form.Item
                         name="downtimePoint3"
-                        rules={[
-                          { required: true, message: 'Please, enter waiting time!' }
-                        ]}
+                        rules={[{ required: true, message: 'Please, enter waiting time!' }]}
                       >
                         <Select
                           options={downtimeOptions}
@@ -825,10 +835,13 @@ const Items = (props) => {
                       defaultMessage: 'Contact Name',
                     })}
                     <Form.Item
-                        name="contactNamePoint4"
-                        rules={[
-                          { required: true, message: 'Please, enter the name of the contact person!' },
-                        ]}
+                      name="contactNamePoint4"
+                      rules={[
+                        {
+                          required: true,
+                          message: 'Please, enter the name of the contact person!',
+                        },
+                      ]}
                     >
                       <Input
                         value={contactNamePoint4}
@@ -846,12 +859,15 @@ const Items = (props) => {
                     <Form.Item
                       name="contactPhonePoint4"
                       rules={[
-                        { required: true, message: 'Please, enter the phone of the contact person!' },
                         {
-                        //  pattern: '^([-]?[1-9][0-9]*|0)$',
+                          required: true,
+                          message: 'Please, enter the phone of the contact person!',
+                        },
+                        {
+                          //  pattern: '^([-]?[1-9][0-9]*|0)$',
                           pattern: '^([78][0-9]*)$',
-                          message: "Digits only! Starts at 7."
-                        }
+                          message: 'Digits only! Starts at 7.',
+                        },
                       ]}
                     >
                       <Input
@@ -866,9 +882,7 @@ const Items = (props) => {
                     {formatMessage({ id: 'core.Delivery_downtime', defaultMessage: 'Downtime' })}
                     <Form.Item
                       name="downtimePoint1"
-                      rules={[
-                        { required: true, message: 'Please, enter waiting time!' }
-                      ]}
+                      rules={[{ required: true, message: 'Please, enter waiting time!' }]}
                     >
                       <Select
                         options={downtimeOptions}

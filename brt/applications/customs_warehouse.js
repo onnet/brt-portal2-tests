@@ -23,8 +23,8 @@ import {
   Upload,
 } from 'antd';
 import { Fragment, useEffect, useState } from 'react';
-import { connect, useIntl } from 'umi';
 import Moment from 'react-moment';
+import { connect, useIntl } from 'umi';
 //import ContainerDrawer from './components/ContainerDrawer';
 //import BRTCargoes from './cargoes/cargoes_lookup';
 import PageContainerExtra from '../components/PageContainerExtra';
@@ -332,9 +332,9 @@ const СustomsWarehouse = (props) => {
                       setIsCWDrawerVisible(true);
                     }}
                   />
-                  ) : (
+                ) : (
                   <></>
-                  )}
+                )}
               </Fragment>
             }
           >

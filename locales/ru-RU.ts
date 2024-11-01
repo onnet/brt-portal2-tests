@@ -375,7 +375,7 @@ export default {
   'core.Delivery_calc': 'Рассчитать',
   'core.Delivery.add_container': 'Добавить контейнеры',
   'core.Delivery.add_cargoes': 'Добавить грузы',
-  'core.DeliveryFormNotEnter': "Все поля должны быть заполнены",
+  'core.DeliveryFormNotEnter': 'Все поля должны быть заполнены',
   'core.BRTContainersDrawerDelivery': 'Контейнеры для доставки',
   'core.BRTCargoesDrawerDelivery': 'Грузы для доставки',
   'core.Requests_dov': 'Запросы на добавление Доверенностей',
@@ -741,5 +741,5 @@ export default {
   'core.RequestExists': 'Запрос уже есть',
   'core.Filter': 'Фильтр',
   'core.Id': 'Id',
-  'core.Length': 'Длина'
+  'core.Length': 'Длина',
 };

@@ -198,6 +198,6 @@ export const columns = (
       key: 'destination',
       align: 'center',
       render: (text, record) => record.container.destination,
-    }
+    },
   ];
 };
