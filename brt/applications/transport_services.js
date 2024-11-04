@@ -29,6 +29,7 @@ const TransportServices = (props) => {
   const [isCntDrawerDeliveryVisible, setIsCntDrawerDeliveryVisible] = useState(false);
   const [dataSourceApp, setDataSourceApp] = useState([]);
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
+  const [selectedApplication, setSelectedApplication] = useState(false);
 
   useEffect(() => {
     console.log('TransportServices: ', TransportServices);
@@ -206,8 +207,12 @@ const TransportServices = (props) => {
         <InfoCircleOutlined
           style={{ color: settings.primaryColor, marginLeft: '1em' }}
           onClick={() => {
-            setRequestData(record);
-            setIsCWDrawerVisible(true);
+   //         setRequestData(record);
+	      setSelectedApplication(record);
+
+           console.log("setSelectedApplication record: ", record),
+            setIsCntDrawerDeliveryVisible(true);
+    //        setIsCWDrawerVisible(true);
           }}
         />
       ),
@@ -264,6 +269,7 @@ const TransportServices = (props) => {
           }
         />
         <ContainerDrawerDelivery
+	  selectedApplicationRecord={selectedApplication}
           onDrawerDeliveryClose={onDrawerDeliveryClose}
           isCntDrawerDeliveryVisible={isCntDrawerDeliveryVisible}
         />

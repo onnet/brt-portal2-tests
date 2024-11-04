@@ -25,6 +25,7 @@ const ContainerDrawerDeliveryData = (props) => {
     onDrawerDeliveryClose,
     isCntDrawerDeliveryVisible,
     child_account,
+    selectedApplicationRecord,
   } = props;
   const [cntSelectedData, setCntSelectedData] = useState([]);
   const [cntSelectedCount, setCntSelectedCount] = useState();
@@ -99,6 +100,11 @@ const ContainerDrawerDeliveryData = (props) => {
   useEffect(() => {
     // setContainersState();
   }, [cntSelectedCount]);
+
+  useEffect(() => {
+	  console.log("useEffext selectedApplicationRecord: ", selectedApplicationRecord);
+    // setContainersState();
+  }, [selectedApplicationRecord]);
 
   const onBRTContainersDrawerDeliveryClose = () => {
     setIsBRTContainersDrawerDeliveryVisible(false);
