@@ -38,12 +38,13 @@ const TransportServices = (props) => {
 
   const onDrawerDeliveryOpen = (record) => {
     //    setSelectedContainer(record);
+    setSelectedApplication(record);
     setIsCntDrawerDeliveryVisible(true);
   };
 
   const onDrawerDeliveryClose = () => {
     setIsCntDrawerDeliveryVisible(false);
-    //    setSelectedContainer(false);
+    setSelectedApplication(false);
   };
 
   function SetAppListState() {

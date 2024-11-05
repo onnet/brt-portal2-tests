@@ -55,7 +55,7 @@ const BRTCargoes = (props) => {
       })
         .then((resp) => {
           console.log('zbrtCargoLookupByName: ', resp);
-          setCargoesList(resp.data);
+          setCargoesList(Array.isArray(resp.data) ? resp.data : []);
           setDataSourceLoading(false);
         })
         .catch(() => console.log('Oops errors!'));
