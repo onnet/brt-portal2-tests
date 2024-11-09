@@ -83,8 +83,6 @@ const СustomsWarehouse = (props) => {
       values: values,
     };
 
-    console.log('DataBag: ', DataBag);
-
     zbrtCustomsWarehouseApplications({
       method: 'PUT',
       account_id: child_account?.data?.id || kz_account?.data?.id,
@@ -110,17 +108,15 @@ const СustomsWarehouse = (props) => {
       declaration_xml_sig_file_type: uplSigFile?.type,
       declaration_xml_sig_file_base64: sigBase64,
     };
-    console.log(uplFile);
-    console.log(base64);
 
     zbrtCustomsWarehouseCrypto({
       method: 'POST',
       account_id: child_account?.data?.id || kz_account?.data?.id,
       owner_id: kz_account?.data?.id,
       data: DataBag,
-    }).then((request) => {
-      console.log(request);
-      message.info(`Application with declaration XML I70 successfully sent.`);
+    }).then((response) => {
+      console.log(response);
+      message.info(`Sing with declaration XML I70 successfully check.`);
     });
   }
 
@@ -408,8 +404,8 @@ const СustomsWarehouse = (props) => {
                     id="declaration_xml_id"
                     className={'declaration_I70_xml_class'}
                     beforeUpload={(file) => {
-                  //    if (file.type === 'text/xml') {
-                      if (file.type !== 'text/xml') {
+                      if (file.type === 'text/xml') {
+                  //    if (file.type !== 'text/xml') {
                         console.log('ItIS XML');
                         setUplFile(file);
                         const reader = new FileReader();
