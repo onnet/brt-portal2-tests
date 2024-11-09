@@ -25,6 +25,7 @@ const ContainerDrawerDeliveryData = (props) => {
     onDrawerDeliveryClose,
     isCntDrawerDeliveryVisible,
     child_account,
+    selectedApplicationRecord,
   } = props;
   const [cntSelectedData, setCntSelectedData] = useState([]);
   const [cntSelectedCount, setCntSelectedCount] = useState();
@@ -99,6 +100,11 @@ const ContainerDrawerDeliveryData = (props) => {
   useEffect(() => {
     // setContainersState();
   }, [cntSelectedCount]);
+
+  useEffect(() => {
+	  console.log("useEffext selectedApplicationRecord: ", selectedApplicationRecord);
+    // setContainersState();
+  }, [selectedApplicationRecord]);
 
   const onBRTContainersDrawerDeliveryClose = () => {
     setIsBRTContainersDrawerDeliveryVisible(false);
@@ -417,7 +423,7 @@ const ContainerDrawerDeliveryData = (props) => {
       return;
     })
     //  console.log(point1.ll !== "" && typeof(point1.ll) !== "undefined" && point4.ll !== "" && typeof(point4.ll) !== "undefined");
-    console.log("deliveryCalc2");
+    console.log('deliveryCalc2');
     console.log(point1.llm, point2.llm, point3.llm, point4.llm);
     if (
       point1.llm !== '' &&
@@ -719,14 +725,14 @@ const ContainerDrawerDeliveryData = (props) => {
       };
     }
     const applicationDataBag = {
-   //   data: {
-        all_data: allDataCheck,
-        routes: routes,
-        route: route,
-        matrix: matrix,
-        containers: cntSelectedData,
-        cargoes: crgSelectedData,
-  //    },
+      //   data: {
+      all_data: allDataCheck,
+      routes: routes,
+      route: route,
+      matrix: matrix,
+      containers: cntSelectedData,
+      cargoes: crgSelectedData,
+      //    },
     };
     zbrtLastMileDeliveryApplications({
       account_id: child_account?.data?.id ? child_account?.data?.id : kz_account?.data?.id,

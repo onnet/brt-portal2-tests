@@ -1,6 +1,14 @@
-import { PlusCircleOutlined } from '@ant-design/icons';
+import { gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
+import {
+  DeleteOutlined,
+  EditOutlined,
+  InfoCircleOutlined,
+  PlusCircleOutlined,
+  StopOutlined,
+  UserAddOutlined,
+} from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
-import { Card, DatePicker, Table } from 'antd';
+import { Button, Card, DatePicker, Table, Tooltip } from 'antd';
 import { Fragment, useEffect, useState } from 'react';
 import { connect, useIntl } from 'umi';
 //import ContainerDrawer from './components/ContainerDrawer';
@@ -21,6 +29,7 @@ const TransportServices = (props) => {
   const [isCntDrawerDeliveryVisible, setIsCntDrawerDeliveryVisible] = useState(false);
   const [dataSourceApp, setDataSourceApp] = useState([]);
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
+  const [selectedApplication, setSelectedApplication] = useState(false);
 
   useEffect(() => {
     console.log('TransportServices: ', TransportServices);
@@ -29,12 +38,13 @@ const TransportServices = (props) => {
 
   const onDrawerDeliveryOpen = (record) => {
     //    setSelectedContainer(record);
+    setSelectedApplication(record);
     setIsCntDrawerDeliveryVisible(true);
   };
 
   const onDrawerDeliveryClose = () => {
     setIsCntDrawerDeliveryVisible(false);
-    //    setSelectedContainer(false);
+    setSelectedApplication(false);
   };
 
   function SetAppListState() {
@@ -92,7 +102,9 @@ const TransportServices = (props) => {
       title: formatMessage({ id: 'core.CreatedDate', defaultMessage: 'Created' }),
       key: 'created',
       render: (text, record) => {
-        return <Moment format="YYYY-MM-DD HH:mm">{gregorianToDate(record?.created)}</Moment>;
+        return record?.created ? (
+          <Moment format="YYYY-MM-DD HH:mm">{gregorianToDate(record?.created)}</Moment>
+        ) : null;
       },
       sorter: (a, b) => a.created - b.created,
       defaultSortOrder: ['descend'],
@@ -116,9 +128,9 @@ const TransportServices = (props) => {
       render: (text, record) =>
         record?.modified ? (
           <Moment format="YYYY-MM-DD HH:mm">{gregorianToDate(record?.modified)}</Moment>
-        ) : (
+        ) : record?.created ? (
           <Moment format="YYYY-MM-DD HH:mm">{gregorianToDate(record?.created)}</Moment>
-        ),
+        ) : null,
       sorter: (a, b) => a.modified - b.modified,
       align: 'center',
     },
@@ -181,12 +193,12 @@ const TransportServices = (props) => {
       key: 'application_state',
       render: (text, record) => <span>{record.application_state}</span>,
       filteredValue: filteredInfo.application_state || null,
-      onFilter: (value, record) => {
-        return !(
-          record.application_state.includes('success') ||
-          record.application_state.includes('reject')
-        );
-      },
+      //    onFilter: (value, record) => {
+      //      return !(
+      //        record.application_state.includes('success') ||
+      //        record.application_state.includes('reject')
+      //      );
+      //    },
       align: 'center',
     },
     {
@@ -196,8 +208,12 @@ const TransportServices = (props) => {
         <InfoCircleOutlined
           style={{ color: settings.primaryColor, marginLeft: '1em' }}
           onClick={() => {
-            setRequestData(record);
-            setIsCWDrawerVisible(true);
+   //         setRequestData(record);
+	      setSelectedApplication(record);
+
+           console.log("setSelectedApplication record: ", record),
+            setIsCntDrawerDeliveryVisible(true);
+    //        setIsCWDrawerVisible(true);
           }}
         />
       ),
@@ -243,7 +259,7 @@ const TransportServices = (props) => {
             <Table
               key="transport_services_table"
               rowKey={(record) => `request_${record.id}`}
-              dataSource={dataSourceApp?.data?.filter(isFilter())}
+              dataSource={dataSourceApp}
               columns={columns_applications}
               loading={dataSourceLoading}
               pagination={false}
@@ -254,6 +270,7 @@ const TransportServices = (props) => {
           }
         />
         <ContainerDrawerDelivery
+	  selectedApplicationRecord={selectedApplication}
           onDrawerDeliveryClose={onDrawerDeliveryClose}
           isCntDrawerDeliveryVisible={isCntDrawerDeliveryVisible}
         />

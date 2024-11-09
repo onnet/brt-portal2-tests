@@ -55,8 +55,9 @@ const BRTContainers = (props) => {
       method: 'GET',
     })
       .then((resp) => {
-        console.log('zbrtContainerLookupByName: ', resp);
-        setContainersList(resp.data);
+        console.log('zbrtContainerLookupByName resp: ', resp);
+        console.log('zbrtContainerLookupByName resp.data: ', resp.data);
+        setContainersList(Array.isArray(resp.data) ? resp.data : []);
         setDataSourceLoading(false);
       })
       .catch(() => console.log('Oops errors!'));
