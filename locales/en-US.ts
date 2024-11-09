@@ -598,6 +598,7 @@ export default {
   'core.RequestOnBlockSent': 'Request on Block Sent',
   'core.Requests': 'Requests',
   'core.Address_delivery': 'Address for Delivery',
+  'core.checkDocument': 'Check signature',
   'core.Delivery_avoid_tolls': "Don't use Toll roads?",
   'core.Delivery_mode': 'Car type',
   'core.Delivery_date': 'Date/Time',

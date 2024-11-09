@@ -30,7 +30,7 @@ import { connect, useIntl } from 'umi';
 import PageContainerExtra from '../components/PageContainerExtra';
 //import { columns } from './containers/columns_lookup';
 import { useMediaQuery } from 'react-responsive';
-import { zbrtCustomsWarehouseApplications } from '../../services/zbrt';
+import { zbrtCustomsWarehouseApplications, zbrtCustomsWarehouseCrypto } from '../../services/zbrt';
 import styles from '../style.less';
 
 //const { RangePicker } = DatePicker;
@@ -104,6 +104,129 @@ const СustomsWarehouse = (props) => {
     setUplSigFile(false);
     setSigBase64();
   };
+
+  const cryptoRequests = async () => {
+    const formData = new FormData();
+      formData.append('document', uplFile);
+  //    formData.append('filename', uplFile.name);
+    const formDataSig = new FormData();
+      formDataSig.append('document', uplSigFile);
+  //    formDataSig.append('filename', uplSigFile.name);
+
+  let DataBag = {
+    declaration_xml_file_name: uplFile?.name,
+    declaration_xml_file_type: uplFile?.type,
+    declaration_xml_file_base64: base64,
+    declaration_xml_sig_file_name: uplSigFile?.name,
+    declaration_xml_sig_file_type: uplSigFile?.type,
+    declaration_xml_sig_file_base64: sigBase64,
+  };
+  console.log(uplFile);
+  console.log(base64);
+
+  zbrtCustomsWarehouseCrypto({
+    method: 'POST',
+    account_id: child_account?.data?.id || kz_account?.data?.id,
+    owner_id: kz_account?.data?.id,
+    data: DataBag,
+  }).then((request) => {
+    console.log(request);
+    //    dispatch({
+    //      type: 'kz_full_users/refresh',
+    //      payload: { account_id: child_account.data.id, owner_id },
+    //    });
+    message.info(`Application with declaration XML I70 successfully sent.`);
+  });
+/*
+      try {
+        // You can write the URL of your server or any other endpoint used for file upload
+//        const result_start = await fetch('https://saas.cryptopro.ru/verifycpca/#/signature', {
+//          method: 'GET',
+        //  headers:{
+        //    Accept: 'application/json',
+        //    'Content-Type': 'application/json'
+        //  },
+//            mode: 'no-cors',
+//            credentials: "include",
+        //  body: JSON.stringify(DataBag),
+//        })
+ //       console.log(result_start.headers.get('Set-Cookie'));
+ //       fetch('https://example.com')
+ // .then(response => {
+ //   const cookieHeader = response.headers.get('Set-Cookie');
+ //   if (cookieHeader) {
+ //     const cookies = cookieHeader.split(', ');
+ //     cookies.forEach(cookie => {
+  //      // do something with each cookie, e.g. set it in document.cookie
+  //    });
+  //  }
+  //})
+  //.catch(error => console.error(error));
+
+  //      console.log(result_start);
+console.log(formData);
+        const result1 = await fetch('https://saas.cryptopro.ru/verifycpca/rest/api/documents/', {
+          method: 'POST',
+          body: formData,
+          credentials: "include",
+          headers: {
+            'Cookie': 'ASP.NET_SessionId=zd2vbwbeeaniowvkek25ij3t',
+          }
+        })
+        //.then((resp1) => {
+          const data1 = await result1.json();
+          console.log(data1.id);
+          console.log(result1);
+          console.log(result1.headers.getSetCookie());
+          const result2 = await fetch('https://saas.cryptopro.ru/verifycpca/rest/api/documents/', {
+            method: 'POST',
+            headers: {
+              'cookie': 'ASP.NET_SessionId=zd2vbwbeeaniowvkek25ij3t',
+              'origin': 'https://saas.cryptopro.ru',
+              'referer': 'https://saas.cryptopro.ru/verifycpca/'
+            },
+            body: formDataSig,
+            credentials: "include",
+          })
+          //.then((resp2) => {
+            console.log(result2);
+            const data2 = await result2.json();
+            console.log(data2.id);
+            const DataBag = {
+              DocumentIds: [
+                data1.id,
+                data2.id
+              ],
+              CustomParams:{"CertVerifiersPluginsIds":[1]}
+            };
+
+        //    'origin: https://saas.cryptopro.ru', 'referer: https://saas.cryptopro.ru/verifycpca/'
+        // 'Content-Type: application/json'
+            const result = await fetch('https://saas.cryptopro.ru/verifycpca/rest/api/signatures/package/session', {
+              method: 'POST',
+              headers:{
+                Accept: 'application/json',
+                'Content-Type': 'application/json',
+                'cookie': 'ASP.NET_SessionId=zd2vbwbeeaniowvkek25ij3t',
+                'origin': 'https://saas.cryptopro.ru',
+                'referer': 'https://saas.cryptopro.ru/verifycpca/'
+              },
+  //            mode: 'no-cors',
+              credentials: "include",
+              body: JSON.stringify(DataBag),
+            })
+            console.log(result);
+            //.then((resp) => {
+              const data = await result.json();
+              console.log(data);
+      //      });
+      //    });
+      //  });
+      } catch (error) {
+        console.error(error);
+      }
+        */
+    }
 
   const inputStyle = { maxWidth: '11em' };
 
@@ -389,7 +512,8 @@ const СustomsWarehouse = (props) => {
                     id="declaration_xml_id"
                     className={'declaration_I70_xml_class'}
                     beforeUpload={(file) => {
-                      if (file.type === 'text/xml') {
+                  //    if (file.type === 'text/xml') {
+                      if (file.type !== 'text/xml') {
                         console.log('ItIS XML');
                         setUplFile(file);
                         const reader = new FileReader();
@@ -464,6 +588,20 @@ const СustomsWarehouse = (props) => {
                       })}
                     </Button>
                   </Upload>
+                </Form.Item>
+                <Form.Item shouldUpdate>
+                  {() => (
+                    <Button
+                      type="primary"
+                      disabled={
+                        !uplSigFile ||
+                        !uplFile
+                      }
+                      onClick={cryptoRequests}
+                    >
+                      {formatMessage({ id: 'core.checkDocument', defaultMessage: 'Check Document' })}
+                    </Button>
+                  )}
                 </Form.Item>
                 <Form.Item
                   name="date"

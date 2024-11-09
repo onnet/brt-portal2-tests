@@ -1034,3 +1034,7 @@ export function zbrtCustomsWarehouseApplication(params) {
     params,
   );
 }
+
+export function zbrtCustomsWarehouseCrypto(params) {
+  return kzRequest(`${accountsUrl(params)}/zcrypto/crypto`, params);
+}
