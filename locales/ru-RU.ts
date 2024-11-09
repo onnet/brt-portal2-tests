@@ -364,6 +364,7 @@ export default {
   'core.Requests': 'Запросы',
   'core.Address_delivery': 'Адрес доставки',
   'core.AddressDeliveryPlaceholder': 'Введите первые пять букв адреса',
+  'core.checkDocument': 'Проверить подпись',
   'core.Delivery_avoid_tolls': 'Не использовать Платные дороги?',
   'core.Delivery_mode': 'Тип машины',
   'core.Delivery_date': 'Дата/время подачи машины (начало погрузки)',

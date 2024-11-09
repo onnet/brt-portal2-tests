@@ -60,6 +60,7 @@
     "babel-plugin-module-resolver": "^5.0.2",
     "babel-plugin-transform-remove-console": "^6.9.4",
     "classnames": "^2.5.1",
+    "crypto-pro": "^2.5.2",
     "crypto-random-string": "3.3.1",
     "datejs": "^1.0.0-rc3",
     "dompurify": "^3.1.5",

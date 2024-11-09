@@ -30,7 +30,7 @@ import { connect, useIntl } from 'umi';
 import PageContainerExtra from '../components/PageContainerExtra';
 //import { columns } from './containers/columns_lookup';
 import { useMediaQuery } from 'react-responsive';
-import { zbrtCustomsWarehouseApplications } from '../../services/zbrt';
+import { zbrtCustomsWarehouseApplications, zbrtCustomsWarehouseCrypto } from '../../services/zbrt';
 import styles from '../style.less';
 
 //const { RangePicker } = DatePicker;
@@ -83,18 +83,12 @@ const СustomsWarehouse = (props) => {
       values: values,
     };
 
-    console.log('DataBag: ', DataBag);
-
     zbrtCustomsWarehouseApplications({
       method: 'PUT',
       account_id: child_account?.data?.id || kz_account?.data?.id,
       owner_id: kz_account?.data?.id,
       data: DataBag,
     }).then(() => {
-      //    dispatch({
-      //      type: 'kz_full_users/refresh',
-      //      payload: { account_id: child_account.data.id, owner_id },
-      //    });
       message.info(`Application with declaration XML I70 successfully sent.`);
     });
     form.resetFields();
@@ -104,6 +98,27 @@ const СustomsWarehouse = (props) => {
     setUplSigFile(false);
     setSigBase64();
   };
+
+  const cryptoRequests = async () => {
+    let DataBag = {
+      declaration_xml_file_name: uplFile?.name,
+      declaration_xml_file_type: uplFile?.type,
+      declaration_xml_file_base64: base64,
+      declaration_xml_sig_file_name: uplSigFile?.name,
+      declaration_xml_sig_file_type: uplSigFile?.type,
+      declaration_xml_sig_file_base64: sigBase64,
+    };
+
+    zbrtCustomsWarehouseCrypto({
+      method: 'POST',
+      account_id: child_account?.data?.id || kz_account?.data?.id,
+      owner_id: kz_account?.data?.id,
+      data: DataBag,
+    }).then((response) => {
+      console.log(response);
+      message.info(`Sing with declaration XML I70 successfully check.`);
+    });
+  }
 
   const inputStyle = { maxWidth: '11em' };
 
@@ -390,6 +405,7 @@ const СustomsWarehouse = (props) => {
                     className={'declaration_I70_xml_class'}
                     beforeUpload={(file) => {
                       if (file.type === 'text/xml') {
+                  //    if (file.type !== 'text/xml') {
                         console.log('ItIS XML');
                         setUplFile(file);
                         const reader = new FileReader();
@@ -464,6 +480,20 @@ const СustomsWarehouse = (props) => {
                       })}
                     </Button>
                   </Upload>
+                </Form.Item>
+                <Form.Item shouldUpdate>
+                  {() => (
+                    <Button
+                      type="primary"
+                      disabled={
+                        !uplSigFile ||
+                        !uplFile
+                      }
+                      onClick={cryptoRequests}
+                    >
+                      {formatMessage({ id: 'core.checkDocument', defaultMessage: 'Check Document' })}
+                    </Button>
+                  )}
                 </Form.Item>
                 <Form.Item
                   name="date"
