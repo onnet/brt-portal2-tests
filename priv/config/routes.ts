@@ -166,6 +166,7 @@ export default [
             name: 'customs_warehouse_test',
             path: '/int/brt/applications/customs_warehouse_test',
             component: './brt-portal/brt/applications/customs_warehouse_test',
+            authority: ['show_syncronisation'],
           },
           {
             name: 'dogovors',
