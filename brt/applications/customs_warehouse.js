@@ -30,6 +30,7 @@ import { connect, useIntl } from 'umi';
 import PageContainerExtra from '../components/PageContainerExtra';
 //import { columns } from './containers/columns_lookup';
 import { useMediaQuery } from 'react-responsive';
+//import SelectCert from './cryptopro_sign';
 import { zbrtCustomsWarehouseApplications, zbrtCustomsWarehouseCrypto } from '../../services/zbrt';
 import styles from '../style.less';
 
@@ -495,6 +496,7 @@ const СustomsWarehouse = (props) => {
                     </Button>
                   )}
                 </Form.Item>
+              {/*  <SelectCert /> */}
                 <Form.Item
                   name="date"
                   label={formatMessage({
