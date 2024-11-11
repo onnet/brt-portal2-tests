@@ -1,7 +1,7 @@
 import DetailsDrawer from '@/pages/brt-portal/components/DetailsDrawer';
 import HeaderSearch from '@/pages/brt-portal/components/HeaderSearch';
 import gh_styles from '@/pages/brt-portal/components/HeaderSearch/globhead.less';
-import { zbrtNewStakeholderApplications } from '@/pages/brt-portal/services/zbrt';
+import { zbrtNewApplications } from '@/pages/brt-portal/services/zbrt';
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
@@ -53,14 +53,14 @@ const NewStakeholdersApplications = (props) => {
   function getFreshRebuilds() {
     setRebuilds(false);
     setDataSourceLoading(true);
-    zbrtNewStakeholderApplications({
+    zbrtNewApplications({
       account_id: kz_account.data?.id,
       method: 'GET',
       created_from: dateToGregorian(createdFrom.add(3, 'hours').toDate()),
       created_to: dateToGregorian(createdTo.add(3, 'hours').toDate()),
     })
       .then((resp) => {
-        console.log('zbrtNewStakeholderApplications resp: ', resp);
+        console.log('zbrtNewApplications resp: ', resp);
         setRebuilds(resp.data);
         setDataSales(resp.data);
         setDataSource(resp.data);

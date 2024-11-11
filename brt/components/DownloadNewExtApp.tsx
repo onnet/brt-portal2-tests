@@ -1,4 +1,4 @@
-import { zbrtNewStakeholderAttachment } from '@/pages/brt-portal/services/zbrt';
+import { zbrtNewApplicationAttachment } from '@/pages/brt-portal/services/zbrt';
 import { DownloadOutlined } from '@ant-design/icons';
 import { Button } from 'antd';
 import download from 'downloadjs';
@@ -11,7 +11,7 @@ const DownloadNewExtApp = (props) => {
 
   const downloadDoc = () => {
     setIsLoading(true);
-    zbrtNewStakeholderAttachment({
+    zbrtNewApplicationAttachment({
       content_type: 'application/json; charset=utf-8',
       accept: content_type,
       account_id,

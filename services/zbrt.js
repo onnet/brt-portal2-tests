@@ -974,15 +974,15 @@ export function zbrtDailyFeesStateCsv(params) {
   });
 }
 
-export function zbrtNewStakeholderApplications(params) {
+export function zbrtNewApplications(params) {
   return kzRequest(
-    `${accountsUrl(params)}/zbrt_aux_modb/new_applications${timeRange(params)}&paginate=false`,
+    `${accountsUrl(params)}/zbrt_new_applications/new_applications${timeRange(params)}&paginate=false`,
     params,
   );
 }
 
-export function zbrtNewStakeholderAttachment(params) {
-  const url = `${accountsUrl(params)}/zbrt_aux_modb/new_application/${params.doc_id}/${
+export function zbrtNewApplicationAttachment(params) {
+  const url = `${accountsUrl(params)}/zbrt_new_applications/new_application/${params.doc_id}/${
     params.attachment_id
   }`;
   console.log('ANY_HEADERS(params): ', ANY_HEADERS(params));
@@ -992,6 +992,25 @@ export function zbrtNewStakeholderAttachment(params) {
     responseType: 'blob',
   });
 }
+
+//export function zbrtNewStakeholderApplications(params) {
+//  return kzRequest(
+//    `${accountsUrl(params)}/zbrt_aux_modb/new_applications${timeRange(params)}&paginate=false`,
+//    params,
+//  );
+//}
+
+//export function zbrtNewStakeholderAttachment(params) {
+//  const url = `${accountsUrl(params)}/zbrt_aux_modb/new_application/${params.doc_id}/${
+//    params.attachment_id
+//  }`;
+//  console.log('ANY_HEADERS(params): ', ANY_HEADERS(params));
+//  return request(url, {
+//    method: 'GET',
+//    headers: ANY_HEADERS(params),
+//    responseType: 'blob',
+//  });
+//}
 
 export function ydxSuggestMaps(params) {
   return kzRequest(`${accountsUrl(params)}/ydx/suggest?${params.query_string}`, params);
