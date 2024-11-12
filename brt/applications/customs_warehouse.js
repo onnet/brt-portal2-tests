@@ -427,8 +427,8 @@ const СustomsWarehouse = (props) => {
                     id="declaration_xml_id"
                     className={'declaration_I70_xml_class'}
                     beforeUpload={(file) => {
-                  //    if (file.type === 'text/xml') {
-                      if (file.type !== 'text/xml') {
+                      if (file.type === 'text/xml') {
+                  //    if (file.type !== 'text/xml') {
                         console.log('ItIS XML');
                         setUplFile(file);
                         const reader = new FileReader();
