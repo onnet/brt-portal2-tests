@@ -293,15 +293,21 @@ const Items = (props) => {
                     name="truckWeight"
                     rules={[
                       { required: true, message: 'Please input truck weight!' },
-                      {
-                        //  pattern: '^([-]?[1-9][0-9]*|0)$',
-                        pattern: '^([1-9][0-9]*|0)$',
-                        message: 'Digits only!',
-                      },
+                      () => ({
+                        validator(rule, value, callBack) {
+                          if (!value) {
+                            return Promise.reject("Enter truck Weight");;
+                          }
+                          if (!/^([1-9][0-9]*|0)$/.test(value)) {
+                            return Promise.reject("Enter Digit only");
+                          }
+                          return Promise.resolve();
+                        }
+                      })
                     ]}
                   >
                     <Input
-                      value={truckWeight}
+                    //  value={truckWeight}
                       onChange={(e) => {
                         setTruckWeight(e.target.value);
                       }}
@@ -318,11 +324,17 @@ const Items = (props) => {
                     name="truckLength"
                     rules={[
                       { required: true, message: 'Please input truck Length!' },
-                      {
-                        //  pattern: '^([-]?[1-9][0-9]*|0)$',
-                        pattern: '^([1-9][0-9]*|0)$',
-                        message: 'Digits only!',
-                      },
+                      () => ({
+                        validator(rule, value, callBack) {
+                          if (!value) {
+                            return Promise.reject("Enter truck Length");;
+                          }
+                          if (!/^([1-9][0-9]*|0)$/.test(value)) {
+                            return Promise.reject("Enter Digit only");
+                          }
+                          return Promise.resolve();
+                        }
+                      })
                     ]}
                   >
                     <Input
