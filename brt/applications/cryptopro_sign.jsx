@@ -80,10 +80,9 @@ const FileSignatureCryptoPro = () => {
 import ccpa from "crypto-pro-cadesplugin";
 
 const FileSignatureCryptoPro = (props) => {
-  const { base64, setBase64, setSigBase64 } = props;
+  const { uplFile, setUplFile, base64, setBase64, setSigBase64 } = props;
   const [listSert, setListSert] = useState([{value: "подпись", label: "подпись"}]);
   const [thumbprint, setThumbprint] = useState();
-  const [uplFile, setUplFile] = useState(false);
   const [certselect, setCertSelect] = useState('none');
   const [certMake, setCertMake] = useState('none');
   const { formatMessage } = useIntl();
@@ -122,6 +121,7 @@ const FileSignatureCryptoPro = (props) => {
   //  }));
   //  setListSert(list);
   //  console.log(list);
+  
     const sign = await certsApi.signBase64(thumbprint, base64);
     console.log(sign);
     setSigBase64(sign);

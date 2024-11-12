@@ -78,8 +78,8 @@ const СustomsWarehouse = (props) => {
       declaration_xml_file_name: uplFile?.name,
       declaration_xml_file_type: uplFile?.type,
       declaration_xml_file_base64: base64,
-      declaration_xml_sig_file_name: uplSigFile?.name,
-      declaration_xml_sig_file_type: uplSigFile?.type,
+      declaration_xml_sig_file_name: uplFile?.name + ".sig",
+      declaration_xml_sig_file_type: "",
       declaration_xml_sig_file_base64: sigBase64,
       values: values,
     };
@@ -389,117 +389,12 @@ const СustomsWarehouse = (props) => {
           >
             <Card hoverable className={styles.card} {...cardProps}>
               <Form form={form} name="horizontal_login" layout1="inline" onFinish={onFinish}>
-                <Form.Item
-                  name="declaration_xml"
-                  rules={[
-                    {
-                      required: true,
-                      message: formatMessage({
-                        id: 'core.customs_warehouse.declaration_xml',
-                        defaultMessage: 'Please enter XML declaration I70 file',
-                      }),
-                    },
-                  ]}
-                >
-                  <Upload
-                    id="declaration_xml_id"
-                    className={'declaration_I70_xml_class'}
-                    beforeUpload={(file) => {
-                      if (file.type === 'text/xml') {
-                  //    if (file.type !== 'text/xml') {
-                        console.log('ItIS XML');
-                        setUplFile(file);
-                        const reader = new FileReader();
-                        reader.onload = (e) => {
-                          setBase64(e.target.result.split(',')[1]);
-                        };
-                        reader.readAsDataURL(file);
-                        return false;
-                        //              parser = new DOMParser();
-                        //xmlDoc = parser.parseFromString(text,"text/xml");
-                      } else {
-                        message.error(`${file.name} is not a XML file`);
-                        return Upload.LIST_IGNORE;
-                      }
-                    }}
-                    onRemove={(file) => {
-                      setUplFile(false);
-                      return false;
-                    }}
-                    fileList={uplFile ? [uplFile] : []}
-                    {...upload_props}
-                  >
-                    <Button icon={<UploadOutlined />}>
-                      {formatMessage({
-                        id: 'core.customs_warehouse.declaration_xml',
-                        defaultMessage: 'Upload XML declaration I70',
-                      })}
-                    </Button>
-                  </Upload>
-                </Form.Item>
-                <Form.Item
-                  name="declaration_sig_file"
-                  rules={[
-                    {
-                      required: true,
-                      message: formatMessage({
-                        id: 'core.customs_warehouse.declaration_sig',
-                        defaultMessage: 'Please enter signature file',
-                      }),
-                    },
-                  ]}
-                >
-                  <Upload
-                    id="declaration_sig_file_id"
-                    className={'declaration_sig_file_class'}
-                    beforeUpload={(sig_file) => {
-                      const type = sig_file.name.split('.');
-                      if (sig_file.type === 'text/sig' || type[type.length - 1] === 'sig') {
-                        setUplSigFile(sig_file);
-                        const sig_reader = new FileReader();
-                        sig_reader.onload = (e) => {
-                          setSigBase64(e.target.result.split(',')[1]);
-                        };
-                        sig_reader.readAsDataURL(sig_file);
-                        return false;
-                      } else {
-                        message.error(`${sig_file.name} is not a Signature file`);
-                        return Upload.LIST_IGNORE;
-                      }
-                    }}
-                    onRemove={(file) => {
-                      setUplSigFile(false);
-                      return false;
-                    }}
-                    fileList={uplSigFile ? [uplSigFile] : []}
-                    {...upload_props}
-                  >
-                    <Button icon={<UploadOutlined />}>
-                      {formatMessage({
-                        id: 'core.customs_warehouse.declaration_sig',
-                        defaultMessage: 'Upload signature file',
-                      })}
-                    </Button>
-                  </Upload>
-                </Form.Item>
-                <Form.Item shouldUpdate>
-                  {() => (
-                    <Button
-                      type="primary"
-                      disabled={
-                        !uplSigFile ||
-                        !uplFile
-                      }
-                      onClick={cryptoRequests}
-                    >
-                      {formatMessage({ id: 'core.checkDocument', defaultMessage: 'Check Document' })}
-                    </Button>
-                  )}
-                </Form.Item>
                 <FileSignatureCryptoPro
                   base64={base64}
                   setBase64={setBase64}
                   setSigBase64={setSigBase64}
+                  uplFile={uplFile}
+                  setUplFile={setUplFile}
                 />
                 <Form.Item
                   name="date"
@@ -549,21 +444,6 @@ const СustomsWarehouse = (props) => {
                   />
                 </Form.Item>
                 <Form.Item
-                  name="driver"
-                  label={formatMessage({
-                    id: 'core.customs_warehouse.driver',
-                    defaultMessage: 'Driver',
-                  })}
-                >
-                  <Input
-                    //          ref={refDatePicker}
-                    onChange={(e) => {
-                      console.log('Driver: ', e.target.value);
-                      // Проверка, что время в будущем
-                    }}
-                  />
-                </Form.Item>
-                <Form.Item
                   name="terminal"
                   label={formatMessage({
                     id: 'core.customs_warehouse.terminal',
@@ -586,7 +466,8 @@ const СustomsWarehouse = (props) => {
                       htmlType="submit"
                       disabled={
                         !form.isFieldsTouched(true) ||
-                        !uplSigFile ||
+                        !sigBase64 === undefined ||
+                        !base64 === undefined ||
                         !uplFile ||
                         form.getFieldsError().filter(({ errors }) => errors.length).length
                       }
