@@ -4,6 +4,8 @@ import {
   EditOutlined,
   InfoCircleOutlined,
   PlusCircleOutlined,
+  CheckCircleOutlined,
+  CloseCircleOutlined,
   StopOutlined,
   UploadOutlined,
   UserAddOutlined,
@@ -21,6 +23,7 @@ import {
   Select,
   Table,
   Upload,
+  Flex,
 } from 'antd';
 import { Fragment, useEffect, useState } from 'react';
 import Moment from 'react-moment';
@@ -52,25 +55,27 @@ const СustomsWarehouse = (props) => {
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
   const [isRequestDetailsDrawerVisible, setIsRequestDetailsDrawerVisible] = useState(false);
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
+  const [certCheckShow, setCertCheckShow] = useState('none');
+  const [certCheckResult, setCertCheckResult] = useState(false);
 
   useEffect(() => {
     if (kz_account.data) SetAppListState();
   }, [kz_account, child_account]);
-
+  
   function SetAppListState() {
     setDataSourceLoading(true);
     zbrtCustomsWarehouseApplications({
       account_id: child_account?.data?.id || kz_account?.data?.id,
       method: 'GET',
     })
-      .then((resp) => {
-        console.log('zbrtCustomsWarehouseApplications resp: ', resp);
-        setDataSourceApp(resp.data);
-        setDataSourceLoading(false);
-      })
-      .catch(() => console.log('Oops zbrtCustomsWarehouseApplications errors!'));
+    .then((resp) => {
+      console.log('zbrtCustomsWarehouseApplications resp: ', resp);
+      setDataSourceApp(resp.data);
+      setDataSourceLoading(false);
+    })
+    .catch(() => console.log('Oops zbrtCustomsWarehouseApplications errors!'));
   }
-
+  
   const onFinish = (values) => {
     console.log('values: ', values);
 
@@ -81,9 +86,10 @@ const СustomsWarehouse = (props) => {
       declaration_xml_sig_file_name: uplSigFile?.name,
       declaration_xml_sig_file_type: uplSigFile?.type,
       declaration_xml_sig_file_base64: sigBase64,
+      cert_check_result: certCheckResult,
       values: values,
     };
-
+    
     zbrtCustomsWarehouseApplications({
       method: 'PUT',
       account_id: child_account?.data?.id || kz_account?.data?.id,
@@ -99,7 +105,7 @@ const СustomsWarehouse = (props) => {
     setUplSigFile(false);
     setSigBase64();
   };
-
+  
   const cryptoRequests = async () => {
     let DataBag = {
       declaration_xml_file_name: uplFile?.name,
@@ -109,7 +115,7 @@ const СustomsWarehouse = (props) => {
       declaration_xml_sig_file_type: uplSigFile?.type,
       declaration_xml_sig_file_base64: sigBase64,
     };
-
+    
     zbrtCustomsWarehouseCrypto({
       method: 'POST',
       account_id: child_account?.data?.id || kz_account?.data?.id,
@@ -117,9 +123,23 @@ const СustomsWarehouse = (props) => {
       data: DataBag,
     }).then((response) => {
       console.log(response);
-      message.info(`Sing with declaration XML I70 successfully check.`);
+      setCertCheckShow('block');
+      setCertCheckResult(response.data.Results[0].VerificationResults[0].Result);
+      //  message.info(`Sing with declaration XML I70 successfully check.`);
     });
   }
+  
+  useEffect(() => {
+    console.log("UseEffect1", uplFile, uplSigFile, base64, sigBase64);
+    if (uplFile !== false && uplSigFile !== false && base64 !== undefined && sigBase64 !== undefined) {
+      console.log("UseEffect2");
+      cryptoRequests();
+    } else {
+      console.log("UseEffect3");
+      setCertCheckShow('none');
+      setCertCheckResult(false);
+    }
+  }, [uplFile, uplSigFile, base64, sigBase64]);
 
   const inputStyle = { maxWidth: '11em' };
 
@@ -382,13 +402,15 @@ const СustomsWarehouse = (props) => {
                     })}
               </b>
             }
-            width={isSmallDevice ? '100%' : '30%'}
+            width={isSmallDevice ? '100%' : '40%'}
             placement="right"
             onClose={onisCWDrawerVisible}
             open={isCWDrawerVisible}
           >
             <Card hoverable className={styles.card} {...cardProps}>
               <Form form={form} name="horizontal_login" layout1="inline" onFinish={onFinish}>
+                <Flex wrap justify="space-between" align="center" gap="small">
+                <Flex vertical>
                 <Form.Item
                   name="declaration_xml"
                   rules={[
@@ -424,6 +446,8 @@ const СustomsWarehouse = (props) => {
                     }}
                     onRemove={(file) => {
                       setUplFile(false);
+                      setCertCheckShow('none');
+                      setCertCheckResult(false);
                       return false;
                     }}
                     fileList={uplFile ? [uplFile] : []}
@@ -469,6 +493,8 @@ const СustomsWarehouse = (props) => {
                     }}
                     onRemove={(file) => {
                       setUplSigFile(false);
+                      setCertCheckShow('none');
+                      setCertCheckResult(false);
                       return false;
                     }}
                     fileList={uplSigFile ? [uplSigFile] : []}
@@ -482,20 +508,13 @@ const СustomsWarehouse = (props) => {
                     </Button>
                   </Upload>
                 </Form.Item>
-                <Form.Item shouldUpdate>
-                  {() => (
-                    <Button
-                      type="primary"
-                      disabled={
-                        !uplSigFile ||
-                        !uplFile
-                      }
-                      onClick={cryptoRequests}
-                    >
-                      {formatMessage({ id: 'core.checkDocument', defaultMessage: 'Check Document' })}
-                    </Button>
-                  )}
-                </Form.Item>
+                </Flex>
+                  { certCheckResult === true ?
+                    <CheckCircleOutlined style={{fontSize: 48, color: 'green', display: certCheckShow}}/>
+                    :
+                    <CloseCircleOutlined style={{fontSize: 48, color: 'red', display: certCheckShow}}/>
+                  }
+                </Flex>
               {/*  <SelectCert /> */}
                 <Form.Item
                   name="date"
@@ -581,6 +600,7 @@ const СustomsWarehouse = (props) => {
                       type="primary"
                       htmlType="submit"
                       disabled={
+                        !certCheckResult ||
                         !form.isFieldsTouched(true) ||
                         !uplSigFile ||
                         !uplFile ||
