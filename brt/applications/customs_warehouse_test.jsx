@@ -391,6 +391,7 @@ const СustomsWarehouse = (props) => {
               <Form form={form} name="horizontal_login" layout1="inline" onFinish={onFinish}>
                 <FileSignatureCryptoPro
                   base64={base64}
+                  sigBase64={sigBase64}
                   setBase64={setBase64}
                   setSigBase64={setSigBase64}
                   uplFile={uplFile}

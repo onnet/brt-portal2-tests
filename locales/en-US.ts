@@ -495,6 +495,7 @@ export default {
   'menu.accounts.applications.customs_warehouse_test': 'Sign Test',
   'core.cryptopro.Placeholder': 'Select Certificate',
   'core.cryptopro.Sign': 'Sign',
+  'core.cryptopro.Save': 'Save',
   'core.cryptopro.File': 'Upliad File for Sign',
   'core.new_applications': 'Applications',
   'core.customs_warehouse.Marking': 'Marking',

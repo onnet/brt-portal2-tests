@@ -540,6 +540,7 @@ export default {
   'menu.accounts.applications.customs_warehouse_test': 'Тест Подписи',
   'core.cryptopro.Placeholder': 'Выберите сертификат',
   'core.cryptopro.Sign': 'Подписать',
+  'core.cryptopro.Save': 'Сохранить',
   'core.cryptopro.File': 'Загрузите файл для подписи',
   'core.new_applications': 'Заявки',
   'menu.dbsync.smtp_logs': 'SMTP логи',
