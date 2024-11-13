@@ -511,6 +511,7 @@ export default {
   'core.customs_warehouse.Custom': 'Custom CSW',
   'core.customs_warehouse.requests': 'Customs Warehouse Requests',
   'core.customs_warehouse.add_new_request': 'Add new Customs Warehouse Application',
+  'core.transport_services.Delivery_date': 'Delivery Date',
   'core.delivery.start_point': 'Container delivery address',
   'core.delivery.middle_point_1': 'Unloading/loading address of cargo',
   'core.delivery.middle_point_2': 'Unloading/loading address of cargo',

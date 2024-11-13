@@ -402,6 +402,7 @@ export default {
   'core.customs_warehouse.Custom': 'Сторонний СВХ',
   'core.customs_warehouse.requests': 'Запросы ТС',
   'core.customs_warehouse.add_new_request': 'Добавить новую заявку',
+  'core.transport_services.Delivery_date': 'Дата доставки',
   'core.delivery.start_point': 'Адрес постановки контейнера',
   'core.delivery.middle_point_1': 'Адрес выгрузки/погрузки груза',
   'core.delivery.middle_point_2': 'Адрес выгрузки/погрузки груза',

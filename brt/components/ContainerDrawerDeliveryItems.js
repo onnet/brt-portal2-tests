@@ -307,7 +307,7 @@ const Items = (props) => {
                     ]}
                   >
                     <Input
-                    //  value={truckWeight}
+                      value={truckWeight}
                       onChange={(e) => {
                         setTruckWeight(e.target.value);
                       }}
@@ -902,7 +902,7 @@ const Items = (props) => {
                   <Space direction="vertical" style={{ width: '20%' }}>
                     {formatMessage({ id: 'core.Delivery_downtime', defaultMessage: 'Downtime' })}
                     <Form.Item
-                      name="downtimePoint1"
+                      name="downtimePoint4"
                       rules={[{ required: true, message: 'Please, enter waiting time!' }]}
                     >
                       <Select
