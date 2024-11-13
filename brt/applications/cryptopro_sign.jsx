@@ -9,7 +9,7 @@ import {
   Upload,
   Space
 } from 'antd';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useIntl } from 'umi';
 
 import ccpa from "crypto-pro-cadesplugin";
@@ -21,6 +21,7 @@ const FileSignatureCryptoPro = (props) => {
   const [certselect, setCertSelect] = useState('none');
   const [certMake, setCertMake] = useState('none');
   const [saveShow, setSaveShow] = useState('none');
+  const [browserPluginOn, setBrowserPluginOn] = useState(false);
   const { formatMessage } = useIntl();
 
   const upload_props = {
@@ -28,6 +29,30 @@ const FileSignatureCryptoPro = (props) => {
     maxCount: '1',
   };
 
+  const aboutPlugin = async () => {
+    try {
+      const certsApi = await ccpa();
+      const certsList = await certsApi.about();
+      setBrowserPluginOn(true)
+    } catch (e) {
+      console.log(e);
+      setBrowserPluginOn(false)
+    }
+  }
+
+  useEffect(() => {
+    console.log(sigBase64);
+    if(!sigBase64) {
+      setSaveShow('none');
+    }
+  },[sigBase64])
+
+  aboutPlugin();
+
+  useEffect(() => {
+    console.log(browserPluginOn);
+  }, [browserPluginOn]);
+    
   const setSertificate = async () => {
     try {
       setSaveShow('none');
@@ -92,6 +117,18 @@ const FileSignatureCryptoPro = (props) => {
 }
 
     return (
+      <>
+      { !browserPluginOn ?
+        <Button
+          style={{margin: 20, padding: 10 }}
+          onClick={() => {
+            console.log("link")
+            window.open("https://www.cryptopro.ru/products/cades/plugin/get_2_0");
+          }}
+        >
+          Установите CryptoPro Browser Plugin
+        </Button>
+      :
       <Space direction="vertical">
         <Upload
           id="file"
@@ -166,6 +203,8 @@ const FileSignatureCryptoPro = (props) => {
           })}
         </Button>
       </Space>
+      }
+      </>
     );
 };
 
