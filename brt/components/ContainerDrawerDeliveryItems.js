@@ -296,14 +296,14 @@ const Items = (props) => {
                       () => ({
                         validator(rule, value, callBack) {
                           if (!value) {
-                            return Promise.reject("Enter truck Weight");;
+                            return Promise.reject('Enter truck Weight');
                           }
                           if (!/^([1-9][0-9]*|0)$/.test(value)) {
-                            return Promise.reject("Enter Digit only");
+                            return Promise.reject('Enter Digit only');
                           }
                           return Promise.resolve();
-                        }
-                      })
+                        },
+                      }),
                     ]}
                   >
                     <Input
@@ -327,14 +327,14 @@ const Items = (props) => {
                       () => ({
                         validator(rule, value, callBack) {
                           if (!value) {
-                            return Promise.reject("Enter truck Length");;
+                            return Promise.reject('Enter truck Length');
                           }
                           if (!/^([1-9][0-9]*|0)$/.test(value)) {
-                            return Promise.reject("Enter Digit only");
+                            return Promise.reject('Enter Digit only');
                           }
                           return Promise.resolve();
-                        }
-                      })
+                        },
+                      }),
                     ]}
                   >
                     <Input
@@ -484,12 +484,12 @@ const Items = (props) => {
           </Col>
           <Col span={24}>
             <Card hoverable className={styles.card} {...cardProps}>
-              <Flex wrap align='center' style={{ width: '100%' }}>
+              <Flex wrap align="center" style={{ width: '100%' }}>
                 {formatMessage({ id: 'core.Delivery_date', defaultMessage: 'Date/Time' })}
                 <Form.Item
-                      name="timeStart"
-                      rules={[{ required: true, message: 'Please, enter Date/Time!' }]}
-                      value={timeStart !== '' ? dayjs(timeStart) : null}
+                  name="timeStart"
+                  rules={[{ required: true, message: 'Please, enter Date/Time!' }]}
+                  value={timeStart !== '' ? dayjs(timeStart) : null}
                 >
                   <DatePicker
                     // ref={refDatePicker}
@@ -503,7 +503,7 @@ const Items = (props) => {
                         setTimeStart(dateString);
                       } else {
                         setTimeStart('');
-                        formItems.current.setFieldValue("timeStart","");
+                        formItems.current.setFieldValue('timeStart', '');
                         console.log(this);
                       }
                     }}
@@ -951,7 +951,7 @@ const Items = (props) => {
             textAlign: 'right',
           }}
         >
-      {/*    <Button onClick={onApplicationSave} type="primary" htmlType="submit"> */}
+          {/*    <Button onClick={onApplicationSave} type="primary" htmlType="submit"> */}
           <Button type="primary" htmlType="submit">
             {formatMessage({
               id: 'core.Save',

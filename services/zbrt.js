@@ -976,7 +976,9 @@ export function zbrtDailyFeesStateCsv(params) {
 
 export function zbrtNewApplications(params) {
   return kzRequest(
-    `${accountsUrl(params)}/zbrt_new_applications/new_applications${timeRange(params)}&paginate=false`,
+    `${accountsUrl(params)}/zbrt_new_applications/new_applications${timeRange(
+      params,
+    )}&paginate=false`,
     params,
   );
 }

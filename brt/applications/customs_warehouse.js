@@ -1,11 +1,11 @@
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import {
+  CheckCircleOutlined,
+  CloseCircleOutlined,
   DeleteOutlined,
   EditOutlined,
   InfoCircleOutlined,
   PlusCircleOutlined,
-  CheckCircleOutlined,
-  CloseCircleOutlined,
   StopOutlined,
   UploadOutlined,
   UserAddOutlined,
@@ -17,13 +17,13 @@ import {
   Card,
   DatePicker,
   Drawer,
+  Flex,
   Form,
   Input,
   message,
   Select,
   Table,
   Upload,
-  Flex,
 } from 'antd';
 import { Fragment, useEffect, useState } from 'react';
 import Moment from 'react-moment';
@@ -61,21 +61,21 @@ const СustomsWarehouse = (props) => {
   useEffect(() => {
     if (kz_account.data) SetAppListState();
   }, [kz_account, child_account]);
-  
+
   function SetAppListState() {
     setDataSourceLoading(true);
     zbrtCustomsWarehouseApplications({
       account_id: child_account?.data?.id || kz_account?.data?.id,
       method: 'GET',
     })
-    .then((resp) => {
-      console.log('zbrtCustomsWarehouseApplications resp: ', resp);
-      setDataSourceApp(resp.data);
-      setDataSourceLoading(false);
-    })
-    .catch(() => console.log('Oops zbrtCustomsWarehouseApplications errors!'));
+      .then((resp) => {
+        console.log('zbrtCustomsWarehouseApplications resp: ', resp);
+        setDataSourceApp(resp.data);
+        setDataSourceLoading(false);
+      })
+      .catch(() => console.log('Oops zbrtCustomsWarehouseApplications errors!'));
   }
-  
+
   const onFinish = (values) => {
     console.log('values: ', values);
 
@@ -89,7 +89,7 @@ const СustomsWarehouse = (props) => {
       cert_check_result: certCheckResult,
       values: values,
     };
-    
+
     zbrtCustomsWarehouseApplications({
       method: 'PUT',
       account_id: child_account?.data?.id || kz_account?.data?.id,
@@ -105,7 +105,7 @@ const СustomsWarehouse = (props) => {
     setUplSigFile(false);
     setSigBase64();
   };
-  
+
   const cryptoRequests = async () => {
     let DataBag = {
       declaration_xml_file_name: uplFile?.name,
@@ -115,7 +115,7 @@ const СustomsWarehouse = (props) => {
       declaration_xml_sig_file_type: uplSigFile?.type,
       declaration_xml_sig_file_base64: sigBase64,
     };
-    
+
     zbrtCustomsWarehouseCrypto({
       method: 'POST',
       account_id: child_account?.data?.id || kz_account?.data?.id,
@@ -127,15 +127,20 @@ const СustomsWarehouse = (props) => {
       setCertCheckResult(response.data.Results[0].VerificationResults[0].Result);
       //  message.info(`Sing with declaration XML I70 successfully check.`);
     });
-  }
-  
+  };
+
   useEffect(() => {
-    console.log("UseEffect1", uplFile, uplSigFile, base64, sigBase64);
-    if (uplFile !== false && uplSigFile !== false && base64 !== undefined && sigBase64 !== undefined) {
-      console.log("UseEffect2");
+    console.log('UseEffect1', uplFile, uplSigFile, base64, sigBase64);
+    if (
+      uplFile !== false &&
+      uplSigFile !== false &&
+      base64 !== undefined &&
+      sigBase64 !== undefined
+    ) {
+      console.log('UseEffect2');
       cryptoRequests();
     } else {
-      console.log("UseEffect3");
+      console.log('UseEffect3');
       setCertCheckShow('none');
       setCertCheckResult(false);
     }
@@ -410,112 +415,116 @@ const СustomsWarehouse = (props) => {
             <Card hoverable className={styles.card} {...cardProps}>
               <Form form={form} name="horizontal_login" layout1="inline" onFinish={onFinish}>
                 <Flex wrap justify="space-between" align="center" gap="small">
-                <Flex vertical>
-                <Form.Item
-                  name="declaration_xml"
-                  rules={[
-                    {
-                      required: true,
-                      message: formatMessage({
-                        id: 'core.customs_warehouse.declaration_xml',
-                        defaultMessage: 'Please enter XML declaration I70 file',
-                      }),
-                    },
-                  ]}
-                >
-                  <Upload
-                    id="declaration_xml_id"
-                    className={'declaration_I70_xml_class'}
-                    beforeUpload={(file) => {
-                      if (file.type === 'text/xml') {
-                  //    if (file.type !== 'text/xml') {
-                        console.log('ItIS XML');
-                        setUplFile(file);
-                        const reader = new FileReader();
-                        reader.onload = (e) => {
-                          setBase64(e.target.result.split(',')[1]);
-                        };
-                        reader.readAsDataURL(file);
-                        return false;
-                        //              parser = new DOMParser();
-                        //xmlDoc = parser.parseFromString(text,"text/xml");
-                      } else {
-                        message.error(`${file.name} is not a XML file`);
-                        return Upload.LIST_IGNORE;
-                      }
-                    }}
-                    onRemove={(file) => {
-                      setUplFile(false);
-                      setCertCheckShow('none');
-                      setCertCheckResult(false);
-                      return false;
-                    }}
-                    fileList={uplFile ? [uplFile] : []}
-                    {...upload_props}
-                  >
-                    <Button icon={<UploadOutlined />}>
-                      {formatMessage({
-                        id: 'core.customs_warehouse.declaration_xml',
-                        defaultMessage: 'Upload XML declaration I70',
-                      })}
-                    </Button>
-                  </Upload>
-                </Form.Item>
-                <Form.Item
-                  name="declaration_sig_file"
-                  rules={[
-                    {
-                      required: true,
-                      message: formatMessage({
-                        id: 'core.customs_warehouse.declaration_sig',
-                        defaultMessage: 'Please enter signature file',
-                      }),
-                    },
-                  ]}
-                >
-                  <Upload
-                    id="declaration_sig_file_id"
-                    className={'declaration_sig_file_class'}
-                    beforeUpload={(sig_file) => {
-                      const type = sig_file.name.split('.');
-                      if (sig_file.type === 'text/sig' || type[type.length - 1] === 'sig') {
-                        setUplSigFile(sig_file);
-                        const sig_reader = new FileReader();
-                        sig_reader.onload = (e) => {
-                          setSigBase64(e.target.result.split(',')[1]);
-                        };
-                        sig_reader.readAsDataURL(sig_file);
-                        return false;
-                      } else {
-                        message.error(`${sig_file.name} is not a Signature file`);
-                        return Upload.LIST_IGNORE;
-                      }
-                    }}
-                    onRemove={(file) => {
-                      setUplSigFile(false);
-                      setCertCheckShow('none');
-                      setCertCheckResult(false);
-                      return false;
-                    }}
-                    fileList={uplSigFile ? [uplSigFile] : []}
-                    {...upload_props}
-                  >
-                    <Button icon={<UploadOutlined />}>
-                      {formatMessage({
-                        id: 'core.customs_warehouse.declaration_sig',
-                        defaultMessage: 'Upload signature file',
-                      })}
-                    </Button>
-                  </Upload>
-                </Form.Item>
+                  <Flex vertical>
+                    <Form.Item
+                      name="declaration_xml"
+                      rules={[
+                        {
+                          required: true,
+                          message: formatMessage({
+                            id: 'core.customs_warehouse.declaration_xml',
+                            defaultMessage: 'Please enter XML declaration I70 file',
+                          }),
+                        },
+                      ]}
+                    >
+                      <Upload
+                        id="declaration_xml_id"
+                        className={'declaration_I70_xml_class'}
+                        beforeUpload={(file) => {
+                          if (file.type === 'text/xml') {
+                            //    if (file.type !== 'text/xml') {
+                            console.log('ItIS XML');
+                            setUplFile(file);
+                            const reader = new FileReader();
+                            reader.onload = (e) => {
+                              setBase64(e.target.result.split(',')[1]);
+                            };
+                            reader.readAsDataURL(file);
+                            return false;
+                            //              parser = new DOMParser();
+                            //xmlDoc = parser.parseFromString(text,"text/xml");
+                          } else {
+                            message.error(`${file.name} is not a XML file`);
+                            return Upload.LIST_IGNORE;
+                          }
+                        }}
+                        onRemove={(file) => {
+                          setUplFile(false);
+                          setCertCheckShow('none');
+                          setCertCheckResult(false);
+                          return false;
+                        }}
+                        fileList={uplFile ? [uplFile] : []}
+                        {...upload_props}
+                      >
+                        <Button icon={<UploadOutlined />}>
+                          {formatMessage({
+                            id: 'core.customs_warehouse.declaration_xml',
+                            defaultMessage: 'Upload XML declaration I70',
+                          })}
+                        </Button>
+                      </Upload>
+                    </Form.Item>
+                    <Form.Item
+                      name="declaration_sig_file"
+                      rules={[
+                        {
+                          required: true,
+                          message: formatMessage({
+                            id: 'core.customs_warehouse.declaration_sig',
+                            defaultMessage: 'Please enter signature file',
+                          }),
+                        },
+                      ]}
+                    >
+                      <Upload
+                        id="declaration_sig_file_id"
+                        className={'declaration_sig_file_class'}
+                        beforeUpload={(sig_file) => {
+                          const type = sig_file.name.split('.');
+                          if (sig_file.type === 'text/sig' || type[type.length - 1] === 'sig') {
+                            setUplSigFile(sig_file);
+                            const sig_reader = new FileReader();
+                            sig_reader.onload = (e) => {
+                              setSigBase64(e.target.result.split(',')[1]);
+                            };
+                            sig_reader.readAsDataURL(sig_file);
+                            return false;
+                          } else {
+                            message.error(`${sig_file.name} is not a Signature file`);
+                            return Upload.LIST_IGNORE;
+                          }
+                        }}
+                        onRemove={(file) => {
+                          setUplSigFile(false);
+                          setCertCheckShow('none');
+                          setCertCheckResult(false);
+                          return false;
+                        }}
+                        fileList={uplSigFile ? [uplSigFile] : []}
+                        {...upload_props}
+                      >
+                        <Button icon={<UploadOutlined />}>
+                          {formatMessage({
+                            id: 'core.customs_warehouse.declaration_sig',
+                            defaultMessage: 'Upload signature file',
+                          })}
+                        </Button>
+                      </Upload>
+                    </Form.Item>
+                  </Flex>
+                  {certCheckResult === true ? (
+                    <CheckCircleOutlined
+                      style={{ fontSize: 48, color: 'green', display: certCheckShow }}
+                    />
+                  ) : (
+                    <CloseCircleOutlined
+                      style={{ fontSize: 48, color: 'red', display: certCheckShow }}
+                    />
+                  )}
                 </Flex>
-                  { certCheckResult === true ?
-                    <CheckCircleOutlined style={{fontSize: 48, color: 'green', display: certCheckShow}}/>
-                    :
-                    <CloseCircleOutlined style={{fontSize: 48, color: 'red', display: certCheckShow}}/>
-                  }
-                </Flex>
-              {/*  <SelectCert /> */}
+                {/*  <SelectCert /> */}
                 <Form.Item
                   name="date"
                   label={formatMessage({

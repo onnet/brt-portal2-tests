@@ -80,44 +80,44 @@ const TransportServices = (props) => {
         ) : record.type && record.type === 'block' ? (
           <StopOutlined />
         ) : null,
+    },
+    {
+      title: formatMessage({ id: 'core.CreatedDate', defaultMessage: 'Created' }),
+      key: 'created',
+      render: (text, record) => {
+        return record?.created ? (
+          <Moment format="YYYY-MM-DD HH:mm">{gregorianToDate(record?.created)}</Moment>
+        ) : null;
       },
-      {
-        title: formatMessage({ id: 'core.CreatedDate', defaultMessage: 'Created' }),
-        key: 'created',
-        render: (text, record) => {
-          return record?.created ? (
-            <Moment format="YYYY-MM-DD HH:mm">{gregorianToDate(record?.created)}</Moment>
-          ) : null;
-        },
-        sorter: (a, b) => a.created - b.created,
-        defaultSortOrder: ['descend'],
-        filteredValue: filteredInfo.created || null,
-        onFilter: (value, record) => {
-          if (
-            (record?.application_state.includes('success') ||
-              record?.application_state.includes('reject')) &&
-            record?.created < value
-          ) {
-            return false;
-          } else {
-            return true;
-          }
-        },
-        align: 'center',
+      sorter: (a, b) => a.created - b.created,
+      defaultSortOrder: ['descend'],
+      filteredValue: filteredInfo.created || null,
+      onFilter: (value, record) => {
+        if (
+          (record?.application_state.includes('success') ||
+            record?.application_state.includes('reject')) &&
+          record?.created < value
+        ) {
+          return false;
+        } else {
+          return true;
+        }
       },
-      {
-        title: formatMessage({ id: 'core.Application_state', defaultMessage: 'State' }),
-        key: 'application_state',
-        render: (text, record) => <span>{record.application_state}</span>,
-        filteredValue: filteredInfo.application_state || null,
-        //    onFilter: (value, record) => {
-        //      return !(
-        //        record.application_state.includes('success') ||
-        //        record.application_state.includes('reject')
-        //      );
-        //    },
-        align: 'center',
-      },
+      align: 'center',
+    },
+    {
+      title: formatMessage({ id: 'core.Application_state', defaultMessage: 'State' }),
+      key: 'application_state',
+      render: (text, record) => <span>{record.application_state}</span>,
+      filteredValue: filteredInfo.application_state || null,
+      //    onFilter: (value, record) => {
+      //      return !(
+      //        record.application_state.includes('success') ||
+      //        record.application_state.includes('reject')
+      //      );
+      //    },
+      align: 'center',
+    },
     {
       title: formatMessage({
         id: 'core.transport_services.Delivery_date',
@@ -127,10 +127,10 @@ const TransportServices = (props) => {
       render: (text, record) => (
         <>
           {record.all_data?.timeStart
-              ? record.all_data?.timeStart.split(" ")[0]
-              : record.all_data?.timeStart
-          }
-        </>),
+            ? record.all_data?.timeStart.split(' ')[0]
+            : record.all_data?.timeStart}
+        </>
+      ),
       className: (text, record) => {
         record.delete_mark ? 'textRed' : 'textBlack';
       },
@@ -209,12 +209,12 @@ const TransportServices = (props) => {
         <InfoCircleOutlined
           style={{ color: settings.primaryColor, marginLeft: '1em' }}
           onClick={() => {
-   //         setRequestData(record);
-	      setSelectedApplication(record);
+            //         setRequestData(record);
+            setSelectedApplication(record);
 
-           console.log("setSelectedApplication record: ", record),
-            setIsCntDrawerDeliveryVisible(true);
-    //        setIsCWDrawerVisible(true);
+            console.log('setSelectedApplication record: ', record),
+              setIsCntDrawerDeliveryVisible(true);
+            //        setIsCWDrawerVisible(true);
           }}
         />
       ),
@@ -271,7 +271,7 @@ const TransportServices = (props) => {
           }
         />
         <ContainerDrawerDelivery
-	  selectedApplicationRecord={selectedApplication}
+          selectedApplicationRecord={selectedApplication}
           onDrawerDeliveryClose={onDrawerDeliveryClose}
           isCntDrawerDeliveryVisible={isCntDrawerDeliveryVisible}
         />
