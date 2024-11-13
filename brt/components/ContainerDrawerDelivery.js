@@ -133,6 +133,65 @@ const ContainerDrawerDeliveryData = (props) => {
     }
   };
 
+  const drawerOnClose = () => {
+    onDrawerDeliveryClose();
+    setAutoCompleteValue1(terminalBRFull);
+    setAutoCompleteOptions1([]);
+    setAutoCompleteDisabled1(true);
+    setAutoCompleteValue2('');
+    setAutoCompleteOptions2([]);
+    setAutoCompleteDisabled2(false);
+    setAutoCompleteValue3('');
+    setAutoCompleteOptions3([]);
+    setAutoCompleteDisabled3(false);
+    setAutoCompleteValue4('');
+    setAutoCompleteOptions4([]);
+    setAutoCompleteDisabled4(false);
+    setDeliveryMode('truck');
+    setAvoidTolls(false);
+    setPoint1({
+      value: terminalBRFull,
+      ll: terminalPoint,
+      llm: terminalPointM,
+    });
+    setCntSelectedData([]);
+    setCrgSelectedData([]);
+    setCntTableDisplay('none');
+    setCrgTableDisplay('none');
+    setCrgCardDisplay('block');
+    setCntCardDisplay('block');
+    setTruckWeight(20);
+    setTruckLength(20);
+    setTimeStart('');
+    setIsPoint1TlcBR(true);
+    setContactNamePoint1('');
+    setContactPhonePoint1('');
+    setDowntimePoint1(0);
+    setPoint2({ value: '', ll: '', llm: '' });
+    setIsPoint2TlcBR(false);
+    setPoint2Visible('none');
+    setContactNamePoint2('');
+    setContactPhonePoint2('');
+    setDowntimePoint2(0);
+    setPoint3({ value: '', ll: '', llm: '' });
+    setIsPoint3TlcBR(false);
+    setPoint3Visible('none');
+    setContactNamePoint3('');
+    setContactPhonePoint3('');
+    setDowntimePoint3(0);
+    setPoint4({ value: '', ll: '', llm: '' });
+    setIsPoint4TlcBR(false);
+    setContactNamePoint4('');
+    setContactPhonePoint4('');
+    setDowntimePoint4(0);
+    setRoute({});
+    setRoutes({});
+    setMatrix({ rows: [] });
+    setAllData({});
+    setRouteShow(false);
+    formItems.current.resetFields();
+  }
+
   const onCntUnSelect = (e) => {
     const filtered = cntSelectedData.filter((item) => item.id !== e.id);
     setCntSelectedData(filtered);
@@ -443,7 +502,9 @@ const ContainerDrawerDeliveryData = (props) => {
             toString(parseFloat(point4.llm.split(',')[0]) + 0.01) +
             ',' +
             toString(parseFloat(point4.llm.split(',')[1]) + 0.01);
-          waypoints = point1.llm + '|' + point2.llm + '|' + point4_correct;
+          console.log(point4_correct);
+          waypoints = point1.llm + '|' + point2.llm + '|' + point4.llm;
+    //      waypoints = point1.llm + '|' + point2.llm + '|' + point4_correct;
         } else {
           waypoints = point1.llm + '|' + point2.llm + '|' + point4.llm;
         }
@@ -746,6 +807,7 @@ const ContainerDrawerDeliveryData = (props) => {
           defaultMessage: 'Request Sent',
         }) + '!',
       );
+      drawerOnClose();
     });
 
     //    formRef.current.submit();
@@ -889,17 +951,7 @@ const ContainerDrawerDeliveryData = (props) => {
         width={isSmallDevice ? '100%' : '75%'}
         placement="right"
         onClose={() => {
-          onDrawerDeliveryClose();
-          setCntSelectedData([]);
-          setCrgSelectedData([]);
-          setCntTableDisplay('none');
-          setCrgTableDisplay('none');
-          setCrgCardDisplay('block');
-          setCntCardDisplay('block');
-          setTruckWeight(20);
-          setTruckLength(20);
-          setTimeStart('');
-          formItems.current.resetFields();
+          drawerOnClose();
           //        formRef.current.resetFields();
           //        const formRefPhone = React.createRef();
           // Добавить все поля которые нужно сбросить при закрытии
