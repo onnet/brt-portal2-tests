@@ -4,6 +4,7 @@ import {
   ydxRouteMaps,
   ydxSuggestMaps,
   zbrtLastMileDeliveryApplications,
+  zbrtLastMileDeliveryApplication
 } from '@/pages/brt-portal/services/zbrt';
 import { gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import { DeleteOutlined } from '@ant-design/icons';
@@ -103,7 +104,22 @@ const ContainerDrawerDeliveryData = (props) => {
 
   useEffect(() => {
     console.log('useEffext selectedApplicationRecord: ', selectedApplicationRecord);
-    // setContainersState();
+  //  setDataSourceLoading(true);
+    if(selectedApplicationRecord.account_id !== undefined
+      && selectedApplicationRecord.id !== undefined) {
+      zbrtLastMileDeliveryApplication({
+        account_id: selectedApplicationRecord.account_id,
+        method: 'GET',
+        application_id: selectedApplicationRecord.id
+      })
+        .then((resp) => {
+          console.log('zbrtLastMileDeliveryApplications resp: ', resp);
+      //    setDataSourceApp(resp.data);
+      //    setDataSourceLoading(false);
+        })
+        .catch(() => console.log('Oops zbrtLastMileDeliveryApplications errors!'));
+      // setContainersState();
+    }
   }, [selectedApplicationRecord]);
 
   const onBRTContainersDrawerDeliveryClose = () => {
