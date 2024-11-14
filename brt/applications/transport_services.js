@@ -256,9 +256,7 @@ const TransportServices = (props) => {
           onClick={() => {
             //         setRequestData(record);
             setSelectedApplication(record);
-
-            console.log('setSelectedApplication record: ', record),
-              setIsCntDrawerDeliveryVisible(true);
+            setIsCntDrawerDeliveryVisible(true);
             //        setIsCWDrawerVisible(true);
           }}
         />
