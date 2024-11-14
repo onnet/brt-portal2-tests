@@ -151,10 +151,10 @@ const TransportServices = (props) => {
       title: formatMessage({ id: 'core.transport_services.ProductionAddress', defaultMessage: 'Production address' }),
       key: 'production_address',
       render: (text, record) => {
-        if(record.all_data.point1.point.ll === "37.437244,56.134545") {
+        if(record.all_data?.point1?.point?.ll === "37.437244,56.134545") {
           return formatMessage({ id: 'core.transport_services.TLCBeliyRast', defaultMessage: 'TLC Beliy Rast' })
         } else {
-          return record.all_data.point1.name
+          return record.all_data?.point1?.name
         }
       }
     },
@@ -162,10 +162,10 @@ const TransportServices = (props) => {
       title: formatMessage({ id: 'core.transport_services.UnloadingAddress', defaultMessage: 'Unloading address' }),
       key: 'unloading_address',
       render: (text, record) => {
-        if(record.all_data.point2.point.ll === "37.437244,56.134545") {
+        if(record.all_data?.point2?.point?.ll === "37.437244,56.134545") {
           return formatMessage({ id: 'core.transport_services.TLCBeliyRast', defaultMessage: 'TLC Beliy Rast' })
         } else {
-          return record.all_data.point2.name
+          return record.all_data?.point2?.name
         }
       }
     },
@@ -193,10 +193,10 @@ const TransportServices = (props) => {
       title: formatMessage({ id: 'core.transport_services.ContainerDeliveryAddress', defaultMessage: 'Container delivery address' }),
       key: 'container_delivery_address',
       render: (text, record) => {
-        if(record.all_data.point4.point.ll === "37.437244,56.134545") {
+        if(record.all_data?.point4?.point?.ll === "37.437244,56.134545") {
           return formatMessage({ id: 'core.transport_services.TLCBeliyRast', defaultMessage: 'TLC Beliy Rast' })
         } else {
-          return record.all_data.point4.name
+          return record.all_data?.point4?.name
         }
       }
     },
@@ -222,18 +222,18 @@ const TransportServices = (props) => {
     {
       title: formatMessage({ id: 'core.Weight', defaultMessage: 'Weight' }),
       key: 'brutto_weight',
-      render: (text, record) => record.all_data.truckWeight,
+      render: (text, record) => record.all_data?.truckWeight,
     },
     {
       title: formatMessage({ id: 'core.Length', defaultMessage: 'Length' }),
       key: 'cnt_length',
-      render: (text, record) => record.all_data.truckLength,
+      render: (text, record) => record.all_data?.truckLength,
     },
     {
       title: formatMessage({ id: 'core.transport_services.AdvancedDeliveryAddress', defaultMessage: 'Advanced unloading address' }),
       key: 'container_delivery_address',
       render: (text, record) => {
-          return record.all_data.point3.name
+          return record.all_data?.point3?.name
       }
     },
     {
