@@ -30,10 +30,15 @@ const TransportServices = (props) => {
   const [dataSourceApp, setDataSourceApp] = useState([]);
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
   const [selectedApplication, setSelectedApplication] = useState(false);
+  const [clientShow, setClientShow] = useState(false);
 
   useEffect(() => {
-    console.log('TransportServices: ', TransportServices);
     if (kz_account.data) SetAppListState();
+    if (child_account.data !== undefined) {
+      setClientShow(true);
+    } else {
+      setClientShow(false);
+    }
   }, [kz_account, child_account]);
 
   const onDrawerDeliveryOpen = (record) => {
@@ -82,41 +87,41 @@ const TransportServices = (props) => {
         ) : null,
     },
     {
-      title: formatMessage({ id: 'core.CreatedDate', defaultMessage: 'Created' }),
-      key: 'created',
-      render: (text, record) => {
-        return record?.created ? (
-          <Moment format="YYYY-MM-DD HH:mm">{gregorianToDate(record?.created)}</Moment>
-        ) : null;
-      },
-      sorter: (a, b) => a.created - b.created,
-      defaultSortOrder: ['descend'],
-      filteredValue: filteredInfo.created || null,
-      onFilter: (value, record) => {
-        if (
-          (record?.application_state.includes('success') ||
-            record?.application_state.includes('reject')) &&
-          record?.created < value
-        ) {
-          return false;
-        } else {
-          return true;
-        }
-      },
-      align: 'center',
+        title: formatMessage({ id: 'core.transport_services.CreatedDate', defaultMessage: 'Created' }),
+        key: 'created',
+        render: (text, record) => {
+          return record?.created ? (
+            <Moment format="YYYY-MM-DD HH:mm">{gregorianToDate(record?.created)}</Moment>
+          ) : null;
+        },
+        sorter: (a, b) => a.created - b.created,
+        defaultSortOrder: ['descend'],
+        filteredValue: filteredInfo.created || null,
+        onFilter: (value, record) => {
+          if (
+            (record?.application_state.includes('success') ||
+              record?.application_state.includes('reject')) &&
+            record?.created < value
+          ) {
+            return false;
+          } else {
+            return true;
+          }
+        },
+        align: 'center',
     },
     {
-      title: formatMessage({ id: 'core.Application_state', defaultMessage: 'State' }),
-      key: 'application_state',
-      render: (text, record) => <span>{record.application_state}</span>,
-      filteredValue: filteredInfo.application_state || null,
-      //    onFilter: (value, record) => {
-      //      return !(
-      //        record.application_state.includes('success') ||
-      //        record.application_state.includes('reject')
-      //      );
-      //    },
-      align: 'center',
+        title: formatMessage({ id: 'core.transport_services.Application_state', defaultMessage: 'State' }),
+        key: 'application_state',
+        render: (text, record) => <span>{record.application_state}</span>,
+        filteredValue: filteredInfo.application_state || null,
+        //    onFilter: (value, record) => {
+        //      return !(
+        //        record.application_state.includes('success') ||
+        //        record.application_state.includes('reject')
+        //      );
+        //    },
+        align: 'center',
     },
     {
       title: formatMessage({
@@ -137,7 +142,66 @@ const TransportServices = (props) => {
       align: 'center',
     },
     {
-      title: formatMessage({ id: 'core.LastEditDate', defaultMessage: 'Edited Date' }),
+      title: formatMessage({ id: 'core.transport_services.Client', defaultMessage: 'Client' }),
+      key: 'stakeholder_name',
+      render: (text, record) => record.stakeholder_name,
+      hidden: clientShow
+    },
+    {
+      title: formatMessage({ id: 'core.transport_services.ProductionAddress', defaultMessage: 'Production address' }),
+      key: 'production_address',
+      render: (text, record) => {
+        if(record.all_data.point1.point.ll === "37.437244,56.134545") {
+          return formatMessage({ id: 'core.transport_services.TLCBeliyRast', defaultMessage: 'TLC Beliy Rast' })
+        } else {
+          return record.all_data.point1.name
+        }
+      }
+    },
+    {
+      title: formatMessage({ id: 'core.transport_services.UnloadingAddress', defaultMessage: 'Unloading address' }),
+      key: 'unloading_address',
+      render: (text, record) => {
+        if(record.all_data.point2.point.ll === "37.437244,56.134545") {
+          return formatMessage({ id: 'core.transport_services.TLCBeliyRast', defaultMessage: 'TLC Beliy Rast' })
+        } else {
+          return record.all_data.point2.name
+        }
+      }
+    },
+    {
+      title: formatMessage({
+        id: 'core.transport_services.SubmissionTime',
+        defaultMessage: 'Submission Time',
+      }),
+      key: 'name',
+      render: (text, record) => (
+        <>
+          {record.all_data?.timeStart
+              ? record.all_data?.timeStart.split(" ")[1] ?
+                  record.all_data?.timeStart.split(" ")[1]
+                  : record.all_data?.timeStart
+              : record.all_data?.timeStart
+          }
+        </>),
+      className: (text, record) => {
+        record.delete_mark ? 'textRed' : 'textBlack';
+      },
+      align: 'center',
+    },
+    {
+      title: formatMessage({ id: 'core.transport_services.ContainerDeliveryAddress', defaultMessage: 'Container delivery address' }),
+      key: 'container_delivery_address',
+      render: (text, record) => {
+        if(record.all_data.point4.point.ll === "37.437244,56.134545") {
+          return formatMessage({ id: 'core.transport_services.TLCBeliyRast', defaultMessage: 'TLC Beliy Rast' })
+        } else {
+          return record.all_data.point4.name
+        }
+      }
+    },
+    {
+      title: formatMessage({ id: 'core.transport_services.LastEditDate', defaultMessage: 'Edited Date' }),
       key: 'modified',
       render: (text, record) =>
         record?.modified ? (
@@ -145,62 +209,43 @@ const TransportServices = (props) => {
         ) : record?.created ? (
           <Moment format="YYYY-MM-DD HH:mm">{gregorianToDate(record?.created)}</Moment>
         ) : null,
-      sorter: (a, b) => a.modified - b.modified,
-      align: 'center',
-    },
+        sorter: (a, b) => a.modified - b.modified,
+        align: 'center',
+      },
     {
       title: formatMessage({ id: 'core.Id', defaultMessage: 'Id' }),
-      key: 'date',
-      render: (text, record) => {
-        console.log(Date.parse(record?.customer_notification_date));
-        return isNaN(Date.parse(record?.customer_notification_date)) ? (
-          <></>
-        ) : (
-          <Moment format="YYYY-MM-DD HH:mm">
-            {Date.parse(record?.customer_notification_date)}
-          </Moment>
-        );
-      },
+      key: 'id',
+      render: (text, record) => record.id,
+      hidden: true
       //  record?.customer_notification_date
-    },
-    {
-      title: formatMessage({ id: 'core.Name', defaultMessage: 'Name' }),
-      key: 'name',
-      render: (text, record) => <Tooltip title={record.id}>{record.name},</Tooltip>,
     },
     {
       title: formatMessage({ id: 'core.Weight', defaultMessage: 'Weight' }),
       key: 'brutto_weight',
-      render: (text, record) => record.brutto_weight,
+      render: (text, record) => record.all_data.truckWeight,
     },
     {
       title: formatMessage({ id: 'core.Length', defaultMessage: 'Length' }),
       key: 'cnt_length',
-      render: (text, record) => record.cnt_length,
+      render: (text, record) => record.all_data.truckLength,
     },
     {
-      title: '',
-      key: 'delete',
-      render: (text, record) => (
-        <Button
-          icon={
-            <DeleteOutlined
-              onClick={() => {
-                let container = cntSelectedData;
-                const filtered = container.filter((item) => item.id !== record.id);
-                console.log(filtered);
-                setCntSelectedData(filtered);
-                setCntSelectedCount(filtered.length);
-                if (filtered.length > 0) {
-                  setCntTableDisplay('block');
-                } else {
-                  setCntTableDisplay('none');
-                }
-              }}
-            />
-          }
-        />
-      ),
+      title: formatMessage({ id: 'core.transport_services.AdvancedDeliveryAddress', defaultMessage: 'Advanced unloading address' }),
+      key: 'container_delivery_address',
+      render: (text, record) => {
+          return record.all_data.point3.name
+      }
+    },
+    {
+      title: formatMessage({ id: 'core.transport_services.Containers', defaultMessage: 'Containers' }),
+      key: 'containers',
+      render: (text, record) => {
+        let cont = "";
+        for (let i=0;i<record.containers?.length; i++) {
+          cont = cont + record.containers[i].name + ", ";
+        }
+        return cont.slice(0,-2);
+      }
     },
     {
       title: '',
