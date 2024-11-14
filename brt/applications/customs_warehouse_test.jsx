@@ -5,23 +5,10 @@ import {
   InfoCircleOutlined,
   PlusCircleOutlined,
   StopOutlined,
-  UploadOutlined,
   UserAddOutlined,
 } from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
-import {
-  App,
-  Button,
-  Card,
-  DatePicker,
-  Drawer,
-  Form,
-  Input,
-  message,
-  Select,
-  Table,
-  Upload,
-} from 'antd';
+import { App, Button, Card, DatePicker, Drawer, Form, Input, message, Select, Table } from 'antd';
 import { Fragment, useEffect, useState } from 'react';
 import Moment from 'react-moment';
 import { connect, useIntl } from 'umi';
@@ -30,9 +17,9 @@ import { connect, useIntl } from 'umi';
 import PageContainerExtra from '../components/PageContainerExtra';
 //import { columns } from './containers/columns_lookup';
 import { useMediaQuery } from 'react-responsive';
-import FileSignatureCryptoPro from './cryptopro_sign';
 import { zbrtCustomsWarehouseApplications, zbrtCustomsWarehouseCrypto } from '../../services/zbrt';
 import styles from '../style.less';
+import FileSignatureCryptoPro from './cryptopro_sign';
 
 //const { RangePicker } = DatePicker;
 
@@ -78,8 +65,8 @@ const СustomsWarehouse = (props) => {
       declaration_xml_file_name: uplFile?.name,
       declaration_xml_file_type: uplFile?.type,
       declaration_xml_file_base64: base64,
-      declaration_xml_sig_file_name: uplFile?.name + ".sig",
-      declaration_xml_sig_file_type: "",
+      declaration_xml_sig_file_name: uplFile?.name + '.sig',
+      declaration_xml_sig_file_type: '',
       declaration_xml_sig_file_base64: sigBase64,
       values: values,
     };
@@ -119,7 +106,7 @@ const СustomsWarehouse = (props) => {
       console.log(response);
       message.info(`Sing with declaration XML I70 successfully check.`);
     });
-  }
+  };
 
   const inputStyle = { maxWidth: '11em' };
 
@@ -341,7 +328,7 @@ const СustomsWarehouse = (props) => {
                   id: 'core.customs_warehouse.requests',
                   defaultMessage: 'Сustoms Warehouse Requests',
                 })}
-                {child_account?.data !== undefined || 1===1 ? (
+                {child_account?.data !== undefined || 1 === 1 ? (
                   <PlusCircleOutlined
                     style={{ color: settings.primaryColor, marginLeft: '1em' }}
                     onClick={() => {

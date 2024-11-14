@@ -134,9 +134,8 @@ const TransportServices = (props) => {
       render: (text, record) => (
         <>
           {record.all_data?.timeStart
-              ? record.all_data?.timeStart.split(" ")[0]
-              : record.all_data?.timeStart
-          }
+              ? record.all_data?.timeStart.split(' ')[0]
+              : record.all_data?.timeStart}
         </>),
       className: (text, record) => {
         record.delete_mark ? 'textRed' : 'textBlack';
@@ -144,66 +143,7 @@ const TransportServices = (props) => {
       align: 'center',
     },
     {
-      title: formatMessage({ id: 'core.transport_services.Client', defaultMessage: 'Client' }),
-      key: 'stakeholder_name',
-      render: (text, record) => record.stakeholder_name,
-      hidden: clientShow
-    },
-    {
-      title: formatMessage({ id: 'core.transport_services.ProductionAddress', defaultMessage: 'Production address' }),
-      key: 'production_address',
-      render: (text, record) => {
-        if(record.all_data.point1.point.ll === "37.437244,56.134545") {
-          return formatMessage({ id: 'core.transport_services.TLCBeliyRast', defaultMessage: 'TLC Beliy Rast' })
-        } else {
-          return record.all_data.point1.name
-        }
-      }
-    },
-    {
-      title: formatMessage({ id: 'core.transport_services.UnloadingAddress', defaultMessage: 'Unloading address' }),
-      key: 'unloading_address',
-      render: (text, record) => {
-        if(record.all_data.point2.point.ll === "37.437244,56.134545") {
-          return formatMessage({ id: 'core.transport_services.TLCBeliyRast', defaultMessage: 'TLC Beliy Rast' })
-        } else {
-          return record.all_data.point2.name
-        }
-      }
-    },
-    {
-      title: formatMessage({
-        id: 'core.transport_services.SubmissionTime',
-        defaultMessage: 'Submission Time',
-      }),
-      key: 'name',
-      render: (text, record) => (
-        <>
-          {record.all_data?.timeStart
-              ? record.all_data?.timeStart.split(" ")[1] ?
-                  record.all_data?.timeStart.split(" ")[1]
-                  : record.all_data?.timeStart
-              : record.all_data?.timeStart
-          }
-        </>),
-      className: (text, record) => {
-        record.delete_mark ? 'textRed' : 'textBlack';
-      },
-      align: 'center',
-    },
-    {
-      title: formatMessage({ id: 'core.transport_services.ContainerDeliveryAddress', defaultMessage: 'Container delivery address' }),
-      key: 'container_delivery_address',
-      render: (text, record) => {
-        if(record.all_data.point4.point.ll === "37.437244,56.134545") {
-          return formatMessage({ id: 'core.transport_services.TLCBeliyRast', defaultMessage: 'TLC Beliy Rast' })
-        } else {
-          return record.all_data.point4.name
-        }
-      }
-    },
-    {
-      title: formatMessage({ id: 'core.transport_services.LastEditDate', defaultMessage: 'Edited Date' }),
+      title: formatMessage({ id: 'core.LastEditDate', defaultMessage: 'Edited Date' }),
       key: 'modified',
       render: (text, record) =>
         record?.modified ? (
@@ -256,12 +196,12 @@ const TransportServices = (props) => {
         <InfoCircleOutlined
           style={{ color: settings.primaryColor, marginLeft: '1em' }}
           onClick={() => {
-   //         setRequestData(record);
-	      setSelectedApplication(record);
+            //         setRequestData(record);
+            setSelectedApplication(record);
 
-           console.log("setSelectedApplication record: ", record),
-            setIsCntDrawerDeliveryVisible(true);
-    //        setIsCWDrawerVisible(true);
+            console.log('setSelectedApplication record: ', record),
+              setIsCntDrawerDeliveryVisible(true);
+            //        setIsCWDrawerVisible(true);
           }}
         />
       ),
@@ -318,7 +258,7 @@ const TransportServices = (props) => {
           }
         />
         <ContainerDrawerDelivery
-	  selectedApplicationRecord={selectedApplication}
+          selectedApplicationRecord={selectedApplication}
           onDrawerDeliveryClose={onDrawerDeliveryClose}
           isCntDrawerDeliveryVisible={isCntDrawerDeliveryVisible}
         />
