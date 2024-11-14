@@ -33,9 +33,7 @@ const TransportServices = (props) => {
   const [clientShow, setClientShow] = useState(false);
 
   useEffect(() => {
-    console.log('TransportServices: ', TransportServices);
     if (kz_account.data) SetAppListState();
-    console.log(child_account);
     if (child_account.data !== undefined) {
       setClientShow(true);
     } else {
@@ -87,8 +85,8 @@ const TransportServices = (props) => {
         ) : record.type && record.type === 'block' ? (
           <StopOutlined />
         ) : null,
-      },
-      {
+    },
+    {
         title: formatMessage({ id: 'core.transport_services.CreatedDate', defaultMessage: 'Created' }),
         key: 'created',
         render: (text, record) => {
@@ -111,8 +109,8 @@ const TransportServices = (props) => {
           }
         },
         align: 'center',
-      },
-      {
+    },
+    {
         title: formatMessage({ id: 'core.transport_services.Application_state', defaultMessage: 'State' }),
         key: 'application_state',
         render: (text, record) => <span>{record.application_state}</span>,
@@ -124,7 +122,7 @@ const TransportServices = (props) => {
         //      );
         //    },
         align: 'center',
-      },
+    },
     {
       title: formatMessage({
         id: 'core.transport_services.Delivery_date',
@@ -134,8 +132,57 @@ const TransportServices = (props) => {
       render: (text, record) => (
         <>
           {record.all_data?.timeStart
-              ? record.all_data?.timeStart.split(' ')[0]
-              : record.all_data?.timeStart}
+            ? record.all_data?.timeStart.split(' ')[0]
+            : record.all_data?.timeStart}
+        </>
+      ),
+      className: (text, record) => {
+        record.delete_mark ? 'textRed' : 'textBlack';
+      },
+      align: 'center',
+    },
+    {
+      title: formatMessage({ id: 'core.transport_services.Client', defaultMessage: 'Client' }),
+      key: 'stakeholder_name',
+      render: (text, record) => record.stakeholder_name,
+      hidden: clientShow
+    },
+    {
+      title: formatMessage({ id: 'core.transport_services.ProductionAddress', defaultMessage: 'Production address' }),
+      key: 'production_address',
+      render: (text, record) => {
+        if(record.all_data.point1.point.ll === "37.437244,56.134545") {
+          return formatMessage({ id: 'core.transport_services.TLCBeliyRast', defaultMessage: 'TLC Beliy Rast' })
+        } else {
+          return record.all_data.point1.name
+        }
+      }
+    },
+    {
+      title: formatMessage({ id: 'core.transport_services.UnloadingAddress', defaultMessage: 'Unloading address' }),
+      key: 'unloading_address',
+      render: (text, record) => {
+        if(record.all_data.point2.point.ll === "37.437244,56.134545") {
+          return formatMessage({ id: 'core.transport_services.TLCBeliyRast', defaultMessage: 'TLC Beliy Rast' })
+        } else {
+          return record.all_data.point2.name
+        }
+      }
+    },
+    {
+      title: formatMessage({
+        id: 'core.transport_services.SubmissionTime',
+        defaultMessage: 'Submission Time',
+      }),
+      key: 'name',
+      render: (text, record) => (
+        <>
+          {record.all_data?.timeStart
+              ? record.all_data?.timeStart.split(" ")[1] ?
+                  record.all_data?.timeStart.split(" ")[1]
+                  : record.all_data?.timeStart
+              : record.all_data?.timeStart
+          }
         </>),
       className: (text, record) => {
         record.delete_mark ? 'textRed' : 'textBlack';
@@ -143,7 +190,18 @@ const TransportServices = (props) => {
       align: 'center',
     },
     {
-      title: formatMessage({ id: 'core.LastEditDate', defaultMessage: 'Edited Date' }),
+      title: formatMessage({ id: 'core.transport_services.ContainerDeliveryAddress', defaultMessage: 'Container delivery address' }),
+      key: 'container_delivery_address',
+      render: (text, record) => {
+        if(record.all_data.point4.point.ll === "37.437244,56.134545") {
+          return formatMessage({ id: 'core.transport_services.TLCBeliyRast', defaultMessage: 'TLC Beliy Rast' })
+        } else {
+          return record.all_data.point4.name
+        }
+      }
+    },
+    {
+      title: formatMessage({ id: 'core.transport_services.LastEditDate', defaultMessage: 'Edited Date' }),
       key: 'modified',
       render: (text, record) =>
         record?.modified ? (
