@@ -96,6 +96,7 @@ const ContainerDrawerDeliveryData = (props) => {
     useState(false);
   const [isBRTCargoesDrawerDeliveryVisible, setIsBRTCargoesDrawerDeliveryVisible] = useState(false);
   const [drawerLoading, setDrawerLoading] = useState(true);
+  const [isApplicationRecordSelected, setIsApplicationRecordSelected] = useState(false);
 
   const formItems = useRef();
 
@@ -104,24 +105,77 @@ const ContainerDrawerDeliveryData = (props) => {
   }, [cntSelectedCount]);
 
   useEffect(() => {
+    console.log('useEffect point change',);
+  }, [point1?.ll, point2?.ll, point3?.ll, point4?.ll, isApplicationRecordSelected]);
+
+  useEffect(() => {
     console.log('useEffext selectedApplicationRecord: ', selectedApplicationRecord);
+    console.log('useEffext isApplicationRecordSelected: ', isApplicationRecordSelected);
   //  setDataSourceLoading(true);
     if(selectedApplicationRecord.account_id !== undefined
-      && selectedApplicationRecord.id !== undefined) {
+      && selectedApplicationRecord.id !== undefined
+      && !isApplicationRecordSelected) {
       zbrtLastMileDeliveryApplication({
         account_id: selectedApplicationRecord.account_id,
         method: 'GET',
         application_id: selectedApplicationRecord.id
       })
         .then((resp) => {
-          console.log('zbrtLastMileDeliveryApplications resp: ', resp);
+          console.log('zbrtLastMileDeliveryApplication resp: ', resp);
           setDrawerLoading(false);
-      //    setDataSourceApp(resp.data);
-      //    setDataSourceLoading(false);
+
+          setAutoCompleteValue1(resp.data?.all_data?.point1?.name);
+          if(resp.data?.all_data?.point1?.name !== "") setAutoCompleteDisabled1(true);
+          setAutoCompleteValue2(resp.data?.all_data?.point2?.name);
+          if(resp.data?.all_data?.point1?.name !== "") setAutoCompleteDisabled2(true);
+          setAutoCompleteValue3(resp.data?.all_data?.point3?.name);
+          if(resp.data?.all_data?.point1?.name !== "") setAutoCompleteDisabled3(true);
+          setAutoCompleteValue4(resp.data?.all_data?.point4?.name);
+          if(resp.data?.all_data?.point1?.name !== "") setAutoCompleteDisabled4(true);
+          setDeliveryMode(resp.data?.all_data?.deliveryMode);
+          setAvoidTolls(resp.data?.all_data?.avoidTolls);
+          setCntSelectedData(resp.data?.containers);
+          setCrgSelectedData(resp.data?.cargoes);
+          if(resp.data?.containers.length > 0 ) setCntTableDisplay('block');
+          if(resp.data?.cargoes.length > 0 ) setCrgTableDisplay('block');
+          if(resp.data?.cargoes.length > 0 ) setCntCardDisplay('none');
+          if(resp.data?.containers.length > 0 ) setCrgCardDisplay('none');
+          setTruckWeight(resp.data?.all_data?.truckWeight);
+          setTruckLength(resp.data?.all_data?.truckLength);
+          setTimeStart(resp.data?.all_data?.timeStart);
+          setPoint1(resp.data?.all_data?.point1?.point);
+          if(resp.data?.all_data?.point1?.point.ll === "37.437244,56.134545") setIsPoint1TlcBR(true);
+          setContactNamePoint1(resp.data?.all_data?.point1?.contactName);
+          setContactPhonePoint1(resp.data?.all_data?.point1?.contactPhone);
+          setDowntimePoint1(resp.data?.all_data?.point1?.downtime);
+          setPoint2(resp.data?.all_data?.point2?.point);
+          if(resp.data?.all_data?.point2?.point.ll === "37.437244,56.134545") setIsPoint2TlcBR(true);
+          if(resp.data?.all_data?.point2?.name !== "") setPoint2Visible('block');
+          setContactNamePoint2(resp.data?.all_data?.point2?.contactName);
+          setContactPhonePoint2(resp.data?.all_data?.point2?.contactPhone);
+          setDowntimePoint2(resp.data?.all_data?.point2?.downtime);
+          setPoint3(resp.data?.all_data?.point3?.point);
+          if(resp.data?.all_data?.point3?.point.ll === "37.437244,56.134545") setIsPoint3TlcBR(true);
+          if(resp.data?.all_data?.point3?.name !== "") setPoint3Visible('block');
+          setContactNamePoint3(resp.data?.all_data?.point3?.contactName);
+          setContactPhonePoint3(resp.data?.all_data?.point3?.contactPhone);
+          setDowntimePoint3(resp.data?.all_data?.point3?.downtime);
+          setPoint4(resp.data?.all_data?.point4?.point);
+          if(resp.data?.all_data?.point4?.point.ll === "37.437244,56.134545") setIsPoint4TlcBR(true);
+          setContactNamePoint4(resp.data?.all_data?.point4?.contactName);
+          setContactPhonePoint4(resp.data?.all_data?.point4?.contactPhone);
+          setDowntimePoint4(resp.data?.all_data?.point4?.downtime);
+          setRoute(resp.data?.route);
+          setRoutes(resp.data?.routes);
+          setMatrix(resp.data?.matrix?.data);
+          setAllData(resp.data?.all_data);
+          setRouteShow(true);
+        //  formItems.current.resetFields();
+          setIsApplicationRecordSelected(true);
         })
         .catch(() => console.log('Oops zbrtLastMileDeliveryApplications errors!'));
       // setContainersState();
-    }
+    } else setDrawerLoading(false)
   }, [selectedApplicationRecord]);
 
   const onBRTContainersDrawerDeliveryClose = () => {
@@ -207,6 +261,7 @@ const ContainerDrawerDeliveryData = (props) => {
     setMatrix({ rows: [] });
     setAllData({});
     setRouteShow(false);
+    setIsApplicationRecordSelected(false);
     formItems.current.resetFields();
   };
 
@@ -718,10 +773,7 @@ const ContainerDrawerDeliveryData = (props) => {
             }
           }
           routes_req.count = routes_req.coordinates.length;
-          routes_req.center =
-            toString(routes_req.suml1 / routes_req.count) +
-            ',' +
-            toString(routes_req.suml2 / routes_req.count);
+          routes_req.center = [(routes_req.suml1 / routes_req.count).toString(), (routes_req.suml2 / routes_req.count).toString()];
           console.log(routes_req);
           setRoutes(routes_req);
 
@@ -1074,6 +1126,7 @@ const ContainerDrawerDeliveryData = (props) => {
           timeStart={timeStart}
           truckLength={truckLength}
           truckWeight={truckWeight}
+          isApplicationRecordSelected={isApplicationRecordSelected}
         />
       </Drawer>
       <Drawer

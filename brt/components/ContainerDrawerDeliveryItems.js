@@ -19,6 +19,7 @@ import {
 import dayjs from 'dayjs';
 import { connect, useIntl } from 'umi';
 import Map from '../../utils/map1';
+import { useEffect, useRef, useState } from 'react';
 
 const Items = (props) => {
   console.log(props);
@@ -119,9 +120,15 @@ const Items = (props) => {
     timeStart,
     truckLength,
     truckWeight,
+    isApplicationRecordSelected
   } = props;
 
+  useEffect(() => {
+    console.log('useEffect point change',);
+  }, [isApplicationRecordSelected]);
+
   const { formatMessage } = useIntl();
+
   const downtimeOptions = [
     {
       value: 0,
@@ -180,12 +187,21 @@ const Items = (props) => {
       ref={formItems}
       initialValues={{
         deliveryMode: 'truck',
-        truckWeight: 20,
-        truckLength: 20,
-        downtimePoint1: 0,
-        downtimePoint2: 0,
-        downtimePoint3: 0,
-        downtimePoint4: 0,
+        truckWeight: truckWeight || 20,
+        truckLength: truckLength || 20,
+        timeStart: dayjs(timeStart) || "",
+        downtimePoint1: downtimePoint1 || 0,
+        downtimePoint2: downtimePoint2 || 0,
+        downtimePoint3: downtimePoint3 || 0,
+        downtimePoint4: downtimePoint4 || 0,
+        contactNamePoint1: contactNamePoint1 || "",
+        contactNamePoint2: contactNamePoint2 || "",
+        contactNamePoint3: contactNamePoint3 || "",
+        contactNamePoint4: contactNamePoint4 || "",
+        contactPhonePoint1: contactPhonePoint1 || "",
+        contactPhonePoint2: contactPhonePoint2 || "",
+        contactPhonePoint3: contactPhonePoint3 || "",
+        contactPhonePoint4: contactPhonePoint4 || ""
       }}
       onFinish={onApplicationSave}
     >
@@ -490,6 +506,7 @@ const Items = (props) => {
                   name="timeStart"
                   rules={[{ required: true, message: 'Please, enter Date/Time!' }]}
                   value={timeStart !== '' ? dayjs(timeStart) : null}
+                  getValueProps={(value) => ({ value: value ? dayjs(value) : "", })}
                 >
                   <DatePicker
                     // ref={refDatePicker}
@@ -508,6 +525,7 @@ const Items = (props) => {
                       }
                     }}
                     value={timeStart !== '' ? dayjs(timeStart) : null}
+                    getValueProps={(value) => ({ value: value ? dayjs(value) : "", })}
                     showTime={{ use12Hours: false }}
                   />
                 </Form.Item>
