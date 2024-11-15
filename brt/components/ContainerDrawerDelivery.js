@@ -95,6 +95,7 @@ const ContainerDrawerDeliveryData = (props) => {
   const [isBRTContainersDrawerDeliveryVisible, setIsBRTContainersDrawerDeliveryVisible] =
     useState(false);
   const [isBRTCargoesDrawerDeliveryVisible, setIsBRTCargoesDrawerDeliveryVisible] = useState(false);
+  const [drawerLoading, setDrawerLoading] = useState(true);
 
   const formItems = useRef();
 
@@ -114,6 +115,7 @@ const ContainerDrawerDeliveryData = (props) => {
       })
         .then((resp) => {
           console.log('zbrtLastMileDeliveryApplications resp: ', resp);
+          setDrawerLoading(false);
       //    setDataSourceApp(resp.data);
       //    setDataSourceLoading(false);
         })
@@ -966,6 +968,7 @@ const ContainerDrawerDeliveryData = (props) => {
         }
         width={isSmallDevice ? '100%' : '75%'}
         placement="right"
+        loading={drawerLoading}
         onClose={() => {
           drawerOnClose();
           //        formRef.current.resetFields();
