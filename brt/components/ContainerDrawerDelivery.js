@@ -112,8 +112,8 @@ const ContainerDrawerDeliveryData = (props) => {
     console.log('useEffext selectedApplicationRecord: ', selectedApplicationRecord);
     console.log('useEffext isApplicationRecordSelected: ', isApplicationRecordSelected);
   //  setDataSourceLoading(true);
-    if(selectedApplicationRecord.account_id !== undefined
-      && selectedApplicationRecord.id !== undefined
+    if(selectedApplicationRecord?.account_id !== undefined
+      && selectedApplicationRecord?.id !== undefined
       && !isApplicationRecordSelected) {
       zbrtLastMileDeliveryApplication({
         account_id: selectedApplicationRecord.account_id,
@@ -122,7 +122,6 @@ const ContainerDrawerDeliveryData = (props) => {
       })
         .then((resp) => {
           console.log('zbrtLastMileDeliveryApplication resp: ', resp);
-          setDrawerLoading(false);
 
           setAutoCompleteValue1(resp.data?.all_data?.point1?.name);
           if(resp.data?.all_data?.point1?.name !== "") setAutoCompleteDisabled1(true);
@@ -170,12 +169,22 @@ const ContainerDrawerDeliveryData = (props) => {
           setMatrix(resp.data?.matrix?.data);
           setAllData(resp.data?.all_data);
           setRouteShow(true);
-        //  formItems.current.resetFields();
+          console.log(formItems);
+      //    formItems.current.setFieldValue("truckWeight", "25");
+      //    formItems.current.resetFields();
+          console.log(formItems);
           setIsApplicationRecordSelected(true);
+          setDrawerLoading(false);
         })
         .catch(() => console.log('Oops zbrtLastMileDeliveryApplications errors!'));
       // setContainersState();
-    } else setDrawerLoading(false)
+    } else if ( selectedApplicationRecord === false){ 
+      console.log("No selectedApplicationRecord: ", selectedApplicationRecord);
+      setDrawerLoading(false);
+    } else if ( selectedApplicationRecord === undefined ) {
+      console.log("selectedApplicationRecord: ", selectedApplicationRecord);
+      setDrawerLoading(false);
+    }
   }, [selectedApplicationRecord]);
 
   const onBRTContainersDrawerDeliveryClose = () => {
@@ -262,6 +271,7 @@ const ContainerDrawerDeliveryData = (props) => {
     setAllData({});
     setRouteShow(false);
     setIsApplicationRecordSelected(false);
+    setDrawerLoading(true);
     formItems.current.resetFields();
   };
 
