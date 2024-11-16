@@ -8,7 +8,7 @@ import { mk_seals } from '../utils/subroutines';
 
 const redux_state = getDvaApp()._store.getState();
 
-export const columns = (onDrawerOpen, onDrawerDeliveryOpen, formatMessage) => [
+export const columns = (onDrawerOpen, onDrawerDeliveryOpen, setDrawerLoading, formatMessage) => [
   {
     title: formatMessage({ id: 'core.Container', defaultMessage: 'Container' }),
     dataIndex: 'cnt_name',
@@ -159,6 +159,7 @@ export const columns = (onDrawerOpen, onDrawerDeliveryOpen, formatMessage) => [
     render: (text, record) => (
       <Button
         onClick={() => {
+          setDrawerLoading(false);
           onDrawerDeliveryOpen(record);
         }}
       >

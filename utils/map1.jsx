@@ -65,7 +65,7 @@ const fetchRoute = async (ymaps, location, setRoute, car_type = 'truck') => {
         return route;
       });
   }
-
+  
   // Check if a route was found
 };
 */
@@ -73,13 +73,56 @@ function Map(props) {
   const { terminalPoint, point1, point2, point3, point4, routeShow, route, center } = props;
   console.log(props);
   const [data, setData] = useState();
+  const [centerCheck, setCenterCheck] = useState();
   //  const [YMaps, setYMaps] = useState();
   //  const [route, setRoute] = useState({});
-  const [location, setLocation] = useState({
-    center: terminalPoint.split(','),
-    zoom: 9,
+  console.log('center', center);
+  let centerMemo = terminalPoint.split(',');
+  const zoom = 10;
+  let points = [0,0,0];
+  if (center !== undefined) {
+    centerMemo = center;
+  }
+  console.log('centerMemo', centerMemo);
+  let location = {
+    //center: location.center,
+    center: centerMemo,
+    zoom: zoom,
+    duration: 300,
     point1: terminalPoint.split(','),
-  });
+  };
+  if (point1.ll !== '') {
+    location.point1 = point1.ll.split(',');
+    points[0] = points[0] + parseFloat(point1.ll.split(',')[0]);
+    points[1] = points[1] + parseFloat(point1.ll.split(',')[1]);
+    points[2] = points[2] + 1;
+  }
+  if (point2.ll !== '' && point2.ll !== point1.ll) {
+    location.point2 = point2.ll.split(',');
+    points[0] = points[0] + parseFloat(point2.ll.split(',')[0]);
+    points[1] = points[1] + parseFloat(point2.ll.split(',')[1]);
+    points[2] = points[2] + 1;
+  }
+  if (point3.ll !== '' && point3.ll !== point1.ll && point3.ll !== point2.ll) {
+    location.point3 = point3.ll.split(',');
+    points[0] = points[0] + parseFloat(point3.ll.split(',')[0]);
+    points[1] = points[1] + parseFloat(point3.ll.split(',')[1]);
+    points[2] = points[2] + 1;
+  }
+  if (point4.ll !== '' && point4.ll !== point1.ll && point4.ll !== point2.ll && point4.ll !== point3.ll) {
+    location.point4 = point4.ll.split(',');
+    points[0] = points[0] + parseFloat(point4.ll.split(',')[0]);
+    points[1] = points[1] + parseFloat(point4.ll.split(',')[1]);
+    points[2] = points[2] + 1;
+  }
+  let center1 = [0,0];
+  center1[0] = (points[0] / points[2]).toString();
+  center1[1] = (points[1] / points[2]).toString();
+  console.log(center1[0], center1[1]);
+  location.center = center1;
+  if(location.center !== center1) setCenterCheck(center1);
+  //    setLocation(locationMemo);
+  console.log('location', location);
   // const [{ YMap, YMapDefaultSchemeLayer, YMapDefaultFeaturesLayer, YMapDefaultMarker }, setYMaps] = useState();
 
   const lineStyle = {
@@ -109,7 +152,7 @@ function Map(props) {
           method: 'GET',
           query_string: 'lang=ru_RU',
         }).then((json) => {
-          console.log('Response!!!!!!!!!!!!!!!!! data: ', json.data);
+        //  console.log('Response!!!!!!!!!!!!!!!!! data: ', json.data);
           console.log('IAM4', window?.ymaps3);
           const script = document.createElement('script');
           console.log('IAM5', window?.ymaps3);
@@ -184,83 +227,7 @@ function Map(props) {
 
   useEffect(() => {
     console.log('useMemo1', data?.ymaps);
-    let locationMemo;
-    if (data?.ymaps) {
-      console.log('useMemo2', data?.ymaps);
-      console.log('center', center);
-      let centerMemo = terminalPoint.split(',');
-      if (center !== undefined) {
-        centerMemo = center;
-      }
-      console.log('centerMemo', centerMemo);
-      if (!point1) {
-        locationMemo = {
-          //center: location.center,
-          center: centerMemo,
-          zoom: location.zoom,
-          duration: 300,
-          point1: terminalPoint.split(','),
-        };
-      }
-      if (point1.ll === '' && point4.ll === '') {
-        locationMemo = {
-          //center: location.center,
-          center: centerMemo,
-          zoom: location.zoom,
-          duration: 300,
-          point1: terminalPoint.split(','),
-        };
-      }
-      if (point1.ll !== '' && point4.ll === '') {
-        locationMemo = {
-          //center: location.center,
-          center: centerMemo,
-          zoom: location.zoom,
-          duration: 300,
-          point1: point1.ll.split(','),
-        };
-      }
-      if (point1.ll !== '' && point4.ll !== '' && point2.ll === '' && point3.ll === '') {
-        locationMemo = {
-          //center: location.center,
-          center: centerMemo,
-          zoom: location.zoom,
-          duration: 300,
-          point1: point1.ll.split(','),
-          point2: point4.ll.split(','),
-        };
-      }
-      if (point1.ll !== '' && point4.ll !== '' && point2.ll !== '' && point3.ll === '') {
-        locationMemo = {
-          //center: location.center,
-          center: centerMemo,
-          zoom: location.zoom,
-          duration: 300,
-          point1: point1.ll.split(','),
-          point2: point2.ll.split(','),
-          point3: point4.ll.split(','),
-        };
-      }
-      if (point1.ll !== '' && point4.ll !== '' && point2.ll !== '' && point3.ll !== '') {
-        locationMemo = {
-          //center: location.center,
-          center: centerMemo,
-          zoom: location.zoom,
-          duration: 300,
-          point1: point1.ll.split(','),
-          point2: point2.ll.split(','),
-          point3: point3.ll.split(','),
-          point4: point4.ll.split(','),
-        };
-      }
-      setLocation(locationMemo);
-      console.log('route', route);
-      if (locationMemo.point1 !== '' && locationMemo.point4 !== '' && routeShow) {
-        //  setRoute(fetchRoute(data.ymaps, location, setRoute));
-        console.log(route);
-      }
-    }
-  }, [point1, point2, point3, point4, routeShow]);
+  }, [point1?.ll, point2?.ll, point3?.ll, point4?.ll, centerCheck]);
 
   //  useEffect(() => {
   //    console.log("useEffect: route", route);
