@@ -31,6 +31,7 @@ const BRTContainers = (props) => {
   const [isCntDrawerDeliveryVisible, setIsCntDrawerDeliveryVisible] = useState(false);
   const [selectedContainer, setSelectedContainer] = useState(false);
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
+  const [drawerLoading, setDrawerLoading] = useState(true);
 
   const { dispatch, kz_account, child_account, brt_child_account } = props;
 
@@ -196,7 +197,7 @@ const BRTContainers = (props) => {
                   pagination={isPaginated}
                   loading={dataSourceLoading}
                   size="small"
-                  columns={columns(onDrawerOpen, onDrawerDeliveryOpen, formatMessage)}
+                  columns={columns(onDrawerOpen, onDrawerDeliveryOpen, setDrawerLoading, formatMessage)}
                   bordered
                   onChange={myOnChange}
                   rowKey={(record) => record.id}
@@ -214,6 +215,8 @@ const BRTContainers = (props) => {
             selectedContainer={selectedContainer}
             onDrawerDeliveryClose={onDrawerDeliveryClose}
             isCntDrawerDeliveryVisible={isCntDrawerDeliveryVisible}
+            drawerLoading={drawerLoading}
+            setDrawerLoading={setDrawerLoading}
           />
         </Fragment>
       ) : (

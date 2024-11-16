@@ -152,7 +152,7 @@ function Map(props) {
           method: 'GET',
           query_string: 'lang=ru_RU',
         }).then((json) => {
-          console.log('Response!!!!!!!!!!!!!!!!! data: ', json.data);
+        //  console.log('Response!!!!!!!!!!!!!!!!! data: ', json.data);
           console.log('IAM4', window?.ymaps3);
           const script = document.createElement('script');
           console.log('IAM5', window?.ymaps3);

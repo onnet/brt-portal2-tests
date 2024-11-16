@@ -27,10 +27,13 @@ const TransportServices = (props) => {
   const { settings, child_account, kz_account } = props;
   const { formatMessage } = useIntl();
   const [isCntDrawerDeliveryVisible, setIsCntDrawerDeliveryVisible] = useState(false);
+  const [updateData, setUpdateData] = useState(false);
   const [dataSourceApp, setDataSourceApp] = useState([]);
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
   const [selectedApplication, setSelectedApplication] = useState(false);
   const [clientShow, setClientShow] = useState(false);
+  const [drawerLoading, setDrawerLoading] = useState(true);
+
 
   useEffect(() => {
     if (kz_account.data) SetAppListState();
@@ -40,6 +43,13 @@ const TransportServices = (props) => {
       setClientShow(false);
     }
   }, [kz_account, child_account]);
+
+  useEffect(() => {
+    if (updateData) {
+      setUpdateData(false);
+      SetAppListState();
+    }
+  }, [updateData]);
 
   const onDrawerDeliveryOpen = (record) => {
     //    setSelectedContainer(record);
@@ -244,8 +254,13 @@ const TransportServices = (props) => {
         for (let i=0;i<record.containers?.length; i++) {
           cont = cont + record.containers[i].name + ", ";
         }
-        return cont.slice(0,-2);
-      }
+        return (
+          <Tooltip title={cont.slice(0,-2)}>
+            {cont.slice(0,-2)}
+          </Tooltip>
+        )
+      },
+      ellipsis: true
     },
     {
       title: '',
@@ -256,7 +271,7 @@ const TransportServices = (props) => {
           onClick={() => {
             //         setRequestData(record);
             setSelectedApplication(record);
-            setIsCntDrawerDeliveryVisible(true);
+            setTimeout(setIsCntDrawerDeliveryVisible(true), 1000);
             //        setIsCWDrawerVisible(true);
           }}
         />
@@ -289,6 +304,7 @@ const TransportServices = (props) => {
                 style={{ color: settings.primaryColor, marginLeft: '1em' }}
                 onClick={() => {
                   setIsCntDrawerDeliveryVisible(true);
+                  setDrawerLoading(false);
                 }}
               />
             ) : (
@@ -317,6 +333,9 @@ const TransportServices = (props) => {
           selectedApplicationRecord={selectedApplication}
           onDrawerDeliveryClose={onDrawerDeliveryClose}
           isCntDrawerDeliveryVisible={isCntDrawerDeliveryVisible}
+          drawerLoading={drawerLoading}
+          setDrawerLoading={setDrawerLoading}
+          setUpdateData={setUpdateData}
         />
       </Card>
     </PageContainer>

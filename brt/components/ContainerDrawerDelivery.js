@@ -27,6 +27,9 @@ const ContainerDrawerDeliveryData = (props) => {
     isCntDrawerDeliveryVisible,
     child_account,
     selectedApplicationRecord,
+    drawerLoading,
+    setDrawerLoading,
+    setUpdateData
   } = props;
   const [cntSelectedData, setCntSelectedData] = useState([]);
   const [cntSelectedCount, setCntSelectedCount] = useState();
@@ -95,7 +98,6 @@ const ContainerDrawerDeliveryData = (props) => {
   const [isBRTContainersDrawerDeliveryVisible, setIsBRTContainersDrawerDeliveryVisible] =
     useState(false);
   const [isBRTCargoesDrawerDeliveryVisible, setIsBRTCargoesDrawerDeliveryVisible] = useState(false);
-  const [drawerLoading, setDrawerLoading] = useState(true);
   const [isApplicationRecordSelected, setIsApplicationRecordSelected] = useState(false);
 
   const formItems = useRef();
@@ -105,8 +107,12 @@ const ContainerDrawerDeliveryData = (props) => {
   }, [cntSelectedCount]);
 
   useEffect(() => {
-    console.log('useEffect point change',);
+    console.log('useEffect point change');
   }, [point1?.ll, point2?.ll, point3?.ll, point4?.ll, isApplicationRecordSelected]);
+
+  useEffect(() => {
+    console.log('useEffect setDrawerLoading');
+  }, [drawerLoading]);
 
   useEffect(() => {
     console.log('useEffext selectedApplicationRecord: ', selectedApplicationRecord);
@@ -115,6 +121,7 @@ const ContainerDrawerDeliveryData = (props) => {
     if(selectedApplicationRecord?.account_id !== undefined
       && selectedApplicationRecord?.id !== undefined
       && !isApplicationRecordSelected) {
+      setDrawerLoading(true);
       zbrtLastMileDeliveryApplication({
         account_id: selectedApplicationRecord.account_id,
         method: 'GET',
@@ -172,17 +179,20 @@ const ContainerDrawerDeliveryData = (props) => {
           console.log(formItems);
       //    formItems.current.setFieldValue("truckWeight", "25");
       //    formItems.current.resetFields();
-          console.log(formItems);
           setIsApplicationRecordSelected(true);
+          console.log("setDrawerLoading");
           setDrawerLoading(false);
+          console.log(formItems);
         })
         .catch(() => console.log('Oops zbrtLastMileDeliveryApplications errors!'));
       // setContainersState();
     } else if ( selectedApplicationRecord === false){ 
       console.log("No selectedApplicationRecord: ", selectedApplicationRecord);
+      console.log("setDrawerLoading");
       setDrawerLoading(false);
     } else if ( selectedApplicationRecord === undefined ) {
       console.log("selectedApplicationRecord: ", selectedApplicationRecord);
+      console.log("setDrawerLoading");
       setDrawerLoading(false);
     }
   }, [selectedApplicationRecord]);
@@ -270,9 +280,9 @@ const ContainerDrawerDeliveryData = (props) => {
     setMatrix({ rows: [] });
     setAllData({});
     setRouteShow(false);
+    if(formItems.current !== null) formItems.current.resetFields();
     setIsApplicationRecordSelected(false);
     setDrawerLoading(true);
-    formItems.current.resetFields();
   };
 
   const onCntUnSelect = (e) => {
@@ -328,7 +338,7 @@ const ContainerDrawerDeliveryData = (props) => {
     console.log('Points changed: ', terminalPoint, point1, point2, point3, point4);
     console.log('Matrix: ', matrix);
     let result = {};
-    if (matrix.rows) {
+    if (matrix?.rows) {
       let distSum = 0;
       let durSum = 0;
       const matrixLen = matrix.rows.length;
@@ -559,261 +569,264 @@ const ContainerDrawerDeliveryData = (props) => {
       .validateFields()
       .then((a) => {
         console.log(a);
-      })
-      .catch((a) => {
-        console.log(a);
-        return;
-      });
-    //  console.log(point1.ll !== "" && typeof(point1.ll) !== "undefined" && point4.ll !== "" && typeof(point4.ll) !== "undefined");
-    console.log('deliveryCalc2');
-    console.log(point1.llm, point2.llm, point3.llm, point4.llm);
-    if (
-      point1.llm !== '' &&
-      point1.llm !== undefined &&
-      point4.llm !== '' &&
-      point4.llm !== undefined
-    ) {
-      let origin = point1.llm;
-      let destinations = point4.llm;
-      let waypoints = point1.llm + '|' + point4.llm;
-      if (point2.llm !== '' && point2.llm !== undefined && point3.llm === '') {
-        console.log('point2: ', point2.ll);
-        origin = point1.llm + '|' + point2.llm;
-        destinations = point2.llm + '|' + point4.llm;
-        if (point4.llm === point1.llm) {
-          const point4_correct =
-            toString(parseFloat(point4.llm.split(',')[0]) + 0.01) +
-            ',' +
-            toString(parseFloat(point4.llm.split(',')[1]) + 0.01);
-          console.log(point4_correct);
-          waypoints = point1.llm + '|' + point2.llm + '|' + point4.llm;
-          //      waypoints = point1.llm + '|' + point2.llm + '|' + point4_correct;
-        } else {
-          waypoints = point1.llm + '|' + point2.llm + '|' + point4.llm;
-        }
-      }
-      if (
-        point2.llm !== '' &&
-        point2.llm !== undefined &&
-        point3.llm !== '' &&
-        point3.llm !== undefined
-      ) {
-        origin = point1.llm + '|' + point2.llm + '|' + point3.llm;
-        destinations = point2.llm + '|' + point3.llm + '|' + point4.llm;
-        if (point4.llm === point1.llm) {
-          const point4_correct =
-            toString(parseFloat(point4.llm.split(',')[0]) + 0.01) +
-            ',' +
-            toString(parseFloat(point4.llm.split(',')[1]) + 0.01);
-          waypoints = point1.llm + '|' + point2.llm + '|' + point3.llm + '|' + point4_correct;
-        } else {
-          waypoints = point1.llm + '|' + point2.llm + '|' + point3.llm + '|' + point4.llm;
-        }
-      }
-      // Origin: Из каждой начальной точки строятся маршруты во все конечные точки.
-      // Waypoints: Точки маршрутов, указанные в десятичных градусах
-      console.log('Destination: ', destinations);
-      console.log('origin: ', origin);
-
-      const allData = {
-        deliveryMode: deliveryMode,
-        timeStart: timeStart,
-        truckWeight: truckWeight,
-        truckLength: truckLength,
-        avoidTolls: avoidTolls,
-        point1: {
-          point: point1,
-          name: autoCompleteValue1,
-          contactName: contactNamePoint1,
-          contactPhone: contactPhonePoint1,
-          downtime: downtimePoint1,
-        },
-        point2: {
-          point: point2,
-          name: autoCompleteValue2,
-          contactName: contactNamePoint2,
-          contactPhone: contactPhonePoint2,
-          downtime: downtimePoint2,
-        },
-        point3: {
-          point: point3,
-          name: autoCompleteValue3,
-          contactName: contactNamePoint3,
-          contactPhone: contactPhonePoint3,
-          downtime: downtimePoint3,
-        },
-        point4: {
-          point: point4,
-          name: autoCompleteValue4,
-          contactName: contactNamePoint4,
-          contactPhone: contactPhonePoint4,
-          downtime: downtimePoint4,
-        },
-      };
-
-      console.log(allData);
-      setAllData(allData);
-
-      // Нужно смотреть по результатам. Возможно, нужно будет считать каждый из трех маршрутов отдельно и потом складывать. Или выдавать параметр "origins" или "waypoints" списком нескольких точек.
-      //  https://api.routing.yandex.net/v2/route?waypoints=54.55854415584025%2C36.12372269794301%7C56.31112%2C38.130492%7C54.41112%2C39.230492&apikey=79140fc9-4dd1-44f8-bc71-a2d91e56d631&mode=driving
-      //    let matrix_url =
-      //      'https://api.routing.yandex.net/v2/distancematrix?origins=' +
-      let matrix_qs =
-        'origins=' +
-        origin +
-        '&destinations=' +
-        destinations + // "25.225335,55.254270|25.230278,55.261586"
-        //      '&apikey=2773d2c7-ed62-4f19-a901-991ccfd0a93b' +
-        '&mode=' +
-        deliveryMode;
-      //    let route_url =
-      //      'https://api.routing.yandex.net/v2/route?waypoints=' +
-      let route_qs =
-        'waypoints=' +
-        waypoints +
-        //      '&apikey=2773d2c7-ed62-4f19-a901-991ccfd0a93b' +
-        '&mode=' +
-        deliveryMode;
-      if (timeStart !== '' && Date.parse(timeStart) > Date.now() + 3600) {
-        console.log('timeStart: ', timeStart);
-        console.log(Date.parse(timeStart));
-        const departureTimeUnix = Math.floor(Date.parse(timeStart) / 1000);
-        console.log('departure_time_unix: ', departureTimeUnix);
-        matrix_qs += '&departure_time=' + departureTimeUnix;
-        route_qs += '&departure_time=' + departureTimeUnix;
-      }
-      if (avoidTolls) {
-        matrix_qs += '&avoid_tolls=true';
-        route_qs += '&avoid_tolls=true';
-      }
-      if (deliveryMode === 'truck' && truckWeight !== '' && truckWeight > 0) {
-        matrix_qs += '&weight=' + truckWeight;
-        route_qs += '&weight=' + truckWeight;
-      }
-      if (deliveryMode === 'truck' && truckLength !== '' && truckLength > 0) {
-        matrix_qs += '&length=' + truckLength;
-        route_qs += '&length=' + truckLength;
-      }
-      //      fetch(matrix_url)
-      //        .then((response) => response.json())
-      //        .then((json) => {
-      ydxDistanceMatrixMaps({
-        account_id: kz_account.data?.id,
-        method: 'GET',
-        query_string: matrix_qs,
-      })
-        .then((json) => {
-          console.log('Response: ', json);
-          setMatrix(json);
-          setRouteShow(true);
-        })
-        .catch((error) => {
-          console.error(error);
-        });
-
-      //      fetch(route_url)
-      //        .then((response) => response.json())
-      //        .then((json) => {
-      ydxRouteMaps({
-        account_id: kz_account.data?.id,
-        method: 'GET',
-        query_string: route_qs,
-      })
-        .then((json) => {
-          console.log('Response: ', json);
-          const legs = json.data.route?.legs || [];
-          let routes_req = {
-            route1_dur: 0.0,
-            route1_dest: 0.0,
-            route2_dur: 0.0,
-            route2_dest: 0.0,
-            route3_dur: 0.0,
-            route3_dest: 0.0,
-            routeall_dur: 0.0,
-            routeall_dest: 0.0,
-            minl1: 360.0,
-            minl2: 360.0,
-            maxl1: 0.0,
-            maxl2: 0.0,
-            suml1: 0.0,
-            suml2: 0.0,
-            coordinates: [],
-            count: 0,
-          };
-          for (let i = 0; i < legs.length; i++) {
-            if (legs[0].status === 'OK') {
-              const steps = legs[i].steps;
-              for (let j = 0; j < steps.length; j++) {
-                if (i === 0) {
-                  routes_req.route1_dur = routes_req.route1_dur + parseFloat(steps[j].duration);
-                  routes_req.route1_dest = routes_req.route1_dest + parseFloat(steps[j].length);
-                }
-                if (i === 1) {
-                  routes_req.route2_dur = routes_req.route2_dur + parseFloat(steps[j].duration);
-                  routes_req.route2_dest = routes_req.route2_dest + parseFloat(steps[j].length);
-                }
-                if (i === 2) {
-                  routes_req.route3_dur = routes_req.route3_dur + parseFloat(steps[j].duration);
-                  routes_req.route3_dest = routes_req.route3_dest + parseFloat(steps[j].length);
-                }
-                routes_req.routeall_dur = routes_req.routeall_dur + parseFloat(steps[j].duration);
-                routes_req.routeall_dest = routes_req.routeall_dest + parseFloat(steps[j].length);
-                const points = steps[j].polyline.points;
-                let newPoints = [];
-                for (let k = 0; k < points.length; k++) {
-                  const p = points[k].reverse();
-                  if (p[0] < routes_req.minl1) {
-                    routes_req.minl1 = p[0];
-                  }
-                  if (p[1] < routes_req.minl2) {
-                    routes_req.minl2 = p[1];
-                  }
-                  if (p[0] > routes_req.maxl1) {
-                    routes_req.maxl1 = p[0];
-                  }
-                  if (p[1] > routes_req.maxl2) {
-                    routes_req.maxl2 = p[1];
-                  }
-                  routes_req.suml1 += p[0];
-                  routes_req.suml2 += p[1];
-                  newPoints.push(p);
-                }
-                routes_req.coordinates = routes_req.coordinates.concat(newPoints);
-              }
+        setDrawerLoading(true);
+        //  console.log(point1.ll !== "" && typeof(point1.ll) !== "undefined" && point4.ll !== "" && typeof(point4.ll) !== "undefined");
+        console.log('deliveryCalc2');
+        console.log('point1: ', point1.llm, 'point2: ', point2.llm, 'point3: ', point3.llm, 'point4: ', point4.llm);
+        if (
+          point1.llm !== '' &&
+          point1.llm !== undefined &&
+          point4.llm !== '' &&
+          point4.llm !== undefined
+        ) {
+          console.log('In IF point1: ', point1.llm);
+          let origin = point1.llm;
+          let destinations = point4.llm;
+          let waypoints = point1.llm + '|' + point4.llm;
+          if (point2.llm !== '' && point2.llm !== undefined && point3.llm === '') {
+            console.log('point2: ', point2.ll);
+            origin = point1.llm + '|' + point2.llm;
+            destinations = point2.llm + '|' + point4.llm;
+            if (point4.llm === point1.llm) {
+              const point4_correct =
+                toString(parseFloat(point4.llm.split(',')[0]) + 0.01) +
+                ',' +
+                toString(parseFloat(point4.llm.split(',')[1]) + 0.01);
+              console.log(point4_correct);
+              waypoints = point1.llm + '|' + point2.llm + '|' + point4.llm;
+              //      waypoints = point1.llm + '|' + point2.llm + '|' + point4_correct;
+            } else {
+              waypoints = point1.llm + '|' + point2.llm + '|' + point4.llm;
             }
           }
-          routes_req.count = routes_req.coordinates.length;
-          routes_req.center = [(routes_req.suml1 / routes_req.count).toString(), (routes_req.suml2 / routes_req.count).toString()];
-          console.log(routes_req);
-          setRoutes(routes_req);
+          if (
+            point2.llm !== '' &&
+            point2.llm !== undefined &&
+            point3.llm !== '' &&
+            point3.llm !== undefined
+          ) {
+            origin = point1.llm + '|' + point2.llm + '|' + point3.llm;
+            destinations = point2.llm + '|' + point3.llm + '|' + point4.llm;
+            if (point4.llm === point1.llm) {
+              const point4_correct =
+                (parseFloat(point4.llm.split(',')[0]) + 0.01).toString() +
+                ',' +
+                (parseFloat(point4.llm.split(',')[1]) + 0.01).toString();
+              waypoints = point1.llm + '|' + point2.llm + '|' + point3.llm + '|' + point4_correct;
+            } else {
+              waypoints = point1.llm + '|' + point2.llm + '|' + point3.llm + '|' + point4.llm;
+            }
+          }
+          // Origin: Из каждой начальной точки строятся маршруты во все конечные точки.
+          // Waypoints: Точки маршрутов, указанные в десятичных градусах
+          console.log('Destination: ', destinations);
+          console.log('origin: ', origin);
 
-          const routeFeature = {
-            type: 'Feature',
-            id: 'ymaps3x0-route-truck-feature-0',
-            geometry: {
-              type: 'LineString',
-              coordinates: routes_req.coordinates,
+          const allData = {
+            deliveryMode: deliveryMode,
+            timeStart: timeStart,
+            truckWeight: truckWeight,
+            truckLength: truckLength,
+            avoidTolls: avoidTolls,
+            point1: {
+              point: point1,
+              name: autoCompleteValue1,
+              contactName: contactNamePoint1,
+              contactPhone: contactPhonePoint1,
+              downtime: downtimePoint1,
             },
-            properties: {
-              flags: {
-                hasTolls: avoidTolls,
-                hasNonTransactionalTolls: avoidTolls,
-              },
-              bounds: [
-                [routes_req.minl1, routes_req.minl2],
-                [routes_req.maxl1, routes_req.maxl2],
-              ],
+            point2: {
+              point: point2,
+              name: autoCompleteValue2,
+              contactName: contactNamePoint2,
+              contactPhone: contactPhonePoint2,
+              downtime: downtimePoint2,
+            },
+            point3: {
+              point: point3,
+              name: autoCompleteValue3,
+              contactName: contactNamePoint3,
+              contactPhone: contactPhonePoint3,
+              downtime: downtimePoint3,
+            },
+            point4: {
+              point: point4,
+              name: autoCompleteValue4,
+              contactName: contactNamePoint4,
+              contactPhone: contactPhonePoint4,
+              downtime: downtimePoint4,
             },
           };
-          console.log(routeFeature);
-          setRoute(routeFeature);
 
-          //  setRoute(json);
-        })
-        .catch((error) => {
-          console.error(error);
-        });
-    }
+          console.log(allData);
+          setAllData(allData);
+
+          // Нужно смотреть по результатам. Возможно, нужно будет считать каждый из трех маршрутов отдельно и потом складывать. Или выдавать параметр "origins" или "waypoints" списком нескольких точек.
+          //  https://api.routing.yandex.net/v2/route?waypoints=54.55854415584025%2C36.12372269794301%7C56.31112%2C38.130492%7C54.41112%2C39.230492&apikey=79140fc9-4dd1-44f8-bc71-a2d91e56d631&mode=driving
+          //    let matrix_url =
+          //      'https://api.routing.yandex.net/v2/distancematrix?origins=' +
+          let matrix_qs =
+            'origins=' +
+            origin +
+            '&destinations=' +
+            destinations + // "25.225335,55.254270|25.230278,55.261586"
+            //      '&apikey=2773d2c7-ed62-4f19-a901-991ccfd0a93b' +
+            '&mode=' +
+            deliveryMode;
+          //    let route_url =
+          //      'https://api.routing.yandex.net/v2/route?waypoints=' +
+          let route_qs =
+            'waypoints=' +
+            waypoints +
+            //      '&apikey=2773d2c7-ed62-4f19-a901-991ccfd0a93b' +
+            '&mode=' +
+            deliveryMode;
+          if (timeStart !== '' && Date.parse(timeStart) > Date.now() + 3600) {
+            console.log('timeStart: ', timeStart);
+            console.log(Date.parse(timeStart));
+            const departureTimeUnix = Math.floor(Date.parse(timeStart) / 1000);
+            console.log('departure_time_unix: ', departureTimeUnix);
+            matrix_qs += '&departure_time=' + departureTimeUnix;
+            route_qs += '&departure_time=' + departureTimeUnix;
+          }
+          if (avoidTolls) {
+            matrix_qs += '&avoid_tolls=true';
+            route_qs += '&avoid_tolls=true';
+          }
+          if (deliveryMode === 'truck' && truckWeight !== '' && truckWeight > 0) {
+            matrix_qs += '&weight=' + truckWeight;
+            route_qs += '&weight=' + truckWeight;
+          }
+          if (deliveryMode === 'truck' && truckLength !== '' && truckLength > 0) {
+            matrix_qs += '&length=' + truckLength;
+            route_qs += '&length=' + truckLength;
+          }
+          //      fetch(matrix_url)
+          //        .then((response) => response.json())
+          //        .then((json) => {
+          ydxDistanceMatrixMaps({
+            account_id: kz_account.data?.id,
+            method: 'GET',
+            query_string: matrix_qs,
+          })
+            .then((json) => {
+              console.log('Response: ', json);
+              setMatrix(json);
+              setRouteShow(true);
+            })
+            .catch((error) => {
+              console.error(error);
+            });
+
+          //      fetch(route_url)
+          //        .then((response) => response.json())
+          //        .then((json) => {
+          ydxRouteMaps({
+            account_id: kz_account.data?.id,
+            method: 'GET',
+            query_string: route_qs,
+          })
+            .then((json) => {
+              console.log('Response: ', json);
+              const legs = json.data.route?.legs || [];
+              let routes_req = {
+                route1_dur: 0.0,
+                route1_dest: 0.0,
+                route2_dur: 0.0,
+                route2_dest: 0.0,
+                route3_dur: 0.0,
+                route3_dest: 0.0,
+                routeall_dur: 0.0,
+                routeall_dest: 0.0,
+                minl1: 360.0,
+                minl2: 360.0,
+                maxl1: 0.0,
+                maxl2: 0.0,
+                suml1: 0.0,
+                suml2: 0.0,
+                coordinates: [],
+                count: 0,
+              };
+              for (let i = 0; i < legs.length; i++) {
+                if (legs[0].status === 'OK') {
+                  const steps = legs[i].steps;
+                  for (let j = 0; j < steps.length; j++) {
+                    if (i === 0) {
+                      routes_req.route1_dur = routes_req.route1_dur + parseFloat(steps[j].duration);
+                      routes_req.route1_dest = routes_req.route1_dest + parseFloat(steps[j].length);
+                    }
+                    if (i === 1) {
+                      routes_req.route2_dur = routes_req.route2_dur + parseFloat(steps[j].duration);
+                      routes_req.route2_dest = routes_req.route2_dest + parseFloat(steps[j].length);
+                    }
+                    if (i === 2) {
+                      routes_req.route3_dur = routes_req.route3_dur + parseFloat(steps[j].duration);
+                      routes_req.route3_dest = routes_req.route3_dest + parseFloat(steps[j].length);
+                    }
+                    routes_req.routeall_dur = routes_req.routeall_dur + parseFloat(steps[j].duration);
+                    routes_req.routeall_dest = routes_req.routeall_dest + parseFloat(steps[j].length);
+                    const points = steps[j].polyline.points;
+                    let newPoints = [];
+                    for (let k = 0; k < points.length; k++) {
+                      const p = points[k].reverse();
+                      if (p[0] < routes_req.minl1) {
+                        routes_req.minl1 = p[0];
+                      }
+                      if (p[1] < routes_req.minl2) {
+                        routes_req.minl2 = p[1];
+                      }
+                      if (p[0] > routes_req.maxl1) {
+                        routes_req.maxl1 = p[0];
+                      }
+                      if (p[1] > routes_req.maxl2) {
+                        routes_req.maxl2 = p[1];
+                      }
+                      routes_req.suml1 += p[0];
+                      routes_req.suml2 += p[1];
+                      newPoints.push(p);
+                    }
+                    routes_req.coordinates = routes_req.coordinates.concat(newPoints);
+                  }
+                }
+              }
+              routes_req.count = routes_req.coordinates.length;
+              routes_req.center = [(routes_req.suml1 / routes_req.count).toString(), (routes_req.suml2 / routes_req.count).toString()];
+              console.log(routes_req);
+              setRoutes(routes_req);
+
+              const routeFeature = {
+                type: 'Feature',
+                id: 'ymaps3x0-route-truck-feature-0',
+                geometry: {
+                  type: 'LineString',
+                  coordinates: routes_req.coordinates,
+                },
+                properties: {
+                  flags: {
+                    hasTolls: avoidTolls,
+                    hasNonTransactionalTolls: avoidTolls,
+                  },
+                  bounds: [
+                    [routes_req.minl1, routes_req.minl2],
+                    [routes_req.maxl1, routes_req.maxl2],
+                  ],
+                },
+              };
+              console.log(routeFeature);
+              setRoute(routeFeature);
+
+              //  setRoute(json);
+            })
+            .catch((a) => {
+              console.log(a);
+              return;
+            });
+        }
+        setDrawerLoading(false);
+      })
+      .catch((error) => {
+        console.error(error);
+      });
   };
 
   const onApplicationSave = () => {
@@ -827,6 +840,7 @@ const ContainerDrawerDeliveryData = (props) => {
       );
       return;
     }
+    setDrawerLoading(true);
     let allDataCheck = allData;
     if (allData.point1 === undefined) {
       allDataCheck = {
@@ -887,7 +901,9 @@ const ContainerDrawerDeliveryData = (props) => {
           defaultMessage: 'Request Sent',
         }) + '!',
       );
+      setDrawerLoading(false);
       drawerOnClose();
+      setUpdateData(true);
     });
 
     //    formRef.current.submit();

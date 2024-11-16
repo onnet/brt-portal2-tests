@@ -189,7 +189,7 @@ const Items = (props) => {
         deliveryMode: 'truck',
         truckWeight: truckWeight,
         truckLength: truckLength,
-        timeStart: dayjs(timeStart),
+        timeStart: timeStart !== '' ? dayjs(timeStart) : null,
         downtimePoint1: downtimePoint1,
         downtimePoint2: downtimePoint2,
         downtimePoint3: downtimePoint3,
@@ -500,10 +500,9 @@ const Items = (props) => {
           </Col>
           <Col span={24}>
             <Card hoverable className={styles.card} {...cardProps}>
-              <Flex wrap align="center" style={{ width: '100%' }}>
-                {formatMessage({ id: 'core.Delivery_date', defaultMessage: 'Date/Time' })}
                 <Form.Item
                   name="timeStart"
+                  label={formatMessage({ id: 'core.Delivery_date', defaultMessage: 'Date/Time' })}
                   rules={[{ required: true, message: 'Please, enter Date/Time!' }]}
                   value={timeStart !== '' ? dayjs(timeStart) : null}
                   getValueProps={(value) => ({ value: value ? dayjs(value) : "", })}
@@ -529,7 +528,6 @@ const Items = (props) => {
                     showTime={{ use12Hours: false }}
                   />
                 </Form.Item>
-              </Flex>
             </Card>
           </Col>
           <Col span={24}>
