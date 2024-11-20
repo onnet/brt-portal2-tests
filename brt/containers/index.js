@@ -197,7 +197,12 @@ const BRTContainers = (props) => {
                   pagination={isPaginated}
                   loading={dataSourceLoading}
                   size="small"
-                  columns={columns(onDrawerOpen, onDrawerDeliveryOpen, setDrawerLoading, formatMessage)}
+                  columns={columns(
+                    onDrawerOpen,
+                    onDrawerDeliveryOpen,
+                    setDrawerLoading,
+                    formatMessage,
+                  )}
                   bordered
                   onChange={myOnChange}
                   rowKey={(record) => record.id}

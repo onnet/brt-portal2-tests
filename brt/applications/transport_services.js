@@ -8,7 +8,7 @@ import {
   UserAddOutlined,
 } from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
-import { Button, Card, DatePicker, Table, Tooltip } from 'antd';
+import { Card, DatePicker, Table, Tooltip } from 'antd';
 import { Fragment, useEffect, useState } from 'react';
 import { connect, useIntl } from 'umi';
 //import ContainerDrawer from './components/ContainerDrawer';
@@ -33,7 +33,6 @@ const TransportServices = (props) => {
   const [selectedApplication, setSelectedApplication] = useState(false);
   const [clientShow, setClientShow] = useState(false);
   const [drawerLoading, setDrawerLoading] = useState(true);
-
 
   useEffect(() => {
     if (kz_account.data) SetAppListState();
@@ -97,41 +96,47 @@ const TransportServices = (props) => {
         ) : null,
     },
     {
-        title: formatMessage({ id: 'core.transport_services.CreatedDate', defaultMessage: 'Created' }),
-        key: 'created',
-        render: (text, record) => {
-          return record?.created ? (
-            <Moment format="YYYY-MM-DD HH:mm">{gregorianToDate(record?.created)}</Moment>
-          ) : null;
-        },
-        sorter: (a, b) => a.created - b.created,
-        defaultSortOrder: ['descend'],
-        filteredValue: filteredInfo.created || null,
-        onFilter: (value, record) => {
-          if (
-            (record?.application_state.includes('success') ||
-              record?.application_state.includes('reject')) &&
-            record?.created < value
-          ) {
-            return false;
-          } else {
-            return true;
-          }
-        },
-        align: 'center',
+      title: formatMessage({
+        id: 'core.transport_services.CreatedDate',
+        defaultMessage: 'Created',
+      }),
+      key: 'created',
+      render: (text, record) => {
+        return record?.created ? (
+          <Moment format="YYYY-MM-DD HH:mm">{gregorianToDate(record?.created)}</Moment>
+        ) : null;
+      },
+      sorter: (a, b) => a.created - b.created,
+      defaultSortOrder: ['descend'],
+      filteredValue: filteredInfo.created || null,
+      onFilter: (value, record) => {
+        if (
+          (record?.application_state.includes('success') ||
+            record?.application_state.includes('reject')) &&
+          record?.created < value
+        ) {
+          return false;
+        } else {
+          return true;
+        }
+      },
+      align: 'center',
     },
     {
-        title: formatMessage({ id: 'core.transport_services.Application_state', defaultMessage: 'State' }),
-        key: 'application_state',
-        render: (text, record) => <span>{record.application_state}</span>,
-        filteredValue: filteredInfo.application_state || null,
-        //    onFilter: (value, record) => {
-        //      return !(
-        //        record.application_state.includes('success') ||
-        //        record.application_state.includes('reject')
-        //      );
-        //    },
-        align: 'center',
+      title: formatMessage({
+        id: 'core.transport_services.Application_state',
+        defaultMessage: 'State',
+      }),
+      key: 'application_state',
+      render: (text, record) => <span>{record.application_state}</span>,
+      filteredValue: filteredInfo.application_state || null,
+      //    onFilter: (value, record) => {
+      //      return !(
+      //        record.application_state.includes('success') ||
+      //        record.application_state.includes('reject')
+      //      );
+      //    },
+      align: 'center',
     },
     {
       title: formatMessage({
@@ -155,29 +160,41 @@ const TransportServices = (props) => {
       title: formatMessage({ id: 'core.transport_services.Client', defaultMessage: 'Client' }),
       key: 'stakeholder_name',
       render: (text, record) => record.stakeholder_name,
-      hidden: clientShow
+      hidden: clientShow,
     },
     {
-      title: formatMessage({ id: 'core.transport_services.ProductionAddress', defaultMessage: 'Production address' }),
+      title: formatMessage({
+        id: 'core.transport_services.ProductionAddress',
+        defaultMessage: 'Production address',
+      }),
       key: 'production_address',
       render: (text, record) => {
-        if(record.all_data?.point1?.point?.ll === "37.437244,56.134545") {
-          return formatMessage({ id: 'core.transport_services.TLCBeliyRast', defaultMessage: 'TLC Beliy Rast' })
+        if (record.all_data?.point1?.point?.ll === '37.437244,56.134545') {
+          return formatMessage({
+            id: 'core.transport_services.TLCBeliyRast',
+            defaultMessage: 'TLC Beliy Rast',
+          });
         } else {
-          return record.all_data?.point1?.name
+          return record.all_data?.point1?.name;
         }
-      }
+      },
     },
     {
-      title: formatMessage({ id: 'core.transport_services.UnloadingAddress', defaultMessage: 'Unloading address' }),
+      title: formatMessage({
+        id: 'core.transport_services.UnloadingAddress',
+        defaultMessage: 'Unloading address',
+      }),
       key: 'unloading_address',
       render: (text, record) => {
-        if(record.all_data?.point2?.point?.ll === "37.437244,56.134545") {
-          return formatMessage({ id: 'core.transport_services.TLCBeliyRast', defaultMessage: 'TLC Beliy Rast' })
+        if (record.all_data?.point2?.point?.ll === '37.437244,56.134545') {
+          return formatMessage({
+            id: 'core.transport_services.TLCBeliyRast',
+            defaultMessage: 'TLC Beliy Rast',
+          });
         } else {
-          return record.all_data?.point2?.name
+          return record.all_data?.point2?.name;
         }
-      }
+      },
     },
     {
       title: formatMessage({
@@ -188,30 +205,39 @@ const TransportServices = (props) => {
       render: (text, record) => (
         <>
           {record.all_data?.timeStart
-              ? record.all_data?.timeStart.split(" ")[1] ?
-                  record.all_data?.timeStart.split(" ")[1]
-                  : record.all_data?.timeStart
+            ? record.all_data?.timeStart.split(' ')[1]
+              ? record.all_data?.timeStart.split(' ')[1]
               : record.all_data?.timeStart
-          }
-        </>),
+            : record.all_data?.timeStart}
+        </>
+      ),
       className: (text, record) => {
         record.delete_mark ? 'textRed' : 'textBlack';
       },
       align: 'center',
     },
     {
-      title: formatMessage({ id: 'core.transport_services.ContainerDeliveryAddress', defaultMessage: 'Container delivery address' }),
+      title: formatMessage({
+        id: 'core.transport_services.ContainerDeliveryAddress',
+        defaultMessage: 'Container delivery address',
+      }),
       key: 'container_delivery_address',
       render: (text, record) => {
-        if(record.all_data?.point4?.point?.ll === "37.437244,56.134545") {
-          return formatMessage({ id: 'core.transport_services.TLCBeliyRast', defaultMessage: 'TLC Beliy Rast' })
+        if (record.all_data?.point4?.point?.ll === '37.437244,56.134545') {
+          return formatMessage({
+            id: 'core.transport_services.TLCBeliyRast',
+            defaultMessage: 'TLC Beliy Rast',
+          });
         } else {
-          return record.all_data?.point4?.name
+          return record.all_data?.point4?.name;
         }
-      }
+      },
     },
     {
-      title: formatMessage({ id: 'core.transport_services.LastEditDate', defaultMessage: 'Edited Date' }),
+      title: formatMessage({
+        id: 'core.transport_services.LastEditDate',
+        defaultMessage: 'Edited Date',
+      }),
       key: 'modified',
       render: (text, record) =>
         record?.modified ? (
@@ -219,14 +245,14 @@ const TransportServices = (props) => {
         ) : record?.created ? (
           <Moment format="YYYY-MM-DD HH:mm">{gregorianToDate(record?.created)}</Moment>
         ) : null,
-        sorter: (a, b) => a.modified - b.modified,
-        align: 'center',
-      },
+      sorter: (a, b) => a.modified - b.modified,
+      align: 'center',
+    },
     {
       title: formatMessage({ id: 'core.Id', defaultMessage: 'Id' }),
       key: 'id',
       render: (text, record) => record.id,
-      hidden: true
+      hidden: true,
       //  record?.customer_notification_date
     },
     {
@@ -240,27 +266,29 @@ const TransportServices = (props) => {
       render: (text, record) => record.all_data?.truckLength,
     },
     {
-      title: formatMessage({ id: 'core.transport_services.AdvancedDeliveryAddress', defaultMessage: 'Advanced unloading address' }),
+      title: formatMessage({
+        id: 'core.transport_services.AdvancedDeliveryAddress',
+        defaultMessage: 'Advanced unloading address',
+      }),
       key: 'container_delivery_address',
       render: (text, record) => {
-          return record.all_data?.point3?.name
-      }
+        return record.all_data?.point3?.name;
+      },
     },
     {
-      title: formatMessage({ id: 'core.transport_services.Containers', defaultMessage: 'Containers' }),
+      title: formatMessage({
+        id: 'core.transport_services.Containers',
+        defaultMessage: 'Containers',
+      }),
       key: 'containers',
       render: (text, record) => {
-        let cont = "";
-        for (let i=0;i<record.containers?.length; i++) {
-          cont = cont + record.containers[i].name + ", ";
+        let cont = '';
+        for (let i = 0; i < record.containers?.length; i++) {
+          cont = cont + record.containers[i].name + ', ';
         }
-        return (
-          <Tooltip title={cont.slice(0,-2)}>
-            {cont.slice(0,-2)}
-          </Tooltip>
-        )
+        return <Tooltip title={cont.slice(0, -2)}>{cont.slice(0, -2)}</Tooltip>;
       },
-      ellipsis: true
+      ellipsis: true,
     },
     {
       title: '',

@@ -3,8 +3,8 @@ import {
   ydxGeocodeMaps,
   ydxRouteMaps,
   ydxSuggestMaps,
+  zbrtLastMileDeliveryApplication,
   zbrtLastMileDeliveryApplications,
-  zbrtLastMileDeliveryApplication
 } from '@/pages/brt-portal/services/zbrt';
 import { gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import { DeleteOutlined } from '@ant-design/icons';
@@ -29,7 +29,7 @@ const ContainerDrawerDeliveryData = (props) => {
     selectedApplicationRecord,
     drawerLoading,
     setDrawerLoading,
-    setUpdateData
+    setUpdateData,
   } = props;
   const [cntSelectedData, setCntSelectedData] = useState([]);
   const [cntSelectedCount, setCntSelectedCount] = useState();
@@ -117,57 +117,63 @@ const ContainerDrawerDeliveryData = (props) => {
   useEffect(() => {
     console.log('useEffext selectedApplicationRecord: ', selectedApplicationRecord);
     console.log('useEffext isApplicationRecordSelected: ', isApplicationRecordSelected);
-  //  setDataSourceLoading(true);
-    if(selectedApplicationRecord?.account_id !== undefined
-      && selectedApplicationRecord?.id !== undefined
-      && !isApplicationRecordSelected) {
+    //  setDataSourceLoading(true);
+    if (
+      selectedApplicationRecord?.account_id !== undefined &&
+      selectedApplicationRecord?.id !== undefined &&
+      !isApplicationRecordSelected
+    ) {
       setDrawerLoading(true);
       zbrtLastMileDeliveryApplication({
         account_id: selectedApplicationRecord.account_id,
         method: 'GET',
-        application_id: selectedApplicationRecord.id
+        application_id: selectedApplicationRecord.id,
       })
         .then((resp) => {
           console.log('zbrtLastMileDeliveryApplication resp: ', resp);
 
           setAutoCompleteValue1(resp.data?.all_data?.point1?.name);
-          if(resp.data?.all_data?.point1?.name !== "") setAutoCompleteDisabled1(true);
+          if (resp.data?.all_data?.point1?.name !== '') setAutoCompleteDisabled1(true);
           setAutoCompleteValue2(resp.data?.all_data?.point2?.name);
-          if(resp.data?.all_data?.point1?.name !== "") setAutoCompleteDisabled2(true);
+          if (resp.data?.all_data?.point1?.name !== '') setAutoCompleteDisabled2(true);
           setAutoCompleteValue3(resp.data?.all_data?.point3?.name);
-          if(resp.data?.all_data?.point1?.name !== "") setAutoCompleteDisabled3(true);
+          if (resp.data?.all_data?.point1?.name !== '') setAutoCompleteDisabled3(true);
           setAutoCompleteValue4(resp.data?.all_data?.point4?.name);
-          if(resp.data?.all_data?.point1?.name !== "") setAutoCompleteDisabled4(true);
+          if (resp.data?.all_data?.point1?.name !== '') setAutoCompleteDisabled4(true);
           setDeliveryMode(resp.data?.all_data?.deliveryMode);
           setAvoidTolls(resp.data?.all_data?.avoidTolls);
           setCntSelectedData(resp.data?.containers);
           setCrgSelectedData(resp.data?.cargoes);
-          if(resp.data?.containers.length > 0 ) setCntTableDisplay('block');
-          if(resp.data?.cargoes.length > 0 ) setCrgTableDisplay('block');
-          if(resp.data?.cargoes.length > 0 ) setCntCardDisplay('none');
-          if(resp.data?.containers.length > 0 ) setCrgCardDisplay('none');
+          if (resp.data?.containers.length > 0) setCntTableDisplay('block');
+          if (resp.data?.cargoes.length > 0) setCrgTableDisplay('block');
+          if (resp.data?.cargoes.length > 0) setCntCardDisplay('none');
+          if (resp.data?.containers.length > 0) setCrgCardDisplay('none');
           setTruckWeight(resp.data?.all_data?.truckWeight);
           setTruckLength(resp.data?.all_data?.truckLength);
           setTimeStart(resp.data?.all_data?.timeStart);
           setPoint1(resp.data?.all_data?.point1?.point);
-          if(resp.data?.all_data?.point1?.point.ll === "37.437244,56.134545") setIsPoint1TlcBR(true);
+          if (resp.data?.all_data?.point1?.point.ll === '37.437244,56.134545')
+            setIsPoint1TlcBR(true);
           setContactNamePoint1(resp.data?.all_data?.point1?.contactName);
           setContactPhonePoint1(resp.data?.all_data?.point1?.contactPhone);
           setDowntimePoint1(resp.data?.all_data?.point1?.downtime);
           setPoint2(resp.data?.all_data?.point2?.point);
-          if(resp.data?.all_data?.point2?.point.ll === "37.437244,56.134545") setIsPoint2TlcBR(true);
-          if(resp.data?.all_data?.point2?.name !== "") setPoint2Visible('block');
+          if (resp.data?.all_data?.point2?.point.ll === '37.437244,56.134545')
+            setIsPoint2TlcBR(true);
+          if (resp.data?.all_data?.point2?.name !== '') setPoint2Visible('block');
           setContactNamePoint2(resp.data?.all_data?.point2?.contactName);
           setContactPhonePoint2(resp.data?.all_data?.point2?.contactPhone);
           setDowntimePoint2(resp.data?.all_data?.point2?.downtime);
           setPoint3(resp.data?.all_data?.point3?.point);
-          if(resp.data?.all_data?.point3?.point.ll === "37.437244,56.134545") setIsPoint3TlcBR(true);
-          if(resp.data?.all_data?.point3?.name !== "") setPoint3Visible('block');
+          if (resp.data?.all_data?.point3?.point.ll === '37.437244,56.134545')
+            setIsPoint3TlcBR(true);
+          if (resp.data?.all_data?.point3?.name !== '') setPoint3Visible('block');
           setContactNamePoint3(resp.data?.all_data?.point3?.contactName);
           setContactPhonePoint3(resp.data?.all_data?.point3?.contactPhone);
           setDowntimePoint3(resp.data?.all_data?.point3?.downtime);
           setPoint4(resp.data?.all_data?.point4?.point);
-          if(resp.data?.all_data?.point4?.point.ll === "37.437244,56.134545") setIsPoint4TlcBR(true);
+          if (resp.data?.all_data?.point4?.point.ll === '37.437244,56.134545')
+            setIsPoint4TlcBR(true);
           setContactNamePoint4(resp.data?.all_data?.point4?.contactName);
           setContactPhonePoint4(resp.data?.all_data?.point4?.contactPhone);
           setDowntimePoint4(resp.data?.all_data?.point4?.downtime);
@@ -177,22 +183,22 @@ const ContainerDrawerDeliveryData = (props) => {
           setAllData(resp.data?.all_data);
           setRouteShow(true);
           console.log(formItems);
-      //    formItems.current.setFieldValue("truckWeight", "25");
-      //    formItems.current.resetFields();
+          //    formItems.current.setFieldValue("truckWeight", "25");
+          //    formItems.current.resetFields();
           setIsApplicationRecordSelected(true);
-          console.log("setDrawerLoading");
+          console.log('setDrawerLoading');
           setDrawerLoading(false);
           console.log(formItems);
         })
         .catch(() => console.log('Oops zbrtLastMileDeliveryApplications errors!'));
       // setContainersState();
-    } else if ( selectedApplicationRecord === false){ 
-      console.log("No selectedApplicationRecord: ", selectedApplicationRecord);
-      console.log("setDrawerLoading");
+    } else if (selectedApplicationRecord === false) {
+      console.log('No selectedApplicationRecord: ', selectedApplicationRecord);
+      console.log('setDrawerLoading');
       setDrawerLoading(false);
-    } else if ( selectedApplicationRecord === undefined ) {
-      console.log("selectedApplicationRecord: ", selectedApplicationRecord);
-      console.log("setDrawerLoading");
+    } else if (selectedApplicationRecord === undefined) {
+      console.log('selectedApplicationRecord: ', selectedApplicationRecord);
+      console.log('setDrawerLoading');
       setDrawerLoading(false);
     }
   }, [selectedApplicationRecord]);
@@ -280,7 +286,7 @@ const ContainerDrawerDeliveryData = (props) => {
     setMatrix({ rows: [] });
     setAllData({});
     setRouteShow(false);
-    if(formItems.current !== null) formItems.current.resetFields();
+    if (formItems.current !== null) formItems.current.resetFields();
     setIsApplicationRecordSelected(false);
     setDrawerLoading(true);
   };
@@ -572,7 +578,16 @@ const ContainerDrawerDeliveryData = (props) => {
         setDrawerLoading(true);
         //  console.log(point1.ll !== "" && typeof(point1.ll) !== "undefined" && point4.ll !== "" && typeof(point4.ll) !== "undefined");
         console.log('deliveryCalc2');
-        console.log('point1: ', point1.llm, 'point2: ', point2.llm, 'point3: ', point3.llm, 'point4: ', point4.llm);
+        console.log(
+          'point1: ',
+          point1.llm,
+          'point2: ',
+          point2.llm,
+          'point3: ',
+          point3.llm,
+          'point4: ',
+          point4.llm,
+        );
         if (
           point1.llm !== '' &&
           point1.llm !== undefined &&
@@ -763,8 +778,10 @@ const ContainerDrawerDeliveryData = (props) => {
                       routes_req.route3_dur = routes_req.route3_dur + parseFloat(steps[j].duration);
                       routes_req.route3_dest = routes_req.route3_dest + parseFloat(steps[j].length);
                     }
-                    routes_req.routeall_dur = routes_req.routeall_dur + parseFloat(steps[j].duration);
-                    routes_req.routeall_dest = routes_req.routeall_dest + parseFloat(steps[j].length);
+                    routes_req.routeall_dur =
+                      routes_req.routeall_dur + parseFloat(steps[j].duration);
+                    routes_req.routeall_dest =
+                      routes_req.routeall_dest + parseFloat(steps[j].length);
                     const points = steps[j].polyline.points;
                     let newPoints = [];
                     for (let k = 0; k < points.length; k++) {
@@ -790,7 +807,10 @@ const ContainerDrawerDeliveryData = (props) => {
                 }
               }
               routes_req.count = routes_req.coordinates.length;
-              routes_req.center = [(routes_req.suml1 / routes_req.count).toString(), (routes_req.suml2 / routes_req.count).toString()];
+              routes_req.center = [
+                (routes_req.suml1 / routes_req.count).toString(),
+                (routes_req.suml2 / routes_req.count).toString(),
+              ];
               console.log(routes_req);
               setRoutes(routes_req);
 

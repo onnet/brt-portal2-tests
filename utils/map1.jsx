@@ -79,7 +79,7 @@ function Map(props) {
   console.log('center', center);
   let centerMemo = terminalPoint.split(',');
   const zoom = 10;
-  let points = [0,0,0];
+  let points = [0, 0, 0];
   if (center !== undefined) {
     centerMemo = center;
   }
@@ -109,18 +109,23 @@ function Map(props) {
     points[1] = points[1] + parseFloat(point3.ll.split(',')[1]);
     points[2] = points[2] + 1;
   }
-  if (point4.ll !== '' && point4.ll !== point1.ll && point4.ll !== point2.ll && point4.ll !== point3.ll) {
+  if (
+    point4.ll !== '' &&
+    point4.ll !== point1.ll &&
+    point4.ll !== point2.ll &&
+    point4.ll !== point3.ll
+  ) {
     location.point4 = point4.ll.split(',');
     points[0] = points[0] + parseFloat(point4.ll.split(',')[0]);
     points[1] = points[1] + parseFloat(point4.ll.split(',')[1]);
     points[2] = points[2] + 1;
   }
-  let center1 = [0,0];
+  let center1 = [0, 0];
   center1[0] = (points[0] / points[2]).toString();
   center1[1] = (points[1] / points[2]).toString();
   console.log(center1[0], center1[1]);
   location.center = center1;
-  if(location.center !== center1) setCenterCheck(center1);
+  if (location.center !== center1) setCenterCheck(center1);
   //    setLocation(locationMemo);
   console.log('location', location);
   // const [{ YMap, YMapDefaultSchemeLayer, YMapDefaultFeaturesLayer, YMapDefaultMarker }, setYMaps] = useState();
@@ -152,7 +157,7 @@ function Map(props) {
           method: 'GET',
           query_string: 'lang=ru_RU',
         }).then((json) => {
-        //  console.log('Response!!!!!!!!!!!!!!!!! data: ', json.data);
+          //  console.log('Response!!!!!!!!!!!!!!!!! data: ', json.data);
           console.log('IAM4', window?.ymaps3);
           const script = document.createElement('script');
           console.log('IAM5', window?.ymaps3);
