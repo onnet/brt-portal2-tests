@@ -41,10 +41,10 @@ export const columns = (
           onClick: () => {
             if (searchInSelected(record.id)) {
               onCntSelect(record);
-              setCntSelectedCount(cntSelectedData.length + 1);
+              setCntSelectedCount(cntSelectedCount + 1);
             } else {
               onCntUnSelect(record);
-              setCntSelectedCount(cntSelectedData.length + 1);
+              setCntSelectedCount(cntSelectedCount + 1);
             }
           },
         };

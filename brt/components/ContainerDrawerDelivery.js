@@ -75,7 +75,7 @@ const ContainerDrawerDeliveryData = (props) => {
   const [downtimePoint1, setDowntimePoint1] = useState(0);
   const [point2, setPoint2] = useState({ value: '', ll: '', llm: '' });
   const [isPoint2TlcBR, setIsPoint2TlcBR] = useState(false);
-  const [point2Visible, setPoint2Visible] = useState('none');
+  const [point2Visible, setPoint2Visible] = useState('block');
   const [contactNamePoint2, setContactNamePoint2] = useState('');
   const [contactPhonePoint2, setContactPhonePoint2] = useState('');
   const [downtimePoint2, setDowntimePoint2] = useState(0);
@@ -103,6 +103,7 @@ const ContainerDrawerDeliveryData = (props) => {
   const formItems = useRef();
 
   useEffect(() => {
+    console.log('useEffect cntSelectedCount: ', cntSelectedCount);
     // setContainersState();
   }, [cntSelectedCount]);
 
@@ -266,7 +267,7 @@ const ContainerDrawerDeliveryData = (props) => {
     setDowntimePoint1(0);
     setPoint2({ value: '', ll: '', llm: '' });
     setIsPoint2TlcBR(false);
-    setPoint2Visible('none');
+    setPoint2Visible('block');
     setContactNamePoint2('');
     setContactPhonePoint2('');
     setDowntimePoint2(0);
@@ -970,6 +971,7 @@ const ContainerDrawerDeliveryData = (props) => {
     {
       title: '',
       key: 'delete',
+      hidden: child_account.data === undefined,
       render: (text, record) => (
         <Button
           icon={
@@ -1028,6 +1030,7 @@ const ContainerDrawerDeliveryData = (props) => {
     {
       title: '',
       key: 'delete',
+      hidden: child_account.data === undefined,
       render: (text, record) => (
         <Button
           icon={
@@ -1172,7 +1175,6 @@ const ContainerDrawerDeliveryData = (props) => {
           timeStart={timeStart}
           truckLength={truckLength}
           truckWeight={truckWeight}
-          isApplicationRecordSelected={isApplicationRecordSelected}
         />
       </Drawer>
       <Drawer
@@ -1200,6 +1202,7 @@ const ContainerDrawerDeliveryData = (props) => {
           setCntSelectedCount={setCntSelectedCount}
           onCntSelect={onCntSelect}
           onCntUnSelect={onCntUnSelect}
+          selectedApplicationRecord={selectedApplicationRecord}
         />
       </Drawer>
       <Drawer

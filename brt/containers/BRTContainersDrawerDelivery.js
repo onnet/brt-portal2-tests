@@ -33,6 +33,7 @@ const BRTContainersDrawerDelivery = (props) => {
     setCntSelectedCount,
     onCntSelect,
     onCntUnSelect,
+    selectedApplicationRecord,
   } = props;
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
@@ -40,17 +41,18 @@ const BRTContainersDrawerDelivery = (props) => {
 
   useEffect(() => {
     if (kz_account.data) {
-      if (child_account.data && brt_child_account.data) setContainersState();
+      if (child_account.data && brt_child_account.data) setContainersState(child_account.data.id);
+      if (selectedApplicationRecord.account_id !== undefined) setContainersState(selectedApplicationRecord.account_id);
     }
-  }, []);
+  }, [selectedApplicationRecord]);
 
-  function setContainersState() {
+  function setContainersState(account_id) {
     setDataSourceLoading(true);
     setDataCnts([]);
     setDataCntsQty(0);
     setDataSource([]);
     zbrtContainers({
-      account_id: child_account.data.id,
+      account_id: account_id,
       cnt_lookup_key: 'at_terminal',
       method: 'GET',
       created_from: dateToGregorian(dayjs().year(2015).month(1).date(1).toDate()),
@@ -90,11 +92,11 @@ const BRTContainersDrawerDelivery = (props) => {
     console.log('currentDataSource :', currentDataSource);
   };
 
-  if (!brt_child_account) return null;
+  if (!brt_child_account || selectedApplicationRecord.account_id === undefined ) return null;
 
   return (
     <>
-      {brt_child_account.data ? (
+      {brt_child_account.data || dataCnts.length > 0 ? (
         <Fragment>
           <Card hoverable className={styles.card} {...cardProps}>
             <Card.Meta
@@ -149,7 +151,7 @@ const BRTContainersDrawerDelivery = (props) => {
           </Card>
         </Fragment>
       ) : (
-        <BRTChildrenTable />
+        <>{formatMessage({ id: 'core.DontHaveContainer', defaultMessage: "Haven't containers" })}</>
       )}
     </>
   );
