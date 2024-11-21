@@ -120,13 +120,9 @@ const Items = (props) => {
     timeStart,
     truckLength,
     truckWeight,
-    isApplicationRecordSelected
+    child_account,
   } = props;
-
-//  useEffect(() => {
-//    console.log('useEffect point change',);
-//  }, [isApplicationRecordSelected]);
-
+  
   const { formatMessage } = useIntl();
 
   const downtimeOptions = [
@@ -221,6 +217,7 @@ const Items = (props) => {
               style={{ display: cntCardDisplay }}
             >
               <Space direction="vertical">
+                { child_account.data ?
                 <Space.Compact>
                   <Button
                     type="primary"
@@ -238,6 +235,8 @@ const Items = (props) => {
                     })}
                   </Button>
                 </Space.Compact>
+                : <></>
+                }
                 <Table
                   style={{ display: cntTableDisplay }}
                   dataSource={cntSelectedData}
@@ -256,6 +255,7 @@ const Items = (props) => {
               style={{ display: crgCardDisplay }}
             >
               <Space direction="vertical">
+                { child_account.data ?
                 <Space.Compact>
                   <Button
                     type="primary"
@@ -273,6 +273,8 @@ const Items = (props) => {
                     })}
                   </Button>
                 </Space.Compact>
+                : <></>
+                }
                 <Table
                   style={{ display: crgTableDisplay }}
                   dataSource={crgSelectedData}
