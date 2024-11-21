@@ -353,7 +353,7 @@ const TransportServices = (props) => {
               pagination={false}
               showHeader
               size="small"
-              scroll={{ x: true }}
+          //    scroll={{ x: true }}
             />
           }
         />

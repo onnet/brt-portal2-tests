@@ -103,6 +103,7 @@ const ContainerDrawerDeliveryData = (props) => {
   const formItems = useRef();
 
   useEffect(() => {
+    console.log('useEffect cntSelectedCount: ', cntSelectedCount);
     // setContainersState();
   }, [cntSelectedCount]);
 
@@ -970,6 +971,7 @@ const ContainerDrawerDeliveryData = (props) => {
     {
       title: '',
       key: 'delete',
+      hidden: child_account.data === undefined,
       render: (text, record) => (
         <Button
           icon={
@@ -1028,6 +1030,7 @@ const ContainerDrawerDeliveryData = (props) => {
     {
       title: '',
       key: 'delete',
+      hidden: child_account.data === undefined,
       render: (text, record) => (
         <Button
           icon={
@@ -1172,7 +1175,6 @@ const ContainerDrawerDeliveryData = (props) => {
           timeStart={timeStart}
           truckLength={truckLength}
           truckWeight={truckWeight}
-          isApplicationRecordSelected={isApplicationRecordSelected}
         />
       </Drawer>
       <Drawer
@@ -1200,6 +1202,7 @@ const ContainerDrawerDeliveryData = (props) => {
           setCntSelectedCount={setCntSelectedCount}
           onCntSelect={onCntSelect}
           onCntUnSelect={onCntUnSelect}
+          selectedApplicationRecord={selectedApplicationRecord}
         />
       </Drawer>
       <Drawer

@@ -402,6 +402,7 @@ export default {
   'core.customs_warehouse.Custom': 'Сторонний СВХ',
   'core.customs_warehouse.requests': 'Запросы ТС',
   'core.customs_warehouse.add_new_request': 'Добавить новую заявку',
+  'core.DontHaveContainer': "Нет контейнеров",
   'core.transport_services.CreatedDate': 'Дата заявки',
   'core.transport_services.Application_state': 'Состояние',
   'core.transport_services.Delivery_date': 'Дата доставки',
