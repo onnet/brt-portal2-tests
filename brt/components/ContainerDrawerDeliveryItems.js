@@ -197,7 +197,7 @@ const Items = (props) => {
         contactPhonePoint1: contactPhonePoint1,
         contactPhonePoint2: contactPhonePoint2,
         contactPhonePoint3: contactPhonePoint3,
-        contactPhonePoint4: contactPhonePoint4
+        contactPhonePoint4: contactPhonePoint4,
       }}
       onFinish={onApplicationSave}
     >
@@ -502,34 +502,34 @@ const Items = (props) => {
           </Col>
           <Col span={24}>
             <Card hoverable className={styles.card} {...cardProps}>
-                <Form.Item
-                  name="timeStart"
-                  label={formatMessage({ id: 'core.Delivery_date', defaultMessage: 'Date/Time' })}
-                  rules={[{ required: true, message: 'Please, enter Date/Time!' }]}
+              <Form.Item
+                name="timeStart"
+                label={formatMessage({ id: 'core.Delivery_date', defaultMessage: 'Date/Time' })}
+                rules={[{ required: true, message: 'Please, enter Date/Time!' }]}
+                value={timeStart !== '' ? dayjs(timeStart) : null}
+                getValueProps={(value) => ({ value: value ? dayjs(value) : '' })}
+              >
+                <DatePicker
+                  // ref={refDatePicker}
+                  format="YYYY-MM-DD hh:mm"
+                  onChange={(date, dateString) => {
+                    console.log('delivery_datetime: ', dateString);
+                    console.log('delivery_date: ', date);
+                    const time = new Date(dateString);
+                    console.log(time.getTime() - Date.now());
+                    if (time.getTime() - Date.now() > 43200) {
+                      setTimeStart(dateString);
+                    } else {
+                      setTimeStart('');
+                      formItems.current.setFieldValue('timeStart', '');
+                      console.log(this);
+                    }
+                  }}
                   value={timeStart !== '' ? dayjs(timeStart) : null}
-                  getValueProps={(value) => ({ value: value ? dayjs(value) : "", })}
-                >
-                  <DatePicker
-                    // ref={refDatePicker}
-                    format="YYYY-MM-DD hh:mm"
-                    onChange={(date, dateString) => {
-                      console.log('delivery_datetime: ', dateString);
-                      console.log('delivery_date: ', date);
-                      const time = new Date(dateString);
-                      console.log(time.getTime() - Date.now());
-                      if (time.getTime() - Date.now() > 43200) {
-                        setTimeStart(dateString);
-                      } else {
-                        setTimeStart('');
-                        formItems.current.setFieldValue('timeStart', '');
-                        console.log(this);
-                      }
-                    }}
-                    value={timeStart !== '' ? dayjs(timeStart) : null}
-                    getValueProps={(value) => ({ value: value ? dayjs(value) : "", })}
-                    showTime={{ use12Hours: false }}
-                  />
-                </Form.Item>
+                  getValueProps={(value) => ({ value: value ? dayjs(value) : '' })}
+                  showTime={{ use12Hours: false }}
+                />
+              </Form.Item>
             </Card>
           </Col>
           <Col span={24}>
