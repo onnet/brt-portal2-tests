@@ -35,12 +35,11 @@ const BRTContainersDrawerDelivery = (props) => {
     onCntUnSelect,
     selectedApplicationRecord,
   } = props;
-  console.log(selectedApplicationRecord, kz_account.data, child_account.data, brt_child_account.data);
+
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
   const { formatMessage } = useIntl();
 
   useEffect(() => {
-    console.log(selectedApplicationRecord.account_id, kz_account.data, child_account.data, brt_child_account.data);
     if (kz_account.data) {
       if (child_account.data && brt_child_account.data) setContainersState(child_account.data.id);
       if (selectedApplicationRecord.account_id !== undefined) setContainersState(selectedApplicationRecord.account_id);
@@ -48,7 +47,6 @@ const BRTContainersDrawerDelivery = (props) => {
   }, [selectedApplicationRecord]);
 
   function setContainersState(account_id) {
-    console.log(account_id);
     setDataSourceLoading(true);
     setDataCnts([]);
     setDataCntsQty(0);
