@@ -8,7 +8,7 @@ import { mk_seals } from '../utils/subroutines';
 
 const redux_state = getDvaApp()._store.getState();
 
-export const columns = (onDrawerOpen, onDrawerDeliveryOpen, setDrawerLoading, isChildAccount, formatMessage) => [
+export const columns = (onDrawerOpen, onDrawerDeliveryOpen, setDrawerLoading, formatMessage) => [
   {
     title: formatMessage({ id: 'core.Container', defaultMessage: 'Container' }),
     dataIndex: 'cnt_name',
