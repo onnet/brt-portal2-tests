@@ -6,7 +6,7 @@ import { useIntl } from 'umi';
 import ccpa from 'crypto-pro-cadesplugin';
 
 const FileSignatureCryptoPro = (props) => {
-  const { uplFile, setUplFile, base64, sigBase64, setBase64, setSigBase64 } = props;
+  const { uplFile, setUplFile, base64, sigBase64, setBase64, setSigBase64, showUploadButton, fileType } = props;
   const [listSert, setListSert] = useState([{ value: 'подпись', label: 'подпись' }]);
   const [thumbprint, setThumbprint] = useState();
   const [certselect, setCertSelect] = useState('none');
@@ -121,44 +121,47 @@ const FileSignatureCryptoPro = (props) => {
         </Button>
       ) : (
         <Space direction="vertical">
-          <Upload
-            id="file"
-            className={'file'}
-            beforeUpload={(file) => {
-              if (file.type === 'text/xml' || 1 === 1) {
-                //    if (file.type !== 'text/xml') {
-                console.log('ItIS XML');
-                setUplFile(file);
-                const reader = new FileReader();
-                reader.onload = (e) => {
-                  setBase64(e.target.result.split(',')[1]);
-                  setCertSelect('block');
-                  setSaveShow('none');
-                };
-                reader.readAsDataURL(file);
+          { showUploadButton ?
+            <Upload
+              id="file"
+              className={'file'}
+              beforeUpload={(file) => {
+                if (fileType.includes(file.type) || fileType.includes("any")) {
+                  //    if (file.type !== 'text/xml') {
+                  console.log('ItIS XML');
+                  setUplFile(file);
+                  const reader = new FileReader();
+                  reader.onload = (e) => {
+                    setBase64(e.target.result.split(',')[1]);
+                    setCertSelect('block');
+                    setSaveShow('none');
+                  };
+                  reader.readAsDataURL(file);
+                  return false;
+                  //              parser = new DOMParser();
+                  //xmlDoc = parser.parseFromString(text,"text/xml");
+                } else {
+                  message.error(`${file.name} is not a XML file`);
+                  return Upload.LIST_IGNORE;
+                }
+              }}
+              onRemove={(file) => {
+                setUplFile(false);
+                setSaveShow('none');
                 return false;
-                //              parser = new DOMParser();
-                //xmlDoc = parser.parseFromString(text,"text/xml");
-              } else {
-                message.error(`${file.name} is not a XML file`);
-                return Upload.LIST_IGNORE;
-              }
-            }}
-            onRemove={(file) => {
-              setUplFile(false);
-              setSaveShow('none');
-              return false;
-            }}
-            fileList={uplFile ? [uplFile] : []}
-            {...upload_props}
-          >
-            <Button icon={<UploadOutlined />}>
-              {formatMessage({
-                id: 'core.cryptopro.File',
-                defaultMessage: 'Upload File',
-              })}
-            </Button>
-          </Upload>
+              }}
+              fileList={uplFile ? [uplFile] : []}
+              {...upload_props}
+            >
+              <Button icon={<UploadOutlined />}>
+                {formatMessage({
+                  id: 'core.cryptopro.File',
+                  defaultMessage: 'Upload File',
+                })}
+              </Button>
+            </Upload>
+            : <></>
+          }
           <Select
             name="thumbprint"
             onSelect={(e) => {
