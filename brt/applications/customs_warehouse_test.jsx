@@ -383,6 +383,8 @@ const СustomsWarehouse = (props) => {
                   setSigBase64={setSigBase64}
                   uplFile={uplFile}
                   setUplFile={setUplFile}
+                  showUploadButton={true}
+                  fileType={["application/pdf","text/xml","application/rtf","any"]}
                 />
                 <Form.Item
                   name="date"
