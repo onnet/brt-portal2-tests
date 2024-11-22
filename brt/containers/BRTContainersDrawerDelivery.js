@@ -42,7 +42,7 @@ const BRTContainersDrawerDelivery = (props) => {
   useEffect(() => {
     if (kz_account.data) {
       if (child_account.data && brt_child_account.data) setContainersState(child_account.data.id);
-      if (selectedApplicationRecord.account_id !== undefined) setContainersState(selectedApplicationRecord.account_id);
+      if (selectedApplicationRecord?.account_id !== undefined) setContainersState(selectedApplicationRecord?.account_id);
     }
   }, [selectedApplicationRecord]);
 
@@ -92,7 +92,7 @@ const BRTContainersDrawerDelivery = (props) => {
     console.log('currentDataSource :', currentDataSource);
   };
 
-  if (!brt_child_account || selectedApplicationRecord.account_id === undefined ) return null;
+  if (!brt_child_account) return null;
 
   return (
     <>
