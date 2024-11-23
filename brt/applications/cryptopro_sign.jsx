@@ -6,7 +6,7 @@ import { useIntl } from 'umi';
 import ccpa from 'crypto-pro-cadesplugin';
 
 const FileSignatureCryptoPro = (props) => {
-  const { uplFile, setUplFile, base64, sigBase64, setBase64, setSigBase64, showUploadButton, fileType, browserPluginOn, setBrowserPluginOn } = props;
+  const { uplFile, setUplFile, base64, sigBase64, setBase64, setSigBase64, showUploadButton, fileType, browserPluginOn, setBrowserPluginOn, signReset } = props;
   const [listSert, setListSert] = useState([{ value: 'подпись', label: 'подпись' }]);
   const [thumbprint, setThumbprint] = useState();
   const [certselect, setCertSelect] = useState(false);
@@ -32,6 +32,7 @@ const FileSignatureCryptoPro = (props) => {
       setShowSignButton(true)
     }
   },[base64])
+
   const aboutPlugin = async () => {
     try {
       const certsApi = await ccpa();
@@ -76,6 +77,7 @@ const FileSignatureCryptoPro = (props) => {
   };
 
   const Sign = async () => {
+    try {
     const certsApi = await ccpa();
     //  const certsList = await certsApi.getCertsList();
 
@@ -93,6 +95,17 @@ const FileSignatureCryptoPro = (props) => {
     setCertMake('none');
     setCertSelect(false);
     setSaveShow('block');
+  } catch (e) {
+    console.log(e);
+    message.info(e);
+    signReset();
+    setCertSelect(false)
+    setCertMake('none')
+    setSaveShow('none')
+    setThumbprint()
+    setListSert([{ value: 'подпись', label: 'подпись' }])
+    setShowSignButton(true)
+  }
   };
 
   const base64ToFile = (base64String, mimeType, fileName) => {
