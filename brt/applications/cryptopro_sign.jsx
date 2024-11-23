@@ -6,7 +6,19 @@ import { useIntl } from 'umi';
 import ccpa from 'crypto-pro-cadesplugin';
 
 const FileSignatureCryptoPro = (props) => {
-  const { uplFile, setUplFile, base64, sigBase64, setBase64, setSigBase64, showUploadButton, fileType, browserPluginOn, setBrowserPluginOn, signReset } = props;
+  const {
+    uplFile,
+    setUplFile,
+    base64,
+    sigBase64,
+    setBase64,
+    setSigBase64,
+    showUploadButton,
+    fileType,
+    browserPluginOn,
+    setBrowserPluginOn,
+    signReset,
+  } = props;
   const [listSert, setListSert] = useState([{ value: 'подпись', label: 'подпись' }]);
   const [thumbprint, setThumbprint] = useState();
   const [certselect, setCertSelect] = useState(false);
@@ -15,24 +27,23 @@ const FileSignatureCryptoPro = (props) => {
   const [showSignButton, setShowSignButton] = useState(true);
   const { formatMessage } = useIntl();
 
-  console.log("base64: ", base64);
-  console.log("sigBase64: ", sigBase64);
+  console.log('base64: ', base64);
+  console.log('sigBase64: ', sigBase64);
   const upload_props = {
     listType: 'picture',
     maxCount: '1',
   };
 
   useEffect(() => {
-    if(base64 === undefined){
-      setCertSelect(false)
-      setCertMake('none')
-      setSaveShow('none')
-      setThumbprint()
-      setListSert([{ value: 'подпись', label: 'подпись' }])
-      setShowSignButton(true)
+    if (base64 === undefined) {
+      setCertSelect(false);
+      setCertMake('none');
+      setSaveShow('none');
+      setThumbprint();
+      setListSert([{ value: 'подпись', label: 'подпись' }]);
+      setShowSignButton(true);
     }
-  },[base64])
-
+  }, [base64]);
   const aboutPlugin = async () => {
     try {
       const certsApi = await ccpa();
@@ -135,25 +146,25 @@ const FileSignatureCryptoPro = (props) => {
   return (
     <>
       {!browserPluginOn ? (
-          <Button
-            onClick={() => {
-              console.log('link');
-              window.open('https://www.cryptopro.ru/products/cades/plugin/get_2_0');
-            }}
-          >
-            {formatMessage({
-                  id: 'core.cryptopro.CryptoProPlugIn',
-                  defaultMessage: 'Install CryptoPro Plugin',
-                })}
-          </Button>
+        <Button
+          onClick={() => {
+            console.log('link');
+            window.open('https://www.cryptopro.ru/products/cades/plugin/get_2_0');
+          }}
+        >
+          {formatMessage({
+            id: 'core.cryptopro.CryptoProPlugIn',
+            defaultMessage: 'Install CryptoPro Plugin',
+          })}
+        </Button>
       ) : (
         <Space direction="vertical">
-          { showUploadButton ?
+          {showUploadButton ? (
             <Upload
               id="file"
               className={'file'}
               beforeUpload={(file) => {
-                if (fileType.includes(file.type) || fileType.includes("any")) {
+                if (fileType.includes(file.type) || fileType.includes('any')) {
                   //    if (file.type !== 'text/xml') {
                   console.log('ItIS XML');
                   setUplFile(file);
@@ -187,22 +198,20 @@ const FileSignatureCryptoPro = (props) => {
                 })}
               </Button>
             </Upload>
-            :
-            showSignButton ?
-              <Button
-                onClick={() => {
-                  setShowSignButton(false);
-                  setCertSelect(true);
-                }}
-              >
-                {formatMessage({
-                  id: 'core.cryptopro.SignFile',
-                  defaultMessage: 'Sign File',
-                })}
-              </Button>
-              : null
-          }
-          { certselect ?
+          ) : showSignButton ? (
+            <Button
+              onClick={() => {
+                setShowSignButton(false);
+                setCertSelect(true);
+              }}
+            >
+              {formatMessage({
+                id: 'core.cryptopro.SignFile',
+                defaultMessage: 'Sign File',
+              })}
+            </Button>
+          ) : null}
+          {certselect ? (
             <Select
               name="thumbprint"
               onSelect={(e) => {
@@ -218,30 +227,31 @@ const FileSignatureCryptoPro = (props) => {
                 defaultMessage: 'Sign',
               })}
             />
-            : <></>
-          }
-          { sigBase64 === undefined ?
+          ) : (
+            <></>
+          )}
+          {sigBase64 === undefined ? (
             <Button onClick={Sign} style={{ display: certMake }}>
-              <UploadOutlined style={{padding: '2px 5px'}} />
+              <UploadOutlined style={{ padding: '2px 5px' }} />
               {formatMessage({
                 id: 'core.cryptopro.Sign',
                 defaultMessage: 'Sign',
               })}
             </Button>
-            :
+          ) : (
             <Button
               onClick={() => {
                 base64ToFile(sigBase64, '', uplFile.name + '.sig');
               }}
               style={{ display: saveShow }}
             >
-              <SaveOutlined style={{padding: '2px 5px'}} />
+              <SaveOutlined style={{ padding: '2px 5px' }} />
               {formatMessage({
                 id: 'core.cryptopro.Save',
                 defaultMessage: 'Save',
               })}
             </Button>
-          }
+          )}
         </Space>
       )}
     </>

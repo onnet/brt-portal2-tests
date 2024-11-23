@@ -63,7 +63,7 @@ const СustomsWarehouse = (props) => {
   const [methodSelected, setMethodSelected] = useState('block');
   const [signSelected, setSignSelected] = useState(false);
   const [uploadSelected, setUploadSelected] = useState(false);
-  const [fileSelected, setFileSelected] = useState("none");
+  const [fileSelected, setFileSelected] = useState('none');
   const [browserPluginOn, setBrowserPluginOn] = useState(false);
 
   useEffect(() => {
@@ -114,10 +114,10 @@ const СustomsWarehouse = (props) => {
     setSigBase64();
     setCertCheckShow('none');
     setCertCheckResult(false);
-    setMethodSelected("block");
+    setMethodSelected('block');
     setSignSelected(false);
     setUploadSelected(false);
-    setFileSelected("none");
+    setFileSelected('none');
   };
 
   const cryptoRequests = async () => {
@@ -173,10 +173,10 @@ const СustomsWarehouse = (props) => {
     setSigBase64();
     setCertCheckShow('none');
     setCertCheckResult(false);
-    setMethodSelected("block");
+    setMethodSelected('block');
     setSignSelected(false);
     setUploadSelected(false);
-    setFileSelected("none");
+    setFileSelected('none');
   };
 
   const signReset = () => {
@@ -460,7 +460,7 @@ const СustomsWarehouse = (props) => {
                       <Upload
                         id="declaration_xml_id"
                         className={'declaration_I70_xml_class'}
-                        style={{maxWidth: 400}}
+                        style={{ maxWidth: 400 }}
                         beforeUpload={(file) => {
                           if (file.type === 'text/xml') {
                             //    if (file.type !== 'text/xml') {
@@ -468,7 +468,7 @@ const СustomsWarehouse = (props) => {
                             setUplFile(file);
                             const reader = new FileReader();
                             reader.onload = (e) => {
-                              setFileSelected("block");
+                              setFileSelected('block');
                               setBase64(e.target.result.split(',')[1]);
                             };
                             reader.readAsDataURL(file);
@@ -486,10 +486,10 @@ const СustomsWarehouse = (props) => {
                           setSigBase64();
                           setCertCheckShow('none');
                           setCertCheckResult(false);
-                          setMethodSelected("block");
+                          setMethodSelected('block');
                           setSignSelected(false);
                           setUploadSelected(false);
-                          setFileSelected("none");
+                          setFileSelected('none');
                           return false;
                         }}
                         fileList={uplFile ? [uplFile] : []}
@@ -503,12 +503,8 @@ const СustomsWarehouse = (props) => {
                         </Button>
                       </Upload>
                     </Form.Item>
-                    <div style={{display: fileSelected }}>
-                      <Flex wrap
-                        gap="middle"
-                        justify='space-left'
-                        align="flex-start"
-                      >
+                    <div style={{ display: fileSelected }}>
+                      <Flex wrap gap="middle" justify="space-left" align="flex-start">
                         <Form.Item
                           name="declaration_sig_file"
                           rules={[
@@ -531,7 +527,7 @@ const СustomsWarehouse = (props) => {
                                 setUplSigFile(sig_file);
                                 const sig_reader = new FileReader();
                                 sig_reader.onload = (e) => {
-                                  setMethodSelected("none");
+                                  setMethodSelected('none');
                                   setSignSelected(false);
                                   setUploadSelected(true);
                                   setSigBase64(e.target.result.split(',')[1]);
@@ -548,10 +544,10 @@ const СustomsWarehouse = (props) => {
                               setSigBase64();
                               setCertCheckShow('none');
                               setCertCheckResult(false);
-                              setMethodSelected("block");
+                              setMethodSelected('block');
                               setSignSelected(false);
                               setUploadSelected(false);
-                              setFileSelected("block");
+                              setFileSelected('block');
                               return false;
                             }}
                             fileList={uplSigFile ? [uplSigFile] : []}
@@ -565,16 +561,17 @@ const СustomsWarehouse = (props) => {
                             </Button>
                           </Upload>
                         </Form.Item>
-                        <span style={{ paddingTop: 6, display: methodSelected }}>{formatMessage({
-                                id: 'core.customs_warehouse.OR',
-                                defaultMessage: 'OR',
-                              })}
+                        <span style={{ paddingTop: 6, display: methodSelected }}>
+                          {formatMessage({
+                            id: 'core.customs_warehouse.OR',
+                            defaultMessage: 'OR',
+                          })}
                         </span>
                         <Form.Item
                           name="sing_button"
                           hidden={uploadSelected}
                           onClick={() => {
-                            setMethodSelected("none");
+                            setMethodSelected('none');
                             if (browserPluginOn) {
                               setSignSelected(true);
                               setUploadSelected(false);
@@ -589,7 +586,7 @@ const СustomsWarehouse = (props) => {
                             uplFile={uplFile}
                             setUplFile={setUplFile}
                             showUploadButton={false}
-                            fileType={["application/pdf","text/xml","application/rtf","any"]}
+                            fileType={['application/pdf', 'text/xml', 'application/rtf', 'any']}
                             browserPluginOn={browserPluginOn}
                             setBrowserPluginOn={setBrowserPluginOn}
                             signReset={signReset}
@@ -611,7 +608,7 @@ const СustomsWarehouse = (props) => {
                     />
                   )}
                 </Flex>
-                
+
                 {/*  <SelectCert /> */}
                 <Form.Item
                   name="date"

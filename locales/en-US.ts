@@ -517,7 +517,7 @@ export default {
   'core.customs_warehouse.Custom': 'Custom CSW',
   'core.customs_warehouse.requests': 'Customs Warehouse Requests',
   'core.customs_warehouse.add_new_request': 'Add new Customs Warehouse Application',
-  'core.customs_warehouse.OR': "OR",
+  'core.customs_warehouse.OR': 'OR',
   'core.DontHaveContainer': "Haven't containers",
   'core.transport_services.CreatedDate': 'Created Date',
   'core.transport_services.Application_state': 'State',
