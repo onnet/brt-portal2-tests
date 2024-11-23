@@ -36,6 +36,7 @@ import { useMediaQuery } from 'react-responsive';
 //import SelectCert from './cryptopro_sign';
 import { zbrtCustomsWarehouseApplications, zbrtCustomsWarehouseCrypto } from '../../services/zbrt';
 import styles from '../style.less';
+import FileSignatureCryptoPro from './cryptopro_sign';
 
 //const { RangePicker } = DatePicker;
 
@@ -57,6 +58,10 @@ const СustomsWarehouse = (props) => {
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
   const [certCheckShow, setCertCheckShow] = useState('none');
   const [certCheckResult, setCertCheckResult] = useState(false);
+  const [methodSelected, setMethodSelected] = useState('block');
+  const [signSelected, setSignSelected] = useState(false);
+  const [uploadSelected, setUploadSelected] = useState(false);
+  const [fileSelected, setFileSelected] = useState("none");
 
   useEffect(() => {
     if (kz_account.data) SetAppListState();
@@ -104,6 +109,12 @@ const СustomsWarehouse = (props) => {
     setBase64();
     setUplSigFile(false);
     setSigBase64();
+    setCertCheckShow('none');
+    setCertCheckResult(false);
+    setMethodSelected("block");
+    setSignSelected(false);
+    setUploadSelected(false);
+    setFileSelected("none");
   };
 
   const cryptoRequests = async () => {
@@ -123,8 +134,8 @@ const СustomsWarehouse = (props) => {
       data: DataBag,
     }).then((response) => {
       console.log(response);
-      setCertCheckShow('block');
       setCertCheckResult(response.data.Results[0].VerificationResults[0].Result);
+      setCertCheckShow('block');
       //  message.info(`Sing with declaration XML I70 successfully check.`);
     });
   };
@@ -156,6 +167,12 @@ const СustomsWarehouse = (props) => {
     setBase64();
     setUplSigFile(false);
     setSigBase64();
+    setCertCheckShow('none');
+    setCertCheckResult(false);
+    setMethodSelected("block");
+    setSignSelected(false);
+    setUploadSelected(false);
+    setFileSelected("none");
   };
 
   const upload_props = {
@@ -431,6 +448,7 @@ const СustomsWarehouse = (props) => {
                       <Upload
                         id="declaration_xml_id"
                         className={'declaration_I70_xml_class'}
+                        style={{maxWidth: 400}}
                         beforeUpload={(file) => {
                           if (file.type === 'text/xml') {
                             //    if (file.type !== 'text/xml') {
@@ -438,6 +456,7 @@ const СustomsWarehouse = (props) => {
                             setUplFile(file);
                             const reader = new FileReader();
                             reader.onload = (e) => {
+                              setFileSelected("block");
                               setBase64(e.target.result.split(',')[1]);
                             };
                             reader.readAsDataURL(file);
@@ -451,8 +470,14 @@ const СustomsWarehouse = (props) => {
                         }}
                         onRemove={(file) => {
                           setUplFile(false);
+                          setBase64();
+                          setSigBase64();
                           setCertCheckShow('none');
                           setCertCheckResult(false);
+                          setMethodSelected("block");
+                          setSignSelected(false);
+                          setUploadSelected(false);
+                          setFileSelected("none");
                           return false;
                         }}
                         fileList={uplFile ? [uplFile] : []}
@@ -466,53 +491,94 @@ const СustomsWarehouse = (props) => {
                         </Button>
                       </Upload>
                     </Form.Item>
-                    <Form.Item
-                      name="declaration_sig_file"
-                      rules={[
-                        {
-                          required: true,
-                          message: formatMessage({
-                            id: 'core.customs_warehouse.declaration_sig',
-                            defaultMessage: 'Please enter signature file',
-                          }),
-                        },
-                      ]}
-                    >
-                      <Upload
-                        id="declaration_sig_file_id"
-                        className={'declaration_sig_file_class'}
-                        beforeUpload={(sig_file) => {
-                          const type = sig_file.name.split('.');
-                          if (sig_file.type === 'text/sig' || type[type.length - 1] === 'sig') {
-                            setUplSigFile(sig_file);
-                            const sig_reader = new FileReader();
-                            sig_reader.onload = (e) => {
-                              setSigBase64(e.target.result.split(',')[1]);
-                            };
-                            sig_reader.readAsDataURL(sig_file);
-                            return false;
-                          } else {
-                            message.error(`${sig_file.name} is not a Signature file`);
-                            return Upload.LIST_IGNORE;
-                          }
-                        }}
-                        onRemove={(file) => {
-                          setUplSigFile(false);
-                          setCertCheckShow('none');
-                          setCertCheckResult(false);
-                          return false;
-                        }}
-                        fileList={uplSigFile ? [uplSigFile] : []}
-                        {...upload_props}
+                    <div style={{display: fileSelected }}>
+                      <Flex wrap
+                        gap="middle"
+                        justify='space-left'
                       >
-                        <Button icon={<UploadOutlined />}>
-                          {formatMessage({
-                            id: 'core.customs_warehouse.declaration_sig',
-                            defaultMessage: 'Upload signature file',
-                          })}
-                        </Button>
-                      </Upload>
-                    </Form.Item>
+                        <Form.Item
+                          name="declaration_sig_file"
+                          rules={[
+                            {
+                              required: true,
+                              message: formatMessage({
+                                id: 'core.customs_warehouse.declaration_sig',
+                                defaultMessage: 'Please enter signature file',
+                              }),
+                            },
+                          ]}
+                          hidden={signSelected}
+                        >
+                          <Upload
+                            id="declaration_sig_file_id"
+                            className={'declaration_sig_file_class'}
+                            beforeUpload={(sig_file) => {
+                              const type = sig_file.name.split('.');
+                              if (sig_file.type === 'text/sig' || type[type.length - 1] === 'sig') {
+                                setUplSigFile(sig_file);
+                                const sig_reader = new FileReader();
+                                sig_reader.onload = (e) => {
+                                  setMethodSelected("none");
+                                  setSignSelected(false);
+                                  setUploadSelected(true);
+                                  setSigBase64(e.target.result.split(',')[1]);
+                                };
+                                sig_reader.readAsDataURL(sig_file);
+                                return false;
+                              } else {
+                                message.error(`${sig_file.name} is not a Signature file`);
+                                return Upload.LIST_IGNORE;
+                              }
+                            }}
+                            onRemove={(file) => {
+                              setUplSigFile(false);
+                              setSigBase64();
+                              setCertCheckShow('none');
+                              setCertCheckResult(false);
+                              setMethodSelected("block");
+                              setSignSelected(false);
+                              setUploadSelected(false);
+                              setFileSelected("block");
+                              return false;
+                            }}
+                            fileList={uplSigFile ? [uplSigFile] : []}
+                            {...upload_props}
+                          >
+                            <Button icon={<UploadOutlined />}>
+                              {formatMessage({
+                                id: 'core.customs_warehouse.declaration_sig',
+                                defaultMessage: 'Upload signature file',
+                              })}
+                            </Button>
+                          </Upload>
+                        </Form.Item>
+                        <span style={{ paddingTop: 6, display: methodSelected }}>{formatMessage({
+                                id: 'core.customs_warehouse.OR',
+                                defaultMessage: 'OR',
+                              })}
+                        </span>
+                        <Form.Item
+                          name="sing_button"
+                          hidden={uploadSelected}
+                          onClick={() => {
+                            setMethodSelected("none");
+                            setSignSelected(true);
+                            setUploadSelected(false);
+                          }}
+                        >
+                          <FileSignatureCryptoPro
+                            base64={base64}
+                            sigBase64={sigBase64}
+                            setBase64={setBase64}
+                            setSigBase64={setSigBase64}
+                            uplFile={uplFile}
+                            setUplFile={setUplFile}
+                            showUploadButton={false}
+                            fileType={["application/pdf","text/xml","application/rtf","any"]}
+                          />
+                        </Form.Item>
+                      </Flex>
+                    </div>
                   </Flex>
                   {certCheckResult === true ? (
                     <CheckCircleOutlined
@@ -524,6 +590,7 @@ const СustomsWarehouse = (props) => {
                     />
                   )}
                 </Flex>
+                
                 {/*  <SelectCert /> */}
                 <Form.Item
                   name="date"
