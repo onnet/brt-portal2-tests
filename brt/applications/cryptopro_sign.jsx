@@ -17,6 +17,7 @@ const FileSignatureCryptoPro = (props) => {
     fileType,
     browserPluginOn,
     setBrowserPluginOn,
+    signReset,
   } = props;
   const [listSert, setListSert] = useState([{ value: 'подпись', label: 'подпись' }]);
   const [thumbprint, setThumbprint] = useState();
@@ -43,6 +44,7 @@ const FileSignatureCryptoPro = (props) => {
       setShowSignButton(true);
     }
   }, [base64]);
+  
   const aboutPlugin = async () => {
     try {
       const certsApi = await ccpa();
@@ -87,6 +89,7 @@ const FileSignatureCryptoPro = (props) => {
   };
 
   const Sign = async () => {
+    try {
     const certsApi = await ccpa();
     //  const certsList = await certsApi.getCertsList();
 
@@ -104,6 +107,17 @@ const FileSignatureCryptoPro = (props) => {
     setCertMake('none');
     setCertSelect(false);
     setSaveShow('block');
+  } catch (e) {
+    console.log(e);
+    message.info(e);
+    signReset();
+    setCertSelect(false)
+    setCertMake('none')
+    setSaveShow('none')
+    setThumbprint()
+    setListSert([{ value: 'подпись', label: 'подпись' }])
+    setShowSignButton(true)
+  }
   };
 
   const base64ToFile = (base64String, mimeType, fileName) => {

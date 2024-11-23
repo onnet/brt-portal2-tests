@@ -24,6 +24,7 @@ import {
   Select,
   Table,
   Upload,
+  Spin
 } from 'antd';
 import { Fragment, useEffect, useState } from 'react';
 import Moment from 'react-moment';
@@ -57,6 +58,7 @@ const СustomsWarehouse = (props) => {
   const [isRequestDetailsDrawerVisible, setIsRequestDetailsDrawerVisible] = useState(false);
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
   const [certCheckShow, setCertCheckShow] = useState('none');
+  const [spinShow, setSpinShow] = useState('none');
   const [certCheckResult, setCertCheckResult] = useState(false);
   const [methodSelected, setMethodSelected] = useState('block');
   const [signSelected, setSignSelected] = useState(false);
@@ -127,7 +129,7 @@ const СustomsWarehouse = (props) => {
       declaration_xml_sig_file_type: uplSigFile?.type,
       declaration_xml_sig_file_base64: sigBase64,
     };
-
+    setSpinShow("block");
     zbrtCustomsWarehouseCrypto({
       method: 'POST',
       account_id: child_account?.data?.id || kz_account?.data?.id,
@@ -136,6 +138,7 @@ const СustomsWarehouse = (props) => {
     }).then((response) => {
       console.log(response);
       setCertCheckResult(response.data.Results[0].VerificationResults[0].Result);
+      setSpinShow("none");
       setCertCheckShow('block');
       //  message.info(`Sing with declaration XML I70 successfully check.`);
     });
@@ -174,6 +177,14 @@ const СustomsWarehouse = (props) => {
     setSignSelected(false);
     setUploadSelected(false);
     setFileSelected('none');
+  };
+
+  const signReset = () => {
+    setCertCheckShow('none');
+    setCertCheckResult(false);
+    setMethodSelected("block");
+    setSignSelected(false);
+    setUploadSelected(false);
   };
 
   const upload_props = {
@@ -578,6 +589,7 @@ const СustomsWarehouse = (props) => {
                             fileType={['application/pdf', 'text/xml', 'application/rtf', 'any']}
                             browserPluginOn={browserPluginOn}
                             setBrowserPluginOn={setBrowserPluginOn}
+                            signReset={signReset}
                           />
                         </Form.Item>
                       </Flex>
@@ -588,6 +600,9 @@ const СustomsWarehouse = (props) => {
                       style={{ fontSize: 48, color: 'green', display: certCheckShow }}
                     />
                   ) : (
+                    certCheckShow === "none" ?
+                    <Spin style={{display: spinShow }}/>
+                    :
                     <CloseCircleOutlined
                       style={{ fontSize: 48, color: 'red', display: certCheckShow }}
                     />
