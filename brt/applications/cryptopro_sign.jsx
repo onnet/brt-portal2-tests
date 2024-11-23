@@ -6,13 +6,12 @@ import { useIntl } from 'umi';
 import ccpa from 'crypto-pro-cadesplugin';
 
 const FileSignatureCryptoPro = (props) => {
-  const { uplFile, setUplFile, base64, sigBase64, setBase64, setSigBase64, showUploadButton, fileType } = props;
+  const { uplFile, setUplFile, base64, sigBase64, setBase64, setSigBase64, showUploadButton, fileType, browserPluginOn, setBrowserPluginOn } = props;
   const [listSert, setListSert] = useState([{ value: 'подпись', label: 'подпись' }]);
   const [thumbprint, setThumbprint] = useState();
   const [certselect, setCertSelect] = useState(false);
   const [certMake, setCertMake] = useState('none');
   const [saveShow, setSaveShow] = useState('none');
-  const [browserPluginOn, setBrowserPluginOn] = useState(false);
   const [showSignButton, setShowSignButton] = useState(true);
   const { formatMessage } = useIntl();
 
@@ -123,15 +122,17 @@ const FileSignatureCryptoPro = (props) => {
   return (
     <>
       {!browserPluginOn ? (
-        <Button
-          style={{ margin: 20, padding: 10 }}
-          onClick={() => {
-            console.log('link');
-            window.open('https://www.cryptopro.ru/products/cades/plugin/get_2_0');
-          }}
-        >
-          Установите CryptoPro Browser Plugin
-        </Button>
+          <Button
+            onClick={() => {
+              console.log('link');
+              window.open('https://www.cryptopro.ru/products/cades/plugin/get_2_0');
+            }}
+          >
+            {formatMessage({
+                  id: 'core.cryptopro.CryptoProPlugIn',
+                  defaultMessage: 'Install CryptoPro Plugin',
+                })}
+          </Button>
       ) : (
         <Space direction="vertical">
           { showUploadButton ?

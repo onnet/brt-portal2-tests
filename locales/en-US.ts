@@ -501,6 +501,7 @@ export default {
   'core.cryptopro.Save': 'Download Sign',
   'core.cryptopro.File': 'Upliad File for Sign',
   'core.cryptopro.SignFile': 'Sign File',
+  'core.cryptopro.CryptoProPlugIn': 'Install CryptoPro PlugIn',
   'core.new_applications': 'Applications',
   'core.customs_warehouse.Marking': 'Marking',
   'core.customs_warehouse.Change_of_owner': 'Change of owner',

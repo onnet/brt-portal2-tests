@@ -62,6 +62,7 @@ const СustomsWarehouse = (props) => {
   const [signSelected, setSignSelected] = useState(false);
   const [uploadSelected, setUploadSelected] = useState(false);
   const [fileSelected, setFileSelected] = useState("none");
+  const [browserPluginOn, setBrowserPluginOn] = useState(false);
 
   useEffect(() => {
     if (kz_account.data) SetAppListState();
@@ -495,6 +496,7 @@ const СustomsWarehouse = (props) => {
                       <Flex wrap
                         gap="middle"
                         justify='space-left'
+                        align="flex-start"
                       >
                         <Form.Item
                           name="declaration_sig_file"
@@ -562,8 +564,10 @@ const СustomsWarehouse = (props) => {
                           hidden={uploadSelected}
                           onClick={() => {
                             setMethodSelected("none");
-                            setSignSelected(true);
-                            setUploadSelected(false);
+                            if (browserPluginOn) {
+                              setSignSelected(true);
+                              setUploadSelected(false);
+                            }
                           }}
                         >
                           <FileSignatureCryptoPro
@@ -575,6 +579,8 @@ const СustomsWarehouse = (props) => {
                             setUplFile={setUplFile}
                             showUploadButton={false}
                             fileType={["application/pdf","text/xml","application/rtf","any"]}
+                            browserPluginOn={browserPluginOn}
+                            setBrowserPluginOn={setBrowserPluginOn}
                           />
                         </Form.Item>
                       </Flex>
