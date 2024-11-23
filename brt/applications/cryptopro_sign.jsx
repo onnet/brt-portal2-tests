@@ -44,6 +44,7 @@ const FileSignatureCryptoPro = (props) => {
       setShowSignButton(true);
     }
   }, [base64]);
+  
   const aboutPlugin = async () => {
     try {
       const certsApi = await ccpa();
