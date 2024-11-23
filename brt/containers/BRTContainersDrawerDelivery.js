@@ -12,7 +12,6 @@ import gh_styles from '@/pages/brt-portal/components/HeaderSearch/globhead.less'
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import { dateToGregorian } from '@/pages/brt-portal/utils/subroutine';
-import BRTChildrenTable from '../components/BRTChildrenTable';
 import { columns } from './columns_at_terminal_for_delivery';
 
 const BRTContainersDrawerDelivery = (props) => {
@@ -42,7 +41,8 @@ const BRTContainersDrawerDelivery = (props) => {
   useEffect(() => {
     if (kz_account.data) {
       if (child_account.data && brt_child_account.data) setContainersState(child_account.data.id);
-      if (selectedApplicationRecord?.account_id !== undefined) setContainersState(selectedApplicationRecord?.account_id);
+      if (selectedApplicationRecord?.account_id !== undefined)
+        setContainersState(selectedApplicationRecord?.account_id);
     }
   }, [selectedApplicationRecord]);
 

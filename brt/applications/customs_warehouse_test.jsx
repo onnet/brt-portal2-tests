@@ -384,7 +384,7 @@ const СustomsWarehouse = (props) => {
                   uplFile={uplFile}
                   setUplFile={setUplFile}
                   showUploadButton={true}
-                  fileType={["application/pdf","text/xml","application/rtf","any"]}
+                  fileType={['application/pdf', 'text/xml', 'application/rtf', 'any']}
                 />
                 <Form.Item
                   name="date"

@@ -287,12 +287,13 @@ const TransportServices = (props) => {
         for (let i = 0; i < record.containers?.length; i++) {
           cont = cont + record.containers[i].name + ', ';
         }
-        return <Tooltip title={cont.slice(0, -2)}>{
-          cont.slice(0, -2).length > 24 ? 
-            cont.slice(0, -2).substring(0,24) + "..."
-            :
-            cont.slice(0, -2)
-          }</Tooltip>;
+        return (
+          <Tooltip title={cont.slice(0, -2)}>
+            {cont.slice(0, -2).length > 24
+              ? cont.slice(0, -2).substring(0, 24) + '...'
+              : cont.slice(0, -2)}
+          </Tooltip>
+        );
       },
       ellipsis: true,
     },

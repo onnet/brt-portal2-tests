@@ -122,7 +122,7 @@ const Items = (props) => {
     truckWeight,
     child_account,
   } = props;
-  
+
   const { formatMessage } = useIntl();
 
   const downtimeOptions = [
@@ -217,26 +217,27 @@ const Items = (props) => {
               style={{ display: cntCardDisplay }}
             >
               <Space direction="vertical">
-                { child_account.data ?
-                <Space.Compact>
-                  <Button
-                    type="primary"
-                    style={{ height: 40 }}
-                    onClick={() => {
-                      setIsBRTContainersDrawerDeliveryVisible(true);
-                    }}
-                  >
-                    {
-                      //    onClick={setContainersState}>
-                    }
-                    {formatMessage({
-                      id: 'core.Delivery.add_container',
-                      defaultMessage: 'Add Container',
-                    })}
-                  </Button>
-                </Space.Compact>
-                : <></>
-                }
+                {child_account.data ? (
+                  <Space.Compact>
+                    <Button
+                      type="primary"
+                      style={{ height: 40 }}
+                      onClick={() => {
+                        setIsBRTContainersDrawerDeliveryVisible(true);
+                      }}
+                    >
+                      {
+                        //    onClick={setContainersState}>
+                      }
+                      {formatMessage({
+                        id: 'core.Delivery.add_container',
+                        defaultMessage: 'Add Container',
+                      })}
+                    </Button>
+                  </Space.Compact>
+                ) : (
+                  <></>
+                )}
                 <Table
                   style={{ display: cntTableDisplay }}
                   dataSource={cntSelectedData}
@@ -255,26 +256,27 @@ const Items = (props) => {
               style={{ display: crgCardDisplay }}
             >
               <Space direction="vertical">
-                { child_account.data ?
-                <Space.Compact>
-                  <Button
-                    type="primary"
-                    style={{ height: 40 }}
-                    onClick={() => {
-                      setIsBRTCargoesDrawerDeliveryVisible(true);
-                    }}
-                  >
-                    {
-                      //    onClick={setContainersState}>
-                    }
-                    {formatMessage({
-                      id: 'core.Delivery.add_cargoes',
-                      defaultMessage: 'Add Cargoes',
-                    })}
-                  </Button>
-                </Space.Compact>
-                : <></>
-                }
+                {child_account.data ? (
+                  <Space.Compact>
+                    <Button
+                      type="primary"
+                      style={{ height: 40 }}
+                      onClick={() => {
+                        setIsBRTCargoesDrawerDeliveryVisible(true);
+                      }}
+                    >
+                      {
+                        //    onClick={setContainersState}>
+                      }
+                      {formatMessage({
+                        id: 'core.Delivery.add_cargoes',
+                        defaultMessage: 'Add Cargoes',
+                      })}
+                    </Button>
+                  </Space.Compact>
+                ) : (
+                  <></>
+                )}
                 <Table
                   style={{ display: crgTableDisplay }}
                   dataSource={crgSelectedData}
