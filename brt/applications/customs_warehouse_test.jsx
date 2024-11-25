@@ -39,6 +39,7 @@ const СustomsWarehouse = (props) => {
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
   const [isRequestDetailsDrawerVisible, setIsRequestDetailsDrawerVisible] = useState(false);
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
+  const [browserPluginOn, setBrowserPluginOn] = useState(false);
 
   useEffect(() => {
     if (kz_account.data) SetAppListState();
@@ -57,6 +58,10 @@ const СustomsWarehouse = (props) => {
       })
       .catch(() => console.log('Oops zbrtCustomsWarehouseApplications errors!'));
   }
+
+  const signReset = () => {
+
+  };
 
   const onFinish = (values) => {
     console.log('values: ', values);
@@ -385,6 +390,9 @@ const СustomsWarehouse = (props) => {
                   setUplFile={setUplFile}
                   showUploadButton={true}
                   fileType={['application/pdf', 'text/xml', 'application/rtf', 'any']}
+                  browserPluginOn={browserPluginOn}
+                  setBrowserPluginOn={setBrowserPluginOn}
+                  signReset={signReset}
                 />
                 <Form.Item
                   name="date"

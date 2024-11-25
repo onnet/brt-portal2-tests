@@ -268,6 +268,17 @@ export async function ext_other_request(params) {
   return result;
 }
 
+export async function extCheckCrypto(params) {
+  const redux_state = getDvaApp()._store.getState();
+  const API_URL_V2 = redux_state.settings.crossbarUrlV2;
+  const result = request(`${API_URL_V2}/zcrypto/crypto`, {
+    method: 'POST',
+    data: params,
+  });
+  return result;
+//  return kzRequest(`${accountsUrl(params)}/zcrypto/crypto`, params);
+}
+
 export function AccountSMTPLog(params) {
   return kzRequest(`${accountsUrl(params)}/notifications/smtplog`, params);
 }
