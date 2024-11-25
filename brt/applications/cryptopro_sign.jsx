@@ -18,6 +18,7 @@ const FileSignatureCryptoPro = (props) => {
     browserPluginOn,
     setBrowserPluginOn,
     signReset,
+    style,
   } = props;
   const [listSert, setListSert] = useState([{ value: 'подпись', label: 'подпись' }]);
   const [thumbprint, setThumbprint] = useState();
@@ -152,6 +153,7 @@ const FileSignatureCryptoPro = (props) => {
             console.log('link');
             window.open('https://www.cryptopro.ru/products/cades/plugin/get_2_0');
           }}
+          style={style}
         >
           {formatMessage({
             id: 'core.cryptopro.CryptoProPlugIn',
@@ -192,7 +194,9 @@ const FileSignatureCryptoPro = (props) => {
               fileList={uplFile ? [uplFile] : []}
               {...upload_props}
             >
-              <Button icon={<UploadOutlined />}>
+              <Button icon={<UploadOutlined />}
+                style={style}
+              >
                 {formatMessage({
                   id: 'core.cryptopro.File',
                   defaultMessage: 'Upload File',
@@ -205,6 +209,7 @@ const FileSignatureCryptoPro = (props) => {
                 setShowSignButton(false);
                 setCertSelect(true);
               }}
+              style={style}
             >
               {formatMessage({
                 id: 'core.cryptopro.SignFile',
@@ -231,28 +236,35 @@ const FileSignatureCryptoPro = (props) => {
           ) : (
             <></>
           )}
-          {sigBase64 === undefined ? (
-            <Button onClick={Sign} style={{ display: certMake }}>
-              <UploadOutlined style={{ padding: '2px 5px' }} />
-              {formatMessage({
-                id: 'core.cryptopro.Sign',
-                defaultMessage: 'Sign',
-              })}
-            </Button>
-          ) : (
-            <Button
-              onClick={() => {
-                base64ToFile(sigBase64, '', uplFile.name + '.sig');
-              }}
-              style={{ display: saveShow }}
-            >
-              <SaveOutlined style={{ padding: '2px 5px' }} />
-              {formatMessage({
-                id: 'core.cryptopro.Save',
-                defaultMessage: 'Save',
-              })}
-            </Button>
-          )}
+          {sigBase64 === undefined ?
+            certMake === "block" ? (
+              <Button onClick={Sign}
+                style={style}
+              >
+                <UploadOutlined style={{ padding: '2px 5px' }} />
+                {formatMessage({
+                  id: 'core.cryptopro.Sign',
+                  defaultMessage: 'Sign',
+                })}
+              </Button> )
+              : <></>
+            :
+            saveShow === "block" ? (
+              <Button
+                onClick={() => {
+                  base64ToFile(sigBase64, '', uplFile.name + '.sig');
+                }}
+                style={style}
+              >
+                <SaveOutlined style={{ padding: '2px 5px' }} />
+                {formatMessage({
+                  id: 'core.cryptopro.Save',
+                  defaultMessage: 'Save',
+                })}
+              </Button>
+              )
+              : <></>
+          }
         </Space>
       )}
     </>

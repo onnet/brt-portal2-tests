@@ -590,6 +590,7 @@ const СustomsWarehouse = (props) => {
                             browserPluginOn={browserPluginOn}
                             setBrowserPluginOn={setBrowserPluginOn}
                             signReset={signReset}
+                            style={{}}
                           />
                         </Form.Item>
                       </Flex>
