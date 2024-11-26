@@ -97,6 +97,7 @@ const FileSignatureCryptoPro = (props) => {
       setCertSelect(false);
       setSaveShow('block');
     } catch (e) {
+      console.log(e);
       message.info("Error");
       signReset();
       setCertSelect(false)
