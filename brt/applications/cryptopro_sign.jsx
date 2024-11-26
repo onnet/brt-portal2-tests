@@ -84,7 +84,7 @@ const FileSignatureCryptoPro = (props) => {
       setCertMake('block');
     } catch (e) {
       console.log(e);
-      message.info("Error");
+      message.info("Something went wrong");
     }
   };
 
@@ -98,7 +98,7 @@ const FileSignatureCryptoPro = (props) => {
       setSaveShow('block');
     } catch (e) {
       console.log(e);
-      message.info("Error");
+      message.info("Something went wrong");
       signReset();
       setCertSelect(false)
       setCertMake('none')
