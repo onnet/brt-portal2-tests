@@ -73,10 +73,8 @@ const FileSignatureCryptoPro = (props) => {
   const setSertificate = async () => {
     try {
       setSaveShow('none');
-      
       const certsApi = await ccpa();
       const certsList = await certsApi.getCertsList();
-
       const list = certsList.map(({ subjectInfo, thumbprint }, index) => ({
         value: thumbprint,
         label: subjectInfo,
