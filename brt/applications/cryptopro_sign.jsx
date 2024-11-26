@@ -75,7 +75,6 @@ const FileSignatureCryptoPro = (props) => {
       setSaveShow('none');
       const certsApi = await ccpa();
       const certsList = await certsApi.getCertsList();
-
       const list = certsList.map(({ subjectInfo, thumbprint }, index) => ({
         value: thumbprint,
         label: subjectInfo,
@@ -85,40 +84,29 @@ const FileSignatureCryptoPro = (props) => {
       setCertMake('block');
     } catch (e) {
       console.log(e);
-      message.info(e);
+      message.info("Something went wrong");
     }
   };
 
   const Sign = async () => {
     try {
-    const certsApi = await ccpa();
-    //  const certsList = await certsApi.getCertsList();
-
-    //  const list = certsList.map(({subjectInfo, thumbprint}, index) => ({
-    //    value: thumbprint,
-    //    label: subjectInfo,
-    //    key: index
-    //  }));
-    //  setListSert(list);
-    //  console.log(list);
-
-    const sign = await certsApi.signBase64(thumbprint, base64);
-    console.log(sign);
-    setSigBase64(sign);
-    setCertMake('none');
-    setCertSelect(false);
-    setSaveShow('block');
-  } catch (e) {
-    console.log(e);
-    message.info(e);
-    signReset();
-    setCertSelect(false)
-    setCertMake('none')
-    setSaveShow('none')
-    setThumbprint()
-    setListSert([{ value: 'подпись', label: 'подпись' }])
-    setShowSignButton(true)
-  }
+      const certsApi = await ccpa();
+      const sign = await certsApi.signBase64(thumbprint, base64);
+      setSigBase64(sign);
+      setCertMake('none');
+      setCertSelect(false);
+      setSaveShow('block');
+    } catch (e) {
+      console.log(e);
+      message.info("Something went wrong");
+      signReset();
+      setCertSelect(false)
+      setCertMake('none')
+      setSaveShow('none')
+      setThumbprint()
+      setListSert([{ value: 'подпись', label: 'подпись' }])
+      setShowSignButton(true)
+    }
   };
 
   const base64ToFile = (base64String, mimeType, fileName) => {
@@ -227,7 +215,7 @@ const FileSignatureCryptoPro = (props) => {
               }}
               onClick={setSertificate}
               options={listSert}
-              style={{ minWidth: 200, maxWidth: 400 }}
+              style={{ minWidth: 200, maxWidth: 400, marginBottom: 20 }}
               placeholder={formatMessage({
                 id: 'core.cryptopro.Placeholder',
                 defaultMessage: 'Sign',
