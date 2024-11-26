@@ -86,32 +86,19 @@ const FileSignatureCryptoPro = (props) => {
       setCertMake('block');
     } catch (e) {
       console.log(e);
-      message.info(e);
+      message.info("Error");
     }
   };
 
   const Sign = async () => {
     try {
       const certsApi = await ccpa();
-      console.log("Sign 1");
-      //  const certsList = await certsApi.getCertsList();
-
-      //  const list = certsList.map(({subjectInfo, thumbprint}, index) => ({
-      //    value: thumbprint,
-      //    label: subjectInfo,
-      //    key: index
-      //  }));
-      //  setListSert(list);
-      //  console.log(list);
-
       const sign = await certsApi.signBase64(thumbprint, base64);
-      console.log(sign);
       setSigBase64(sign);
       setCertMake('none');
       setCertSelect(false);
       setSaveShow('block');
     } catch (e) {
-      console.log(e);
       message.info("Error");
       signReset();
       setCertSelect(false)
