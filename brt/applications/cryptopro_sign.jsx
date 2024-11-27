@@ -28,8 +28,8 @@ const FileSignatureCryptoPro = (props) => {
   const [showSignButton, setShowSignButton] = useState(true);
   const { formatMessage } = useIntl();
 
-  console.log('base64: ', base64);
-  console.log('sigBase64: ', sigBase64);
+//  console.log('base64: ', base64);
+//  console.log('sigBase64: ', sigBase64);
   const upload_props = {
     listType: 'picture',
     maxCount: '1',
