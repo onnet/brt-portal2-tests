@@ -162,7 +162,7 @@ export default [
             path: '/int/brt/applications/customs_warehouse',
             component: './brt-portal/brt/applications/customs_warehouse',
           },
-/*          {
+          /*          {
             name: 'customs_warehouse_test',
             path: '/int/brt/applications/customs_warehouse_test',
             component: './brt-portal/brt/applications/customs_warehouse_test',

@@ -1,16 +1,16 @@
-import { UploadOutlined, CheckCircleOutlined, CloseCircleOutlined } from '@ant-design/icons';
-import { Button, Form, Tabs, Upload, message, Spin, Flex, Radio } from 'antd';
+import FileSignatureCryptoPro from '@/pages/brt-portal/brt/applications/cryptopro_sign';
+import { CheckCircleOutlined, CloseCircleOutlined, UploadOutlined } from '@ant-design/icons';
+import { Button, Flex, Form, message, Radio, Spin, Tabs, Upload } from 'antd';
 import { connect } from 'dva';
 import { useEffect, useState } from 'react';
 import { useIntl } from 'umi';
 import AccountPowerOfAttorneysTable from '../../brt/accounts/AccountPowerOfAttorneysTable';
 import {
+  zbrtCustomsWarehouseCrypto,
   zbrtUserUploadCPoAFileScan,
   zbrtUserUploadCPoAFileSigned,
   zbrtUserUploadMCHD64,
-  zbrtCustomsWarehouseCrypto,
 } from '../../services/zbrt';
-import FileSignatureCryptoPro from '@/pages/brt-portal/brt/applications/cryptopro_sign';
 
 const ResellerUploadUserMCHD = (props) => {
   const [, forceUpdate] = useState();
@@ -54,29 +54,31 @@ const ResellerUploadUserMCHD = (props) => {
       declaration_xml_sig_file_type: uplSigFile?.type,
       declaration_xml_sig_file_base64: sigBase64,
     };
-    setSpinShow("block");
+    setSpinShow('block');
     zbrtCustomsWarehouseCrypto({
       method: 'POST',
       account_id: account?.data?.id,
-//      owner_id: kz_account?.data?.id,
+      //      owner_id: kz_account?.data?.id,
       data: DataBag,
-    }).then((response) => {
-      console.log(response);
-      if(response?.data) {
-        setCertCheckResult(response.data.Results[0].VerificationResults[0].Result);
-        setCertCheckShow('block');
-        setSpinShow("none");
-      } else {
-        message.error(`Somethink went wrong!`);
+    })
+      .then((response) => {
+        console.log(response);
+        if (response?.data) {
+          setCertCheckResult(response.data.Results[0].VerificationResults[0].Result);
+          setCertCheckShow('block');
+          setSpinShow('none');
+        } else {
+          message.error(`Somethink went wrong!`);
+          setCertCheckResult(false);
+          setSpinShow('none');
+        }
+        //  message.info(`Sing with declaration XML I70 successfully check.`);
+      })
+      .catch((e) => {
+        console.log(e);
         setCertCheckResult(false);
-        setSpinShow("none");
-      }
-      //  message.info(`Sing with declaration XML I70 successfully check.`);
-    }).catch((e) => {
-      console.log(e);
-      setCertCheckResult(false);
-      message.error(`Somethink went wrong!`);
-    });
+        message.error(`Somethink went wrong!`);
+      });
   };
 
   useEffect(() => {
@@ -213,112 +215,107 @@ const ResellerUploadUserMCHD = (props) => {
       <Form form={formMCHD} name="power_of_attorney_mchd" layout1="inline" onFinish={onFinish}>
         <Flex wrap justify="space-between" align="center" gap="small">
           <Flex vertical>
-          <Form.Item
-            name="power_of_attorney_file"
-            rules={[
-              {
-                required: true,
-                message: formatMessage({
-                  id: 'ext.power_of_attorney_file',
-                  defaultMessage: 'Please enter power of attorney file',
-                }),
-              },
-            ]}
-          >
-            <Upload
-              id="power_of_attorney_mchd_file_id"
-              className={'power_of_attorney_file_class'}
-              beforeUpload={(file) => {
-                setUplFile(file);
-                setCertCheckResult(false);
-                const reader = new FileReader();
-                reader.onload = (e) => {
-                  setBase64(e.target.result.split(',')[1]);
-                };
-                reader.readAsDataURL(file);
-                if (file.type === 'text/xml') {
-                  console.log('ItIS XML');
-                  //              parser = new DOMParser();
-                  //xmlDoc = parser.parseFromString(text,"text/xml");
-                }
-                return false;
-              }}
-              onRemove={(file) => {
-                setUplFile(false);
-                setCertCheckShow('none');
-                setCertCheckResult(false);
-                return false;
-              }}
-              fileList={uplFile ? [uplFile] : []}
-              {...upload_props}
+            <Form.Item
+              name="power_of_attorney_file"
+              rules={[
+                {
+                  required: true,
+                  message: formatMessage({
+                    id: 'ext.power_of_attorney_file',
+                    defaultMessage: 'Please enter power of attorney file',
+                  }),
+                },
+              ]}
             >
-              <Button icon={<UploadOutlined />}>
-                {formatMessage({
-                  id: 'ext.Upload_power_of_attorney_mchd_file',
-                  defaultMessage: 'Upload MCHD file',
-                })}
-              </Button>
-            </Upload>
-          </Form.Item>
-          <div style={{ display: fileSelected }}>
-            <Flex wrap gap="middle" justify="space-left" align="flex-start">
-              <Form.Item
-                name="power_of_attorney_mchd_sig_file"
-                rules={[
-                  {
-                    required: true,
-                    message: formatMessage({
-                      id: 'ext.power_of_attorney_sig_file',
-                      defaultMessage: 'Please enter power of attorney signature file',
-                    }),
-                  },
-                ]}
+              <Upload
+                id="power_of_attorney_mchd_file_id"
+                className={'power_of_attorney_file_class'}
+                beforeUpload={(file) => {
+                  setUplFile(file);
+                  setCertCheckResult(false);
+                  const reader = new FileReader();
+                  reader.onload = (e) => {
+                    setBase64(e.target.result.split(',')[1]);
+                  };
+                  reader.readAsDataURL(file);
+                  if (file.type === 'text/xml') {
+                    console.log('ItIS XML');
+                    //              parser = new DOMParser();
+                    //xmlDoc = parser.parseFromString(text,"text/xml");
+                  }
+                  return false;
+                }}
+                onRemove={(file) => {
+                  setUplFile(false);
+                  setCertCheckShow('none');
+                  setCertCheckResult(false);
+                  return false;
+                }}
+                fileList={uplFile ? [uplFile] : []}
+                {...upload_props}
               >
-                <Upload
-                  id="power_of_attorney_mchd_sig_file_id"
-                  className={'power_of_attorney_sig_file_class'}
-                  beforeUpload={(sig_file) => {
-                    setUplSigFile(sig_file);
-                    setCertCheckResult(false);
-                    const sig_reader = new FileReader();
-                    sig_reader.onload = (e) => {
-                      setSigBase64(e.target.result.split(',')[1]);
-                    };
-                    sig_reader.readAsDataURL(sig_file);
-                    return false;
-                  }}
-                  onRemove={(file) => {
-                    setUplSigFile(false);
-                    setCertCheckShow('none');
-                    setCertCheckResult(false);
-                    return false;
-                  }}
-                  fileList={uplSigFile ? [uplSigFile] : []}
-                  {...upload_props}
+                <Button icon={<UploadOutlined />}>
+                  {formatMessage({
+                    id: 'ext.Upload_power_of_attorney_mchd_file',
+                    defaultMessage: 'Upload MCHD file',
+                  })}
+                </Button>
+              </Upload>
+            </Form.Item>
+            <div style={{ display: fileSelected }}>
+              <Flex wrap gap="middle" justify="space-left" align="flex-start">
+                <Form.Item
+                  name="power_of_attorney_mchd_sig_file"
+                  rules={[
+                    {
+                      required: true,
+                      message: formatMessage({
+                        id: 'ext.power_of_attorney_sig_file',
+                        defaultMessage: 'Please enter power of attorney signature file',
+                      }),
+                    },
+                  ]}
                 >
-                  <Button icon={<UploadOutlined />}>
-                    {formatMessage({
-                      id: 'ext.Upload_power_of_attorney_mchd_sig_file',
-                      defaultMessage: 'Upload MCHD Sign file',
-                    })}
-                  </Button>
-                </Upload>
-              </Form.Item>
+                  <Upload
+                    id="power_of_attorney_mchd_sig_file_id"
+                    className={'power_of_attorney_sig_file_class'}
+                    beforeUpload={(sig_file) => {
+                      setUplSigFile(sig_file);
+                      setCertCheckResult(false);
+                      const sig_reader = new FileReader();
+                      sig_reader.onload = (e) => {
+                        setSigBase64(e.target.result.split(',')[1]);
+                      };
+                      sig_reader.readAsDataURL(sig_file);
+                      return false;
+                    }}
+                    onRemove={(file) => {
+                      setUplSigFile(false);
+                      setCertCheckShow('none');
+                      setCertCheckResult(false);
+                      return false;
+                    }}
+                    fileList={uplSigFile ? [uplSigFile] : []}
+                    {...upload_props}
+                  >
+                    <Button icon={<UploadOutlined />}>
+                      {formatMessage({
+                        id: 'ext.Upload_power_of_attorney_mchd_sig_file',
+                        defaultMessage: 'Upload MCHD Sign file',
+                      })}
+                    </Button>
+                  </Upload>
+                </Form.Item>
               </Flex>
             </div>
           </Flex>
           {certCheckResult === true ? (
-            <CheckCircleOutlined
-              style={{ fontSize: 48, color: 'green', display: certCheckShow }}
-            />
-            ) : (
-              certCheckShow === "none" ?
-                <Spin style={{display: spinShow }}/>
-                :
-                <CloseCircleOutlined
-                  style={{ fontSize: 48, color: 'red', display: certCheckShow }}
-                />
-            )}
+            <CheckCircleOutlined style={{ fontSize: 48, color: 'green', display: certCheckShow }} />
+          ) : certCheckShow === 'none' ? (
+            <Spin style={{ display: spinShow }} />
+          ) : (
+            <CloseCircleOutlined style={{ fontSize: 48, color: 'red', display: certCheckShow }} />
+          )}
         </Flex>
         <Form.Item shouldUpdate>
           {() => (
@@ -354,7 +351,7 @@ const ResellerUploadUserMCHD = (props) => {
   const signReset = () => {
     setCertCheckShow('none');
     setCertCheckResult(false);
-    setMethodSelected("block");
+    setMethodSelected('block');
     setSignSelected(false);
     setUploadSelected(false);
   };
@@ -372,21 +369,19 @@ const ResellerUploadUserMCHD = (props) => {
         layout1="inline"
         onFinish={onFinishSigned}
         initialValues={{
-          "radio": "file"
+          radio: 'file',
         }}
       >
-        <Form.Item
-          name="radio"
-        >
+        <Form.Item name="radio">
           <Radio.Group onChange={onChangeSignType} value={signatoryType}>
-            <Radio value='file'>{
-              formatMessage({
+            <Radio value="file">
+              {formatMessage({
                 id: 'core.Upload_sign_dov_file',
                 defaultMessage: 'Upload signature file',
               })}
             </Radio>
-            <Radio value='sign'>{
-              formatMessage({
+            <Radio value="sign">
+              {formatMessage({
                 id: 'core.Upload_sign_dov_sign',
                 defaultMessage: 'Sign with CryptoPro',
               })}
@@ -444,11 +439,7 @@ const ResellerUploadUserMCHD = (props) => {
             </Form.Item>
             <div style={{ display: fileSelected }}>
               <Flex wrap gap="middle" justify="space-left" align="flex-start">
-                <Form.Item
-                  name="power_of_attorney_sig_file"
-                  hidden={signatoryType === 'sign'
-                  }
-                >
+                <Form.Item name="power_of_attorney_sig_file" hidden={signatoryType === 'sign'}>
                   <Upload
                     id="power_of_attorney_sig_file_id"
                     style={{ width: '100%' }}
@@ -475,7 +466,7 @@ const ResellerUploadUserMCHD = (props) => {
                       //  hidden={!!uplFile}
                       icon={<UploadOutlined />}
                       style={{}}
-                      >
+                    >
                       {formatMessage({
                         id: 'ext.Upload_power_of_attorney_sign_sig_file',
                         defaultMessage: 'Upload Signed file Sign',
@@ -485,15 +476,15 @@ const ResellerUploadUserMCHD = (props) => {
                 </Form.Item>
                 <Form.Item
                   name="sing_button"
-                  hidden={signatoryType === "file" }
+                  hidden={signatoryType === 'file'}
                   onClick={() => {
-                            setMethodSelected('none');
-                            if (browserPluginOn) {
-                              setSignSelected(true);
-                              setUploadSelected(false);
-                            }
-                          }}
-                          >
+                    setMethodSelected('none');
+                    if (browserPluginOn) {
+                      setSignSelected(true);
+                      setUploadSelected(false);
+                    }
+                  }}
+                >
                   <FileSignatureCryptoPro
                     base64={base64}
                     sigBase64={sigBase64}
@@ -507,41 +498,43 @@ const ResellerUploadUserMCHD = (props) => {
                     setBrowserPluginOn={setBrowserPluginOn}
                     signReset={signReset}
                     style={{}}
-                    />
+                  />
                 </Form.Item>
               </Flex>
             </div>
           </Flex>
           {certCheckResult === true ? (
-            <CheckCircleOutlined
-            style={{ fontSize: 48, color: 'green', display: certCheckShow }}
-            />
+            <CheckCircleOutlined style={{ fontSize: 48, color: 'green', display: certCheckShow }} />
+          ) : certCheckShow === 'none' ? (
+            <Spin style={{ display: spinShow }} />
           ) : (
-            certCheckShow === "none" ?
-            <Spin style={{display: spinShow }}/>
-            :
-            <CloseCircleOutlined
-            style={{ fontSize: 48, color: 'red', display: certCheckShow }}
-            />
+            <CloseCircleOutlined style={{ fontSize: 48, color: 'red', display: certCheckShow }} />
           )}
         </Flex>
         <Form.Item shouldUpdate>
           {() => {
             return (
-            <Button
-              type="primary"
-              htmlType="submit"
-              disabled={
-                !((certCheckResult && signatoryType === 'file') || (!certCheckResult && signatoryType === 'sign')) ||
-              //  !formSigned.isFieldsTouched(true) ||
-                !((uplSigFile && signatoryType === 'file') || (!uplSigFile && signatoryType === 'sign')) ||
-                !uplFile ||
-                formSigned.getFieldsError().filter(({ errors }) => errors.length).length > 0
-              }
-            >
-              {formatMessage({ id: 'core.Upload', defaultMessage: 'Upload' })}
-            </Button>
-          )}}
+              <Button
+                type="primary"
+                htmlType="submit"
+                disabled={
+                  !(
+                    (certCheckResult && signatoryType === 'file') ||
+                    (!certCheckResult && signatoryType === 'sign')
+                  ) ||
+                  //  !formSigned.isFieldsTouched(true) ||
+                  !(
+                    (uplSigFile && signatoryType === 'file') ||
+                    (!uplSigFile && signatoryType === 'sign')
+                  ) ||
+                  !uplFile ||
+                  formSigned.getFieldsError().filter(({ errors }) => errors.length).length > 0
+                }
+              >
+                {formatMessage({ id: 'core.Upload', defaultMessage: 'Upload' })}
+              </Button>
+            );
+          }}
         </Form.Item>
       </Form>
     ),
@@ -647,7 +640,7 @@ const ResellerUploadUserMCHD = (props) => {
         setSigBase64();
       }}
     />
-    ) 
+  );
 };
 
 export default connect(({ child_account, child_full_users }) => ({
