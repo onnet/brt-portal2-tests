@@ -1,4 +1,4 @@
-import { CheckOutlined, SendOutlined, WarningOutlined } from '@ant-design/icons';
+import { CheckOutlined, SendOutlined, WarningOutlined, IssuesCloseOutlined } from '@ant-design/icons';
 import { Button, Popconfirm, Table, Tooltip } from 'antd';
 
 import { zbrtDailyFeeTo1C, zbrtDailyFeeToDv } from '@/pages/brt-portal/services/zbrt';
@@ -121,6 +121,7 @@ const DataTableRender = (props) => {
       render: (text, record) =>
         record?.docs_attached?.account_services_report ? (
           <span>
+            {record?.manually_corrected ? <IssuesCloseOutlined style={{ color: settings.primaryColor, paddingRight: '0.5em', }} /> : null}
             {formatMessage({ id: 'core.number_sign', defaultMessage: '#' })}{' '}
             {record?.docs_attached?.account_services_report?.doc_number}
             <DownloadDailyFeeDoc
