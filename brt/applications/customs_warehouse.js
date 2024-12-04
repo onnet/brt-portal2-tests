@@ -137,9 +137,15 @@ const СustomsWarehouse = (props) => {
       data: DataBag,
     }).then((response) => {
       console.log(response);
-      setCertCheckResult(response.data.Results[0].VerificationResults[0].Result);
-      setSpinShow("none");
-      setCertCheckShow('block');
+      if(response?.data) {
+        setCertCheckResult(response.data.Results[0].VerificationResults[0].Result);
+        setCertCheckShow('block');
+        setSpinShow("none");
+      } else {
+        message.error(`Somethink went wrong!`);
+        setCertCheckResult(false);
+        setSpinShow("none");
+      }
       //  message.info(`Sing with declaration XML I70 successfully check.`);
     });
   };
