@@ -527,13 +527,6 @@ const ResellerUploadUserMCHD = (props) => {
         </Flex>
         <Form.Item shouldUpdate>
           {() => {
-            console.log(certCheckResult);
-            console.log(signatoryType);
-            console.log((certCheckResult && signatoryType === 'file'));
-            console.log(formSigned.isFieldsTouched(true));
-            console.log(uplSigFile);
-            console.log(uplFile);
-            console.log(formSigned.getFieldsError().filter(({ errors }) => errors.length).length);
             return (
             <Button
               type="primary"
