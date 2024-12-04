@@ -395,6 +395,8 @@ export default {
   'ext.power_of_attorney_MCHD_signing': 'Доверенность МЧД (подписать электронно)',
   'core.Create': 'Создать',
   'core.All': 'Все',
+  'core.Upload_sign_dov_sign': 'Подписать в браузере',
+  'core.Upload_sign_dov_file': 'Загрузить подпись',
   'core.customs_warehouse.Marking': 'Маркировка',
   'core.customs_warehouse.Change_of_owner': 'Замена собственника',
   'core.customs_warehouse.Storage': 'Хранение',
