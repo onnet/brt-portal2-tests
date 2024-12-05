@@ -22,9 +22,9 @@ import {
   Input,
   message,
   Select,
+  Spin,
   Table,
   Upload,
-  Spin
 } from 'antd';
 import { Fragment, useEffect, useState } from 'react';
 import Moment from 'react-moment';
@@ -129,7 +129,7 @@ const СustomsWarehouse = (props) => {
       declaration_xml_sig_file_type: uplSigFile?.type,
       declaration_xml_sig_file_base64: sigBase64,
     };
-    setSpinShow("block");
+    setSpinShow('block');
     zbrtCustomsWarehouseCrypto({
       method: 'POST',
       account_id: child_account?.data?.id || kz_account?.data?.id,
@@ -137,14 +137,14 @@ const СustomsWarehouse = (props) => {
       data: DataBag,
     }).then((response) => {
       console.log(response);
-      if(response?.data) {
+      if (response?.data) {
         setCertCheckResult(response.data.Results[0].VerificationResults[0].Result);
         setCertCheckShow('block');
-        setSpinShow("none");
+        setSpinShow('none');
       } else {
         message.error(`Somethink went wrong!`);
         setCertCheckResult(false);
-        setSpinShow("none");
+        setSpinShow('none');
       }
       //  message.info(`Sing with declaration XML I70 successfully check.`);
     });
@@ -188,7 +188,7 @@ const СustomsWarehouse = (props) => {
   const signReset = () => {
     setCertCheckShow('none');
     setCertCheckResult(false);
-    setMethodSelected("block");
+    setMethodSelected('block');
     setSignSelected(false);
     setUploadSelected(false);
   };
@@ -606,10 +606,9 @@ const СustomsWarehouse = (props) => {
                     <CheckCircleOutlined
                       style={{ fontSize: 48, color: 'green', display: certCheckShow }}
                     />
+                  ) : certCheckShow === 'none' ? (
+                    <Spin style={{ display: spinShow }} />
                   ) : (
-                    certCheckShow === "none" ?
-                    <Spin style={{display: spinShow }}/>
-                    :
                     <CloseCircleOutlined
                       style={{ fontSize: 48, color: 'red', display: certCheckShow }}
                     />

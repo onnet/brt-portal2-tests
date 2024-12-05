@@ -59,9 +59,7 @@ const СustomsWarehouse = (props) => {
       .catch(() => console.log('Oops zbrtCustomsWarehouseApplications errors!'));
   }
 
-  const signReset = () => {
-
-  };
+  const signReset = () => {};
 
   const onFinish = (values) => {
     console.log('values: ', values);

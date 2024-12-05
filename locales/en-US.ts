@@ -646,7 +646,8 @@ export default {
   'ext.Upload_power_of_attorney_sign_sig_file': 'Upload Sign File',
   'ext.Upload_power_of_attorney_scan_file': 'Upload Scan File',
   'ext.power_of_attorney_with_sign': 'Electronically signed power of attorney',
-  'ext.power_of_attorney_MCHD_with_sign': 'Electronically signed machine-readable power of attorney',
+  'ext.power_of_attorney_MCHD_with_sign':
+    'Electronically signed machine-readable power of attorney',
   'ext.power_of_attorney_signing': 'Power of attorney (sign in browser)',
   'ext.power_of_attorney_MCHD_signing': 'Machine-readable power of attorney (sign in browser)',
   'core.Create': 'Create',
