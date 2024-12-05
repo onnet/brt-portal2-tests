@@ -74,6 +74,7 @@ const ContainerDrawer = (props) => {
   const [predictionDate, setPredictionDate] = useState(dayjs().startOf('day'));
   const [openManualServicesSwitch, setOpenManualServicesSwitch] = useState(false);
   const [disabled, setDisabled] = useState(true);
+  const [adjustmentsHistory, setAdjustmentsHistory] = useState();
 
   const {
     settings,
@@ -101,6 +102,7 @@ const ContainerDrawer = (props) => {
 
   function setContainerState() {
     console.log('Inside setContainerState selectedContainerId:', selectedContainerId);
+    setAdjustmentsHistory();
     zbrtContainer({
       account_id: child_account.data?.id ? child_account.data?.id : maybe_account_id,
       cnt_id: selectedContainerId,
@@ -109,6 +111,9 @@ const ContainerDrawer = (props) => {
       .then((cnt_resp) => {
         console.log('setContainerState zbrtContainer resp: ', cnt_resp);
         setSelectedContainer(cnt_resp.data);
+        const keys = Object.keys(cnt_resp.data);
+        const filtered = keys.find((element) => element.startsWith("manual_"));
+        setAdjustmentsHistory(filtered);
       })
       .catch(() => {
         console.log('Oops errors!');
@@ -734,7 +739,7 @@ const ContainerDrawer = (props) => {
           id: 'core.Overrides',
           defaultMessage: 'Overrides',
         })}
-        { selectedContainer?.adjustments_history ?
+        { adjustmentsHistory ?
           <IssuesCloseOutlined
             style={{ color: settings.primaryColor, paddingRight: '0.5em' }}
           />
@@ -1258,7 +1263,10 @@ const ContainerDrawer = (props) => {
         }
         width={isSmallDevice ? '100%' : '50%'}
         placement="right"
-        onClose={onDrawerClose}
+        onClose={() => {
+          setAdjustmentsHistory();
+          onDrawerClose();
+        }}
         open={isCntDrawerVisible}
       >
         <Collapse defaultActiveKey={['1']} items={collapse_items} accordion />
