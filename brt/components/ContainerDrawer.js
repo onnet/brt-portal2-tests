@@ -3,6 +3,7 @@ import {
   DeleteOutlined,
   PlusCircleOutlined,
   ReloadOutlined,
+  IssuesCloseOutlined,
 } from '@ant-design/icons';
 import {
   Button,
@@ -727,10 +728,19 @@ const ContainerDrawer = (props) => {
 
   const item2 = {
     key: '2',
-    label: formatMessage({
-      id: 'core.Overrides',
-      defaultMessage: 'Overrides',
-    }),
+    label:
+      <Space>
+        {formatMessage({
+          id: 'core.Overrides',
+          defaultMessage: 'Overrides',
+        })}
+        { selectedContainer?.adjustments_history ?
+          <IssuesCloseOutlined
+            style={{ color: settings.primaryColor, paddingRight: '0.5em' }}
+          />
+          : <></>
+        }
+      </Space>,
     children: (
       <Fragment>
         <Row gutter={16}>
