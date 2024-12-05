@@ -1,11 +1,12 @@
 import { DeleteOutlined, SaveOutlined } from '@ant-design/icons';
 import { Button, DatePicker, Flex, Input, Popover, Select, Space, message } from 'antd';
-import { Fragment, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { connect, useIntl } from 'umi';
 
 import { zbrtContainerManualDischargeEvent } from '@/pages/brt-portal/services/zbrt';
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import Moment from 'react-moment';
+import dayjs from 'dayjs';
 
 const ManualDischargeEventTs = (props) => {
   console.log('ManualDischargeEventTs props: ', props);
@@ -47,6 +48,12 @@ const ManualDischargeEventTs = (props) => {
       setDischargeEventDate(false);
     }
   }
+
+  useEffect(() => {
+    if(selectedContainerId === undefined) {
+      setDischargeEventDate(false);
+    }
+  }, [selectedContainerId]);
 
   function deleteManualDischargeEvent() {
     console.log('deleteManualDischargeEvent selectedContainerId: ', selectedContainerId);
@@ -243,7 +250,7 @@ const ManualDischargeEventTs = (props) => {
           {authority?.currentAuthority?.includes('all_billing_corrections') ? (
             <span>
               <span>Изменить дату </span>
-              <DatePicker onChange={onManualDischargeEventChange} />
+              <DatePicker value={dischargeEventDate  !== false ? dayjs(dischargeEventDate) : null} onChange={onManualDischargeEventChange} />
               <Popover
                 title={`${formatMessage({
                   id: 'core.selectReasonForChange',

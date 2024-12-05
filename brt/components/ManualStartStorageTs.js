@@ -1,11 +1,12 @@
 import { DeleteOutlined, SaveOutlined } from '@ant-design/icons';
 import { Button, DatePicker, Flex, Input, Popover, Select, Space, message } from 'antd';
-import { Fragment, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { connect, useIntl } from 'umi';
 
 import { zbrtContainerManualStartStorage } from '@/pages/brt-portal/services/zbrt';
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import Moment from 'react-moment';
+import dayjs from 'dayjs';
 
 const ManualStartStorageTs = (props) => {
   console.log('ManualSvhIsOverTs props: ', props);
@@ -48,6 +49,13 @@ const ManualStartStorageTs = (props) => {
     }
   }
 
+  useEffect(() => {
+    if(selectedContainerId === undefined) {
+      setStartStorageDate(false);
+    }
+  }, [selectedContainerId]);
+
+  console.log("startStorageDate: ", startStorageDate);
   function setManualStartStorage() {
     if (!startStorageDate) return;
     console.log('setManualStartStorage startStorageDate: ', startStorageDate);
@@ -242,7 +250,7 @@ const ManualStartStorageTs = (props) => {
           authority?.currentAuthority?.includes('all_billing_corrections') ? (
             <span>
               <span>Изменить дату </span>
-              <DatePicker onChange={onManualStartStorageChange} />
+              <DatePicker value={startStorageDate  !== false ? dayjs(startStorageDate) : null} onChange={onManualStartStorageChange} />
               <Popover
                 title={`${formatMessage({
                   id: 'core.selectReasonForChange',

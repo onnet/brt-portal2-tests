@@ -1,11 +1,12 @@
 import { DeleteOutlined, SaveOutlined } from '@ant-design/icons';
 import { Button, DatePicker, Flex, Input, Popover, Select, Space, message } from 'antd';
-import { Fragment, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { connect, useIntl } from 'umi';
 
 import { zbrtContainerManualSvhIsOver } from '@/pages/brt-portal/services/zbrt';
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import Moment from 'react-moment';
+import dayjs from 'dayjs';
 
 const ManualSvhIsOverTs = (props) => {
   console.log('ManualSvhIsOverTs props: ', props);
@@ -47,6 +48,12 @@ const ManualSvhIsOverTs = (props) => {
       setSvhIsOverDate(false);
     }
   }
+  
+  useEffect(() => {
+    if(selectedContainerId === undefined) {
+      setSvhIsOverDate(false);
+    }
+  }, [selectedContainerId]);
 
   function setManualSvhIsOver() {
     if (!svhIsOverDate) return;
@@ -244,7 +251,7 @@ const ManualSvhIsOverTs = (props) => {
           authority?.currentAuthority?.includes('all_billing_corrections') ? (
             <span>
               <span>Изменить дату </span>
-              <DatePicker onChange={onManualSvhIsOverChange} />
+              <DatePicker value={svhIsOverDate  !== false ? dayjs(svhIsOverDate) : null} onChange={onManualSvhIsOverChange} />
               <Popover
                 title={`${formatMessage({
                   id: 'core.selectReasonForChange',
