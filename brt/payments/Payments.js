@@ -50,8 +50,18 @@ const Payments = (props) => {
     })
       .then((resp) => {
         console.log('bp1cPayments resp: ', resp);
-        setDataPayments(resp.data);
-        setDataSource(resp.data);
+        let new_data = resp.data;
+        if(resp.data && resp.data.length > 0) {
+          for(let i=0;i<resp.data.length;i++) {
+            if(resp.data[i].payment_description && resp.data[i].payment_description.length > 0) {
+              for(let j=0;j<resp.data[i].payment_description.length;j++) {
+                new_data[i].payment_description[j].key = (i+1).toString() + (j+1).toString();
+              }
+            }
+          }
+        }
+        setDataPayments(new_data);
+        setDataSource(new_data);
         setDataSourceLoading(false);
       })
       .catch(() => console.log('Oops bp1cPayments errors!'));

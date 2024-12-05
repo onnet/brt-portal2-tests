@@ -17,6 +17,7 @@ import {
   Table,
   Tabs,
   Tooltip,
+  message,
 } from 'antd';
 import React, { useEffect, useState } from 'react';
 import { connect, useIntl } from 'umi';
@@ -47,10 +48,12 @@ const EditAccountContactApplicationData = (props) => {
   const [addWorkPhoneButtonDisabled, setAddWorkPhoneButtonDisabled] = useState(true);
   const [emailChange, setEmailChange] = useState('');
   const [selectedContact, setSelectedContact] = useState(false);
+  const [item1Loading, setItem1Loading] = useState(true);
 
   function setContactData() {
     console.log('Inside setContact selectedContactId:', selectedUser.id);
     if (selectedUser !== false) {
+      setItem1Loading(true);
       zbrtContactApplications({
         account_id: child_account.data?.id ? child_account.data?.id : maybe_account_id,
         contact_id: selectedUser.id,
@@ -59,10 +62,11 @@ const EditAccountContactApplicationData = (props) => {
         .then((contact_resp) => {
           console.log('setContact zbrtContactApplications resp: ', contact_resp);
           setSelectedContact(contact_resp.data);
+          setItem1Loading(false);
         })
         .catch(() => {
           console.log('Oops errors!');
-          setSelectedContact(false);
+          message.error(`Somethink went wrong!`);
         });
     }
   }
@@ -572,7 +576,12 @@ const EditAccountContactApplicationData = (props) => {
       defaultMessage: 'Edit',
     }),
     children: (
-      <Card hoverable className={styles.card} {...cardProps}>
+      <Card
+        hoverable
+        className={styles.card}
+        {...cardProps}
+        loading={item1Loading}
+      >
         <Form
           layout="vertical"
           requiredMark="false"
