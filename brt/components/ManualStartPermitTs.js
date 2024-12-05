@@ -1,11 +1,12 @@
 import { DeleteOutlined, SaveOutlined } from '@ant-design/icons';
 import { Button, DatePicker, Flex, Input, Popover, Select, Space, message } from 'antd';
-import { Fragment, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { connect, useIntl } from 'umi';
 
 import { zbrtContainerManualStartPermit } from '@/pages/brt-portal/services/zbrt';
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import Moment from 'react-moment';
+import dayjs from 'dayjs';
 
 const ManualStartPermitTs = (props) => {
   console.log('ManualStartPermitTs props: ', props);
@@ -47,6 +48,12 @@ const ManualStartPermitTs = (props) => {
       setStartPermitDate(false);
     }
   }
+
+  useEffect(() => {
+    if(selectedContainerId === undefined) {
+      setStartPermitDate(false);
+    }
+  }, [selectedContainerId]);
 
   function setManualStartPermit() {
     if (!startPermitDate) return;
@@ -242,7 +249,7 @@ const ManualStartPermitTs = (props) => {
           authority?.currentAuthority?.includes('all_billing_corrections') ? (
             <span>
               <span>Изменить дату </span>
-              <DatePicker onChange={onManualStartPermitChange} />
+              <DatePicker value={startPermitDate  !== false ? dayjs(startPermitDate) : null} onChange={onManualStartPermitChange} />
               <Popover
                 title={`${formatMessage({
                   id: 'core.selectReasonForChange',

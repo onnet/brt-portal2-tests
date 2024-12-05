@@ -1,11 +1,12 @@
 import { DeleteOutlined, SaveOutlined } from '@ant-design/icons';
 import { Button, DatePicker, Flex, Input, Popover, Select, Space, message } from 'antd';
-import { Fragment, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { connect, useIntl } from 'umi';
 
 import { zbrtContainerManualLatestEvent } from '@/pages/brt-portal/services/zbrt';
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import Moment from 'react-moment';
+import dayjs from 'dayjs';
 
 const ManualLatestEventTs = (props) => {
   console.log('ManualLatestEventTs props: ', props);
@@ -47,6 +48,12 @@ const ManualLatestEventTs = (props) => {
       setLatestEventDate(false);
     }
   }
+
+  useEffect(() => {
+    if(selectedContainerId === undefined) {
+      setLatestEventDate(false);
+    }
+  }, [selectedContainerId]);
 
   function setManualLatestEvent() {
     if (!latestEventDate) return;
@@ -242,7 +249,7 @@ const ManualLatestEventTs = (props) => {
           {authority?.currentAuthority?.includes('all_billing_corrections') ? (
             <span>
               <span>Изменить дату </span>
-              <DatePicker onChange={onManualLatestEventChange} />
+              <DatePicker value={latestEventDate  !== false ? dayjs(latestEventDate) : null} onChange={onManualLatestEventChange} />
               <Popover
                 title={`${formatMessage({
                   id: 'core.selectReasonForChange',
