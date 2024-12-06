@@ -27,14 +27,10 @@ const ManualNoCntDepartureServices = (props) => {
   console.log('ManualNoCntDepartureServices maybe_account_id: ', maybe_account_id);
   const { formatMessage } = useIntl();
 
-  const menuDangerousItems = [
+  const menuNoCntDepartureServicesItems = [
     {
-      label: 'ordinary',
-      value: '0',
-    },
-    {
-      label: 'dangerous',
-      value: '1',
+      label: 'yes',
+      value: 'true',
     },
     {
       label: 'not set',
@@ -45,15 +41,15 @@ const ManualNoCntDepartureServices = (props) => {
   const [open, setOpen] = useState(false);
   const [disabled, setDisabled] = useState(true);
 
-  function onDangerousSend() {
+  function onNoCntDepartureServicesSend() {
     //    {menuGondolaItems.find(({ value }) => value === switchStatusForChange.event).label} ({switchStatusForChange.event})
-    if (selectedContainer?.manual_is_danger !== switchStatusForChange.event) {
+    if (selectedContainer?.manual_no_cnt_departure_services !== switchStatusForChange.event) {
       zbrtContainerManualNoCntDepartureServices({
         method: switchStatusForChange.event === 'empty' ? 'DELETE' : 'POST',
         account_id: child_account.data?.id ? child_account.data?.id : maybe_account_id,
         cnt_id: selectedContainer?.id,
         data: {
-          manual_is_danger: switchStatusForChange.event,
+          manual_no_cnt_departure_services: switchStatusForChange.event,
           type: switchStatusForChange.selected,
           comment: switchStatusForChange.comment,
         },
@@ -109,7 +105,7 @@ const ManualNoCntDepartureServices = (props) => {
   return (
     <Fragment>
       <span>
-        {formatMessage({ id: 'core.manual_is_danger', defaultMessage: 'Dangerous goods' })}
+        {formatMessage({ id: 'brt.manual_no_cnt_departure_services', defaultMessage: 'НЕ СЧИТАТЬ УБЫТИЕ' })}
       </span>
       <br />
       {authority?.currentAuthority?.includes('customer_support_billing_corrections') ||
@@ -120,8 +116,8 @@ const ManualNoCntDepartureServices = (props) => {
               id: 'core.select',
               defaultMessage: 'Select',
             })} ${formatMessage({
-              id: 'core.MaybeDangerous',
-              defaultMessage: 'Dangerous',
+              id: 'brt.MaybeNoCntDepartureServices',
+              defaultMessage: 'No Count Departure Services',
             })} ${formatMessage({
               id: 'core.andReasonForChange',
               defaultMessage: 'and reason for the change',
@@ -129,7 +125,7 @@ const ManualNoCntDepartureServices = (props) => {
             content={
               <Space direction="vertical">
                 <Select
-                  options={menuDangerousItems}
+                  options={menuNoCntDepartureServicesItems}
                   value={
                     switchStatusForChange.event === undefined
                       ? 'empty'
@@ -183,7 +179,7 @@ const ManualNoCntDepartureServices = (props) => {
                     type="primary"
                     size="small"
                     onClick={() => {
-                      onDangerousSend();
+                      onNoCntDepartureServicesSend();
                       setOpen(false);
                     }}
                     disabled={disabled}
@@ -201,17 +197,15 @@ const ManualNoCntDepartureServices = (props) => {
               type="text"
               className="ant-dropdown-link"
               onClick={(e) => {
-                setSwitchChange(selectedContainer.id, false, selectedContainer?.manual_is_danger);
+                setSwitchChange(selectedContainer.id, false, selectedContainer?.manual_no_cnt_departure_services);
                 setOpen(true);
                 setDisabled(true);
               }}
               href="#"
               style={{ paddingLeft: '0', color: '#1677ff', height: '26px' }}
             >
-              {selectedContainer?.manual_is_danger === '0'
-                ? 'ordinary'
-                : selectedContainer?.manual_is_danger === '1'
-                ? 'dangerous goods'
+              {selectedContainer?.manual_no_cnt_departure_services
+                ? 'Yes'
                 : 'not set'}{' '}
               <DownOutlined />
             </Button>
@@ -219,10 +213,8 @@ const ManualNoCntDepartureServices = (props) => {
         </span>
       ) : (
         <span>
-          {selectedContainer?.manual_is_danger === '0'
-            ? 'ordinary'
-            : selectedContainer?.manual_is_danger === '1'
-            ? 'dangerous goods'
+          {selectedContainer?.manual_no_cnt_departure_services
+            ? 'Yes'
             : 'not set'}
         </span>
       )}

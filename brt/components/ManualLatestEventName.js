@@ -1,5 +1,5 @@
 import { DownOutlined } from '@ant-design/icons';
-import { Button, Flex, Input, Popover, Select, Space } from 'antd';
+import { Button, Flex, Input, Popover, Select, Space, Typography } from 'antd';
 import { Fragment, useState } from 'react';
 import { connect, useIntl } from 'umi';
 
@@ -27,14 +27,41 @@ const ManualLatestEventName = (props) => {
   console.log('ManualLatestEventName maybe_account_id: ', maybe_account_id);
   const { formatMessage } = useIntl();
 
-  const menuDangerousItems = [
+  const menuLatestEventNameItems = [
     {
-      label: 'ordinary',
-      value: '0',
+      label: formatMessage({
+        id: 'brt.truck_vizit_load_container',
+        defaultMessage: 'ФАКТ УБЫТИЯ НА АВТОТРАНСПОРТЕ',
+      }),
+      value: 'truck_vizit_load_container',
     },
     {
-      label: 'dangerous',
-      value: '1',
+      label: formatMessage({
+        id: 'brt.waggon_load_container',
+        defaultMessage: 'ФАКТ УБЫТИЯ НА Ж/Д ТРАНСПОРТЕ',
+      }),
+      value: 'waggon_load_container',
+    },
+    {
+      label: formatMessage({
+        id: 'brt.unstuff_done',
+        defaultMessage: 'ВЫПОЛНЕНИЕ ЗАЯВОК НА РАСТАРКУ КОНТЕЙНЕРОВ',
+      }),
+      value: 'unstuff_done',
+    },
+    {
+      label: formatMessage({
+        id: 'brt.stuff_done',
+        defaultMessage: 'ВЫПОЛНЕНИЕ ЗАЯВОК НА ЗАТАРКУ КОНТЕЙНЕРОВ',
+      }),
+      value: 'stuff_done',
+    },
+    {
+      label: formatMessage({
+        id: 'brt.restuff_done',
+        defaultMessage: 'ВЫПОЛНЕНИЕ ЗАЯВОК НА ПЕРЕТАРКУ КОНТЕЙНЕРОВ',
+      }),
+      value: 'restuff_done',
     },
     {
       label: 'not set',
@@ -45,15 +72,15 @@ const ManualLatestEventName = (props) => {
   const [open, setOpen] = useState(false);
   const [disabled, setDisabled] = useState(true);
 
-  function onDangerousSend() {
+  function onLatestEventNameSend() {
     //    {menuGondolaItems.find(({ value }) => value === switchStatusForChange.event).label} ({switchStatusForChange.event})
-    if (selectedContainer?.manual_is_danger !== switchStatusForChange.event) {
+    if (selectedContainer?.manual_latest_event_name !== switchStatusForChange.event) {
       zbrtContainerManualLatestEventName({
         method: switchStatusForChange.event === 'empty' ? 'DELETE' : 'POST',
         account_id: child_account.data?.id ? child_account.data?.id : maybe_account_id,
         cnt_id: selectedContainer?.id,
         data: {
-          manual_is_danger: switchStatusForChange.event,
+          manual_latest_event_name: switchStatusForChange.event,
           type: switchStatusForChange.selected,
           comment: switchStatusForChange.comment,
         },
@@ -109,7 +136,7 @@ const ManualLatestEventName = (props) => {
   return (
     <Fragment>
       <span>
-        {formatMessage({ id: 'core.manual_is_danger', defaultMessage: 'Dangerous goods' })}
+        {formatMessage({ id: 'brt.manual_latest_event_name', defaultMessage: 'УБЫТИЕ / ВЫПОЛНЕНИЕ ЗАЯВОК' })}
       </span>
       <br />
       {authority?.currentAuthority?.includes('customer_support_billing_corrections') ||
@@ -120,8 +147,8 @@ const ManualLatestEventName = (props) => {
               id: 'core.select',
               defaultMessage: 'Select',
             })} ${formatMessage({
-              id: 'core.MaybeDangerous',
-              defaultMessage: 'Dangerous',
+              id: 'brt.ManualLatestEventName',
+              defaultMessage: 'Latest Event Name',
             })} ${formatMessage({
               id: 'core.andReasonForChange',
               defaultMessage: 'and reason for the change',
@@ -129,7 +156,7 @@ const ManualLatestEventName = (props) => {
             content={
               <Space direction="vertical">
                 <Select
-                  options={menuDangerousItems}
+                  options={menuLatestEventNameItems}
                   value={
                     switchStatusForChange.event === undefined
                       ? 'empty'
@@ -183,7 +210,7 @@ const ManualLatestEventName = (props) => {
                     type="primary"
                     size="small"
                     onClick={() => {
-                      onDangerousSend();
+                      onLatestEventNameSend();
                       setOpen(false);
                     }}
                     disabled={disabled}
@@ -197,33 +224,37 @@ const ManualLatestEventName = (props) => {
             open={open}
             onOpenChange={(e) => setOpen(e)}
           >
-            <Button
+            <Typography.Paragraph
               type="text"
               className="ant-dropdown-link"
               onClick={(e) => {
-                setSwitchChange(selectedContainer.id, false, selectedContainer?.manual_is_danger);
+                setSwitchChange(selectedContainer.id, false, selectedContainer?.manual_latest_event_name);
                 setOpen(true);
                 setDisabled(true);
               }}
               href="#"
-              style={{ paddingLeft: '0', color: '#1677ff', height: '26px' }}
+              style={{ paddingLeft: '0', color: '#1677ff', height: '26px', cursor: 'pointer' }}
             >
-              {selectedContainer?.manual_is_danger === '0'
-                ? 'ordinary'
-                : selectedContainer?.manual_is_danger === '1'
-                ? 'dangerous goods'
+              {selectedContainer?.manual_latest_event_name
+                ? 
+                formatMessage({
+                  id: 'brt.' + selectedContainer?.manual_latest_event_name,
+                  defaultMessage: selectedContainer?.manual_latest_event_name,
+                })
                 : 'not set'}{' '}
               <DownOutlined />
-            </Button>
+            </Typography.Paragraph>
           </Popover>
         </span>
       ) : (
         <span>
-          {selectedContainer?.manual_is_danger === '0'
-            ? 'ordinary'
-            : selectedContainer?.manual_is_danger === '1'
-            ? 'dangerous goods'
-            : 'not set'}
+          {selectedContainer?.manual_latest_event_name
+                ? 
+                formatMessage({
+                  id: 'brt.' + selectedContainer?.manual_latest_event_name,
+                  defaultMessage: selectedContainer?.manual_latest_event_name,
+                })
+                : 'not set'}
         </span>
       )}
     </Fragment>
