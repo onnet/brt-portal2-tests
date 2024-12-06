@@ -116,7 +116,23 @@ const ContainerDrawer = (props) => {
         console.log('setContainerState zbrtContainer resp: ', cnt_resp);
         setSelectedContainer(cnt_resp.data);
         const keys = Object.keys(cnt_resp.data);
-        const filtered = keys.find((element) => element.startsWith("manual_"));
+        const filtered = keys.find((element) =>
+//          element === "manual_start_permit" ||
+          element === "manual_svh_is_over" ||
+          element === "manual_start_storage" ||
+          element === "manual_storage_is_over" ||
+          element === "manual_latest_event" ||
+          element === "manual_discharge_event" ||
+          element === "manual_is_cont_train" ||
+          element === "manual_is_cont_train_out" ||
+          element === "manual_amount_parti" ||
+          element === "manual_inv_plan_car_type_code" ||
+          element === "manual_is_danger" ||
+          element === "manual_discharge_event_name" ||
+          element === "manual_latest_event_name" ||
+          element === "manual_no_cnt_arrival_services" ||
+          element === "manual_no_cnt_departure_services"
+        );
         setAdjustmentsHistory(filtered);
       })
       .catch(() => {
