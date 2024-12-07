@@ -1039,103 +1039,113 @@ const ContainerDrawer = (props) => {
               />
             </Card>
           </Col>
-          <Col span={12}>
-            <Card hoverable className={styles.card} {...cardProps} key="cntmanualoverrides12">
-              <Card.Meta
-                description={
-                  <ManualDischargeEventName
-                    selectedContainer={selectedContainer}
-                    setContainerState={setContainerState}
-                    maybe_account_id={maybe_account_id}
-                    setSwitchChange={setSwitchChange}
-                    setSwitchSelect={setSwitchSelect}
-                    setSwitchComment={setSwitchComment}
-                    setSwitchCommentForChange={setSwitchCommentForChange}
-                    setSwitchStatusForChange={setSwitchStatusForChange}
-                    switchStatusForChange={switchStatusForChange}
-                    switchCommentForChange={switchCommentForChange}
-                    optionsForSwitchCheck={optionsForSwitchCheck}
-                    setSwitchEvent={setSwitchEvent}
-                    optionsForSwitchCheckCancel={optionsForSwitchCheckCancel}
-                  />
-                }
-              />
-            </Card>
-          </Col>
+          {authority?.currentAuthority?.includes('all_billing') ||
+            authority?.currentAuthority?.includes('reseller') ? (
+            <Col span={12}>
+              <Card hoverable className={styles.card} {...cardProps} key="cntmanualoverrides12">
+                <Card.Meta
+                  description={
+                    <ManualDischargeEventName
+                      selectedContainer={selectedContainer}
+                      setContainerState={setContainerState}
+                      maybe_account_id={maybe_account_id}
+                      setSwitchChange={setSwitchChange}
+                      setSwitchSelect={setSwitchSelect}
+                      setSwitchComment={setSwitchComment}
+                      setSwitchCommentForChange={setSwitchCommentForChange}
+                      setSwitchStatusForChange={setSwitchStatusForChange}
+                      switchStatusForChange={switchStatusForChange}
+                      switchCommentForChange={switchCommentForChange}
+                      optionsForSwitchCheck={optionsForSwitchCheck}
+                      setSwitchEvent={setSwitchEvent}
+                      optionsForSwitchCheckCancel={optionsForSwitchCheckCancel}
+                    />
+                  }
+                />
+              </Card>
+            </Col>)
+            : (<></>)
+          }
         </Row>
-        <Row gutter={16}>
-          <Col span={12}>
-            <Card hoverable className={styles.card} {...cardProps} key="cntmanualoverrides13">
-              <Card.Meta
-                description={
-                  <ManualLatestEventName
-                    selectedContainer={selectedContainer}
-                    setContainerState={setContainerState}
-                    maybe_account_id={maybe_account_id}
-                    setSwitchChange={setSwitchChange}
-                    setSwitchSelect={setSwitchSelect}
-                    setSwitchComment={setSwitchComment}
-                    setSwitchCommentForChange={setSwitchCommentForChange}
-                    setSwitchStatusForChange={setSwitchStatusForChange}
-                    switchStatusForChange={switchStatusForChange}
-                    switchCommentForChange={switchCommentForChange}
-                    optionsForSwitchCheck={optionsForSwitchCheck}
-                    setSwitchEvent={setSwitchEvent}
-                    optionsForSwitchCheckCancel={optionsForSwitchCheckCancel}
-                  />
-                }
-              />
-            </Card>
-          </Col>
-          <Col span={12}>
-            <Card hoverable className={styles.card} {...cardProps} key="cntmanualoverrides14">
-              <Card.Meta
-                description={
-                  <ManualNoCntArrivalServices
-                    selectedContainer={selectedContainer}
-                    setContainerState={setContainerState}
-                    maybe_account_id={maybe_account_id}
-                    setSwitchChange={setSwitchChange}
-                    setSwitchSelect={setSwitchSelect}
-                    setSwitchComment={setSwitchComment}
-                    setSwitchCommentForChange={setSwitchCommentForChange}
-                    setSwitchStatusForChange={setSwitchStatusForChange}
-                    switchStatusForChange={switchStatusForChange}
-                    switchCommentForChange={switchCommentForChange}
-                    optionsForSwitchCheck={optionsForSwitchCheck}
-                    setSwitchEvent={setSwitchEvent}
-                    optionsForSwitchCheckCancel={optionsForSwitchCheckCancel}
-                  />
-                }
-              />
-            </Card>
-          </Col>
-        </Row>
-        <Row gutter={16}>
-          <Col span={12}>
-            <Card hoverable className={styles.card} {...cardProps} key="cntmanualoverrides15">
-              <Card.Meta
-                description={
-                  <ManualNoCntDepartureServices
-                    selectedContainer={selectedContainer}
-                    setContainerState={setContainerState}
-                    maybe_account_id={maybe_account_id}
-                    setSwitchChange={setSwitchChange}
-                    setSwitchSelect={setSwitchSelect}
-                    setSwitchComment={setSwitchComment}
-                    setSwitchCommentForChange={setSwitchCommentForChange}
-                    setSwitchStatusForChange={setSwitchStatusForChange}
-                    switchStatusForChange={switchStatusForChange}
-                    switchCommentForChange={switchCommentForChange}
-                    optionsForSwitchCheck={optionsForSwitchCheck}
-                    setSwitchEvent={setSwitchEvent}
-                    optionsForSwitchCheckCancel={optionsForSwitchCheckCancel}
-                  />
-                }
-              />
-            </Card>
-          </Col>
-        </Row>
+        {authority?.currentAuthority?.includes('all_billing') ||
+          authority?.currentAuthority?.includes('reseller') ? (
+          <>
+          <Row gutter={16}>
+            <Col span={12}>
+              <Card hoverable className={styles.card} {...cardProps} key="cntmanualoverrides13">
+                <Card.Meta
+                  description={
+                    <ManualLatestEventName
+                      selectedContainer={selectedContainer}
+                      setContainerState={setContainerState}
+                      maybe_account_id={maybe_account_id}
+                      setSwitchChange={setSwitchChange}
+                      setSwitchSelect={setSwitchSelect}
+                      setSwitchComment={setSwitchComment}
+                      setSwitchCommentForChange={setSwitchCommentForChange}
+                      setSwitchStatusForChange={setSwitchStatusForChange}
+                      switchStatusForChange={switchStatusForChange}
+                      switchCommentForChange={switchCommentForChange}
+                      optionsForSwitchCheck={optionsForSwitchCheck}
+                      setSwitchEvent={setSwitchEvent}
+                      optionsForSwitchCheckCancel={optionsForSwitchCheckCancel}
+                    />
+                  }
+                />
+              </Card>
+            </Col>
+            <Col span={12}>
+              <Card hoverable className={styles.card} {...cardProps} key="cntmanualoverrides14">
+                <Card.Meta
+                  description={
+                    <ManualNoCntArrivalServices
+                      selectedContainer={selectedContainer}
+                      setContainerState={setContainerState}
+                      maybe_account_id={maybe_account_id}
+                      setSwitchChange={setSwitchChange}
+                      setSwitchSelect={setSwitchSelect}
+                      setSwitchComment={setSwitchComment}
+                      setSwitchCommentForChange={setSwitchCommentForChange}
+                      setSwitchStatusForChange={setSwitchStatusForChange}
+                      switchStatusForChange={switchStatusForChange}
+                      switchCommentForChange={switchCommentForChange}
+                      optionsForSwitchCheck={optionsForSwitchCheck}
+                      setSwitchEvent={setSwitchEvent}
+                      optionsForSwitchCheckCancel={optionsForSwitchCheckCancel}
+                    />
+                  }
+                />
+              </Card>
+            </Col>
+          </Row>
+          <Row gutter={16}>
+            <Col span={12}>
+              <Card hoverable className={styles.card} {...cardProps} key="cntmanualoverrides15">
+                <Card.Meta
+                  description={
+                    <ManualNoCntDepartureServices
+                      selectedContainer={selectedContainer}
+                      setContainerState={setContainerState}
+                      maybe_account_id={maybe_account_id}
+                      setSwitchChange={setSwitchChange}
+                      setSwitchSelect={setSwitchSelect}
+                      setSwitchComment={setSwitchComment}
+                      setSwitchCommentForChange={setSwitchCommentForChange}
+                      setSwitchStatusForChange={setSwitchStatusForChange}
+                      switchStatusForChange={switchStatusForChange}
+                      switchCommentForChange={switchCommentForChange}
+                      optionsForSwitchCheck={optionsForSwitchCheck}
+                      setSwitchEvent={setSwitchEvent}
+                      optionsForSwitchCheckCancel={optionsForSwitchCheckCancel}
+                    />
+                  }
+                />
+              </Card>
+            </Col>
+          </Row>
+          </> )
+          : (<></>)
+        }
       </Fragment>
     ),
   };
