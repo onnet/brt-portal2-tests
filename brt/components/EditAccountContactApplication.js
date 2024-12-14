@@ -171,7 +171,6 @@ const EditAccountContactApplicationData = (props) => {
       },
     };
 
-    console.log(userDataBag);
     if (checkFormValuesChange(userDataBag.data)) {
       zbrtContactApplications({
         account_id: child_account?.data?.id,
