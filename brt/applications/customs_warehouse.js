@@ -1,4 +1,5 @@
 import { cardProps } from '@/pages/brt-portal/utils/props';
+import { gregorianToDate, dateToGregorian } from '@/pages/brt-portal/utils/subroutine';
 import {
   CheckCircleOutlined,
   CloseCircleOutlined,
@@ -35,9 +36,12 @@ import PageContainerExtra from '../components/PageContainerExtra';
 //import { columns } from './containers/columns_lookup';
 import { useMediaQuery } from 'react-responsive';
 //import SelectCert from './cryptopro_sign';
-import { zbrtCustomsWarehouseApplications, zbrtCustomsWarehouseCrypto } from '../../services/zbrt';
+import { zbrtCustomsWarehouseApplications, zbrtCustomsWarehouseCrypto, zbrtCustomsWarehouseApplication } from '../../services/zbrt';
 import styles from '../style.less';
 import FileSignatureCryptoPro from './cryptopro_sign';
+import dayjs from 'dayjs';
+import utc from 'dayjs/plugin/utc';
+import timezone from 'dayjs/plugin/timezone';
 
 //const { RangePicker } = DatePicker;
 
@@ -54,11 +58,12 @@ const СustomsWarehouse = (props) => {
   const [form] = Form.useForm();
   const [dataSourceApp, setDataSourceApp] = useState([]);
   const [requestData, setRequestData] = useState([]);
+  const [requestDataCount, setRequestDataCount] = useState(0);
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
   const [isRequestDetailsDrawerVisible, setIsRequestDetailsDrawerVisible] = useState(false);
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
-  const [certCheckShow, setCertCheckShow] = useState('none');
   const [spinShow, setSpinShow] = useState('none');
+  const [certCheckShow, setCertCheckShow] = useState('none');
   const [certCheckResult, setCertCheckResult] = useState(false);
   const [methodSelected, setMethodSelected] = useState('block');
   const [signSelected, setSignSelected] = useState(false);
@@ -69,6 +74,18 @@ const СustomsWarehouse = (props) => {
   useEffect(() => {
     if (kz_account.data) SetAppListState();
   }, [kz_account, child_account]);
+
+  useEffect(() => {
+    console.log(requestDataCount);
+    console.log(requestData);
+    form.setFieldsValue({
+      "purpose": requestData?.values?.purpose,
+      "vehicle": requestData?.values?.vehicle,
+      "driver": requestData?.values?.driver,
+      "terminal": requestData?.values?.terminal,
+      "date": dayjs(requestData?.values?.date).tz("Europe/Moscow")
+    });
+  },[requestDataCount, requestData])
 
   function SetAppListState() {
     setDataSourceLoading(true);
@@ -84,6 +101,9 @@ const СustomsWarehouse = (props) => {
       .catch(() => console.log('Oops zbrtCustomsWarehouseApplications errors!'));
   }
 
+  dayjs.extend(utc)
+  dayjs.extend(timezone)
+
   const onFinish = (values) => {
     console.log('values: ', values);
 
@@ -97,10 +117,13 @@ const СustomsWarehouse = (props) => {
       cert_check_result: certCheckResult,
       values: values,
     };
-
+    var account_id_check = kz_account?.data?.id;
+    if (child_account?.data?.id !== undefined) {
+      account_id_check = child_account?.data?.id
+    }
     zbrtCustomsWarehouseApplications({
       method: 'PUT',
-      account_id: child_account?.data?.id || kz_account?.data?.id,
+      account_id: account_id_check,
       owner_id: kz_account?.data?.id,
       data: DataBag,
     }).then(() => {
@@ -118,6 +141,45 @@ const СustomsWarehouse = (props) => {
     setSignSelected(false);
     setUploadSelected(false);
     setFileSelected('none');
+    SetAppListState();
+  };
+
+  const onFinishUpdate = (values) => {
+    console.log('values: ', values);
+
+    let DataBag = {
+      // declaration_xml_file_name: uplFile?.name,
+      // declaration_xml_file_type: uplFile?.type,
+      // declaration_xml_file_base64: base64,
+      // declaration_xml_sig_file_name: uplSigFile?.name,
+      // declaration_xml_sig_file_type: uplSigFile?.type,
+      // declaration_xml_sig_file_base64: sigBase64,
+      // cert_check_result: certCheckResult,
+      values: values,
+      account_id: requestData.account_id
+    };
+    zbrtCustomsWarehouseApplication({
+      method: 'POST',
+      account_id: requestData.account_id,
+      owner_id: kz_account?.data?.id,
+      application_id: requestData.id,
+      data: DataBag,
+    }).then(() => {
+      message.info(`Application update successfully sent.`);
+    });
+    form.resetFields();
+    setIsCWDrawerVisible(false);
+    setUplFile(false);
+    setBase64();
+    setUplSigFile(false);
+    setSigBase64();
+    setCertCheckShow('none');
+    setCertCheckResult(false);
+    setMethodSelected('block');
+    setSignSelected(false);
+    setUploadSelected(false);
+    setFileSelected('none');
+    SetAppListState();
   };
 
   const cryptoRequests = async () => {
@@ -170,7 +232,6 @@ const СustomsWarehouse = (props) => {
   const inputStyle = { maxWidth: '11em' };
 
   const onisCWDrawerVisible = () => {
-    setRequestData([]);
     setIsRequestDetailsDrawerVisible(false);
     setIsCWDrawerVisible(false);
     setUplFile(false);
@@ -183,6 +244,9 @@ const СustomsWarehouse = (props) => {
     setSignSelected(false);
     setUploadSelected(false);
     setFileSelected('none');
+    form.resetFields();
+    setRequestData([]);
+    setRequestDataCount(requestDataCount + 1);
   };
 
   const signReset = () => {
@@ -252,35 +316,19 @@ const СustomsWarehouse = (props) => {
 
   const columns_applications = [
     {
-      title: '',
-      key: 'type',
-      render: (text, record) =>
-        record.type && record.type === 'create' ? (
-          <UserAddOutlined />
-        ) : record.type && record.type === 'edit' ? (
-          <EditOutlined />
-        ) : record.type && record.type === 'delete' ? (
-          <DeleteOutlined />
-        ) : record.type && record.type === 'block' ? (
-          <StopOutlined />
-        ) : null,
-    },
-    {
       title: formatMessage({
         id: 'core.customs_warehouse.Delivery_date',
         defaultMessage: 'Arrival Time',
       }),
-      key: 'name',
-      render: (text, record) => (
-        <span style={{ color: record.delete_mark ? '#e30613' : 'black' }}>
-          {record.middle_name
-            ? record.last_name + ' ' + record.first_name + ' ' + record.middle_name
-            : record.last_name + ' ' + record.first_name}
-        </span>
-      ),
-      className: (text, record) => {
-        record.delete_mark ? 'textRed' : 'textBlack';
-      },
+      key: 'date',
+      render: (text, record) =>
+        record?.values.date ? (
+        //  record?.values.date
+          dayjs(record?.values.date).tz("Europe/Moscow").format("YYYY-MM-DD HH:mm")
+        ) : (
+          dayjs(record?.values.date).tz("Europe/Moscow").format("YYYY-MM-DD HH:mm")
+        ),
+      sorter: (a, b) => a.values.date - b.values.date,
     },
     {
       title: formatMessage({ id: 'core.CreatedDate', defaultMessage: 'Created' }),
@@ -293,8 +341,8 @@ const СustomsWarehouse = (props) => {
       filteredValue: filteredInfo.created || null,
       onFilter: (value, record) => {
         if (
-          (record?.application_state.includes('success') ||
-            record?.application_state.includes('reject')) &&
+      //    (record?.application_state.includes('success') ||
+      //      record?.application_state.includes('reject')) &&
           record?.created < value
         ) {
           return false;
@@ -324,7 +372,7 @@ const СustomsWarehouse = (props) => {
       key: 'purpose',
       align: 'center',
       render: (text, record) => {
-        record.purpose;
+        return record.values.purpose;
       },
     },
     {
@@ -332,7 +380,7 @@ const СustomsWarehouse = (props) => {
       key: 'vehicle',
       align: 'center',
       render: (text, record) => {
-        record.vehicle;
+        return record.values.vehicle;
       },
     },
     {
@@ -340,7 +388,7 @@ const СustomsWarehouse = (props) => {
       key: 'driver',
       align: 'center',
       render: (text, record) => {
-        record.driver;
+        return record.values.driver;
       },
     },
     {
@@ -348,20 +396,20 @@ const СustomsWarehouse = (props) => {
       key: 'terminal',
       align: 'center',
       render: (text, record) => {
-        record.terminal;
+        return record.values.terminal;
       },
     },
     {
       title: formatMessage({ id: 'core.Application_state', defaultMessage: 'State' }),
       key: 'application_state',
-      render: (text, record) => <span>{record.application_state}</span>,
-      filteredValue: filteredInfo.application_state || null,
-      onFilter: (value, record) => {
-        return !(
-          record.application_state.includes('success') ||
-          record.application_state.includes('reject')
-        );
-      },
+      render: (text, record) => <span>{record.application_state ? record.application_state : ""}</span>,
+    //  filteredValue: filteredInfo.application_state || null,
+    //  onFilter: (value, record) => {
+    //    return !(
+    //      record.application_state.includes('success') ||
+    //      record.application_state.includes('reject')
+    //    );
+    //  },
       align: 'center',
     },
     {
@@ -373,6 +421,12 @@ const СustomsWarehouse = (props) => {
           onClick={() => {
             setRequestData(record);
             setIsCWDrawerVisible(true);
+            console.log(record.cert_check_result);
+            setCertCheckResult(record.cert_check_result);
+            console.log(certCheckResult);
+            setCertCheckShow('block');
+            setRequestDataCount(requestDataCount + 1);
+            form.resetFields();
           }}
         />
       ),
@@ -420,7 +474,8 @@ const СustomsWarehouse = (props) => {
                 <Table
                   key="customs_warehouse_table"
                   rowKey={(record) => `request_${record.id}`}
-                  dataSource={dataSourceApp?.data?.filter(isFilter())}
+                  dataSource={dataSourceApp}
+                //  dataSource={dataSourceApp?.data?.filter(isFilter())}
                   columns={columns_applications}
                   loading={dataSourceLoading}
                   pagination={false}
@@ -448,8 +503,21 @@ const СustomsWarehouse = (props) => {
             open={isCWDrawerVisible}
           >
             <Card hoverable className={styles.card} {...cardProps}>
-              <Form form={form} name="horizontal_login" layout1="inline" onFinish={onFinish}>
+              <Form
+                form={form}
+                name="horizontal_login"
+                layout1="inline"
+                onFinish={requestData.id ? onFinishUpdate : onFinish}
+                initialValues={{
+                  "purpose": requestData.values.purpose,
+                  "vehicle": requestData.values.vehicle,
+                  "driver": requestData.values.driver,
+                  "terminal": requestData.values.terminal,
+                  "date": dayjs(requestData.values.date).tz("Europe/Moscow")
+                }}
+              >
                 <Flex wrap justify="space-between" align="center" gap="small">
+                  { !requestData.cert_check_result ?
                   <Flex vertical>
                     <Form.Item
                       name="declaration_xml"
@@ -602,6 +670,8 @@ const СustomsWarehouse = (props) => {
                       </Flex>
                     </div>
                   </Flex>
+                  : <></>
+                  }
                   {certCheckResult === true ? (
                     <CheckCircleOutlined
                       style={{ fontSize: 48, color: 'green', display: certCheckShow }}
@@ -634,7 +704,7 @@ const СustomsWarehouse = (props) => {
                   />
                 </Form.Item>
                 <Form.Item
-                  name="purpose"
+                  name="purpose" 
                   label={formatMessage({
                     id: 'core.customs_warehouse.purpose',
                     defaultMessage: 'Target',
@@ -664,7 +734,7 @@ const СustomsWarehouse = (props) => {
                   />
                 </Form.Item>
                 <Form.Item
-                  name="driver"
+                  name="driver" 
                   label={formatMessage({
                     id: 'core.customs_warehouse.driver',
                     defaultMessage: 'Driver',
@@ -701,9 +771,9 @@ const СustomsWarehouse = (props) => {
                       htmlType="submit"
                       disabled={
                         !certCheckResult ||
-                        !form.isFieldsTouched(true) ||
-                        !uplSigFile ||
-                        !uplFile ||
+                    //    !form.isFieldsTouched(true) ||
+                        !(uplSigFile || requestData) ||
+                        !(uplFile || requestData) ||
                         form.getFieldsError().filter(({ errors }) => errors.length).length
                       }
                     >
