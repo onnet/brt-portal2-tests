@@ -5,8 +5,8 @@ import { connect, useIntl } from 'umi';
 
 import { zbrtContainerManualStorageIsOver } from '@/pages/brt-portal/services/zbrt';
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
-import Moment from 'react-moment';
 import dayjs from 'dayjs';
+import Moment from 'react-moment';
 
 const ManualStorageIsOverTs = (props) => {
   console.log('ManualSvhIsOverTs props: ', props);
@@ -50,7 +50,7 @@ const ManualStorageIsOverTs = (props) => {
   }
 
   useEffect(() => {
-    if(selectedContainerId === undefined) {
+    if (selectedContainerId === undefined) {
       setStorageIsOverDate(false);
     }
   }, [selectedContainerId]);
@@ -250,7 +250,10 @@ const ManualStorageIsOverTs = (props) => {
           authority?.currentAuthority?.includes('all_billing_corrections') ? (
             <span>
               <span>Изменить дату </span>
-              <DatePicker value={storageIsOverDate  !== false ? dayjs(storageIsOverDate) : null} onChange={onManualStorageIsOverChange} />
+              <DatePicker
+                value={storageIsOverDate !== false ? dayjs(storageIsOverDate) : null}
+                onChange={onManualStorageIsOverChange}
+              />
               <Popover
                 title={`${formatMessage({
                   id: 'core.selectReasonForChange',

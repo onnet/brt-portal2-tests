@@ -5,8 +5,8 @@ import { connect, useIntl } from 'umi';
 
 import { zbrtContainerManualStartPermit } from '@/pages/brt-portal/services/zbrt';
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
-import Moment from 'react-moment';
 import dayjs from 'dayjs';
+import Moment from 'react-moment';
 
 const ManualStartPermitTs = (props) => {
   console.log('ManualStartPermitTs props: ', props);
@@ -50,7 +50,7 @@ const ManualStartPermitTs = (props) => {
   }
 
   useEffect(() => {
-    if(selectedContainerId === undefined) {
+    if (selectedContainerId === undefined) {
       setStartPermitDate(false);
     }
   }, [selectedContainerId]);
@@ -250,7 +250,10 @@ const ManualStartPermitTs = (props) => {
           authority?.currentAuthority?.includes('all_billing_corrections') ? (
             <span>
               <span>Изменить дату </span>
-              <DatePicker value={startPermitDate  !== false ? dayjs(startPermitDate) : null} onChange={onManualStartPermitChange} />
+              <DatePicker
+                value={startPermitDate !== false ? dayjs(startPermitDate) : null}
+                onChange={onManualStartPermitChange}
+              />
               <Popover
                 title={`${formatMessage({
                   id: 'core.selectReasonForChange',

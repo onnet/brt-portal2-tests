@@ -17,7 +17,6 @@ import {
   Table,
   Tabs,
   Tooltip,
-  message,
 } from 'antd';
 import React, { useEffect, useState } from 'react';
 import { connect, useIntl } from 'umi';
@@ -575,12 +574,7 @@ const EditAccountContactApplicationData = (props) => {
       defaultMessage: 'Edit',
     }),
     children: (
-      <Card
-        hoverable
-        className={styles.card}
-        {...cardProps}
-        loading={item1Loading}
-      >
+      <Card hoverable className={styles.card} {...cardProps} loading={item1Loading}>
         <Form
           layout="vertical"
           requiredMark="false"
