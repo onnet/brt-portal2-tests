@@ -118,21 +118,21 @@ const ContainerDrawer = (props) => {
         const keys = Object.keys(cnt_resp.data);
         const filtered = keys.find(
           (element) =>
-            element.startsWith("manual_svh_is_over") ||
-            element.startsWith("manual_start_storage") ||
-            element.startsWith("manual_start_permit") ||
-            element.startsWith("manual_storage_is_over") ||
-            element.startsWith("manual_latest_event") ||
-            element.startsWith("manual_discharge_event") ||
-            element.startsWith("manual_is_cont_train") ||
-            element.startsWith("manual_is_cont_train_out") ||
-            element.startsWith("manual_amount_parti") ||
-            element.startsWith("manual_inv_plan_car_type_code") ||
-            element.startsWith("manual_is_danger") ||
-            element.startsWith("manual_discharge_event_name") ||
-            element.startsWith("manual_latest_event_name") ||
-            element.startsWith("manual_no_cnt_arrival_services") ||
-            element.startsWith("manual_no_cnt_departure_services")
+            element.startsWith('manual_svh_is_over') ||
+            element.startsWith('manual_start_storage') ||
+            element.startsWith('manual_start_permit') ||
+            element.startsWith('manual_storage_is_over') ||
+            element.startsWith('manual_latest_event') ||
+            element.startsWith('manual_discharge_event') ||
+            element.startsWith('manual_is_cont_train') ||
+            element.startsWith('manual_is_cont_train_out') ||
+            element.startsWith('manual_amount_parti') ||
+            element.startsWith('manual_inv_plan_car_type_code') ||
+            element.startsWith('manual_is_danger') ||
+            element.startsWith('manual_discharge_event_name') ||
+            element.startsWith('manual_latest_event_name') ||
+            element.startsWith('manual_no_cnt_arrival_services') ||
+            element.startsWith('manual_no_cnt_departure_services'),
         );
         setAdjustmentsHistory(filtered);
       })
