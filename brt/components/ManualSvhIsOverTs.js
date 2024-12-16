@@ -75,6 +75,7 @@ const ManualSvhIsOverTs = (props) => {
         console.log('zbrtContainerManualSvhIsOver res.status: ', res.status);
         if (!(res.status === 'success')) message.error('Something went wrong!');
         setContainerState();
+        setSvhIsOverDate(false);
       })
       .catch(() => {
         console.log('Oops zbrtContainerManualSvhIsOver errors!');

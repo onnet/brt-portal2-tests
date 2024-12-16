@@ -104,6 +104,7 @@ const ManualDischargeEventTs = (props) => {
         console.log('zbrtContainerManualDischargeEvent res.status: ', res.status);
         if (!(res.status === 'success')) message.error('Something went wrong!');
         setContainerState();
+        setDischargeEventDate(false);
       })
       .catch(() => {
         console.log('Oops zbrtContainerManualDischargeEvent errors!');

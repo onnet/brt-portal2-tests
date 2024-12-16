@@ -74,6 +74,7 @@ const ManualStartStorageTs = (props) => {
         console.log('zbrtContainerManualStartStorage res: ', res);
         if (!(res.status === 'success')) message.error('Something went wrong!');
         setContainerState();
+        setStartStorageDate(false);
       })
       .catch(() => {
         console.log('Oops zbrtContainerManualStartStorage errors!');
