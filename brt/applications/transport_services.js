@@ -82,19 +82,21 @@ const TransportServices = (props) => {
 
   const columns_applications = [
     {
-      title: '',
-      key: 'type',
-      width: 32,
-      render: (text, record) =>
-        record.type && record.type === 'create' ? (
-          <UserAddOutlined />
-        ) : record.type && record.type === 'edit' ? (
-          <EditOutlined />
-        ) : record.type && record.type === 'delete' ? (
-          <DeleteOutlined />
-        ) : record.type && record.type === 'block' ? (
-          <StopOutlined />
-        ) : null,
+      title: formatMessage({
+        id: 'core.transport_services.Application_state',
+        defaultMessage: 'State',
+      }),
+      key: 'application_state',
+  //    render: (text, record) => <span>{record.application_state}</span>,
+      render: (text, record) => <span>{record.application_state || "created"}</span>,
+      filteredValue: filteredInfo.application_state || null, 
+      //    onFilter: (value, record) => {
+      //      return !(
+      //        record.application_state.includes('success') ||
+      //        record.application_state.includes('reject')
+      //      );
+      //    },
+      align: 'center',
     },
     {
       title: formatMessage({
@@ -121,22 +123,6 @@ const TransportServices = (props) => {
           return true;
         }
       },
-      align: 'center',
-    },
-    {
-      title: formatMessage({
-        id: 'core.transport_services.Application_state',
-        defaultMessage: 'State',
-      }),
-      key: 'application_state',
-      render: (text, record) => <span>{record.application_state}</span>,
-      filteredValue: filteredInfo.application_state || null,
-      //    onFilter: (value, record) => {
-      //      return !(
-      //        record.application_state.includes('success') ||
-      //        record.application_state.includes('reject')
-      //      );
-      //    },
       align: 'center',
     },
     {
@@ -277,27 +263,6 @@ const TransportServices = (props) => {
       },
     },
     {
-      title: formatMessage({
-        id: 'core.transport_services.Containers',
-        defaultMessage: 'Containers',
-      }),
-      key: 'containers',
-      render: (text, record) => {
-        let cont = '';
-        for (let i = 0; i < record.containers?.length; i++) {
-          cont = cont + record.containers[i].name + ', ';
-        }
-        return (
-          <Tooltip title={cont.slice(0, -2)}>
-            {cont.slice(0, -2).length > 24
-              ? cont.slice(0, -2).substring(0, 24) + '...'
-              : cont.slice(0, -2)}
-          </Tooltip>
-        );
-      },
-      ellipsis: true,
-    },
-    {
       title: '',
       key: 'info',
       render: (text, record) => (
@@ -311,9 +276,41 @@ const TransportServices = (props) => {
           }}
         />
       ),
-    },
+    }
   ];
 
+  const columns_containers = [
+    {
+      title: formatMessage({
+        id: 'core.Container',
+        defaultMessage: 'Container',
+      }),
+      key: 'container_name',
+      render: (text, record) => {
+        return record.name}
+    },
+    {
+      title: formatMessage({ id: 'core.Weight', defaultMessage: 'Weight' }),
+      key: 'brutto_weight',
+      render: (text, record) => record.brutto_weight,
+    },
+    {
+      title: formatMessage({ id: 'core.Length', defaultMessage: 'Length' }),
+      key: 'cnt_length',
+      render: (text, record) => record.cnt_length,
+    },
+    {
+      title: formatMessage({ id: 'core.Driver', defaultMessage: 'Driver' }),
+      key: 'driver',
+      render: (text, record) => "",
+    },
+    {
+      title: formatMessage({ id: 'core.TruckNumber', defaultMessage: 'Truck #' }),
+      key: 'truck_number',
+      render: (text, record) => "",
+    },
+  ]
+  
   return (
     <PageContainer
       breadcrumb={false}
@@ -350,20 +347,35 @@ const TransportServices = (props) => {
       >
         <Card.Meta
           key="delivery_applications"
-          description={
-            <Table
-              key="transport_services_table"
-              rowKey={(record) => `request_${record.id}`}
-              dataSource={dataSourceApp}
-              columns={columns_applications}
-              loading={dataSourceLoading}
-              pagination={false}
-              showHeader
-              size="small"
-              scroll={{ x: true }}
-            />
-          }
         />
+        <Table
+          pagination={false}
+          showHeader
+          size="small"
+          scroll={{ x: true }}
+          key="transport_services_table"
+          rowKey={(record) => `request_${record.id}`}
+          columns={columns_applications}
+          expandable={{
+            expandedRowRender: (record) => {
+                  return (
+                    <Table
+                      pagination={false}
+                  //    showHeader
+                      size="small"
+                      scroll={{ x: true }}
+                      key={`container_${record.id}`}
+                      rowKey={(record) => `request_${record.id}`}
+                      dataSource={record.containers}
+                      columns={columns_containers}
+                    />
+                  );
+                },
+            rowExpandable: (record) => true,
+          }}
+          dataSource={dataSourceApp}
+        />
+
         <ContainerDrawerDelivery
           selectedApplicationRecord={selectedApplication}
           onDrawerDeliveryClose={onDrawerDeliveryClose}
