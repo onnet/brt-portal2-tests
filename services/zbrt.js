@@ -705,9 +705,9 @@ export function zbrtContainerManualMaybeDangerousCnt(params) {
 export function zbrtContainerManualDischargeEventName(params) {
   if (params.method === 'DELETE') {
     return kzRequest(
-      `${accountsUrl(params)}/zbrt_container_models/${params.cnt_id}/manual_discharge_event_name?type=${
-        params.data.type
-      }&comment=${params.data.comment}`,
+      `${accountsUrl(params)}/zbrt_container_models/${
+        params.cnt_id
+      }/manual_discharge_event_name?type=${params.data.type}&comment=${params.data.comment}`,
       params,
     );
   } else {
@@ -721,9 +721,9 @@ export function zbrtContainerManualDischargeEventName(params) {
 export function zbrtContainerManualLatestEventName(params) {
   if (params.method === 'DELETE') {
     return kzRequest(
-      `${accountsUrl(params)}/zbrt_container_models/${params.cnt_id}/manual_latest_event_name?type=${
-        params.data.type
-      }&comment=${params.data.comment}`,
+      `${accountsUrl(params)}/zbrt_container_models/${
+        params.cnt_id
+      }/manual_latest_event_name?type=${params.data.type}&comment=${params.data.comment}`,
       params,
     );
   } else {
@@ -737,14 +737,16 @@ export function zbrtContainerManualLatestEventName(params) {
 export function zbrtContainerManualNoCntArrivalServices(params) {
   if (params.method === 'DELETE') {
     return kzRequest(
-      `${accountsUrl(params)}/zbrt_container_models/${params.cnt_id}/manual_no_cnt_arrival_services?type=${
-        params.data.type
-      }&comment=${params.data.comment}`,
+      `${accountsUrl(params)}/zbrt_container_models/${
+        params.cnt_id
+      }/manual_no_cnt_arrival_services?type=${params.data.type}&comment=${params.data.comment}`,
       params,
     );
   } else {
     return kzRequest(
-      `${accountsUrl(params)}/zbrt_container_models/${params.cnt_id}/manual_no_cnt_arrival_services`,
+      `${accountsUrl(params)}/zbrt_container_models/${
+        params.cnt_id
+      }/manual_no_cnt_arrival_services`,
       params,
     );
   }
@@ -753,14 +755,16 @@ export function zbrtContainerManualNoCntArrivalServices(params) {
 export function zbrtContainerManualNoCntDepartureServices(params) {
   if (params.method === 'DELETE') {
     return kzRequest(
-      `${accountsUrl(params)}/zbrt_container_models/${params.cnt_id}/manual_no_cnt_departure_services?type=${
-        params.data.type
-      }&comment=${params.data.comment}`,
+      `${accountsUrl(params)}/zbrt_container_models/${
+        params.cnt_id
+      }/manual_no_cnt_departure_services?type=${params.data.type}&comment=${params.data.comment}`,
       params,
     );
   } else {
     return kzRequest(
-      `${accountsUrl(params)}/zbrt_container_models/${params.cnt_id}/manual_no_cnt_departure_services`,
+      `${accountsUrl(params)}/zbrt_container_models/${
+        params.cnt_id
+      }/manual_no_cnt_departure_services`,
       params,
     );
   }

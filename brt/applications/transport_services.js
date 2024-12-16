@@ -1,14 +1,7 @@
 import { gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
-import {
-  DeleteOutlined,
-  EditOutlined,
-  InfoCircleOutlined,
-  PlusCircleOutlined,
-  StopOutlined,
-  UserAddOutlined,
-} from '@ant-design/icons';
+import { InfoCircleOutlined, PlusCircleOutlined } from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
-import { Card, DatePicker, Table, Tooltip } from 'antd';
+import { Card, DatePicker, Table } from 'antd';
 import { Fragment, useEffect, useState } from 'react';
 import { connect, useIntl } from 'umi';
 //import ContainerDrawer from './components/ContainerDrawer';
@@ -87,9 +80,9 @@ const TransportServices = (props) => {
         defaultMessage: 'State',
       }),
       key: 'application_state',
-  //    render: (text, record) => <span>{record.application_state}</span>,
-      render: (text, record) => <span>{record.application_state || "created"}</span>,
-      filteredValue: filteredInfo.application_state || null, 
+      //    render: (text, record) => <span>{record.application_state}</span>,
+      render: (text, record) => <span>{record.application_state || 'created'}</span>,
+      filteredValue: filteredInfo.application_state || null,
       //    onFilter: (value, record) => {
       //      return !(
       //        record.application_state.includes('success') ||
@@ -276,7 +269,7 @@ const TransportServices = (props) => {
           }}
         />
       ),
-    }
+    },
   ];
 
   const columns_containers = [
@@ -287,7 +280,8 @@ const TransportServices = (props) => {
       }),
       key: 'container_name',
       render: (text, record) => {
-        return record.name}
+        return record.name;
+      },
     },
     {
       title: formatMessage({ id: 'core.Weight', defaultMessage: 'Weight' }),
@@ -302,15 +296,15 @@ const TransportServices = (props) => {
     {
       title: formatMessage({ id: 'core.Driver', defaultMessage: 'Driver' }),
       key: 'driver',
-      render: (text, record) => "",
+      render: (text, record) => '',
     },
     {
       title: formatMessage({ id: 'core.TruckNumber', defaultMessage: 'Truck #' }),
       key: 'truck_number',
-      render: (text, record) => "",
+      render: (text, record) => '',
     },
-  ]
-  
+  ];
+
   return (
     <PageContainer
       breadcrumb={false}
@@ -345,9 +339,7 @@ const TransportServices = (props) => {
           </Fragment>
         }
       >
-        <Card.Meta
-          key="delivery_applications"
-        />
+        <Card.Meta key="delivery_applications" />
         <Table
           pagination={false}
           showHeader
@@ -358,19 +350,19 @@ const TransportServices = (props) => {
           columns={columns_applications}
           expandable={{
             expandedRowRender: (record) => {
-                  return (
-                    <Table
-                      pagination={false}
+              return (
+                <Table
+                  pagination={false}
                   //    showHeader
-                      size="small"
-                      scroll={{ x: true }}
-                      key={`container_${record.id}`}
-                      rowKey={(record) => `request_${record.id}`}
-                      dataSource={record.containers}
-                      columns={columns_containers}
-                    />
-                  );
-                },
+                  size="small"
+                  scroll={{ x: true }}
+                  key={`container_${record.id}`}
+                  rowKey={(record) => `request_${record.id}`}
+                  dataSource={record.containers}
+                  columns={columns_containers}
+                />
+              );
+            },
             rowExpandable: (record) => true,
           }}
           dataSource={dataSourceApp}

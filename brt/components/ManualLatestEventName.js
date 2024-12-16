@@ -136,7 +136,10 @@ const ManualLatestEventName = (props) => {
   return (
     <Fragment>
       <span>
-        {formatMessage({ id: 'brt.manual_latest_event_name', defaultMessage: 'УБЫТИЕ / ВЫПОЛНЕНИЕ ЗАЯВОК' })}
+        {formatMessage({
+          id: 'brt.manual_latest_event_name',
+          defaultMessage: 'УБЫТИЕ / ВЫПОЛНЕНИЕ ЗАЯВОК',
+        })}
       </span>
       <br />
       {authority?.currentAuthority?.includes('customer_support_billing_corrections') ||
@@ -228,7 +231,11 @@ const ManualLatestEventName = (props) => {
               type="text"
               className="ant-dropdown-link"
               onClick={(e) => {
-                setSwitchChange(selectedContainer.id, false, selectedContainer?.manual_latest_event_name);
+                setSwitchChange(
+                  selectedContainer.id,
+                  false,
+                  selectedContainer?.manual_latest_event_name,
+                );
                 setOpen(true);
                 setDisabled(true);
               }}
@@ -236,11 +243,10 @@ const ManualLatestEventName = (props) => {
               style={{ paddingLeft: '0', color: '#1677ff', height: '26px', cursor: 'pointer' }}
             >
               {selectedContainer?.manual_latest_event_name
-                ? 
-                formatMessage({
-                  id: 'brt.' + selectedContainer?.manual_latest_event_name,
-                  defaultMessage: selectedContainer?.manual_latest_event_name,
-                })
+                ? formatMessage({
+                    id: 'brt.' + selectedContainer?.manual_latest_event_name,
+                    defaultMessage: selectedContainer?.manual_latest_event_name,
+                  })
                 : 'not set'}{' '}
               <DownOutlined />
             </Typography.Paragraph>
@@ -249,12 +255,11 @@ const ManualLatestEventName = (props) => {
       ) : (
         <span>
           {selectedContainer?.manual_latest_event_name
-                ? 
-                formatMessage({
-                  id: 'brt.' + selectedContainer?.manual_latest_event_name,
-                  defaultMessage: selectedContainer?.manual_latest_event_name,
-                })
-                : 'not set'}
+            ? formatMessage({
+                id: 'brt.' + selectedContainer?.manual_latest_event_name,
+                defaultMessage: selectedContainer?.manual_latest_event_name,
+              })
+            : 'not set'}
         </span>
       )}
     </Fragment>

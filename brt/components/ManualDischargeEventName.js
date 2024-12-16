@@ -125,11 +125,14 @@ const ManualDischargeEventName = (props) => {
       setDisabled(true);
     }
   };
-console.log(switchStatusForChange);
+  console.log(switchStatusForChange);
   return (
     <Fragment>
       <span>
-        {formatMessage({ id: 'brt.manual_truck_vizit_receive_container', defaultMessage: 'ПРИЕМ / ВЫГРУЗКА КОНТЕЙНЕРА' })}
+        {formatMessage({
+          id: 'brt.manual_truck_vizit_receive_container',
+          defaultMessage: 'ПРИЕМ / ВЫГРУЗКА КОНТЕЙНЕРА',
+        })}
       </span>
       <br />
       {authority?.currentAuthority?.includes('customer_support_billing_corrections') ||
@@ -221,7 +224,11 @@ console.log(switchStatusForChange);
               type="text"
               className="ant-dropdown-link"
               onClick={(e) => {
-                setSwitchChange(selectedContainer.id, false, selectedContainer?.manual_discharge_event_name);
+                setSwitchChange(
+                  selectedContainer.id,
+                  false,
+                  selectedContainer?.manual_discharge_event_name,
+                );
                 setOpen(true);
                 setDisabled(true);
               }}
@@ -229,11 +236,10 @@ console.log(switchStatusForChange);
               style={{ paddingLeft: '0', color: '#1677ff', height: '26px', cursor: 'pointer' }}
             >
               {selectedContainer?.manual_discharge_event_name
-                ? 
-                formatMessage({
-                  id: 'brt.' + selectedContainer?.manual_discharge_event_name,
-                  defaultMessage: selectedContainer?.manual_discharge_event_name,
-                })
+                ? formatMessage({
+                    id: 'brt.' + selectedContainer?.manual_discharge_event_name,
+                    defaultMessage: selectedContainer?.manual_discharge_event_name,
+                  })
                 : 'not set'}{' '}
               <DownOutlined />
             </Typography.Paragraph>
@@ -242,12 +248,11 @@ console.log(switchStatusForChange);
       ) : (
         <span>
           {selectedContainer?.manual_discharge_event_name
-                ? 
-                formatMessage({
-                  id: 'brt.' + selectedContainer?.manual_discharge_event_name,
-                  defaultMessage: selectedContainer?.manual_discharge_event_name,
-                })
-                : 'not set'}
+            ? formatMessage({
+                id: 'brt.' + selectedContainer?.manual_discharge_event_name,
+                defaultMessage: selectedContainer?.manual_discharge_event_name,
+              })
+            : 'not set'}
         </span>
       )}
     </Fragment>

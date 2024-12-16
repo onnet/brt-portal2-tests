@@ -5,8 +5,8 @@ import { connect, useIntl } from 'umi';
 
 import { zbrtContainerManualDischargeEvent } from '@/pages/brt-portal/services/zbrt';
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
-import Moment from 'react-moment';
 import dayjs from 'dayjs';
+import Moment from 'react-moment';
 
 const ManualDischargeEventTs = (props) => {
   console.log('ManualDischargeEventTs props: ', props);
@@ -50,7 +50,7 @@ const ManualDischargeEventTs = (props) => {
   }
 
   useEffect(() => {
-    if(selectedContainerId === undefined) {
+    if (selectedContainerId === undefined) {
       setDischargeEventDate(false);
     }
   }, [selectedContainerId]);
@@ -250,7 +250,10 @@ const ManualDischargeEventTs = (props) => {
           {authority?.currentAuthority?.includes('all_billing_corrections') ? (
             <span>
               <span>Изменить дату </span>
-              <DatePicker value={dischargeEventDate  !== false ? dayjs(dischargeEventDate) : null} onChange={onManualDischargeEventChange} />
+              <DatePicker
+                value={dischargeEventDate !== false ? dayjs(dischargeEventDate) : null}
+                onChange={onManualDischargeEventChange}
+              />
               <Popover
                 title={`${formatMessage({
                   id: 'core.selectReasonForChange',

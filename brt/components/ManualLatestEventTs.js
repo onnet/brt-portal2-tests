@@ -5,8 +5,8 @@ import { connect, useIntl } from 'umi';
 
 import { zbrtContainerManualLatestEvent } from '@/pages/brt-portal/services/zbrt';
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
-import Moment from 'react-moment';
 import dayjs from 'dayjs';
+import Moment from 'react-moment';
 
 const ManualLatestEventTs = (props) => {
   console.log('ManualLatestEventTs props: ', props);
@@ -50,7 +50,7 @@ const ManualLatestEventTs = (props) => {
   }
 
   useEffect(() => {
-    if(selectedContainerId === undefined) {
+    if (selectedContainerId === undefined) {
       setLatestEventDate(false);
     }
   }, [selectedContainerId]);
@@ -249,7 +249,10 @@ const ManualLatestEventTs = (props) => {
           {authority?.currentAuthority?.includes('all_billing_corrections') ? (
             <span>
               <span>Изменить дату </span>
-              <DatePicker value={latestEventDate  !== false ? dayjs(latestEventDate) : null} onChange={onManualLatestEventChange} />
+              <DatePicker
+                value={latestEventDate !== false ? dayjs(latestEventDate) : null}
+                onChange={onManualLatestEventChange}
+              />
               <Popover
                 title={`${formatMessage({
                   id: 'core.selectReasonForChange',

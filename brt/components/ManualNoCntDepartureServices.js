@@ -105,7 +105,10 @@ const ManualNoCntDepartureServices = (props) => {
   return (
     <Fragment>
       <span>
-        {formatMessage({ id: 'brt.manual_no_cnt_departure_services', defaultMessage: 'НЕ СЧИТАТЬ УБЫТИЕ' })}
+        {formatMessage({
+          id: 'brt.manual_no_cnt_departure_services',
+          defaultMessage: 'НЕ СЧИТАТЬ УБЫТИЕ',
+        })}
       </span>
       <br />
       {authority?.currentAuthority?.includes('customer_support_billing_corrections') ||
@@ -197,26 +200,24 @@ const ManualNoCntDepartureServices = (props) => {
               type="text"
               className="ant-dropdown-link"
               onClick={(e) => {
-                setSwitchChange(selectedContainer.id, false, selectedContainer?.manual_no_cnt_departure_services);
+                setSwitchChange(
+                  selectedContainer.id,
+                  false,
+                  selectedContainer?.manual_no_cnt_departure_services,
+                );
                 setOpen(true);
                 setDisabled(true);
               }}
               href="#"
               style={{ paddingLeft: '0', color: '#1677ff', height: '26px' }}
             >
-              {selectedContainer?.manual_no_cnt_departure_services
-                ? 'Yes'
-                : 'not set'}{' '}
+              {selectedContainer?.manual_no_cnt_departure_services ? 'Yes' : 'not set'}{' '}
               <DownOutlined />
             </Button>
           </Popover>
         </span>
       ) : (
-        <span>
-          {selectedContainer?.manual_no_cnt_departure_services
-            ? 'Yes'
-            : 'not set'}
-        </span>
+        <span>{selectedContainer?.manual_no_cnt_departure_services ? 'Yes' : 'not set'}</span>
       )}
     </Fragment>
   );
