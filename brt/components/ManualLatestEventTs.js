@@ -75,6 +75,7 @@ const ManualLatestEventTs = (props) => {
         console.log('zbrtContainerManualLatestEvent res.status: ', res.status);
         if (!(res.status === 'success')) message.error('Something went wrong!');
         setContainerState();
+        setLatestEventDate(false);
       })
       .catch(() => {
         console.log('Oops zbrtContainerManualLatestEvent errors!');

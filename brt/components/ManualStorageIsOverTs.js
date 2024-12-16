@@ -73,6 +73,7 @@ const ManualStorageIsOverTs = (props) => {
         console.log('zbrtContainerManualStorageIsOver res: ', res);
         if (!(res.status === 'success')) message.error('Something went wrong!');
         setContainerState();
+        setStorageIsOverDate(false);
       })
       .catch(() => {
         console.log('Oops zbrtContainerManualStorageIsOver errors!');

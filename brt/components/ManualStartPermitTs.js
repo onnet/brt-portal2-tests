@@ -73,6 +73,7 @@ const ManualStartPermitTs = (props) => {
         console.log('zbrtContainerManualStartPermit res: ', res);
         if (!(res.status === 'success')) message.error('Something went wrong!');
         setContainerState();
+        setStartPermitDate(false);
       })
       .catch(() => {
         console.log('Oops zbrtContainerManualStartPermit errors!');
