@@ -3,7 +3,7 @@ import gh_styles from '@/pages/brt-portal/components/HeaderSearch/globhead.less'
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import { gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
-import { EditOutlined, InfoCircleOutlined } from '@ant-design/icons';
+import { EditOutlined, InfoCircleOutlined, IssuesCloseOutlined } from '@ant-design/icons';
 import { Button, Card, Switch, Table, Tag, Tooltip } from 'antd';
 import * as _ from 'lodash';
 import numeral from 'numeral';
@@ -231,6 +231,11 @@ const ResellerChildrenTable = (props) => {
           ) : null}{' '}
           ({numeral(record.latest_fees_summ_money).format('0,0.00').replace(/,/g, ' ')}{' '}
           {formatMessage({ id: 'reseller_portal.rub_short', defaultMessage: 'rub' })})
+	      {record?.latest_fees_manually_corrected ? (
+              <IssuesCloseOutlined
+                style={{ color: settings.primaryColor, }}
+              />
+            ) : null}
         </Button>
       ),
     },
