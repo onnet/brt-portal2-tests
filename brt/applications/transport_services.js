@@ -55,7 +55,7 @@ const TransportServices = (props) => {
   const onDrawerDeliveryOpen = (record) => {
     //    setSelectedContainer(record);
     setSelectedApplication(record);
-    setIsCntDrawerDeliveryVisible(true);
+    setTimeout(setIsCntDrawerDeliveryVisible(true), 1000);
   };
 
   const onDrawerContainerOpen = (record) => {
@@ -82,6 +82,8 @@ const TransportServices = (props) => {
     })
       .then((resp) => {
         console.log('zbrtLastMileDeliveryApplications resp: ', resp);
+        setSelectedApplicationContainer(false);
+        setSelectedApplication(false);
         setDataSourceApp(resp.data);
         setDataSourceLoading(false);
       })
@@ -282,10 +284,7 @@ const TransportServices = (props) => {
         <InfoCircleOutlined
           style={{ color: settings.primaryColor, marginLeft: '1em' }}
           onClick={() => {
-            //         setRequestData(record);
-            setSelectedApplication(record);
-            setTimeout(setIsCntDrawerDeliveryVisible(true), 1000);
-            //        setIsCWDrawerVisible(true);
+            onDrawerDeliveryOpen(record)
           }}
         />
       ),
@@ -340,14 +339,24 @@ const TransportServices = (props) => {
       render: (text, record) => record.cargo_weight || "",
     },
     {
-      title: formatMessage({ id: 'core.LoadUnload', defaultMessage: 'Load/Unload' }),
-      key: 'driver',
-      render: (text, record) => record.load_unload || "",
-    },
-    {
       title: formatMessage({ id: 'core.EmptyLoaded', defaultMessage: 'Empty/Loaded' }),
       key: 'cnt_length',
-      render: (text, record) => record.empty_load || "",
+      render: (text, record) => {
+        if (record.empty_load === "empty") return formatMessage({ id: 'core.Empty', defaultMessage: 'Empty' });
+        if (record.empty_load === "loaded") return formatMessage({ id: 'core.Loaded', defaultMessage: 'Loaded' });
+        if (record.empty_load === "not_set") return "";
+        return record.empty_load || ""
+      },
+    },
+    {
+      title: formatMessage({ id: 'core.LoadUnload', defaultMessage: 'Load/Unload' }),
+      key: 'driver',
+      render: (text, record) => {
+        if (record.load_unload === "load") return formatMessage({ id: 'core.Load', defaultMessage: 'Load' });
+        if (record.load_unload === "unload") return formatMessage({ id: 'core.Unload', defaultMessage: 'Unload' });
+        if (record.load_unload === "not_set") return "";
+        return record.load_unload || ""
+      },
     },
   ];
 
@@ -421,7 +430,7 @@ const TransportServices = (props) => {
         />
 
         <ContainerDrawerDelivery
-          selectedApplicationRecord={selectedApplication}
+          selectedApplication={selectedApplication}
           onDrawerDeliveryClose={onDrawerDeliveryClose}
           isCntDrawerDeliveryVisible={isCntDrawerDeliveryVisible}
           drawerLoading={drawerLoading}
@@ -437,6 +446,7 @@ const TransportServices = (props) => {
           drawerContainerLoading={drawerContainerLoading}
           setDrawerContainerLoading={setDrawerContainerLoading}
           setUpdateContainerData={setUpdateContainerData}
+          SetAppListState={SetAppListState}
         />
       </Card>
     </PageContainer>

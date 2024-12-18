@@ -70,6 +70,7 @@ const СustomsWarehouse = (props) => {
   const [uploadSelected, setUploadSelected] = useState(false);
   const [fileSelected, setFileSelected] = useState('none');
   const [browserPluginOn, setBrowserPluginOn] = useState(false);
+  const [drawerLoading, setDrawerLoading] = useState(false);
 
   useEffect(() => {
     if (kz_account.data) SetAppListState();
@@ -95,6 +96,8 @@ const СustomsWarehouse = (props) => {
     })
       .then((resp) => {
         console.log('zbrtCustomsWarehouseApplications resp: ', resp);
+        setRequestData(false);
+        setRequestDataCount(0);
         setDataSourceApp(resp.data);
         setDataSourceLoading(false);
       })
@@ -121,6 +124,7 @@ const СustomsWarehouse = (props) => {
     if (child_account?.data?.id !== undefined) {
       account_id_check = child_account?.data?.id;
     }
+    setDrawerLoading(true);
     zbrtCustomsWarehouseApplications({
       method: 'PUT',
       account_id: account_id_check,
@@ -128,20 +132,24 @@ const СustomsWarehouse = (props) => {
       data: DataBag,
     }).then(() => {
       message.info(`Application with declaration XML I70 successfully sent.`);
+      setDrawerLoading(false)
+      form.resetFields();
+      setIsCWDrawerVisible(false);
+      setUplFile(false);
+      setBase64();
+      setUplSigFile(false);
+      setSigBase64();
+      setCertCheckShow('none');
+      setCertCheckResult(false);
+      setMethodSelected('block');
+      setSignSelected(false);
+      setUploadSelected(false);
+      setFileSelected('none');
+      SetAppListState();
+    }).catch((error) => {
+      console.log('Oops zbrtCustomsWarehouseApplications errors: ', error);
+      message.error(`Unknown error`);
     });
-    form.resetFields();
-    setIsCWDrawerVisible(false);
-    setUplFile(false);
-    setBase64();
-    setUplSigFile(false);
-    setSigBase64();
-    setCertCheckShow('none');
-    setCertCheckResult(false);
-    setMethodSelected('block');
-    setSignSelected(false);
-    setUploadSelected(false);
-    setFileSelected('none');
-    SetAppListState();
   };
 
   const onFinishUpdate = (values) => {
@@ -158,6 +166,7 @@ const СustomsWarehouse = (props) => {
       values: values,
       account_id: requestData.account_id,
     };
+    setDrawerLoading(true);
     zbrtCustomsWarehouseApplication({
       method: 'POST',
       account_id: requestData.account_id,
@@ -165,21 +174,25 @@ const СustomsWarehouse = (props) => {
       application_id: requestData.id,
       data: DataBag,
     }).then(() => {
+      setDrawerLoading(false);
       message.info(`Application update successfully sent.`);
+      form.resetFields();
+      setIsCWDrawerVisible(false);
+      setUplFile(false);
+      setBase64();
+      setUplSigFile(false);
+      setSigBase64();
+      setCertCheckShow('none');
+      setCertCheckResult(false);
+      setMethodSelected('block');
+      setSignSelected(false);
+      setUploadSelected(false);
+      setFileSelected('none');
+      SetAppListState();
+    }).catch((error) => {
+      console.log('Oops zbrtCustomsWarehouseApplication errors: ', error);
+      message.error(`Unknown error`);
     });
-    form.resetFields();
-    setIsCWDrawerVisible(false);
-    setUplFile(false);
-    setBase64();
-    setUplSigFile(false);
-    setSigBase64();
-    setCertCheckShow('none');
-    setCertCheckResult(false);
-    setMethodSelected('block');
-    setSignSelected(false);
-    setUploadSelected(false);
-    setFileSelected('none');
-    SetAppListState();
   };
 
   const cryptoRequests = async () => {
@@ -501,6 +514,7 @@ const СustomsWarehouse = (props) => {
             placement="right"
             onClose={onisCWDrawerVisible}
             open={isCWDrawerVisible}
+            loading={drawerLoading}
           >
             <Card hoverable className={styles.card} {...cardProps}>
               <Form
@@ -509,11 +523,11 @@ const СustomsWarehouse = (props) => {
                 layout1="inline"
                 onFinish={requestData.id ? onFinishUpdate : onFinish}
                 initialValues={{
-                  purpose: requestData.values.purpose,
-                  vehicle: requestData.values.vehicle,
-                  driver: requestData.values.driver,
-                  terminal: requestData.values.terminal,
-                  date: dayjs(requestData.values.date).tz('Europe/Moscow'),
+                  purpose: requestData?.values?.purpose,
+                  vehicle: requestData?.values?.vehicle,
+                  driver: requestData?.values?.driver,
+                  terminal: requestData?.values?.terminal,
+                  date: dayjs(requestData?.values?.date).tz('Europe/Moscow'),
                 }}
               >
                 <Flex wrap justify="space-between" align="center" gap="small">
@@ -700,10 +714,6 @@ const СustomsWarehouse = (props) => {
                   <DatePicker
                     //          ref={refDatePicker}
                     format="YYYY-MM-DD hh:mm"
-                    onChange={(date, dateString) => {
-                      console.log('delivery_datetime: ', dateString);
-                      // Проверка, что время в будущем
-                    }}
                     showTime={{ use12Hours: false }}
                   />
                 </Form.Item>
@@ -717,10 +727,6 @@ const СustomsWarehouse = (props) => {
                   <Select
                     //          ref={refDatePicker}
                     options={ATW_Target_Options}
-                    onChange={(e) => {
-                      console.log('Purpose selected: ', e);
-                      // Проверка, что время в будущем
-                    }}
                   />
                 </Form.Item>
                 <Form.Item
@@ -730,12 +736,7 @@ const СustomsWarehouse = (props) => {
                     defaultMessage: 'Vehicle',
                   })}
                 >
-                  <Input
-                    //          ref={refDatePicker}
-                    onChange={(e) => {
-                      console.log('Vehicle: ', e.target.value);
-                    }}
-                  />
+                  <Input />
                 </Form.Item>
                 <Form.Item
                   name="driver"
@@ -744,13 +745,7 @@ const СustomsWarehouse = (props) => {
                     defaultMessage: 'Driver',
                   })}
                 >
-                  <Input
-                    //          ref={refDatePicker}
-                    onChange={(e) => {
-                      console.log('Driver: ', e.target.value);
-                      // Проверка, что время в будущем
-                    }}
-                  />
+                  <Input />
                 </Form.Item>
                 <Form.Item
                   name="terminal"
@@ -760,12 +755,7 @@ const СustomsWarehouse = (props) => {
                   })}
                 >
                   <Select
-                    //          ref={refDatePicker}
                     options={ATW_TLC_Options}
-                    onChange={(e) => {
-                      console.log('TLC selected: ', e);
-                      // Проверка, что время в будущем
-                    }}
                   />
                 </Form.Item>
                 <Form.Item shouldUpdate>

@@ -1,6 +1,6 @@
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import { DeleteOutlined } from '@ant-design/icons';
-import { App, Button, Drawer, Tooltip, Card, Form, Input, Select, } from 'antd';
+import { App, Button, Drawer, Tooltip, Card, Form, Input, Select, message, } from 'antd';
 import { useEffect, useRef, useState } from 'react';
 import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
@@ -25,11 +25,29 @@ const TransportServicesDrawerData = (props) => {
     drawerContainerLoading,
     setDrawerContainerLoading,
     setUpdateContainerData,
+    SetAppListState,
   } = props;
   const [form] = Form.useForm();
 
   const { formatMessage } = useIntl();
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
+  const [drawerLoading, setDrawerLoading] = useState(false);
+
+  useEffect(() => {
+  //  console.log(selectedApplicationContainerCount);
+    console.log(selectedApplicationContainer);
+    if(selectedApplicationContainer) {
+      form.setFieldsValue({
+        brutto_weight: selectedApplicationContainer.brutto_weight,
+        cnt_length: selectedApplicationContainer.cnt_length,
+        cargo_weight: selectedApplicationContainer.cargo_weight,
+        truck_number: selectedApplicationContainer.truck_number,
+        driver: selectedApplicationContainer.driver,
+        empty_load: selectedApplicationContainer.empty_load || "not_set",
+        load_unload: selectedApplicationContainer.load_unload || "not_set",
+      });
+    }
+  }, [/*selectedApplicationContainerCount, */ selectedApplicationContainer]);
 
   const Container_Empty_Options = [
     {
@@ -98,31 +116,41 @@ const TransportServicesDrawerData = (props) => {
   ];
 
   const onFinish = (values) => {
+    console.log('selectedContainer: ', selectedContainer);
+    console.log('selectedApplicationContainer: ', selectedApplicationContainer);
     console.log('values: ', values);
-
-    let DataBag = {
-      // declaration_xml_file_name: uplFile?.name,
-      // declaration_xml_file_type: uplFile?.type,
-      // declaration_xml_file_base64: base64,
-      // declaration_xml_sig_file_name: uplSigFile?.name,
-      // declaration_xml_sig_file_type: uplSigFile?.type,
-      // declaration_xml_sig_file_base64: sigBase64,
-      // cert_check_result: certCheckResult,
-      values: values,
-      account_id: selectedContainer.account_id,
-    };
-    zbrtLastMileDeliveryApplication({
-      method: 'POST',
-      account_id: selectedContainer.account_id,
-      owner_id: kz_account?.data?.id,
-      application_id: selectedContainer.id,
-      data: DataBag,
-    }).then(() => {
-      message.info(`Application update successfully sent.`);
-    });
-    form.resetFields();
-    setIsCntDrawerDeliveryContainerVisible(false);
-    SetAppListState();
+    let containers = selectedContainer.containers;
+    let container = containers.find(x => x.id === selectedApplicationContainer.id);
+    if (container) {
+      const keys = Object.keys(values);
+      for(let i=0; i<keys.length;i++) {
+        container[keys[i]]=values[keys[i]]
+      }
+      console.log("New Containers: ", containers);
+      let DataBag = {
+        containers: containers,
+        account_id: selectedContainer.account_id,
+      };
+      setDrawerLoading(true);
+      zbrtLastMileDeliveryApplication({
+        method: 'POST',
+        account_id: selectedContainer.account_id,
+        owner_id: kz_account?.data?.id,
+        application_id: selectedContainer.id,
+        data: DataBag,
+      }).then(() => {
+        setDrawerLoading(false);
+        setIsCntDrawerDeliveryContainerVisible(false);
+        form.resetFields();
+        message.info(`Application update successfully sent.`);
+        SetAppListState();
+      }).catch((error) => {
+        console.log('Oops zbrtLastMileDeliveryApplication errors: ', error);
+        message.error(`Unknown error`);
+      });
+    } else {
+      message.error(`Unknown error. Container don't found`);
+    }
   };
 
   return (
@@ -141,6 +169,7 @@ const TransportServicesDrawerData = (props) => {
         placement="right"
         onClose={onDrawerDeliveryContainerClose}
         open={isCntDrawerDeliveryContainerVisible}
+        loading={drawerLoading}
       >
         <Card hoverable className={styles.card} {...cardProps}>
       <Form
@@ -179,11 +208,7 @@ const TransportServicesDrawerData = (props) => {
             }),
           ]}
         >
-          <Input
-            onChange={(e) => {
-              console.log('Container weight: ', e.target.value);
-            }}
-          />
+          <Input />
         </Form.Item>
         <Form.Item
           name="cnt_length"
@@ -199,9 +224,6 @@ const TransportServicesDrawerData = (props) => {
           /> */}
           <Select
             options={Container_Length_Options}
-            onChange={(e) => {
-              console.log('Container length selected: ', e);
-            }}
           />
         </Form.Item>
         <Form.Item
@@ -216,6 +238,9 @@ const TransportServicesDrawerData = (props) => {
                 if (!value) {
                   return Promise.resolve();
                 }
+                if (value === "0") {
+                  return Promise.resolve();
+                }
                 if (!/^[1-9][0-9]+$/.test(value)) {
                   return Promise.reject("Enter a valid weight. Digit only.");
                 }
@@ -224,11 +249,7 @@ const TransportServicesDrawerData = (props) => {
             }),
           ]}
         >
-          <Input
-            onChange={(e) => {
-              console.log('Cargo weight: ', e.target.value);
-            }}
-          />
+          <Input />
         </Form.Item>
         <Form.Item
           name="truck_number"
@@ -237,11 +258,7 @@ const TransportServicesDrawerData = (props) => {
             defaultMessage: 'Truck #',
           })}
         >
-          <Input
-            onChange={(e) => {
-              console.log('Truck Number: ', e.target.value);
-            }}
-          />
+          <Input />
         </Form.Item>
         <Form.Item
           name="driver"
@@ -250,11 +267,7 @@ const TransportServicesDrawerData = (props) => {
             defaultMessage: 'Driver',
           })}
         >
-          <Input
-            onChange={(e) => {
-              console.log('Driver: ', e.target.value);
-            }}
-          />
+          <Input />
         </Form.Item>
         <Form.Item
           name="empty_load"
@@ -265,9 +278,6 @@ const TransportServicesDrawerData = (props) => {
         >
           <Select
             options={Container_Empty_Options}
-            onChange={(e) => {
-              console.log('Empty selected: ', e);
-            }}
           />
         </Form.Item>
         <Form.Item
@@ -279,10 +289,6 @@ const TransportServicesDrawerData = (props) => {
         >
           <Select
             options={Container_Load_Options}
-            onChange={(e) => {
-              console.log('Load selected: ', e);
-              // Проверка, что время в будущем
-            }}
           />
         </Form.Item>
         <Form.Item shouldUpdate>
@@ -291,8 +297,7 @@ const TransportServicesDrawerData = (props) => {
               type="primary"
               htmlType="submit"
               disabled={
-                form.getFieldsError().filter(({ errors }) => errors.length).length ||
-                1===1
+                form.getFieldsError().filter(({ errors }) => errors.length).length
               }
             >
               {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
