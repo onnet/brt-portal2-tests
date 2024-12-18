@@ -394,6 +394,7 @@ const TransportServices = (props) => {
           key="transport_services_table"
           rowKey={(record) => `request_${record.id}`}
           columns={columns_applications}
+          loading={dataSourceLoading}
           expandable={{
             expandedRowRender: (record) => {
               return (
