@@ -26,7 +26,7 @@ const ContainerDrawerDeliveryData = (props) => {
     onDrawerDeliveryClose,
     isCntDrawerDeliveryVisible,
     child_account,
-    selectedApplicationRecord,
+    selectedApplication,
     drawerLoading,
     setDrawerLoading,
     setUpdateData,
@@ -105,7 +105,7 @@ const ContainerDrawerDeliveryData = (props) => {
   useEffect(() => {
     console.log('useEffect cntSelectedCount: ', cntSelectedCount);
     // setContainersState();
-  }, [cntSelectedCount]);
+  }, [cntSelectedCount,  crgSelectedCount]);
 
   useEffect(() => {
     console.log('useEffect point change');
@@ -116,19 +116,19 @@ const ContainerDrawerDeliveryData = (props) => {
   }, [drawerLoading]);
 
   useEffect(() => {
-    console.log('useEffext selectedApplicationRecord: ', selectedApplicationRecord);
+    console.log('useEffext selectedApplication: ', selectedApplication);
     console.log('useEffext isApplicationRecordSelected: ', isApplicationRecordSelected);
     //  setDataSourceLoading(true);
     if (
-      selectedApplicationRecord?.account_id !== undefined &&
-      selectedApplicationRecord?.id !== undefined &&
+      selectedApplication?.account_id !== undefined &&
+      selectedApplication?.id !== undefined &&
       !isApplicationRecordSelected
     ) {
       setDrawerLoading(true);
       zbrtLastMileDeliveryApplication({
-        account_id: selectedApplicationRecord.account_id,
+        account_id: selectedApplication.account_id,
         method: 'GET',
-        application_id: selectedApplicationRecord.id,
+        application_id: selectedApplication.id,
       })
         .then((resp) => {
           console.log('zbrtLastMileDeliveryApplication resp: ', resp);
@@ -193,16 +193,16 @@ const ContainerDrawerDeliveryData = (props) => {
         })
         .catch(() => console.log('Oops zbrtLastMileDeliveryApplications errors!'));
       // setContainersState();
-    } else if (selectedApplicationRecord === false) {
-      console.log('No selectedApplicationRecord: ', selectedApplicationRecord);
+    } else if (selectedApplication === false) {
+      console.log('No selectedApplication: ', selectedApplication);
       console.log('setDrawerLoading');
       setDrawerLoading(false);
-    } else if (selectedApplicationRecord === undefined) {
-      console.log('selectedApplicationRecord: ', selectedApplicationRecord);
+    } else if (selectedApplication === undefined) {
+      console.log('selectedApplication: ', selectedApplication);
       console.log('setDrawerLoading');
       setDrawerLoading(false);
     }
-  }, [selectedApplicationRecord]);
+  }, [selectedApplication]);
 
   const onBRTContainersDrawerDeliveryClose = () => {
     setIsBRTContainersDrawerDeliveryVisible(false);
@@ -224,7 +224,7 @@ const ContainerDrawerDeliveryData = (props) => {
     let container = cntSelectedData;
     container.push(data);
     setCntSelectedData(container);
-    setCntSelectedCount(container.length);
+    setCntSelectedCount(cntSelectedCount + 1);
     if (container.length > 0) {
       setCntTableDisplay('block');
       setCrgCardDisplay('none');
@@ -295,7 +295,7 @@ const ContainerDrawerDeliveryData = (props) => {
   const onCntUnSelect = (e) => {
     const filtered = cntSelectedData.filter((item) => item.id !== e.id);
     setCntSelectedData(filtered);
-    setCntSelectedCount(filtered.length);
+    setCntSelectedCount(cntSelectedCount + 1);
     if (filtered.length === 0) {
       setCntTableDisplay('none');
       setCrgTableDisplay('none');
@@ -303,6 +303,7 @@ const ContainerDrawerDeliveryData = (props) => {
     }
   };
   const onCrgSelect = (e) => {
+    console.log(e);
     const data = {
       name: e.container.cnt_name,
       id: e.id,
@@ -312,11 +313,11 @@ const ContainerDrawerDeliveryData = (props) => {
       created: e.created,
       discharge_event_timestamp: e.container.discharge_event_timestamp,
     };
-    let container = cntSelectedData;
-    container.push(data);
-    setCrgSelectedData(container);
-    setCrgSelectedCount(container.length);
-    if (container.length > 0) {
+    let cargo = crgSelectedData;
+    cargo.push(data);
+    setCrgSelectedData(cargo);
+    setCrgSelectedCount(crgSelectedCount + 1);
+    if (cargo.length > 0) {
       setCrgTableDisplay('block');
       setCntCardDisplay('none');
     }
@@ -325,7 +326,7 @@ const ContainerDrawerDeliveryData = (props) => {
   const onCrgUnSelect = (e) => {
     const filtered = crgSelectedData.filter((item) => item.id !== e.id);
     setCrgSelectedData(filtered);
-    setCntSelectedCount(filtered.length);
+    setCrgSelectedCount(crgSelectedCount + 1);
     if (filtered.length === 0) {
       setCrgTableDisplay('none');
       setCntTableDisplay('none');
@@ -910,6 +911,40 @@ const ContainerDrawerDeliveryData = (props) => {
       cargoes: crgSelectedData,
       //    },
     };
+    console.log("selectedApplication: ", selectedApplication);
+    if(!selectedApplication) {
+      console.log("Create: ", applicationDataBag);
+      createApplication(applicationDataBag);
+    } else {
+      console.log("Update: ", applicationDataBag);
+      updateApplication(applicationDataBag);
+    }
+    //    formRef.current.submit();
+  };
+
+  const updateApplication = (applicationDataBag) => {
+    applicationDataBag.account_id = selectedApplication.account_id;
+    console.log("account_id: ", applicationDataBag);
+    zbrtLastMileDeliveryApplication({
+      account_id: selectedApplication.account_id,
+      application_id: selectedApplication.id,
+      method: 'POST',
+      data: applicationDataBag,
+    }).then((result) => {
+      console.log('zbrtLastMileDeliveryApplication result: ', result);
+      message.success(
+        formatMessage({
+          id: 'core.RequestSent',
+          defaultMessage: 'Request Sent',
+        }) + '!',
+      );
+      setDrawerLoading(false);
+      drawerOnClose();
+      setUpdateData(true);
+    });
+  }
+
+  const createApplication = (applicationDataBag) => {
     zbrtLastMileDeliveryApplications({
       account_id: child_account?.data?.id ? child_account?.data?.id : kz_account?.data?.id,
       method: 'PUT',
@@ -926,9 +961,7 @@ const ContainerDrawerDeliveryData = (props) => {
       drawerOnClose();
       setUpdateData(true);
     });
-
-    //    formRef.current.submit();
-  };
+  }
 
   const inputStyle = { maxWidth: '100%' };
   //  const [phoneValue, setphoneValue] = useState('');
@@ -1202,7 +1235,7 @@ const ContainerDrawerDeliveryData = (props) => {
           setCntSelectedCount={setCntSelectedCount}
           onCntSelect={onCntSelect}
           onCntUnSelect={onCntUnSelect}
-          selectedApplicationRecord={selectedApplicationRecord}
+          selectedApplication={selectedApplication}
         />
       </Drawer>
       <Drawer
