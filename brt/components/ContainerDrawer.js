@@ -581,74 +581,74 @@ const ContainerDrawer = (props) => {
       });
   };
 
-  const columns = [
-    {
-      title: formatMessage({ id: 'core.Service_name', defaultMessage: 'Service' }),
-      dataIndex: 'name',
-      key: 'name',
-      width: '50%',
-      render: (text, record) => {
-        if (
-          record?.metadata?.rate_jobj?.date_start_ts &&
-          record?.metadata?.rate_jobj?.date_end_ts
-        ) {
-          return (
-            <span>
-              {record?.metadata?.rate_jobj?.name} (
-              <Moment format="DD.MM.YYYY">
-                {gregorianToDate(record?.metadata?.rate_jobj?.date_start_ts)}
-              </Moment>{' '}
-              -{' '}
-              <Moment format="DD.MM.YYYY">
-                {gregorianToDate(record?.metadata?.rate_jobj?.date_end_ts)}
-              </Moment>
-              ). {record?.metadata?.rate_jobj?.plan_data?.ratedeck_webname}{' '}
-            </span>
-          );
-        } else {
-          return (
-            <span>
-              {record?.metadata?.rate_jobj?.name}.{' '}
-              {record?.metadata?.rate_jobj?.plan_data?.ratedeck_webname}
-            </span>
-          );
-        }
-      },
-    },
-    {
-      title: formatMessage({ id: 'core.Date', defaultMessage: 'Date' }),
-      dataIndex: 'date',
-      key: 'date',
-      align: 'center',
-      render: (text, record) =>
-        record?.metadata?.service_ts ? (
-          <Moment format="DD.MM.YYYY">{gregorianToDate(record.metadata?.service_ts)}</Moment>
-        ) : (
-          <Moment format="DD.MM.YYYY">{gregorianToDate(record.period?.start)}</Moment>
-        ),
-    },
-    {
-      title: formatMessage({ id: 'core.Rate', defaultMessage: 'Rate' }),
-      dataIndex: 'rate',
-      key: 'rate',
-      align: 'center',
-      render: (text, record) => record.metadata.rate_jobj.rate,
-    },
-    {
-      title: formatMessage({ id: 'core.Quantity', defaultMessage: 'Quantity' }),
-      dataIndex: 'quantity',
-      key: 'quantity',
-      align: 'center',
-      render: (text, record) => record.usage.quantity,
-    },
-    {
-      title: formatMessage({ id: 'core.Amount', defaultMessage: 'Amount' }),
-      dataIndex: 'amount',
-      key: 'amount',
-      align: 'center',
-      render: (text, record) => Math.abs(record.amount / 10000),
-    },
-  ];
+  // const columns = [
+  //   {
+  //     title: formatMessage({ id: 'core.Service_name', defaultMessage: 'Service' }),
+  //     dataIndex: 'name',
+  //     key: 'name',
+  //     width: '50%',
+  //     render: (text, record) => {
+  //       if (
+  //         record?.metadata?.rate_jobj?.date_start_ts &&
+  //         record?.metadata?.rate_jobj?.date_end_ts
+  //       ) {
+  //         return (
+  //           <span>
+  //             {record?.metadata?.rate_jobj?.name} (
+  //             <Moment format="DD.MM.YYYY">
+  //               {gregorianToDate(record?.metadata?.rate_jobj?.date_start_ts)}
+  //             </Moment>{' '}
+  //             -{' '}
+  //             <Moment format="DD.MM.YYYY">
+  //               {gregorianToDate(record?.metadata?.rate_jobj?.date_end_ts)}
+  //             </Moment>
+  //             ). {record?.metadata?.rate_jobj?.plan_data?.ratedeck_webname}{' '}
+  //           </span>
+  //         );
+  //       } else {
+  //         return (
+  //           <span>
+  //             {record?.metadata?.rate_jobj?.name}.{' '}
+  //             {record?.metadata?.rate_jobj?.plan_data?.ratedeck_webname}
+  //           </span>
+  //         );
+  //       }
+  //     },
+  //   },
+  //   {
+  //     title: formatMessage({ id: 'core.Date', defaultMessage: 'Date' }),
+  //     dataIndex: 'date',
+  //     key: 'date',
+  //     align: 'center',
+  //     render: (text, record) =>
+  //       record?.metadata?.service_ts ? (
+  //         <Moment format="DD.MM.YYYY">{gregorianToDate(record.metadata?.service_ts)}</Moment>
+  //       ) : (
+  //         <Moment format="DD.MM.YYYY">{gregorianToDate(record.period?.start)}</Moment>
+  //       ),
+  //   },
+  //   {
+  //     title: formatMessage({ id: 'core.Rate', defaultMessage: 'Rate' }),
+  //     dataIndex: 'rate',
+  //     key: 'rate',
+  //     align: 'center',
+  //     render: (text, record) => record.metadata.rate_jobj.rate,
+  //   },
+  //   {
+  //     title: formatMessage({ id: 'core.Quantity', defaultMessage: 'Quantity' }),
+  //     dataIndex: 'quantity',
+  //     key: 'quantity',
+  //     align: 'center',
+  //     render: (text, record) => record.usage.quantity,
+  //   },
+  //   {
+  //     title: formatMessage({ id: 'core.Amount', defaultMessage: 'Amount' }),
+  //     dataIndex: 'amount',
+  //     key: 'amount',
+  //     align: 'center',
+  //     render: (text, record) => Math.abs(record.amount / 10000),
+  //   },
+  // ];
 
   function onPredictionDateChange(value) {
     if (value) {

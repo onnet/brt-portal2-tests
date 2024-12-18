@@ -9,9 +9,11 @@ import { connect, useIntl } from 'umi';
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import Moment from 'react-moment';
 import { zbrtLastMileDeliveryApplications } from '../../services/zbrt'; // Поменять на другой запрос
-import ContainerDrawerDelivery from '../components/ContainerDrawerDelivery';
+import TransportServicesDrawer from './TransportServicesDrawer';
 import PageContainerExtra from '../components/PageContainerExtra';
+import ContainerDrawerDelivery from '../components/ContainerDrawerDelivery';
 import styles from '../style.less';
+import { getDvaApp } from 'umi';
 //import { columns } from './containers/columns_lookup';
 
 const { RangePicker } = DatePicker;
@@ -24,8 +26,14 @@ const TransportServices = (props) => {
   const [dataSourceApp, setDataSourceApp] = useState([]);
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
   const [selectedApplication, setSelectedApplication] = useState(false);
+  const [selectedContainer, setSelectedContainer] = useState(false);
   const [clientShow, setClientShow] = useState(false);
   const [drawerLoading, setDrawerLoading] = useState(true);
+  const [selectedApplicationContainer, setSelectedApplicationContainer] = useState(false);
+  const [isCntDrawerDeliveryContainerVisible, setIsCntDrawerDeliveryContainerVisible] = useState(false);
+  const [drawerContainerLoading, setDrawerContainerLoading] = useState(true);
+  const [updateContainerData, setUpdateContainerData] = useState(false);
+  const redux_state = getDvaApp()._store.getState();
 
   useEffect(() => {
     if (kz_account.data) SetAppListState();
@@ -37,11 +45,12 @@ const TransportServices = (props) => {
   }, [kz_account, child_account]);
 
   useEffect(() => {
-    if (updateData) {
+    if (updateData || updateContainerData) {
       setUpdateData(false);
+      setUpdateContainerData(false);
       SetAppListState();
     }
-  }, [updateData]);
+  }, [updateData, updateContainerData]);
 
   const onDrawerDeliveryOpen = (record) => {
     //    setSelectedContainer(record);
@@ -49,9 +58,20 @@ const TransportServices = (props) => {
     setIsCntDrawerDeliveryVisible(true);
   };
 
+  const onDrawerContainerOpen = (record) => {
+  //  setSelectedApplication(record);
+    setSelectedApplicationContainer(record);
+    setIsCntDrawerDeliveryContainerVisible(true);
+  }
+
   const onDrawerDeliveryClose = () => {
     setIsCntDrawerDeliveryVisible(false);
-    setSelectedApplication(false);
+    setSelectedApplicationContainer(false);
+  };
+
+  const onDrawerDeliveryContainerClose = () => {
+    setIsCntDrawerDeliveryContainerVisible(false);
+    setSelectedApplicationContainer(false);
   };
 
   function SetAppListState() {
@@ -280,7 +300,18 @@ const TransportServices = (props) => {
       }),
       key: 'container_name',
       render: (text, record) => {
-        return record.name;
+        return (
+          <div style={{ color: redux_state.settings.primaryColor, cursor: 'pointer' }}>
+            {record.name}
+          </div>
+        )
+      },
+      onCell: (record) => {
+        return {
+          onClick: () => {
+            onDrawerContainerOpen(record);
+          },
+        };
       },
     },
     {
@@ -296,12 +327,27 @@ const TransportServices = (props) => {
     {
       title: formatMessage({ id: 'core.Driver', defaultMessage: 'Driver' }),
       key: 'driver',
-      render: (text, record) => '',
+      render: (text, record) => record.driver || "",
     },
     {
       title: formatMessage({ id: 'core.TruckNumber', defaultMessage: 'Truck #' }),
       key: 'truck_number',
-      render: (text, record) => '',
+      render: (text, record) => record.truck_number || "",
+    },
+    {
+      title: formatMessage({ id: 'core.CargoWeight', defaultMessage: 'CargoWeight (netto)' }),
+      key: 'truck_number',
+      render: (text, record) => record.cargo_weight || "",
+    },
+    {
+      title: formatMessage({ id: 'core.LoadUnload', defaultMessage: 'Load/Unload' }),
+      key: 'driver',
+      render: (text, record) => record.load_unload || "",
+    },
+    {
+      title: formatMessage({ id: 'core.EmptyLoaded', defaultMessage: 'Empty/Loaded' }),
+      key: 'cnt_length',
+      render: (text, record) => record.empty_load || "",
     },
   ];
 
@@ -348,6 +394,7 @@ const TransportServices = (props) => {
           key="transport_services_table"
           rowKey={(record) => `request_${record.id}`}
           columns={columns_applications}
+          loading={dataSourceLoading}
           expandable={{
             expandedRowRender: (record) => {
               return (
@@ -364,6 +411,11 @@ const TransportServices = (props) => {
               );
             },
             rowExpandable: (record) => true,
+            onExpand: (expanded, record) => {
+              console.log(expanded);
+              if(expanded) setSelectedContainer(record)
+              else setSelectedContainer(false)
+            }
           }}
           dataSource={dataSourceApp}
         />
@@ -375,6 +427,16 @@ const TransportServices = (props) => {
           drawerLoading={drawerLoading}
           setDrawerLoading={setDrawerLoading}
           setUpdateData={setUpdateData}
+        />
+        <TransportServicesDrawer
+          selectedContainer={selectedContainer}
+          selectedApplicationContainer={selectedApplicationContainer}
+          onDrawerDeliveryContainerClose={onDrawerDeliveryContainerClose}
+          isCntDrawerDeliveryContainerVisible={isCntDrawerDeliveryContainerVisible}
+          setIsCntDrawerDeliveryContainerVisible={setIsCntDrawerDeliveryContainerVisible}
+          drawerContainerLoading={drawerContainerLoading}
+          setDrawerContainerLoading={setDrawerContainerLoading}
+          setUpdateContainerData={setUpdateContainerData}
         />
       </Card>
     </PageContainer>
