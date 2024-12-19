@@ -774,6 +774,7 @@ export default {
   'menu.accounting.payments': 'Оплата услуг',
   'menu.accounting.documents': 'Документы',
   'menu.accounting.statistics': 'Статистика',
+  'core.manually_corrected': 'внесены ручные изменения',
   'core.bill_manually_added_services_only': 'только назначенные вручную',
   'core.change_to': 'Изменить на',
   'core.number_sign': '№',

@@ -10,7 +10,7 @@ import {
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
-import { CheckOutlined, SendOutlined, WarningOutlined } from '@ant-design/icons';
+import { CheckOutlined, SendOutlined, WarningOutlined, IssuesCloseOutlined } from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
 import { Button, Card, DatePicker, Popconfirm, Switch, Table, Tooltip } from 'antd';
 import dayjs from 'dayjs';
@@ -286,6 +286,17 @@ const NatalyDreams = (props) => {
           <span>
             {numeral(record.summ_money).format('0,0.00').replace(/,/g, ' ')}{' '}
             {formatMessage({ id: 'reseller_portal.rub_short', defaultMessage: 'rub' })}
+	    {record?.manually_corrected ? (
+              <Tooltip
+                placement="right"
+                title={formatMessage({ id: 'core.manually_corrected', defaultMessage: 'manually corrected' })}
+                color={ settings.primaryColor }
+              >
+              <IssuesCloseOutlined
+                style={{ color: settings.primaryColor, paddingLeft: '0.3em',}}
+              />
+              </Tooltip>
+            ) : null}
           </span>
         </Button>
       ),

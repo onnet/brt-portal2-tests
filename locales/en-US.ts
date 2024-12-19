@@ -845,6 +845,7 @@ export default {
   'menu.accounting': 'Accounting',
   'menu.accounting.documents': 'Documents',
   'menu.accounting.statistics': 'Statistics',
+  'core.manually_corrected': 'manually corrected',
   'core.bill_manually_added_services_only': 'bill manually added services only',
   'core.change_to': 'Change to',
   'core.number_sign': '#',

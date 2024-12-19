@@ -127,9 +127,15 @@ const DataTableRender = (props) => {
         record?.docs_attached?.account_services_report ? (
           <span>
             {record?.manually_corrected ? (
+	              <Tooltip
+                placement="top"
+                title={formatMessage({ id: 'core.manually_corrected', defaultMessage: 'manually corrected' })}
+                color={ settings.primaryColor }
+              >
               <IssuesCloseOutlined
                 style={{ color: settings.primaryColor, paddingRight: '0.5em' }}
               />
+	              </Tooltip>
             ) : null}
             {formatMessage({ id: 'core.number_sign', defaultMessage: '#' })}{' '}
             {record?.docs_attached?.account_services_report?.doc_number}

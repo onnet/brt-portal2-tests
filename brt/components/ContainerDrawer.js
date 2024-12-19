@@ -761,7 +761,13 @@ const ContainerDrawer = (props) => {
           defaultMessage: 'Overrides',
         })}
         {adjustmentsHistory ? (
+		                                    <Tooltip
+                placement="right"
+                title={formatMessage({ id: 'core.manually_corrected', defaultMessage: 'manually corrected' })}
+                color={ settings.primaryColor }
+              >
           <IssuesCloseOutlined style={{ color: settings.primaryColor, paddingRight: '0.5em' }} />
+		                                    </Tooltip>
         ) : (
           <></>
         )}

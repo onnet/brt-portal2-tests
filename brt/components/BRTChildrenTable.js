@@ -204,6 +204,7 @@ const ResellerChildrenTable = (props) => {
       sortDirections: ['descend', 'ascend', 'descend'],
       defaultSortOrder: 'descend',
       render: (text, record) => (
+	      <>
         <Button
           size="small"
           type="link"
@@ -231,12 +232,19 @@ const ResellerChildrenTable = (props) => {
           ) : null}{' '}
           ({numeral(record.latest_fees_summ_money).format('0,0.00').replace(/,/g, ' ')}{' '}
           {formatMessage({ id: 'reseller_portal.rub_short', defaultMessage: 'rub' })})
+        </Button>
 	      {record?.latest_fees_manually_corrected ? (
+		                    <Tooltip
+                placement="bottom"
+                title={formatMessage({ id: 'core.manually_corrected', defaultMessage: 'manually corrected' })}
+                color={ settings.primaryColor }
+              >
               <IssuesCloseOutlined
                 style={{ color: settings.primaryColor, }}
               />
+		                    </Tooltip>
             ) : null}
-        </Button>
+	      </>
       ),
     },
     {
