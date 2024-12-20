@@ -84,7 +84,8 @@ const СustomsWarehouse = (props) => {
       vehicle: requestData?.values?.vehicle,
       driver: requestData?.values?.driver,
       terminal: requestData?.values?.terminal,
-      date: dayjs(requestData?.values?.date).tz('Europe/Moscow'),
+    //  date: requestData?.values?.date ? dayjs(requestData?.values?.date).tz('Europe/Moscow') : null,
+      date: requestData?.values?.date ? dayjs(requestData?.values?.date) : null,
     });
   }, [requestDataCount, requestData]);
 
@@ -109,7 +110,7 @@ const СustomsWarehouse = (props) => {
 
   const onFinish = (values) => {
     console.log('values: ', values);
-
+    values.date = dayjs(values.date).format('YYYY-MM-DD HH:mm');
     let DataBag = {
       declaration_xml_file_name: uplFile?.name,
       declaration_xml_file_type: uplFile?.type,
@@ -337,8 +338,10 @@ const СustomsWarehouse = (props) => {
       render: (text, record) =>
         record?.values.date
           ? //  record?.values.date
-            dayjs(record?.values.date).tz('Europe/Moscow').format('YYYY-MM-DD HH:mm')
-          : dayjs(record?.values.date).tz('Europe/Moscow').format('YYYY-MM-DD HH:mm'),
+      //      dayjs(record?.values.date).tz('Europe/Moscow').format('YYYY-MM-DD HH:mm')
+            dayjs(record?.values.date).format('YYYY-MM-DD HH:mm')
+      //    : dayjs(record?.values.date).tz('Europe/Moscow').format('YYYY-MM-DD HH:mm'),
+          : dayjs(record?.values.date).format('YYYY-MM-DD HH:mm'),
       sorter: (a, b) => a.values.date - b.values.date,
     },
     {
@@ -527,7 +530,8 @@ const СustomsWarehouse = (props) => {
                   vehicle: requestData?.values?.vehicle,
                   driver: requestData?.values?.driver,
                   terminal: requestData?.values?.terminal,
-                  date: dayjs(requestData?.values?.date).tz('Europe/Moscow'),
+            //      date: requestData?.values?.date ? dayjs(requestData?.values?.date).tz('Europe/Moscow') : null,
+                  date: requestData?.values?.date ? dayjs(requestData?.values?.date) : null,
                 }}
               >
                 <Flex wrap justify="space-between" align="center" gap="small">
