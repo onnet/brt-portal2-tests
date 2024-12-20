@@ -32,7 +32,7 @@ const ContainerDrawerDeliveryData = (props) => {
     setUpdateData,
   } = props;
   const [cntSelectedData, setCntSelectedData] = useState([]);
-  const [cntSelectedCount, setCntSelectedCount] = useState();
+  const [cntSelectedCount, setCntSelectedCount] = useState(0);
   const [cntTableDisplay, setCntTableDisplay] = useState('none');
   const [cntCardDisplay, setCntCardDisplay] = useState('block');
   const [crgSelectedData, setCrgSelectedData] = useState([]);
