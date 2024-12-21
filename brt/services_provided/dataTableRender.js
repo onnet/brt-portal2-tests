@@ -13,6 +13,7 @@ import { Fragment } from 'react';
 import Moment from 'react-moment';
 import { connect, useIntl } from 'umi';
 import DownloadDailyFeeCSV from '../components/DownloadDailyFeeCSV';
+import DownloadDailyFeeXLSX from '../components/DownloadDailyFeeXLSX';
 import DownloadDailyFeeDoc from '../components/DownloadDailyFeeDoc';
 import ExpandedRowRender from './expandedRowRender';
 
@@ -167,6 +168,14 @@ const DataTableRender = (props) => {
                   filename="cnts_departure_registry.csv"
                 />
               ) : null}
+              {record?.docs_attached?.cnts_departure_registry?.csv_ledgers ? (
+                <DownloadDailyFeeXLSX
+                  account_id={child_account?.data?.id}
+                  doc_id={record?.id}
+                  registry_type="cnts_departure_registry"
+                  filename="cnts_departure_registry.csv"
+                />
+              ) : null}
               {formatMessage({ id: 'core.number_sign', defaultMessage: '#' })}{' '}
               {record?.docs_attached?.cnts_departure_registry?.doc_number}
               <DownloadDailyFeeDoc
@@ -180,6 +189,14 @@ const DataTableRender = (props) => {
             <span>
               {record?.docs_attached?.cnts_arrival_registry?.csv_ledgers ? (
                 <DownloadDailyFeeCSV
+                  account_id={child_account?.data?.id}
+                  doc_id={record?.id}
+                  registry_type="cnts_arrival_registry"
+                  filename="cnts_arrival_registry.csv"
+                />
+              ) : null}
+              {record?.docs_attached?.cnts_arrival_registry?.csv_ledgers ? (
+                <DownloadDailyFeeXLSX
                   account_id={child_account?.data?.id}
                   doc_id={record?.id}
                   registry_type="cnts_arrival_registry"
@@ -215,6 +232,14 @@ const DataTableRender = (props) => {
                   filename="cnts_storage_registry.csv"
                 />
               ) : null}
+              {record?.docs_attached?.cnts_storage_registry?.csv_ledgers ? (
+                <DownloadDailyFeeXLSX
+                  account_id={child_account?.data?.id}
+                  doc_id={record?.id}
+                  registry_type="cnts_storage_registry"
+                  filename="cnts_storage_registry.csv"
+                />
+              ) : null}
               {formatMessage({ id: 'core.number_sign', defaultMessage: '#' })}{' '}
               {record?.docs_attached?.cnts_storage_registry?.doc_number}
               <DownloadDailyFeeDoc
@@ -228,6 +253,14 @@ const DataTableRender = (props) => {
             <span>
               {record?.docs_attached?.cargoes_storage_registry?.csv_ledgers ? (
                 <DownloadDailyFeeCSV
+                  account_id={child_account?.data?.id}
+                  doc_id={record?.id}
+                  registry_type="cargoes_storage_registry"
+                  filename="cargoes_storage_registry.csv"
+                />
+              ) : null}
+              {record?.docs_attached?.cargoes_storage_registry?.csv_ledgers ? (
+                <DownloadDailyFeeXLSX
                   account_id={child_account?.data?.id}
                   doc_id={record?.id}
                   registry_type="cargoes_storage_registry"
@@ -259,6 +292,14 @@ const DataTableRender = (props) => {
           <span>
             {record?.docs_attached?.other_services_registry?.csv_ledgers ? (
               <DownloadDailyFeeCSV
+                account_id={child_account?.data?.id}
+                doc_id={record?.id}
+                registry_type="other_services_registry"
+                filename="other_services_registry.csv"
+              />
+            ) : null}
+            {record?.docs_attached?.other_services_registry?.csv_ledgers ? (
+              <DownloadDailyFeeXLSX
                 account_id={child_account?.data?.id}
                 doc_id={record?.id}
                 registry_type="other_services_registry"

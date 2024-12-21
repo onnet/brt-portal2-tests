@@ -57,6 +57,7 @@
     "@yandex/ymaps3-types": "^0.0.28",
     "antd": "^5.18.3",
     "antd-style": "^3.6.1",
+    "antd-table-saveas-excel": "^2.2.1",
     "babel-plugin-module-resolver": "^5.0.2",
     "babel-plugin-transform-remove-console": "^6.9.4",
     "classnames": "^2.5.1",

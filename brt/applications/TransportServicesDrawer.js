@@ -42,7 +42,10 @@ const TransportServicesDrawerData = (props) => {
         cnt_length: selectedApplicationContainer.cnt_length,
         cargo_weight: selectedApplicationContainer.cargo_weight,
         truck_number: selectedApplicationContainer.truck_number,
-        driver: selectedApplicationContainer.driver,
+        driver_fio: selectedApplicationContainer.driver_fio,
+        driver_phone: selectedApplicationContainer.driver_phone,
+        driver_data: selectedApplicationContainer.driver_data,
+        delivery_company: selectedApplicationContainer.delivery_company,
         empty_load: selectedApplicationContainer.empty_load || "not_set",
         load_unload: selectedApplicationContainer.load_unload || "not_set",
       });
@@ -92,6 +95,14 @@ const TransportServicesDrawerData = (props) => {
       label: formatMessage({
         id: 'core.Unload',
         defaultMessage: 'Unload',
+      }),
+      key: 'unload',
+    },
+    {
+      value: 'transfer',
+      label: formatMessage({
+        id: 'core.Transfer',
+        defaultMessage: 'Transfer',
       }),
       key: 'unload',
     },
@@ -182,7 +193,10 @@ const TransportServicesDrawerData = (props) => {
           cnt_length: selectedApplicationContainer.cnt_length,
           cargo_weight: selectedApplicationContainer.cargo_weight,
           truck_number: selectedApplicationContainer.truck_number,
-          driver: selectedApplicationContainer.driver,
+          driver_fio: selectedApplicationContainer.driver_fio,
+          driver_phone: selectedApplicationContainer.driver_phone,
+          driver_data: selectedApplicationContainer.driver_data,
+          delivery_company: selectedApplicationContainer.delivery_company,
           empty_load: selectedApplicationContainer.empty_load || "not_set",
           load_unload: selectedApplicationContainer.load_unload || "not_set",
         //  date: dayjs(requestData.values.date).tz('Europe/Moscow'),
@@ -252,6 +266,46 @@ const TransportServicesDrawerData = (props) => {
           <Input />
         </Form.Item>
         <Form.Item
+          name="driver_fio"
+          label={formatMessage({
+            id: 'core.transport_services.DriverFIO',
+            defaultMessage: 'Driver FIO',
+          })}
+        >
+          <Input />
+        </Form.Item>
+        <Form.Item
+          name="driver_phone"
+          label={formatMessage({
+            id: 'core.transport_services.DriverPhone',
+            defaultMessage: 'Driver Phone',
+          })}
+          rules={[
+            () => ({
+              validator(rule, value, callBack) {
+                if (!value) {
+                  return Promise.resolve();
+                }
+                if (!/^[7]\d{10}$/.test(value)) {
+                  return Promise.reject("Enter a valid phone. 11 digit only. First digit is 7");
+                }
+                return Promise.resolve();
+              },
+            }),
+          ]}
+        >
+          <Input />
+        </Form.Item>
+        <Form.Item
+          name="driver_data"
+          label={formatMessage({
+            id: 'core.transport_services.DriverData',
+            defaultMessage: 'Driver Data',
+          })}
+        >
+          <Input />
+        </Form.Item>
+        <Form.Item
           name="truck_number"
           label={formatMessage({
             id: 'core.TruckNumber',
@@ -261,10 +315,10 @@ const TransportServicesDrawerData = (props) => {
           <Input />
         </Form.Item>
         <Form.Item
-          name="driver"
+          name="delivery_company"
           label={formatMessage({
-            id: 'core.Driver',
-            defaultMessage: 'Driver',
+            id: 'core.transport_services.DeliveryCompany',
+            defaultMessage: 'Delivery Company',
           })}
         >
           <Input />
