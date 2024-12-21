@@ -28,6 +28,7 @@ const TransportServices = (props) => {
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
   const [selectedApplication, setSelectedApplication] = useState(false);
   const [selectedContainer, setSelectedContainer] = useState(false);
+  const [selectedContainerForApp, setSelectedContainerForApp] = useState(false);
   const [clientShow, setClientShow] = useState(false);
   const [drawerLoading, setDrawerLoading] = useState(true);
   const [selectedApplicationContainer, setSelectedApplicationContainer] = useState(false);
@@ -445,8 +446,8 @@ const TransportServices = (props) => {
             rowExpandable: (record) => true,
             onExpand: (expanded, record) => {
               console.log(expanded);
-              if(expanded) setSelectedContainer(record)
-              else setSelectedContainer(false)
+              if(expanded) setSelectedContainerForApp(record)
+              else setSelectedContainerForApp(false)
             }
           }}
           dataSource={dataSourceApp}
@@ -461,7 +462,7 @@ const TransportServices = (props) => {
           setUpdateData={setUpdateData}
         />
         <TransportServicesDrawer
-          selectedContainer={selectedContainer}
+          selectedContainer={selectedContainerForApp}
           selectedApplicationContainer={selectedApplicationContainer}
           onDrawerDeliveryContainerClose={onDrawerDeliveryContainerClose}
           isCntDrawerDeliveryContainerVisible={isCntDrawerDeliveryContainerVisible}
