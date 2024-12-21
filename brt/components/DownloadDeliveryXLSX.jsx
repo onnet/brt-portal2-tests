@@ -1,13 +1,10 @@
+import { gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import { FileExcelOutlined } from '@ant-design/icons';
 import { Button } from 'antd';
-import download from 'downloadjs';
-import { useState } from 'react';
-import { zbrtsDailyFeeCsv } from '../../services/zbrt';
 import { Excel } from 'antd-table-saveas-excel';
-import { useIntl } from 'umi';
-import Moment from 'react-moment';
-import { gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import dayjs from 'dayjs';
+import { useState } from 'react';
+import { useIntl } from 'umi';
 
 const DownloadDeliveryXLSX = (props) => {
   const [isLoading, setIsLoading] = useState(false);
@@ -21,7 +18,7 @@ const DownloadDeliveryXLSX = (props) => {
 
   const downloadDoc = () => {
     setIsLoading(true);
-    
+
     const columns = [
       {
         title: formatMessage({
@@ -33,31 +30,32 @@ const DownloadDeliveryXLSX = (props) => {
         render: (text, record) => {
           let row_span = 0;
           if (record?.cnt_position === 'first') row_span = record?.cnt_count;
-          return record?.type === 'application' ? (
-            {
-              children: record?.timeStart ? (
-                record?.timeStart.split(' ')[0]
-              ) : dayjs(gregorianToDate(record?.created)).format("YYYY-MM-DD"),
-              props: {
-                colSpan: 7,
-              },
-              __style__: {
-                bold: true,
-                h: 'center',
-                v: 'center', 
-              },
-            })
-            :
-            ({
-              children: record?.created ? (
-                dayjs(gregorianToDate(record?.created)).format("YYYY-MM-DD")
-              ) : <></>,
-              props: { rowSpan: row_span, },
-              __style__: {
-                h: 'center',
-                v: 'center', 
-              },
-            })
+          return record?.type === 'application'
+            ? {
+                children: record?.timeStart
+                  ? record?.timeStart.split(' ')[0]
+                  : dayjs(gregorianToDate(record?.created)).format('YYYY-MM-DD'),
+                props: {
+                  colSpan: 7,
+                },
+                __style__: {
+                  bold: true,
+                  h: 'center',
+                  v: 'center',
+                },
+              }
+            : {
+                children: record?.created ? (
+                  dayjs(gregorianToDate(record?.created)).format('YYYY-MM-DD')
+                ) : (
+                  <></>
+                ),
+                props: { rowSpan: row_span },
+                __style__: {
+                  h: 'center',
+                  v: 'center',
+                },
+              };
         },
         align: 'center',
       },
@@ -71,14 +69,14 @@ const DownloadDeliveryXLSX = (props) => {
         render: (text, record) => {
           let row_span = 0;
           if (record?.cnt_position === 'first') row_span = record?.cnt_count;
-          return ({
+          return {
             children: record.application_state || 'created',
-            props: { rowSpan: row_span, },
+            props: { rowSpan: row_span },
             __style__: {
               h: 'center',
-              v: 'center', 
+              v: 'center',
             },
-          })
+          };
         },
         align: 'center',
       },
@@ -92,16 +90,14 @@ const DownloadDeliveryXLSX = (props) => {
         render: (text, record) => {
           let row_span = 0;
           if (record?.cnt_position === 'first') row_span = record?.cnt_count;
-          return ({
-            children: record.timeStart ?
-              record.timeStart.split(' ')[0]
-              : record.timeStart,
-              props: { rowSpan: row_span, },
-              __style__: {
-                h: 'center',
-                v: 'center', 
-              },
-          })
+          return {
+            children: record.timeStart ? record.timeStart.split(' ')[0] : record.timeStart,
+            props: { rowSpan: row_span },
+            __style__: {
+              h: 'center',
+              v: 'center',
+            },
+          };
         },
         align: 'center',
       },
@@ -112,14 +108,14 @@ const DownloadDeliveryXLSX = (props) => {
         render: (text, record) => {
           let row_span = 0;
           if (record?.cnt_position === 'first') row_span = record?.cnt_count;
-          return ({
+          return {
             children: record.stakeholder_name || 'created',
-            props: { rowSpan: row_span, },
+            props: { rowSpan: row_span },
             __style__: {
               h: 'center',
-              v: 'center', 
+              v: 'center',
             },
-          })
+          };
         },
       },
       {
@@ -132,19 +128,20 @@ const DownloadDeliveryXLSX = (props) => {
         render: (text, record) => {
           let row_span = 0;
           if (record?.cnt_position === 'first') row_span = record?.cnt_count;
-          return ({
-            children: record.production_address?.point?.ll === '37.437244,56.134545' ?
-              formatMessage({
-                id: 'core.transport_services.TLCBeliyRast',
-                defaultMessage: 'TLC Beliy Rast',
-              })
-              : record.production_address?.name,
-              props: { rowSpan: row_span, },
-              __style__: {
-                h: 'center',
-                v: 'center', 
-              },
-          })
+          return {
+            children:
+              record.production_address?.point?.ll === '37.437244,56.134545'
+                ? formatMessage({
+                    id: 'core.transport_services.TLCBeliyRast',
+                    defaultMessage: 'TLC Beliy Rast',
+                  })
+                : record.production_address?.name,
+            props: { rowSpan: row_span },
+            __style__: {
+              h: 'center',
+              v: 'center',
+            },
+          };
         },
       },
       {
@@ -157,19 +154,20 @@ const DownloadDeliveryXLSX = (props) => {
         render: (text, record) => {
           let row_span = 0;
           if (record?.cnt_position === 'first') row_span = record?.cnt_count;
-          return ({
-            children: record.unloading_address?.point?.ll === '37.437244,56.134545' ?
-              formatMessage({
-                id: 'core.transport_services.TLCBeliyRast',
-                defaultMessage: 'TLC Beliy Rast',
-              })
-              : record.unloading_address?.name,
-              props: { rowSpan: row_span, },
-              __style__: {
-                h: 'center',
-                v: 'center', 
-              },
-          })
+          return {
+            children:
+              record.unloading_address?.point?.ll === '37.437244,56.134545'
+                ? formatMessage({
+                    id: 'core.transport_services.TLCBeliyRast',
+                    defaultMessage: 'TLC Beliy Rast',
+                  })
+                : record.unloading_address?.name,
+            props: { rowSpan: row_span },
+            __style__: {
+              h: 'center',
+              v: 'center',
+            },
+          };
         },
       },
       {
@@ -182,19 +180,20 @@ const DownloadDeliveryXLSX = (props) => {
         render: (text, record) => {
           let row_span = 0;
           if (record?.cnt_position === 'first') row_span = record?.cnt_count;
-          return ({
-            children: record.container_delivery_address?.point?.ll === '37.437244,56.134545' ?
-              formatMessage({
-                id: 'core.transport_services.TLCBeliyRast',
-                defaultMessage: 'TLC Beliy Rast',
-              })
-              : record.container_delivery_address?.name,
-              props: { rowSpan: row_span, },
-              __style__: {
-                h: 'center',
-                v: 'center', 
-              },
-          })
+          return {
+            children:
+              record.container_delivery_address?.point?.ll === '37.437244,56.134545'
+                ? formatMessage({
+                    id: 'core.transport_services.TLCBeliyRast',
+                    defaultMessage: 'TLC Beliy Rast',
+                  })
+                : record.container_delivery_address?.name,
+            props: { rowSpan: row_span },
+            __style__: {
+              h: 'center',
+              v: 'center',
+            },
+          };
         },
       },
       {
@@ -204,98 +203,99 @@ const DownloadDeliveryXLSX = (props) => {
         render: (text, record) => {
           let row_span = 0;
           if (record?.cnt_position === 'first') row_span = record?.cnt_count;
-          return record?.type === 'application' ? (
-            {
-              children: '',
-              props: {
-                colSpan: 17,
-              },
-              __style__: {
-                h: 'center',
-                v: 'center', 
-              },
-            })
-            :
-            {
-              children: record.cnt_name,
-              props: {},
-              __style__: {
-                h: 'center',
-                v: 'center', 
-              },
-            }
+          return record?.type === 'application'
+            ? {
+                children: '',
+                props: {
+                  colSpan: 17,
+                },
+                __style__: {
+                  h: 'center',
+                  v: 'center',
+                },
+              }
+            : {
+                children: record.cnt_name,
+                props: {},
+                __style__: {
+                  h: 'center',
+                  v: 'center',
+                },
+              };
         },
       },
       {
-        title: formatMessage({ id: 'core.transport_services.DeliveryCompany', defaultMessage: 'Delivery Company' }),
+        title: formatMessage({
+          id: 'core.transport_services.DeliveryCompany',
+          defaultMessage: 'Delivery Company',
+        }),
         key: 'delivery_company',
         dataIndex: 'delivery_company',
-        render: (text, record) => (
-          {
-            children: record.delivery_company,
-            props: {},
-            __style__: {
-              h: 'center',
-              v: 'center', 
-            },
-          }
-        )
+        render: (text, record) => ({
+          children: record.delivery_company,
+          props: {},
+          __style__: {
+            h: 'center',
+            v: 'center',
+          },
+        }),
       },
       {
-        title: formatMessage({ id: 'core.transport_services.DriverFIO', defaultMessage: 'Driver FIO' }),
+        title: formatMessage({
+          id: 'core.transport_services.DriverFIO',
+          defaultMessage: 'Driver FIO',
+        }),
         key: 'driver_fio',
-        render: (text, record) => (
-          {
-            children: record.driver_fio || '',
-            props: {},
-            __style__: {
-              h: 'center',
-              v: 'center', 
-            },
-          }
-        )
+        render: (text, record) => ({
+          children: record.driver_fio || '',
+          props: {},
+          __style__: {
+            h: 'center',
+            v: 'center',
+          },
+        }),
       },
       {
-        title: formatMessage({ id: 'core.transport_services.DriverPhone', defaultMessage: 'Driver Phone' }),
+        title: formatMessage({
+          id: 'core.transport_services.DriverPhone',
+          defaultMessage: 'Driver Phone',
+        }),
         key: 'driver_phone',
-        render: (text, record) => (
-          {
-            children: record.driver_phone || '',
-            props: {},
-            __style__: {
-              h: 'center',
-              v: 'center', 
-            },
-          }
-        )
+        render: (text, record) => ({
+          children: record.driver_phone || '',
+          props: {},
+          __style__: {
+            h: 'center',
+            v: 'center',
+          },
+        }),
       },
       {
-        title: formatMessage({ id: 'core.transport_services.DriverData', defaultMessage: 'Driver Data' }),
+        title: formatMessage({
+          id: 'core.transport_services.DriverData',
+          defaultMessage: 'Driver Data',
+        }),
         key: 'driver_data',
-        render: (text, record) => (
-          {
-            children: record.driver_data || '',
-            props: {},
-            __style__: {
-              h: 'center',
-              v: 'center', 
-            },
-          }
-        )
+        render: (text, record) => ({
+          children: record.driver_data || '',
+          props: {},
+          __style__: {
+            h: 'center',
+            v: 'center',
+          },
+        }),
       },
       {
         title: formatMessage({ id: 'core.TruckNumber', defaultMessage: 'Truck #' }),
         key: 'truck_number',
-        render: (text, record) => (
-          {
-            children: record.truck_number || '',
-            props: {},
-            __style__: {
-              h: 'center',
-              v: 'center', 
-            },
-          }
-        )
+        render: (text, record) => ({
+          children: record.truck_number || '',
+          props: {},
+          __style__: {
+            h: 'center',
+            v: 'center',
+          },
+        }),
       },
       {
         title: formatMessage({
@@ -304,51 +304,45 @@ const DownloadDeliveryXLSX = (props) => {
         }),
         key: 'timeStart',
         dataIndex: 'timeStart',
-        render: (text, record) => (
-          {
-            children: record.timeStart
-              ? record.timeStart.split(' ')[1]
+        render: (text, record) => ({
+          children: record.timeStart
+            ? record.timeStart.split(' ')[1]
               ? record.timeStart.split(' ')[1]
               : record.timeStart
-              : record.timeStart,
-            props: {},
-            __style__: {
-              h: 'center',
-              v: 'center', 
-            },
-          }
-        ),
+            : record.timeStart,
+          props: {},
+          __style__: {
+            h: 'center',
+            v: 'center',
+          },
+        }),
         align: 'center',
       },
       {
         title: formatMessage({ id: 'core.Delivery_truck_weight', defaultMessage: 'Truck Weight' }),
         key: 'truck_weight',
         dataIndex: 'truck_weight',
-        render: (text, record) => (
-          {
-            children: record.truckWeight,
-            props: {},
-            __style__: {
-              h: 'center',
-              v: 'center', 
-            },
-          }
-        )
+        render: (text, record) => ({
+          children: record.truckWeight,
+          props: {},
+          __style__: {
+            h: 'center',
+            v: 'center',
+          },
+        }),
       },
       {
         title: formatMessage({ id: 'core.Delivery_truck_length', defaultMessage: 'Truck Length' }),
         key: 'truck_length',
         dataIndex: 'truck_length',
-        render: (text, record) => (
-          {
-            children: record.truckLength,
-            props: {},
-            __style__: {
-              h: 'center',
-              v: 'center', 
-            },
-          }
-        )
+        render: (text, record) => ({
+          children: record.truckLength,
+          props: {},
+          __style__: {
+            h: 'center',
+            v: 'center',
+          },
+        }),
       },
       {
         title: formatMessage({
@@ -360,71 +354,63 @@ const DownloadDeliveryXLSX = (props) => {
         render: (text, record) => {
           let row_span = 0;
           if (record?.cnt_position === 'first') row_span = record?.cnt_count;
-          return ({
+          return {
             children: record.adv_container_delivery_address?.name,
-            props: { rowSpan: row_span, }
-          })
+            props: { rowSpan: row_span },
+          };
         },
       },
       {
         title: formatMessage({ id: 'core.ContainerDWeight', defaultMessage: 'Container Weight' }),
         key: 'cnt_weight',
         dataIndex: 'cnt_weight',
-        render: (text, record) => (
-          {
-            children: record.cnt_weight,
-            props: {},
-            __style__: {
-              h: 'center',
-              v: 'center', 
-            },
-          }
-        )
+        render: (text, record) => ({
+          children: record.cnt_weight,
+          props: {},
+          __style__: {
+            h: 'center',
+            v: 'center',
+          },
+        }),
       },
       {
         title: formatMessage({ id: 'core.ContainerDLength', defaultMessage: 'Container Length' }),
         key: 'cnt_length',
         dataIndex: 'cnt_length',
-        render: (text, record) => (
-          {
-            children: record.cnt_length,
-            props: {},
-            __style__: {
-              h: 'center',
-              v: 'center', 
-            },
-          }
-        )
+        render: (text, record) => ({
+          children: record.cnt_length,
+          props: {},
+          __style__: {
+            h: 'center',
+            v: 'center',
+          },
+        }),
       },
       {
         title: formatMessage({ id: 'core.EmptyLoaded', defaultMessage: 'Empty/Loaded' }),
         key: 'empty_load',
         dataIndex: 'empty_load',
-        render: (text, record) => (
-          {
-            children: record.empty_load,
-            props: {},
-            __style__: {
-              h: 'center',
-              v: 'center', 
-            },
-          }
-        )
+        render: (text, record) => ({
+          children: record.empty_load,
+          props: {},
+          __style__: {
+            h: 'center',
+            v: 'center',
+          },
+        }),
       },
       {
         title: formatMessage({ id: 'core.LoadUnload', defaultMessage: 'Load/Unload' }),
         key: 'load_unload',
         dataIndex: 'load_unload',
-        render: (text, record) => (
-          {
-            children: record.load_unload,
-            props: {},
-            __style__: {
-              h: 'center',
-              v: 'center', 
-            },
-          }
-        )
+        render: (text, record) => ({
+          children: record.load_unload,
+          props: {},
+          __style__: {
+            h: 'center',
+            v: 'center',
+          },
+        }),
       },
       {
         title: formatMessage({
@@ -433,62 +419,61 @@ const DownloadDeliveryXLSX = (props) => {
         }),
         key: 'modified',
         dataIndex: 'modified',
-        render: (text, record) => (
-          {
-            children: record?.modified ? (
-                dayjs(gregorianToDate(record?.modified)).format("YYYY-MM-DD HH:mm")
-              ) : record?.created ? (
-                dayjs(gregorianToDate(record?.created)).format("YYYY-MM-DD HH:mm")
-              ) : <></>,
-            props: {},
-            __style__: {
-              h: 'center',
-              v: 'center', 
-            },
-          }
-        ),
+        render: (text, record) => ({
+          children: record?.modified ? (
+            dayjs(gregorianToDate(record?.modified)).format('YYYY-MM-DD HH:mm')
+          ) : record?.created ? (
+            dayjs(gregorianToDate(record?.created)).format('YYYY-MM-DD HH:mm')
+          ) : (
+            <></>
+          ),
+          props: {},
+          __style__: {
+            h: 'center',
+            v: 'center',
+          },
+        }),
         align: 'center',
       },
       {
         title: formatMessage({ id: 'core.ContainerId', defaultMessage: 'Container Id' }),
         key: 'cnt_id',
         dataIndex: 'cnt_id',
-        render: (text, record) => (
-          {
-            children: record.cnt_id,
-            props: {},
-            __style__: {
-              h: 'center',
-              v: 'center', 
-            },
-          }
-        )
+        render: (text, record) => ({
+          children: record.cnt_id,
+          props: {},
+          __style__: {
+            h: 'center',
+            v: 'center',
+          },
+        }),
       },
       {
         title: formatMessage({ id: 'core.ApplicationId', defaultMessage: 'Application Id' }),
         key: 'id',
         dataIndex: 'id',
-        render: (text, record) => (
-          {
-            children: record.id,
-            props: {},
-            __style__: {
-              h: 'center',
-              v: 'center', 
-            },
-          }
-        ),
+        render: (text, record) => ({
+          children: record.id,
+          props: {},
+          __style__: {
+            h: 'center',
+            v: 'center',
+          },
+        }),
       },
     ];
-  //  const dataSourceApp1 = Object.entries(dataSourceApp).sort((a, b) => b[1] - a[1]);
-    dataSourceApp.sort(function(a,b) {
+    //  const dataSourceApp1 = Object.entries(dataSourceApp).sort((a, b) => b[1] - a[1]);
+    dataSourceApp.sort(function (a, b) {
       return b.created - a.created;
-  });
-  //  console.log(dataSourceApp1);
+    });
+    //  console.log(dataSourceApp1);
 
-    let data=[];
-    for(let i=0;i<dataSourceApp.length; i++) {
-      if(i===0 || (i>0 && dataSourceApp[i].all_data?.timeStart !== dataSourceApp[i - 1].all_data?.timeStart)) {
+    let data = [];
+    for (let i = 0; i < dataSourceApp.length; i++) {
+      if (
+        i === 0 ||
+        (i > 0 && dataSourceApp[i].all_data?.timeStart !== dataSourceApp[i - 1].all_data?.timeStart)
+      ) {
         data.push({
           type: 'application',
           application_state: dataSourceApp[i].application_state || 'state',
@@ -507,11 +492,11 @@ const DownloadDeliveryXLSX = (props) => {
           cnt_count: dataSourceApp[i].containers.length,
         });
       }
-      if(dataSourceApp[i].containers) {
-        for (let j=0; j<dataSourceApp[i].containers.length;j++) {
+      if (dataSourceApp[i].containers) {
+        for (let j = 0; j < dataSourceApp[i].containers.length; j++) {
           let position = '';
-          if (j === 0 ) position = 'first';
-          if (j === dataSourceApp[i].containers.length - 1 ) position = 'last';
+          if (j === 0) position = 'first';
+          if (j === dataSourceApp[i].containers.length - 1) position = 'last';
           data.push({
             type: 'container',
             cnt_count: dataSourceApp[i].containers.length,
@@ -540,25 +525,25 @@ const DownloadDeliveryXLSX = (props) => {
             cnt_id: dataSourceApp[i].containers[j].id,
             load_unload: dataSourceApp[i].containers[j].load_unload || '',
             cnt_name: dataSourceApp[i].containers[j].name,
-          })
+          });
         }
       }
     }
     if (data.length > 0) {
       const excel = new Excel();
       excel
-      .addSheet('delivery')
-      .addColumns(columns)
-      .addDataSource(data, {
-    //    str2Percent: true,
-      })
-      .saveAs('DownloadDelivery.xlsx');
+        .addSheet('delivery')
+        .addColumns(columns)
+        .addDataSource(data, {
+          //    str2Percent: true,
+        })
+        .saveAs('DownloadDelivery.xlsx');
     } else {
-      console.log("No dataSourceApp Data: ", dataSourceApp);
+      console.log('No dataSourceApp Data: ', dataSourceApp);
     }
     setIsLoading(false);
   };
-  
+
   return (
     <Button
       type="link"

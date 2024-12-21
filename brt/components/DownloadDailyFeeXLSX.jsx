@@ -1,9 +1,8 @@
 import { FileExcelOutlined } from '@ant-design/icons';
 import { Button } from 'antd';
-import download from 'downloadjs';
+import { Excel } from 'antd-table-saveas-excel';
 import { useState } from 'react';
 import { zbrtsDailyFeeCsv } from '../../services/zbrt';
-import { Excel } from 'antd-table-saveas-excel';
 
 const DownloadCntListXLSX = (props) => {
   const [isLoading, setIsLoading] = useState(false);
@@ -20,7 +19,7 @@ const DownloadCntListXLSX = (props) => {
     })
       .then((response) => {
         convertCSVtoXLSX(response);
-  //      download(response, filename, 'text/csv');
+        //      download(response, filename, 'text/csv');
         setIsLoading(false);
       })
       .catch((error) => {
@@ -31,21 +30,21 @@ const DownloadCntListXLSX = (props) => {
 
   const convertCSVtoXLSX = (response) => {
     const csv = response.split(/\r?\n/);
-    let columns = []; 
+    let columns = [];
     let data = [];
-    if(csv.length > 1) {
-      const columns_loc = csv[0].replaceAll('"','').split(",");
-      for(let i=0; i<columns_loc.length; i++) {
+    if (csv.length > 1) {
+      const columns_loc = csv[0].replaceAll('"', '').split(',');
+      for (let i = 0; i < columns_loc.length; i++) {
         columns.push({
-            title: columns_loc[i],
-            dataIndex: columns_loc[i],
-            render: (record) => record,
-        })
+          title: columns_loc[i],
+          dataIndex: columns_loc[i],
+          render: (record) => record,
+        });
       }
-      for (let i=1;i<csv.length; i++) {
-        const data_loc = csv[i].replaceAll('"','').split(",");
+      for (let i = 1; i < csv.length; i++) {
+        const data_loc = csv[i].replaceAll('"', '').split(',');
         let new_dataobj = { key: i };
-        for(let j=0; j<data_loc.length; j++) {
+        for (let j = 0; j < data_loc.length; j++) {
           new_dataobj[columns_loc[j]] = data_loc[j];
         }
         data.push(new_dataobj);
@@ -59,7 +58,7 @@ const DownloadCntListXLSX = (props) => {
         })
         .saveAs(filename.slice(0, -3) + 'xlsx');
     } else {
-      console.log("No CSV Data: ", response);
+      console.log('No CSV Data: ', response);
     }
   };
 

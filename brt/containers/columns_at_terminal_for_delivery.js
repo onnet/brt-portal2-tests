@@ -1,10 +1,10 @@
 import { gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import { MinusCircleOutlined, PlusCircleOutlined } from '@ant-design/icons';
 import numeral from 'numeral';
+import { useEffect } from 'react';
 import Moment from 'react-moment';
 import { getDvaApp } from 'umi';
 import { mk_seals } from '../utils/subroutines';
-import { useEffect } from 'react';
 
 const redux_state = getDvaApp()._store.getState();
 
@@ -27,7 +27,7 @@ export const columns = (
   };
 
   useEffect(() => {
-    console.log("cntSelectedData Change");
+    console.log('cntSelectedData Change');
   }, [cntSelectedData]);
 
   return [
