@@ -547,6 +547,10 @@ export default {
   'core.transport_services.Containers': 'Containers',
   'core.transport_services.TLCBeliyRast': 'TLC Beliy Rast',
   'core.transport_services.LastEditDate': 'Last Edit Date',
+  'core.transport_services.DeliveryCompany': 'Delivery Company',
+  'core.transport_services.DriverFIO': 'Driver FIO',
+  'core.transport_services.DriverPhone': 'Driver Phone',
+  'core.transport_services.DriverData': 'Driver Data',
   'core.delivery.start_point': 'Container delivery address',
   'core.delivery.middle_point_1': 'Unloading/loading address of cargo',
   'core.delivery.middle_point_2': 'Unloading/loading address of cargo',
@@ -858,5 +862,7 @@ export default {
   'core.RequestExists': 'Request Exists',
   'core.Filter': 'Filter',
   'core.Id': 'Id',
+  'core.Transfer': 'Transfer',
+  'core.ApplicationId': 'Application Id',
   'core.Length': 'Length',
 };

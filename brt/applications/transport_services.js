@@ -12,6 +12,7 @@ import { zbrtLastMileDeliveryApplications } from '../../services/zbrt'; // По�
 import TransportServicesDrawer from './TransportServicesDrawer';
 import PageContainerExtra from '../components/PageContainerExtra';
 import ContainerDrawerDelivery from '../components/ContainerDrawerDelivery';
+import DownloadDeliveryXLSX from '../components/DownloadDeliveryXLSX';
 import styles from '../style.less';
 import { getDvaApp } from 'umi';
 //import { columns } from './containers/columns_lookup';
@@ -145,7 +146,7 @@ const TransportServices = (props) => {
         id: 'core.transport_services.Delivery_date',
         defaultMessage: 'Delivery Date',
       }),
-      key: 'name',
+      key: 'delivery_date',
       render: (text, record) => (
         <>
           {record.all_data?.timeStart
@@ -203,7 +204,7 @@ const TransportServices = (props) => {
         id: 'core.transport_services.SubmissionTime',
         defaultMessage: 'Submission Time',
       }),
-      key: 'name',
+      key: 'timeStart',
       render: (text, record) => (
         <>
           {record.all_data?.timeStart
@@ -272,7 +273,7 @@ const TransportServices = (props) => {
         id: 'core.transport_services.AdvancedDeliveryAddress',
         defaultMessage: 'Advanced unloading address',
       }),
-      key: 'container_delivery_address',
+      key: 'adv_container_delivery_address',
       render: (text, record) => {
         return record.all_data?.point3?.name;
       },
@@ -314,47 +315,63 @@ const TransportServices = (props) => {
       },
     },
     {
-      title: formatMessage({ id: 'core.Weight', defaultMessage: 'Weight' }),
+      title: formatMessage({ id: 'core.ContainerDWeight', defaultMessage: 'Container Weight' }),
       key: 'brutto_weight',
       render: (text, record) => record.brutto_weight,
     },
     {
-      title: formatMessage({ id: 'core.Length', defaultMessage: 'Length' }),
+      title: formatMessage({ id: 'core.ContainerDLength', defaultMessage: 'Container Length' }),
       key: 'cnt_length',
       render: (text, record) => record.cnt_length,
     },
     {
-      title: formatMessage({ id: 'core.Driver', defaultMessage: 'Driver' }),
-      key: 'driver',
-      render: (text, record) => record.driver || "",
+      title: formatMessage({ id: 'core.transport_services.DeliveryCompany', defaultMessage: 'Delivery Company' }),
+      key: 'delivery_company',
+      dataIndex: 'delivery_company',
+      render: (text, record) => record.delivery_company || '',
+    },
+    {
+      title: formatMessage({ id: 'core.transport_services.DriverFIO', defaultMessage: 'Driver FIO' }),
+      key: 'driver_fio',
+      render: (text, record) => record.driver_fio || '',
+    },
+    {
+      title: formatMessage({ id: 'core.transport_services.DriverPhone', defaultMessage: 'Driver Phone' }),
+      key: 'driver_phone',
+      render: (text, record) => record.driver_phone || '',
+    },
+    {
+      title: formatMessage({ id: 'core.transport_services.DriverData', defaultMessage: 'Driver Data' }),
+      key: 'driver_data',
+      render: (text, record) => record.driver_data || '',
     },
     {
       title: formatMessage({ id: 'core.TruckNumber', defaultMessage: 'Truck #' }),
       key: 'truck_number',
-      render: (text, record) => record.truck_number || "",
+      render: (text, record) => record.truck_number || '',
     },
     {
       title: formatMessage({ id: 'core.CargoWeight', defaultMessage: 'CargoWeight (netto)' }),
-      key: 'truck_number',
-      render: (text, record) => record.cargo_weight || "",
+      key: 'cargo_weight',
+      render: (text, record) => record.cargo_weight || '',
     },
     {
       title: formatMessage({ id: 'core.EmptyLoaded', defaultMessage: 'Empty/Loaded' }),
-      key: 'cnt_length',
+      key: 'empty_loaded',
       render: (text, record) => {
         if (record.empty_load === "empty") return formatMessage({ id: 'core.Empty', defaultMessage: 'Empty' });
         if (record.empty_load === "loaded") return formatMessage({ id: 'core.Loaded', defaultMessage: 'Loaded' });
-        if (record.empty_load === "not_set") return "";
+        if (record.empty_load === "not_set") return '';
         return record.empty_load || ""
       },
     },
     {
       title: formatMessage({ id: 'core.LoadUnload', defaultMessage: 'Load/Unload' }),
-      key: 'driver',
+      key: 'load_unload',
       render: (text, record) => {
         if (record.load_unload === "load") return formatMessage({ id: 'core.Load', defaultMessage: 'Load' });
         if (record.load_unload === "unload") return formatMessage({ id: 'core.Unload', defaultMessage: 'Unload' });
-        if (record.load_unload === "not_set") return "";
+        if (record.load_unload === "not_set") return '';
         return record.load_unload || ""
       },
     },
@@ -380,6 +397,12 @@ const TransportServices = (props) => {
               id: 'core.containers',
               defaultMessage: 'Containers',
             })}
+            {dataSourceApp.length > 0 ? 
+              <DownloadDeliveryXLSX
+                  dataSourceApp={dataSourceApp}
+              />
+              : <></>
+            }
             {child_account?.data !== undefined ? (
               <PlusCircleOutlined
                 style={{ color: settings.primaryColor, marginLeft: '1em' }}
