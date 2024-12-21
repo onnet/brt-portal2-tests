@@ -13,8 +13,8 @@ import { Fragment } from 'react';
 import Moment from 'react-moment';
 import { connect, useIntl } from 'umi';
 import DownloadDailyFeeCSV from '../components/DownloadDailyFeeCSV';
-import DownloadDailyFeeXLSX from '../components/DownloadDailyFeeXLSX';
 import DownloadDailyFeeDoc from '../components/DownloadDailyFeeDoc';
+import DownloadDailyFeeXLSX from '../components/DownloadDailyFeeXLSX';
 import ExpandedRowRender from './expandedRowRender';
 
 const DataTableRender = (props) => {
@@ -128,15 +128,18 @@ const DataTableRender = (props) => {
         record?.docs_attached?.account_services_report ? (
           <span>
             {record?.manually_corrected ? (
-	              <Tooltip
+              <Tooltip
                 placement="top"
-                title={formatMessage({ id: 'core.manually_corrected', defaultMessage: 'manually corrected' })}
-                color={ settings.primaryColor }
+                title={formatMessage({
+                  id: 'core.manually_corrected',
+                  defaultMessage: 'manually corrected',
+                })}
+                color={settings.primaryColor}
               >
-              <IssuesCloseOutlined
-                style={{ color: settings.primaryColor, paddingRight: '0.5em' }}
-              />
-	              </Tooltip>
+                <IssuesCloseOutlined
+                  style={{ color: settings.primaryColor, paddingRight: '0.5em' }}
+                />
+              </Tooltip>
             ) : null}
             {formatMessage({ id: 'core.number_sign', defaultMessage: '#' })}{' '}
             {record?.docs_attached?.account_services_report?.doc_number}

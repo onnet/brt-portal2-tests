@@ -105,7 +105,7 @@ const ContainerDrawerDeliveryData = (props) => {
   useEffect(() => {
     console.log('useEffect cntSelectedCount: ', cntSelectedCount);
     // setContainersState();
-  }, [cntSelectedCount,  crgSelectedCount]);
+  }, [cntSelectedCount, crgSelectedCount]);
 
   useEffect(() => {
     console.log('useEffect point change');
@@ -911,12 +911,12 @@ const ContainerDrawerDeliveryData = (props) => {
       cargoes: crgSelectedData,
       //    },
     };
-    console.log("selectedApplication: ", selectedApplication);
-    if(!selectedApplication) {
-      console.log("Create: ", applicationDataBag);
+    console.log('selectedApplication: ', selectedApplication);
+    if (!selectedApplication) {
+      console.log('Create: ', applicationDataBag);
       createApplication(applicationDataBag);
     } else {
-      console.log("Update: ", applicationDataBag);
+      console.log('Update: ', applicationDataBag);
       updateApplication(applicationDataBag);
     }
     //    formRef.current.submit();
@@ -924,7 +924,7 @@ const ContainerDrawerDeliveryData = (props) => {
 
   const updateApplication = (applicationDataBag) => {
     applicationDataBag.account_id = selectedApplication.account_id;
-    console.log("account_id: ", applicationDataBag);
+    console.log('account_id: ', applicationDataBag);
     zbrtLastMileDeliveryApplication({
       account_id: selectedApplication.account_id,
       application_id: selectedApplication.id,
@@ -942,7 +942,7 @@ const ContainerDrawerDeliveryData = (props) => {
       drawerOnClose();
       setUpdateData(true);
     });
-  }
+  };
 
   const createApplication = (applicationDataBag) => {
     zbrtLastMileDeliveryApplications({
@@ -961,7 +961,7 @@ const ContainerDrawerDeliveryData = (props) => {
       drawerOnClose();
       setUpdateData(true);
     });
-  }
+  };
 
   const inputStyle = { maxWidth: '100%' };
   //  const [phoneValue, setphoneValue] = useState('');

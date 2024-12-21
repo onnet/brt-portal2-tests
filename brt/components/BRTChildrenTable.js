@@ -204,47 +204,48 @@ const ResellerChildrenTable = (props) => {
       sortDirections: ['descend', 'ascend', 'descend'],
       defaultSortOrder: 'descend',
       render: (text, record) => (
-	      <>
-        <Button
-          size="small"
-          type="link"
-          onClick={() => {
-            getDvaApp()._store.dispatch({
-              type: 'child_account/refresh',
-              payload: { account_id: record.id },
-            });
-            getDvaApp()._store.dispatch({
-              type: 'brt_child_account/refresh',
-              payload: { account_id: record.id },
-            });
-            history.push('/int/brt/services_provided');
-            window.scrollTo({
-              top: 0,
-              left: 0,
-              behavior: 'smooth',
-            });
-          }}
-        >
-          {record.latest_fees_ts ? (
-            <Moment format="DD-MM-YYYY" style={{ paddingRight: '0.3em' }}>
-              {gregorianToDate(record.latest_fees_ts)}
-            </Moment>
-          ) : null}{' '}
-          ({numeral(record.latest_fees_summ_money).format('0,0.00').replace(/,/g, ' ')}{' '}
-          {formatMessage({ id: 'reseller_portal.rub_short', defaultMessage: 'rub' })})
-        </Button>
-	      {record?.latest_fees_manually_corrected ? (
-		                    <Tooltip
-                placement="bottom"
-                title={formatMessage({ id: 'core.manually_corrected', defaultMessage: 'manually corrected' })}
-                color={ settings.primaryColor }
-              >
-              <IssuesCloseOutlined
-                style={{ color: settings.primaryColor, }}
-              />
-		                    </Tooltip>
-            ) : null}
-	      </>
+        <>
+          <Button
+            size="small"
+            type="link"
+            onClick={() => {
+              getDvaApp()._store.dispatch({
+                type: 'child_account/refresh',
+                payload: { account_id: record.id },
+              });
+              getDvaApp()._store.dispatch({
+                type: 'brt_child_account/refresh',
+                payload: { account_id: record.id },
+              });
+              history.push('/int/brt/services_provided');
+              window.scrollTo({
+                top: 0,
+                left: 0,
+                behavior: 'smooth',
+              });
+            }}
+          >
+            {record.latest_fees_ts ? (
+              <Moment format="DD-MM-YYYY" style={{ paddingRight: '0.3em' }}>
+                {gregorianToDate(record.latest_fees_ts)}
+              </Moment>
+            ) : null}{' '}
+            ({numeral(record.latest_fees_summ_money).format('0,0.00').replace(/,/g, ' ')}{' '}
+            {formatMessage({ id: 'reseller_portal.rub_short', defaultMessage: 'rub' })})
+          </Button>
+          {record?.latest_fees_manually_corrected ? (
+            <Tooltip
+              placement="bottom"
+              title={formatMessage({
+                id: 'core.manually_corrected',
+                defaultMessage: 'manually corrected',
+              })}
+              color={settings.primaryColor}
+            >
+              <IssuesCloseOutlined style={{ color: settings.primaryColor }} />
+            </Tooltip>
+          ) : null}
+        </>
       ),
     },
     {

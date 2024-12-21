@@ -84,7 +84,7 @@ const СustomsWarehouse = (props) => {
       vehicle: requestData?.values?.vehicle,
       driver: requestData?.values?.driver,
       terminal: requestData?.values?.terminal,
-    //  date: requestData?.values?.date ? dayjs(requestData?.values?.date).tz('Europe/Moscow') : null,
+      //  date: requestData?.values?.date ? dayjs(requestData?.values?.date).tz('Europe/Moscow') : null,
       date: requestData?.values?.date ? dayjs(requestData?.values?.date) : null,
     });
   }, [requestDataCount, requestData]);
@@ -131,26 +131,28 @@ const СustomsWarehouse = (props) => {
       account_id: account_id_check,
       owner_id: kz_account?.data?.id,
       data: DataBag,
-    }).then(() => {
-      message.info(`Application with declaration XML I70 successfully sent.`);
-      setDrawerLoading(false)
-      form.resetFields();
-      setIsCWDrawerVisible(false);
-      setUplFile(false);
-      setBase64();
-      setUplSigFile(false);
-      setSigBase64();
-      setCertCheckShow('none');
-      setCertCheckResult(false);
-      setMethodSelected('block');
-      setSignSelected(false);
-      setUploadSelected(false);
-      setFileSelected('none');
-      SetAppListState();
-    }).catch((error) => {
-      console.log('Oops zbrtCustomsWarehouseApplications errors: ', error);
-      message.error(`Unknown error`);
-    });
+    })
+      .then(() => {
+        message.info(`Application with declaration XML I70 successfully sent.`);
+        setDrawerLoading(false);
+        form.resetFields();
+        setIsCWDrawerVisible(false);
+        setUplFile(false);
+        setBase64();
+        setUplSigFile(false);
+        setSigBase64();
+        setCertCheckShow('none');
+        setCertCheckResult(false);
+        setMethodSelected('block');
+        setSignSelected(false);
+        setUploadSelected(false);
+        setFileSelected('none');
+        SetAppListState();
+      })
+      .catch((error) => {
+        console.log('Oops zbrtCustomsWarehouseApplications errors: ', error);
+        message.error(`Unknown error`);
+      });
   };
 
   const onFinishUpdate = (values) => {
@@ -174,26 +176,28 @@ const СustomsWarehouse = (props) => {
       owner_id: kz_account?.data?.id,
       application_id: requestData.id,
       data: DataBag,
-    }).then(() => {
-      setDrawerLoading(false);
-      message.info(`Application update successfully sent.`);
-      form.resetFields();
-      setIsCWDrawerVisible(false);
-      setUplFile(false);
-      setBase64();
-      setUplSigFile(false);
-      setSigBase64();
-      setCertCheckShow('none');
-      setCertCheckResult(false);
-      setMethodSelected('block');
-      setSignSelected(false);
-      setUploadSelected(false);
-      setFileSelected('none');
-      SetAppListState();
-    }).catch((error) => {
-      console.log('Oops zbrtCustomsWarehouseApplication errors: ', error);
-      message.error(`Unknown error`);
-    });
+    })
+      .then(() => {
+        setDrawerLoading(false);
+        message.info(`Application update successfully sent.`);
+        form.resetFields();
+        setIsCWDrawerVisible(false);
+        setUplFile(false);
+        setBase64();
+        setUplSigFile(false);
+        setSigBase64();
+        setCertCheckShow('none');
+        setCertCheckResult(false);
+        setMethodSelected('block');
+        setSignSelected(false);
+        setUploadSelected(false);
+        setFileSelected('none');
+        SetAppListState();
+      })
+      .catch((error) => {
+        console.log('Oops zbrtCustomsWarehouseApplication errors: ', error);
+        message.error(`Unknown error`);
+      });
   };
 
   const cryptoRequests = async () => {
@@ -338,10 +342,10 @@ const СustomsWarehouse = (props) => {
       render: (text, record) =>
         record?.values.date
           ? //  record?.values.date
-      //      dayjs(record?.values.date).tz('Europe/Moscow').format('YYYY-MM-DD HH:mm')
+            //      dayjs(record?.values.date).tz('Europe/Moscow').format('YYYY-MM-DD HH:mm')
             dayjs(record?.values.date).format('YYYY-MM-DD HH:mm')
-      //    : dayjs(record?.values.date).tz('Europe/Moscow').format('YYYY-MM-DD HH:mm'),
-          : dayjs(record?.values.date).format('YYYY-MM-DD HH:mm'),
+          : //    : dayjs(record?.values.date).tz('Europe/Moscow').format('YYYY-MM-DD HH:mm'),
+            dayjs(record?.values.date).format('YYYY-MM-DD HH:mm'),
       sorter: (a, b) => a.values.date - b.values.date,
     },
     {
@@ -530,7 +534,7 @@ const СustomsWarehouse = (props) => {
                   vehicle: requestData?.values?.vehicle,
                   driver: requestData?.values?.driver,
                   terminal: requestData?.values?.terminal,
-            //      date: requestData?.values?.date ? dayjs(requestData?.values?.date).tz('Europe/Moscow') : null,
+                  //      date: requestData?.values?.date ? dayjs(requestData?.values?.date).tz('Europe/Moscow') : null,
                   date: requestData?.values?.date ? dayjs(requestData?.values?.date) : null,
                 }}
               >
@@ -758,9 +762,7 @@ const СustomsWarehouse = (props) => {
                     defaultMessage: 'Which CWS',
                   })}
                 >
-                  <Select
-                    options={ATW_TLC_Options}
-                  />
+                  <Select options={ATW_TLC_Options} />
                 </Form.Item>
                 <Form.Item shouldUpdate>
                   {() => (

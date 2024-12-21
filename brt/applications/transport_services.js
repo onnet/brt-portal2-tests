@@ -8,13 +8,13 @@ import { connect, useIntl } from 'umi';
 //import BRTCargoes from './cargoes/cargoes_lookup';
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import Moment from 'react-moment';
+import { getDvaApp } from 'umi';
 import { zbrtLastMileDeliveryApplications } from '../../services/zbrt'; // Поменять на другой запрос
-import TransportServicesDrawer from './TransportServicesDrawer';
-import PageContainerExtra from '../components/PageContainerExtra';
 import ContainerDrawerDelivery from '../components/ContainerDrawerDelivery';
 import DownloadDeliveryXLSX from '../components/DownloadDeliveryXLSX';
+import PageContainerExtra from '../components/PageContainerExtra';
 import styles from '../style.less';
-import { getDvaApp } from 'umi';
+import TransportServicesDrawer from './TransportServicesDrawer';
 //import { columns } from './containers/columns_lookup';
 
 const { RangePicker } = DatePicker;
@@ -31,7 +31,8 @@ const TransportServices = (props) => {
   const [clientShow, setClientShow] = useState(false);
   const [drawerLoading, setDrawerLoading] = useState(true);
   const [selectedApplicationContainer, setSelectedApplicationContainer] = useState(false);
-  const [isCntDrawerDeliveryContainerVisible, setIsCntDrawerDeliveryContainerVisible] = useState(false);
+  const [isCntDrawerDeliveryContainerVisible, setIsCntDrawerDeliveryContainerVisible] =
+    useState(false);
   const [drawerContainerLoading, setDrawerContainerLoading] = useState(true);
   const [updateContainerData, setUpdateContainerData] = useState(false);
   const redux_state = getDvaApp()._store.getState();
@@ -60,10 +61,10 @@ const TransportServices = (props) => {
   };
 
   const onDrawerContainerOpen = (record) => {
-  //  setSelectedApplication(record);
+    //  setSelectedApplication(record);
     setSelectedApplicationContainer(record);
     setIsCntDrawerDeliveryContainerVisible(true);
-  }
+  };
 
   const onDrawerDeliveryClose = () => {
     setIsCntDrawerDeliveryVisible(false);
@@ -285,7 +286,7 @@ const TransportServices = (props) => {
         <InfoCircleOutlined
           style={{ color: settings.primaryColor, marginLeft: '1em' }}
           onClick={() => {
-            onDrawerDeliveryOpen(record)
+            onDrawerDeliveryOpen(record);
           }}
         />
       ),
@@ -304,7 +305,7 @@ const TransportServices = (props) => {
           <div style={{ color: redux_state.settings.primaryColor, cursor: 'pointer' }}>
             {record.name}
           </div>
-        )
+        );
       },
       onCell: (record) => {
         return {
@@ -325,23 +326,35 @@ const TransportServices = (props) => {
       render: (text, record) => record.cnt_length,
     },
     {
-      title: formatMessage({ id: 'core.transport_services.DeliveryCompany', defaultMessage: 'Delivery Company' }),
+      title: formatMessage({
+        id: 'core.transport_services.DeliveryCompany',
+        defaultMessage: 'Delivery Company',
+      }),
       key: 'delivery_company',
       dataIndex: 'delivery_company',
       render: (text, record) => record.delivery_company || '',
     },
     {
-      title: formatMessage({ id: 'core.transport_services.DriverFIO', defaultMessage: 'Driver FIO' }),
+      title: formatMessage({
+        id: 'core.transport_services.DriverFIO',
+        defaultMessage: 'Driver FIO',
+      }),
       key: 'driver_fio',
       render: (text, record) => record.driver_fio || '',
     },
     {
-      title: formatMessage({ id: 'core.transport_services.DriverPhone', defaultMessage: 'Driver Phone' }),
+      title: formatMessage({
+        id: 'core.transport_services.DriverPhone',
+        defaultMessage: 'Driver Phone',
+      }),
       key: 'driver_phone',
       render: (text, record) => record.driver_phone || '',
     },
     {
-      title: formatMessage({ id: 'core.transport_services.DriverData', defaultMessage: 'Driver Data' }),
+      title: formatMessage({
+        id: 'core.transport_services.DriverData',
+        defaultMessage: 'Driver Data',
+      }),
       key: 'driver_data',
       render: (text, record) => record.driver_data || '',
     },
@@ -359,20 +372,24 @@ const TransportServices = (props) => {
       title: formatMessage({ id: 'core.EmptyLoaded', defaultMessage: 'Empty/Loaded' }),
       key: 'empty_loaded',
       render: (text, record) => {
-        if (record.empty_load === "empty") return formatMessage({ id: 'core.Empty', defaultMessage: 'Empty' });
-        if (record.empty_load === "loaded") return formatMessage({ id: 'core.Loaded', defaultMessage: 'Loaded' });
-        if (record.empty_load === "not_set") return '';
-        return record.empty_load || ""
+        if (record.empty_load === 'empty')
+          return formatMessage({ id: 'core.Empty', defaultMessage: 'Empty' });
+        if (record.empty_load === 'loaded')
+          return formatMessage({ id: 'core.Loaded', defaultMessage: 'Loaded' });
+        if (record.empty_load === 'not_set') return '';
+        return record.empty_load || '';
       },
     },
     {
       title: formatMessage({ id: 'core.LoadUnload', defaultMessage: 'Load/Unload' }),
       key: 'load_unload',
       render: (text, record) => {
-        if (record.load_unload === "load") return formatMessage({ id: 'core.Load', defaultMessage: 'Load' });
-        if (record.load_unload === "unload") return formatMessage({ id: 'core.Unload', defaultMessage: 'Unload' });
-        if (record.load_unload === "not_set") return '';
-        return record.load_unload || ""
+        if (record.load_unload === 'load')
+          return formatMessage({ id: 'core.Load', defaultMessage: 'Load' });
+        if (record.load_unload === 'unload')
+          return formatMessage({ id: 'core.Unload', defaultMessage: 'Unload' });
+        if (record.load_unload === 'not_set') return '';
+        return record.load_unload || '';
       },
     },
   ];
@@ -397,12 +414,11 @@ const TransportServices = (props) => {
               id: 'core.containers',
               defaultMessage: 'Containers',
             })}
-            {dataSourceApp.length > 0 ? 
-              <DownloadDeliveryXLSX
-                  dataSourceApp={dataSourceApp}
-              />
-              : <></>
-            }
+            {dataSourceApp.length > 0 ? (
+              <DownloadDeliveryXLSX dataSourceApp={dataSourceApp} />
+            ) : (
+              <></>
+            )}
             {child_account?.data !== undefined ? (
               <PlusCircleOutlined
                 style={{ color: settings.primaryColor, marginLeft: '1em' }}
@@ -445,9 +461,9 @@ const TransportServices = (props) => {
             rowExpandable: (record) => true,
             onExpand: (expanded, record) => {
               console.log(expanded);
-              if(expanded) setSelectedContainer(record)
-              else setSelectedContainer(false)
-            }
+              if (expanded) setSelectedContainer(record);
+              else setSelectedContainer(false);
+            },
           }}
           dataSource={dataSourceApp}
         />
