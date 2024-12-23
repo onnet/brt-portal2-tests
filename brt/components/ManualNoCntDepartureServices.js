@@ -29,7 +29,7 @@ const ManualNoCntDepartureServices = (props) => {
 
   const menuNoCntDepartureServicesItems = [
     {
-      label: 'yes',
+      label: formatMessage({ id: 'core.do_not_apply_cnt_departure_services_yes_value', defaultMessage: 'do not apply', }),
       value: 'true',
     },
     {
@@ -116,14 +116,8 @@ const ManualNoCntDepartureServices = (props) => {
         <span>
           <Popover
             title={`${formatMessage({
-              id: 'core.select',
-              defaultMessage: 'Select',
-            })} ${formatMessage({
-              id: 'brt.MaybeNoCntDepartureServices',
-              defaultMessage: 'No Count Departure Services',
-            })} ${formatMessage({
-              id: 'core.andReasonForChange',
-              defaultMessage: 'and reason for the change',
+              id: 'core.select_value_and_reason_for_change',
+              defaultMessage: 'Select value and reason for change',
             })}`}
             content={
               <Space direction="vertical">

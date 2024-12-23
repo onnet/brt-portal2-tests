@@ -31,10 +31,12 @@ const MaybeGondolaSelector = (props) => {
   const menuGondolaItems = [
     {
       label: 'gondola',
+      label: formatMessage({ id: 'core.gondola_select_value', defaultMessage: 'gondola', }),
       value: '60',
     },
     {
       label: 'platform',
+      label: formatMessage({ id: 'core.platform_select_value', defaultMessage: 'platform', }),
       value: '96',
     },
     {
