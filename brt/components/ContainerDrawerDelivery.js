@@ -90,6 +90,7 @@ const ContainerDrawerDeliveryData = (props) => {
   const [contactNamePoint4, setContactNamePoint4] = useState('');
   const [contactPhonePoint4, setContactPhonePoint4] = useState('');
   const [downtimePoint4, setDowntimePoint4] = useState(0);
+  const [comment, setComment] = useState(0);
   const [route, setRoute] = useState({});
   const [routes, setRoutes] = useState({});
   const [matrix, setMatrix] = useState({ rows: [] });
@@ -132,7 +133,7 @@ const ContainerDrawerDeliveryData = (props) => {
       })
         .then((resp) => {
           console.log('zbrtLastMileDeliveryApplication resp: ', resp);
-
+          setComment(resp.data?.all_data?.comment);
           setAutoCompleteValue1(resp.data?.all_data?.point1?.name);
           if (resp.data?.all_data?.point1?.name !== '') setAutoCompleteDisabled1(true);
           setAutoCompleteValue2(resp.data?.all_data?.point2?.name);
@@ -274,6 +275,7 @@ const ContainerDrawerDeliveryData = (props) => {
     setPoint3({ value: '', ll: '', llm: '' });
     setIsPoint3TlcBR(false);
     setPoint3Visible('none');
+    setComment('');
     setContactNamePoint3('');
     setContactPhonePoint3('');
     setDowntimePoint3(0);
@@ -640,6 +642,7 @@ const ContainerDrawerDeliveryData = (props) => {
           console.log('origin: ', origin);
 
           const allData = {
+            comment: comment,
             deliveryMode: deliveryMode,
             timeStart: timeStart,
             truckWeight: truckWeight,
@@ -866,6 +869,7 @@ const ContainerDrawerDeliveryData = (props) => {
     let allDataCheck = allData;
     if (allData.point1 === undefined) {
       allDataCheck = {
+        comment: comment,
         deliveryMode: deliveryMode,
         timeStart: timeStart,
         truckWeight: truckWeight,
@@ -1130,6 +1134,7 @@ const ContainerDrawerDeliveryData = (props) => {
           cntCardDisplay={cntCardDisplay}
           cntSelectedData={cntSelectedData}
           cntTableDisplay={cntTableDisplay}
+          comment={comment}
           contactNamePoint1={contactNamePoint1}
           contactNamePoint2={contactNamePoint2}
           contactNamePoint3={contactNamePoint3}
@@ -1173,6 +1178,7 @@ const ContainerDrawerDeliveryData = (props) => {
           setAutoCompleteValue3={setAutoCompleteValue3}
           setAutoCompleteValue4={setAutoCompleteValue4}
           setAvoidTolls={setAvoidTolls}
+          setComment={setComment}
           setContactNamePoint1={setContactNamePoint1}
           setContactNamePoint2={setContactNamePoint2}
           setContactNamePoint3={setContactNamePoint3}

@@ -3,6 +3,7 @@ import { FileExcelOutlined } from '@ant-design/icons';
 import { Button } from 'antd';
 import { Excel } from 'antd-table-saveas-excel';
 import dayjs from 'dayjs';
+import { isInteger } from 'lodash';
 import { useState } from 'react';
 import { useIntl } from 'umi';
 
@@ -207,7 +208,7 @@ const DownloadDeliveryXLSX = (props) => {
             ? {
                 children: '',
                 props: {
-                  colSpan: 17,
+                  colSpan: 15,
                 },
                 __style__: {
                   h: 'center',
@@ -413,6 +414,166 @@ const DownloadDeliveryXLSX = (props) => {
         }),
       },
       {
+        title: formatMessage({ id: 'core.Bid', defaultMessage: 'Bid' }),
+        key: 'bid',
+        dataIndex: 'bid',
+        render: (text, record) => ({
+          children: record.bid,
+          props: {},
+          __style__: {
+            h: 'center',
+            v: 'center',
+          },
+        }),
+      },
+      {
+        title: formatMessage({ id: 'core.Downtime', defaultMessage: 'Downtime' }),
+        key: 'download_hour',
+        dataIndex: 'download_hour',
+        render: (text, record) => ({
+          children: record.download_hour,
+          props: {},
+          __style__: {
+            h: 'center',
+            v: 'center',
+          },
+        }),
+        colSpan: 2,
+      },
+      {
+        title: formatMessage({ id: 'core.DowntimeSumm', defaultMessage: 'Downtime Summ' }),
+        key: 'download_summ',
+        dataIndex: 'download_summ',
+        render: (text, record) => ({
+          children: record.download_summ,
+          props: {},
+          __style__: {
+            h: 'center',
+            v: 'center',
+          },
+        }),
+        colSpan: 0,
+      },
+      {
+        title: formatMessage({ id: 'core.Overload', defaultMessage: 'Overload' }),
+        key: 'overload',
+        dataIndex: 'overload',
+        render: (text, record) => ({
+          children: record.overload,
+          props: {},
+          __style__: {
+            h: 'center',
+            v: 'center',
+          },
+        }),
+        colSpan: 2,
+      },
+      {
+        title: formatMessage({ id: 'core.OverloadSumm', defaultMessage: 'Overload Summ' }),
+        key: 'overload_summ',
+        dataIndex: 'overload_summ',
+        render: (text, record) => ({
+          children: record.overload_summ,
+          props: {},
+          __style__: {
+            h: 'center',
+            v: 'center',
+          },
+        }),
+        colSpan: 0,
+      },
+      {
+        title: formatMessage({ id: 'core.Income', defaultMessage: 'Income' }),
+        key: 'income',
+        dataIndex: 'income',
+        render: (text, record) => ({
+          children: record.income,
+          props: {},
+          __style__: {
+            h: 'center',
+            v: 'center',
+          },
+        }),
+      },
+      {
+        title: formatMessage({ id: 'core.Consumption', defaultMessage: 'Consumption' }),
+        key: 'consumption',
+        dataIndex: 'consumption',
+        render: (text, record) => ({
+          children: record.consumption,
+          props: {},
+          __style__: {
+            h: 'center',
+            v: 'center',
+          },
+        }),
+      },
+      {
+        title: formatMessage({ id: 'core.AdvAddressSumm', defaultMessage: 'Advanced Address Summ' }),
+        key: 'adv_address_summ',
+        dataIndex: 'adv_address_summ',
+        render: (text, record) => ({
+          children: record.adv_address_summ,
+          props: {},
+          __style__: {
+            h: 'center',
+            v: 'center',
+          },
+        }),
+      },
+      {
+        title: formatMessage({ id: 'core.Profit', defaultMessage: 'Profit' }),
+        key: 'profit',
+        dataIndex: 'profit',
+        render: (text, record) => ({
+          children: record.profit,
+          props: {},
+          __style__: {
+            h: 'center',
+            v: 'center',
+          },
+        }),
+      },
+      {
+        title: formatMessage({ id: 'core.Invoice', defaultMessage: 'Invoice #' }),
+        key: 'invoice',
+        dataIndex: 'invoice',
+        render: (text, record) => ({
+          children: record.invoice,
+          props: {},
+          __style__: {
+            h: 'center',
+            v: 'center',
+          },
+        }),
+      },
+      {
+        title: formatMessage({ id: 'core.UPDDate', defaultMessage: 'UPD, Date' }),
+        key: 'upd_date',
+        dataIndex: 'upd_date',
+        render: (text, record) => ({
+          children: record.upd_date,
+          props: {},
+          __style__: {
+            h: 'center',
+            v: 'center',
+          },
+        }),
+      },
+      {
+        title: formatMessage({ id: 'core.Comment', defaultMessage: 'Comment' }),
+        key: 'comment',
+        dataIndex: 'comment',
+        render: (text, record) => ({
+          children: record.comment,
+          props: {},
+          __style__: {
+            h: 'center',
+            v: 'center',
+          },
+        }),
+      },
+      {
         title: formatMessage({
           id: 'core.transport_services.LastEditDate',
           defaultMessage: 'Edited Date',
@@ -452,14 +613,20 @@ const DownloadDeliveryXLSX = (props) => {
         title: formatMessage({ id: 'core.ApplicationId', defaultMessage: 'Application Id' }),
         key: 'id',
         dataIndex: 'id',
-        render: (text, record) => ({
-          children: record.id,
-          props: {},
-          __style__: {
-            h: 'center',
-            v: 'center',
-          },
-        }),
+        render: (text, record) => {
+          console.log(record?.type);
+          if (record?.type === 'application') {
+            return ({
+              children: record.id,
+              props: {},
+              __style__: {
+                h: 'center',
+                v: 'center',
+              },
+            })
+          }
+          return ""
+        },
       },
     ];
     //  const dataSourceApp1 = Object.entries(dataSourceApp).sort((a, b) => b[1] - a[1]);
@@ -473,7 +640,37 @@ const DownloadDeliveryXLSX = (props) => {
       if (
         i === 0 ||
         (i > 0 && dataSourceApp[i].all_data?.timeStart !== dataSourceApp[i - 1].all_data?.timeStart)
-      ) {
+      ) 
+      {
+        let profit_sum = 0.0;
+        let download_summ = 0.0;
+        let overload_summ = 0.0;
+        let income = 0.0;
+        let consumption = 0.0;
+        let adv_address_summ = 0.0;
+        if (dataSourceApp[i].containers) {
+          for(let k=0; k < dataSourceApp[i].containers.length; k++) {
+            if(!isNaN(parseFloat(dataSourceApp[i].containers[k].profit))) {
+              profit_sum += parseFloat(dataSourceApp[i].containers[k].profit);
+            }
+            if(!isNaN(parseFloat(dataSourceApp[i].containers[k].download_summ))) {
+              download_summ += parseFloat(dataSourceApp[i].containers[k].download_summ);
+            }
+            if(!isNaN(parseFloat(dataSourceApp[i].containers[k].overload_summ))) {
+              overload_summ += parseFloat(dataSourceApp[i].containers[k].overload_summ);
+            }
+            if(!isNaN(parseFloat(dataSourceApp[i].containers[k].income))) {
+              income += parseFloat(dataSourceApp[i].containers[k].income);
+            }
+            if(!isNaN(parseFloat(dataSourceApp[i].containers[k].consumption))) {
+              consumption += parseFloat(dataSourceApp[i].containers[k].consumption);
+            }
+            if(!isNaN(parseFloat(dataSourceApp[i].containers[k].adv_address_summ))) {
+              adv_address_summ += parseFloat(dataSourceApp[i].containers[k].adv_address_summ);
+            }
+          }
+        }
+        console.log("ProfitSumm: ", profit_sum);
         data.push({
           type: 'application',
           application_state: dataSourceApp[i].application_state || 'state',
@@ -490,6 +687,13 @@ const DownloadDeliveryXLSX = (props) => {
           truck_weight: dataSourceApp[i].all_data?.truckWeight || '',
           truck_length: dataSourceApp[i].all_data?.truckLength || '',
           cnt_count: dataSourceApp[i].containers.length,
+          comment: dataSourceApp[i].all_data?.comment || '',
+          download_summ: download_summ,
+          overload_summ: overload_summ,
+          income: income,
+          consumption: consumption,
+          adv_address_summ: adv_address_summ,
+          profit: profit_sum,
         });
       }
       if (dataSourceApp[i].containers) {
@@ -525,6 +729,18 @@ const DownloadDeliveryXLSX = (props) => {
             cnt_id: dataSourceApp[i].containers[j].id,
             load_unload: dataSourceApp[i].containers[j].load_unload || '',
             cnt_name: dataSourceApp[i].containers[j].name,
+            bid: dataSourceApp[i].containers[j].bid,
+            download_hour: dataSourceApp[i].containers[j].download_hour,
+            download_summ: dataSourceApp[i].containers[j].download_summ,
+            overload: dataSourceApp[i].containers[j].overload,
+            overload_summ: dataSourceApp[i].containers[j].overload_summ,
+            income: dataSourceApp[i].containers[j].income,
+            consumption: dataSourceApp[i].containers[j].consumption,
+            adv_address_summ: dataSourceApp[i].containers[j].adv_address_summ,
+            invoice: dataSourceApp[i].containers[j].invoice,
+            upd_date: dataSourceApp[i].containers[j].upd_date,
+            profit: dataSourceApp[i].containers[j].profit,
+            comment: dataSourceApp[i].containers[j].comment,
           });
         }
       }

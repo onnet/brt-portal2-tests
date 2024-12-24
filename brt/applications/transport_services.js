@@ -281,6 +281,11 @@ const TransportServices = (props) => {
       },
     },
     {
+      title: formatMessage({ id: 'core.Comment', defaultMessage: 'Comment' }),
+      key: 'comment',
+      render: (text, record) => record.all_data?.comment || '',
+    },
+    {
       title: '',
       key: 'info',
       render: (text, record) => (
@@ -311,6 +316,9 @@ const TransportServices = (props) => {
       onCell: (record) => {
         return {
           onClick: () => {
+            console.log(record);
+            console.log(dataSourceApp.find((x) => x.id === record.app_id));
+            setSelectedContainerForApp(dataSourceApp.find((x) => x.id === record.app_id));
             onDrawerContainerOpen(record);
           },
         };
@@ -393,6 +401,70 @@ const TransportServices = (props) => {
         return record.load_unload || '';
       },
     },
+    {
+      title: formatMessage({ id: 'core.Bid', defaultMessage: 'Bid' }),
+      key: 'bid',
+      render: (text, record) => record.bid || '',
+    },
+    {
+      title: formatMessage({ id: 'core.DowntimeSumm', defaultMessage: 'Downtime / Summ' }),
+      key: 'download_hour',
+      render: (text, record) => record.download_hour || '',
+      colSpan: 2,
+    },
+    {
+      title: formatMessage({ id: 'core.DowntimeSumm', defaultMessage: 'Downtime / Summ' }),
+      key: 'download_summ',
+      render: (text, record) => record.download_summ || '',
+      colSpan: 0,
+    },
+    {
+      title: formatMessage({ id: 'core.OverloadSumm', defaultMessage: 'Overload / Summ' }),
+      key: 'overload',
+      render: (text, record) => record.overload || '',
+      colSpan: 2,
+    },
+    {
+      title: formatMessage({ id: 'core.OverloadSumm', defaultMessage: 'Overload / Summ' }),
+      key: 'overload_summ',
+      render: (text, record) => record.overload_summ || '',
+      colSpan: 0,
+    },
+    {
+      title: formatMessage({ id: 'core.Income', defaultMessage: 'Income' }),
+      key: 'income',
+      render: (text, record) => record.income || '',
+    },
+    {
+      title: formatMessage({ id: 'core.Consumption', defaultMessage: 'Consumption' }),
+      key: 'consumption',
+      render: (text, record) => record.consumption || '',
+    },
+    {
+      title: formatMessage({ id: 'core.AdvAddressSumm', defaultMessage: 'Advanced Address Summ' }),
+      key: 'adv_address_summ',
+      render: (text, record) => record.adv_address_summ || '',
+    },
+    {
+      title: formatMessage({ id: 'core.Invoice', defaultMessage: 'Invoice #' }),
+      key: 'invoice',
+      render: (text, record) => record.invoice || '',
+    },
+    {
+      title: formatMessage({ id: 'core.UPDDate', defaultMessage: 'UPD, Date' }),
+      key: 'upd_date',
+      render: (text, record) => record.upd_date || '',
+    },
+    {
+      title: formatMessage({ id: 'core.Profit', defaultMessage: 'Profit' }),
+      key: 'profit',
+      render: (text, record) => record.profit || '',
+    },
+    {
+      title: formatMessage({ id: 'core.Comment', defaultMessage: 'Comment' }),
+      key: 'comment',
+      render: (text, record) => record.comment || '',
+    },
   ];
 
   return (
@@ -446,6 +518,12 @@ const TransportServices = (props) => {
           loading={dataSourceLoading}
           expandable={{
             expandedRowRender: (record) => {
+              console.log(record);
+              if(record.containers) {
+                for (let i=0; i<record.containers.length; i++) {
+                  record.containers[i].app_id = record.id;
+                }
+              }
               return (
                 <Table
                   pagination={false}
@@ -460,11 +538,11 @@ const TransportServices = (props) => {
               );
             },
             rowExpandable: (record) => true,
-            onExpand: (expanded, record) => {
-              console.log(expanded);
-              if (expanded) setSelectedContainerForApp(record);
-              else setSelectedContainerForApp(false);
-            },
+        //    onExpand: (expanded, record) => {
+        //      console.log(expanded);
+        //      if (expanded) setSelectedContainerForApp(record);
+        //      else setSelectedContainerForApp(false);
+        //    },
           }}
           dataSource={dataSourceApp}
         />

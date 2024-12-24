@@ -1,5 +1,5 @@
 import { cardProps } from '@/pages/brt-portal/utils/props';
-import { App, Button, Card, Drawer, Form, Input, Select, message } from 'antd';
+import { App, Button, Card, Drawer, Form, Input, Select, message, Flex } from 'antd';
 import { useEffect, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
@@ -43,6 +43,18 @@ const TransportServicesDrawerData = (props) => {
         delivery_company: selectedApplicationContainer.delivery_company,
         empty_load: selectedApplicationContainer.empty_load || 'not_set',
         load_unload: selectedApplicationContainer.load_unload || 'not_set',
+        bid: selectedApplicationContainer.bid || '',
+        download_hour: selectedApplicationContainer.download_hour || '',
+        download_summ: selectedApplicationContainer.download_summ || '',
+        overload: selectedApplicationContainer.overload || '',
+        overload_summ: selectedApplicationContainer.overload_summ || '',
+        income: selectedApplicationContainer.income || '',
+        consumption: selectedApplicationContainer.consumption || '',
+        adv_address_summ: selectedApplicationContainer.adv_address_summ || '',
+        invoice: selectedApplicationContainer.invoice || '',
+        upd_date: selectedApplicationContainer.upd_date || '',
+        profit: selectedApplicationContainer.profit || '',
+        comment: selectedApplicationContainer.comment || '',        
       });
     }
   }, [/*selectedApplicationContainerCount, */ selectedApplicationContainer]);
@@ -130,7 +142,15 @@ const TransportServicesDrawerData = (props) => {
     if (container) {
       const keys = Object.keys(values);
       for (let i = 0; i < keys.length; i++) {
-        container[keys[i]] = values[keys[i]];
+        if(keys[i] === "download_summ" ||
+          keys[i] === "overload_summ" ||
+          keys[i] === "income" ||
+          keys[i] === "consumption" ||
+          keys[i] === "profit" ||
+          keys[i] === "adv_address_summ"
+        ) {
+            container[keys[i]] = values[keys[i]].replace(',','.');
+        } else container[keys[i]] = values[keys[i]];
       }
       console.log('New Containers: ', containers);
       let DataBag = {
@@ -196,6 +216,18 @@ const TransportServicesDrawerData = (props) => {
             delivery_company: selectedApplicationContainer.delivery_company,
             empty_load: selectedApplicationContainer.empty_load || 'not_set',
             load_unload: selectedApplicationContainer.load_unload || 'not_set',
+            bid: selectedApplicationContainer.bid || '',
+            download_hour: selectedApplicationContainer.download_hour || '',
+            download_summ: selectedApplicationContainer.download_summ || '',
+            overload: selectedApplicationContainer.overload || '',
+            overload_summ: selectedApplicationContainer.overload_summ || '',
+            income: selectedApplicationContainer.income || '',
+            consumption: selectedApplicationContainer.consumption || '',
+            adv_address_summ: selectedApplicationContainer.adv_address_summ || '',
+            invoice: selectedApplicationContainer.invoice || '',
+            upd_date: selectedApplicationContainer.upd_date || '',
+            profit: selectedApplicationContainer.profit || '',
+            comment: selectedApplicationContainer.comment || '',
             //  date: dayjs(requestData.values.date).tz('Europe/Moscow'),
           }}
         >
@@ -335,6 +367,213 @@ const TransportServicesDrawerData = (props) => {
             })}
           >
             <Select options={Container_Load_Options} />
+          </Form.Item>
+          <Form.Item
+            name="bid"
+            label={formatMessage({
+              id: 'core.Bid',
+              defaultMessage: 'Bid',
+            })}
+          >
+            <Input />
+          </Form.Item>
+          <Flex justify='space-between' wrap>
+            <Form.Item
+              name="download_hour"
+              label={formatMessage({
+                id: 'core.DowntimeHour',
+                defaultMessage: 'Hour of Downtime',
+              })}
+              rules={[
+                () => ({
+                  validator(rule, value, callBack) {
+                    if (!value) {
+                      return Promise.resolve();
+                    }
+                    if (!/^[1-9]\d{0,1}$/.test(value)) {
+                      return Promise.reject('Enter digit only');
+                    }
+                    return Promise.resolve();
+                  },
+                }),
+              ]}
+            >
+              <Input />
+            </Form.Item>
+            <Form.Item
+              name="download_summ"
+              label={formatMessage({
+                id: 'core.DowntimeSumm',
+                defaultMessage: 'Downtime Summ',
+              })}
+              rules={[
+                () => ({
+                  validator(rule, value, callBack) {
+                    if (!value) {
+                      return Promise.resolve();
+                    }
+                    if (!/^[1-9]\d{0,10}([.,]\d{1,2})?$/.test(value)) {
+                      return Promise.reject('Enter digit, "." or "," only');
+                    }
+                    return Promise.resolve();
+                  },
+                }),
+              ]}
+            >
+              <Input />
+            </Form.Item>
+          </Flex>
+          <Flex justify='space-between' wrap>
+            <Form.Item
+              name="overload"
+              label={formatMessage({
+                id: 'core.Overload',
+                defaultMessage: 'Overload',
+              })}
+              rules={[
+                () => ({
+                  validator(rule, value, callBack) {
+                    if (!value) {
+                      return Promise.resolve();
+                    }
+                    if (!/^[1-9]\d{0,10}$/.test(value)) {
+                      return Promise.reject('Enter digit only');
+                    }
+                    return Promise.resolve();
+                  },
+                }),
+              ]}
+            >
+              <Input />
+            </Form.Item>
+            <Form.Item
+              name="overload_summ"
+              label={formatMessage({
+                id: 'core.OverloadSumm',
+                defaultMessage: 'Overload Summ',
+              })}
+              rules={[
+                () => ({
+                  validator(rule, value, callBack) {
+                    if (!value) {
+                      return Promise.resolve();
+                    }
+                    if (!/^[1-9]\d{0,10}([.,]\d{1,2})?$/.test(value)) {
+                      return Promise.reject('Enter digit, "." or "," only');
+                    }
+                    return Promise.resolve();
+                  },
+                }),
+              ]}
+            >
+              <Input />
+           </Form.Item>
+          </Flex>
+          <Form.Item
+            name="income"
+            label={formatMessage({
+              id: 'core.Income',
+              defaultMessage: 'Income',
+            })}
+            rules={[
+              () => ({
+                validator(rule, value, callBack) {
+                  if (!value) {
+                    return Promise.resolve();
+                  }
+                  if (!/^[1-9]\d{0,10}([.,]\d{1,2})?$/.test(value)) {
+                    return Promise.reject('Enter digit, "." or "," only');
+                  }
+                  return Promise.resolve();
+                },
+              }),
+            ]}
+          >
+            <Input />
+          </Form.Item>
+          <Form.Item
+            name="consumption"
+            label={formatMessage({
+              id: 'core.Consumption',
+              defaultMessage: 'Consumption',
+            })}
+            rules={[
+              () => ({
+                validator(rule, value, callBack) {
+                  if (!value) {
+                    return Promise.resolve();
+                  }
+                  if (!/^[1-9]\d{0,10}([.,]\d{1,2})?$/.test(value)) {
+                    return Promise.reject('Enter digit, "." or "," only');
+                  }
+                  return Promise.resolve();
+                },
+              }),
+            ]}
+          >
+            <Input />
+          </Form.Item>
+          <Form.Item
+            name="adv_address_summ"
+            label={formatMessage({
+              id: 'core.AdvAddressSumm',
+              defaultMessage: 'Advanced Address Summ',
+            })}
+            rules={[
+              () => ({
+                validator(rule, value, callBack) {
+                  if (!value) {
+                    return Promise.resolve();
+                  }
+                  if (!/^[1-9]\d{0,10}([.,]\d{1,2})?$/.test(value)) {
+                    return Promise.reject('Enter digit, "." or "," only');
+                  }
+                  return Promise.resolve();
+                },
+              }),
+            ]}
+          >
+            <Input />
+          </Form.Item>
+          <Form.Item
+            name="profit"
+            label={formatMessage({
+              id: 'core.Profit',
+              defaultMessage: 'Profit',
+            })}
+            rules={[
+              () => ({
+                validator(rule, value, callBack) {
+                  if (!value) {
+                    return Promise.resolve();
+                  }
+                  if (!/^[1-9]\d{0,10}([.,]\d{1,2})?$/.test(value)) {
+                    return Promise.reject('Enter digit, "." or "," only');
+                  }
+                  return Promise.resolve();
+                },
+              }),
+            ]}
+          >
+            <Input />
+          </Form.Item>
+          <Form.Item
+            name="upd_date"
+            label={formatMessage({
+              id: 'core.UPDDate',
+              defaultMessage: 'UPD, Date',
+            })}
+          >
+            <Input />
+          </Form.Item>
+          <Form.Item
+            name="comment"
+            label={formatMessage({
+              id: 'core.Comment',
+              defaultMessage: 'Comment',
+            })}
+          >
+            <Input />
           </Form.Item>
           <Form.Item shouldUpdate>
             {() => (

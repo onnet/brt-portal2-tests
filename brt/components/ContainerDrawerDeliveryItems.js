@@ -42,6 +42,7 @@ const Items = (props) => {
     cntCardDisplay,
     cntSelectedData,
     cntTableDisplay,
+    comment,
     contactNamePoint1,
     contactNamePoint2,
     contactNamePoint3,
@@ -85,6 +86,7 @@ const Items = (props) => {
     setAutoCompleteValue3,
     setAutoCompleteValue4,
     setAvoidTolls,
+    setComment,
     setContactNamePoint1,
     setContactNamePoint2,
     setContactNamePoint3,
@@ -198,6 +200,7 @@ const Items = (props) => {
         contactPhonePoint2: contactPhonePoint2,
         contactPhonePoint3: contactPhonePoint3,
         contactPhonePoint4: contactPhonePoint4,
+        comment: comment,
       }}
       onFinish={onApplicationSave}
     >
@@ -963,6 +966,20 @@ const Items = (props) => {
                   })}
                 </Button>
               </Flex>
+            </Card>
+          </Col>
+          <Col span={24}>
+            <Card hoverable className={styles.card} {...cardProps}>
+              <Form.Item
+                name="comment"
+              >
+                <Input
+                  value={comment}
+                    onChange={(e) => {
+                      setComment(e.target.value);
+                    }}
+                />
+              </Form.Item>
             </Card>
           </Col>
         </Row>
