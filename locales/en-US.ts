@@ -865,4 +865,12 @@ export default {
   'core.Transfer': 'Transfer',
   'core.ApplicationId': 'Application Id',
   'core.Length': 'Length',
+  'core.Bid': 'Bid',
+  'core.DowntimeSumm': 'Hour of Downtime/Summ',
+  'core.OverloadSumm': 'Overload/Summ',
+  'core.Income': 'Income',
+  'core.Consumption': 'Consumption',
+  'core.Invoice': '# Invoice',
+  'core.UPDDate': 'UPD, Date',
+  'core.Profit': 'Profit',
 };

@@ -793,5 +793,12 @@ export default {
   'core.Id': 'Id',
   'core.ApplicationId': 'Application Id',
   'core.Length': 'Длина',
-  'core.Transfer': 'Перевозка',
+  'core.Bid': 'Ставка',
+  'core.DowntimeSumm': 'Часы простоя/сумма',
+  'core.OverloadSumm': 'Перегруз/сумма',
+  'core.Income': 'Доход',
+  'core.Consumption': 'Расход',
+  'core.Invoice': '№ счета',
+  'core.UPDDate': 'УПД, Дата',
+  'core.Profit': 'Перевозка',
 };

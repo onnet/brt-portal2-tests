@@ -281,6 +281,11 @@ const TransportServices = (props) => {
       },
     },
     {
+      title: formatMessage({ id: 'core.Comment', defaultMessage: 'Comment' }),
+      key: 'comment',
+      render: (text, record) => record.comment || '',
+    },
+    {
       title: '',
       key: 'info',
       render: (text, record) => (
@@ -392,6 +397,51 @@ const TransportServices = (props) => {
         if (record.load_unload === 'not_set') return '';
         return record.load_unload || '';
       },
+    },
+    {
+      title: formatMessage({ id: 'core.Bid', defaultMessage: 'Bid' }),
+      key: 'bid',
+      render: (text, record) => record.bid || '',
+    },
+    {
+      title: formatMessage({ id: 'core.DowntimeSumm', defaultMessage: 'Hour of Downtime/Summ' }),
+      key: 'download_summ',
+      render: (text, record) => record.download_summ || '',
+    },
+    {
+      title: formatMessage({ id: 'core.OverloadSumm', defaultMessage: 'Overload/Summ' }),
+      key: 'overload_summ',
+      render: (text, record) => record.overload_summ || '',
+    },
+    {
+      title: formatMessage({ id: 'core.Income', defaultMessage: 'Income' }),
+      key: 'income',
+      render: (text, record) => record.income || '',
+    },
+    {
+      title: formatMessage({ id: 'core.Consumption', defaultMessage: 'Consumption' }),
+      key: 'consumption',
+      render: (text, record) => record.consumption || '',
+    },
+    {
+      title: formatMessage({ id: 'core.Invoice', defaultMessage: 'Invoice #' }),
+      key: 'invoice',
+      render: (text, record) => record.invoice || '',
+    },
+    {
+      title: formatMessage({ id: 'core.UPDDate', defaultMessage: 'UPD, Date' }),
+      key: 'upd_date',
+      render: (text, record) => record.upd_date || '',
+    },
+    {
+      title: formatMessage({ id: 'core.Profit', defaultMessage: 'Profit' }),
+      key: 'profit',
+      render: (text, record) => record.profit || '',
+    },
+    {
+      title: formatMessage({ id: 'core.Comment', defaultMessage: 'Comment' }),
+      key: 'comment',
+      render: (text, record) => record.comment || '',
     },
   ];
 
