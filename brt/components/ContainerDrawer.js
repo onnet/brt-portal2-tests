@@ -1049,8 +1049,7 @@ const ContainerDrawer = (props) => {
               />
             </Card>
           </Col>
-          {authority?.currentAuthority?.includes('all_billing') ||
-          authority?.currentAuthority?.includes('reseller') ? (
+          {authority?.currentAuthority?.includes('all_billing_corrections') ? (
             <Col span={12}>
               <Card hoverable className={styles.card} {...cardProps} key="cntmanualoverrides12">
                 <Card.Meta
@@ -1078,8 +1077,7 @@ const ContainerDrawer = (props) => {
             <></>
           )}
         </Row>
-        {authority?.currentAuthority?.includes('all_billing') ||
-        authority?.currentAuthority?.includes('reseller') ? (
+        {authority?.currentAuthority?.includes('all_billing_corrections') ? (
           <>
             <Row gutter={16}>
               <Col span={12}>

@@ -29,11 +29,11 @@ const MaybeDangerousSelector = (props) => {
 
   const menuDangerousItems = [
     {
-      label: 'ordinary',
+      label: formatMessage({ id: 'core.ordinary_goods_select_value', defaultMessage: 'ordinary', }),
       value: '0',
     },
     {
-      label: 'dangerous',
+      label: formatMessage({ id: 'core.dangerous_goods_select_value', defaultMessage: 'dangerous', }),
       value: '1',
     },
     {
