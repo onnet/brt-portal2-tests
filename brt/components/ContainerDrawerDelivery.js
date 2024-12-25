@@ -90,7 +90,7 @@ const ContainerDrawerDeliveryData = (props) => {
   const [contactNamePoint4, setContactNamePoint4] = useState('');
   const [contactPhonePoint4, setContactPhonePoint4] = useState('');
   const [downtimePoint4, setDowntimePoint4] = useState(0);
-  const [comment, setComment] = useState(0);
+  const [comment, setComment] = useState('');
   const [route, setRoute] = useState({});
   const [routes, setRoutes] = useState({});
   const [matrix, setMatrix] = useState({ rows: [] });
