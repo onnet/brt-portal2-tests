@@ -1103,7 +1103,10 @@ export function ydxAPIMaps(params) {
 }
 
 export function zbrtLastMileDeliveryApplications(params) {
-  return kzRequest(`${accountsUrl(params)}/zbrt_last_mile_delivery_applications`, params);
+  if (params.method === 'PUT' || params.method === 'POST') {
+    return kzRequest(`${accountsUrl(params)}/zbrt_last_mile_delivery_applications`, params);
+  }
+  return kzRequest(`${accountsUrl(params)}/zbrt_last_mile_delivery_applications?created_to=${params.created_to}&created_from=${params.created_from}`, params);
 }
 
 export function zbrtLastMileDeliveryApplication(params) {
