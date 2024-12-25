@@ -63,8 +63,6 @@ const TransportServices = (props) => {
 
   function onRangeChange(value, dateString) {
     if (value) {
-      console.log('onRangeChange value: ~p', value);
-      console.log('onRangeChange dateString: ~p', dateString);
       setCreatedFrom(value[0]);
       setCreatedTo(value[1].endOf('day'));
     }
