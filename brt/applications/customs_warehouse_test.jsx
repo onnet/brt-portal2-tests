@@ -40,7 +40,8 @@ const СustomsWarehouse = (props) => {
   const [isRequestDetailsDrawerVisible, setIsRequestDetailsDrawerVisible] = useState(false);
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
   const [browserPluginOn, setBrowserPluginOn] = useState(false);
-
+  const [isSigned, setIsSigned] = useState(false);
+  
   useEffect(() => {
     if (kz_account.data) SetAppListState();
   }, [kz_account, child_account]);
@@ -389,6 +390,7 @@ const СustomsWarehouse = (props) => {
                   showUploadButton={true}
                   fileType={['application/pdf', 'text/xml', 'application/rtf', 'any']}
                   browserPluginOn={browserPluginOn}
+                  setIsSigned={setIsSigned}
                   setBrowserPluginOn={setBrowserPluginOn}
                   signReset={signReset}
                 />

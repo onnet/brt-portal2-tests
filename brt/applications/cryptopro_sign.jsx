@@ -18,6 +18,7 @@ const FileSignatureCryptoPro = (props) => {
     browserPluginOn,
     setBrowserPluginOn,
     signReset,
+    setIsSigned,
     style,
   } = props;
   const [listSert, setListSert] = useState([{ value: 'подпись', label: 'подпись' }]);
@@ -96,6 +97,7 @@ const FileSignatureCryptoPro = (props) => {
       setCertMake('none');
       setCertSelect(false);
       setSaveShow('block');
+      setIsSigned(true);
     } catch (e) {
       console.log(e);
       message.info('Something went wrong');
@@ -106,6 +108,7 @@ const FileSignatureCryptoPro = (props) => {
       setThumbprint();
       setListSert([{ value: 'подпись', label: 'подпись' }]);
       setShowSignButton(true);
+      setIsSigned(false);
     }
   };
 

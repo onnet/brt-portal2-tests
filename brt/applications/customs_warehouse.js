@@ -66,14 +66,16 @@ const СustomsWarehouse = (props) => {
   const [spinShow, setSpinShow] = useState('none');
   const [certCheckShow, setCertCheckShow] = useState('none');
   const [certCheckResult, setCertCheckResult] = useState(false);
-  const [methodSelected, setMethodSelected] = useState('block');
-  const [signSelected, setSignSelected] = useState(false);
-  const [uploadSelected, setUploadSelected] = useState(false);
+//  const [methodSelected, setMethodSelected] = useState('block');
+//  const [signSelected, setSignSelected] = useState(false);
+//  const [uploadSelected, setUploadSelected] = useState(false);
   const [fileSelected, setFileSelected] = useState('none');
+  const [signTypeChoose, setSignTypeChoose] = useState();
   const [browserPluginOn, setBrowserPluginOn] = useState(false);
   const [drawerLoading, setDrawerLoading] = useState(false);
   const [createdFrom, setCreatedFrom] = useState(dayjs().subtract(1, 'weeks').startOf('day'));
   const [createdTo, setCreatedTo] = useState(dayjs().endOf('day'));
+  const [isSigned, setIsSigned] = useState(false);
   
 
   useEffect(() => {
@@ -81,8 +83,6 @@ const СustomsWarehouse = (props) => {
   }, [kz_account, child_account, createdTo, createdFrom]);
 
   useEffect(() => {
-    console.log(requestDataCount);
-    console.log(requestData);
     form.setFieldsValue({
       purpose: requestData?.values?.purpose,
       vehicle: requestData?.values?.vehicle,
@@ -92,6 +92,43 @@ const СustomsWarehouse = (props) => {
       date: requestData?.values?.date ? dayjs(requestData?.values?.date) : null,
     });
   }, [requestDataCount, requestData]);
+
+  useEffect(() => {
+    if (
+      uplFile !== false &&
+      uplSigFile !== false &&
+      base64 !== undefined &&
+      sigBase64 !== undefined
+    ) {
+      console.log('UseEffect2');
+      cryptoRequests();
+    } else {
+      console.log('UseEffect3');
+      setCertCheckShow('none');
+      setCertCheckResult(false);
+    }
+  }, [uplFile, uplSigFile, base64, sigBase64]);
+
+  const inputStyle = { maxWidth: '11em' };
+
+  const onisCWDrawerVisible = () => {
+    setIsRequestDetailsDrawerVisible(false);
+    setIsCWDrawerVisible(false);
+    setUplFile(false);
+    setBase64();
+    setUplSigFile(false);
+    setSigBase64();
+    setCertCheckShow('none');
+    setCertCheckResult(false);
+  //  setMethodSelected('block');
+  //  setSignSelected(false);
+  //  setUploadSelected(false);
+    setFileSelected('none');
+    form.resetFields();
+    setRequestData([]);
+    setSignTypeChoose();
+    setRequestDataCount(requestDataCount + 1);
+  };
 
   function SetAppListState() {
     setDataSourceLoading(true);
@@ -117,13 +154,18 @@ const СustomsWarehouse = (props) => {
       setCreatedTo(value[1].endOf('day'));
     }
   }
-
+  const onRadioSignatoryTypeChange = (e) => {
+    console.log(e);
+    setSignTypeChoose(e.target.value);
+  }
   dayjs.extend(utc);
   dayjs.extend(timezone);
 
   const onFinish = (values) => {
     console.log('values: ', values);
     values.date = dayjs(values.date).format('YYYY-MM-DD HH:mm');
+    let check = false;
+    if(certCheckResult || isSigned) check = true;
     let DataBag = {
       declaration_xml_file_name: uplFile?.name,
       declaration_xml_file_type: uplFile?.type,
@@ -131,7 +173,7 @@ const СustomsWarehouse = (props) => {
       declaration_xml_sig_file_name: uplSigFile?.name,
       declaration_xml_sig_file_type: uplSigFile?.type,
       declaration_xml_sig_file_base64: sigBase64,
-      cert_check_result: certCheckResult,
+      cert_check_result: check,
       values: values,
     };
     var account_id_check = kz_account?.data?.id;
@@ -156,9 +198,10 @@ const СustomsWarehouse = (props) => {
         setSigBase64();
         setCertCheckShow('none');
         setCertCheckResult(false);
-        setMethodSelected('block');
-        setSignSelected(false);
-        setUploadSelected(false);
+        setSignTypeChoose();
+    //    setMethodSelected('block');
+    //    setSignSelected(false);
+    //    setUploadSelected(false);
         setFileSelected('none');
         SetAppListState();
       })
@@ -201,9 +244,10 @@ const СustomsWarehouse = (props) => {
         setSigBase64();
         setCertCheckShow('none');
         setCertCheckResult(false);
-        setMethodSelected('block');
-        setSignSelected(false);
-        setUploadSelected(false);
+        setSignTypeChoose();
+    //    setMethodSelected('block');
+    //    setSignSelected(false);
+    //    setUploadSelected(false);
         setFileSelected('none');
         SetAppListState();
       })
@@ -243,49 +287,13 @@ const СustomsWarehouse = (props) => {
     });
   };
 
-  useEffect(() => {
-    console.log('UseEffect1', uplFile, uplSigFile, base64, sigBase64);
-    if (
-      uplFile !== false &&
-      uplSigFile !== false &&
-      base64 !== undefined &&
-      sigBase64 !== undefined
-    ) {
-      console.log('UseEffect2');
-      cryptoRequests();
-    } else {
-      console.log('UseEffect3');
-      setCertCheckShow('none');
-      setCertCheckResult(false);
-    }
-  }, [uplFile, uplSigFile, base64, sigBase64]);
-
-  const inputStyle = { maxWidth: '11em' };
-
-  const onisCWDrawerVisible = () => {
-    setIsRequestDetailsDrawerVisible(false);
-    setIsCWDrawerVisible(false);
-    setUplFile(false);
-    setBase64();
-    setUplSigFile(false);
-    setSigBase64();
-    setCertCheckShow('none');
-    setCertCheckResult(false);
-    setMethodSelected('block');
-    setSignSelected(false);
-    setUploadSelected(false);
-    setFileSelected('none');
-    form.resetFields();
-    setRequestData([]);
-    setRequestDataCount(requestDataCount + 1);
-  };
-
   const signReset = () => {
     setCertCheckShow('none');
     setCertCheckResult(false);
-    setMethodSelected('block');
-    setSignSelected(false);
-    setUploadSelected(false);
+    setSignTypeChoose();
+  //  setMethodSelected('block');
+  //  setSignSelected(false);
+  //  setUploadSelected(false);
   };
 
   const upload_props = {
@@ -607,9 +615,9 @@ const СustomsWarehouse = (props) => {
                             setSigBase64();
                             setCertCheckShow('none');
                             setCertCheckResult(false);
-                            setMethodSelected('block');
-                            setSignSelected(false);
-                            setUploadSelected(false);
+                        //    setMethodSelected('block');
+                        //    setSignSelected(false);
+                        //    setUploadSelected(false);
                             setFileSelected('none');
                             return false;
                           }}
@@ -625,102 +633,121 @@ const СustomsWarehouse = (props) => {
                         </Upload>
                       </Form.Item>
                       <div style={{ display: fileSelected }}>
-                        <Flex wrap gap="middle" justify="space-left" align="flex-start">
-                          <Form.Item
-                            name="declaration_sig_file"
-                            rules={[
-                              {
-                                required: true,
-                                message: formatMessage({
-                                  id: 'core.customs_warehouse.declaration_sig',
-                                  defaultMessage: 'Please enter signature file',
-                                }),
-                              },
-                            ]}
-                            hidden={signSelected}
+                        <Form.Item
+                          name={'sign_type_choose'}
+                        >
+                          <Radio.Group
+                            onChange={onRadioSignatoryTypeChange}
                           >
-                            <Upload
-                              id="declaration_sig_file_id"
-                              className={'declaration_sig_file_class'}
-                              beforeUpload={(sig_file) => {
-                                const type = sig_file.name.split('.');
-                                if (
-                                  sig_file.type === 'text/sig' ||
-                                  type[type.length - 1] === 'sig'
-                                ) {
-                                  setUplSigFile(sig_file);
-                                  const sig_reader = new FileReader();
-                                  sig_reader.onload = (e) => {
-                                    setMethodSelected('none');
-                                    setSignSelected(false);
-                                    setUploadSelected(true);
-                                    setSigBase64(e.target.result.split(',')[1]);
-                                  };
-                                  sig_reader.readAsDataURL(sig_file);
+                            <Radio value={'power_of_attorney_with_sign'}>
+                              {formatMessage({
+                                id: 'ext.power_of_attorney_with_sign',
+                                defaultMessage: 'Electronically signed power of attorney',
+                              })}
+                            </Radio>
+                            <Radio value={'power_of_attorney_signing'}>
+                              {formatMessage({
+                                id: 'ext.power_of_attorney_signing',
+                                defaultMessage: 'Power of attorney (sign in browser)',
+                             })}
+                            </Radio>
+                          </Radio.Group>
+                        </Form.Item>
+                        <Flex wrap gap="middle" justify="space-left" align="flex-start">
+                          { signTypeChoose === 'power_of_attorney_with_sign' ?
+                            <Form.Item
+                              name="declaration_sig_file"
+                              rules={[
+                                {
+                                  required: true,
+                                  message: formatMessage({
+                                    id: 'core.customs_warehouse.declaration_sig',
+                                    defaultMessage: 'Please enter signature file',
+                                  }),
+                                },
+                              ]}
+                            >
+                              <Upload
+                                id="declaration_sig_file_id"
+                                className={'declaration_sig_file_class'}
+                                beforeUpload={(sig_file) => {
+                                  const type = sig_file.name.split('.');
+                                  if (
+                                    sig_file.type === 'text/sig' ||
+                                    type[type.length - 1] === 'sig'
+                                  ) {
+                                    setUplSigFile(sig_file);
+                                    const sig_reader = new FileReader();
+                                    sig_reader.onload = (e) => {
+                                  //    setMethodSelected('none');
+                                  //    setSignSelected(false);
+                                  //    setUploadSelected(true);
+                                      setSigBase64(e.target.result.split(',')[1]);
+                                    };
+                                    sig_reader.readAsDataURL(sig_file);
+                                    return false;
+                                  } else {
+                                    message.error(`${sig_file.name} is not a Signature file`);
+                                    return Upload.LIST_IGNORE;
+                                  }
+                                }}
+                                onRemove={(file) => {
+                                  setUplSigFile(false);
+                                  setSigBase64();
+                                  setCertCheckShow('none');
+                                  setCertCheckResult(false);
+                              //    setMethodSelected('block');
+                              //    setSignSelected(false);
+                              //    setUploadSelected(false);
+                                  setFileSelected('block');
                                   return false;
-                                } else {
-                                  message.error(`${sig_file.name} is not a Signature file`);
-                                  return Upload.LIST_IGNORE;
+                                }}
+                                fileList={uplSigFile ? [uplSigFile] : []}
+                                {...upload_props}
+                              >
+                                <Button icon={<UploadOutlined />}>
+                                  {formatMessage({
+                                    id: 'core.customs_warehouse.declaration_sig',
+                                    defaultMessage: 'Upload signature file',
+                                  })}
+                                </Button>
+                              </Upload>
+                            </Form.Item>
+                            : <></>
+                          }
+                          { signTypeChoose === 'power_of_attorney_signing' ?
+                            <Form.Item
+                              name="sing_button"
+                              onClick={() => {
+                            //    setMethodSelected('none');
+                                if (browserPluginOn) {
+                            //      setSignSelected(true);
+                            //      setUploadSelected(false);
                                 }
                               }}
-                              onRemove={(file) => {
-                                setUplSigFile(false);
-                                setSigBase64();
-                                setCertCheckShow('none');
-                                setCertCheckResult(false);
-                                setMethodSelected('block');
-                                setSignSelected(false);
-                                setUploadSelected(false);
-                                setFileSelected('block');
-                                return false;
-                              }}
-                              fileList={uplSigFile ? [uplSigFile] : []}
-                              {...upload_props}
                             >
-                              <Button icon={<UploadOutlined />}>
-                                {formatMessage({
-                                  id: 'core.customs_warehouse.declaration_sig',
-                                  defaultMessage: 'Upload signature file',
-                                })}
-                              </Button>
-                            </Upload>
-                          </Form.Item>
-                          <span style={{ paddingTop: 6, display: methodSelected }}>
-                            {formatMessage({
-                              id: 'core.customs_warehouse.OR',
-                              defaultMessage: 'OR',
-                            })}
-                          </span>
-                          <Form.Item
-                            name="sing_button"
-                            hidden={uploadSelected}
-                            onClick={() => {
-                              setMethodSelected('none');
-                              if (browserPluginOn) {
-                                setSignSelected(true);
-                                setUploadSelected(false);
-                              }
-                            }}
-                          >
-                            <FileSignatureCryptoPro
-                              base64={base64}
-                              sigBase64={sigBase64}
-                              setBase64={setBase64}
-                              setSigBase64={setSigBase64}
-                              uplFile={uplFile}
-                              setUplFile={setUplFile}
-                              showUploadButton={false}
-                              fileType={['application/pdf', 'text/xml', 'application/rtf', 'any']}
-                              browserPluginOn={browserPluginOn}
-                              setBrowserPluginOn={setBrowserPluginOn}
-                              signReset={signReset}
-                              style={{}}
-                            />
-                          </Form.Item>
+                              <FileSignatureCryptoPro
+                                base64={base64}
+                                sigBase64={sigBase64}
+                                setBase64={setBase64}
+                                setSigBase64={setSigBase64}
+                                uplFile={uplFile}
+                                setUplFile={setUplFile}
+                                showUploadButton={false}
+                                fileType={['application/pdf', 'text/xml', 'application/rtf', 'any']}
+                                browserPluginOn={browserPluginOn}
+                                setBrowserPluginOn={setBrowserPluginOn}
+                                signReset={signReset}
+                                setIsSigned={setIsSigned}
+                                style={{}}
+                              />
+                            </Form.Item>
+                            : <></>
+                          }
                         </Flex>
                       </div>
                     </Flex>
-                  ) : (
+                    ) : (
                     <></>
                   )}
                   {certCheckResult === true ? (
@@ -795,9 +822,9 @@ const СustomsWarehouse = (props) => {
                       type="primary"
                       htmlType="submit"
                       disabled={
-                        !certCheckResult ||
+                        !(certCheckResult || isSigned) ||
                         //    !form.isFieldsTouched(true) ||
-                        !(uplSigFile || requestData) ||
+                        !((uplSigFile  || isSigned) || requestData) ||
                         !(uplFile || requestData) ||
                         form.getFieldsError().filter(({ errors }) => errors.length).length
                       }
