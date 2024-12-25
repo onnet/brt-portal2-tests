@@ -1117,7 +1117,10 @@ export function zbrtLastMileDeliveryApplication(params) {
 }
 
 export function zbrtCustomsWarehouseApplications(params) {
-  return kzRequest(`${accountsUrl(params)}/zbrt_customs_warehouse_applications`, params);
+  if (params.method === 'PUT' || params.method === 'POST') {
+    return kzRequest(`${accountsUrl(params)}/zbrt_customs_warehouse_applications`, params);
+  }
+  return kzRequest(`${accountsUrl(params)}/zbrt_customs_warehouse_applications?created_to=${params.created_to}&created_from=${params.created_from}`, params);
 }
 
 export function zbrtCustomsWarehouseApplication(params) {

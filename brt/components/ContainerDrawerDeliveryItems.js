@@ -95,7 +95,7 @@ const Items = (props) => {
     setContactPhonePoint2,
     setContactPhonePoint3,
     setContactPhonePoint4,
-    setDeliveryMode,
+  //  setDeliveryMode,
     setDowntimePoint1,
     setDowntimePoint2,
     setDowntimePoint3,
@@ -292,8 +292,8 @@ const Items = (props) => {
           </Col>
           <Col span={24}>
             <Card hoverable className={styles.card} {...cardProps}>
-              <Flex wrap justify="space-between" align="center">
-                <Space direction="vertical" style={{ width: '20%' }}>
+              <Flex wrap justify="center" align="center">
+            {/*    <Space direction="vertical" style={{ width: '20%' }}>
                   {formatMessage({ id: 'core.Delivery_mode', defaultMessage: 'Car type' })}
                   <Form.Item name="deliveryMode">
                     <Select
@@ -306,7 +306,7 @@ const Items = (props) => {
                       style={{ width: '100%' }}
                     />
                   </Form.Item>
-                </Space>
+                </Space> */}
                 <Space direction="vertical" style={{ width: '20%' }}>
                   {formatMessage({
                     id: 'core.Delivery_truck_weight',
@@ -970,16 +970,24 @@ const Items = (props) => {
           </Col>
           <Col span={24}>
             <Card hoverable className={styles.card} {...cardProps}>
-              <Form.Item
-                name="comment"
-              >
-                <Input
-                  value={comment}
+              <Space direction="vertical" style={{ width: '100%', marginTop: 15 }}>
+                <div>
+                  {formatMessage({
+                    id: 'core.Comment',
+                    defaultMessage: 'Comment',
+                  })}
+                </div>
+                <Form.Item
+                  name="comment"
+                >
+                  <Input.TextArea
+                    value={comment}
                     onChange={(e) => {
                       setComment(e.target.value);
                     }}
-                />
-              </Form.Item>
+                  />
+                </Form.Item>
+              </Space>
             </Card>
           </Col>
         </Row>
