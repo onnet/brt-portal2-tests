@@ -1,4 +1,4 @@
-import { gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
+import { gregorianToDate, dateToGregorian } from '@/pages/brt-portal/utils/subroutine';
 import { InfoCircleOutlined, PlusCircleOutlined } from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
 import { Card, DatePicker, Table } from 'antd';
@@ -7,7 +7,9 @@ import { connect, useIntl } from 'umi';
 //import ContainerDrawer from './components/ContainerDrawer';
 //import BRTCargoes from './cargoes/cargoes_lookup';
 import { cardProps } from '@/pages/brt-portal/utils/props';
+import { useMediaQuery } from 'react-responsive';
 import Moment from 'react-moment';
+import dayjs from 'dayjs';
 import { getDvaApp } from 'umi';
 import { zbrtLastMileDeliveryApplications } from '../../services/zbrt'; // Поменять на другой запрос
 import ContainerDrawerDelivery from '../components/ContainerDrawerDelivery';
@@ -37,6 +39,10 @@ const TransportServices = (props) => {
   const [drawerContainerLoading, setDrawerContainerLoading] = useState(true);
   const [updateContainerData, setUpdateContainerData] = useState(false);
   const redux_state = getDvaApp()._store.getState();
+  const [createdFrom, setCreatedFrom] = useState(dayjs().subtract(1, 'weeks').startOf('day'));
+  const [createdTo, setCreatedTo] = useState(dayjs().endOf('day'));
+
+  const isSmallDevice = useMediaQuery({ maxWidth: 991 });
 
   useEffect(() => {
     if (kz_account.data) SetAppListState();
@@ -45,7 +51,7 @@ const TransportServices = (props) => {
     } else {
       setClientShow(false);
     }
-  }, [kz_account, child_account]);
+  }, [kz_account, child_account, createdTo, createdFrom]);
 
   useEffect(() => {
     if (updateData || updateContainerData) {
@@ -54,6 +60,15 @@ const TransportServices = (props) => {
       SetAppListState();
     }
   }, [updateData, updateContainerData]);
+
+  function onRangeChange(value, dateString) {
+    if (value) {
+      console.log('onRangeChange value: ~p', value);
+      console.log('onRangeChange dateString: ~p', dateString);
+      setCreatedFrom(value[0]);
+      setCreatedTo(value[1].endOf('day'));
+    }
+  }
 
   const onDrawerDeliveryOpen = (record) => {
     //    setSelectedContainer(record);
@@ -82,6 +97,8 @@ const TransportServices = (props) => {
     zbrtLastMileDeliveryApplications({
       account_id: child_account?.data?.id || kz_account?.data?.id,
       method: 'GET',
+      created_to: dateToGregorian(createdTo.toDate()),
+      created_from: dateToGregorian(createdFrom.toDate()),
     })
       .then((resp) => {
         console.log('zbrtLastMileDeliveryApplications resp: ', resp);
@@ -501,6 +518,22 @@ const TransportServices = (props) => {
             ) : (
               <></>
             )}
+            {!isSmallDevice ? (
+              <>
+                <span style={{ marginLeft: '0.5em', display: 'inline-flex' }}>
+                  {formatMessage({
+                    id: 'core.DepartureDate',
+                    defaultMessage: 'Departure Date',
+                  })}
+                </span>{' '}
+                <RangePicker
+                  format="DD.MM.YYYY"
+                  style={{ marginLeft: '1em', display: 'inline-flex' }}
+                  onChange={onRangeChange}
+                  defaultValue={[createdFrom, createdTo]}
+                />
+              </>
+            ) : null}
           </Fragment>
         }
       >
