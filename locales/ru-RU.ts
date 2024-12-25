@@ -814,4 +814,5 @@ export default {
   'core.Invoice': '№ счета',
   'core.UPDDate': 'УПД, Дата',
   'core.Profit': 'Перевозка',
+  'core.CreateDate': 'Дата создания',
 };

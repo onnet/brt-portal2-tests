@@ -1,5 +1,5 @@
 import { cardProps } from '@/pages/brt-portal/utils/props';
-import { gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
+import { gregorianToDate, dateToGregorian } from '@/pages/brt-portal/utils/subroutine';
 import {
   CheckCircleOutlined,
   CloseCircleOutlined,
@@ -22,6 +22,7 @@ import {
   Spin,
   Table,
   Upload,
+  Radio,
 } from 'antd';
 import { Fragment, useEffect, useState } from 'react';
 import Moment from 'react-moment';
@@ -43,7 +44,7 @@ import {
 import styles from '../style.less';
 import FileSignatureCryptoPro from './cryptopro_sign';
 
-//const { RangePicker } = DatePicker;
+const { RangePicker } = DatePicker;
 
 const СustomsWarehouse = (props) => {
   const { settings, kz_account, child_account } = props;
@@ -71,10 +72,13 @@ const СustomsWarehouse = (props) => {
   const [fileSelected, setFileSelected] = useState('none');
   const [browserPluginOn, setBrowserPluginOn] = useState(false);
   const [drawerLoading, setDrawerLoading] = useState(false);
+  const [createdFrom, setCreatedFrom] = useState(dayjs().subtract(1, 'weeks').startOf('day'));
+  const [createdTo, setCreatedTo] = useState(dayjs().endOf('day'));
+  
 
   useEffect(() => {
     if (kz_account.data) SetAppListState();
-  }, [kz_account, child_account]);
+  }, [kz_account, child_account, createdTo, createdFrom]);
 
   useEffect(() => {
     console.log(requestDataCount);
@@ -94,6 +98,8 @@ const СustomsWarehouse = (props) => {
     zbrtCustomsWarehouseApplications({
       account_id: child_account?.data?.id || kz_account?.data?.id,
       method: 'GET',
+      created_to: dateToGregorian(createdTo.toDate()),
+      created_from: dateToGregorian(createdFrom.toDate()),
     })
       .then((resp) => {
         console.log('zbrtCustomsWarehouseApplications resp: ', resp);
@@ -103,6 +109,13 @@ const СustomsWarehouse = (props) => {
         setDataSourceLoading(false);
       })
       .catch(() => console.log('Oops zbrtCustomsWarehouseApplications errors!'));
+  }
+
+  function onRangeChange(value, dateString) {
+    if (value) {
+      setCreatedFrom(value[0]);
+      setCreatedTo(value[1].endOf('day'));
+    }
   }
 
   dayjs.extend(utc);
@@ -471,10 +484,22 @@ const СustomsWarehouse = (props) => {
             {...cardProps}
             title={
               <Fragment>
-                {formatMessage({
-                  id: 'core.customs_warehouse.requests',
-                  defaultMessage: 'Сustoms Warehouse Requests',
-                })}
+                {!isSmallDevice ? (
+                  <>
+                    <span style={{ marginLeft: '0.5em', display: 'inline-flex' }}>
+                      {`${formatMessage({
+                        id: 'core.CreateDate',
+                        defaultMessage: 'Create Date',
+                      })}:`}
+                    </span>{' '}
+                    <RangePicker
+                      format="DD.MM.YYYY"
+                      style={{ marginLeft: '1em', display: 'inline-flex' }}
+                      onChange={onRangeChange}
+                      defaultValue={[createdFrom, createdTo]}
+                    />
+                  </>
+                ) : null}
                 {child_account?.data !== undefined ? (
                   <PlusCircleOutlined
                     style={{ color: settings.primaryColor, marginLeft: '1em' }}

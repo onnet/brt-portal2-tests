@@ -1187,7 +1187,7 @@ const ContainerDrawerDeliveryData = (props) => {
           setContactPhonePoint2={setContactPhonePoint2}
           setContactPhonePoint3={setContactPhonePoint3}
           setContactPhonePoint4={setContactPhonePoint4}
-          setDeliveryMode={setDeliveryMode}
+        //  setDeliveryMode={setDeliveryMode}
           setDowntimePoint1={setDowntimePoint1}
           setDowntimePoint2={setDowntimePoint2}
           setDowntimePoint3={setDowntimePoint3}

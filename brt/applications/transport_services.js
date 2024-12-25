@@ -1,7 +1,7 @@
 import { gregorianToDate, dateToGregorian } from '@/pages/brt-portal/utils/subroutine';
 import { InfoCircleOutlined, PlusCircleOutlined } from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
-import { Card, DatePicker, Table } from 'antd';
+import { Card, DatePicker, Table, Flex } from 'antd';
 import { Fragment, useEffect, useState } from 'react';
 import { connect, useIntl } from 'umi';
 //import ContainerDrawer from './components/ContainerDrawer';
@@ -495,13 +495,25 @@ const TransportServices = (props) => {
         className={styles.card}
         {...cardProps}
         title={
-          <Fragment>
-            {formatMessage({
-              id: 'core.containers',
-              defaultMessage: 'Containers',
-            })}
-            {dataSourceApp.length > 0 ? (
-              <DownloadDeliveryXLSX dataSourceApp={dataSourceApp} />
+          <Flex wrap gap='small' align='center'>
+            {!isSmallDevice ? (
+              <>
+                <span style={{ marginLeft: '0.5em', display: 'inline-flex' }}>
+                  {`${formatMessage({
+                    id: 'core.CreateDate',
+                    defaultMessage: 'Create Date',
+                  })}:`}
+                </span>{' '}
+                <RangePicker
+                  format="DD.MM.YYYY"
+                  style={{ marginLeft: '1em', display: 'inline-flex' }}
+                  onChange={onRangeChange}
+                  defaultValue={[createdFrom, createdTo]}
+                />
+              </>
+            ) : null}
+            { dataSourceApp.length > 0 ? (
+              <DownloadDeliveryXLSX dataSourceApp={dataSourceApp}/>
             ) : (
               <></>
             )}
@@ -516,23 +528,7 @@ const TransportServices = (props) => {
             ) : (
               <></>
             )}
-            {!isSmallDevice ? (
-              <>
-                <span style={{ marginLeft: '0.5em', display: 'inline-flex' }}>
-                  {formatMessage({
-                    id: 'core.DepartureDate',
-                    defaultMessage: 'Departure Date',
-                  })}
-                </span>{' '}
-                <RangePicker
-                  format="DD.MM.YYYY"
-                  style={{ marginLeft: '1em', display: 'inline-flex' }}
-                  onChange={onRangeChange}
-                  defaultValue={[createdFrom, createdTo]}
-                />
-              </>
-            ) : null}
-          </Fragment>
+          </Flex>
         }
       >
         <Card.Meta key="delivery_applications" />
