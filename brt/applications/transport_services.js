@@ -316,8 +316,6 @@ const TransportServices = (props) => {
       onCell: (record) => {
         return {
           onClick: () => {
-            console.log(record);
-            console.log(dataSourceApp.find((x) => x.id === record.app_id));
             setSelectedContainerForApp(dataSourceApp.find((x) => x.id === record.app_id));
             onDrawerContainerOpen(record);
           },
@@ -518,7 +516,6 @@ const TransportServices = (props) => {
           loading={dataSourceLoading}
           expandable={{
             expandedRowRender: (record) => {
-              console.log(record);
               if(record.containers) {
                 for (let i=0; i<record.containers.length; i++) {
                   record.containers[i].app_id = record.id;
