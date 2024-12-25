@@ -154,6 +154,7 @@ const AccountContacts = (props) => {
 
   const onBRTChildUserDetailsDrawerClose = () => {
     setIsBRTChildUserDetailsDrawerVisible(false);
+    setSelectedUser(false);
   };
 
   return (

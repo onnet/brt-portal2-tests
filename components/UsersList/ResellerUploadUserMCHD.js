@@ -40,10 +40,18 @@ const ResellerUploadUserMCHD = (props) => {
   const [fileSelected, setFileSelected] = useState('block');
   const [browserPluginOn, setBrowserPluginOn] = useState(false);
   const [signatoryType, setSignatoryType] = useState('file');
+  const [isSigned, setIsSigned] = useState(false);
 
   useEffect(() => {
     forceUpdate({});
   }, []);
+
+  useEffect(() => {
+    setUplFile(false);
+    setBase64();
+    setUplSigFile(false);
+    setSigBase64();;
+  }, [selectedUser]);
 
   const cryptoRequests = async () => {
     let DataBag = {
@@ -496,6 +504,7 @@ const ResellerUploadUserMCHD = (props) => {
                     fileType={['application/pdf', 'text/xml', 'application/rtf', 'any']}
                     browserPluginOn={browserPluginOn}
                     setBrowserPluginOn={setBrowserPluginOn}
+                    setIsSigned={setIsSigned}
                     signReset={signReset}
                     style={{}}
                   />
