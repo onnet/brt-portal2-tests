@@ -876,6 +876,7 @@ export default {
   'core.ApplicationId': 'Application Id',
   'core.Length': 'Length',
   'core.Bid': 'Bid',
+  'core.Downtime': 'Downtime',
   'core.DowntimeHour': 'Hour of Downtime',
   'core.DowntimeSumm': 'Downtime / Summ',
   'core.Overload': 'Overload',

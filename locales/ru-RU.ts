@@ -804,6 +804,7 @@ export default {
   'core.ApplicationId': 'Application Id',
   'core.Length': 'Длина',
   'core.Bid': 'Ставка',
+  'core.Downtime': 'Downtime',
   'core.DowntimeHour': 'Часы простоя',
   'core.DowntimeSumm': 'Простой / Сумма',
   'core.Overload': 'Перегруз',

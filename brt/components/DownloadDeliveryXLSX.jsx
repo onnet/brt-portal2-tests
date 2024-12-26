@@ -198,6 +198,27 @@ const DownloadDeliveryXLSX = (props) => {
         },
       },
       {
+        title: formatMessage({
+          id: 'core.Comment',
+          defaultMessage: 'Comment',
+        }),
+        key: 'comment',
+        dataIndex: 'comment',
+        render: (text, record) => {
+          let row_span = 0;
+          if (record?.cnt_position === 'first') row_span = record?.cnt_count;
+          return {
+            children: record?.cnt_position === 'first'
+            ? record.app_comment : '',
+            props: { rowSpan: row_span },
+            __style__: {
+              h: 'center',
+              v: 'center',
+            },
+          };
+        },
+      },
+      {
         title: formatMessage({ id: 'core.Container', defaultMessage: 'Container' }),
         key: 'cnt_name',
         dataIndex: 'cnt_name',
@@ -671,7 +692,7 @@ const DownloadDeliveryXLSX = (props) => {
           }
         }
         console.log("ProfitSumm: ", profit_sum);
-        data.push({
+    /*    data.push({
           type: 'application',
           application_state: dataSourceApp[i].application_state || 'state',
           created: dataSourceApp[i].created,
@@ -694,7 +715,7 @@ const DownloadDeliveryXLSX = (props) => {
           consumption: consumption,
           adv_address_summ: adv_address_summ,
           profit: profit_sum,
-        });
+        });  */
       }
       if (dataSourceApp[i].containers) {
         for (let j = 0; j < dataSourceApp[i].containers.length; j++) {
@@ -741,6 +762,7 @@ const DownloadDeliveryXLSX = (props) => {
             upd_date: dataSourceApp[i].containers[j].upd_date,
             profit: dataSourceApp[i].containers[j].profit,
             comment: dataSourceApp[i].containers[j].comment,
+            app_comment: dataSourceApp[i].all_data?.comment || ''
           });
         }
       }
