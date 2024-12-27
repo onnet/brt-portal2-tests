@@ -816,4 +816,7 @@ export default {
   'core.UPDDate': 'УПД, Дата',
   'core.Profit': 'Перевозка',
   'core.CreateDate': 'Дата создания',
+  'core.SearchBy': 'Искать по дате',
+  'core.byCreate': 'создания',
+  'core.byDelivery': 'доставки',
 };

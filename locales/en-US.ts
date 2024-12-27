@@ -888,4 +888,7 @@ export default {
   'core.UPDDate': 'UPD, Date',
   'core.Profit': 'Profit',
   'core.CreateDate': 'Create Date',
+  'core.SearchBy': 'Search by date',
+  'core.byCreate': 'сreated',
+  'core.byDelivery': 'delivery',
 };

@@ -10,7 +10,7 @@ import { useIntl } from 'umi';
 const DownloadDeliveryXLSX = (props) => {
   const [isLoading, setIsLoading] = useState(false);
   const { formatMessage } = useIntl();
-  const { dataSourceApp } = props;
+  const { dataSourceApp, orderBy } = props;
 
   const [filteredInfo, setFilteredInfo] = useState({
     application_state: ['filter'],
@@ -635,24 +635,27 @@ const DownloadDeliveryXLSX = (props) => {
         key: 'id',
         dataIndex: 'id',
         render: (text, record) => {
-          console.log(record?.type);
-          if (record?.type === 'application') {
+          let row_span = 0;
+          if (record?.cnt_position === 'first') row_span = record?.cnt_count;
+        //  if (record?.type === 'application') {
             return ({
               children: record.id,
-              props: {},
+              props: {
+                rowSpan: row_span,
+              },
               __style__: {
                 h: 'center',
                 v: 'center',
               },
             })
-          }
-          return ""
+        //  }
+        //  return ""
         },
       },
     ];
     //  const dataSourceApp1 = Object.entries(dataSourceApp).sort((a, b) => b[1] - a[1]);
     dataSourceApp.sort(function (a, b) {
-      return b.created - a.created;
+      return b[orderBy] - a[orderBy];
     });
     //  console.log(dataSourceApp1);
 

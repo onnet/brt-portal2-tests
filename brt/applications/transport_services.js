@@ -1,7 +1,7 @@
 import { gregorianToDate, dateToGregorian } from '@/pages/brt-portal/utils/subroutine';
 import { InfoCircleOutlined, PlusCircleOutlined } from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
-import { Card, DatePicker, Table, Flex } from 'antd';
+import { Card, DatePicker, Table, Flex, Radio } from 'antd';
 import { Fragment, useEffect, useState } from 'react';
 import { connect, useIntl } from 'umi';
 //import ContainerDrawer from './components/ContainerDrawer';
@@ -10,6 +10,8 @@ import { cardProps } from '@/pages/brt-portal/utils/props';
 import { useMediaQuery } from 'react-responsive';
 import Moment from 'react-moment';
 import dayjs from 'dayjs';
+import timezone from 'dayjs/plugin/timezone';
+import utc from 'dayjs/plugin/utc';
 import { getDvaApp } from 'umi';
 import { zbrtLastMileDeliveryApplications } from '../../services/zbrt'; // Поменять на другой запрос
 import ContainerDrawerDelivery from '../components/ContainerDrawerDelivery';
@@ -39,10 +41,14 @@ const TransportServices = (props) => {
   const [drawerContainerLoading, setDrawerContainerLoading] = useState(true);
   const [updateContainerData, setUpdateContainerData] = useState(false);
   const redux_state = getDvaApp()._store.getState();
-  const [createdFrom, setCreatedFrom] = useState(dayjs().subtract(1, 'weeks').startOf('day'));
-  const [createdTo, setCreatedTo] = useState(dayjs().endOf('day'));
+  const [createdFrom, setCreatedFrom] = useState(dateToGregorian(dayjs().subtract(1, 'weeks').startOf('day').toDate()));
+  const [createdTo, setCreatedTo] = useState(dateToGregorian(dayjs().endOf('day').toDate()));
+  const [orderBy, setOrderBy] = useState('created');
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
+
+  dayjs.extend(utc);
+  dayjs.extend(timezone);
 
   useEffect(() => {
     if (kz_account.data) SetAppListState();
@@ -51,7 +57,7 @@ const TransportServices = (props) => {
     } else {
       setClientShow(false);
     }
-  }, [kz_account, child_account, createdTo, createdFrom]);
+}, [kz_account, child_account, createdTo, createdFrom, orderBy]);
 
   useEffect(() => {
     if (updateData || updateContainerData) {
@@ -63,8 +69,14 @@ const TransportServices = (props) => {
 
   function onRangeChange(value, dateString) {
     if (value) {
-      setCreatedFrom(value[0]);
-      setCreatedTo(value[1].endOf('day'));
+      const dSS = dateString[0].split('.');
+      const dSE = dateString[1].split('.');
+    //  console.log(dateToGregorian(value[0].startOf('day').toDate));
+      
+      console.log(dateToGregorian(dayjs(`${dSS[2]}-${dSS[1]}-${dSS[0]}`).startOf('day').toDate()));
+      console.log(dateToGregorian(dayjs(`${dSE[2]}-${dSE[1]}-${dSE[0]}`).endOf('day').toDate()));
+      setCreatedFrom(dateToGregorian(dayjs(`${dSS[2]}-${dSS[1]}-${dSS[0]}`).startOf('day').toDate()));
+      setCreatedTo(dateToGregorian(dayjs(`${dSE[2]}-${dSE[1]}-${dSE[0]}`).endOf('day').toDate()));
     }
   }
 
@@ -92,20 +104,28 @@ const TransportServices = (props) => {
 
   function SetAppListState() {
     setDataSourceLoading(true);
+    console.log('orderBy: ', orderBy);
     zbrtLastMileDeliveryApplications({
       account_id: child_account?.data?.id || kz_account?.data?.id,
       method: 'GET',
-      created_to: dateToGregorian(createdTo.toDate()),
-      created_from: dateToGregorian(createdFrom.toDate()),
+      created_to: createdTo,
+      created_from: createdFrom,
+      order_by: orderBy,
     })
       .then((resp) => {
         console.log('zbrtLastMileDeliveryApplications resp: ', resp);
-        setSelectedApplicationContainer(false);
-        setSelectedApplication(false);
-        setDataSourceApp(resp.data);
-        setDataSourceLoading(false);
+        if(resp.status === "success") {
+          setSelectedApplicationContainer(false);
+          setSelectedApplication(false);
+          setDataSourceApp(resp.data);
+          setDataSourceLoading(false);
+        } else {
+          setDataSourceApp([]);
+        }
       })
-      .catch(() => console.log('Oops zbrtLastMileDeliveryApplications errors!'));
+      .catch(() => {
+        console.log('Oops zbrtLastMileDeliveryApplications errors!')
+      });
   }
 
   const [filteredInfo, setFilteredInfo] = useState({
@@ -499,21 +519,39 @@ const TransportServices = (props) => {
             {!isSmallDevice ? (
               <>
                 <span style={{ marginLeft: '0.5em', display: 'inline-flex' }}>
-                  {`${formatMessage({
-                    id: 'core.CreateDate',
-                    defaultMessage: 'Create Date',
-                  })}:`}
+                  {formatMessage({
+                    id: 'core.SearchBy',
+                    defaultMessage: 'Search by date of',
+                  })}
                 </span>{' '}
+                <Radio.Group
+                  defaultValue="created"
+                  buttonStyle="solid"
+                  onChange={(e) => setOrderBy(e.target.value)}
+                >
+                  <Radio.Button value="created">
+                    {formatMessage({
+                      id: 'core.byCreate',
+                      defaultMessage: 'created',
+                    })}
+                  </Radio.Button>
+                  <Radio.Button value="delivery">
+                    {formatMessage({
+                      id: 'core.byDelivery',
+                      defaultMessage: 'delivery',
+                    })}
+                  </Radio.Button>
+                </Radio.Group>
                 <RangePicker
                   format="DD.MM.YYYY"
                   style={{ marginLeft: '1em', display: 'inline-flex' }}
                   onChange={onRangeChange}
-                  defaultValue={[createdFrom, createdTo]}
+            //      defaultValue={[createdFrom, createdTo]}
                 />
               </>
             ) : null}
             { dataSourceApp.length > 0 ? (
-              <DownloadDeliveryXLSX dataSourceApp={dataSourceApp}/>
+              <DownloadDeliveryXLSX dataSourceApp={dataSourceApp} orderBy={orderBy}/>
             ) : (
               <></>
             )}
