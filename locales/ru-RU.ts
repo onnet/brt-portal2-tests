@@ -804,6 +804,7 @@ export default {
   'core.ApplicationId': 'Application Id',
   'core.Length': 'Длина',
   'core.Bid': 'Ставка',
+  'core.Downtime': 'Downtime',
   'core.DowntimeHour': 'Часы простоя',
   'core.DowntimeSumm': 'Простой / Сумма',
   'core.Overload': 'Перегруз',
@@ -815,4 +816,7 @@ export default {
   'core.UPDDate': 'УПД, Дата',
   'core.Profit': 'Перевозка',
   'core.CreateDate': 'Дата создания',
+  'core.SearchBy': 'Искать по дате',
+  'core.byCreate': 'создания',
+  'core.byDelivery': 'доставки',
 };

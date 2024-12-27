@@ -10,7 +10,7 @@ import { useIntl } from 'umi';
 const DownloadDeliveryXLSX = (props) => {
   const [isLoading, setIsLoading] = useState(false);
   const { formatMessage } = useIntl();
-  const { dataSourceApp } = props;
+  const { dataSourceApp, orderBy } = props;
 
   const [filteredInfo, setFilteredInfo] = useState({
     application_state: ['filter'],
@@ -189,6 +189,27 @@ const DownloadDeliveryXLSX = (props) => {
                     defaultMessage: 'TLC Beliy Rast',
                   })
                 : record.container_delivery_address?.name,
+            props: { rowSpan: row_span },
+            __style__: {
+              h: 'center',
+              v: 'center',
+            },
+          };
+        },
+      },
+      {
+        title: formatMessage({
+          id: 'core.Comment',
+          defaultMessage: 'Comment',
+        }),
+        key: 'comment',
+        dataIndex: 'comment',
+        render: (text, record) => {
+          let row_span = 0;
+          if (record?.cnt_position === 'first') row_span = record?.cnt_count;
+          return {
+            children: record?.cnt_position === 'first'
+            ? record.app_comment : '',
             props: { rowSpan: row_span },
             __style__: {
               h: 'center',
@@ -614,24 +635,27 @@ const DownloadDeliveryXLSX = (props) => {
         key: 'id',
         dataIndex: 'id',
         render: (text, record) => {
-          console.log(record?.type);
-          if (record?.type === 'application') {
+          let row_span = 0;
+          if (record?.cnt_position === 'first') row_span = record?.cnt_count;
+        //  if (record?.type === 'application') {
             return ({
               children: record.id,
-              props: {},
+              props: {
+                rowSpan: row_span,
+              },
               __style__: {
                 h: 'center',
                 v: 'center',
               },
             })
-          }
-          return ""
+        //  }
+        //  return ""
         },
       },
     ];
     //  const dataSourceApp1 = Object.entries(dataSourceApp).sort((a, b) => b[1] - a[1]);
     dataSourceApp.sort(function (a, b) {
-      return b.created - a.created;
+      return b[orderBy] - a[orderBy];
     });
     //  console.log(dataSourceApp1);
 
@@ -671,7 +695,7 @@ const DownloadDeliveryXLSX = (props) => {
           }
         }
         console.log("ProfitSumm: ", profit_sum);
-        data.push({
+    /*    data.push({
           type: 'application',
           application_state: dataSourceApp[i].application_state || 'state',
           created: dataSourceApp[i].created,
@@ -694,7 +718,7 @@ const DownloadDeliveryXLSX = (props) => {
           consumption: consumption,
           adv_address_summ: adv_address_summ,
           profit: profit_sum,
-        });
+        });  */
       }
       if (dataSourceApp[i].containers) {
         for (let j = 0; j < dataSourceApp[i].containers.length; j++) {
@@ -741,6 +765,7 @@ const DownloadDeliveryXLSX = (props) => {
             upd_date: dataSourceApp[i].containers[j].upd_date,
             profit: dataSourceApp[i].containers[j].profit,
             comment: dataSourceApp[i].containers[j].comment,
+            app_comment: dataSourceApp[i].all_data?.comment || ''
           });
         }
       }

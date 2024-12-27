@@ -876,6 +876,7 @@ export default {
   'core.ApplicationId': 'Application Id',
   'core.Length': 'Length',
   'core.Bid': 'Bid',
+  'core.Downtime': 'Downtime',
   'core.DowntimeHour': 'Hour of Downtime',
   'core.DowntimeSumm': 'Downtime / Summ',
   'core.Overload': 'Overload',
@@ -887,4 +888,7 @@ export default {
   'core.UPDDate': 'UPD, Date',
   'core.Profit': 'Profit',
   'core.CreateDate': 'Create Date',
+  'core.SearchBy': 'Search by date',
+  'core.byCreate': 'сreated',
+  'core.byDelivery': 'delivery',
 };
