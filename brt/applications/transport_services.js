@@ -41,7 +41,7 @@ const TransportServices = (props) => {
   const [drawerContainerLoading, setDrawerContainerLoading] = useState(true);
   const [updateContainerData, setUpdateContainerData] = useState(false);
   const redux_state = getDvaApp()._store.getState();
-  const [createdFrom, setCreatedFrom] = useState(dateToGregorian(dayjs().subtract(1, 'weeks').startOf('day').toDate()));
+  const [createdFrom, setCreatedFrom] = useState(dateToGregorian(dayjs().subtract(1, 'month').startOf('day').toDate()));
   const [createdTo, setCreatedTo] = useState(dateToGregorian(dayjs().endOf('day').toDate()));
   const [orderBy, setOrderBy] = useState('created');
 
@@ -546,7 +546,7 @@ const TransportServices = (props) => {
                   format="DD.MM.YYYY"
                   style={{ marginLeft: '1em', display: 'inline-flex' }}
                   onChange={onRangeChange}
-            //      defaultValue={[createdFrom, createdTo]}
+                  defaultValue={[dayjs().subtract(1, 'month'), dayjs()]}
                 />
               </>
             ) : null}
