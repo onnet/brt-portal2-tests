@@ -34,9 +34,9 @@ const ResellerUploadUserMCHD = (props) => {
   const [certCheckShow, setCertCheckShow] = useState('none');
   const [spinShow, setSpinShow] = useState('none');
   const [certCheckResult, setCertCheckResult] = useState(false);
-  const [methodSelected, setMethodSelected] = useState('block');
-  const [signSelected, setSignSelected] = useState(false);
-  const [uploadSelected, setUploadSelected] = useState(false);
+//  const [methodSelected, setMethodSelected] = useState('block');
+//  const [signSelected, setSignSelected] = useState(false);
+//  const [uploadSelected, setUploadSelected] = useState(false);
   const [fileSelected, setFileSelected] = useState('block');
   const [browserPluginOn, setBrowserPluginOn] = useState(false);
   const [signatoryType, setSignatoryType] = useState('file');
@@ -90,17 +90,14 @@ const ResellerUploadUserMCHD = (props) => {
   };
 
   useEffect(() => {
-    console.log('UseEffect1', uplFile, uplSigFile, base64, sigBase64);
     if (
       uplFile !== false &&
       uplSigFile !== false &&
       base64 !== undefined &&
       sigBase64 !== undefined
     ) {
-      console.log('UseEffect2');
       cryptoRequests();
     } else {
-      console.log('UseEffect3');
       setCertCheckShow('none');
       setCertCheckResult(false);
     }
@@ -109,8 +106,6 @@ const ResellerUploadUserMCHD = (props) => {
   const { formatMessage } = useIntl();
 
   const onFinish = (values) => {
-    console.log('values: ', values);
-
     let DataBag = {
       power_of_attorney_file_name: uplFile?.name,
       power_of_attorney_file_type: uplFile?.type,
@@ -143,8 +138,6 @@ const ResellerUploadUserMCHD = (props) => {
   };
 
   const onFinishSigned = (values) => {
-    console.log('values: ', values);
-
     let DataBag = {
       power_of_attorney_file_name: uplFile?.name,
       power_of_attorney_file_type: uplFile?.type,
@@ -177,8 +170,6 @@ const ResellerUploadUserMCHD = (props) => {
   };
 
   const onFinishScan = (values) => {
-    console.log('values: ', values);
-
     let DataBag = {
       power_of_attorney_file_name: uplFile?.name,
       power_of_attorney_file_type: uplFile?.type,
@@ -347,7 +338,6 @@ const ResellerUploadUserMCHD = (props) => {
   };
 
   const onChangeSignType = (e) => {
-    console.log('radio checked', e.target.value);
     setSignatoryType(e.target.value);
     signReset();
     setUplSigFile(false);
@@ -359,9 +349,9 @@ const ResellerUploadUserMCHD = (props) => {
   const signReset = () => {
     setCertCheckShow('none');
     setCertCheckResult(false);
-    setMethodSelected('block');
-    setSignSelected(false);
-    setUploadSelected(false);
+  //  setMethodSelected('block');
+  //  setSignSelected(false);
+  //  setUploadSelected(false);
   };
 
   const item2 = {
@@ -486,10 +476,10 @@ const ResellerUploadUserMCHD = (props) => {
                   name="sing_button"
                   hidden={signatoryType === 'file'}
                   onClick={() => {
-                    setMethodSelected('none');
+                  //  setMethodSelected('none');
                     if (browserPluginOn) {
-                      setSignSelected(true);
-                      setUploadSelected(false);
+                    //  setSignSelected(true);
+                    //  setUploadSelected(false);
                     }
                   }}
                 >
@@ -631,7 +621,9 @@ const ResellerUploadUserMCHD = (props) => {
         key="AccountPowerOfAttorneysTable"
         isCreateDrawerVisible={isBRTChildUserDetailsDrawerVisible}
         isFilter={() => (user) => {
-          return user.req_data.id === selectedUser.id && user.type.includes('power_of_attorney');
+          if(user.type && user.req_data) 
+            return user.req_data.id === selectedUser.id && !user.type.includes('power_of_attorney');
+          else false;
         }}
       />
     ),

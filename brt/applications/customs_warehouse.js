@@ -100,10 +100,8 @@ const СustomsWarehouse = (props) => {
       base64 !== undefined &&
       sigBase64 !== undefined
     ) {
-      console.log('UseEffect2');
       cryptoRequests();
     } else {
-      console.log('UseEffect3');
       setCertCheckShow('none');
       setCertCheckResult(false);
     }
