@@ -36,7 +36,7 @@ const EditAccountContactApplicationData = (props) => {
   const { formatMessage } = useIntl();
   const formRef = React.createRef();
   const formRefPhone = React.createRef();
-  const formRefEmail = React.createRef();
+//  const formRefEmail = React.createRef();
   const { message } = App.useApp();
   const [phoneSource, setPhoneSource] = useState([]);
   const [workPhoneSource, setWorkPhoneSource] = useState([]);
@@ -45,7 +45,7 @@ const EditAccountContactApplicationData = (props) => {
   const [addPhoneButtonDisabled, setAddPhoneButtonDisabled] = useState(true);
   const [addWorkPhoneOpen, setAddWorkPhoneOpen] = useState(false);
   const [addWorkPhoneButtonDisabled, setAddWorkPhoneButtonDisabled] = useState(true);
-  const [emailChange, setEmailChange] = useState('');
+//  const [emailChange, setEmailChange] = useState('');
   const [selectedContact, setSelectedContact] = useState(false);
   const [item1Loading, setItem1Loading] = useState(true);
 
@@ -867,7 +867,9 @@ const EditAccountContactApplicationData = (props) => {
         key="AccountContactApplicationsTable"
         isCreateDrawerVisible={isBRTChildUserDetailsDrawerVisible}
         isFilter={() => (user) => {
-          return user.req_data.id === selectedUser.id && !user.type.includes('power_of_attorney');
+          if(user.type && user.req_data) 
+            return user.req_data.id === selectedUser.id && !user.type.includes('power_of_attorney');
+          else false;
         }}
       />
     ),
