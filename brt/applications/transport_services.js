@@ -1,17 +1,17 @@
-import { gregorianToDate, dateToGregorian } from '@/pages/brt-portal/utils/subroutine';
+import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import { InfoCircleOutlined, PlusCircleOutlined } from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
-import { Card, DatePicker, Table, Flex, Radio } from 'antd';
-import { Fragment, useEffect, useState } from 'react';
+import { Card, DatePicker, Flex, Radio, Table } from 'antd';
+import { useEffect, useState } from 'react';
 import { connect, useIntl } from 'umi';
 //import ContainerDrawer from './components/ContainerDrawer';
 //import BRTCargoes from './cargoes/cargoes_lookup';
 import { cardProps } from '@/pages/brt-portal/utils/props';
-import { useMediaQuery } from 'react-responsive';
-import Moment from 'react-moment';
 import dayjs from 'dayjs';
 import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
+import Moment from 'react-moment';
+import { useMediaQuery } from 'react-responsive';
 import { getDvaApp } from 'umi';
 import { zbrtLastMileDeliveryApplications } from '../../services/zbrt'; // Поменять на другой запрос
 import ContainerDrawerDelivery from '../components/ContainerDrawerDelivery';
@@ -41,7 +41,9 @@ const TransportServices = (props) => {
   const [drawerContainerLoading, setDrawerContainerLoading] = useState(true);
   const [updateContainerData, setUpdateContainerData] = useState(false);
   const redux_state = getDvaApp()._store.getState();
-  const [createdFrom, setCreatedFrom] = useState(dateToGregorian(dayjs().subtract(1, 'month').startOf('day').toDate()));
+  const [createdFrom, setCreatedFrom] = useState(
+    dateToGregorian(dayjs().subtract(1, 'month').startOf('day').toDate()),
+  );
   const [createdTo, setCreatedTo] = useState(dateToGregorian(dayjs().endOf('day').toDate()));
   const [orderBy, setOrderBy] = useState('created');
 
@@ -57,7 +59,7 @@ const TransportServices = (props) => {
     } else {
       setClientShow(false);
     }
-}, [kz_account, child_account, createdTo, createdFrom, orderBy]);
+  }, [kz_account, child_account, createdTo, createdFrom, orderBy]);
 
   useEffect(() => {
     if (updateData || updateContainerData) {
@@ -71,11 +73,13 @@ const TransportServices = (props) => {
     if (value) {
       const dSS = dateString[0].split('.');
       const dSE = dateString[1].split('.');
-    //  console.log(dateToGregorian(value[0].startOf('day').toDate));
-      
+      //  console.log(dateToGregorian(value[0].startOf('day').toDate));
+
       console.log(dateToGregorian(dayjs(`${dSS[2]}-${dSS[1]}-${dSS[0]}`).startOf('day').toDate()));
       console.log(dateToGregorian(dayjs(`${dSE[2]}-${dSE[1]}-${dSE[0]}`).endOf('day').toDate()));
-      setCreatedFrom(dateToGregorian(dayjs(`${dSS[2]}-${dSS[1]}-${dSS[0]}`).startOf('day').toDate()));
+      setCreatedFrom(
+        dateToGregorian(dayjs(`${dSS[2]}-${dSS[1]}-${dSS[0]}`).startOf('day').toDate()),
+      );
       setCreatedTo(dateToGregorian(dayjs(`${dSE[2]}-${dSE[1]}-${dSE[0]}`).endOf('day').toDate()));
     }
   }
@@ -114,7 +118,7 @@ const TransportServices = (props) => {
     })
       .then((resp) => {
         console.log('zbrtLastMileDeliveryApplications resp: ', resp);
-        if(resp.status === "success") {
+        if (resp.status === 'success') {
           setSelectedApplicationContainer(false);
           setSelectedApplication(false);
           setDataSourceApp(resp.data);
@@ -124,7 +128,7 @@ const TransportServices = (props) => {
         }
       })
       .catch(() => {
-        console.log('Oops zbrtLastMileDeliveryApplications errors!')
+        console.log('Oops zbrtLastMileDeliveryApplications errors!');
       });
   }
 
@@ -515,7 +519,7 @@ const TransportServices = (props) => {
         className={styles.card}
         {...cardProps}
         title={
-          <Flex wrap gap='small' align='center'>
+          <Flex wrap gap="small" align="center">
             {!isSmallDevice ? (
               <>
                 <span style={{ marginLeft: '0.5em', display: 'inline-flex' }}>
@@ -550,8 +554,8 @@ const TransportServices = (props) => {
                 />
               </>
             ) : null}
-            { dataSourceApp.length > 0 ? (
-              <DownloadDeliveryXLSX dataSourceApp={dataSourceApp} orderBy={orderBy}/>
+            {dataSourceApp.length > 0 ? (
+              <DownloadDeliveryXLSX dataSourceApp={dataSourceApp} orderBy={orderBy} />
             ) : (
               <></>
             )}
@@ -581,8 +585,8 @@ const TransportServices = (props) => {
           loading={dataSourceLoading}
           expandable={{
             expandedRowRender: (record) => {
-              if(record.containers) {
-                for (let i=0; i<record.containers.length; i++) {
+              if (record.containers) {
+                for (let i = 0; i < record.containers.length; i++) {
                   record.containers[i].app_id = record.id;
                 }
               }
@@ -600,11 +604,11 @@ const TransportServices = (props) => {
               );
             },
             rowExpandable: (record) => true,
-        //    onExpand: (expanded, record) => {
-        //      console.log(expanded);
-        //      if (expanded) setSelectedContainerForApp(record);
-        //      else setSelectedContainerForApp(false);
-        //    },
+            //    onExpand: (expanded, record) => {
+            //      console.log(expanded);
+            //      if (expanded) setSelectedContainerForApp(record);
+            //      else setSelectedContainerForApp(false);
+            //    },
           }}
           dataSource={dataSourceApp}
         />

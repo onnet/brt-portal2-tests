@@ -29,7 +29,10 @@ const ManualNoCntArrivalServices = (props) => {
 
   const menuNoCntArrivalServicesItems = [
     {
-      label: formatMessage({ id: 'core.do_not_apply_cnt_arrival_services_yes_value', defaultMessage: 'do not apply', }),
+      label: formatMessage({
+        id: 'core.do_not_apply_cnt_arrival_services_yes_value',
+        defaultMessage: 'do not apply',
+      }),
       value: 'true',
     },
     {

@@ -548,8 +548,9 @@ const ExpandedRowRender = (props) => {
                   />
                 ) : authority?.currentAuthority?.includes('allow_update_requests') ? (
                   <Fragment>
-                    {authority?.currentAuthority?.includes('customer_support_billing_corrections')
-			    || authority?.currentAuthority?.includes('all_billing_corrections') ? (
+                    {authority?.currentAuthority?.includes(
+                      'customer_support_billing_corrections',
+                    ) || authority?.currentAuthority?.includes('all_billing_corrections') ? (
                       <Tooltip
                         placement="bottom"
                         title={formatMessage({

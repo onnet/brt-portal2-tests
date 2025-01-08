@@ -34,9 +34,9 @@ const ResellerUploadUserMCHD = (props) => {
   const [certCheckShow, setCertCheckShow] = useState('none');
   const [spinShow, setSpinShow] = useState('none');
   const [certCheckResult, setCertCheckResult] = useState(false);
-//  const [methodSelected, setMethodSelected] = useState('block');
-//  const [signSelected, setSignSelected] = useState(false);
-//  const [uploadSelected, setUploadSelected] = useState(false);
+  //  const [methodSelected, setMethodSelected] = useState('block');
+  //  const [signSelected, setSignSelected] = useState(false);
+  //  const [uploadSelected, setUploadSelected] = useState(false);
   const [fileSelected, setFileSelected] = useState('block');
   const [browserPluginOn, setBrowserPluginOn] = useState(false);
   const [signatoryType, setSignatoryType] = useState('file');
@@ -50,7 +50,7 @@ const ResellerUploadUserMCHD = (props) => {
     setUplFile(false);
     setBase64();
     setUplSigFile(false);
-    setSigBase64();;
+    setSigBase64();
   }, [selectedUser]);
 
   const cryptoRequests = async () => {
@@ -349,9 +349,9 @@ const ResellerUploadUserMCHD = (props) => {
   const signReset = () => {
     setCertCheckShow('none');
     setCertCheckResult(false);
-  //  setMethodSelected('block');
-  //  setSignSelected(false);
-  //  setUploadSelected(false);
+    //  setMethodSelected('block');
+    //  setSignSelected(false);
+    //  setUploadSelected(false);
   };
 
   const item2 = {
@@ -476,10 +476,10 @@ const ResellerUploadUserMCHD = (props) => {
                   name="sing_button"
                   hidden={signatoryType === 'file'}
                   onClick={() => {
-                  //  setMethodSelected('none');
+                    //  setMethodSelected('none');
                     if (browserPluginOn) {
-                    //  setSignSelected(true);
-                    //  setUploadSelected(false);
+                      //  setSignSelected(true);
+                      //  setUploadSelected(false);
                     }
                   }}
                 >
@@ -621,7 +621,7 @@ const ResellerUploadUserMCHD = (props) => {
         key="AccountPowerOfAttorneysTable"
         isCreateDrawerVisible={isBRTChildUserDetailsDrawerVisible}
         isFilter={() => (user) => {
-          if(user.type && user.req_data) 
+          if (user.type && user.req_data)
             return user.req_data.id === selectedUser.id && !user.type.includes('power_of_attorney');
           else false;
         }}

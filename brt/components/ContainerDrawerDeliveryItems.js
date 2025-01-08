@@ -95,7 +95,7 @@ const Items = (props) => {
     setContactPhonePoint2,
     setContactPhonePoint3,
     setContactPhonePoint4,
-  //  setDeliveryMode,
+    //  setDeliveryMode,
     setDowntimePoint1,
     setDowntimePoint2,
     setDowntimePoint3,
@@ -293,7 +293,7 @@ const Items = (props) => {
           <Col span={24}>
             <Card hoverable className={styles.card} {...cardProps}>
               <Flex wrap justify="center" align="center">
-            {/*    <Space direction="vertical" style={{ width: '20%' }}>
+                {/*    <Space direction="vertical" style={{ width: '20%' }}>
                   {formatMessage({ id: 'core.Delivery_mode', defaultMessage: 'Car type' })}
                   <Form.Item name="deliveryMode">
                     <Select
@@ -977,9 +977,7 @@ const Items = (props) => {
                     defaultMessage: 'Comment',
                   })}
                 </div>
-                <Form.Item
-                  name="comment"
-                >
+                <Form.Item name="comment">
                   <Input.TextArea
                     value={comment}
                     onChange={(e) => {
