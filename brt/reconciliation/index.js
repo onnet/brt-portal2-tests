@@ -129,7 +129,11 @@ const BRTContainers = (props) => {
       dataIndex: 'reconciliation_agreed',
       key: 'reconciliation_agreed',
       render: (text, record) =>
-        JSON.parse(record.reconciliation_agreed) ? <CheckOutlined /> : <CloseOutlined />,
+        JSON.parse(record?.reconciliation_agreed ? record?.reconciliation_agreed : 'false') ? (
+          <CheckOutlined />
+        ) : (
+          <CloseOutlined />
+        ),
       align: 'center',
     },
     {
