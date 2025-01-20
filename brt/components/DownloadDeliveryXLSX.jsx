@@ -322,12 +322,7 @@ const DownloadDeliveryXLSX = (props) => {
           if (record?.cnt_position === 'first') row_span = record?.cnt_count;
           return {
             children:
-              record.container_delivery_address?.point?.ll === '37.437244,56.134545'
-                ? formatMessage({
-                    id: 'core.transport_services.TLCBeliyRast',
-                    defaultMessage: 'TLC Beliy Rast',
-                  })
-                : record.container_delivery_address?.name,
+                record.container_delivery_address?.name,
             props: { rowSpan: row_span },
             __style__: {
               h: 'center',
@@ -341,7 +336,7 @@ const DownloadDeliveryXLSX = (props) => {
           id: 'core.transport_services.ContainerDeliveryStok',
           defaultMessage: 'Container delivery Stok',
         }),
-        key: 'container_delivery_stok_name6',
+        key: 'container_delivery_stok_name',
         dataIndex: 'container_delivery_stok_name',
         render: (text, record) => {
           let row_span = 0;
@@ -423,7 +418,7 @@ const DownloadDeliveryXLSX = (props) => {
         }),
       },
       {
-        title: formatMessage({ id: 'core.ContainerDWeight', defaultMessage: 'Container Weight' }),
+        title: formatMessage({ id: 'core.DeliveryContainerWeight', defaultMessage: 'Container/Cargo Weight' }),
         key: 'cnt_weight',
         dataIndex: 'cnt_weight',
         render: (text, record) => ({
@@ -449,7 +444,7 @@ const DownloadDeliveryXLSX = (props) => {
         }),
       },
       {
-        title: formatMessage({ id: 'core.Downtime', defaultMessage: 'Downtime' }),
+        title: formatMessage({ id: 'core.DowntimeHour', defaultMessage: 'Downtime Hours' }),
         key: 'download_hour',
         dataIndex: 'download_hour',
         render: (text, record) => ({
