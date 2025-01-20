@@ -1,5 +1,5 @@
 import { cardProps } from '@/pages/brt-portal/utils/props';
-import { App, Button, Card, Drawer, Form, Input, Select, message, Flex } from 'antd';
+import { App, Button, Card, Drawer, Flex, Form, Input, Select, message } from 'antd';
 import { useEffect, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
@@ -54,7 +54,7 @@ const TransportServicesDrawerData = (props) => {
         invoice: selectedApplicationContainer.invoice || '',
         upd_date: selectedApplicationContainer.upd_date || '',
         profit: selectedApplicationContainer.profit || '',
-        comment: selectedApplicationContainer.comment || '',        
+        comment: selectedApplicationContainer.comment || '',
       });
     }
   }, [/*selectedApplicationContainerCount, */ selectedApplicationContainer]);
@@ -142,14 +142,15 @@ const TransportServicesDrawerData = (props) => {
     if (container) {
       const keys = Object.keys(values);
       for (let i = 0; i < keys.length; i++) {
-        if(keys[i] === "download_summ" ||
-          keys[i] === "overload_summ" ||
-          keys[i] === "income" ||
-          keys[i] === "consumption" ||
-          keys[i] === "profit" ||
-          keys[i] === "adv_address_summ"
+        if (
+          keys[i] === 'download_summ' ||
+          keys[i] === 'overload_summ' ||
+          keys[i] === 'income' ||
+          keys[i] === 'consumption' ||
+          keys[i] === 'profit' ||
+          keys[i] === 'adv_address_summ'
         ) {
-            container[keys[i]] = values[keys[i]].replace(',','.');
+          container[keys[i]] = values[keys[i]].replace(',', '.');
         } else container[keys[i]] = values[keys[i]];
       }
       console.log('New Containers: ', containers);
@@ -377,7 +378,7 @@ const TransportServicesDrawerData = (props) => {
           >
             <Input />
           </Form.Item>
-          <Flex justify='space-between' wrap>
+          <Flex justify="space-between" wrap>
             <Form.Item
               name="download_hour"
               label={formatMessage({
@@ -423,7 +424,7 @@ const TransportServicesDrawerData = (props) => {
               <Input />
             </Form.Item>
           </Flex>
-          <Flex justify='space-between' wrap>
+          <Flex justify="space-between" wrap>
             <Form.Item
               name="overload"
               label={formatMessage({
@@ -467,7 +468,7 @@ const TransportServicesDrawerData = (props) => {
               ]}
             >
               <Input />
-           </Form.Item>
+            </Form.Item>
           </Flex>
           <Form.Item
             name="income"

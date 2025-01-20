@@ -1106,8 +1106,13 @@ export function zbrtLastMileDeliveryApplications(params) {
   if (params.method === 'PUT' || params.method === 'POST') {
     return kzRequest(`${accountsUrl(params)}/zbrt_last_mile_delivery_applications`, params);
   }
-  if(params.created_to && params.created_from && params.order_by) {
-    return kzRequest(`${accountsUrl(params)}/zbrt_last_mile_delivery_applications?created_to=${params.created_to}&created_from=${params.created_from}&order_by=${params.order_by}`, params);
+  if (params.created_to && params.created_from && params.order_by) {
+    return kzRequest(
+      `${accountsUrl(params)}/zbrt_last_mile_delivery_applications?created_to=${
+        params.created_to
+      }&created_from=${params.created_from}&order_by=${params.order_by}`,
+      params,
+    );
   }
 }
 
@@ -1122,9 +1127,14 @@ export function zbrtCustomsWarehouseApplications(params) {
   if (params.method === 'PUT' || params.method === 'POST') {
     return kzRequest(`${accountsUrl(params)}/zbrt_customs_warehouse_applications`, params);
   }
-  if(params.created_to && params.created_from /* && params.order_by */) {
-  //  return kzRequest(`${accountsUrl(params)}/zbrt_customs_warehouse_applications?created_to=${params.created_to}&created_from=${params.created_from}&order_by=${params.order_by}`, params);
-    return kzRequest(`${accountsUrl(params)}/zbrt_customs_warehouse_applications?created_to=${params.created_to}&created_from=${params.created_from}`, params);
+  if (params.created_to && params.created_from /* && params.order_by */) {
+    //  return kzRequest(`${accountsUrl(params)}/zbrt_customs_warehouse_applications?created_to=${params.created_to}&created_from=${params.created_from}&order_by=${params.order_by}`, params);
+    return kzRequest(
+      `${accountsUrl(params)}/zbrt_customs_warehouse_applications?created_to=${
+        params.created_to
+      }&created_from=${params.created_from}`,
+      params,
+    );
   } else {
     return kzRequest(`${accountsUrl(params)}/zbrt_customs_warehouse_applications`, params);
   }

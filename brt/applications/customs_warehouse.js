@@ -1,5 +1,5 @@
 import { cardProps } from '@/pages/brt-portal/utils/props';
-import { gregorianToDate, dateToGregorian } from '@/pages/brt-portal/utils/subroutine';
+import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import {
   CheckCircleOutlined,
   CloseCircleOutlined,
@@ -18,11 +18,11 @@ import {
   Form,
   Input,
   message,
+  Radio,
   Select,
   Spin,
   Table,
   Upload,
-  Radio,
 } from 'antd';
 import { Fragment, useEffect, useState } from 'react';
 import Moment from 'react-moment';
@@ -66,9 +66,9 @@ const СustomsWarehouse = (props) => {
   const [spinShow, setSpinShow] = useState('none');
   const [certCheckShow, setCertCheckShow] = useState('none');
   const [certCheckResult, setCertCheckResult] = useState(false);
-//  const [methodSelected, setMethodSelected] = useState('block');
-//  const [signSelected, setSignSelected] = useState(false);
-//  const [uploadSelected, setUploadSelected] = useState(false);
+  //  const [methodSelected, setMethodSelected] = useState('block');
+  //  const [signSelected, setSignSelected] = useState(false);
+  //  const [uploadSelected, setUploadSelected] = useState(false);
   const [fileSelected, setFileSelected] = useState('none');
   const [signTypeChoose, setSignTypeChoose] = useState();
   const [browserPluginOn, setBrowserPluginOn] = useState(false);
@@ -76,7 +76,6 @@ const СustomsWarehouse = (props) => {
   const [createdFrom, setCreatedFrom] = useState(dayjs().subtract(1, 'weeks').startOf('day'));
   const [createdTo, setCreatedTo] = useState(dayjs().endOf('day'));
   const [isSigned, setIsSigned] = useState(false);
-  
 
   useEffect(() => {
     if (kz_account.data) SetAppListState();
@@ -118,9 +117,9 @@ const СustomsWarehouse = (props) => {
     setSigBase64();
     setCertCheckShow('none');
     setCertCheckResult(false);
-  //  setMethodSelected('block');
-  //  setSignSelected(false);
-  //  setUploadSelected(false);
+    //  setMethodSelected('block');
+    //  setSignSelected(false);
+    //  setUploadSelected(false);
     setFileSelected('none');
     form.resetFields();
     setRequestData([]);
@@ -155,7 +154,7 @@ const СustomsWarehouse = (props) => {
   const onRadioSignatoryTypeChange = (e) => {
     console.log(e);
     setSignTypeChoose(e.target.value);
-  }
+  };
   dayjs.extend(utc);
   dayjs.extend(timezone);
 
@@ -163,7 +162,7 @@ const СustomsWarehouse = (props) => {
     console.log('values: ', values);
     values.date = dayjs(values.date).format('YYYY-MM-DD HH:mm');
     let check = false;
-    if(certCheckResult || isSigned) check = true;
+    if (certCheckResult || isSigned) check = true;
     let DataBag = {
       declaration_xml_file_name: uplFile?.name,
       declaration_xml_file_type: uplFile?.type,
@@ -197,9 +196,9 @@ const СustomsWarehouse = (props) => {
         setCertCheckShow('none');
         setCertCheckResult(false);
         setSignTypeChoose();
-    //    setMethodSelected('block');
-    //    setSignSelected(false);
-    //    setUploadSelected(false);
+        //    setMethodSelected('block');
+        //    setSignSelected(false);
+        //    setUploadSelected(false);
         setFileSelected('none');
         SetAppListState();
       })
@@ -243,9 +242,9 @@ const СustomsWarehouse = (props) => {
         setCertCheckShow('none');
         setCertCheckResult(false);
         setSignTypeChoose();
-    //    setMethodSelected('block');
-    //    setSignSelected(false);
-    //    setUploadSelected(false);
+        //    setMethodSelected('block');
+        //    setSignSelected(false);
+        //    setUploadSelected(false);
         setFileSelected('none');
         SetAppListState();
       })
@@ -289,9 +288,9 @@ const СustomsWarehouse = (props) => {
     setCertCheckShow('none');
     setCertCheckResult(false);
     setSignTypeChoose();
-  //  setMethodSelected('block');
-  //  setSignSelected(false);
-  //  setUploadSelected(false);
+    //  setMethodSelected('block');
+    //  setSignSelected(false);
+    //  setUploadSelected(false);
   };
 
   const upload_props = {
@@ -613,9 +612,9 @@ const СustomsWarehouse = (props) => {
                             setSigBase64();
                             setCertCheckShow('none');
                             setCertCheckResult(false);
-                        //    setMethodSelected('block');
-                        //    setSignSelected(false);
-                        //    setUploadSelected(false);
+                            //    setMethodSelected('block');
+                            //    setSignSelected(false);
+                            //    setUploadSelected(false);
                             setFileSelected('none');
                             return false;
                           }}
@@ -631,12 +630,8 @@ const СustomsWarehouse = (props) => {
                         </Upload>
                       </Form.Item>
                       <div style={{ display: fileSelected }}>
-                        <Form.Item
-                          name={'sign_type_choose'}
-                        >
-                          <Radio.Group
-                            onChange={onRadioSignatoryTypeChange}
-                          >
+                        <Form.Item name={'sign_type_choose'}>
+                          <Radio.Group onChange={onRadioSignatoryTypeChange}>
                             <Radio value={'power_of_attorney_with_sign'}>
                               {formatMessage({
                                 id: 'ext.power_of_attorney_with_sign',
@@ -647,12 +642,12 @@ const СustomsWarehouse = (props) => {
                               {formatMessage({
                                 id: 'ext.power_of_attorney_signing',
                                 defaultMessage: 'Power of attorney (sign in browser)',
-                             })}
+                              })}
                             </Radio>
                           </Radio.Group>
                         </Form.Item>
                         <Flex wrap gap="middle" justify="space-left" align="flex-start">
-                          { signTypeChoose === 'power_of_attorney_with_sign' ?
+                          {signTypeChoose === 'power_of_attorney_with_sign' ? (
                             <Form.Item
                               name="declaration_sig_file"
                               rules={[
@@ -677,9 +672,9 @@ const СustomsWarehouse = (props) => {
                                     setUplSigFile(sig_file);
                                     const sig_reader = new FileReader();
                                     sig_reader.onload = (e) => {
-                                  //    setMethodSelected('none');
-                                  //    setSignSelected(false);
-                                  //    setUploadSelected(true);
+                                      //    setMethodSelected('none');
+                                      //    setSignSelected(false);
+                                      //    setUploadSelected(true);
                                       setSigBase64(e.target.result.split(',')[1]);
                                     };
                                     sig_reader.readAsDataURL(sig_file);
@@ -694,9 +689,9 @@ const СustomsWarehouse = (props) => {
                                   setSigBase64();
                                   setCertCheckShow('none');
                                   setCertCheckResult(false);
-                              //    setMethodSelected('block');
-                              //    setSignSelected(false);
-                              //    setUploadSelected(false);
+                                  //    setMethodSelected('block');
+                                  //    setSignSelected(false);
+                                  //    setUploadSelected(false);
                                   setFileSelected('block');
                                   return false;
                                 }}
@@ -711,16 +706,17 @@ const СustomsWarehouse = (props) => {
                                 </Button>
                               </Upload>
                             </Form.Item>
-                            : <></>
-                          }
-                          { signTypeChoose === 'power_of_attorney_signing' ?
+                          ) : (
+                            <></>
+                          )}
+                          {signTypeChoose === 'power_of_attorney_signing' ? (
                             <Form.Item
                               name="sing_button"
                               onClick={() => {
-                            //    setMethodSelected('none');
+                                //    setMethodSelected('none');
                                 if (browserPluginOn) {
-                            //      setSignSelected(true);
-                            //      setUploadSelected(false);
+                                  //      setSignSelected(true);
+                                  //      setUploadSelected(false);
                                 }
                               }}
                             >
@@ -740,12 +736,13 @@ const СustomsWarehouse = (props) => {
                                 style={{}}
                               />
                             </Form.Item>
-                            : <></>
-                          }
+                          ) : (
+                            <></>
+                          )}
                         </Flex>
                       </div>
                     </Flex>
-                    ) : (
+                  ) : (
                     <></>
                   )}
                   {certCheckResult === true ? (
@@ -822,7 +819,7 @@ const СustomsWarehouse = (props) => {
                       disabled={
                         !(certCheckResult || isSigned) ||
                         //    !form.isFieldsTouched(true) ||
-                        !((uplSigFile  || isSigned) || requestData) ||
+                        !(uplSigFile || isSigned || requestData) ||
                         !(uplFile || requestData) ||
                         form.getFieldsError().filter(({ errors }) => errors.length).length
                       }

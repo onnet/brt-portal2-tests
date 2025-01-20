@@ -6,12 +6,12 @@ import {
   zbrtLastMileDeliveryApplication,
   zbrtLastMileDeliveryApplications,
 } from '@/pages/brt-portal/services/zbrt';
-import { gregorianToDate, dateToGregorian } from '@/pages/brt-portal/utils/subroutine';
+import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import { DeleteOutlined } from '@ant-design/icons';
 import { App, Button, Drawer, Tooltip } from 'antd';
+import dayjs from 'dayjs';
 import { useEffect, useRef, useState } from 'react';
 import Moment from 'react-moment';
-import dayjs from 'dayjs';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
 import BRTCargoesDrawerDelivery from '../cargoes/BRTCargoesDrawerDelivery';
@@ -1196,7 +1196,7 @@ const ContainerDrawerDeliveryData = (props) => {
           setContactPhonePoint2={setContactPhonePoint2}
           setContactPhonePoint3={setContactPhonePoint3}
           setContactPhonePoint4={setContactPhonePoint4}
-        //  setDeliveryMode={setDeliveryMode}
+          //  setDeliveryMode={setDeliveryMode}
           setDowntimePoint1={setDowntimePoint1}
           setDowntimePoint2={setDowntimePoint2}
           setDowntimePoint3={setDowntimePoint3}

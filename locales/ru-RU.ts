@@ -76,7 +76,8 @@ export default {
   'core.container_train_select_value': 'контейнерный поезд',
   'core.do_not_apply_cnt_arrival_services_yes_value': 'не начислять',
   'core.do_not_apply_cnt_departure_services_yes_value': 'не начислять',
-  'core.select_value_and_reason_for_change': 'Выберите значение и укажите причину внесения изменений',
+  'core.select_value_and_reason_for_change':
+    'Выберите значение и укажите причину внесения изменений',
   'core.not_set_select_value': 'значение не установлено',
   'core.Value': 'Значение',
   'core.Middle_name': 'Отчество',

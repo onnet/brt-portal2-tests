@@ -29,11 +29,14 @@ const MaybeContTrainOutSelector = (props) => {
 
   const menuContTrainOutItems = [
     {
-      label: formatMessage({ id: 'core.wagon_group_select_value', defaultMessage: 'wagon group', }),
+      label: formatMessage({ id: 'core.wagon_group_select_value', defaultMessage: 'wagon group' }),
       value: 'f',
     },
     {
-      label: formatMessage({ id: 'core.container_train_select_value', defaultMessage: 'container train', }),
+      label: formatMessage({
+        id: 'core.container_train_select_value',
+        defaultMessage: 'container train',
+      }),
       value: 't',
     },
     {

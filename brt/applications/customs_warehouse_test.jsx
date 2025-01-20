@@ -41,7 +41,7 @@ const СustomsWarehouse = (props) => {
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
   const [browserPluginOn, setBrowserPluginOn] = useState(false);
   const [isSigned, setIsSigned] = useState(false);
-  
+
   useEffect(() => {
     if (kz_account.data) SetAppListState();
   }, [kz_account, child_account]);

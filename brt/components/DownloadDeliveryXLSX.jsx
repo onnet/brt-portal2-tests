@@ -3,7 +3,6 @@ import { FileExcelOutlined } from '@ant-design/icons';
 import { Button } from 'antd';
 import { Excel } from 'antd-table-saveas-excel';
 import dayjs from 'dayjs';
-import { isInteger } from 'lodash';
 import { useState } from 'react';
 import { useIntl } from 'umi';
 
@@ -358,6 +357,31 @@ const DownloadDeliveryXLSX = (props) => {
         },
       },
       {
+        title: formatMessage({ id: 'core.PaymentOrder', defaultMessage: 'Payment Order #' }),
+        key: 'payment_order',
+        render: (text, record) => ({
+          children: record.truck_number || '',
+          props: {},
+          __style__: {
+            h: 'center',
+            v: 'center',
+          },
+        }),
+      },
+      {
+        title: formatMessage({ id: 'core.LoadUnload', defaultMessage: 'Load/Unload' }),
+        key: 'load_unload',
+        dataIndex: 'load_unload',
+        render: (text, record) => ({
+          children: record.load_unload,
+          props: {},
+          __style__: {
+            h: 'center',
+            v: 'center',
+          },
+        }),
+      },
+      {
         title: formatMessage({
           id: 'core.transport_services.SubmissionTime',
           defaultMessage: 'Submission Time',
@@ -670,19 +694,19 @@ const DownloadDeliveryXLSX = (props) => {
         render: (text, record) => {
           let row_span = 0;
           if (record?.cnt_position === 'first') row_span = record?.cnt_count;
-        //  if (record?.type === 'application') {
-            return ({
-              children: record.id,
-              props: {
-                rowSpan: row_span,
-              },
-              __style__: {
-                h: 'center',
-                v: 'center',
-              },
-            })
-        //  }
-        //  return ""
+          //  if (record?.type === 'application') {
+          return {
+            children: record.id,
+            props: {
+              rowSpan: row_span,
+            },
+            __style__: {
+              h: 'center',
+              v: 'center',
+            },
+          };
+          //  }
+          //  return ""
         },
       },
     ];
@@ -697,8 +721,7 @@ const DownloadDeliveryXLSX = (props) => {
       if (
         i === 0 ||
         (i > 0 && dataSourceApp[i].all_data?.timeStart !== dataSourceApp[i - 1].all_data?.timeStart)
-      ) 
-      {
+      ) {
         let profit_sum = 0.0;
         let download_summ = 0.0;
         let overload_summ = 0.0;
@@ -706,29 +729,29 @@ const DownloadDeliveryXLSX = (props) => {
         let consumption = 0.0;
         let adv_address_summ = 0.0;
         if (dataSourceApp[i].containers) {
-          for(let k=0; k < dataSourceApp[i].containers.length; k++) {
-            if(!isNaN(parseFloat(dataSourceApp[i].containers[k].profit))) {
+          for (let k = 0; k < dataSourceApp[i].containers.length; k++) {
+            if (!isNaN(parseFloat(dataSourceApp[i].containers[k].profit))) {
               profit_sum += parseFloat(dataSourceApp[i].containers[k].profit);
             }
-            if(!isNaN(parseFloat(dataSourceApp[i].containers[k].download_summ))) {
+            if (!isNaN(parseFloat(dataSourceApp[i].containers[k].download_summ))) {
               download_summ += parseFloat(dataSourceApp[i].containers[k].download_summ);
             }
-            if(!isNaN(parseFloat(dataSourceApp[i].containers[k].overload_summ))) {
+            if (!isNaN(parseFloat(dataSourceApp[i].containers[k].overload_summ))) {
               overload_summ += parseFloat(dataSourceApp[i].containers[k].overload_summ);
             }
-            if(!isNaN(parseFloat(dataSourceApp[i].containers[k].income))) {
+            if (!isNaN(parseFloat(dataSourceApp[i].containers[k].income))) {
               income += parseFloat(dataSourceApp[i].containers[k].income);
             }
-            if(!isNaN(parseFloat(dataSourceApp[i].containers[k].consumption))) {
+            if (!isNaN(parseFloat(dataSourceApp[i].containers[k].consumption))) {
               consumption += parseFloat(dataSourceApp[i].containers[k].consumption);
             }
-            if(!isNaN(parseFloat(dataSourceApp[i].containers[k].adv_address_summ))) {
+            if (!isNaN(parseFloat(dataSourceApp[i].containers[k].adv_address_summ))) {
               adv_address_summ += parseFloat(dataSourceApp[i].containers[k].adv_address_summ);
             }
           }
         }
-        console.log("ProfitSumm: ", profit_sum);
-    /*    data.push({
+        console.log('ProfitSumm: ', profit_sum);
+        /*    data.push({
           type: 'application',
           application_state: dataSourceApp[i].application_state || 'state',
           created: dataSourceApp[i].created,
@@ -802,7 +825,7 @@ const DownloadDeliveryXLSX = (props) => {
             payment_order: dataSourceApp[i].containers[j].payment_order,
             cargo_name: '',
             cargo_cost: '',
-            app_comment: dataSourceApp[i].all_data?.comment || ''
+            app_comment: dataSourceApp[i].all_data?.comment || '',
           });
         }
       }
