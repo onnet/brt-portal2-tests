@@ -320,8 +320,7 @@ const DownloadDeliveryXLSX = (props) => {
           let row_span = 0;
           if (record?.cnt_position === 'first') row_span = record?.cnt_count;
           return {
-            children:
-                record.container_delivery_address?.name,
+            children: record.container_delivery_address?.name,
             props: { rowSpan: row_span },
             __style__: {
               h: 'center',
@@ -442,7 +441,10 @@ const DownloadDeliveryXLSX = (props) => {
         }),
       },
       {
-        title: formatMessage({ id: 'core.DeliveryContainerWeight', defaultMessage: 'Container/Cargo Weight' }),
+        title: formatMessage({
+          id: 'core.DeliveryContainerWeight',
+          defaultMessage: 'Container/Cargo Weight',
+        }),
         key: 'cnt_weight',
         dataIndex: 'cnt_weight',
         render: (text, record) => ({
@@ -540,7 +542,10 @@ const DownloadDeliveryXLSX = (props) => {
         },
       },
       {
-        title: formatMessage({ id: 'core.AdvAddressSumm', defaultMessage: 'Advanced Address Summ' }),
+        title: formatMessage({
+          id: 'core.AdvAddressSumm',
+          defaultMessage: 'Advanced Address Summ',
+        }),
         key: 'adv_address_summ',
         dataIndex: 'adv_address_summ',
         render: (text, record) => ({
@@ -628,8 +633,7 @@ const DownloadDeliveryXLSX = (props) => {
           let row_span = 0;
           if (record?.cnt_position === 'first') row_span = record?.cnt_count;
           return {
-            children: record?.cnt_position === 'first'
-            ? record.app_comment : '',
+            children: record?.cnt_position === 'first' ? record.app_comment : '',
             props: { rowSpan: row_span },
             __style__: {
               h: 'center',
