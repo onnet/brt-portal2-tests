@@ -121,6 +121,145 @@ const DownloadDeliveryXLSX = (props) => {
       },
       {
         title: formatMessage({
+          id: 'core.transport_services.DeliveryCompany',
+          defaultMessage: 'Delivery Company',
+        }),
+        key: 'delivery_company',
+        dataIndex: 'delivery_company',
+        render: (text, record) => ({
+          children: record.delivery_company,
+          props: {},
+          __style__: {
+            h: 'center',
+            v: 'center',
+          },
+        }),
+      },
+      {
+        title: formatMessage({
+          id: 'core.transport_services.DriverFIO',
+          defaultMessage: 'Driver FIO',
+        }),
+        key: 'driver_fio',
+        render: (text, record) => ({
+          children: record.driver_fio || '',
+          props: {},
+          __style__: {
+            h: 'center',
+            v: 'center',
+          },
+        }),
+      },
+      {
+        title: formatMessage({
+          id: 'core.transport_services.DriverPhone',
+          defaultMessage: 'Driver Phone',
+        }),
+        key: 'driver_phone',
+        render: (text, record) => ({
+          children: record.driver_phone || '',
+          props: {},
+          __style__: {
+            h: 'center',
+            v: 'center',
+          },
+        }),
+      },
+      {
+        title: formatMessage({
+          id: 'core.transport_services.DriverData',
+          defaultMessage: 'Driver Data',
+        }),
+        key: 'driver_data',
+        render: (text, record) => ({
+          children: record.driver_data || '',
+          props: {},
+          __style__: {
+            h: 'center',
+            v: 'center',
+          },
+        }),
+      },
+      {
+        title: formatMessage({ id: 'core.TruckNumber', defaultMessage: 'Truck #' }),
+        key: 'truck_number',
+        render: (text, record) => ({
+          children: record.truck_number || '',
+          props: {},
+          __style__: {
+            h: 'center',
+            v: 'center',
+          },
+        }),
+      },
+      {
+        title: formatMessage({ id: 'core.PaymentOrder', defaultMessage: 'Payment Order #' }),
+        key: 'payment_order',
+        render: (text, record) => ({
+          children: record.truck_number || '',
+          props: {},
+          __style__: {
+            h: 'center',
+            v: 'center',
+          },
+        }),
+      },
+      {
+        title: formatMessage({ id: 'core.LoadUnload', defaultMessage: 'Load/Unload' }),
+        key: 'load_unload',
+        dataIndex: 'load_unload',
+        render: (text, record) => ({
+          children: record.load_unload,
+          props: {},
+          __style__: {
+            h: 'center',
+            v: 'center',
+          },
+        }),
+      },
+      {
+        title: formatMessage({ id: 'core.ContainerDLength', defaultMessage: 'Container Length' }),
+        key: 'cnt_length',
+        dataIndex: 'cnt_length',
+        render: (text, record) => ({
+          children: record.cnt_length,
+          props: {},
+          __style__: {
+            h: 'center',
+            v: 'center',
+          },
+        }),
+      },
+      {
+        title: formatMessage({ id: 'core.Container', defaultMessage: 'Container' }),
+        key: 'cnt_name',
+        dataIndex: 'cnt_name',
+        render: (text, record) => {
+          let row_span = 0;
+          if (record?.cnt_position === 'first') row_span = record?.cnt_count;
+          return record?.type === 'application'
+            ? {
+                children: '',
+                props: {
+                  colSpan: 15,
+                },
+                __style__: {
+                  h: 'center',
+                  v: 'center',
+                },
+              }
+            : {
+                children: record.cnt_name,
+                props: {},
+                __style__: {
+                  h: 'center',
+                  v: 'center',
+                },
+              };
+        },
+      },
+      {
+        title: formatMessage({
           id: 'core.transport_services.ProductionAddress',
           defaultMessage: 'Production address',
         }),
@@ -199,17 +338,22 @@ const DownloadDeliveryXLSX = (props) => {
       },
       {
         title: formatMessage({
-          id: 'core.Comment',
-          defaultMessage: 'Comment',
+          id: 'core.transport_services.ContainerDeliveryStok',
+          defaultMessage: 'Container delivery Stok',
         }),
-        key: 'comment',
-        dataIndex: 'comment',
+        key: 'container_delivery_stok_name6',
+        dataIndex: 'container_delivery_stok_name',
         render: (text, record) => {
           let row_span = 0;
           if (record?.cnt_position === 'first') row_span = record?.cnt_count;
           return {
-            children: record?.cnt_position === 'first'
-            ? record.app_comment : '',
+            children:
+              record.container_delivery_address?.point?.ll === '37.437244,56.134545'
+                ? formatMessage({
+                    id: 'core.transport_services.TLCBeliyRast',
+                    defaultMessage: 'TLC Beliy Rast',
+                  })
+                : record.container_delivery_address?.name,
             props: { rowSpan: row_span },
             __style__: {
               h: 'center',
@@ -217,107 +361,6 @@ const DownloadDeliveryXLSX = (props) => {
             },
           };
         },
-      },
-      {
-        title: formatMessage({ id: 'core.Container', defaultMessage: 'Container' }),
-        key: 'cnt_name',
-        dataIndex: 'cnt_name',
-        render: (text, record) => {
-          let row_span = 0;
-          if (record?.cnt_position === 'first') row_span = record?.cnt_count;
-          return record?.type === 'application'
-            ? {
-                children: '',
-                props: {
-                  colSpan: 15,
-                },
-                __style__: {
-                  h: 'center',
-                  v: 'center',
-                },
-              }
-            : {
-                children: record.cnt_name,
-                props: {},
-                __style__: {
-                  h: 'center',
-                  v: 'center',
-                },
-              };
-        },
-      },
-      {
-        title: formatMessage({
-          id: 'core.transport_services.DeliveryCompany',
-          defaultMessage: 'Delivery Company',
-        }),
-        key: 'delivery_company',
-        dataIndex: 'delivery_company',
-        render: (text, record) => ({
-          children: record.delivery_company,
-          props: {},
-          __style__: {
-            h: 'center',
-            v: 'center',
-          },
-        }),
-      },
-      {
-        title: formatMessage({
-          id: 'core.transport_services.DriverFIO',
-          defaultMessage: 'Driver FIO',
-        }),
-        key: 'driver_fio',
-        render: (text, record) => ({
-          children: record.driver_fio || '',
-          props: {},
-          __style__: {
-            h: 'center',
-            v: 'center',
-          },
-        }),
-      },
-      {
-        title: formatMessage({
-          id: 'core.transport_services.DriverPhone',
-          defaultMessage: 'Driver Phone',
-        }),
-        key: 'driver_phone',
-        render: (text, record) => ({
-          children: record.driver_phone || '',
-          props: {},
-          __style__: {
-            h: 'center',
-            v: 'center',
-          },
-        }),
-      },
-      {
-        title: formatMessage({
-          id: 'core.transport_services.DriverData',
-          defaultMessage: 'Driver Data',
-        }),
-        key: 'driver_data',
-        render: (text, record) => ({
-          children: record.driver_data || '',
-          props: {},
-          __style__: {
-            h: 'center',
-            v: 'center',
-          },
-        }),
-      },
-      {
-        title: formatMessage({ id: 'core.TruckNumber', defaultMessage: 'Truck #' }),
-        key: 'truck_number',
-        render: (text, record) => ({
-          children: record.truck_number || '',
-          props: {},
-          __style__: {
-            h: 'center',
-            v: 'center',
-          },
-        }),
       },
       {
         title: formatMessage({
@@ -341,9 +384,9 @@ const DownloadDeliveryXLSX = (props) => {
         align: 'center',
       },
       {
-        title: formatMessage({ id: 'core.Delivery_truck_weight', defaultMessage: 'Truck Weight' }),
-        key: 'truck_weight',
-        dataIndex: 'truck_weight',
+        title: formatMessage({ id: 'core.DeliveryCargoName', defaultMessage: 'Cargo Name' }),
+        key: 'cargo_name',
+        dataIndex: 'cargo_name',
         render: (text, record) => ({
           children: record.truckWeight,
           props: {},
@@ -354,53 +397,11 @@ const DownloadDeliveryXLSX = (props) => {
         }),
       },
       {
-        title: formatMessage({ id: 'core.Delivery_truck_length', defaultMessage: 'Truck Length' }),
-        key: 'truck_length',
-        dataIndex: 'truck_length',
+        title: formatMessage({ id: 'core.DeliveryCargoCost', defaultMessage: 'Cargo Cost' }),
+        key: 'cargo_cost',
+        dataIndex: 'cargo_cost',
         render: (text, record) => ({
-          children: record.truckLength,
-          props: {},
-          __style__: {
-            h: 'center',
-            v: 'center',
-          },
-        }),
-      },
-      {
-        title: formatMessage({
-          id: 'core.transport_services.AdvancedDeliveryAddress',
-          defaultMessage: 'Advanced unloading address',
-        }),
-        key: 'adv_container_delivery_address',
-        dataIndex: 'adv_container_delivery_address',
-        render: (text, record) => {
-          let row_span = 0;
-          if (record?.cnt_position === 'first') row_span = record?.cnt_count;
-          return {
-            children: record.adv_container_delivery_address?.name,
-            props: { rowSpan: row_span },
-          };
-        },
-      },
-      {
-        title: formatMessage({ id: 'core.ContainerDWeight', defaultMessage: 'Container Weight' }),
-        key: 'cnt_weight',
-        dataIndex: 'cnt_weight',
-        render: (text, record) => ({
-          children: record.cnt_weight,
-          props: {},
-          __style__: {
-            h: 'center',
-            v: 'center',
-          },
-        }),
-      },
-      {
-        title: formatMessage({ id: 'core.ContainerDLength', defaultMessage: 'Container Length' }),
-        key: 'cnt_length',
-        dataIndex: 'cnt_length',
-        render: (text, record) => ({
-          children: record.cnt_length,
+          children: record.truckWeight,
           props: {},
           __style__: {
             h: 'center',
@@ -422,11 +423,11 @@ const DownloadDeliveryXLSX = (props) => {
         }),
       },
       {
-        title: formatMessage({ id: 'core.LoadUnload', defaultMessage: 'Load/Unload' }),
-        key: 'load_unload',
-        dataIndex: 'load_unload',
+        title: formatMessage({ id: 'core.ContainerDWeight', defaultMessage: 'Container Weight' }),
+        key: 'cnt_weight',
+        dataIndex: 'cnt_weight',
         render: (text, record) => ({
-          children: record.load_unload,
+          children: record.cnt_weight,
           props: {},
           __style__: {
             h: 'center',
@@ -504,6 +505,35 @@ const DownloadDeliveryXLSX = (props) => {
         colSpan: 0,
       },
       {
+        title: formatMessage({
+          id: 'core.transport_services.AdvancedDeliveryAddress',
+          defaultMessage: 'Advanced unloading address',
+        }),
+        key: 'adv_container_delivery_address',
+        dataIndex: 'adv_container_delivery_address',
+        render: (text, record) => {
+          let row_span = 0;
+          if (record?.cnt_position === 'first') row_span = record?.cnt_count;
+          return {
+            children: record.adv_container_delivery_address?.name,
+            props: { rowSpan: row_span },
+          };
+        },
+      },
+      {
+        title: formatMessage({ id: 'core.AdvAddressSumm', defaultMessage: 'Advanced Address Summ' }),
+        key: 'adv_address_summ',
+        dataIndex: 'adv_address_summ',
+        render: (text, record) => ({
+          children: record.adv_address_summ,
+          props: {},
+          __style__: {
+            h: 'center',
+            v: 'center',
+          },
+        }),
+      },
+      {
         title: formatMessage({ id: 'core.Income', defaultMessage: 'Income' }),
         key: 'income',
         dataIndex: 'income',
@@ -522,32 +552,6 @@ const DownloadDeliveryXLSX = (props) => {
         dataIndex: 'consumption',
         render: (text, record) => ({
           children: record.consumption,
-          props: {},
-          __style__: {
-            h: 'center',
-            v: 'center',
-          },
-        }),
-      },
-      {
-        title: formatMessage({ id: 'core.AdvAddressSumm', defaultMessage: 'Advanced Address Summ' }),
-        key: 'adv_address_summ',
-        dataIndex: 'adv_address_summ',
-        render: (text, record) => ({
-          children: record.adv_address_summ,
-          props: {},
-          __style__: {
-            h: 'center',
-            v: 'center',
-          },
-        }),
-      },
-      {
-        title: formatMessage({ id: 'core.Profit', defaultMessage: 'Profit' }),
-        key: 'profit',
-        dataIndex: 'profit',
-        render: (text, record) => ({
-          children: record.profit,
           props: {},
           __style__: {
             h: 'center',
@@ -580,6 +584,40 @@ const DownloadDeliveryXLSX = (props) => {
             v: 'center',
           },
         }),
+      },
+      {
+        title: formatMessage({ id: 'core.Profit', defaultMessage: 'Profit' }),
+        key: 'profit',
+        dataIndex: 'profit',
+        render: (text, record) => ({
+          children: record.profit,
+          props: {},
+          __style__: {
+            h: 'center',
+            v: 'center',
+          },
+        }),
+      },
+      {
+        title: formatMessage({
+          id: 'core.Comment',
+          defaultMessage: 'Comment',
+        }),
+        key: 'comment',
+        dataIndex: 'comment',
+        render: (text, record) => {
+          let row_span = 0;
+          if (record?.cnt_position === 'first') row_span = record?.cnt_count;
+          return {
+            children: record?.cnt_position === 'first'
+            ? record.app_comment : '',
+            props: { rowSpan: row_span },
+            __style__: {
+              h: 'center',
+              v: 'center',
+            },
+          };
+        },
       },
       {
         title: formatMessage({ id: 'core.Comment', defaultMessage: 'Comment' }),
@@ -738,6 +776,7 @@ const DownloadDeliveryXLSX = (props) => {
             unloading_address: dataSourceApp[i].all_data?.point2,
             timeStart: dataSourceApp[i].all_data?.timeStart,
             container_delivery_address: dataSourceApp[i].all_data?.point4,
+            container_delivery_stok: '',
             id: dataSourceApp[i].id,
             truck_weight: dataSourceApp[i].all_data?.truckWeight || '',
             truck_length: dataSourceApp[i].all_data?.truckLength || '',
@@ -765,6 +804,9 @@ const DownloadDeliveryXLSX = (props) => {
             upd_date: dataSourceApp[i].containers[j].upd_date,
             profit: dataSourceApp[i].containers[j].profit,
             comment: dataSourceApp[i].containers[j].comment,
+            payment_order: dataSourceApp[i].containers[j].payment_order,
+            cargo_name: '',
+            cargo_cost: '',
             app_comment: dataSourceApp[i].all_data?.comment || ''
           });
         }
