@@ -455,6 +455,7 @@ export default {
   'core.transport_services.DriverFIO': 'ФИО водителя',
   'core.transport_services.DriverPhone': 'Телефон водителя',
   'core.transport_services.DriverData': 'Данные водителя',
+  'core.transport_services.ContainerCargoName': 'Контейнер / Груз',
   'core.delivery.start_point': 'Адрес постановки контейнера',
   'core.delivery.middle_point_1': 'Адрес выгрузки/погрузки груза',
   'core.delivery.middle_point_2': 'Адрес выгрузки/погрузки груза',
@@ -825,4 +826,5 @@ export default {
   'core.DeliveryCargoName': 'Наименование груза',
   'core.DeliveryCargoCost': 'Стоимость груза',
   'core.DeliveryContainerWeight': 'Вес контейнера / груза',
+  'core.Transfer': 'Перемещение КТК',
 };

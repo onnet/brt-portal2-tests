@@ -140,6 +140,43 @@ const TransportServices = (props) => {
   const columns_applications = [
     {
       title: formatMessage({
+        id: 'core.transport_services.ContainerCargoName',
+        defaultMessage: 'Container / Cargo name',
+      }),
+      key: 'application_state',
+      //    render: (text, record) => <span>{record.application_state}</span>,
+      render: (text, record) =>
+        <div style={{ color: redux_state.settings.primaryColor, cursor: 'pointer' }}>
+        {record.all_data?.container ? record.all_data?.container
+          : record.all_data?.cargo ? record.all_data?.cargo : ''
+
+        
+        }
+        </div>
+      ,
+      align: 'center',
+      onCell: (record) => {
+        return {
+          onClick: () => {
+            if (record.all_data?.container) {
+              console.log(record);
+              if (record.containers && Array.isArray(record.containers)) {
+                setSelectedContainerForApp(record);
+                onDrawerContainerOpen(record.containers.find((x) => x.name === record.all_data?.container));
+              }
+            } else if (record.all_data?.cargo) {
+              console.log('Cargo selected', record);
+            //  setSelectedContainerForApp(dataSourceApp.find((x) => x.id === record.app_id));
+            //  onDrawerCargoOpen(record.cargoes);
+            } else {
+              console.log("Haven't containers and cargoes", record);
+            }
+          },
+        };
+      },
+    },
+    {
+      title: formatMessage({
         id: 'core.transport_services.Application_state',
         defaultMessage: 'State',
       }),
@@ -362,16 +399,6 @@ const TransportServices = (props) => {
       },
     },
     {
-      title: formatMessage({ id: 'core.ContainerDWeight', defaultMessage: 'Container Weight' }),
-      key: 'brutto_weight',
-      render: (text, record) => record.brutto_weight,
-    },
-    {
-      title: formatMessage({ id: 'core.ContainerDLength', defaultMessage: 'Container Length' }),
-      key: 'cnt_length',
-      render: (text, record) => record.cnt_length,
-    },
-    {
       title: formatMessage({
         id: 'core.transport_services.DeliveryCompany',
         defaultMessage: 'Delivery Company',
@@ -410,6 +437,28 @@ const TransportServices = (props) => {
       render: (text, record) => record.truck_number || '',
     },
     {
+      title: formatMessage({ id: 'core.PaymentOrder', defaultMessage: 'Payment order #' }),
+      key: 'payment_order',
+      render: (text, record) => record.payment_order || '',
+    },
+    {
+      title: formatMessage({ id: 'core.LoadUnload', defaultMessage: 'Load/Unload' }),
+      key: 'load_unload',
+      render: (text, record) => {
+        if (record.load_unload === 'load')
+          return formatMessage({ id: 'core.Load', defaultMessage: 'Load' });
+        if (record.load_unload === 'unload')
+          return formatMessage({ id: 'core.Unload', defaultMessage: 'Unload' });
+        if (record.load_unload === 'not_set') return '';
+        return record.load_unload || '';
+      },
+    },
+    {
+      title: formatMessage({ id: 'core.ContainerDLength', defaultMessage: 'Container Length' }),
+      key: 'cnt_length',
+      render: (text, record) => record.cnt_length,
+    },
+    {
       title: formatMessage({ id: 'core.CargoWeight', defaultMessage: 'CargoWeight (netto)' }),
       key: 'cargo_weight',
       render: (text, record) => record.cargo_weight || '',
@@ -424,18 +473,6 @@ const TransportServices = (props) => {
           return formatMessage({ id: 'core.Loaded', defaultMessage: 'Loaded' });
         if (record.empty_load === 'not_set') return '';
         return record.empty_load || '';
-      },
-    },
-    {
-      title: formatMessage({ id: 'core.LoadUnload', defaultMessage: 'Load/Unload' }),
-      key: 'load_unload',
-      render: (text, record) => {
-        if (record.load_unload === 'load')
-          return formatMessage({ id: 'core.Load', defaultMessage: 'Load' });
-        if (record.load_unload === 'unload')
-          return formatMessage({ id: 'core.Unload', defaultMessage: 'Unload' });
-        if (record.load_unload === 'not_set') return '';
-        return record.load_unload || '';
       },
     },
     {
@@ -502,6 +539,11 @@ const TransportServices = (props) => {
       key: 'comment',
       render: (text, record) => record.comment || '',
     },
+    {
+      title: formatMessage({ id: 'core.ContainerDWeight', defaultMessage: 'Container Weight' }),
+      key: 'brutto_weight',
+      render: (text, record) => record.brutto_weight,
+    }
   ];
 
   return (
@@ -598,7 +640,7 @@ const TransportServices = (props) => {
                   scroll={{ x: true }}
                   key={`container_${record.id}`}
                   rowKey={(record) => `request_${record.id}`}
-                  dataSource={record.containers}
+                  dataSource={record.containers?.length > 0 ? record.containers.slice(0,1) : []}
                   columns={columns_containers}
                 />
               );

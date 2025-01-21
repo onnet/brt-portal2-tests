@@ -562,6 +562,7 @@ export default {
   'core.transport_services.DriverFIO': 'Driver FIO',
   'core.transport_services.DriverPhone': 'Driver Phone',
   'core.transport_services.DriverData': 'Driver Data',
+  'core.transport_services.ContainerCargoName': 'Container / Cargo',
   'core.delivery.start_point': 'Container delivery address',
   'core.delivery.middle_point_1': 'Unloading/loading address of cargo',
   'core.delivery.middle_point_2': 'Unloading/loading address of cargo',
