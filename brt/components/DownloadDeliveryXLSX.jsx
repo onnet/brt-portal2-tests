@@ -406,7 +406,7 @@ const DownloadDeliveryXLSX = (props) => {
         key: 'cargo_name',
         dataIndex: 'cargo_name',
         render: (text, record) => ({
-          children: record.truckWeight,
+          children: record.cargo_name,
           props: {},
           __style__: {
             h: 'center',
@@ -419,7 +419,7 @@ const DownloadDeliveryXLSX = (props) => {
         key: 'cargo_cost',
         dataIndex: 'cargo_cost',
         render: (text, record) => ({
-          children: record.truckWeight,
+          children: record.cargo_cost,
           props: {},
           __style__: {
             h: 'center',
@@ -448,7 +448,7 @@ const DownloadDeliveryXLSX = (props) => {
         key: 'cnt_weight',
         dataIndex: 'cnt_weight',
         render: (text, record) => ({
-          children: record.cnt_weight,
+          children: record.cargo_weight !== '' ? record.cargo_weight : record.cnt_weight,
           props: {},
           __style__: {
             h: 'center',
@@ -642,7 +642,7 @@ const DownloadDeliveryXLSX = (props) => {
           };
         },
       },
-      {
+/*      {
         title: formatMessage({ id: 'core.Comment', defaultMessage: 'Comment' }),
         key: 'comment',
         dataIndex: 'comment',
@@ -654,7 +654,7 @@ const DownloadDeliveryXLSX = (props) => {
             v: 'center',
           },
         }),
-      },
+      }, */
       {
         title: formatMessage({
           id: 'core.transport_services.LastEditDate',
@@ -829,6 +829,7 @@ const DownloadDeliveryXLSX = (props) => {
             payment_order: dataSourceApp[i].containers[j].payment_order,
             cargo_name: '',
             cargo_cost: '',
+            cargo_weight: '',
             app_comment: dataSourceApp[i].all_data?.comment || '',
           });
         }

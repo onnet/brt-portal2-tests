@@ -36,6 +36,8 @@ const TransportServicesDrawerData = (props) => {
         brutto_weight: selectedApplicationContainer.brutto_weight,
         cnt_length: selectedApplicationContainer.cnt_length,
         cargo_weight: selectedApplicationContainer.cargo_weight,
+        cargo_name: selectedApplicationContainer.cargo_name,
+        cargo_cost: selectedApplicationContainer.cargo_cost,
         truck_number: selectedApplicationContainer.truck_number,
         driver_fio: selectedApplicationContainer.driver_fio,
         driver_phone: selectedApplicationContainer.driver_phone,
@@ -43,6 +45,7 @@ const TransportServicesDrawerData = (props) => {
         delivery_company: selectedApplicationContainer.delivery_company,
         empty_load: selectedApplicationContainer.empty_load || 'not_set',
         load_unload: selectedApplicationContainer.load_unload || 'not_set',
+        payment_order: selectedApplicationContainer.payment_order || '',
         bid: selectedApplicationContainer.bid || '',
         download_hour: selectedApplicationContainer.download_hour || '',
         download_summ: selectedApplicationContainer.download_summ || '',
@@ -54,7 +57,7 @@ const TransportServicesDrawerData = (props) => {
         invoice: selectedApplicationContainer.invoice || '',
         upd_date: selectedApplicationContainer.upd_date || '',
         profit: selectedApplicationContainer.profit || '',
-        comment: selectedApplicationContainer.comment || '',
+    //    comment: selectedApplicationContainer.comment || '',
       });
     }
   }, [/*selectedApplicationContainerCount, */ selectedApplicationContainer]);
@@ -210,6 +213,8 @@ const TransportServicesDrawerData = (props) => {
             brutto_weight: selectedApplicationContainer.brutto_weight,
             cnt_length: selectedApplicationContainer.cnt_length,
             cargo_weight: selectedApplicationContainer.cargo_weight,
+            cargo_name: selectedApplicationContainer.cargo_name,
+            cargo_cost: selectedApplicationContainer.cargo_cost,
             truck_number: selectedApplicationContainer.truck_number,
             driver_fio: selectedApplicationContainer.driver_fio,
             driver_phone: selectedApplicationContainer.driver_phone,
@@ -217,6 +222,7 @@ const TransportServicesDrawerData = (props) => {
             delivery_company: selectedApplicationContainer.delivery_company,
             empty_load: selectedApplicationContainer.empty_load || 'not_set',
             load_unload: selectedApplicationContainer.load_unload || 'not_set',
+            payment_order: selectedApplicationContainer.payment_order || '',
             bid: selectedApplicationContainer.bid || '',
             download_hour: selectedApplicationContainer.download_hour || '',
             download_summ: selectedApplicationContainer.download_summ || '',
@@ -228,68 +234,16 @@ const TransportServicesDrawerData = (props) => {
             invoice: selectedApplicationContainer.invoice || '',
             upd_date: selectedApplicationContainer.upd_date || '',
             profit: selectedApplicationContainer.profit || '',
-            comment: selectedApplicationContainer.comment || '',
+//            comment: selectedApplicationContainer.comment || '',
             //  date: dayjs(requestData.values.date).tz('Europe/Moscow'),
           }}
         >
           <Form.Item
-            name="brutto_weight"
+            name="delivery_company"
             label={formatMessage({
-              id: 'core.ContainerDWeight',
-              defaultMessage: 'Container weight',
+              id: 'core.transport_services.DeliveryCompany',
+              defaultMessage: 'Delivery Company',
             })}
-            rules={[
-              () => ({
-                validator(rule, value, callBack) {
-                  if (!value) {
-                    return Promise.resolve();
-                  }
-                  if (!/^[1-9][0-9]+$/.test(value)) {
-                    return Promise.reject('Enter a valid weight. Digit only.');
-                  }
-                  return Promise.resolve();
-                },
-              }),
-            ]}
-          >
-            <Input />
-          </Form.Item>
-          <Form.Item
-            name="cnt_length"
-            label={formatMessage({
-              id: 'core.ContainerDLength',
-              defaultMessage: 'Container length',
-            })}
-          >
-            {/* <Input
-            onChange={(e) => {
-              console.log('Container length: ', e.target.value);
-            }}
-          /> */}
-            <Select options={Container_Length_Options} />
-          </Form.Item>
-          <Form.Item
-            name="cargo_weight"
-            label={formatMessage({
-              id: 'core.CargoWeight',
-              defaultMessage: 'Cargo weight',
-            })}
-            rules={[
-              () => ({
-                validator(rule, value, callBack) {
-                  if (!value) {
-                    return Promise.resolve();
-                  }
-                  if (value === '0') {
-                    return Promise.resolve();
-                  }
-                  if (!/^[1-9][0-9]+$/.test(value)) {
-                    return Promise.reject('Enter a valid weight. Digit only.');
-                  }
-                  return Promise.resolve();
-                },
-              }),
-            ]}
           >
             <Input />
           </Form.Item>
@@ -343,13 +297,22 @@ const TransportServicesDrawerData = (props) => {
             <Input />
           </Form.Item>
           <Form.Item
-            name="delivery_company"
+            name="payment_order"
             label={formatMessage({
-              id: 'core.transport_services.DeliveryCompany',
-              defaultMessage: 'Delivery Company',
+              id: 'core.PaymentOrder',
+              defaultMessage: 'Payment Order #',
             })}
           >
             <Input />
+          </Form.Item>
+          <Form.Item
+            name="load_unload"
+            label={formatMessage({
+              id: 'core.LoadUnload',
+              defaultMessage: 'Load/Unload',
+            })}
+          >
+            <Select options={Container_Load_Options} />
           </Form.Item>
           <Form.Item
             name="empty_load"
@@ -360,14 +323,100 @@ const TransportServicesDrawerData = (props) => {
           >
             <Select options={Container_Empty_Options} />
           </Form.Item>
-          <Form.Item
-            name="load_unload"
+{/*          <Form.Item
+            name="brutto_weight"
             label={formatMessage({
-              id: 'core.LoadUnload',
-              defaultMessage: 'Load/Unload',
+              id: 'core.ContainerDWeight',
+              defaultMessage: 'Container weight',
+            })}
+            rules={[
+              () => ({
+                validator(rule, value, callBack) {
+                  if (!value) {
+                    return Promise.resolve();
+                  }
+                  if (!/^[1-9][0-9]+$/.test(value)) {
+                    return Promise.reject('Enter a valid weight. Digit only.');
+                  }
+                  return Promise.resolve();
+                },
+              }),
+            ]}
+          >
+            <Input />
+          </Form.Item> /*}
+          <Form.Item
+            name="cnt_length"
+            label={formatMessage({
+              id: 'core.ContainerDLength',
+              defaultMessage: 'Container length',
             })}
           >
-            <Select options={Container_Load_Options} />
+            {/* <Input
+            onChange={(e) => {
+              console.log('Container length: ', e.target.value);
+            }}
+          /> 
+            <Select options={Container_Length_Options} />
+          </Form.Item>*/}
+          <Form.Item
+            name="cargo_weight"
+            label={formatMessage({
+              id: 'core.CargoWeight',
+              defaultMessage: 'Cargo weight',
+            })}
+            rules={[
+              () => ({
+                validator(rule, value, callBack) {
+                  if (!value) {
+                    return Promise.resolve();
+                  }
+                  if (value === '0') {
+                    return Promise.resolve();
+                  }
+                  if (!/^[1-9][0-9]+$/.test(value)) {
+                    return Promise.reject('Enter a valid weight. Digit only.');
+                  }
+                  return Promise.resolve();
+                },
+              }),
+            ]}
+          >
+            <Input />
+          </Form.Item>
+          <Form.Item
+            name="cargo_name"
+            label={formatMessage({
+              id: 'core.DeliveryCargoName',
+              defaultMessage: 'Cargo Name',
+            })}
+          >
+            <Input />
+          </Form.Item>
+          <Form.Item
+            name="cargo_cost"
+            label={formatMessage({
+              id: 'core.DeliveryCargoCost',
+              defaultMessage: 'Cargo Cost',
+            })}
+            rules={[
+              () => ({
+                validator(rule, value, callBack) {
+                  if (!value) {
+                    return Promise.resolve();
+                  }
+                  if (value === '0') {
+                    return Promise.resolve();
+                  }
+                  if (!/^[1-9][0-9]+$/.test(value)) {
+                    return Promise.reject('Enter a valid cost. Digit only.');
+                  }
+                  return Promise.resolve();
+                },
+              }),
+            ]}
+          >
+            <Input />
           </Form.Item>
           <Form.Item
             name="bid"
@@ -568,6 +617,15 @@ const TransportServicesDrawerData = (props) => {
             <Input />
           </Form.Item>
           <Form.Item
+            name="invoice"
+            label={formatMessage({
+              id: 'core.Invoice',
+              defaultMessage: 'Invoice #',
+            })}
+          >
+            <Input />
+          </Form.Item>
+{/*          <Form.Item
             name="comment"
             label={formatMessage({
               id: 'core.Comment',
@@ -575,7 +633,7 @@ const TransportServicesDrawerData = (props) => {
             })}
           >
             <Input />
-          </Form.Item>
+          </Form.Item> */}
           <Form.Item shouldUpdate>
             {() => (
               <Button
