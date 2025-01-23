@@ -642,7 +642,7 @@ const DownloadDeliveryXLSX = (props) => {
           };
         },
       },
-/*      {
+      /*      {
         title: formatMessage({ id: 'core.Comment', defaultMessage: 'Comment' }),
         key: 'comment',
         dataIndex: 'comment',

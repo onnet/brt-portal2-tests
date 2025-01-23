@@ -38,12 +38,12 @@ const PaymentServicesDrawerData = (props) => {
         cargo_weight: selectedApplicationContainer.cargo_weight,
         cargo_name: selectedApplicationContainer.cargo_name,
         cargo_cost: selectedApplicationContainer.cargo_cost,
-/*        truck_number: selectedApplicationContainer.truck_number,
+        /*        truck_number: selectedApplicationContainer.truck_number,
         driver_fio: selectedApplicationContainer.driver_fio,
         driver_phone: selectedApplicationContainer.driver_phone,
         driver_data: selectedApplicationContainer.driver_data,
         delivery_company: selectedApplicationContainer.delivery_company,
-*/        empty_load: selectedApplicationContainer.empty_load || 'not_set',
+*/ empty_load: selectedApplicationContainer.empty_load || 'not_set',
         load_unload: selectedApplicationContainer.load_unload || 'not_set',
         payment_order: selectedApplicationContainer.payment_order || '',
         bid: selectedApplicationContainer.bid || '',
@@ -57,7 +57,7 @@ const PaymentServicesDrawerData = (props) => {
         invoice: selectedApplicationContainer.invoice || '',
         upd_date: selectedApplicationContainer.upd_date || '',
         profit: selectedApplicationContainer.profit || '',
-    //    comment: selectedApplicationContainer.comment || '',
+        //    comment: selectedApplicationContainer.comment || '',
       });
     }
   }, [/*selectedApplicationContainerCount, */ selectedApplicationContainer]);
@@ -215,12 +215,12 @@ const PaymentServicesDrawerData = (props) => {
             cargo_weight: selectedApplicationContainer.cargo_weight,
             cargo_name: selectedApplicationContainer.cargo_name,
             cargo_cost: selectedApplicationContainer.cargo_cost,
-/*            truck_number: selectedApplicationContainer.truck_number,
+            /*            truck_number: selectedApplicationContainer.truck_number,
             driver_fio: selectedApplicationContainer.driver_fio,
             driver_phone: selectedApplicationContainer.driver_phone,
             driver_data: selectedApplicationContainer.driver_data,
             delivery_company: selectedApplicationContainer.delivery_company,
-*/            empty_load: selectedApplicationContainer.empty_load || 'not_set',
+*/ empty_load: selectedApplicationContainer.empty_load || 'not_set',
             load_unload: selectedApplicationContainer.load_unload || 'not_set',
             payment_order: selectedApplicationContainer.payment_order || '',
             bid: selectedApplicationContainer.bid || '',
@@ -234,11 +234,11 @@ const PaymentServicesDrawerData = (props) => {
             invoice: selectedApplicationContainer.invoice || '',
             upd_date: selectedApplicationContainer.upd_date || '',
             profit: selectedApplicationContainer.profit || '',
-//            comment: selectedApplicationContainer.comment || '',
+            //            comment: selectedApplicationContainer.comment || '',
             //  date: dayjs(requestData.values.date).tz('Europe/Moscow'),
           }}
         >
-{/*          <Form.Item
+          {/*          <Form.Item
             name="delivery_company"
             label={formatMessage({
               id: 'core.transport_services.DeliveryCompany',
@@ -296,7 +296,8 @@ const PaymentServicesDrawerData = (props) => {
           >
             <Input />
           </Form.Item>
-*/}          <Form.Item
+*/}{' '}
+          <Form.Item
             name="payment_order"
             label={formatMessage({
               id: 'core.PaymentOrder',
@@ -323,7 +324,7 @@ const PaymentServicesDrawerData = (props) => {
           >
             <Select options={Container_Empty_Options} />
           </Form.Item>
-{/*          <Form.Item
+          {/*          <Form.Item
             name="brutto_weight"
             label={formatMessage({
               id: 'core.ContainerDWeight',
@@ -625,7 +626,7 @@ const PaymentServicesDrawerData = (props) => {
           >
             <Input />
           </Form.Item>
-{/*          <Form.Item
+          {/*          <Form.Item
             name="comment"
             label={formatMessage({
               id: 'core.Comment',

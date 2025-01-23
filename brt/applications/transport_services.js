@@ -1,5 +1,5 @@
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
-import { InfoCircleOutlined, PlusCircleOutlined, EditOutlined, TruckOutlined } from '@ant-design/icons';
+import { EditOutlined, PlusCircleOutlined, TruckOutlined } from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
 import { Card, DatePicker, Flex, Radio, Table } from 'antd';
 import { useEffect, useState } from 'react';
@@ -18,8 +18,8 @@ import ContainerDrawerDelivery from '../components/ContainerDrawerDelivery';
 import DownloadDeliveryXLSX from '../components/DownloadDeliveryXLSX';
 import PageContainerExtra from '../components/PageContainerExtra';
 import styles from '../style.less';
-import TransportServicesDrawer from './TransportServicesDrawer';
 import PaymentServicesDrawer from './PaymentServicesDrawer';
+import TransportServicesDrawer from './TransportServicesDrawer';
 //import { columns } from './containers/columns_lookup';
 
 const { RangePicker } = DatePicker;
@@ -39,8 +39,10 @@ const TransportServices = (props) => {
   const [selectedApplicationContainer, setSelectedApplicationContainer] = useState(false);
   const [isCntDrawerDeliveryContainerVisible, setIsCntDrawerDeliveryContainerVisible] =
     useState(false);
-  const [isCntPaymentDrawerDeliveryContainerVisible, setIsCntPaymentDrawerDeliveryContainerVisible] =
-    useState(false);
+  const [
+    isCntPaymentDrawerDeliveryContainerVisible,
+    setIsCntPaymentDrawerDeliveryContainerVisible,
+  ] = useState(false);
   const [drawerContainerLoading, setDrawerContainerLoading] = useState(true);
   const [updateContainerData, setUpdateContainerData] = useState(false);
   const redux_state = getDvaApp()._store.getState();
@@ -94,8 +96,8 @@ const TransportServices = (props) => {
   };
 
   const onDrawerContainerOpen = (record) => {
-        setSelectedApplicationContainer(record);
-        setIsCntDrawerDeliveryContainerVisible(true);
+    setSelectedApplicationContainer(record);
+    setIsCntDrawerDeliveryContainerVisible(true);
   };
 
   const onDrawerPaymentContainerOpen = (record) => {
@@ -170,12 +172,14 @@ const TransportServices = (props) => {
                 if (record.containers && Array.isArray(record.containers)) {
                   console.log(record);
                   setSelectedContainerForApp(record);
-                  onDrawerContainerOpen(record.containers.find((x) => x.name === record.all_data?.container));
+                  onDrawerContainerOpen(
+                    record.containers.find((x) => x.name === record.all_data?.container),
+                  );
                 }
               } else if (record.all_data?.cargo) {
                 console.log('Cargo selected', record);
-              //  setSelectedContainerForApp(dataSourceApp.find((x) => x.id === record.app_id));
-              //  onDrawerCargoOpen(record.cargoes);
+                //  setSelectedContainerForApp(dataSourceApp.find((x) => x.id === record.app_id));
+                //  onDrawerCargoOpen(record.cargoes);
               } else {
                 console.log("Haven't containers and cargoes", record);
               }
@@ -191,15 +195,15 @@ const TransportServices = (props) => {
       }),
       key: 'application_state',
       //    render: (text, record) => <span>{record.application_state}</span>,
-      render: (text, record) =>
+      render: (text, record) => (
         <div style={{ color: redux_state.settings.primaryColor, cursor: 'pointer' }}>
-        {record.all_data?.container ? record.all_data?.container
-          : record.all_data?.cargo ? record.all_data?.cargo : ''
-
-        
-        }
+          {record.all_data?.container
+            ? record.all_data?.container
+            : record.all_data?.cargo
+            ? record.all_data?.cargo
+            : ''}
         </div>
-      ,
+      ),
       align: 'center',
       onCell: (record) => {
         return {
@@ -208,12 +212,14 @@ const TransportServices = (props) => {
               console.log(record);
               if (record.containers && Array.isArray(record.containers)) {
                 setSelectedContainerForApp(record);
-                onDrawerPaymentContainerOpen(record.containers.find((x) => x.name === record.all_data?.container));
+                onDrawerPaymentContainerOpen(
+                  record.containers.find((x) => x.name === record.all_data?.container),
+                );
               }
             } else if (record.all_data?.cargo) {
               console.log('Cargo selected', record);
-            //  setSelectedContainerForApp(dataSourceApp.find((x) => x.id === record.app_id));
-            //  onDrawerCargoOpen(record.cargoes);
+              //  setSelectedContainerForApp(dataSourceApp.find((x) => x.id === record.app_id));
+              //  onDrawerCargoOpen(record.cargoes);
             } else {
               console.log("Haven't containers and cargoes", record);
             }
@@ -360,12 +366,12 @@ const TransportServices = (props) => {
         }
       },
     },
-/*    {
+    /*    {
       title: formatMessage({ id: 'core.Weight', defaultMessage: 'Weight' }),
       key: 'brutto_weight',
       render: (text, record) => record.all_data?.truckWeight,
     }, */
-/*    {
+    /*    {
       title: formatMessage({ id: 'core.Length', defaultMessage: 'Length' }),
       key: 'cnt_length',
       render: (text, record) => record.all_data?.truckLength,
@@ -410,7 +416,7 @@ const TransportServices = (props) => {
   ];
 
   const columns_containers = [
-/*    {
+    /*    {
       title: formatMessage({
         id: 'core.Container',
         defaultMessage: 'Container',
@@ -439,10 +445,12 @@ const TransportServices = (props) => {
       }),
       key: 'delivery_company',
       dataIndex: 'delivery_company',
-      render: (text, record) =>
+      render: (text, record) => (
         <div style={{ color: redux_state.settings.primaryColor, cursor: 'pointer' }}>
-          { record.delivery_company || formatMessage({ id: 'core.FillIn', defaultMessage: 'Fill in' }) }
-        </div>,
+          {record.delivery_company ||
+            formatMessage({ id: 'core.FillIn', defaultMessage: 'Fill in' })}
+        </div>
+      ),
       onCell: (record) => {
         return {
           onClick: () => {
@@ -508,14 +516,14 @@ const TransportServices = (props) => {
       key: 'cargo_name',
       dataIndex: 'cargo_name',
       render: (text, record) => record.cargo_name,
-      hidden: true
+      hidden: true,
     },
     {
       title: formatMessage({ id: 'core.DeliveryCargoCost', defaultMessage: 'Cargo Cost' }),
       key: 'cargo_cost',
       dataIndex: 'cargo_cost',
       render: (text, record) => record.cargo_cost,
-      hidden: true
+      hidden: true,
     },
     {
       title: formatMessage({ id: 'core.EmptyLoaded', defaultMessage: 'Empty/Loaded' }),
@@ -537,15 +545,16 @@ const TransportServices = (props) => {
       key: 'cnt_weight',
       dataIndex: 'cnt_weight',
       render: (text, record) => record.cargo_weight,
-      hidden: (text, record) => record.cargo_weight === undefined || record.cargo_weight === ''
+      hidden: (text, record) => record.cargo_weight === undefined || record.cargo_weight === '',
     },
     {
       title: formatMessage({ id: 'core.Bid', defaultMessage: 'Bid' }),
       key: 'bid',
-      render: (text, record) => 
+      render: (text, record) => (
         <div style={{ color: redux_state.settings.primaryColor, cursor: 'pointer' }}>
-          { record.bid || formatMessage({ id: 'core.FillIn', defaultMessage: 'Fill in' }) }
-        </div>,
+          {record.bid || formatMessage({ id: 'core.FillIn', defaultMessage: 'Fill in' })}
+        </div>
+      ),
       onCell: (record) => {
         return {
           onClick: () => {
@@ -605,12 +614,12 @@ const TransportServices = (props) => {
       key: 'profit',
       render: (text, record) => record.profit || '',
     },
-/*    {
+    /*    {
       title: formatMessage({ id: 'core.Comment', defaultMessage: 'Comment' }),
       key: 'comment',
       render: (text, record) => record.comment || '',
     }, */
-/*    {
+    /*    {
       title: formatMessage({ id: 'core.ContainerDWeight', defaultMessage: 'Container Weight' }),
       key: 'brutto_weight',
       render: (text, record) => record.brutto_weight,
@@ -711,7 +720,7 @@ const TransportServices = (props) => {
                   scroll={{ x: true }}
                   key={`container_${record.id}`}
                   rowKey={(record) => `request_${record.id}`}
-                  dataSource={record.containers?.length > 0 ? record.containers.slice(0,1) : []}
+                  dataSource={record.containers?.length > 0 ? record.containers.slice(0, 1) : []}
                   columns={columns_containers}
                 />
               );
@@ -750,7 +759,9 @@ const TransportServices = (props) => {
           selectedApplicationContainer={selectedApplicationContainer}
           onDrawerPaymentDeliveryContainerClose={onDrawerPaymentDeliveryContainerClose}
           isCntPaymentDrawerDeliveryContainerVisible={isCntPaymentDrawerDeliveryContainerVisible}
-          setIsCntPaymentDrawerDeliveryContainerVisible={setIsCntPaymentDrawerDeliveryContainerVisible}
+          setIsCntPaymentDrawerDeliveryContainerVisible={
+            setIsCntPaymentDrawerDeliveryContainerVisible
+          }
           drawerContainerLoading={drawerContainerLoading}
           setDrawerContainerLoading={setDrawerContainerLoading}
           setUpdateContainerData={setUpdateContainerData}
