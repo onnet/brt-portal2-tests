@@ -1107,34 +1107,6 @@ const ContainerDrawer = (props) => {
                               hoverable
                               className={styles.card}
                               {...cardProps}
-                              key="cntmanualoverrides11"
-                            >
-                              <Card.Meta
-                                description={
-                                  <MaybeDangerousSelector
-                                    selectedContainer={selectedContainer}
-                                    setContainerState={setContainerState}
-                                    maybe_account_id={maybe_account_id}
-                                    setSwitchChange={setSwitchChange}
-                                    setSwitchSelect={setSwitchSelect}
-                                    setSwitchComment={setSwitchComment}
-                                    setSwitchCommentForChange={setSwitchCommentForChange}
-                                    setSwitchStatusForChange={setSwitchStatusForChange}
-                                    switchStatusForChange={switchStatusForChange}
-                                    switchCommentForChange={switchCommentForChange}
-                                    optionsForSwitchCheck={optionsForSwitchCheck}
-                                    setSwitchEvent={setSwitchEvent}
-                                    optionsForSwitchCheckCancel={optionsForSwitchCheckCancel}
-                                  />
-                                }
-                              />
-                            </Card>
-                          </Col>
-                          <Col span={12}>
-                            <Card
-                              hoverable
-                              className={styles.card}
-                              {...cardProps}
                               key="cntmanualoverrides12"
                             >
                               <Card.Meta
@@ -1158,8 +1130,6 @@ const ContainerDrawer = (props) => {
                               />
                             </Card>
                           </Col>
-                        </Row>
-                        <Row gutter={16}>
                           <Col span={12}>
                             <Card
                               hoverable
@@ -1188,6 +1158,8 @@ const ContainerDrawer = (props) => {
                               />
                             </Card>
                           </Col>
+                        </Row>
+                        <Row gutter={16}>
                           <Col span={12}>
                             <Card
                               hoverable
@@ -1216,8 +1188,6 @@ const ContainerDrawer = (props) => {
                               />
                             </Card>
                           </Col>
-                        </Row>
-                        <Row gutter={16}>
                           <Col span={12}>
                             <Card
                               hoverable
@@ -1228,6 +1198,36 @@ const ContainerDrawer = (props) => {
                               <Card.Meta
                                 description={
                                   <ManualNoCntDepartureServices
+                                    selectedContainer={selectedContainer}
+                                    setContainerState={setContainerState}
+                                    maybe_account_id={maybe_account_id}
+                                    setSwitchChange={setSwitchChange}
+                                    setSwitchSelect={setSwitchSelect}
+                                    setSwitchComment={setSwitchComment}
+                                    setSwitchCommentForChange={setSwitchCommentForChange}
+                                    setSwitchStatusForChange={setSwitchStatusForChange}
+                                    switchStatusForChange={switchStatusForChange}
+                                    switchCommentForChange={switchCommentForChange}
+                                    optionsForSwitchCheck={optionsForSwitchCheck}
+                                    setSwitchEvent={setSwitchEvent}
+                                    optionsForSwitchCheckCancel={optionsForSwitchCheckCancel}
+                                  />
+                                }
+                              />
+                            </Card>
+                          </Col>
+                        </Row>
+                        <Row gutter={16}>
+                          <Col span={12}>
+                            <Card
+                              hoverable
+                              className={styles.card}
+                              {...cardProps}
+                              key="cntmanualoverrides11"
+                            >
+                              <Card.Meta
+                                description={
+                                  <MaybeDangerousSelector
                                     selectedContainer={selectedContainer}
                                     setContainerState={setContainerState}
                                     maybe_account_id={maybe_account_id}
