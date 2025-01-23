@@ -140,7 +140,9 @@ const TransportServicesDrawerData = (props) => {
       let DataBag = {
         containers: containers,
         account_id: selectedContainer.account_id,
-        values: values
+        delivery: {
+          name: values.delivery
+        }
       };
       setDrawerLoading(true);
       zbrtLastMileDeliveryApplicationDelivery({
@@ -185,7 +187,7 @@ const TransportServicesDrawerData = (props) => {
       loading={drawerLoading}
     >
       <Card hoverable className={styles.card} {...cardProps}>
-        { !selectedContainer.delivery?.id ?
+        { !selectedContainer.delivery?.name ?
           <Form
             form={form_delivery_service}
             name="delivery_service"

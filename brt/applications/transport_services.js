@@ -441,7 +441,7 @@ const TransportServices = (props) => {
       dataIndex: 'delivery_company',
       render: (text, record) =>
         <div style={{ color: redux_state.settings.primaryColor, cursor: 'pointer' }}>
-          { record.delivery_company || 'Select' }
+          { record.delivery_company || formatMessage({ id: 'core.FillIn', defaultMessage: 'Fill in' }) }
         </div>,
       onCell: (record) => {
         return {
@@ -542,7 +542,18 @@ const TransportServices = (props) => {
     {
       title: formatMessage({ id: 'core.Bid', defaultMessage: 'Bid' }),
       key: 'bid',
-      render: (text, record) => record.bid || '',
+      render: (text, record) => 
+        <div style={{ color: redux_state.settings.primaryColor, cursor: 'pointer' }}>
+          { record.bid || formatMessage({ id: 'core.FillIn', defaultMessage: 'Fill in' }) }
+        </div>,
+      onCell: (record) => {
+        return {
+          onClick: () => {
+            setSelectedContainerForApp(dataSourceApp.find((x) => x.id === record.app_id));
+            onDrawerPaymentContainerOpen(record);
+          },
+        };
+      },
     },
     {
       title: formatMessage({ id: 'core.DowntimeHour', defaultMessage: 'Downtime' }),
