@@ -1123,6 +1123,13 @@ export function zbrtLastMileDeliveryApplication(params) {
   );
 }
 
+export function zbrtLastMileDeliveryApplicationDelivery(params) {
+  return kzRequest(
+    `${accountsUrl(params)}/zbrt_last_mile_delivery_applications/${params.application_id}/delivery`,
+    params,
+  );
+}
+
 export function zbrtCustomsWarehouseApplications(params) {
   if (params.method === 'PUT' || params.method === 'POST') {
     return kzRequest(`${accountsUrl(params)}/zbrt_customs_warehouse_applications`, params);

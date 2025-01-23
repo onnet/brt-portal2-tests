@@ -1,5 +1,5 @@
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
-import { InfoCircleOutlined, PlusCircleOutlined } from '@ant-design/icons';
+import { InfoCircleOutlined, PlusCircleOutlined, EditOutlined, TruckOutlined } from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
 import { Card, DatePicker, Flex, Radio, Table } from 'antd';
 import { useEffect, useState } from 'react';
@@ -19,6 +19,7 @@ import DownloadDeliveryXLSX from '../components/DownloadDeliveryXLSX';
 import PageContainerExtra from '../components/PageContainerExtra';
 import styles from '../style.less';
 import TransportServicesDrawer from './TransportServicesDrawer';
+import PaymentServicesDrawer from './PaymentServicesDrawer';
 //import { columns } from './containers/columns_lookup';
 
 const { RangePicker } = DatePicker;
@@ -37,6 +38,8 @@ const TransportServices = (props) => {
   const [drawerLoading, setDrawerLoading] = useState(true);
   const [selectedApplicationContainer, setSelectedApplicationContainer] = useState(false);
   const [isCntDrawerDeliveryContainerVisible, setIsCntDrawerDeliveryContainerVisible] =
+    useState(false);
+  const [isCntPaymentDrawerDeliveryContainerVisible, setIsCntPaymentDrawerDeliveryContainerVisible] =
     useState(false);
   const [drawerContainerLoading, setDrawerContainerLoading] = useState(true);
   const [updateContainerData, setUpdateContainerData] = useState(false);
@@ -91,18 +94,29 @@ const TransportServices = (props) => {
   };
 
   const onDrawerContainerOpen = (record) => {
+        setSelectedApplicationContainer(record);
+        setIsCntDrawerDeliveryContainerVisible(true);
+  };
+
+  const onDrawerPaymentContainerOpen = (record) => {
     //  setSelectedApplication(record);
     setSelectedApplicationContainer(record);
-    setIsCntDrawerDeliveryContainerVisible(true);
+    setIsCntPaymentDrawerDeliveryContainerVisible(true);
   };
 
   const onDrawerDeliveryClose = () => {
     setIsCntDrawerDeliveryVisible(false);
-    setSelectedApplicationContainer(false);
+    setSelectedApplication(false);
   };
 
   const onDrawerDeliveryContainerClose = () => {
+    setSelectedApplication(false);
     setIsCntDrawerDeliveryContainerVisible(false);
+    setSelectedApplicationContainer(false);
+  };
+
+  const onDrawerPaymentDeliveryContainerClose = () => {
+    setIsCntPaymentDrawerDeliveryContainerVisible(false);
     setSelectedApplicationContainer(false);
   };
 
@@ -139,6 +153,38 @@ const TransportServices = (props) => {
 
   const columns_applications = [
     {
+      title: '',
+      key: 'info',
+      render: (text, record) => (
+        <Flex>
+          <EditOutlined
+            style={{ color: settings.primaryColor, marginLeft: '1em' }}
+            onClick={() => {
+              onDrawerDeliveryOpen(record);
+            }}
+          />
+          <TruckOutlined
+            style={{ color: settings.primaryColor, marginLeft: '1em' }}
+            onClick={() => {
+              if (record.all_data?.container) {
+                if (record.containers && Array.isArray(record.containers)) {
+                  console.log(record);
+                  setSelectedContainerForApp(record);
+                  onDrawerContainerOpen(record.containers.find((x) => x.name === record.all_data?.container));
+                }
+              } else if (record.all_data?.cargo) {
+                console.log('Cargo selected', record);
+              //  setSelectedContainerForApp(dataSourceApp.find((x) => x.id === record.app_id));
+              //  onDrawerCargoOpen(record.cargoes);
+              } else {
+                console.log("Haven't containers and cargoes", record);
+              }
+            }}
+          />
+        </Flex>
+      ),
+    },
+    {
       title: formatMessage({
         id: 'core.transport_services.ContainerCargoName',
         defaultMessage: 'Container / Cargo name',
@@ -162,7 +208,7 @@ const TransportServices = (props) => {
               console.log(record);
               if (record.containers && Array.isArray(record.containers)) {
                 setSelectedContainerForApp(record);
-                onDrawerContainerOpen(record.containers.find((x) => x.name === record.all_data?.container));
+                onDrawerPaymentContainerOpen(record.containers.find((x) => x.name === record.all_data?.container));
               }
             } else if (record.all_data?.cargo) {
               console.log('Cargo selected', record);
@@ -360,18 +406,6 @@ const TransportServices = (props) => {
       render: (text, record) => record.id,
       hidden: true,
       //  record?.customer_notification_date
-    },
-    {
-      title: '',
-      key: 'info',
-      render: (text, record) => (
-        <InfoCircleOutlined
-          style={{ color: settings.primaryColor, marginLeft: '1em' }}
-          onClick={() => {
-            onDrawerDeliveryOpen(record);
-          }}
-        />
-      ),
     },
   ];
 
@@ -695,6 +729,17 @@ const TransportServices = (props) => {
           onDrawerDeliveryContainerClose={onDrawerDeliveryContainerClose}
           isCntDrawerDeliveryContainerVisible={isCntDrawerDeliveryContainerVisible}
           setIsCntDrawerDeliveryContainerVisible={setIsCntDrawerDeliveryContainerVisible}
+          drawerContainerLoading={drawerContainerLoading}
+          setDrawerContainerLoading={setDrawerContainerLoading}
+          setUpdateContainerData={setUpdateContainerData}
+          SetAppListState={SetAppListState}
+        />
+        <PaymentServicesDrawer
+          selectedContainer={selectedContainerForApp}
+          selectedApplicationContainer={selectedApplicationContainer}
+          onDrawerPaymentDeliveryContainerClose={onDrawerPaymentDeliveryContainerClose}
+          isCntPaymentDrawerDeliveryContainerVisible={isCntPaymentDrawerDeliveryContainerVisible}
+          setIsCntPaymentDrawerDeliveryContainerVisible={setIsCntPaymentDrawerDeliveryContainerVisible}
           drawerContainerLoading={drawerContainerLoading}
           setDrawerContainerLoading={setDrawerContainerLoading}
           setUpdateContainerData={setUpdateContainerData}
