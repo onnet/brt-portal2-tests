@@ -1017,7 +1017,7 @@ const ContainerDrawerDeliveryData = (props) => {
     {
       title: '',
       key: 'delete',
-      hidden: child_account.data === undefined,
+      hidden: child_account.data === undefined || selectedApplication.id ? true : false,
       render: (text, record) => (
         <Button
           icon={
@@ -1076,7 +1076,7 @@ const ContainerDrawerDeliveryData = (props) => {
     {
       title: '',
       key: 'delete',
-      hidden: child_account.data === undefined,
+      hidden: child_account.data === undefined || selectedApplication.id ? true : false,
       render: (text, record) => (
         <Button
           icon={
@@ -1176,6 +1176,7 @@ const ContainerDrawerDeliveryData = (props) => {
           route={route}
           routes={routes}
           routeShow={routeShow}
+          selectedApplication={selectedApplication}
           selectedCnt={selectedCnt}
           selectedCrg={selectedCrg}
           setAutoCompleteDisabled1={setAutoCompleteDisabled1}

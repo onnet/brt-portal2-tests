@@ -75,6 +75,7 @@ const Items = (props) => {
     route,
     routes,
     routeShow,
+    selectedApplication,
     selectedCnt,
     selectedCrg,
     setAutoCompleteDisabled1,
@@ -225,6 +226,7 @@ const Items = (props) => {
                     <Button
                       type="primary"
                       style={{ height: 40 }}
+                      hidden={selectedApplication.id ? true : false}
                       onClick={() => {
                         setIsBRTContainersDrawerDeliveryVisible(true);
                       }}
@@ -264,6 +266,7 @@ const Items = (props) => {
                     <Button
                       type="primary"
                       style={{ height: 40 }}
+                      hidden={selectedApplication.id ? true : false}
                       onClick={() => {
                         setIsBRTCargoesDrawerDeliveryVisible(true);
                       }}
