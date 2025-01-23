@@ -827,4 +827,7 @@ export default {
   'core.DeliveryCargoCost': 'Стоимость груза',
   'core.DeliveryContainerWeight': 'Вес контейнера / груза',
   'core.Transfer': 'Перемещение КТК',
+  'core.SendRequestToDeliveryService': 'Отправить запрос в сервис доставки',
+  'core.DeliveryService': 'Cервис доставки',
+  'core.Chombo': 'Чомбо',
 };

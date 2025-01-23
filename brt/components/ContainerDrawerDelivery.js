@@ -96,6 +96,7 @@ const ContainerDrawerDeliveryData = (props) => {
   const [routes, setRoutes] = useState({});
   const [matrix, setMatrix] = useState({ rows: [] });
   const [allData, setAllData] = useState({});
+  const [delivery, setDelivery] = useState({});
   const [routeShow, setRouteShow] = useState(false);
   const [isBRTContainersDrawerDeliveryVisible, setIsBRTContainersDrawerDeliveryVisible] =
     useState(false);
@@ -184,6 +185,7 @@ const ContainerDrawerDeliveryData = (props) => {
           setRoutes(resp.data?.routes);
           setMatrix(resp.data?.matrix?.data);
           setAllData(resp.data?.all_data);
+          setDelivery(resp.data?.delivery);
           setRouteShow(true);
           console.log(formItems);
           //    formItems.current.setFieldValue("truckWeight", "25");
@@ -916,6 +918,7 @@ const ContainerDrawerDeliveryData = (props) => {
     const applicationDataBag = {
       //   data: {
       all_data: allDataCheck,
+      delivery: delivery,
       routes: routes,
       route: route,
       matrix: matrix,

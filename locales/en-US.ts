@@ -897,4 +897,7 @@ export default {
   'core.DeliveryCargoName': 'Cargo name',
   'core.DeliveryCargoCost': 'Cargo cost',
   'core.DeliveryContainerWeight': 'Container/Cargo Weight',
+  'core.SendRequestToDeliveryService': 'Send request to delivery service',
+  'core.DeliveryService': 'Delivery service',
+  'core.Chombo': 'Chombo',
 };

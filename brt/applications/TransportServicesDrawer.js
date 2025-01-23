@@ -3,7 +3,7 @@ import { App, Button, Card, Drawer, Flex, Form, Input, Select, message } from 'a
 import { useEffect, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
-import { zbrtLastMileDeliveryApplication } from '../../services/zbrt';
+import { zbrtLastMileDeliveryApplication, zbrtLastMileDeliveryApplicationDelivery } from '../../services/zbrt';
 import styles from '../style.less';
 
 const TransportServicesDrawerData = (props) => {
@@ -22,17 +22,24 @@ const TransportServicesDrawerData = (props) => {
     setUpdateContainerData,
     SetAppListState,
   } = props;
-  const [form] = Form.useForm();
+  const [form_trans] = Form.useForm();
+  const [form_delivery_service] = Form.useForm();
 
   const { formatMessage } = useIntl();
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
   const [drawerLoading, setDrawerLoading] = useState(false);
+  const [formDisabled, setFormDisabled] = useState(true);
 
   useEffect(() => {
-    //  console.log(selectedApplicationContainerCount);
+    console.log(selectedContainer);
     console.log(selectedApplicationContainer);
+    if (selectedContainer) {
+      form_delivery_service.setFieldsValue({
+        delivery: selectedContainer.delivery?.name || 'chombo',
+      })
+    }
     if (selectedApplicationContainer) {
-      form.setFieldsValue({
+      form_trans.setFieldsValue({
         brutto_weight: selectedApplicationContainer.brutto_weight,
         cnt_length: selectedApplicationContainer.cnt_length,
         cargo_weight: selectedApplicationContainer.cargo_weight,
@@ -43,80 +50,24 @@ const TransportServicesDrawerData = (props) => {
         driver_phone: selectedApplicationContainer.driver_phone,
         driver_data: selectedApplicationContainer.driver_data,
         delivery_company: selectedApplicationContainer.delivery_company,
-        empty_load: selectedApplicationContainer.empty_load || 'not_set',
-        load_unload: selectedApplicationContainer.load_unload || 'not_set',
-        payment_order: selectedApplicationContainer.payment_order || '',
-        bid: selectedApplicationContainer.bid || '',
-        download_hour: selectedApplicationContainer.download_hour || '',
-        download_summ: selectedApplicationContainer.download_summ || '',
-        overload: selectedApplicationContainer.overload || '',
-        overload_summ: selectedApplicationContainer.overload_summ || '',
-        income: selectedApplicationContainer.income || '',
-        consumption: selectedApplicationContainer.consumption || '',
-        adv_address_summ: selectedApplicationContainer.adv_address_summ || '',
-        invoice: selectedApplicationContainer.invoice || '',
-        upd_date: selectedApplicationContainer.upd_date || '',
-        profit: selectedApplicationContainer.profit || '',
+//        empty_load: selectedApplicationContainer.empty_load || 'not_set',
+//        load_unload: selectedApplicationContainer.load_unload || 'not_set',
+//        payment_order: selectedApplicationContainer.payment_order || '',
+//        bid: selectedApplicationContainer.bid || '',
+//        download_hour: selectedApplicationContainer.download_hour || '',
+//        download_summ: selectedApplicationContainer.download_summ || '',
+//        overload: selectedApplicationContainer.overload || '',
+//        overload_summ: selectedApplicationContainer.overload_summ || '',
+//        income: selectedApplicationContainer.income || '',
+//        consumption: selectedApplicationContainer.consumption || '',
+//        adv_address_summ: selectedApplicationContainer.adv_address_summ || '',
+//        invoice: selectedApplicationContainer.invoice || '',
+//        upd_date: selectedApplicationContainer.upd_date || '',
+//        profit: selectedApplicationContainer.profit || '',
     //    comment: selectedApplicationContainer.comment || '',
       });
     }
   }, [/*selectedApplicationContainerCount, */ selectedApplicationContainer]);
-
-  const Container_Empty_Options = [
-    {
-      value: 'not_set',
-      label: '',
-      key: 'not_set',
-    },
-    {
-      value: 'empty',
-      label: formatMessage({
-        id: 'core.Empty',
-        defaultMessage: 'Empty',
-      }),
-      key: 'empty',
-    },
-    {
-      value: 'loaded',
-      label: formatMessage({
-        id: 'core.Loaded',
-        defaultMessage: 'Loaded',
-      }),
-      key: 'loaded',
-    },
-  ];
-
-  const Container_Load_Options = [
-    {
-      value: 'not_set',
-      label: '',
-      key: 'not_set',
-    },
-    {
-      value: 'load',
-      label: formatMessage({
-        id: 'core.Load',
-        defaultMessage: 'Load',
-      }),
-      key: 'load',
-    },
-    {
-      value: 'unload',
-      label: formatMessage({
-        id: 'core.Unload',
-        defaultMessage: 'Unload',
-      }),
-      key: 'unload',
-    },
-    {
-      value: 'transfer',
-      label: formatMessage({
-        id: 'core.Transfer',
-        defaultMessage: 'Transfer',
-      }),
-      key: 'unload',
-    },
-  ];
 
   const Container_Length_Options = [
     {
@@ -136,27 +87,21 @@ const TransportServicesDrawerData = (props) => {
     },
   ];
 
+  const Delivery_Services = [
+    {
+      value: 'chombo',
+      label: formatMessage({ id: 'core.Chombo', defaultMessage: 'Chombo' }),
+      key: 'chombo',
+    },
+  ];
+
   const onFinish = (values) => {
     console.log('selectedContainer: ', selectedContainer);
     console.log('selectedApplicationContainer: ', selectedApplicationContainer);
     console.log('values: ', values);
-    let containers = selectedContainer.containers;
+    const containers = selectedContainer.containers;
     let container = containers.find((x) => x.id === selectedApplicationContainer.id);
     if (container) {
-      const keys = Object.keys(values);
-      for (let i = 0; i < keys.length; i++) {
-        if (
-          keys[i] === 'download_summ' ||
-          keys[i] === 'overload_summ' ||
-          keys[i] === 'income' ||
-          keys[i] === 'consumption' ||
-          keys[i] === 'profit' ||
-          keys[i] === 'adv_address_summ'
-        ) {
-          container[keys[i]] = values[keys[i]].replace(',', '.');
-        } else container[keys[i]] = values[keys[i]];
-      }
-      console.log('New Containers: ', containers);
       let DataBag = {
         containers: containers,
         account_id: selectedContainer.account_id,
@@ -172,7 +117,43 @@ const TransportServicesDrawerData = (props) => {
         .then(() => {
           setDrawerLoading(false);
           setIsCntDrawerDeliveryContainerVisible(false);
-          form.resetFields();
+          form_trans.resetFields();
+          message.info(`Application update successfully sent.`);
+          SetAppListState();
+        })
+        .catch((error) => {
+          console.log('Oops zbrtLastMileDeliveryApplication errors: ', error);
+          message.error(`Unknown error`);
+        });
+    } else {
+      message.error(`Unknown error. Container don't found`);
+    }
+  };
+
+  const sentRequest = (values) => {
+    console.log("Values:", values);
+    console.log('selectedContainer: ', selectedContainer);
+    console.log('selectedApplicationContainer: ', selectedApplicationContainer);
+    const containers = selectedContainer.containers;
+    let container = containers.find((x) => x.id === selectedApplicationContainer.id);
+    if (container) {
+      let DataBag = {
+        containers: containers,
+        account_id: selectedContainer.account_id,
+        values: values
+      };
+      setDrawerLoading(true);
+      zbrtLastMileDeliveryApplicationDelivery({
+        method: 'PUT',
+        account_id: selectedContainer.account_id,
+        owner_id: kz_account?.data?.id,
+        application_id: selectedContainer.id,
+        data: DataBag,
+      })
+        .then(() => {
+          setDrawerLoading(false);
+          setIsCntDrawerDeliveryContainerVisible(false);
+          form_trans.resetFields();
           message.info(`Application update successfully sent.`);
           SetAppListState();
         })
@@ -204,8 +185,40 @@ const TransportServicesDrawerData = (props) => {
       loading={drawerLoading}
     >
       <Card hoverable className={styles.card} {...cardProps}>
+        { !selectedContainer.delivery?.id ?
+          <Form
+            form={form_delivery_service}
+            name="delivery_service"
+            layout1="inline"
+            onFinish={sentRequest}
+            initialValues={{
+              delivery: selectedContainer.delivery?.name || 'chombo',
+            }}
+          >
+            <Form.Item
+              name="delivery"
+              label={formatMessage({
+                id: 'core.DeliveryService',
+                defaultMessage: 'Delivery Service',
+              })}
+            >
+              <Select options={Delivery_Services} />
+            </Form.Item>
+            <Form.Item shouldUpdate>
+              {() => (
+                <Button
+                  type="primary"
+                  htmlType="submit"
+                  disabled={form_trans.getFieldsError().filter(({ errors }) => errors.length).length}
+                >
+                  {formatMessage({ id: 'core.SendRequestToDeliveryService', defaultMessage: 'Send Request To Delivery Service' })}
+                </Button>
+              )}
+            </Form.Item>
+          </Form>
+        :
         <Form
-          form={form}
+          form={form_trans}
           name="container"
           layout1="inline"
           onFinish={onFinish}
@@ -220,7 +233,7 @@ const TransportServicesDrawerData = (props) => {
             driver_phone: selectedApplicationContainer.driver_phone,
             driver_data: selectedApplicationContainer.driver_data,
             delivery_company: selectedApplicationContainer.delivery_company,
-            empty_load: selectedApplicationContainer.empty_load || 'not_set',
+/*            empty_load: selectedApplicationContainer.empty_load || 'not_set',
             load_unload: selectedApplicationContainer.load_unload || 'not_set',
             payment_order: selectedApplicationContainer.payment_order || '',
             bid: selectedApplicationContainer.bid || '',
@@ -236,7 +249,7 @@ const TransportServicesDrawerData = (props) => {
             profit: selectedApplicationContainer.profit || '',
 //            comment: selectedApplicationContainer.comment || '',
             //  date: dayjs(requestData.values.date).tz('Europe/Moscow'),
-          }}
+*/          }}
         >
           <Form.Item
             name="delivery_company"
@@ -245,7 +258,7 @@ const TransportServicesDrawerData = (props) => {
               defaultMessage: 'Delivery Company',
             })}
           >
-            <Input />
+            <Select options={Delivery_Services} disabled={formDisabled}/>
           </Form.Item>
           <Form.Item
             name="driver_fio"
@@ -254,7 +267,7 @@ const TransportServicesDrawerData = (props) => {
               defaultMessage: 'Driver FIO',
             })}
           >
-            <Input />
+            <Input disabled={formDisabled} />
           </Form.Item>
           <Form.Item
             name="driver_phone"
@@ -276,7 +289,7 @@ const TransportServicesDrawerData = (props) => {
               }),
             ]}
           >
-            <Input />
+            <Input disabled={formDisabled} />
           </Form.Item>
           <Form.Item
             name="driver_data"
@@ -285,7 +298,7 @@ const TransportServicesDrawerData = (props) => {
               defaultMessage: 'Driver Data',
             })}
           >
-            <Input />
+            <Input disabled={formDisabled} />
           </Form.Item>
           <Form.Item
             name="truck_number"
@@ -294,7 +307,7 @@ const TransportServicesDrawerData = (props) => {
               defaultMessage: 'Truck #',
             })}
           >
-            <Input />
+            <Input disabled={formDisabled} />
           </Form.Item>
           <Form.Item
             name="payment_order"
@@ -303,16 +316,16 @@ const TransportServicesDrawerData = (props) => {
               defaultMessage: 'Payment Order #',
             })}
           >
-            <Input />
+            <Input disabled={formDisabled} />
           </Form.Item>
-          <Form.Item
+{/*          <Form.Item
             name="load_unload"
             label={formatMessage({
               id: 'core.LoadUnload',
               defaultMessage: 'Load/Unload',
             })}
           >
-            <Select options={Container_Load_Options} />
+            <Select options={Container_Load_Options} disabled={formDisabled} />
           </Form.Item>
           <Form.Item
             name="empty_load"
@@ -322,7 +335,7 @@ const TransportServicesDrawerData = (props) => {
             })}
           >
             <Select options={Container_Empty_Options} />
-          </Form.Item>
+          </Form.Item> */}
 {/*          <Form.Item
             name="brutto_weight"
             label={formatMessage({
@@ -344,7 +357,7 @@ const TransportServicesDrawerData = (props) => {
             ]}
           >
             <Input />
-          </Form.Item> /*}
+          </Form.Item> */}
           <Form.Item
             name="cnt_length"
             label={formatMessage({
@@ -356,9 +369,9 @@ const TransportServicesDrawerData = (props) => {
             onChange={(e) => {
               console.log('Container length: ', e.target.value);
             }}
-          /> 
-            <Select options={Container_Length_Options} />
-          </Form.Item>*/}
+          /> */ }
+            <Select options={Container_Length_Options} disabled={formDisabled} />
+          </Form.Item>
           <Form.Item
             name="cargo_weight"
             label={formatMessage({
@@ -382,7 +395,7 @@ const TransportServicesDrawerData = (props) => {
               }),
             ]}
           >
-            <Input />
+            <Input disabled={formDisabled} />
           </Form.Item>
           <Form.Item
             name="cargo_name"
@@ -391,7 +404,7 @@ const TransportServicesDrawerData = (props) => {
               defaultMessage: 'Cargo Name',
             })}
           >
-            <Input />
+            <Input disabled={formDisabled} />
           </Form.Item>
           <Form.Item
             name="cargo_cost"
@@ -416,9 +429,9 @@ const TransportServicesDrawerData = (props) => {
               }),
             ]}
           >
-            <Input />
+            <Input disabled={formDisabled} />
           </Form.Item>
-          <Form.Item
+{/*          <Form.Item
             name="bid"
             label={formatMessage({
               id: 'core.Bid',
@@ -624,7 +637,7 @@ const TransportServicesDrawerData = (props) => {
             })}
           >
             <Input />
-          </Form.Item>
+          </Form.Item> */}
 {/*          <Form.Item
             name="comment"
             label={formatMessage({
@@ -639,13 +652,14 @@ const TransportServicesDrawerData = (props) => {
               <Button
                 type="primary"
                 htmlType="submit"
-                disabled={form.getFieldsError().filter(({ errors }) => errors.length).length}
+                disabled={form_trans.getFieldsError().filter(({ errors }) => errors.length).length}
               >
                 {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
               </Button>
             )}
           </Form.Item>
         </Form>
+        }
       </Card>
     </Drawer>
   );
