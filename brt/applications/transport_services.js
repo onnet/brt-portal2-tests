@@ -1,7 +1,7 @@
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import { EditOutlined, PlusCircleOutlined, TruckOutlined } from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
-import { Card, DatePicker, Flex, Radio, Table } from 'antd';
+import { Card, DatePicker, Flex, Radio, Table, Tooltip } from 'antd';
 import { useEffect, useState } from 'react';
 import { connect, useIntl } from 'umi';
 //import ContainerDrawer from './components/ContainerDrawer';
@@ -159,32 +159,46 @@ const TransportServices = (props) => {
       key: 'info',
       render: (text, record) => (
         <Flex>
-          <EditOutlined
-            style={{ color: settings.primaryColor, marginLeft: '1em' }}
-            onClick={() => {
-              onDrawerDeliveryOpen(record);
-            }}
-          />
-          <TruckOutlined
-            style={{ color: settings.primaryColor, marginLeft: '1em' }}
-            onClick={() => {
-              if (record.all_data?.container) {
-                if (record.containers && Array.isArray(record.containers)) {
-                  console.log(record);
-                  setSelectedContainerForApp(record);
-                  onDrawerContainerOpen(
-                    record.containers.find((x) => x.name === record.all_data?.container),
-                  );
+          <Tooltip
+            title={formatMessage({
+              id: 'core.transport_services.TTEditAddresses',
+              defaultMessage: 'Edit addresses',
+            })}
+          >
+            <EditOutlined
+              style={{ color: settings.primaryColor, marginLeft: '1em' }}
+              onClick={() => {
+                onDrawerDeliveryOpen(record);
+              }}
+            />
+          </Tooltip>
+          <Tooltip
+            title={formatMessage({
+              id: 'core.transport_services.TTDeliveryRequest',
+              defaultMessage: 'Send delivery request',
+            })}
+          >
+            <TruckOutlined
+              style={{ color: settings.primaryColor, marginLeft: '1em' }}
+              onClick={() => {
+                if (record.all_data?.container) {
+                  if (record.containers && Array.isArray(record.containers)) {
+                    console.log(record);
+                    setSelectedContainerForApp(record);
+                    onDrawerContainerOpen(
+                      record.containers.find((x) => x.name === record.all_data?.container),
+                    );
+                  }
+                } else if (record.all_data?.cargo) {
+                  console.log('Cargo selected', record);
+                  //  setSelectedContainerForApp(dataSourceApp.find((x) => x.id === record.app_id));
+                  //  onDrawerCargoOpen(record.cargoes);
+                } else {
+                  console.log("Haven't containers and cargoes", record);
                 }
-              } else if (record.all_data?.cargo) {
-                console.log('Cargo selected', record);
-                //  setSelectedContainerForApp(dataSourceApp.find((x) => x.id === record.app_id));
-                //  onDrawerCargoOpen(record.cargoes);
-              } else {
-                console.log("Haven't containers and cargoes", record);
-              }
-            }}
-          />
+              }}
+            />
+          </Tooltip>
         </Flex>
       ),
     },
@@ -196,13 +210,20 @@ const TransportServices = (props) => {
       key: 'application_state',
       //    render: (text, record) => <span>{record.application_state}</span>,
       render: (text, record) => (
-        <div style={{ color: redux_state.settings.primaryColor, cursor: 'pointer' }}>
-          {record.all_data?.container
-            ? record.all_data?.container
-            : record.all_data?.cargo
-            ? record.all_data?.cargo
-            : ''}
-        </div>
+        <Tooltip
+            title={formatMessage({
+              id: 'core.transport_services.TTEditPayment',
+              defaultMessage: 'Edit payment',
+            })}
+          >
+          <div style={{ color: redux_state.settings.primaryColor, cursor: 'pointer' }}>
+            {record.all_data?.container
+              ? record.all_data?.container
+              : record.all_data?.cargo
+              ? record.all_data?.cargo
+              : ''}
+          </div>
+        </Tooltip>
       ),
       align: 'center',
       onCell: (record) => {
