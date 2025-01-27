@@ -56,15 +56,17 @@ const ContainerDrawerDeliveryData = (props) => {
   const [autoCompleteValue3, setAutoCompleteValue3] = useState('');
   const [autoCompleteOptions3, setAutoCompleteOptions3] = useState([]);
   const [autoCompleteDisabled3, setAutoCompleteDisabled3] = useState(false);
-  const [autoCompleteValue4, setAutoCompleteValue4] = useState('');
+  const [autoCompleteValue4, setAutoCompleteValue4] = useState(terminalBRFull);
+//  const [autoCompleteValue4, setAutoCompleteValue4] = useState('');
   const [autoCompleteOptions4, setAutoCompleteOptions4] = useState([]);
-  const [autoCompleteDisabled4, setAutoCompleteDisabled4] = useState(false);
+  const [autoCompleteDisabled4, setAutoCompleteDisabled4] = useState(true);
+//  const [autoCompleteDisabled4, setAutoCompleteDisabled4] = useState(false);
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
   const [deliveryMode, setDeliveryMode] = useState('truck');
-  const [avoidTolls, setAvoidTolls] = useState(false);
+  const [avoidTolls, setAvoidTolls] = useState(true);
   const [timeStart, setTimeStart] = useState('');
   const [truckWeight, setTruckWeight] = useState(20);
-  const [truckLength, setTruckLength] = useState(20);
+  const [truckLength, setTruckLength] = useState(40);
   const [point1, setPoint1] = useState({
     value: terminalBRFull,
     ll: terminalPoint,
@@ -86,8 +88,14 @@ const ContainerDrawerDeliveryData = (props) => {
   const [contactNamePoint3, setContactNamePoint3] = useState('');
   const [contactPhonePoint3, setContactPhonePoint3] = useState('');
   const [downtimePoint3, setDowntimePoint3] = useState(0);
-  const [point4, setPoint4] = useState({ value: '', ll: '', llm: '' });
-  const [isPoint4TlcBR, setIsPoint4TlcBR] = useState(false);
+  const [point4, setPoint4] = useState({
+    value: terminalBRFull,
+    ll: terminalPoint,
+    llm: terminalPointM,
+  });
+  const [isPoint4TlcBR, setIsPoint4TlcBR] = useState(true);
+//  const [point4, setPoint4] = useState({ value: '', ll: '', llm: '' });
+//  const [isPoint4TlcBR, setIsPoint4TlcBR] = useState(false);
   const [contactNamePoint4, setContactNamePoint4] = useState('');
   const [contactPhonePoint4, setContactPhonePoint4] = useState('');
   const [downtimePoint4, setDowntimePoint4] = useState(0);
@@ -139,11 +147,11 @@ const ContainerDrawerDeliveryData = (props) => {
           setAutoCompleteValue1(resp.data?.all_data?.point1?.name);
           if (resp.data?.all_data?.point1?.name !== '') setAutoCompleteDisabled1(true);
           setAutoCompleteValue2(resp.data?.all_data?.point2?.name);
-          if (resp.data?.all_data?.point1?.name !== '') setAutoCompleteDisabled2(true);
+          if (resp.data?.all_data?.point2?.name !== '') setAutoCompleteDisabled2(true);
           setAutoCompleteValue3(resp.data?.all_data?.point3?.name);
-          if (resp.data?.all_data?.point1?.name !== '') setAutoCompleteDisabled3(true);
+          if (resp.data?.all_data?.point3?.name !== '') setAutoCompleteDisabled3(true);
           setAutoCompleteValue4(resp.data?.all_data?.point4?.name);
-          if (resp.data?.all_data?.point1?.name !== '') setAutoCompleteDisabled4(true);
+          if (resp.data?.all_data?.point4?.name !== '') setAutoCompleteDisabled4(true);
           setDeliveryMode(resp.data?.all_data?.deliveryMode);
           setAvoidTolls(resp.data?.all_data?.avoidTolls);
           setCntSelectedData(resp.data?.containers);
@@ -246,11 +254,11 @@ const ContainerDrawerDeliveryData = (props) => {
     setAutoCompleteValue3('');
     setAutoCompleteOptions3([]);
     setAutoCompleteDisabled3(false);
-    setAutoCompleteValue4('');
+    setAutoCompleteValue4(terminalBRFull);
     setAutoCompleteOptions4([]);
-    setAutoCompleteDisabled4(false);
+    setAutoCompleteDisabled4(true);
     setDeliveryMode('truck');
-    setAvoidTolls(false);
+    setAvoidTolls(true);
     setPoint1({
       value: terminalBRFull,
       ll: terminalPoint,
@@ -263,7 +271,7 @@ const ContainerDrawerDeliveryData = (props) => {
     setCrgCardDisplay('block');
     setCntCardDisplay('block');
     setTruckWeight(20);
-    setTruckLength(20);
+    setTruckLength(40);
     setTimeStart('');
     setIsPoint1TlcBR(true);
     setContactNamePoint1('');
@@ -282,8 +290,12 @@ const ContainerDrawerDeliveryData = (props) => {
     setContactNamePoint3('');
     setContactPhonePoint3('');
     setDowntimePoint3(0);
-    setPoint4({ value: '', ll: '', llm: '' });
-    setIsPoint4TlcBR(false);
+    setPoint4({
+      value: terminalBRFull,
+      ll: terminalPoint,
+      llm: terminalPointM,
+    });
+    setIsPoint4TlcBR(true);
     setContactNamePoint4('');
     setContactPhonePoint4('');
     setDowntimePoint4(0);

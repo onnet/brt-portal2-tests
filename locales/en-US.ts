@@ -661,7 +661,7 @@ export default {
   'core.Delivery_avoid_tolls': "Don't use Toll roads?",
   'core.Delivery_mode': 'Car type',
   'core.Delivery_date': 'Date/Time',
-  'core.Delivery_truck_weight': 'Truck Weight (tonn)',
+  'core.Delivery_truck_weight': 'Truck Weight (tonn) for calculation',
   'core.Delivery_truck_length': 'Truck Length (m.)',
   'core.Delivery_downtime': 'Downtime',
   'core.Delivery_contact_name': 'Contact Name',
