@@ -174,6 +174,19 @@ const Items = (props) => {
     },
   ];
 
+  const carLengthOptions = [
+    {
+      value: '40',
+      label: '40',
+      key: '40',
+    },
+    {
+      value: '20',
+      label: '20',
+      key: '20',
+    },
+  ];
+
   //  const item1 = {
   //    key: '1',
   //    label: formatMessage({
@@ -295,89 +308,7 @@ const Items = (props) => {
           </Col>
           <Col span={24}>
             <Card hoverable className={styles.card} {...cardProps}>
-              <Flex wrap justify="center" align="center">
-                {/*    <Space direction="vertical" style={{ width: '20%' }}>
-                  {formatMessage({ id: 'core.Delivery_mode', defaultMessage: 'Car type' })}
-                  <Form.Item name="deliveryMode">
-                    <Select
-                      options={carOptions}
-                      onChange={(e) => {
-                        console.log('deliveryMode: ', e);
-                        setDeliveryMode(e);
-                      }}
-                      value={deliveryMode}
-                      style={{ width: '100%' }}
-                    />
-                  </Form.Item>
-                </Space> */}
-                <Space direction="vertical" style={{ width: '20%' }}>
-                  {formatMessage({
-                    id: 'core.Delivery_truck_weight',
-                    defaultMessage: 'Truck Weight (tonn)',
-                  })}
-                  <Form.Item
-                    name="truckWeight"
-                    rules={[
-                      { required: true, message: 'Please input truck weight!' },
-                      () => ({
-                        validator(rule, value, callBack) {
-                          if (!value) {
-                            return Promise.reject('Enter truck Weight');
-                          }
-                          if (!/^([1-9][0-9]*|0)$/.test(value)) {
-                            return Promise.reject('Enter Digit only');
-                          }
-                          return Promise.resolve();
-                        },
-                      }),
-                    ]}
-                  >
-                    <Input
-                      value={truckWeight}
-                      onChange={(e) => {
-                        setTruckWeight(e.target.value);
-                      }}
-                      maxLength={5}
-                    />
-                  </Form.Item>
-                </Space>
-                <Space direction="vertical" style={{ width: '20%' }}>
-                  {formatMessage({
-                    id: 'core.Delivery_truck_length',
-                    defaultMessage: 'Truck length (m.)',
-                  })}
-                  <Form.Item
-                    name="truckLength"
-                    rules={[
-                      { required: true, message: 'Please input truck Length!' },
-                      () => ({
-                        validator(rule, value, callBack) {
-                          if (!value) {
-                            return Promise.reject('Enter truck Length');
-                          }
-                          if (!/^([1-9][0-9]*|0)$/.test(value)) {
-                            return Promise.reject('Enter Digit only');
-                          }
-                          return Promise.resolve();
-                        },
-                      }),
-                    ]}
-                  >
-                    <Input
-                      value={truckLength}
-                      onChange={(e) => {
-                        setTruckLength(e.target.value);
-                      }}
-                      maxLength={5}
-                    />
-                  </Form.Item>
-                </Space>
-              </Flex>
-            </Card>
-          </Col>
-          <Col span={24}>
-            <Card hoverable className={styles.card} {...cardProps}>
-              <Space direction="vertical" style={{ width: '100%', marginTop: 10 }}>
+              <Space direction="vertical" style={{ width: '100%', marginTop: 10, display: 'flex' }} size="middle" >
                 <div>
                   {formatMessage({
                     id: 'core.delivery.start_point',
@@ -436,108 +367,107 @@ const Items = (props) => {
                     />
                   )}
                 </Flex>
-                <Flex wrap justify="space-between" align="center">
-                  <Space direction="vertical" style={{ width: '40%' }}>
-                    {formatMessage({
-                      id: 'core.Delivery_contact_name',
-                      defaultMessage: 'Contact Name',
-                    })}
-                    <Form.Item
-                      name="contactNamePoint1"
-                      rules={[
-                        {
-                          required: true,
-                          message: 'Please, enter the name of the contact person!',
-                        },
-                      ]}
-                    >
-                      <Input
-                        value={contactNamePoint1}
-                        onChange={(e) => {
-                          setContactNamePoint1(e.target.value);
-                        }}
-                      />
-                    </Form.Item>
-                  </Space>
-                  <Space direction="vertical" style={{ width: '40%' }}>
-                    {formatMessage({
-                      id: 'core.Delivery_contact_phone',
-                      defaultMessage: 'Contact Phone',
-                    })}
-                    <Form.Item
-                      name="contactPhonePoint1"
-                      rules={[
-                        {
-                          required: true,
-                          message: 'Please, enter the phone of the contact person!',
-                        },
-                        {
-                          //  pattern: '^([-]?[1-9][0-9]*|0)$',
-                          pattern: '^([78][0-9]*)$',
-                          message: 'Digits only! Starts at 7.',
-                        },
-                      ]}
-                    >
-                      <Input
-                        value={contactPhonePoint1}
-                        onChange={(e) => {
-                          setContactPhonePoint1(e.target.value);
-                        }}
-                        maxLength={11}
-                      />
-                    </Form.Item>
-                  </Space>
-                  <Space direction="vertical" style={{ width: '20%' }}>
-                    {formatMessage({ id: 'core.Delivery_downtime', defaultMessage: 'Downtime' })}
-                    <Form.Item
-                      name="downtimePoint1"
-                      rules={[{ required: true, message: 'Please, enter waiting time!' }]}
-                    >
-                      <Select
-                        options={downtimeOptions}
-                        onChange={(e) => {
-                          console.log('DowntimePoint1: ', e);
-                          setDowntimePoint1(e);
-                        }}
-                        value={downtimePoint1}
-                        style={{ width: '100%' }}
-                      />
-                    </Form.Item>
-                  </Space>
-                </Flex>
-              </Space>
-            </Card>
-          </Col>
-          <Col span={24}>
-            <Card hoverable className={styles.card} {...cardProps}>
-              <Form.Item
-                name="timeStart"
-                label={formatMessage({ id: 'core.Delivery_date', defaultMessage: 'Date/Time' })}
-                rules={[{ required: true, message: 'Please, enter Date/Time!' }]}
-                value={timeStart !== '' ? dayjs(timeStart) : null}
-                getValueProps={(value) => ({ value: value ? dayjs(value) : '' })}
-              >
-                <DatePicker
-                  // ref={refDatePicker}
-                  format="YYYY-MM-DD hh:mm"
-                  onChange={(date, dateString) => {
-                    console.log('delivery_datetime: ', dateString);
-                    console.log('delivery_date: ', date);
-                    const time = new Date(dateString);
-                    console.log(time.getTime() - Date.now());
-                    if (time.getTime() - Date.now() > 43200) {
-                      setTimeStart(dateString);
-                    } else {
-                      setTimeStart('');
-                      formItems.current.setFieldValue('timeStart', '');
-                      console.log(this);
-                    }
-                  }}
+                {!isPoint1TlcBR ?
+                  <Flex wrap justify="space-between" align="center">
+                    <Space direction="vertical" style={{ width: '40%' }}>
+                      {formatMessage({
+                        id: 'core.Delivery_contact_name',
+                        defaultMessage: 'Contact Name',
+                      })}
+                      <Form.Item
+                        name="contactNamePoint1"
+                        rules={[
+                          {
+                            required: true,
+                            message: 'Please, enter the name of the contact person!',
+                          },
+                        ]}
+                      >
+                        <Input
+                          value={contactNamePoint1}
+                          onChange={(e) => {
+                            setContactNamePoint1(e.target.value);
+                          }}
+                        />
+                      </Form.Item>
+                    </Space>
+                    <Space direction="vertical" style={{ width: '40%' }}>
+                      {formatMessage({
+                        id: 'core.Delivery_contact_phone',
+                        defaultMessage: 'Contact Phone',
+                      })}
+                      <Form.Item
+                        name="contactPhonePoint1"
+                        rules={[
+                          {
+                            required: true,
+                            message: 'Please, enter the phone of the contact person!',
+                          },
+                          {
+                            //  pattern: '^([-]?[1-9][0-9]*|0)$',
+                            pattern: '^([78][0-9]*)$',
+                            message: 'Digits only! Starts at 7.',
+                          },
+                        ]}
+                      >
+                        <Input
+                          value={contactPhonePoint1}
+                          onChange={(e) => {
+                            setContactPhonePoint1(e.target.value);
+                          }}
+                          maxLength={11}
+                        />
+                      </Form.Item>
+                    </Space>
+                    <Space direction="vertical" style={{ width: '20%' }}>
+                      {formatMessage({ id: 'core.Delivery_downtime', defaultMessage: 'Downtime' })}
+                      <Form.Item
+                        name="downtimePoint1"
+                        rules={[{ required: true, message: 'Please, enter waiting time!' }]}
+                      >
+                        <Select
+                          options={downtimeOptions}
+                          onChange={(e) => {
+                            console.log('DowntimePoint1: ', e);
+                            setDowntimePoint1(e);
+                          }}
+                          value={downtimePoint1}
+                          style={{ width: '100%' }}
+                        />
+                      </Form.Item>
+                    </Space>
+                  </Flex>
+                  : <></>
+                }
+                <Form.Item
+                  name="timeStart"
+                  label={formatMessage({ id: 'core.Delivery_date', defaultMessage: 'Date/Time' })}
+                  rules={[{ required: true, message: 'Please, enter Date/Time!' }]}
                   value={timeStart !== '' ? dayjs(timeStart) : null}
                   getValueProps={(value) => ({ value: value ? dayjs(value) : '' })}
-                  showTime={{ use12Hours: false }}
-                />
-              </Form.Item>
+                >
+                  <DatePicker
+                    // ref={refDatePicker}
+                    format="YYYY-MM-DD hh:mm"
+                    onChange={(date, dateString) => {
+                      console.log('delivery_datetime: ', dateString);
+                      console.log('delivery_date: ', date);
+                      const time = new Date(dateString);
+                      console.log(time.getTime() - Date.now());
+                      if (time.getTime() - Date.now() > 43200) {
+                        setTimeStart(dateString);
+                      } else {
+                        setTimeStart('');
+                        formItems.current.setFieldValue('timeStart', '');
+                        console.log(this);
+                      }
+                    }}
+                    value={timeStart !== '' ? dayjs(timeStart) : null}
+                    getValueProps={(value) => ({ value: value ? dayjs(value) : '' })}
+                    showTime={{ use12Hours: false }}
+                  />
+                </Form.Item>
+              </Space>
             </Card>
           </Col>
           <Col span={24}>
@@ -615,77 +545,81 @@ const Items = (props) => {
                       />
                     )}
                   </Flex>
-                  <Flex wrap justify="space-between" align="center">
-                    <Space direction="vertical" style={{ width: '40%' }}>
-                      {formatMessage({
-                        id: 'core.Delivery_contact_name',
-                        defaultMessage: 'Contact Name',
-                      })}
-                      <Form.Item
-                        name="contactNamePoint2"
-                        rules={[
-                          {
-                            required: true,
-                            message: 'Please, enter the name of the contact person!',
-                          },
-                        ]}
-                      >
-                        <Input
-                          value={contactNamePoint2}
-                          onChange={(e) => {
-                            setContactNamePoint2(e.target.value);
-                          }}
-                        />
-                      </Form.Item>
-                    </Space>
-                    <Space direction="vertical" style={{ width: '40%' }}>
-                      {formatMessage({
-                        id: 'core.Delivery_contact_phone',
-                        defaultMessage: 'Contact Phone',
-                      })}
-                      <Form.Item
-                        name="contactPhonePoint2"
-                        rules={[
-                          {
-                            required: true,
-                            message: 'Please, enter the phone of the contact person!',
-                          },
-                          {
-                            //  pattern: '^([-]?[1-9][0-9]*|0)$',
-                            pattern: '^([78][0-9]*)$',
-                            message: 'Digits only! Starts at 7.',
-                          },
-                        ]}
-                      >
-                        <Input
-                          value={contactPhonePoint2}
-                          onChange={(e) => {
-                            setContactPhonePoint2(e.target.value);
-                          }}
-                        />
-                      </Form.Item>
-                    </Space>
-                    <Space direction="vertical" style={{ width: '20%' }}>
-                      {formatMessage({
-                        id: 'core.Delivery_downtime',
-                        defaultMessage: 'Downtime',
-                      })}
-                      <Form.Item
-                        name="downtimePoint2"
-                        rules={[{ required: true, message: 'Please, enter waiting time!' }]}
-                      >
-                        <Select
-                          options={downtimeOptions}
-                          onChange={(e) => {
-                            console.log('DowntimePoint2: ', e);
-                            setDowntimePoint2(e);
-                          }}
-                          value={downtimePoint2}
-                          style={{ width: '100%' }}
-                        />
-                      </Form.Item>
-                    </Space>
-                  </Flex>
+                  {!isPoint2TlcBR ?
+                    <Flex wrap justify="space-between" align="center">
+                      <Space direction="vertical" style={{ width: '40%' }}>
+                        {formatMessage({
+                          id: 'core.Delivery_contact_name',
+                          defaultMessage: 'Contact Name',
+                        })}
+                        <Form.Item
+                          name="contactNamePoint2"
+                          rules={[
+                            {
+                              required: true,
+                              message: 'Please, enter the name of the contact person!',
+                            },
+                          ]}
+                        >
+                          <Input
+                            value={contactNamePoint2}
+                            onChange={(e) => {
+                              setContactNamePoint2(e.target.value);
+                            }}
+                          />
+                        </Form.Item>
+                      </Space>
+                      <Space direction="vertical" style={{ width: '40%' }}>
+                        {formatMessage({
+                          id: 'core.Delivery_contact_phone',
+                          defaultMessage: 'Contact Phone',
+                        })}
+                        <Form.Item
+                          name="contactPhonePoint2"
+                          rules={[
+                            {
+                              required: true,
+                              message: 'Please, enter the phone of the contact person!',
+                            },
+                            {
+                              //  pattern: '^([-]?[1-9][0-9]*|0)$',
+                              pattern: '^([78][0-9]*)$',
+                              message: 'Digits only! Starts at 7.',
+                            },
+                          ]}
+                        >
+                          <Input
+                            value={contactPhonePoint2}
+                            onChange={(e) => {
+                              setContactPhonePoint2(e.target.value);
+                            }}
+                          />
+                        </Form.Item>
+                      </Space>
+                      <Space direction="vertical" style={{ width: '20%' }}>
+                        {formatMessage({
+                          id: 'core.Delivery_downtime',
+                          defaultMessage: 'Downtime',
+                        })}
+                        <Form.Item
+                          name="downtimePoint2"
+                          rules={[{ required: true, message: 'Please, enter waiting time!' }]}
+                        >
+                          <Select
+                            options={downtimeOptions}
+                            onChange={(e) => {
+                              console.log('DowntimePoint2: ', e);
+                              setDowntimePoint2(e);
+                            }}
+                            value={downtimePoint2}
+                            style={{ width: '100%' }}
+                          />
+                        </Form.Item>
+                      </Space>
+                    </Flex>
+                    :
+                    <></>
+                  }
                 </Space>
               </Card>
             )}
@@ -752,74 +686,78 @@ const Items = (props) => {
                       icon={<MinusCircleOutlined />}
                     />
                   </Flex>
-                  <Flex wrap justify="space-between" align="center">
-                    <Space direction="vertical" style={{ width: '40%' }}>
-                      {formatMessage({
-                        id: 'core.Delivery_contact_name',
-                        defaultMessage: 'Contact Name',
-                      })}
-                      <Form.Item
-                        name="contactNamePoint3"
-                        rules={[
-                          {
-                            required: true,
-                            message: 'Please, enter the name of the contact person!',
-                          },
-                        ]}
-                      >
-                        <Input
-                          value={contactNamePoint3}
-                          onChange={(e) => {
-                            setContactNamePoint3(e.target.value);
-                          }}
-                        />
-                      </Form.Item>
-                    </Space>
-                    <Space direction="vertical" style={{ width: '40%' }}>
-                      {formatMessage({
-                        id: 'core.Delivery_contact_phone',
-                        defaultMessage: 'Contact Phone',
-                      })}
-                      <Form.Item
-                        name="contactPhonePoint3"
-                        rules={[
-                          {
-                            required: true,
-                            message: 'Please, enter the phone of the contact person!',
-                          },
-                          {
-                            //  pattern: '^([-]?[1-9][0-9]*|0)$',
-                            pattern: '^([78][0-9]*)$',
-                            message: 'Digits only! Starts at 7.',
-                          },
-                        ]}
-                      >
-                        <Input
-                          value={contactPhonePoint3}
-                          onChange={(e) => {
-                            setContactPhonePoint3(e.target.value);
-                          }}
-                        />
-                      </Form.Item>
-                    </Space>
-                    <Space direction="vertical" style={{ width: '20%' }}>
-                      {formatMessage({ id: 'core.Delivery_downtime', defaultMessage: 'Downtime' })}
-                      <Form.Item
-                        name="downtimePoint3"
-                        rules={[{ required: true, message: 'Please, enter waiting time!' }]}
-                      >
-                        <Select
-                          options={downtimeOptions}
-                          onChange={(e) => {
-                            console.log('DowntimePoint3: ', e);
-                            setDowntimePoint3(e);
-                          }}
-                          value={downtimePoint3}
-                          style={{ width: '100%' }}
-                        />
-                      </Form.Item>
-                    </Space>
-                  </Flex>
+                  {!isPoint3TlcBR ?
+                    <Flex wrap justify="space-between" align="center">
+                      <Space direction="vertical" style={{ width: '40%' }}>
+                        {formatMessage({
+                          id: 'core.Delivery_contact_name',
+                          defaultMessage: 'Contact Name',
+                        })}
+                        <Form.Item
+                          name="contactNamePoint3"
+                          rules={[
+                            {
+                              required: true,
+                              message: 'Please, enter the name of the contact person!',
+                            },
+                          ]}
+                        >
+                          <Input
+                            value={contactNamePoint3}
+                            onChange={(e) => {
+                              setContactNamePoint3(e.target.value);
+                            }}
+                          />
+                        </Form.Item>
+                      </Space>
+                      <Space direction="vertical" style={{ width: '40%' }}>
+                        {formatMessage({
+                          id: 'core.Delivery_contact_phone',
+                          defaultMessage: 'Contact Phone',
+                        })}
+                        <Form.Item
+                          name="contactPhonePoint3"
+                          rules={[
+                            {
+                              required: true,
+                              message: 'Please, enter the phone of the contact person!',
+                            },
+                            {
+                              //  pattern: '^([-]?[1-9][0-9]*|0)$',
+                              pattern: '^([78][0-9]*)$',
+                              message: 'Digits only! Starts at 7.',
+                            },
+                          ]}
+                        >
+                          <Input
+                            value={contactPhonePoint3}
+                            onChange={(e) => {
+                              setContactPhonePoint3(e.target.value);
+                            }}
+                          />
+                        </Form.Item>
+                      </Space>
+                      <Space direction="vertical" style={{ width: '20%' }}>
+                        {formatMessage({ id: 'core.Delivery_downtime', defaultMessage: 'Downtime' })}
+                        <Form.Item
+                          name="downtimePoint3"
+                          rules={[{ required: true, message: 'Please, enter waiting time!' }]}
+                        >
+                          <Select
+                            options={downtimeOptions}
+                            onChange={(e) => {
+                              console.log('DowntimePoint3: ', e);
+                              setDowntimePoint3(e);
+                            }}
+                            value={downtimePoint3}
+                            style={{ width: '100%' }}
+                          />
+                        </Form.Item>
+                      </Space>
+                    </Flex>
+                    :
+                    <></>
+                  }
                 </Space>
               </Card>
             )}
@@ -875,100 +813,79 @@ const Items = (props) => {
                     Terminal BR
                   </Checkbox>
                 </Flex>
-                <Flex wrap justify="space-between" align="center">
-                  <Space direction="vertical" style={{ width: '40%' }}>
-                    {formatMessage({
-                      id: 'core.Delivery_contact_name',
-                      defaultMessage: 'Contact Name',
-                    })}
-                    <Form.Item
-                      name="contactNamePoint4"
-                      rules={[
-                        {
-                          required: true,
-                          message: 'Please, enter the name of the contact person!',
-                        },
-                      ]}
-                    >
-                      <Input
-                        value={contactNamePoint4}
-                        onChange={(e) => {
-                          setContactNamePoint4(e.target.value);
-                        }}
-                      />
-                    </Form.Item>
-                  </Space>
-                  <Space direction="vertical" style={{ width: '40%' }}>
-                    {formatMessage({
-                      id: 'core.Delivery_contact_phone',
-                      defaultMessage: 'Contact Phone',
-                    })}
-                    <Form.Item
-                      name="contactPhonePoint4"
-                      rules={[
-                        {
-                          required: true,
-                          message: 'Please, enter the phone of the contact person!',
-                        },
-                        {
-                          //  pattern: '^([-]?[1-9][0-9]*|0)$',
-                          pattern: '^([78][0-9]*)$',
-                          message: 'Digits only! Starts at 7.',
-                        },
-                      ]}
-                    >
-                      <Input
-                        value={contactPhonePoint4}
-                        onChange={(e) => {
-                          setContactPhonePoint4(e.target.value);
-                        }}
-                      />
-                    </Form.Item>
-                  </Space>
-                  <Space direction="vertical" style={{ width: '20%' }}>
-                    {formatMessage({ id: 'core.Delivery_downtime', defaultMessage: 'Downtime' })}
-                    <Form.Item
-                      name="downtimePoint4"
-                      rules={[{ required: true, message: 'Please, enter waiting time!' }]}
-                    >
-                      <Select
-                        options={downtimeOptions}
-                        onChange={(e) => {
-                          console.log('DowntimePoint4: ', e);
-                          setDowntimePoint4(e);
-                        }}
-                        value={downtimePoint4}
-                        style={{ width: '100%' }}
-                      />
-                    </Form.Item>
-                  </Space>
-                </Flex>
+                {!isPoint4TlcBR ?
+                  <Flex wrap justify="space-between" align="center">
+                    <Space direction="vertical" style={{ width: '40%' }}>
+                      {formatMessage({
+                        id: 'core.Delivery_contact_name',
+                        defaultMessage: 'Contact Name',
+                      })}
+                      <Form.Item
+                        name="contactNamePoint4"
+                        rules={[
+                          {
+                            required: true,
+                            message: 'Please, enter the name of the contact person!',
+                          },
+                        ]}
+                      >
+                        <Input
+                          value={contactNamePoint4}
+                          onChange={(e) => {
+                            setContactNamePoint4(e.target.value);
+                          }}
+                        />
+                      </Form.Item>
+                    </Space>
+                    <Space direction="vertical" style={{ width: '40%' }}>
+                      {formatMessage({
+                        id: 'core.Delivery_contact_phone',
+                        defaultMessage: 'Contact Phone',
+                      })}
+                      <Form.Item
+                        name="contactPhonePoint4"
+                        rules={[
+                          {
+                            required: true,
+                            message: 'Please, enter the phone of the contact person!',
+                          },
+                          {
+                            //  pattern: '^([-]?[1-9][0-9]*|0)$',
+                            pattern: '^([78][0-9]*)$',
+                            message: 'Digits only! Starts at 7.',
+                          },
+                        ]}
+                      >
+                        <Input
+                          value={contactPhonePoint4}
+                          onChange={(e) => {
+                            setContactPhonePoint4(e.target.value);
+                          }}
+                        />
+                      </Form.Item>
+                    </Space>
+                    <Space direction="vertical" style={{ width: '20%' }}>
+                      {formatMessage({ id: 'core.Delivery_downtime', defaultMessage: 'Downtime' })}
+                      <Form.Item
+                        name="downtimePoint4"
+                        rules={[{ required: true, message: 'Please, enter waiting time!' }]}
+                      >
+                        <Select
+                          options={downtimeOptions}
+                          onChange={(e) => {
+                            console.log('DowntimePoint4: ', e);
+                            setDowntimePoint4(e);
+                          }}
+                          value={downtimePoint4}
+                          style={{ width: '100%' }}
+                        />
+                      </Form.Item>
+                    </Space>
+                  </Flex>
+                  :
+                  <></>
+                }
               </Space>
-            </Card>
-          </Col>
-          <Col span={24}>
-            <Card hoverable className={styles.card} {...cardProps}>
-              <Flex justify="space-around" style={{ width: '100%', marginTop: 15 }}>
-                <Space>
-                  {formatMessage({
-                    id: 'core.Delivery_avoid_tolls',
-                    defaultMessage: "Don't use Toll roads?",
-                  })}
-                  <Checkbox
-                    onChange={(e) => {
-                      console.log('avoid_tolls: ', e.target.checked);
-                      setAvoidTolls(e.target.checked);
-                    }}
-                    checked={avoidTolls}
-                  />
-                </Space>
-                <Button onClick={deliveryCalc} type="primary" style={{ marginTop: 15 }}>
-                  {formatMessage({
-                    id: 'core.Delivery_calc',
-                    defaultMessage: 'Calculate',
-                  })}
-                </Button>
-              </Flex>
             </Card>
           </Col>
           <Col span={24}>
@@ -989,6 +906,112 @@ const Items = (props) => {
                   />
                 </Form.Item>
               </Space>
+            </Card>
+          </Col>
+          <Col span={24}>
+            <Card hoverable className={styles.card} {...cardProps}>
+              <Flex vertical>
+              <Flex wrap justify="center" align="center" gap='middle'>
+                {/*    <Space direction="vertical" style={{ width: '20%' }}>
+                  {formatMessage({ id: 'core.Delivery_mode', defaultMessage: 'Car type' })}
+                  <Form.Item name="deliveryMode">
+                    <Select
+                      options={carOptions}
+                      onChange={(e) => {
+                        console.log('deliveryMode: ', e);
+                        setDeliveryMode(e);
+                      }}
+                      value={deliveryMode}
+                      style={{ width: '100%' }}
+                    />
+                  </Form.Item>
+                </Space> */}
+                <Space direction="vertical" style={{ width: '20%' }}>
+                  {formatMessage({
+                    id: 'core.Delivery_truck_weight',
+                    defaultMessage: 'Truck Weight (tonn)',
+                  })}
+                  <Form.Item
+                    name="truckWeight"
+                    rules={[
+                      { required: true, message: 'Please input truck weight!' },
+                      () => ({
+                        validator(rule, value, callBack) {
+                          if (!value) {
+                            return Promise.reject('Enter truck Weight');
+                          }
+                          if (!/^([1-9][0-9]*|0)$/.test(value)) {
+                            return Promise.reject('Enter Digit only');
+                          }
+                          return Promise.resolve();
+                        },
+                      }),
+                    ]}
+                  >
+                    <Input
+                      value={truckWeight}
+                      onChange={(e) => {
+                        setTruckWeight(e.target.value);
+                      }}
+                      maxLength={5}
+                    />
+                  </Form.Item>
+                </Space>
+                <Space direction="vertical" style={{ width: '20%' }}>
+                  {formatMessage({
+                    id: 'core.Delivery_truck_length',
+                    defaultMessage: 'Truck length (m.)',
+                  })}
+                  <Form.Item
+                    name="truckLength"
+                    rules={[
+                      { required: true, message: 'Please input truck Length!' },
+                      () => ({
+                        validator(rule, value, callBack) {
+                          if (!value) {
+                            return Promise.reject('Enter truck Length');
+                          }
+                          if (!/^([1-9][0-9]*|0)$/.test(value)) {
+                            return Promise.reject('Enter Digit only');
+                          }
+                          return Promise.resolve();
+                        },
+                      }),
+                    ]}
+                  >
+                    <Select
+                      options={carLengthOptions}
+                      value={truckLength}
+                      onChange={(e) => {
+                        setTruckLength(e);
+                      }}
+                    //  maxLength={5}
+                    />
+                  </Form.Item>
+                </Space>
+              </Flex>
+              <Flex wrap justify="center" align="center" gap='middle'>
+                <Space>
+                  {formatMessage({
+                    id: 'core.Delivery_avoid_tolls',
+                    defaultMessage: "Don't use Toll roads?",
+                  })}
+                  <Checkbox
+                    onChange={(e) => {
+                      console.log('avoid_tolls: ', e.target.checked);
+                      setAvoidTolls(e.target.checked);
+                    }}
+                    checked={avoidTolls}
+                  />
+                </Space>
+                <Button onClick={deliveryCalc} type="primary" style={{ marginTop: 15 }}>
+                  {formatMessage({
+                    id: 'core.Delivery_calc',
+                    defaultMessage: 'Calculate',
+                  })}
+                </Button>
+              </Flex>
+              </Flex>
             </Card>
           </Col>
         </Row>
