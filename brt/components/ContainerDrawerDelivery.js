@@ -110,12 +110,44 @@ const ContainerDrawerDeliveryData = (props) => {
     useState(false);
   const [isBRTCargoesDrawerDeliveryVisible, setIsBRTCargoesDrawerDeliveryVisible] = useState(false);
   const [isApplicationRecordSelected, setIsApplicationRecordSelected] = useState(false);
+  const [applicationState, setApplicationState] = useState('');
+  const [calculateResultShow, setCalculateResultShow] = useState(false);
+  const [income, setIncome] = useState(0);
+  const [managerConfirmedPrice, setManagerConfirmedPrice] = useState(false);
+  const [userConfirmedPrice, setUserConfirmedPrice] = useState(false);
 
   const formItems = useRef();
+/*
+1. Запрос -клиент создает, нажимает сохранить
+2. Менеджер видит новую заявку, проверяет и подтверждает стоимость перевозки ('request')
+3. В работе – заявка направлена клиенту на подтверждение стоимости перевозки.
+4. Подтверждена – менеджер ищет перевозчика и вносит данные на водителя (или предлагает другую дату , меняет дату доставки и вносит данные на водителя)
+5. Выполняется- данные на водителя появляются в таблице клиента, далее в ходе выполнения при необходимости менеджер дополняет данными о простое и доп. Адресе стоимость перевозки пересчитывается и направляется клиенту на согласование (в течении дня, данные водителя могут манятся после подтверждения заявки)
+6. Выполнена- подтверждено клиентом факт перевозки и доп. расходы
+7. Закрыта – выставлены и оплачены счета на перевозку, акты сдачи и ТН предоставлены.
+8. Отменена заказчиком- если после 15 часов этого дня клиент отменяет заявку, ему прилетает 23.р(сумма условна , может быть другая)
+9. На доработке
+*/
+  const stateList = ['in_work', 'commited', 'processing', 'success', 'closed', 'canceled'];
 
   useEffect(() => {
     console.log('useEffect cntSelectedCount: ', cntSelectedCount);
     // setContainersState();
+    console.log(cntSelectedData);
+    console.log(crgSelectedData);
+    console.log(cntSelectedData?.length, parseInt(cntSelectedData[0]?.brutto_weight));
+    if(cntSelectedData?.length > 0 && parseInt(cntSelectedData[0]?.brutto_weight) >= 0) {
+      console.log(truckWeight);
+      setTruckWeight(parseInt(cntSelectedData[0].brutto_weight)/1000);
+      console.log(truckWeight);
+    } else if(crgSelectedData.length > 0 && parseInt(crgSelectedData[0].brutto_weight) >= 0) {
+      setTruckWeight(parseInt(crgSelectedData[0].brutto_weight)/1000);
+    }
+    if(cntSelectedData.length > 0 && parseInt(cntSelectedData[0].cnt_length) >= 0) {
+      setTruckLength(parseInt(cntSelectedData[0].cnt_length));
+    } else if(crgSelectedData.length > 0 && parseInt(crgSelectedData[0].crg_length) >= 0) {
+      setTruckLength(parseInt(crgSelectedData[0].crg_length));
+    }
   }, [cntSelectedCount, crgSelectedCount]);
 
   useEffect(() => {
@@ -194,6 +226,7 @@ const ContainerDrawerDeliveryData = (props) => {
           setMatrix(resp.data?.matrix?.data);
           setAllData(resp.data?.all_data);
           setDelivery(resp.data?.delivery);
+          setApplicationState(resp.data?.application_state);
           setRouteShow(true);
           console.log(formItems);
           //    formItems.current.setFieldValue("truckWeight", "25");
@@ -201,6 +234,11 @@ const ContainerDrawerDeliveryData = (props) => {
           setIsApplicationRecordSelected(true);
           console.log('setDrawerLoading');
           setDrawerLoading(false);
+          if(resp.data?.containers.length > 0)
+            setIncome(resp.data?.containers[0].income);
+          else if(resp.data?.cargoes.length > 0)
+            setIncome(resp.data?.cargoes[0].income);
+          else setIncome(0);
           console.log(formItems);
         })
         .catch(() => console.log('Oops zbrtLastMileDeliveryApplications errors!'));
@@ -307,6 +345,9 @@ const ContainerDrawerDeliveryData = (props) => {
     if (formItems.current !== null) formItems.current.resetFields();
     setIsApplicationRecordSelected(false);
     setDrawerLoading(true);
+    setApplicationState('');
+    setCalculateResultShow(false);
+    setIncome(0);
   };
 
   const onCntUnSelect = (e) => {
@@ -413,7 +454,9 @@ const ContainerDrawerDeliveryData = (props) => {
       };
     }
     console.log('Matrix Result: ', result);
-    setAllData((allData['result'] = result));
+    if(allData !== undefined) {
+      setAllData((allData['result'] = result));
+    }
     console.log('Matrix allData: ', allData);
   }, [terminalPoint, point1, point2, point3, point4, matrix]);
 
@@ -854,7 +897,7 @@ const ContainerDrawerDeliveryData = (props) => {
               };
               console.log(routeFeature);
               setRoute(routeFeature);
-
+              setCalculateResultShow(true);
               //  setRoute(json);
             })
             .catch((a) => {
@@ -870,6 +913,7 @@ const ContainerDrawerDeliveryData = (props) => {
   };
 
   const onApplicationSave = () => {
+    console.log("a");
     if (timeStart === '' || truckWeight === 0 || truckLength === 0) {
       console.log(timeStart === '', truckWeight === 0, truckLength === 0);
       message.error(
@@ -881,78 +925,91 @@ const ContainerDrawerDeliveryData = (props) => {
       return;
     }
     setDrawerLoading(true);
-    let allDataCheck = allData;
-    if (allData.point1 === undefined) {
-      allDataCheck = {
-        comment: comment,
-        deliveryMode: deliveryMode,
-        timeStart: timeStart,
-        truckWeight: truckWeight,
-        truckLength: truckLength,
-        avoidTolls: avoidTolls,
-        point1: {
-          point: point1,
-          name: autoCompleteValue1,
-          contactName: contactNamePoint1,
-          contactPhone: contactPhonePoint1,
-          downtime: downtimePoint1,
-        },
-        point2: {
-          point: point2,
-          name: autoCompleteValue2,
-          contactName: contactNamePoint2,
-          contactPhone: contactPhonePoint2,
-          downtime: downtimePoint2,
-        },
-        point3: {
-          point: point3,
-          name: autoCompleteValue3,
-          contactName: contactNamePoint3,
-          contactPhone: contactPhonePoint3,
-          downtime: downtimePoint3,
-        },
-        point4: {
-          point: point4,
-          name: autoCompleteValue4,
-          contactName: contactNamePoint4,
-          contactPhone: contactPhonePoint4,
-          downtime: downtimePoint4,
-        },
-      };
-    }
-    console.log(timeStart);
-    console.log(dayjs(timeStart));
-    const dateDelivery = new Date(timeStart);
-    console.log(dateDelivery);
-    console.log(dateToGregorian(dateDelivery));
-    console.log(gregorianToDate(dateToGregorian(dateDelivery)));
-
-    const applicationDataBag = {
-      //   data: {
-      all_data: allDataCheck,
-      delivery: delivery,
-      routes: routes,
-      route: route,
-      matrix: matrix,
-      containers: cntSelectedData,
-      cargoes: crgSelectedData,
-      delivery_date: dateToGregorian(dateDelivery),
-      //    },
-    };
-    console.log('selectedApplication: ', selectedApplication);
-    if (!selectedApplication) {
-      console.log('Create: ', applicationDataBag);
-      createApplication(applicationDataBag);
-    } else {
-      console.log('Update: ', applicationDataBag);
-      updateApplication(applicationDataBag);
-    }
+    formItems.current
+      .validateFields()
+      .then((a) => {
+        console.log(a);
+        console.log(applicationState);
+      //  if(applicationState === undefined || applicationState === 'request') deliveryCalc();
+        setDrawerLoading(true);
+        let allDataCheck = allData;
+        if (allData.point1 === undefined) {
+          allDataCheck = {
+            comment: comment,
+            deliveryMode: deliveryMode,
+            timeStart: timeStart,
+            truckWeight: truckWeight,
+            truckLength: truckLength,
+            avoidTolls: avoidTolls,
+            point1: {
+              point: point1,
+              name: autoCompleteValue1,
+              contactName: contactNamePoint1,
+              contactPhone: contactPhonePoint1,
+              downtime: downtimePoint1,
+            },
+            point2: {
+              point: point2,
+              name: autoCompleteValue2,
+              contactName: contactNamePoint2,
+              contactPhone: contactPhonePoint2,
+              downtime: downtimePoint2,
+            },
+            point3: {
+              point: point3,
+              name: autoCompleteValue3,
+              contactName: contactNamePoint3,
+              contactPhone: contactPhonePoint3,
+              downtime: downtimePoint3,
+            },
+            point4: {
+              point: point4,
+              name: autoCompleteValue4,
+              contactName: contactNamePoint4,
+              contactPhone: contactPhonePoint4,
+              downtime: downtimePoint4,
+            },
+          };
+        }
+        const dateDelivery = new Date(timeStart);
+        const applicationDataBag = {
+          //   data: {
+          all_data: allDataCheck,
+          delivery: delivery,
+          routes: routes,
+          route: route,
+          matrix: matrix,
+          containers: cntSelectedData,
+          cargoes: crgSelectedData,
+          delivery_date: dateToGregorian(dateDelivery),
+      //        },
+        };
+        console.log('selectedApplication: ', selectedApplication);
+        if (!selectedApplication) {
+          console.log('Create: ', applicationDataBag);
+          createApplication(applicationDataBag);
+        } else {
+          console.log('Update: ', applicationDataBag);
+          updateApplication(applicationDataBag);
+        }
     //    formRef.current.submit();
+      }
+    )
   };
 
   const updateApplication = (applicationDataBag) => {
     applicationDataBag.account_id = selectedApplication.account_id;
-    console.log('account_id: ', applicationDataBag);
+    ['in_work', 'commited', 'processing', 'success', 'closed', 'canceled'];
+    if(applicationState === 'request' && managerConfirmedPrice) applicationDataBag.application_state = 'in_work';
+    else if(applicationState === 'in_work' && userConfirmedPrice) applicationDataBag.application_state = 'commited';
+    else if(applicationState === 'canceled' && userConfirmedPrice) applicationDataBag.application_state = 'request';
+    else applicationDataBag.application_state = applicationState;
+    applicationDataBag.all_data.container = selectedApplication.all_data.container;
+    console.log('applicationDataBag: ', applicationDataBag);
+    if (applicationDataBag.containers.length > 0)
+      applicationDataBag.containers[0].income = income;
+    if (applicationDataBag.cargoes.length > 0)
+      applicationDataBag.cargoes[0].income = income;
     zbrtLastMileDeliveryApplication({
       account_id: selectedApplication.account_id,
       application_id: selectedApplication.id,
@@ -966,13 +1023,14 @@ const ContainerDrawerDeliveryData = (props) => {
           defaultMessage: 'Request Sent',
         }) + '!',
       );
-      setDrawerLoading(false);
       drawerOnClose();
       setUpdateData(true);
+      setDrawerLoading(false);
     });
   };
 
   const createApplication = (applicationDataBag) => {
+    applicationDataBag.application_state = 'request';
     zbrtLastMileDeliveryApplications({
       account_id: child_account?.data?.id ? child_account?.data?.id : kz_account?.data?.id,
       method: 'PUT',
@@ -985,9 +1043,9 @@ const ContainerDrawerDeliveryData = (props) => {
           defaultMessage: 'Request Sent',
         }) + '!',
       );
-      setDrawerLoading(false);
       drawerOnClose();
       setUpdateData(true);
+      setDrawerLoading(false);
     });
   };
 
@@ -1180,6 +1238,7 @@ const ContainerDrawerDeliveryData = (props) => {
           isPoint2TlcBR={isPoint2TlcBR}
           isPoint3TlcBR={isPoint3TlcBR}
           isPoint4TlcBR={isPoint4TlcBR}
+          income={income}
           onAutoCompleteSelect={onAutoCompleteSelect}
           onApplicationSave={onApplicationSave}
           point1={point1}
@@ -1217,6 +1276,7 @@ const ContainerDrawerDeliveryData = (props) => {
           setDowntimePoint2={setDowntimePoint2}
           setDowntimePoint3={setDowntimePoint3}
           setDowntimePoint4={setDowntimePoint4}
+          setIncome={setIncome}
           setIsBRTCargoesDrawerDeliveryVisible={setIsBRTCargoesDrawerDeliveryVisible}
           setIsBRTContainersDrawerDeliveryVisible={setIsBRTContainersDrawerDeliveryVisible}
           setIsPoint1TlcBR={setIsPoint1TlcBR}
@@ -1239,6 +1299,14 @@ const ContainerDrawerDeliveryData = (props) => {
           timeStart={timeStart}
           truckLength={truckLength}
           truckWeight={truckWeight}
+          applicationState={applicationState}
+          calculateResultShow={calculateResultShow}
+          setCalculateResultShow={setCalculateResultShow}
+          managerConfirmedPrice={managerConfirmedPrice}
+          setManagerConfirmedPrice={setManagerConfirmedPrice}
+          userConfirmedPrice={userConfirmedPrice}
+          setUserConfirmedPrice={setUserConfirmedPrice}
+          stateList={stateList}
         />
       </Drawer>
       <Drawer

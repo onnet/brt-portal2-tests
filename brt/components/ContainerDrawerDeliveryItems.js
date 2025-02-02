@@ -1,6 +1,11 @@
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';
-import { MinusCircleOutlined, PlusCircleOutlined } from '@ant-design/icons';
+import {
+  MinusCircleOutlined,
+  PlusCircleOutlined,
+  CheckCircleOutlined,
+  CloseCircleOutlined,
+} from '@ant-design/icons';
 import {
   AutoComplete,
   Button,
@@ -19,6 +24,7 @@ import {
 import dayjs from 'dayjs';
 import { connect, useIntl } from 'umi';
 import Map from '../../utils/map1';
+import { useState, useEffect } from 'react';
 //import { useEffect, useRef, useState } from 'react';
 
 const Items = (props) => {
@@ -64,6 +70,7 @@ const Items = (props) => {
     isPoint2TlcBR,
     isPoint3TlcBR,
     isPoint4TlcBR,
+    income,
     onAutoCompleteSelect,
     onApplicationSave,
     point1,
@@ -101,6 +108,7 @@ const Items = (props) => {
     setDowntimePoint2,
     setDowntimePoint3,
     setDowntimePoint4,
+    setIncome,
     setIsBRTCargoesDrawerDeliveryVisible,
     setIsBRTContainersDrawerDeliveryVisible,
     setIsPoint1TlcBR,
@@ -124,9 +132,41 @@ const Items = (props) => {
     truckLength,
     truckWeight,
     child_account,
+    applicationState,
+    calculateResultShow,
+    setCalculateResultShow,
+    managerConfirmedPrice,
+    setManagerConfirmedPrice,
+    userConfirmedPrice,
+    setUserConfirmedPrice,
+    stateList,
   } = props;
 
   const { formatMessage } = useIntl();
+  const [disabled, setDisabled] = useState(false);
+/*
+Запрос -клиент создает, нажимает сохранить -менеджер видит новую заявку, проверяет и подтверждает стоимость перевозки
+
+2. В работе – заявка направлена клиенту на подтверждение стоимости перевозки.
+
+3. Подтверждена – менеджер ищет перевозчика и вносит данные на водителя (или предлагает другую дату , меняет дату доставки и вносит данные на водителя)
+
+4. Выполняется- данные на водителя появляются в таблице клиента, далее в ходе выполнения при необходимости менеджер дополняет данными о простое и доп. Адресе стоимость перевозки пересчитывается и направляется клиенту на согласование (в течении дня, данные водителя могут манятся после подтверждения заявки)
+
+5. Выполнена- подтверждено клиентом факт перевозки и доп. расходы
+
+6. Закрыта – выставлены и оплачены счета на перевозку, акты сдачи и ТН предоставлены.
+
+7. Отменена заказчиком- если после 15 часов этого дня клиент отменяет заявку, ему прилетает 23.р(сумма условна , может быть другая)
+
+8. На доработке
+*/
+  
+  useEffect(() => {
+    if(stateList.includes(applicationState)) {
+      setDisabled(true);
+    }
+  }, [applicationState]);
 
   const downtimeOptions = [
     {
@@ -214,9 +254,10 @@ const Items = (props) => {
         contactPhonePoint2: contactPhonePoint2,
         contactPhonePoint3: contactPhonePoint3,
         contactPhonePoint4: contactPhonePoint4,
+        income: income,
         comment: comment,
       }}
-      onFinish={onApplicationSave}
+    //  onFinish={onApplicationSave}
     >
       <Space
         direction="vertical"
@@ -239,7 +280,7 @@ const Items = (props) => {
                     <Button
                       type="primary"
                       style={{ height: 40 }}
-                      hidden={selectedApplication.id ? true : false}
+                      hidden={selectedApplication?.id ? true : false}
                       onClick={() => {
                         setIsBRTContainersDrawerDeliveryVisible(true);
                       }}
@@ -279,7 +320,7 @@ const Items = (props) => {
                     <Button
                       type="primary"
                       style={{ height: 40 }}
-                      hidden={selectedApplication.id ? true : false}
+                      hidden={selectedApplication?.id ? true : false}
                       onClick={() => {
                         setIsBRTCargoesDrawerDeliveryVisible(true);
                       }}
@@ -332,7 +373,7 @@ const Items = (props) => {
                       id: 'core.delivery.start_point',
                       defaultMessage: 'Container delivery address',
                     })}
-                    disabled={autoCompleteDisabled1}
+                    disabled={autoCompleteDisabled1 || (autoCompleteDisabled1 && disabled)}
                   />
                   <Checkbox
                     onChange={(e) => {
@@ -353,6 +394,7 @@ const Items = (props) => {
                       setIsPoint1TlcBR(e.target.checked);
                     }}
                     checked={isPoint1TlcBR}
+                    disabled={disabled}
                   >
                     Terminal BR
                   </Checkbox>
@@ -388,6 +430,7 @@ const Items = (props) => {
                           onChange={(e) => {
                             setContactNamePoint1(e.target.value);
                           }}
+                          disabled={disabled}
                         />
                       </Form.Item>
                     </Space>
@@ -416,6 +459,7 @@ const Items = (props) => {
                             setContactPhonePoint1(e.target.value);
                           }}
                           maxLength={11}
+                          disabled={disabled}
                         />
                       </Form.Item>
                     </Space>
@@ -433,6 +477,7 @@ const Items = (props) => {
                           }}
                           value={downtimePoint1}
                           style={{ width: '100%' }}
+                          disabled={disabled}
                         />
                       </Form.Item>
                     </Space>
@@ -465,6 +510,7 @@ const Items = (props) => {
                     value={timeStart !== '' ? dayjs(timeStart) : null}
                     getValueProps={(value) => ({ value: value ? dayjs(value) : '' })}
                     showTime={{ use12Hours: false }}
+                    disabled={disabled}
                   />
                 </Form.Item>
               </Space>
@@ -499,7 +545,7 @@ const Items = (props) => {
                         id: 'core.delivery.middle_point_1',
                         defaultMessage: 'Unloading/loading address of cargo',
                       })}
-                      disabled={autoCompleteDisabled2}
+                      disabled={autoCompleteDisabled2 || (autoCompleteDisabled2 && disabled)}
                     />
                     <Checkbox
                       onChange={(e) => {
@@ -520,6 +566,7 @@ const Items = (props) => {
                         setIsPoint2TlcBR(e.target.checked);
                       }}
                       checked={isPoint2TlcBR}
+                      disabled={disabled}
                     >
                       Terminal BR
                     </Checkbox>
@@ -533,6 +580,7 @@ const Items = (props) => {
                         setIsPoint3TlcBR(false);
                       }}
                       icon={<MinusCircleOutlined />}
+                      disabled={disabled}
                     />
                     {point3Visible !== 'none' ? (
                       <></>
@@ -542,6 +590,7 @@ const Items = (props) => {
                           setPoint3Visible('block');
                         }}
                         icon={<PlusCircleOutlined />}
+                        disabled={disabled}
                       />
                     )}
                   </Flex>
@@ -566,6 +615,7 @@ const Items = (props) => {
                             onChange={(e) => {
                               setContactNamePoint2(e.target.value);
                             }}
+                            disabled={disabled}
                           />
                         </Form.Item>
                       </Space>
@@ -593,6 +643,7 @@ const Items = (props) => {
                             onChange={(e) => {
                               setContactPhonePoint2(e.target.value);
                             }}
+                            disabled={disabled}
                           />
                         </Form.Item>
                       </Space>
@@ -613,6 +664,7 @@ const Items = (props) => {
                             }}
                             value={downtimePoint2}
                             style={{ width: '100%' }}
+                            disabled={disabled}
                           />
                         </Form.Item>
                       </Space>
@@ -653,7 +705,7 @@ const Items = (props) => {
                         id: 'core.delivery.middle_point_2',
                         defaultMessage: 'Unloading/loading address of cargo',
                       })}
-                      disabled={autoCompleteDisabled3}
+                      disabled={autoCompleteDisabled3 || (autoCompleteDisabled3 && disabled)}
                     />
                     <Checkbox
                       onChange={(e) => {
@@ -674,6 +726,7 @@ const Items = (props) => {
                         setIsPoint3TlcBR(e.target.checked);
                       }}
                       checked={isPoint3TlcBR}
+                      disabled={disabled}
                     >
                       Terminal BR
                     </Checkbox>
@@ -684,6 +737,7 @@ const Items = (props) => {
                         setIsPoint3TlcBR(false);
                       }}
                       icon={<MinusCircleOutlined />}
+                      disabled={disabled}
                     />
                   </Flex>
                   {!isPoint3TlcBR ?
@@ -707,6 +761,7 @@ const Items = (props) => {
                             onChange={(e) => {
                               setContactNamePoint3(e.target.value);
                             }}
+                            disabled={disabled}
                           />
                         </Form.Item>
                       </Space>
@@ -734,6 +789,7 @@ const Items = (props) => {
                             onChange={(e) => {
                               setContactPhonePoint3(e.target.value);
                             }}
+                            disabled={disabled}
                           />
                         </Form.Item>
                       </Space>
@@ -751,6 +807,7 @@ const Items = (props) => {
                             }}
                             value={downtimePoint3}
                             style={{ width: '100%' }}
+                            disabled={disabled}
                           />
                         </Form.Item>
                       </Space>
@@ -788,7 +845,7 @@ const Items = (props) => {
                       id: 'core.delivery.finish_point',
                       defaultMessage: 'Container delivery address',
                     })}
-                    disabled={autoCompleteDisabled4}
+                    disabled={autoCompleteDisabled4 || (autoCompleteDisabled4 && disabled)}
                   />
                   <Checkbox
                     onChange={(e) => {
@@ -809,6 +866,7 @@ const Items = (props) => {
                       setIsPoint4TlcBR(e.target.checked);
                     }}
                     checked={isPoint4TlcBR}
+                    disabled={disabled}
                   >
                     Terminal BR
                   </Checkbox>
@@ -834,6 +892,7 @@ const Items = (props) => {
                           onChange={(e) => {
                             setContactNamePoint4(e.target.value);
                           }}
+                          disabled={disabled}
                         />
                       </Form.Item>
                     </Space>
@@ -861,6 +920,7 @@ const Items = (props) => {
                           onChange={(e) => {
                             setContactPhonePoint4(e.target.value);
                           }}
+                          disabled={disabled}
                         />
                       </Form.Item>
                     </Space>
@@ -878,6 +938,7 @@ const Items = (props) => {
                           }}
                           value={downtimePoint4}
                           style={{ width: '100%' }}
+                          disabled={disabled}
                         />
                       </Form.Item>
                     </Space>
@@ -903,114 +964,176 @@ const Items = (props) => {
                     onChange={(e) => {
                       setComment(e.target.value);
                     }}
+                    disabled={disabled}
                   />
                 </Form.Item>
               </Space>
             </Card>
           </Col>
+          <Col span={24} hidden={applicationState === ''}>
+            <Card hoverable className={styles.card} {...cardProps}>
+              <Flex wrap gap='middle' justify='center' align='center'>
+                <Space direction="vertical">
+                  <div>
+                    {formatMessage({
+                      id: 'core.Rate',
+                      defaultMessage: 'Rate',
+                    })}
+                  </div>
+                  <Form.Item name="income">
+                    <Input
+                      value={income}
+                      onChange={(e) => {
+                        setIncome(e.target.value);
+                      }}
+                      disabled={!(applicationState === 'request')}
+                    />
+                  </Form.Item>
+                </Space>
+                <Space hidden={!(applicationState === 'request')}>
+                      {formatMessage({
+                        id: 'core.ManagerComfirmPrice',
+                        defaultMessage: "Confirm Price",
+                      })}
+                      <Checkbox
+                        onChange={(e) => {
+                          console.log('avoid_tolls: ', e.target.checked);
+                          setManagerConfirmedPrice(e.target.checked);
+                        }}
+                        checked={managerConfirmedPrice}
+                        disabled={!(applicationState === 'request')}
+                      />
+                  </Space>
+                <Space hidden={!(applicationState === 'in_work')}>
+                      {formatMessage({
+                        id: 'core.UserComfirmPrice',
+                        defaultMessage: "Confirm Request",
+                      })}
+                      <Checkbox
+                        onChange={(e) => {
+                          console.log('avoid_tolls: ', e.target.checked);
+                          setUserConfirmedPrice(e.target.checked);
+                        }}
+                        checked={userConfirmedPrice}
+                        disabled={!(applicationState === 'in_work')}
+                      />
+                  </Space>
+              </Flex>
+            </Card>
+          </Col>
           <Col span={24}>
             <Card hoverable className={styles.card} {...cardProps}>
-              <Flex vertical>
-              <Flex wrap justify="center" align="center" gap='middle'>
-                {/*    <Space direction="vertical" style={{ width: '20%' }}>
-                  {formatMessage({ id: 'core.Delivery_mode', defaultMessage: 'Car type' })}
-                  <Form.Item name="deliveryMode">
-                    <Select
-                      options={carOptions}
-                      onChange={(e) => {
-                        console.log('deliveryMode: ', e);
-                        setDeliveryMode(e);
-                      }}
-                      value={deliveryMode}
-                      style={{ width: '100%' }}
+              <Flex wrap justify='center' align='center' gap='middle'>
+                <Flex vertical>
+                  <Flex wrap justify="center" align="center" gap='middle' hidden={true}>
+                    <Space direction="vertical" style={{ width: '20%' }}>
+                      {formatMessage({
+                        id: 'core.Delivery_truck_weight',
+                        defaultMessage: 'Truck Weight (tonn)',
+                      })}
+                      <Form.Item
+                        name="truckWeight"
+                        rules={[
+                          { required: true, message: 'Please input truck weight!' },
+                          () => ({
+                            validator(rule, value, callBack) {
+                              if (!value) {
+                                return Promise.reject('Enter truck Weight');
+                              }
+                              if (!/^([1-9][0-9]*|0)$/.test(value)) {
+                                return Promise.reject('Enter Digit only');
+                              }
+                              return Promise.resolve();
+                            },
+                          }),
+                        ]}
+                      >
+                        <Input
+                          value={truckWeight}
+                          onChange={(e) => {
+                            setTruckWeight(e.target.value);
+                          }}
+                          maxLength={5}
+                          disabled={disabled}
+                        />
+                      </Form.Item>
+                    </Space>
+                    <Space direction="vertical" style={{ width: '20%' }}>
+                      {formatMessage({
+                        id: 'core.Delivery_truck_length',
+                        defaultMessage: 'Truck length (m.)',
+                      })}
+                      <Form.Item
+                        name="truckLength"
+                        rules={[
+                          { required: true, message: 'Please input truck Length!' },
+                          () => ({
+                            validator(rule, value, callBack) {
+                              if (!value) {
+                                return Promise.reject('Enter truck Length');
+                              }
+                              if (!/^([1-9][0-9]*|0)$/.test(value)) {
+                                return Promise.reject('Enter Digit only');
+                              }
+                              return Promise.resolve();
+                            },
+                          }),
+                        ]}
+                      >
+                        <Select
+                          options={carLengthOptions}
+                          value={truckLength}
+                          onChange={(e) => {
+                            setTruckLength(e);
+                          }}
+                          disabled={disabled}
+                        //  maxLength={5}
+                        />
+                      </Form.Item>
+                    </Space>
+                  </Flex>
+                  <Flex wrap justify="center" align="center" gap='middle'>
+                    <Space hidden={true}>
+                      {formatMessage({
+                        id: 'core.Delivery_avoid_tolls',
+                        defaultMessage: "Don't use Toll roads?",
+                      })}
+                      <Checkbox
+                        onChange={(e) => {
+                          console.log('avoid_tolls: ', e.target.checked);
+                          setAvoidTolls(e.target.checked);
+                        }}
+                        checked={avoidTolls}
+                        disabled={disabled}
+                      />
+                    </Space>
+                    <Button
+                      onClick={deliveryCalc}
+                      type="primary"
+                      style={{ marginTop: 15 }}
+                      disabled={ route.id !== undefined }
+                    //  disabled={ true }
+                    >
+                      {formatMessage({
+                        id: 'core.Delivery_calc',
+                        defaultMessage: 'Check',
+                      })}
+                    </Button>
+                  </Flex>
+                </Flex>
+                <Flex>
+                  {route?.id !== undefined ? (
+                    <CheckCircleOutlined
+                      style={{ fontSize: 48, color: 'green' }}
                     />
-                  </Form.Item>
-                </Space> */}
-                <Space direction="vertical" style={{ width: '20%' }}>
-                  {formatMessage({
-                    id: 'core.Delivery_truck_weight',
-                    defaultMessage: 'Truck Weight (tonn)',
-                  })}
-                  <Form.Item
-                    name="truckWeight"
-                    rules={[
-                      { required: true, message: 'Please input truck weight!' },
-                      () => ({
-                        validator(rule, value, callBack) {
-                          if (!value) {
-                            return Promise.reject('Enter truck Weight');
-                          }
-                          if (!/^([1-9][0-9]*|0)$/.test(value)) {
-                            return Promise.reject('Enter Digit only');
-                          }
-                          return Promise.resolve();
-                        },
-                      }),
-                    ]}
-                  >
-                    <Input
-                      value={truckWeight}
-                      onChange={(e) => {
-                        setTruckWeight(e.target.value);
-                      }}
-                      maxLength={5}
+                  ) : !calculateResultShow ? (
+                    <></>
+                  ) : (
+                    <CloseCircleOutlined
+                      style={{ fontSize: 48, color: 'red', }}
                     />
-                  </Form.Item>
-                </Space>
-                <Space direction="vertical" style={{ width: '20%' }}>
-                  {formatMessage({
-                    id: 'core.Delivery_truck_length',
-                    defaultMessage: 'Truck length (m.)',
-                  })}
-                  <Form.Item
-                    name="truckLength"
-                    rules={[
-                      { required: true, message: 'Please input truck Length!' },
-                      () => ({
-                        validator(rule, value, callBack) {
-                          if (!value) {
-                            return Promise.reject('Enter truck Length');
-                          }
-                          if (!/^([1-9][0-9]*|0)$/.test(value)) {
-                            return Promise.reject('Enter Digit only');
-                          }
-                          return Promise.resolve();
-                        },
-                      }),
-                    ]}
-                  >
-                    <Select
-                      options={carLengthOptions}
-                      value={truckLength}
-                      onChange={(e) => {
-                        setTruckLength(e);
-                      }}
-                    //  maxLength={5}
-                    />
-                  </Form.Item>
-                </Space>
-              </Flex>
-              <Flex wrap justify="center" align="center" gap='middle'>
-                <Space>
-                  {formatMessage({
-                    id: 'core.Delivery_avoid_tolls',
-                    defaultMessage: "Don't use Toll roads?",
-                  })}
-                  <Checkbox
-                    onChange={(e) => {
-                      console.log('avoid_tolls: ', e.target.checked);
-                      setAvoidTolls(e.target.checked);
-                    }}
-                    checked={avoidTolls}
-                  />
-                </Space>
-                <Button onClick={deliveryCalc} type="primary" style={{ marginTop: 15 }}>
-                  {formatMessage({
-                    id: 'core.Delivery_calc',
-                    defaultMessage: 'Calculate',
-                  })}
-                </Button>
-              </Flex>
+                  )}
+                </Flex>
               </Flex>
             </Card>
           </Col>
@@ -1021,7 +1144,19 @@ const Items = (props) => {
           }}
         >
           {/*    <Button onClick={onApplicationSave} type="primary" htmlType="submit"> */}
-          <Button type="primary" htmlType="submit">
+          <Button
+            type="primary"
+          //  htmlType="submit"
+            disabled={
+              route.id === undefined ||
+              (!managerConfirmedPrice && applicationState === 'request') ||
+              (!userConfirmedPrice && applicationState === 'in_work') ||
+              (applicationState !== 'in_work' &&
+              applicationState !== 'request' &&
+              applicationState !== '')
+            }
+            onClick={onApplicationSave}
+          >
             {formatMessage({
               id: 'core.Save',
               defaultMessage: 'Save',
