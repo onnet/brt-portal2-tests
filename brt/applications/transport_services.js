@@ -207,7 +207,7 @@ const TransportServices = (props) => {
         id: 'core.transport_services.ContainerCargoName',
         defaultMessage: 'Container / Cargo name',
       }),
-      key: 'application_state',
+      key: 'container_cargo_name',
       //    render: (text, record) => <span>{record.application_state}</span>,
       render: (text, record) => (
         <Tooltip

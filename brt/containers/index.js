@@ -32,6 +32,7 @@ const BRTContainers = (props) => {
   const [selectedContainer, setSelectedContainer] = useState(false);
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
   const [drawerLoading, setDrawerLoading] = useState(true);
+  const [updateData, setUpdateData] = useState(false);
 
   const { dispatch, kz_account, child_account, brt_child_account } = props;
 
@@ -51,6 +52,12 @@ const BRTContainers = (props) => {
       });
     }
   }, [kz_account, brt_child_account, child_account]);
+
+  useEffect(() => {
+    if (updateData) {
+      setUpdateData(false);
+    }
+  }, [updateData]);
 
   function setContainersState() {
     setDataSourceLoading(true);
@@ -222,6 +229,7 @@ const BRTContainers = (props) => {
             isCntDrawerDeliveryVisible={isCntDrawerDeliveryVisible}
             drawerLoading={drawerLoading}
             setDrawerLoading={setDrawerLoading}
+            setUpdateData={setUpdateData}
           />
         </Fragment>
       ) : (
