@@ -1155,10 +1155,7 @@ const Items = (props) => {
               applicationState !== 'request' &&
               applicationState !== '')
             }
-            onClick={ () => {
-              console.log(allData);
-              onApplicationSave();
-            }}
+            onClick={onApplicationSave}
           >
             {formatMessage({
               id: 'core.Save',
