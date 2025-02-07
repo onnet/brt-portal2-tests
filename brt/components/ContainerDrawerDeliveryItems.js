@@ -991,33 +991,33 @@ const Items = (props) => {
                   </Form.Item>
                 </Space>
                 <Space hidden={!(applicationState === 'request')}>
-                      {formatMessage({
-                        id: 'core.ManagerComfirmPrice',
-                        defaultMessage: "Confirm Price",
-                      })}
-                      <Checkbox
-                        onChange={(e) => {
-                          console.log('avoid_tolls: ', e.target.checked);
-                          setManagerConfirmedPrice(e.target.checked);
-                        }}
-                        checked={managerConfirmedPrice}
-                        disabled={!(applicationState === 'request')}
-                      />
-                  </Space>
+                  {formatMessage({
+                    id: 'core.ManagerComfirmPrice',
+                    defaultMessage: "Confirm Price",
+                  })}
+                  <Checkbox
+                    onChange={(e) => {
+                      console.log('avoid_tolls: ', e.target.checked);
+                      setManagerConfirmedPrice(e.target.checked);
+                    }}
+                    checked={managerConfirmedPrice}
+                    disabled={!(applicationState === 'request')}
+                  />
+                </Space>
                 <Space hidden={!(applicationState === 'in_work')}>
-                      {formatMessage({
-                        id: 'core.UserComfirmPrice',
-                        defaultMessage: "Confirm Request",
-                      })}
-                      <Checkbox
-                        onChange={(e) => {
-                          console.log('avoid_tolls: ', e.target.checked);
-                          setUserConfirmedPrice(e.target.checked);
-                        }}
-                        checked={userConfirmedPrice}
-                        disabled={!(applicationState === 'in_work')}
-                      />
-                  </Space>
+                  {formatMessage({
+                    id: 'core.UserComfirmPrice',
+                    defaultMessage: "Confirm Request",
+                  })}
+                  <Checkbox
+                    onChange={(e) => {
+                      console.log('avoid_tolls: ', e.target.checked);
+                      setUserConfirmedPrice(e.target.checked);
+                    }}
+                    checked={userConfirmedPrice}
+                    disabled={!(applicationState === 'in_work')}
+                  />
+                </Space>
               </Flex>
             </Card>
           </Col>
