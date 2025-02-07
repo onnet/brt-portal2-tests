@@ -223,7 +223,7 @@ const ContainerDrawerDeliveryData = (props) => {
           setDowntimePoint4(resp.data?.all_data?.point4?.downtime);
           setRoute(resp.data?.route);
           setRoutes(resp.data?.routes);
-          setMatrix(resp.data?.matrix?.data);
+          setMatrix(resp.data?.matrix);
           setAllData(resp.data?.all_data);
           setDelivery(resp.data?.delivery);
           setApplicationState(resp.data?.application_state);
@@ -401,10 +401,10 @@ const ContainerDrawerDeliveryData = (props) => {
   }, [selectedContainer]);
 
   useEffect(() => {
-    console.log('Points changed: ', terminalPoint, point1, point2, point3, point4);
+//    console.log('Points changed: ', terminalPoint, point1, point2, point3, point4);
     console.log('Matrix: ', matrix);
     let result = {};
-    if (matrix?.rows) {
+    if (matrix?.rows?.length > 0) {
       let distSum = 0;
       let durSum = 0;
       const matrixLen = matrix.rows.length;
@@ -453,12 +453,14 @@ const ContainerDrawerDeliveryData = (props) => {
         to: allData.point4,
       };
     }
-    console.log('Matrix Result: ', result);
     if(allData !== undefined) {
-      setAllData((allData['result'] = result));
+      let matAllData = allData;
+      matAllData.result = result;
+      setAllData(matAllData);
     }
-    console.log('Matrix allData: ', allData);
-  }, [terminalPoint, point1, point2, point3, point4, matrix]);
+    console.log('Matrix Result: ', result);
+//  }, [terminalPoint, point1, point2, point3, point4, matrix]);
+  }, [matrix]);
 
   const addressChange = (searchText, num) => {
     console.log(searchText);
@@ -472,8 +474,7 @@ const ContainerDrawerDeliveryData = (props) => {
     ) {
       console.log('value: ', searchText);
       const query_string =
-        'apikey=4a8a3aba-0ff8-4e64-bafa-a7601b7404b6' +
-        '&ll=37.620941%2C55.753575&spn=0.1,0.1&attrs=uri' +
+        'll=37.620941%2C55.753575&spn=0.1,0.1&attrs=uri' +
         '&results=100&text=' +
         encodeURIComponent(searchText);
       ydxSuggestMaps({
@@ -789,7 +790,7 @@ const ContainerDrawerDeliveryData = (props) => {
           })
             .then((json) => {
               console.log('Response: ', json);
-              setMatrix(json);
+              setMatrix(json.data);
               setRouteShow(true);
             })
             .catch((error) => {
@@ -902,7 +903,6 @@ const ContainerDrawerDeliveryData = (props) => {
             })
             .catch((a) => {
               console.log(a);
-              return;
             });
         }
         setDrawerLoading(false);
@@ -928,7 +928,6 @@ const ContainerDrawerDeliveryData = (props) => {
     formItems.current
       .validateFields()
       .then((a) => {
-        console.log(a);
         console.log(applicationState);
       //  if(applicationState === undefined || applicationState === 'request') deliveryCalc();
         setDrawerLoading(true);
@@ -941,6 +940,7 @@ const ContainerDrawerDeliveryData = (props) => {
             truckWeight: truckWeight,
             truckLength: truckLength,
             avoidTolls: avoidTolls,
+            result: allData.result,
             point1: {
               point: point1,
               name: autoCompleteValue1,

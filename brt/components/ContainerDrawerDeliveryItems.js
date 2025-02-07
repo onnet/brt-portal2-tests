@@ -161,7 +161,7 @@ const Items = (props) => {
 
 8. На доработке
 */
-  
+
   useEffect(() => {
     if(stateList.includes(applicationState)) {
       setDisabled(true);
@@ -1155,7 +1155,10 @@ const Items = (props) => {
               applicationState !== 'request' &&
               applicationState !== '')
             }
-            onClick={onApplicationSave}
+            onClick={ () => {
+              console.log(allData);
+              onApplicationSave();
+            }}
           >
             {formatMessage({
               id: 'core.Save',
