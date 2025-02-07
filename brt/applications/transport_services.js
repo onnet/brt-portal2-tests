@@ -197,6 +197,10 @@ const TransportServices = (props) => {
                   console.log("Haven't containers and cargoes", record);
                 }
               }}
+              hidden={
+                record.application_state === 'request' ||
+                record.application_state === 'in_work'
+              }
             />
           </Tooltip>
         </Flex>
@@ -209,7 +213,11 @@ const TransportServices = (props) => {
       }),
       key: 'container_cargo_name',
       //    render: (text, record) => <span>{record.application_state}</span>,
-      render: (text, record) => (
+      render: (text, record) => {
+        if(record.application_state !== 'request' &&
+        record.application_state !== 'in_work') {
+          return (
+        
         <Tooltip
             title={formatMessage({
               id: 'core.transport_services.TTEditPayment',
@@ -224,12 +232,28 @@ const TransportServices = (props) => {
               : ''}
           </div>
         </Tooltip>
-      ),
+          )
+        } else {
+          return (
+            record.all_data?.container
+            ? record.all_data?.container
+            : record.all_data?.cargo ?
+              record.all_data?.cargo
+              : ''
+          )
+        }
+      
+      },
       align: 'center',
       onCell: (record) => {
         return {
           onClick: () => {
-            if (record.all_data?.container) {
+            if (record.all_data?.container &&
+              (
+                record.application_state !== 'request' &&
+                record.application_state !== 'in_work'
+              )
+            ) {
               console.log(record);
               if (record.containers && Array.isArray(record.containers)) {
                 setSelectedContainerForApp(record);
@@ -469,15 +493,48 @@ const TransportServices = (props) => {
       render: (text, record) => (
         <div style={{ color: redux_state.settings.primaryColor, cursor: 'pointer' }}>
           {record.delivery_company ||
-            formatMessage({ id: 'core.FillIn', defaultMessage: 'Fill in' })}
+            (
+              <Tooltip
+                title={formatMessage({
+                  id: 'core.transport_services.TTDeliveryRequest',
+                  defaultMessage: 'Send delivery request',
+                })}
+              >
+                <TruckOutlined
+                  style={{ color: settings.primaryColor, marginLeft: '1em' }}
+                  hidden={
+                    dataSourceApp.find((x) => x.id === record.app_id).application_state === 'request' ||
+                    dataSourceApp.find((x) => x.id === record.app_id).application_state === 'in_work'
+                  }
+                />
+              </Tooltip>
+            )  
+          }
         </div>
       ),
       onCell: (record) => {
         return {
           onClick: () => {
-            setSelectedContainerForApp(dataSourceApp.find((x) => x.id === record.app_id));
-            onDrawerContainerOpen(record);
-          },
+            const recordApp = dataSourceApp.find((x) => x.id === record.app_id);
+            if (recordApp.all_data?.container &&
+              (
+                recordApp.application_state !== 'request' &&
+                recordApp.application_state !== 'in_work'
+              )
+            ) {
+              if (recordApp.containers && Array.isArray(recordApp.containers)) {
+                console.log(recordApp);
+                setSelectedContainerForApp(recordApp);
+                onDrawerContainerOpen(record);
+              }
+            } else if (recordApp.all_data?.cargo) {
+              console.log('Cargo selected', recordApp);
+              //  setSelectedContainerForApp(dataSourceApp.find((x) => x.id === record.app_id));
+              //  onDrawerCargoOpen(record.cargoes);
+            } else {
+              console.log("Haven't containers and cargoes", recordApp);
+            }
+          }
         };
       },
     },
@@ -573,15 +630,46 @@ const TransportServices = (props) => {
       key: 'bid',
       render: (text, record) => (
         <div style={{ color: redux_state.settings.primaryColor, cursor: 'pointer' }}>
-          {record.bid || formatMessage({ id: 'core.FillIn', defaultMessage: 'Fill in' })}
+          {record.bid || (
+            <Tooltip
+              title={formatMessage({
+                id: 'core.Bid',
+                defaultMessage: 'Bid',
+              })}
+            >
+              <EditOutlined
+                style={{ color: settings.primaryColor, marginLeft: '1em' }}
+                hidden={
+                  dataSourceApp.find((x) => x.id === record.app_id).application_state === 'request' ||
+                  dataSourceApp.find((x) => x.id === record.app_id).application_state === 'in_work'
+                }
+              />
+            </Tooltip>
+          )}
         </div>
       ),
       onCell: (record) => {
         return {
           onClick: () => {
-            setSelectedContainerForApp(dataSourceApp.find((x) => x.id === record.app_id));
-            onDrawerPaymentContainerOpen(record);
-          },
+            const recordApp = dataSourceApp.find((x) => x.id === record.app_id);
+            if (recordApp.all_data?.container &&
+              (
+                recordApp.application_state !== 'request' &&
+                recordApp.application_state !== 'in_work'
+              )
+            ) {
+              if (recordApp.containers && Array.isArray(recordApp.containers)) {
+                setSelectedContainerForApp(recordApp);
+                onDrawerPaymentContainerOpen(record);
+              }
+            } else if (recordApp.all_data?.cargo) {
+              console.log('Cargo selected', record);
+              //  setSelectedContainerForApp(dataSourceApp.find((x) => x.id === record.app_id));
+              //  onDrawerCargoOpen(record.cargoes);
+            } else {
+              console.log("Haven't containers and cargoes", record);
+            }
+          }
         };
       },
     },
