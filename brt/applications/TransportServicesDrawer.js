@@ -43,9 +43,8 @@ const TransportServicesDrawerData = (props) => {
     }
     if (selectedApplicationContainer) {
       form_trans.setFieldsValue({
-        brutto_weight: selectedApplicationContainer.brutto_weight,
-        cnt_length: selectedApplicationContainer.cnt_length,
-        cargo_weight: selectedApplicationContainer.cargo_weight,
+        weight: selectedApplicationContainer.weight,
+        length: selectedApplicationContainer.length,
         cargo_name: selectedApplicationContainer.cargo_name,
         cargo_cost: selectedApplicationContainer.cargo_cost,
         truck_number: selectedApplicationContainer.truck_number,
@@ -57,8 +56,8 @@ const TransportServicesDrawerData = (props) => {
         //        load_unload: selectedApplicationContainer.load_unload || 'not_set',
         //        payment_order: selectedApplicationContainer.payment_order || '',
         //        bid: selectedApplicationContainer.bid || '',
-        //        download_hour: selectedApplicationContainer.download_hour || '',
-        //        download_summ: selectedApplicationContainer.download_summ || '',
+        //        downtime_hour: selectedApplicationContainer.downtime_hour || '',
+        //        downtime_summ: selectedApplicationContainer.downtime_summ || '',
         //        overload: selectedApplicationContainer.overload || '',
         //        overload_summ: selectedApplicationContainer.overload_summ || '',
         //        income: selectedApplicationContainer.income || '',
@@ -143,6 +142,7 @@ const TransportServicesDrawerData = (props) => {
       let DataBag = {
         containers: containers,
         account_id: selectedContainer.account_id,
+        application_state: 'processing',
         delivery: {
           name: values.delivery,
         },
@@ -221,24 +221,6 @@ const TransportServicesDrawerData = (props) => {
         "downtime": selectedContainer.all_data?.point4?.downtime,
       },
   ];
-
-  const dataContainer = {
-    "container": "TKRUU1234567",
-    "weight": 10917,
-    "type": "40",
-    "cost": 20000000,
-    "description": "тнп",
-    "seal": ""
-  };
-
-  const dataCargo = {
-    "cargo": "TKRUU1234567",
-    "weight": 10917,
-  //  "type": "40",
-    "cost": 20000000,
-    "description": "тнп",
-    "seal": ""
-  }
 
   console.log(dataList);
   console.log(selectedContainer.all_data);
@@ -350,9 +332,8 @@ const TransportServicesDrawerData = (props) => {
             layout1="inline"
             onFinish={onFinish}
             initialValues={{
-              brutto_weight: selectedApplicationContainer.brutto_weight,
-              cnt_length: selectedApplicationContainer.cnt_length,
-              cargo_weight: selectedApplicationContainer.cargo_weight,
+              weight: selectedApplicationContainer.weight,
+              length: selectedApplicationContainer.length,
               cargo_name: selectedApplicationContainer.cargo_name,
               cargo_cost: selectedApplicationContainer.cargo_cost,
               truck_number: selectedApplicationContainer.truck_number,
@@ -364,8 +345,8 @@ const TransportServicesDrawerData = (props) => {
             load_unload: selectedApplicationContainer.load_unload || 'not_set',
             payment_order: selectedApplicationContainer.payment_order || '',
             bid: selectedApplicationContainer.bid || '',
-            download_hour: selectedApplicationContainer.download_hour || '',
-            download_summ: selectedApplicationContainer.download_summ || '',
+            downtime_hour: selectedApplicationContainer.downtime_hour || '',
+            downtime_summ: selectedApplicationContainer.downtime_summ || '',
             overload: selectedApplicationContainer.overload || '',
             overload_summ: selectedApplicationContainer.overload_summ || '',
             income: selectedApplicationContainer.income || '',
@@ -464,11 +445,11 @@ const TransportServicesDrawerData = (props) => {
           >
             <Select options={Container_Empty_Options} />
           </Form.Item> */}
-            {/*          <Form.Item
-            name="brutto_weight"
+          <Form.Item
+            name="weight"
             label={formatMessage({
-              id: 'core.ContainerDWeight',
-              defaultMessage: 'Container weight',
+              id: 'core.DWeight',
+              defaultMessage: 'Weight',
             })}
             rules={[
               () => ({
@@ -484,10 +465,10 @@ const TransportServicesDrawerData = (props) => {
               }),
             ]}
           >
-            <Input />
-          </Form.Item> */}
+            <Input disabled={formDisabled} />
+          </Form.Item>
             <Form.Item
-              name="cnt_length"
+              name="length"
               label={formatMessage({
                 id: 'core.ContainerDLength',
                 defaultMessage: 'Container length',
@@ -499,31 +480,6 @@ const TransportServicesDrawerData = (props) => {
             }}
           /> */}
               <Select options={Container_Length_Options} disabled={formDisabled} />
-            </Form.Item>
-            <Form.Item
-              name="cargo_weight"
-              label={formatMessage({
-                id: 'core.CargoWeight',
-                defaultMessage: 'Cargo weight',
-              })}
-              rules={[
-                () => ({
-                  validator(rule, value, callBack) {
-                    if (!value) {
-                      return Promise.resolve();
-                    }
-                    if (value === '0') {
-                      return Promise.resolve();
-                    }
-                    if (!/^[1-9][0-9]+$/.test(value)) {
-                      return Promise.reject('Enter a valid weight. Digit only.');
-                    }
-                    return Promise.resolve();
-                  },
-                }),
-              ]}
-            >
-              <Input disabled={formDisabled} />
             </Form.Item>
             <Form.Item
               name="cargo_name"
@@ -570,7 +526,7 @@ const TransportServicesDrawerData = (props) => {
           </Form.Item>
           <Flex justify="space-between" wrap>
             <Form.Item
-              name="download_hour"
+              name="downtime_hour"
               label={formatMessage({
                 id: 'core.DowntimeHour',
                 defaultMessage: 'Hour of Downtime',
@@ -592,7 +548,7 @@ const TransportServicesDrawerData = (props) => {
               <Input />
             </Form.Item>
             <Form.Item
-              name="download_summ"
+              name="downtime_summ"
               label={formatMessage({
                 id: 'core.DowntimeSumm',
                 defaultMessage: 'Downtime Summ',

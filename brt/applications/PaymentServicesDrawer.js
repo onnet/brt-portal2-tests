@@ -47,8 +47,8 @@ const PaymentServicesDrawerData = (props) => {
         load_unload: selectedApplicationContainer.load_unload || 'not_set',
         payment_order: selectedApplicationContainer.payment_order || '',
         bid: selectedApplicationContainer.bid || '',
-        download_hour: selectedApplicationContainer.download_hour || '',
-        download_summ: selectedApplicationContainer.download_summ || '',
+        downtime_hour: selectedApplicationContainer.downtime_hour || '',
+        downtime_summ: selectedApplicationContainer.downtime_summ || '',
         overload: selectedApplicationContainer.overload || '',
         overload_summ: selectedApplicationContainer.overload_summ || '',
         income: selectedApplicationContainer.income || '',
@@ -146,7 +146,7 @@ const PaymentServicesDrawerData = (props) => {
       const keys = Object.keys(values);
       for (let i = 0; i < keys.length; i++) {
         if (
-          keys[i] === 'download_summ' ||
+          keys[i] === 'downtime_summ' ||
           keys[i] === 'overload_summ' ||
           keys[i] === 'income' ||
           keys[i] === 'consumption' ||
@@ -224,8 +224,8 @@ const PaymentServicesDrawerData = (props) => {
             load_unload: selectedApplicationContainer.load_unload || 'not_set',
             payment_order: selectedApplicationContainer.payment_order || '',
             bid: selectedApplicationContainer.bid || '',
-            download_hour: selectedApplicationContainer.download_hour || '',
-            download_summ: selectedApplicationContainer.download_summ || '',
+            downtime_hour: selectedApplicationContainer.downtime_hour || '',
+            downtime_summ: selectedApplicationContainer.downtime_summ || '',
             overload: selectedApplicationContainer.overload || '',
             overload_summ: selectedApplicationContainer.overload_summ || '',
             income: selectedApplicationContainer.income || '',
@@ -430,7 +430,7 @@ const PaymentServicesDrawerData = (props) => {
           </Form.Item>
           <Flex justify="space-between" wrap>
             <Form.Item
-              name="download_hour"
+              name="downtime_hour"
               label={formatMessage({
                 id: 'core.DowntimeHour',
                 defaultMessage: 'Hour of Downtime',
@@ -452,7 +452,7 @@ const PaymentServicesDrawerData = (props) => {
               <Input />
             </Form.Item>
             <Form.Item
-              name="download_summ"
+              name="downtime_summ"
               label={formatMessage({
                 id: 'core.DowntimeSumm',
                 defaultMessage: 'Downtime Summ',

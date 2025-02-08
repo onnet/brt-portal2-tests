@@ -226,7 +226,29 @@ const Items = (props) => {
       key: '20',
     },
   ];
+  
+  formItems.setFieldsValue({
+    deliveryMode: 'truck',
+    truckWeight: truckWeight,
+    truckLength: truckLength,
+    timeStart: timeStart !== '' ? dayjs(timeStart) : null,
+    downtimePoint1: downtimePoint1,
+    downtimePoint2: downtimePoint2,
+    downtimePoint3: downtimePoint3,
+    downtimePoint4: downtimePoint4,
+    contactNamePoint1: contactNamePoint1,
+    contactNamePoint2: contactNamePoint2,
+    contactNamePoint3: contactNamePoint3,
+    contactNamePoint4: contactNamePoint4,
+    contactPhonePoint1: contactPhonePoint1,
+    contactPhonePoint2: contactPhonePoint2,
+    contactPhonePoint3: contactPhonePoint3,
+    contactPhonePoint4: contactPhonePoint4,
+    income: income,
+    comment: comment,
+  });
 
+  console.log('income: ', income);
   //  const item1 = {
   //    key: '1',
   //    label: formatMessage({
@@ -236,8 +258,8 @@ const Items = (props) => {
   //    children: (
   return (
     <Form
-      ref={formItems}
-      initialValues={{
+      form={formItems}
+  /*    initialValues={{
         deliveryMode: 'truck',
         truckWeight: truckWeight,
         truckLength: truckLength,
@@ -256,7 +278,7 @@ const Items = (props) => {
         contactPhonePoint4: contactPhonePoint4,
         income: income,
         comment: comment,
-      }}
+      }} */
     //  onFinish={onApplicationSave}
     >
       <Space
@@ -1025,7 +1047,7 @@ const Items = (props) => {
             <Card hoverable className={styles.card} {...cardProps}>
               <Flex wrap justify='center' align='center' gap='middle'>
                 <Flex vertical>
-                  <Flex wrap justify="center" align="center" gap='middle' hidden={true}>
+                  <Flex wrap justify="center" align="center" gap='middle' hidden={false}>
                     <Space direction="vertical" style={{ width: '20%' }}>
                       {formatMessage({
                         id: 'core.Delivery_truck_weight',
@@ -1040,7 +1062,7 @@ const Items = (props) => {
                               if (!value) {
                                 return Promise.reject('Enter truck Weight');
                               }
-                              if (!/^([1-9][0-9]*|0)$/.test(value)) {
+                              if (!/^([1-9]([0-9]*)?(\.\d{1,2})?|0)$/.test(value)) {
                                 return Promise.reject('Enter Digit only');
                               }
                               return Promise.resolve();
@@ -1065,7 +1087,7 @@ const Items = (props) => {
                       })}
                       <Form.Item
                         name="truckLength"
-                        rules={[
+                      /*  rules={[
                           { required: true, message: 'Please input truck Length!' },
                           () => ({
                             validator(rule, value, callBack) {
@@ -1078,7 +1100,7 @@ const Items = (props) => {
                               return Promise.resolve();
                             },
                           }),
-                        ]}
+                        ]} */
                       >
                         <Select
                           options={carLengthOptions}

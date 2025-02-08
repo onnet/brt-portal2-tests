@@ -40,8 +40,9 @@ const BRTContainersDrawerDelivery = (props) => {
 
   useEffect(() => {
     if (kz_account.data) {
-      if (child_account.data && brt_child_account.data) setContainersState(child_account.data.id);
-      if (selectedApplication?.account_id !== undefined)
+      if (child_account.data && brt_child_account.data && selectedApplication?.id === undefined) 
+        setContainersState(child_account.data.id);
+      else if (selectedApplication?.account_id !== undefined && selectedApplication?.id === undefined)
         setContainersState(selectedApplication?.account_id);
     }
   }, [selectedApplication]);

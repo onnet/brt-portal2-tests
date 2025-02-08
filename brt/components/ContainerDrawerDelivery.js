@@ -8,7 +8,7 @@ import {
 } from '@/pages/brt-portal/services/zbrt';
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import { DeleteOutlined } from '@ant-design/icons';
-import { App, Button, Drawer, Tooltip } from 'antd';
+import { App, Button, Drawer, Tooltip, Form } from 'antd';
 import dayjs from 'dayjs';
 import { useEffect, useRef, useState } from 'react';
 import Moment from 'react-moment';
@@ -116,7 +116,7 @@ const ContainerDrawerDeliveryData = (props) => {
   const [managerConfirmedPrice, setManagerConfirmedPrice] = useState(false);
   const [userConfirmedPrice, setUserConfirmedPrice] = useState(false);
 
-  const formItems = useRef();
+  const [formItems] = Form.useForm();
 /*
 1. Запрос -клиент создает, нажимает сохранить
 2. Менеджер видит новую заявку, проверяет и подтверждает стоимость перевозки ('request')
@@ -135,18 +135,45 @@ const ContainerDrawerDeliveryData = (props) => {
     // setContainersState();
     console.log(cntSelectedData);
     console.log(crgSelectedData);
-    console.log(cntSelectedData?.length, parseInt(cntSelectedData[0]?.brutto_weight));
-    if(cntSelectedData?.length > 0 && parseInt(cntSelectedData[0]?.brutto_weight) >= 0) {
+    console.log(cntSelectedData?.length, parseInt(cntSelectedData[0]?.weight));
+    if(cntSelectedData?.length > 0 && parseInt(cntSelectedData[0]?.weight) >= 0) {
       console.log(truckWeight);
-      setTruckWeight(parseInt(cntSelectedData[0].brutto_weight)/1000);
+      setTruckWeight(parseInt(cntSelectedData[0].weight)/1000);
+      formItems.setFieldsValue({
+        truckWeight: parseInt(cntSelectedData[0].weight)/1000
+      });
       console.log(truckWeight);
-    } else if(crgSelectedData.length > 0 && parseInt(crgSelectedData[0].brutto_weight) >= 0) {
-      setTruckWeight(parseInt(crgSelectedData[0].brutto_weight)/1000);
+    } else if(crgSelectedData.length > 0 && parseInt(crgSelectedData[0].weight) >= 0) {
+      setTruckWeight(parseInt(crgSelectedData[0].weight)/1000);
+      formItems.setFieldsValue({
+        truckWeight: parseInt(crgSelectedData[0].weight)/1000
+      });
+    } else {
+      setTruckWeight(20);
+      formItems.setFieldsValue({
+        truckWeight: 20
+      });
     }
-    if(cntSelectedData.length > 0 && parseInt(cntSelectedData[0].cnt_length) >= 0) {
-      setTruckLength(parseInt(cntSelectedData[0].cnt_length));
-    } else if(crgSelectedData.length > 0 && parseInt(crgSelectedData[0].crg_length) >= 0) {
-      setTruckLength(parseInt(crgSelectedData[0].crg_length));
+    let length = 40;
+    if(cntSelectedData.length > 0 && parseInt(cntSelectedData[0].length) >= 0) {
+      if (parseInt(cntSelectedData[0].length) <= 20) length = 20; 
+      else if (parseInt(cntSelectedData[0].length) <= 40) length = 40; 
+      setTruckLength(length);
+      formItems.setFieldsValue({
+        truckLength: length
+      });
+    } else if(crgSelectedData.length > 0 && parseInt(crgSelectedData[0].length) >= 0) {
+      if (parseInt(crgSelectedData[0].length) <= 20) length = 20; 
+      else if (parseInt(crgSelectedData[0].length) <= 40) length = 40; 
+      setTruckLength(length);
+      formItems.setFieldsValue({
+        truckLength: length
+      });
+    } else {
+      setTruckLength(40);
+      formItems.setFieldsValue({
+        truckLength: 40
+      });
     }
   }, [cntSelectedCount, crgSelectedCount]);
 
@@ -193,7 +220,13 @@ const ContainerDrawerDeliveryData = (props) => {
           if (resp.data?.cargoes.length > 0) setCntCardDisplay('none');
           if (resp.data?.containers.length > 0) setCrgCardDisplay('none');
           setTruckWeight(resp.data?.all_data?.truckWeight);
+          formItems.setFieldsValue({
+            truckWeight: resp.data?.all_data?.truckWeight
+          });
           setTruckLength(resp.data?.all_data?.truckLength);
+          formItems.setFieldsValue({
+            truckLength: resp.data?.all_data?.truckLength
+          });
           setTimeStart(resp.data?.all_data?.timeStart);
           setPoint1(resp.data?.all_data?.point1?.point);
           if (resp.data?.all_data?.point1?.point.ll === '37.437244,56.134545')
@@ -229,8 +262,8 @@ const ContainerDrawerDeliveryData = (props) => {
           setApplicationState(resp.data?.application_state);
           setRouteShow(true);
           console.log(formItems);
-          //    formItems.current.setFieldValue("truckWeight", "25");
-          //    formItems.current.resetFields();
+          //    formItems.setFieldValue("truckWeight", "25");
+          //    formItems.resetFields();
           setIsApplicationRecordSelected(true);
           console.log('setDrawerLoading');
           setDrawerLoading(false);
@@ -254,34 +287,92 @@ const ContainerDrawerDeliveryData = (props) => {
     }
   }, [selectedApplication]);
 
+  useEffect(() => {
+    if (selectedContainer?.container !== undefined) {
+      onCntSelect(selectedContainer);
+      setTruckWeight(selectedContainer?.container?.weight / 1000);
+      setTruckLength((selectedContainer?.container?.length * 30) / 100);
+    }
+  }, [selectedContainer]);
+
+  useEffect(() => {
+//    console.log('Points changed: ', terminalPoint, point1, point2, point3, point4);
+    console.log('Matrix: ', matrix);
+    let result = {};
+    if (matrix?.rows?.length > 0) {
+      let distSum = 0;
+      let durSum = 0;
+      const matrixLen = matrix.rows.length;
+      for (let i = 0; i < matrix.rows.length; i++) {
+        if (matrix.rows[i].elements[i]?.status === 'OK') {
+          matrix.rows[i].element;
+          let newJson = {};
+          newJson = {
+            dest: matrix.rows[i].elements[i].distance?.value,
+            dur: matrix.rows[i].elements[i].duration?.value,
+          };
+          distSum += parseInt(matrix.rows[i].elements[i].distance?.value);
+          durSum += parseInt(matrix.rows[i].elements[i].duration?.value);
+          if (matrixLen === 1) {
+            newJson['from'] = allData.point1;
+            newJson['to'] = allData.point4;
+          }
+          if (matrixLen === 2 && i === 0) {
+            newJson['from'] = allData.point1;
+            newJson['to'] = allData.point2;
+          }
+          if (matrixLen === 2 && i === 1) {
+            newJson['from'] = allData.point2;
+            newJson['to'] = allData.point4;
+          }
+          if (matrixLen === 3 && i === 0) {
+            newJson['from'] = allData.point1;
+            newJson['to'] = allData.point2;
+          }
+          if (matrixLen === 3 && i === 1) {
+            newJson['from'] = allData.point2;
+            newJson['to'] = allData.point3;
+          }
+          if (matrixLen === 3 && i === 2) {
+            newJson['from'] = allData.point3;
+            newJson['to'] = allData.point4;
+          }
+          //  j = i+1;
+          result['route' + (i + 1)] = newJson;
+        }
+      }
+      const DowntimeSum = (allData?.point1?.downtime || 0)
+        + (allData?.point2?.downtime || 0)
+        + (allData?.point3?.downtime || 0)
+        + (allData?.point4?.downtime || 0);
+      result['sum'] = {
+        dest: distSum,
+        dur: durSum,
+        from: allData.point1,
+        to: allData.point4,
+        downtime: DowntimeSum,
+      };
+    }
+
+    if(allData !== undefined) {
+      let matAllData = allData;
+      matAllData.result = result;
+      setAllData(matAllData);
+    }
+    console.log('Matrix Result: ', result);
+    //  }, [terminalPoint, point1, point2, point3, point4, matrix]);
+  }, [matrix]);
+  
   const onBRTContainersDrawerDeliveryClose = () => {
     setIsBRTContainersDrawerDeliveryVisible(false);
   };
   const onBRTCargoesDrawerDeliveryClose = () => {
     setIsBRTCargoesDrawerDeliveryVisible(false);
   };
-
-  const onCntSelect = (e) => {
-    const data = {
-      name: e.container.cnt_name,
-      id: e.id,
-      key: e.id,
-      brutto_weight: e.container.brutto_weight,
-      cnt_length: e.container.cnt_length,
-      created: e.created,
-      discharge_event_timestamp: e.container.discharge_event_timestamp,
-    };
-    let container = cntSelectedData;
-    container.push(data);
-    setCntSelectedData(container);
-    setCntSelectedCount(cntSelectedCount + 1);
-    if (container.length > 0) {
-      setCntTableDisplay('block');
-      setCrgCardDisplay('none');
-    }
-  };
-
+  
   const drawerOnClose = () => {
+    if (formItems !== null) formItems.resetFields();
+    console.log('drawerOnClose', formItems);
     onDrawerDeliveryClose();
     setAutoCompleteValue1(terminalBRFull);
     setAutoCompleteOptions1([]);
@@ -342,12 +433,32 @@ const ContainerDrawerDeliveryData = (props) => {
     setMatrix({ rows: [] });
     setAllData({});
     setRouteShow(false);
-    if (formItems.current !== null) formItems.current.resetFields();
     setIsApplicationRecordSelected(false);
     setDrawerLoading(true);
     setApplicationState('');
     setCalculateResultShow(false);
     setIncome(0);
+    console.log('drawerOnClose');
+  };
+
+  const onCntSelect = (e) => {
+    const data = {
+      name: e.container.cnt_name,
+      id: e.id,
+      key: e.id,
+      weight: e.container.brutto_weight,
+      length: e.container.cnt_length,
+      created: e.created,
+      discharge_event_timestamp: e.container.discharge_event_timestamp,
+    };
+    let container = cntSelectedData;
+    container.push(data);
+    setCntSelectedData(container);
+    setCntSelectedCount(cntSelectedCount + 1);
+    if (container.length > 0) {
+      setCntTableDisplay('block');
+      setCrgCardDisplay('none');
+    }
   };
 
   const onCntUnSelect = (e) => {
@@ -360,14 +471,15 @@ const ContainerDrawerDeliveryData = (props) => {
       setCrgCardDisplay('block');
     }
   };
+
   const onCrgSelect = (e) => {
     console.log(e);
     const data = {
       name: e.container.cnt_name,
       id: e.id,
       key: e.id,
-      brutto_weight: e.container.brutto_weight,
-      cnt_length: e.container.cnt_length,
+      weight: e.container.brutto_weight,
+      length: e.container.cnt_length,
       created: e.created,
       discharge_event_timestamp: e.container.discharge_event_timestamp,
     };
@@ -391,76 +503,6 @@ const ContainerDrawerDeliveryData = (props) => {
       setCntCardDisplay('block');
     }
   };
-
-  useEffect(() => {
-    if (selectedContainer?.container !== undefined) {
-      onCntSelect(selectedContainer);
-      setTruckWeight(selectedContainer?.container?.brutto_weight / 1000);
-      setTruckLength((selectedContainer?.container?.cnt_length * 30) / 100);
-    }
-  }, [selectedContainer]);
-
-  useEffect(() => {
-//    console.log('Points changed: ', terminalPoint, point1, point2, point3, point4);
-    console.log('Matrix: ', matrix);
-    let result = {};
-    if (matrix?.rows?.length > 0) {
-      let distSum = 0;
-      let durSum = 0;
-      const matrixLen = matrix.rows.length;
-      for (let i = 0; i < matrix.rows.length; i++) {
-        if (matrix.rows[i].elements[i]?.status === 'OK') {
-          matrix.rows[i].element;
-          let newJson = {};
-          newJson = {
-            dest: matrix.rows[i].elements[i].distance?.value,
-            dur: matrix.rows[i].elements[i].duration?.value,
-          };
-          distSum += parseInt(matrix.rows[i].elements[i].distance?.value);
-          durSum += parseInt(matrix.rows[i].elements[i].duration?.value);
-          if (matrixLen === 1) {
-            newJson['from'] = allData.point1;
-            newJson['to'] = allData.point4;
-          }
-          if (matrixLen === 2 && i === 0) {
-            newJson['from'] = allData.point1;
-            newJson['to'] = allData.point2;
-          }
-          if (matrixLen === 2 && i === 1) {
-            newJson['from'] = allData.point2;
-            newJson['to'] = allData.point4;
-          }
-          if (matrixLen === 3 && i === 0) {
-            newJson['from'] = allData.point1;
-            newJson['to'] = allData.point2;
-          }
-          if (matrixLen === 3 && i === 1) {
-            newJson['from'] = allData.point2;
-            newJson['to'] = allData.point3;
-          }
-          if (matrixLen === 3 && i === 2) {
-            newJson['from'] = allData.point3;
-            newJson['to'] = allData.point4;
-          }
-          //  j = i+1;
-          result['route' + (i + 1)] = newJson;
-        }
-      }
-      result['sum'] = {
-        dest: distSum,
-        dur: durSum,
-        from: allData.point1,
-        to: allData.point4,
-      };
-    }
-    if(allData !== undefined) {
-      let matAllData = allData;
-      matAllData.result = result;
-      setAllData(matAllData);
-    }
-    console.log('Matrix Result: ', result);
-//  }, [terminalPoint, point1, point2, point3, point4, matrix]);
-  }, [matrix]);
 
   const addressChange = (searchText, num) => {
     console.log(searchText);
@@ -634,7 +676,7 @@ const ContainerDrawerDeliveryData = (props) => {
   };
 
   const deliveryCalc = () => {
-    formItems.current
+    formItems
       .validateFields()
       .then((a) => {
         console.log(a);
@@ -740,24 +782,16 @@ const ContainerDrawerDeliveryData = (props) => {
           console.log(allData);
           setAllData(allData);
 
-          // Нужно смотреть по результатам. Возможно, нужно будет считать каждый из трех маршрутов отдельно и потом складывать. Или выдавать параметр "origins" или "waypoints" списком нескольких точек.
-          //  https://api.routing.yandex.net/v2/route?waypoints=54.55854415584025%2C36.12372269794301%7C56.31112%2C38.130492%7C54.41112%2C39.230492&apikey=79140fc9-4dd1-44f8-bc71-a2d91e56d631&mode=driving
-          //    let matrix_url =
-          //      'https://api.routing.yandex.net/v2/distancematrix?origins=' +
           let matrix_qs =
             'origins=' +
             origin +
             '&destinations=' +
             destinations + // "25.225335,55.254270|25.230278,55.261586"
-            //      '&apikey=2773d2c7-ed62-4f19-a901-991ccfd0a93b' +
             '&mode=' +
             deliveryMode;
-          //    let route_url =
-          //      'https://api.routing.yandex.net/v2/route?waypoints=' +
           let route_qs =
             'waypoints=' +
             waypoints +
-            //      '&apikey=2773d2c7-ed62-4f19-a901-991ccfd0a93b' +
             '&mode=' +
             deliveryMode;
           if (timeStart !== '' && Date.parse(timeStart) > Date.now() + 3600) {
@@ -772,7 +806,13 @@ const ContainerDrawerDeliveryData = (props) => {
             matrix_qs += '&avoid_tolls=true';
             route_qs += '&avoid_tolls=true';
           }
-          if (deliveryMode === 'truck' && truckWeight !== '' && truckWeight > 0) {
+          if (deliveryMode === 'truck' && truckWeight !== '' && truckWeight < 20) {
+      //      matrix_qs += '&weight=' + truckWeight;
+      //      route_qs += '&weight=' + truckWeight;
+            matrix_qs += '&weight=20';
+            route_qs += '&weight=20';
+          }
+          if (deliveryMode === 'truck' && truckWeight !== '' && truckWeight >= 20) {
             matrix_qs += '&weight=' + truckWeight;
             route_qs += '&weight=' + truckWeight;
           }
@@ -925,7 +965,7 @@ const ContainerDrawerDeliveryData = (props) => {
       return;
     }
     setDrawerLoading(true);
-    formItems.current
+    formItems
       .validateFields()
       .then((a) => {
         console.log(applicationState);
@@ -1017,13 +1057,14 @@ const ContainerDrawerDeliveryData = (props) => {
       data: applicationDataBag,
     }).then((result) => {
       console.log('zbrtLastMileDeliveryApplication result: ', result);
+      formItems.resetFields();
+      drawerOnClose();
       message.success(
         formatMessage({
           id: 'core.RequestSent',
           defaultMessage: 'Request Sent',
         }) + '!',
       );
-      drawerOnClose();
       setUpdateData(true);
       setDrawerLoading(false);
     });
@@ -1037,13 +1078,14 @@ const ContainerDrawerDeliveryData = (props) => {
       data: applicationDataBag,
     }).then((result) => {
       console.log('zbrtLastMileDeliveryApplications result: ', result);
+      formItems.resetFields();
+      drawerOnClose();
       message.success(
         formatMessage({
           id: 'core.RequestSent',
           defaultMessage: 'Request Sent',
         }) + '!',
       );
-      drawerOnClose();
       setUpdateData(true);
       setDrawerLoading(false);
     });
@@ -1079,13 +1121,13 @@ const ContainerDrawerDeliveryData = (props) => {
     },
     {
       title: formatMessage({ id: 'core.Weight', defaultMessage: 'Weight' }),
-      key: 'brutto_weight',
-      render: (text, record) => record.brutto_weight,
+      key: 'weight',
+      render: (text, record) => record.weight,
     },
     {
       title: formatMessage({ id: 'core.Length', defaultMessage: 'Length' }),
-      key: 'cnt_length',
-      render: (text, record) => record.cnt_length,
+      key: 'length',
+      render: (text, record) => record.length,
     },
     {
       title: '',
@@ -1138,13 +1180,13 @@ const ContainerDrawerDeliveryData = (props) => {
     },
     {
       title: formatMessage({ id: 'core.Weight', defaultMessage: 'Weight' }),
-      key: 'brutto_weight',
-      render: (text, record) => record.brutto_weight,
+      key: 'weight',
+      render: (text, record) => record.weight,
     },
     {
       title: formatMessage({ id: 'core.Length', defaultMessage: 'Length' }),
-      key: 'cnt_length',
-      render: (text, record) => record.cnt_length,
+      key: 'length',
+      render: (text, record) => record.length,
     },
     {
       title: '',
