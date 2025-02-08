@@ -675,13 +675,13 @@ const TransportServices = (props) => {
     },
     {
       title: formatMessage({ id: 'core.DowntimeHour', defaultMessage: 'Downtime' }),
-      key: 'download_hour',
-      render: (text, record) => record.download_hour || '',
+      key: 'downtime_hour',
+      render: (text, record) => record.downtime_hour || '',
     },
     {
       title: formatMessage({ id: 'core.DowntimeSumm', defaultMessage: 'Downtime / Summ' }),
-      key: 'download_summ',
-      render: (text, record) => record.download_summ || '',
+      key: 'downtime_summ',
+      render: (text, record) => record.downtime_summ || '',
     },
     {
       title: formatMessage({ id: 'core.Overload', defaultMessage: 'Overload' }),

@@ -471,10 +471,10 @@ const DownloadDeliveryXLSX = (props) => {
       },
       {
         title: formatMessage({ id: 'core.DowntimeHour', defaultMessage: 'Downtime Hours' }),
-        key: 'download_hour',
-        dataIndex: 'download_hour',
+        key: 'downtime_hour',
+        dataIndex: 'downtime_hour',
         render: (text, record) => ({
-          children: record.download_hour,
+          children: record.downtime_hour,
           props: {},
           __style__: {
             h: 'center',
@@ -485,10 +485,10 @@ const DownloadDeliveryXLSX = (props) => {
       },
       {
         title: formatMessage({ id: 'core.DowntimeSumm', defaultMessage: 'Downtime Summ' }),
-        key: 'download_summ',
-        dataIndex: 'download_summ',
+        key: 'downtime_summ',
+        dataIndex: 'downtime_summ',
         render: (text, record) => ({
-          children: record.download_summ,
+          children: record.downtime_summ,
           props: {},
           __style__: {
             h: 'center',
@@ -727,7 +727,7 @@ const DownloadDeliveryXLSX = (props) => {
         (i > 0 && dataSourceApp[i].all_data?.timeStart !== dataSourceApp[i - 1].all_data?.timeStart)
       ) {
         let profit_sum = 0.0;
-        let download_summ = 0.0;
+        let downtime_summ = 0.0;
         let overload_summ = 0.0;
         let income = 0.0;
         let consumption = 0.0;
@@ -737,8 +737,8 @@ const DownloadDeliveryXLSX = (props) => {
             if (!isNaN(parseFloat(dataSourceApp[i].containers[k].profit))) {
               profit_sum += parseFloat(dataSourceApp[i].containers[k].profit);
             }
-            if (!isNaN(parseFloat(dataSourceApp[i].containers[k].download_summ))) {
-              download_summ += parseFloat(dataSourceApp[i].containers[k].download_summ);
+            if (!isNaN(parseFloat(dataSourceApp[i].containers[k].downtime_summ))) {
+              downtime_summ += parseFloat(dataSourceApp[i].containers[k].downtime_summ);
             }
             if (!isNaN(parseFloat(dataSourceApp[i].containers[k].overload_summ))) {
               overload_summ += parseFloat(dataSourceApp[i].containers[k].overload_summ);
@@ -772,7 +772,7 @@ const DownloadDeliveryXLSX = (props) => {
           truck_length: dataSourceApp[i].all_data?.truckLength || '',
           cnt_count: dataSourceApp[i].containers.length,
           comment: dataSourceApp[i].all_data?.comment || '',
-          download_summ: download_summ,
+          downtime_summ: downtime_summ,
           overload_summ: overload_summ,
           income: income,
           consumption: consumption,
@@ -815,8 +815,8 @@ const DownloadDeliveryXLSX = (props) => {
             load_unload: dataSourceApp[i].containers[j].load_unload || '',
             cnt_name: dataSourceApp[i].containers[j].name,
             bid: dataSourceApp[i].containers[j].bid,
-            download_hour: dataSourceApp[i].containers[j].download_hour,
-            download_summ: dataSourceApp[i].containers[j].download_summ,
+            downtime_hour: dataSourceApp[i].containers[j].downtime_hour,
+            downtime_summ: dataSourceApp[i].containers[j].downtime_summ,
             overload: dataSourceApp[i].containers[j].overload,
             overload_summ: dataSourceApp[i].containers[j].overload_summ,
             income: dataSourceApp[i].containers[j].income,
