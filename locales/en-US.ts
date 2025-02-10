@@ -669,7 +669,7 @@ export default {
   'core.Delivery_calc': 'Check',
   'core.Delivery.add_container': 'Add Containers',
   'core.Delivery.add_cargoes': 'Add Cargoes',
-  'core.delivery.ll': "Coordinate",
+  'core.delivery.ll': 'Coordinate',
   'core.DeliveryFormNotEnter': 'All fields have to be enter',
   'core.AddressDeliveryPlaceholder': 'Insert 3 letters of Address',
   'core.Requests_dov': 'Requests Powers of attorney',

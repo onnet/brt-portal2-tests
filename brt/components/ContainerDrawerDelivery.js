@@ -8,9 +8,8 @@ import {
 } from '@/pages/brt-portal/services/zbrt';
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import { DeleteOutlined } from '@ant-design/icons';
-import { App, Button, Drawer, Tooltip, Form } from 'antd';
-import dayjs from 'dayjs';
-import { useEffect, useRef, useState } from 'react';
+import { App, Button, Drawer, Form, Tooltip } from 'antd';
+import { useEffect, useState } from 'react';
 import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
@@ -57,10 +56,10 @@ const ContainerDrawerDeliveryData = (props) => {
   const [autoCompleteOptions3, setAutoCompleteOptions3] = useState([]);
   const [autoCompleteDisabled3, setAutoCompleteDisabled3] = useState(false);
   const [autoCompleteValue4, setAutoCompleteValue4] = useState(terminalBRFull);
-//  const [autoCompleteValue4, setAutoCompleteValue4] = useState('');
+  //  const [autoCompleteValue4, setAutoCompleteValue4] = useState('');
   const [autoCompleteOptions4, setAutoCompleteOptions4] = useState([]);
   const [autoCompleteDisabled4, setAutoCompleteDisabled4] = useState(true);
-//  const [autoCompleteDisabled4, setAutoCompleteDisabled4] = useState(false);
+  //  const [autoCompleteDisabled4, setAutoCompleteDisabled4] = useState(false);
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
   const [deliveryMode, setDeliveryMode] = useState('truck');
   const [avoidTolls, setAvoidTolls] = useState(true);
@@ -94,8 +93,8 @@ const ContainerDrawerDeliveryData = (props) => {
     llm: terminalPointM,
   });
   const [isPoint4TlcBR, setIsPoint4TlcBR] = useState(true);
-//  const [point4, setPoint4] = useState({ value: '', ll: '', llm: '' });
-//  const [isPoint4TlcBR, setIsPoint4TlcBR] = useState(false);
+  //  const [point4, setPoint4] = useState({ value: '', ll: '', llm: '' });
+  //  const [isPoint4TlcBR, setIsPoint4TlcBR] = useState(false);
   const [contactNamePoint4, setContactNamePoint4] = useState('');
   const [contactPhonePoint4, setContactPhonePoint4] = useState('');
   const [downtimePoint4, setDowntimePoint4] = useState(0);
@@ -117,7 +116,7 @@ const ContainerDrawerDeliveryData = (props) => {
   const [userConfirmedPrice, setUserConfirmedPrice] = useState(false);
 
   const [formItems] = Form.useForm();
-/*
+  /*
 1. Запрос -клиент создает, нажимает сохранить
 2. Менеджер видит новую заявку, проверяет и подтверждает стоимость перевозки ('request')
 3. В работе – заявка направлена клиенту на подтверждение стоимости перевозки.
@@ -136,43 +135,43 @@ const ContainerDrawerDeliveryData = (props) => {
     console.log(cntSelectedData);
     console.log(crgSelectedData);
     console.log(cntSelectedData?.length, parseInt(cntSelectedData[0]?.weight));
-    if(cntSelectedData?.length > 0 && parseInt(cntSelectedData[0]?.weight) >= 0) {
+    if (cntSelectedData?.length > 0 && parseInt(cntSelectedData[0]?.weight) >= 0) {
       console.log(truckWeight);
-      setTruckWeight(parseInt(cntSelectedData[0].weight)/1000);
+      setTruckWeight(parseInt(cntSelectedData[0].weight) / 1000);
       formItems.setFieldsValue({
-        truckWeight: parseInt(cntSelectedData[0].weight)/1000
+        truckWeight: parseInt(cntSelectedData[0].weight) / 1000,
       });
       console.log(truckWeight);
-    } else if(crgSelectedData.length > 0 && parseInt(crgSelectedData[0].weight) >= 0) {
-      setTruckWeight(parseInt(crgSelectedData[0].weight)/1000);
+    } else if (crgSelectedData.length > 0 && parseInt(crgSelectedData[0].weight) >= 0) {
+      setTruckWeight(parseInt(crgSelectedData[0].weight) / 1000);
       formItems.setFieldsValue({
-        truckWeight: parseInt(crgSelectedData[0].weight)/1000
+        truckWeight: parseInt(crgSelectedData[0].weight) / 1000,
       });
     } else {
       setTruckWeight(20);
       formItems.setFieldsValue({
-        truckWeight: 20
+        truckWeight: 20,
       });
     }
     let length = 40;
-    if(cntSelectedData.length > 0 && parseInt(cntSelectedData[0].length) >= 0) {
-      if (parseInt(cntSelectedData[0].length) <= 20) length = 20; 
-      else if (parseInt(cntSelectedData[0].length) <= 40) length = 40; 
+    if (cntSelectedData.length > 0 && parseInt(cntSelectedData[0].length) >= 0) {
+      if (parseInt(cntSelectedData[0].length) <= 20) length = 20;
+      else if (parseInt(cntSelectedData[0].length) <= 40) length = 40;
       setTruckLength(length);
       formItems.setFieldsValue({
-        truckLength: length
+        truckLength: length,
       });
-    } else if(crgSelectedData.length > 0 && parseInt(crgSelectedData[0].length) >= 0) {
-      if (parseInt(crgSelectedData[0].length) <= 20) length = 20; 
-      else if (parseInt(crgSelectedData[0].length) <= 40) length = 40; 
+    } else if (crgSelectedData.length > 0 && parseInt(crgSelectedData[0].length) >= 0) {
+      if (parseInt(crgSelectedData[0].length) <= 20) length = 20;
+      else if (parseInt(crgSelectedData[0].length) <= 40) length = 40;
       setTruckLength(length);
       formItems.setFieldsValue({
-        truckLength: length
+        truckLength: length,
       });
     } else {
       setTruckLength(40);
       formItems.setFieldsValue({
-        truckLength: 40
+        truckLength: 40,
       });
     }
   }, [cntSelectedCount, crgSelectedCount]);
@@ -221,11 +220,11 @@ const ContainerDrawerDeliveryData = (props) => {
           if (resp.data?.containers.length > 0) setCrgCardDisplay('none');
           setTruckWeight(resp.data?.all_data?.truckWeight);
           formItems.setFieldsValue({
-            truckWeight: resp.data?.all_data?.truckWeight
+            truckWeight: resp.data?.all_data?.truckWeight,
           });
           setTruckLength(resp.data?.all_data?.truckLength);
           formItems.setFieldsValue({
-            truckLength: resp.data?.all_data?.truckLength
+            truckLength: resp.data?.all_data?.truckLength,
           });
           setTimeStart(resp.data?.all_data?.timeStart);
           setPoint1(resp.data?.all_data?.point1?.point);
@@ -267,10 +266,8 @@ const ContainerDrawerDeliveryData = (props) => {
           setIsApplicationRecordSelected(true);
           console.log('setDrawerLoading');
           setDrawerLoading(false);
-          if(resp.data?.containers.length > 0)
-            setIncome(resp.data?.containers[0].income);
-          else if(resp.data?.cargoes.length > 0)
-            setIncome(resp.data?.cargoes[0].income);
+          if (resp.data?.containers.length > 0) setIncome(resp.data?.containers[0].income);
+          else if (resp.data?.cargoes.length > 0) setIncome(resp.data?.cargoes[0].income);
           else setIncome(0);
           console.log(formItems);
         })
@@ -296,7 +293,7 @@ const ContainerDrawerDeliveryData = (props) => {
   }, [selectedContainer]);
 
   useEffect(() => {
-//    console.log('Points changed: ', terminalPoint, point1, point2, point3, point4);
+    //    console.log('Points changed: ', terminalPoint, point1, point2, point3, point4);
     console.log('Matrix: ', matrix);
     let result = {};
     if (matrix?.rows?.length > 0) {
@@ -341,10 +338,11 @@ const ContainerDrawerDeliveryData = (props) => {
           result['route' + (i + 1)] = newJson;
         }
       }
-      const DowntimeSum = (allData?.point1?.downtime || 0)
-        + (allData?.point2?.downtime || 0)
-        + (allData?.point3?.downtime || 0)
-        + (allData?.point4?.downtime || 0);
+      const DowntimeSum =
+        (allData?.point1?.downtime || 0) +
+        (allData?.point2?.downtime || 0) +
+        (allData?.point3?.downtime || 0) +
+        (allData?.point4?.downtime || 0);
       result['sum'] = {
         dest: distSum,
         dur: durSum,
@@ -354,7 +352,7 @@ const ContainerDrawerDeliveryData = (props) => {
       };
     }
 
-    if(allData !== undefined) {
+    if (allData !== undefined) {
       let matAllData = allData;
       matAllData.result = result;
       setAllData(matAllData);
@@ -362,14 +360,14 @@ const ContainerDrawerDeliveryData = (props) => {
     console.log('Matrix Result: ', result);
     //  }, [terminalPoint, point1, point2, point3, point4, matrix]);
   }, [matrix]);
-  
+
   const onBRTContainersDrawerDeliveryClose = () => {
     setIsBRTContainersDrawerDeliveryVisible(false);
   };
   const onBRTCargoesDrawerDeliveryClose = () => {
     setIsBRTCargoesDrawerDeliveryVisible(false);
   };
-  
+
   const drawerOnClose = () => {
     if (formItems !== null) formItems.resetFields();
     console.log('drawerOnClose', formItems);
@@ -789,11 +787,7 @@ const ContainerDrawerDeliveryData = (props) => {
             destinations + // "25.225335,55.254270|25.230278,55.261586"
             '&mode=' +
             deliveryMode;
-          let route_qs =
-            'waypoints=' +
-            waypoints +
-            '&mode=' +
-            deliveryMode;
+          let route_qs = 'waypoints=' + waypoints + '&mode=' + deliveryMode;
           if (timeStart !== '' && Date.parse(timeStart) > Date.now() + 3600) {
             console.log('timeStart: ', timeStart);
             console.log(Date.parse(timeStart));
@@ -807,8 +801,8 @@ const ContainerDrawerDeliveryData = (props) => {
             route_qs += '&avoid_tolls=true';
           }
           if (deliveryMode === 'truck' && truckWeight !== '' && truckWeight < 20) {
-      //      matrix_qs += '&weight=' + truckWeight;
-      //      route_qs += '&weight=' + truckWeight;
+            //      matrix_qs += '&weight=' + truckWeight;
+            //      route_qs += '&weight=' + truckWeight;
             matrix_qs += '&weight=20';
             route_qs += '&weight=20';
           }
@@ -953,7 +947,7 @@ const ContainerDrawerDeliveryData = (props) => {
   };
 
   const onApplicationSave = () => {
-    console.log("a");
+    console.log('a');
     if (timeStart === '' || truckWeight === 0 || truckLength === 0) {
       console.log(timeStart === '', truckWeight === 0, truckLength === 0);
       message.error(
@@ -965,91 +959,89 @@ const ContainerDrawerDeliveryData = (props) => {
       return;
     }
     setDrawerLoading(true);
-    formItems
-      .validateFields()
-      .then((a) => {
-        console.log(applicationState);
+    formItems.validateFields().then((a) => {
+      console.log(applicationState);
       //  if(applicationState === undefined || applicationState === 'request') deliveryCalc();
-        setDrawerLoading(true);
-        let allDataCheck = allData;
-        if (allData.point1 === undefined) {
-          allDataCheck = {
-            comment: comment,
-            deliveryMode: deliveryMode,
-            timeStart: timeStart,
-            truckWeight: truckWeight,
-            truckLength: truckLength,
-            avoidTolls: avoidTolls,
-            result: allData.result,
-            point1: {
-              point: point1,
-              name: autoCompleteValue1,
-              contactName: contactNamePoint1,
-              contactPhone: contactPhonePoint1,
-              downtime: downtimePoint1,
-            },
-            point2: {
-              point: point2,
-              name: autoCompleteValue2,
-              contactName: contactNamePoint2,
-              contactPhone: contactPhonePoint2,
-              downtime: downtimePoint2,
-            },
-            point3: {
-              point: point3,
-              name: autoCompleteValue3,
-              contactName: contactNamePoint3,
-              contactPhone: contactPhonePoint3,
-              downtime: downtimePoint3,
-            },
-            point4: {
-              point: point4,
-              name: autoCompleteValue4,
-              contactName: contactNamePoint4,
-              contactPhone: contactPhonePoint4,
-              downtime: downtimePoint4,
-            },
-          };
-        }
-        const dateDelivery = new Date(timeStart);
-        const applicationDataBag = {
-          //   data: {
-          all_data: allDataCheck,
-          delivery: delivery,
-          routes: routes,
-          route: route,
-          matrix: matrix,
-          containers: cntSelectedData,
-          cargoes: crgSelectedData,
-          delivery_date: dateToGregorian(dateDelivery),
-      //        },
+      setDrawerLoading(true);
+      let allDataCheck = allData;
+      if (allData.point1 === undefined) {
+        allDataCheck = {
+          comment: comment,
+          deliveryMode: deliveryMode,
+          timeStart: timeStart,
+          truckWeight: truckWeight,
+          truckLength: truckLength,
+          avoidTolls: avoidTolls,
+          result: allData.result,
+          point1: {
+            point: point1,
+            name: autoCompleteValue1,
+            contactName: contactNamePoint1,
+            contactPhone: contactPhonePoint1,
+            downtime: downtimePoint1,
+          },
+          point2: {
+            point: point2,
+            name: autoCompleteValue2,
+            contactName: contactNamePoint2,
+            contactPhone: contactPhonePoint2,
+            downtime: downtimePoint2,
+          },
+          point3: {
+            point: point3,
+            name: autoCompleteValue3,
+            contactName: contactNamePoint3,
+            contactPhone: contactPhonePoint3,
+            downtime: downtimePoint3,
+          },
+          point4: {
+            point: point4,
+            name: autoCompleteValue4,
+            contactName: contactNamePoint4,
+            contactPhone: contactPhonePoint4,
+            downtime: downtimePoint4,
+          },
         };
-        console.log('selectedApplication: ', selectedApplication);
-        if (!selectedApplication) {
-          console.log('Create: ', applicationDataBag);
-          createApplication(applicationDataBag);
-        } else {
-          console.log('Update: ', applicationDataBag);
-          updateApplication(applicationDataBag);
-        }
-    //    formRef.current.submit();
       }
-    )
+      const dateDelivery = new Date(timeStart);
+      const applicationDataBag = {
+        //   data: {
+        all_data: allDataCheck,
+        delivery: delivery,
+        routes: routes,
+        route: route,
+        matrix: matrix,
+        containers: cntSelectedData,
+        cargoes: crgSelectedData,
+        delivery_date: dateToGregorian(dateDelivery),
+        //        },
+      };
+      console.log('selectedApplication: ', selectedApplication);
+      if (!selectedApplication) {
+        console.log('Create: ', applicationDataBag);
+        createApplication(applicationDataBag);
+      } else {
+        console.log('Update: ', applicationDataBag);
+        updateApplication(applicationDataBag);
+      }
+      //    formRef.current.submit();
+    });
   };
 
   const updateApplication = (applicationDataBag) => {
     applicationDataBag.account_id = selectedApplication.account_id;
     ['in_work', 'commited', 'processing', 'success', 'closed', 'canceled'];
-    if(applicationState === 'request' && managerConfirmedPrice) applicationDataBag.application_state = 'in_work';
-    else if(applicationState === 'in_work' && userConfirmedPrice) applicationDataBag.application_state = 'commited';
-    else if(applicationState === 'canceled' && userConfirmedPrice) applicationDataBag.application_state = 'request';
+    if (applicationState === 'request' && managerConfirmedPrice)
+      applicationDataBag.application_state = 'in_work';
+    else if (applicationState === 'in_work' && userConfirmedPrice)
+      applicationDataBag.application_state = 'commited';
+    else if (applicationState === 'canceled' && userConfirmedPrice)
+      applicationDataBag.application_state = 'request';
     else applicationDataBag.application_state = applicationState;
     applicationDataBag.all_data.container = selectedApplication.all_data.container;
     console.log('applicationDataBag: ', applicationDataBag);
-    if (applicationDataBag.containers.length > 0)
-      applicationDataBag.containers[0].income = income;
-    if (applicationDataBag.cargoes.length > 0)
-      applicationDataBag.cargoes[0].income = income;
+    if (applicationDataBag.containers.length > 0) applicationDataBag.containers[0].income = income;
+    if (applicationDataBag.cargoes.length > 0) applicationDataBag.cargoes[0].income = income;
     zbrtLastMileDeliveryApplication({
       account_id: selectedApplication.account_id,
       application_id: selectedApplication.id,

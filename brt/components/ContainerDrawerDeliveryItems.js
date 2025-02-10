@@ -1,10 +1,10 @@
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import {
-  MinusCircleOutlined,
-  PlusCircleOutlined,
   CheckCircleOutlined,
   CloseCircleOutlined,
+  MinusCircleOutlined,
+  PlusCircleOutlined,
 } from '@ant-design/icons';
 import {
   AutoComplete,
@@ -22,9 +22,9 @@ import {
   Table,
 } from 'antd';
 import dayjs from 'dayjs';
+import { useEffect, useState } from 'react';
 import { connect, useIntl } from 'umi';
 import Map from '../../utils/map1';
-import { useState, useEffect } from 'react';
 //import { useEffect, useRef, useState } from 'react';
 
 const Items = (props) => {
@@ -144,7 +144,7 @@ const Items = (props) => {
 
   const { formatMessage } = useIntl();
   const [disabled, setDisabled] = useState(false);
-/*
+  /*
 Запрос -клиент создает, нажимает сохранить -менеджер видит новую заявку, проверяет и подтверждает стоимость перевозки
 
 2. В работе – заявка направлена клиенту на подтверждение стоимости перевозки.
@@ -163,7 +163,7 @@ const Items = (props) => {
 */
 
   useEffect(() => {
-    if(stateList.includes(applicationState)) {
+    if (stateList.includes(applicationState)) {
       setDisabled(true);
     }
   }, [applicationState]);
@@ -226,7 +226,7 @@ const Items = (props) => {
       key: '20',
     },
   ];
-  
+
   formItems.setFieldsValue({
     deliveryMode: 'truck',
     truckWeight: truckWeight,
@@ -259,7 +259,7 @@ const Items = (props) => {
   return (
     <Form
       form={formItems}
-  /*    initialValues={{
+      /*    initialValues={{
         deliveryMode: 'truck',
         truckWeight: truckWeight,
         truckLength: truckLength,
@@ -279,7 +279,7 @@ const Items = (props) => {
         income: income,
         comment: comment,
       }} */
-    //  onFinish={onApplicationSave}
+      //  onFinish={onApplicationSave}
     >
       <Space
         direction="vertical"
@@ -371,7 +371,11 @@ const Items = (props) => {
           </Col>
           <Col span={24}>
             <Card hoverable className={styles.card} {...cardProps}>
-              <Space direction="vertical" style={{ width: '100%', marginTop: 10, display: 'flex' }} size="middle" >
+              <Space
+                direction="vertical"
+                style={{ width: '100%', marginTop: 10, display: 'flex' }}
+                size="middle"
+              >
                 <div>
                   {formatMessage({
                     id: 'core.delivery.start_point',
@@ -431,7 +435,7 @@ const Items = (props) => {
                     />
                   )}
                 </Flex>
-                {!isPoint1TlcBR ?
+                {!isPoint1TlcBR ? (
                   <Flex wrap justify="space-between" align="center">
                     <Space direction="vertical" style={{ width: '40%' }}>
                       {formatMessage({
@@ -504,8 +508,9 @@ const Items = (props) => {
                       </Form.Item>
                     </Space>
                   </Flex>
-                  : <></>
-                }
+                ) : (
+                  <></>
+                )}
                 <Form.Item
                   name="timeStart"
                   label={formatMessage({ id: 'core.Delivery_date', defaultMessage: 'Date/Time' })}
@@ -616,7 +621,7 @@ const Items = (props) => {
                       />
                     )}
                   </Flex>
-                  {!isPoint2TlcBR ?
+                  {!isPoint2TlcBR ? (
                     <Flex wrap justify="space-between" align="center">
                       <Space direction="vertical" style={{ width: '40%' }}>
                         {formatMessage({
@@ -691,9 +696,9 @@ const Items = (props) => {
                         </Form.Item>
                       </Space>
                     </Flex>
-                    :
+                  ) : (
                     <></>
-                  }
+                  )}
                 </Space>
               </Card>
             )}
@@ -762,7 +767,7 @@ const Items = (props) => {
                       disabled={disabled}
                     />
                   </Flex>
-                  {!isPoint3TlcBR ?
+                  {!isPoint3TlcBR ? (
                     <Flex wrap justify="space-between" align="center">
                       <Space direction="vertical" style={{ width: '40%' }}>
                         {formatMessage({
@@ -816,7 +821,10 @@ const Items = (props) => {
                         </Form.Item>
                       </Space>
                       <Space direction="vertical" style={{ width: '20%' }}>
-                        {formatMessage({ id: 'core.Delivery_downtime', defaultMessage: 'Downtime' })}
+                        {formatMessage({
+                          id: 'core.Delivery_downtime',
+                          defaultMessage: 'Downtime',
+                        })}
                         <Form.Item
                           name="downtimePoint3"
                           rules={[{ required: true, message: 'Please, enter waiting time!' }]}
@@ -834,9 +842,9 @@ const Items = (props) => {
                         </Form.Item>
                       </Space>
                     </Flex>
-                    :
+                  ) : (
                     <></>
-                  }
+                  )}
                 </Space>
               </Card>
             )}
@@ -893,7 +901,7 @@ const Items = (props) => {
                     Terminal BR
                   </Checkbox>
                 </Flex>
-                {!isPoint4TlcBR ?
+                {!isPoint4TlcBR ? (
                   <Flex wrap justify="space-between" align="center">
                     <Space direction="vertical" style={{ width: '40%' }}>
                       {formatMessage({
@@ -965,9 +973,9 @@ const Items = (props) => {
                       </Form.Item>
                     </Space>
                   </Flex>
-                  :
+                ) : (
                   <></>
-                }
+                )}
               </Space>
             </Card>
           </Col>
@@ -994,7 +1002,7 @@ const Items = (props) => {
           </Col>
           <Col span={24} hidden={applicationState === ''}>
             <Card hoverable className={styles.card} {...cardProps}>
-              <Flex wrap gap='middle' justify='center' align='center'>
+              <Flex wrap gap="middle" justify="center" align="center">
                 <Space direction="vertical">
                   <div>
                     {formatMessage({
@@ -1015,7 +1023,7 @@ const Items = (props) => {
                 <Space hidden={!(applicationState === 'request')}>
                   {formatMessage({
                     id: 'core.ManagerComfirmPrice',
-                    defaultMessage: "Confirm Price",
+                    defaultMessage: 'Confirm Price',
                   })}
                   <Checkbox
                     onChange={(e) => {
@@ -1029,7 +1037,7 @@ const Items = (props) => {
                 <Space hidden={!(applicationState === 'in_work')}>
                   {formatMessage({
                     id: 'core.UserComfirmPrice',
-                    defaultMessage: "Confirm Request",
+                    defaultMessage: 'Confirm Request',
                   })}
                   <Checkbox
                     onChange={(e) => {
@@ -1045,9 +1053,9 @@ const Items = (props) => {
           </Col>
           <Col span={24}>
             <Card hoverable className={styles.card} {...cardProps}>
-              <Flex wrap justify='center' align='center' gap='middle'>
+              <Flex wrap justify="center" align="center" gap="middle">
                 <Flex vertical>
-                  <Flex wrap justify="center" align="center" gap='middle' hidden={false}>
+                  <Flex wrap justify="center" align="center" gap="middle" hidden={false}>
                     <Space direction="vertical" style={{ width: '20%' }}>
                       {formatMessage({
                         id: 'core.Delivery_truck_weight',
@@ -1087,7 +1095,7 @@ const Items = (props) => {
                       })}
                       <Form.Item
                         name="truckLength"
-                      /*  rules={[
+                        /*  rules={[
                           { required: true, message: 'Please input truck Length!' },
                           () => ({
                             validator(rule, value, callBack) {
@@ -1109,12 +1117,12 @@ const Items = (props) => {
                             setTruckLength(e);
                           }}
                           disabled={disabled}
-                        //  maxLength={5}
+                          //  maxLength={5}
                         />
                       </Form.Item>
                     </Space>
                   </Flex>
-                  <Flex wrap justify="center" align="center" gap='middle'>
+                  <Flex wrap justify="center" align="center" gap="middle">
                     <Space hidden={true}>
                       {formatMessage({
                         id: 'core.Delivery_avoid_tolls',
@@ -1133,8 +1141,8 @@ const Items = (props) => {
                       onClick={deliveryCalc}
                       type="primary"
                       style={{ marginTop: 15 }}
-                      disabled={ route.id !== undefined }
-                    //  disabled={ true }
+                      disabled={route.id !== undefined}
+                      //  disabled={ true }
                     >
                       {formatMessage({
                         id: 'core.Delivery_calc',
@@ -1145,15 +1153,11 @@ const Items = (props) => {
                 </Flex>
                 <Flex>
                   {route?.id !== undefined ? (
-                    <CheckCircleOutlined
-                      style={{ fontSize: 48, color: 'green' }}
-                    />
+                    <CheckCircleOutlined style={{ fontSize: 48, color: 'green' }} />
                   ) : !calculateResultShow ? (
                     <></>
                   ) : (
-                    <CloseCircleOutlined
-                      style={{ fontSize: 48, color: 'red', }}
-                    />
+                    <CloseCircleOutlined style={{ fontSize: 48, color: 'red' }} />
                   )}
                 </Flex>
               </Flex>
@@ -1168,14 +1172,14 @@ const Items = (props) => {
           {/*    <Button onClick={onApplicationSave} type="primary" htmlType="submit"> */}
           <Button
             type="primary"
-          //  htmlType="submit"
+            //  htmlType="submit"
             disabled={
               route.id === undefined ||
               (!managerConfirmedPrice && applicationState === 'request') ||
               (!userConfirmedPrice && applicationState === 'in_work') ||
               (applicationState !== 'in_work' &&
-              applicationState !== 'request' &&
-              applicationState !== '')
+                applicationState !== 'request' &&
+                applicationState !== '')
             }
             onClick={onApplicationSave}
           >

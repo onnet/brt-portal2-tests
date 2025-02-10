@@ -405,7 +405,7 @@ export default {
   'core.Delivery.add_container': 'Добавить контейнеры',
   'core.Delivery.add_cargoes': 'Добавить грузы',
   'core.DeliveryFormNotEnter': 'Все поля должны быть заполнены',
-  'core.delivery.ll': "Координаты",
+  'core.delivery.ll': 'Координаты',
   'core.BRTContainersDrawerDelivery': 'Контейнеры для доставки',
   'core.BRTCargoesDrawerDelivery': 'Грузы для доставки',
   'core.Requests_dov': 'Запросы на добавление Доверенностей',

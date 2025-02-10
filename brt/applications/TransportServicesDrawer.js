@@ -1,5 +1,19 @@
 import { cardProps } from '@/pages/brt-portal/utils/props';
-import { App, Button, Card, Drawer, Form, Input, Select, message, List, Typography, Flex, Divider, Space } from 'antd';
+import {
+  App,
+  Button,
+  Card,
+  Divider,
+  Drawer,
+  Flex,
+  Form,
+  Input,
+  List,
+  Select,
+  Space,
+  Typography,
+  message,
+} from 'antd';
 import { useEffect, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
@@ -172,54 +186,54 @@ const TransportServicesDrawerData = (props) => {
   };
 
   const dataList = [
-      {
-        "type": "point1",
-        "type_name": formatMessage({
-          id: 'core.delivery.start_point',
-          defaultMessage: 'Container start point',
-        }),
-        "name": selectedContainer.all_data?.point1?.name,
-        "ll": selectedContainer.all_data?.point1?.point?.llm,
-        "contactName": selectedContainer.all_data?.point1?.contactName,
-        "contactPhone": selectedContainer.all_data?.point1?.contactPhone,
-        "downtime": selectedContainer.all_data?.point1?.downtime,
-      },
-      {
-        "type": "point2",
-        "type_name": formatMessage({
-          id: 'core.delivery.middle_point_1',
-          defaultMessage: 'Unloading/loading address of cargo',
-        }),
-        "name": selectedContainer.all_data?.point2?.name,
-        "ll": selectedContainer.all_data?.point2?.point?.llm,
-        "contactName": selectedContainer.all_data?.point2?.contactName,
-        "contactPhone": selectedContainer.all_data?.point2?.contactPhone,
-        "downtime": selectedContainer.all_data?.point2?.downtime,
-      },
-      {
-        "type": "point3",
-        "type_name": formatMessage({
-          id: 'core.delivery.middle_point_2',
-          defaultMessage: 'Unloading/loading address of cargo',
-        }),
-        "name": selectedContainer.all_data?.point3?.name,
-        "ll": selectedContainer.all_data?.point3?.point?.llm,
-        "contactName": selectedContainer.all_data?.point3?.contactName,
-        "contactPhone": selectedContainer.all_data?.point3?.contactPhone,
-        "downtime": selectedContainer.all_data?.point3?.downtime,
-      },
-      {
-        "type": "point4",
-        "type_name": formatMessage({
-          id: 'core.delivery.finish_point',
-          defaultMessage: 'Container delivery address',
-        }),
-        "name": selectedContainer.all_data?.point4?.name,
-        "ll": selectedContainer.all_data?.point4?.point?.llm,
-        "contactName": selectedContainer.all_data?.point4?.contactName,
-        "contactPhone": selectedContainer.all_data?.point4?.contactPhone,
-        "downtime": selectedContainer.all_data?.point4?.downtime,
-      },
+    {
+      type: 'point1',
+      type_name: formatMessage({
+        id: 'core.delivery.start_point',
+        defaultMessage: 'Container start point',
+      }),
+      name: selectedContainer.all_data?.point1?.name,
+      ll: selectedContainer.all_data?.point1?.point?.llm,
+      contactName: selectedContainer.all_data?.point1?.contactName,
+      contactPhone: selectedContainer.all_data?.point1?.contactPhone,
+      downtime: selectedContainer.all_data?.point1?.downtime,
+    },
+    {
+      type: 'point2',
+      type_name: formatMessage({
+        id: 'core.delivery.middle_point_1',
+        defaultMessage: 'Unloading/loading address of cargo',
+      }),
+      name: selectedContainer.all_data?.point2?.name,
+      ll: selectedContainer.all_data?.point2?.point?.llm,
+      contactName: selectedContainer.all_data?.point2?.contactName,
+      contactPhone: selectedContainer.all_data?.point2?.contactPhone,
+      downtime: selectedContainer.all_data?.point2?.downtime,
+    },
+    {
+      type: 'point3',
+      type_name: formatMessage({
+        id: 'core.delivery.middle_point_2',
+        defaultMessage: 'Unloading/loading address of cargo',
+      }),
+      name: selectedContainer.all_data?.point3?.name,
+      ll: selectedContainer.all_data?.point3?.point?.llm,
+      contactName: selectedContainer.all_data?.point3?.contactName,
+      contactPhone: selectedContainer.all_data?.point3?.contactPhone,
+      downtime: selectedContainer.all_data?.point3?.downtime,
+    },
+    {
+      type: 'point4',
+      type_name: formatMessage({
+        id: 'core.delivery.finish_point',
+        defaultMessage: 'Container delivery address',
+      }),
+      name: selectedContainer.all_data?.point4?.name,
+      ll: selectedContainer.all_data?.point4?.point?.llm,
+      contactName: selectedContainer.all_data?.point4?.contactName,
+      contactPhone: selectedContainer.all_data?.point4?.contactPhone,
+      downtime: selectedContainer.all_data?.point4?.downtime,
+    },
   ];
 
   console.log(dataList);
@@ -267,46 +281,47 @@ const TransportServicesDrawerData = (props) => {
               bordered
               dataSource={dataList}
               renderItem={(item) => {
-                if (item.name !== "" && item.name !== undefined) { 
+                if (item.name !== '' && item.name !== undefined) {
                   return (
-                      <Flex vertical>
-                        <Typography.Text strong>{item.type_name}</Typography.Text>
-                        <Space direction="vertical">
-                          {item.name}
-                          {`${formatMessage({
-                            id: 'core.delivery.ll',
-                            defaultMessage: 'Coordinate',
-                          })}: ${item.ll}`}
-                          { item.contactName !== "" ?
-                            `${formatMessage({
-                              id: 'core.Delivery_contact_name',
-                              defaultMessage: 'Contact Name',
-                            })}: ${item.contactName}`
-                            : <></>
-                          }
-                          { item.contactPhone !== "" ?
-                            `${formatMessage({
-                              id: 'core.Delivery_contact_phone',
-                              defaultMessage: 'Contact phone',
-                            })}: ${item.contactPhone}`
-                            : <></>
-                          }
-                          { item.downtime > 0 ?
-                            `${formatMessage({
-                              id: 'core.Delivery_downtime',
-                              defaultMessage: 'Downtime',
-                            })}: ${item.downtime}`
-                            : <></>
-                          }
+                    <Flex vertical>
+                      <Typography.Text strong>{item.type_name}</Typography.Text>
+                      <Space direction="vertical">
+                        {item.name}
+                        {`${formatMessage({
+                          id: 'core.delivery.ll',
+                          defaultMessage: 'Coordinate',
+                        })}: ${item.ll}`}
+                        {item.contactName !== '' ? (
+                          `${formatMessage({
+                            id: 'core.Delivery_contact_name',
+                            defaultMessage: 'Contact Name',
+                          })}: ${item.contactName}`
+                        ) : (
+                          <></>
+                        )}
+                        {item.contactPhone !== '' ? (
+                          `${formatMessage({
+                            id: 'core.Delivery_contact_phone',
+                            defaultMessage: 'Contact phone',
+                          })}: ${item.contactPhone}`
+                        ) : (
+                          <></>
+                        )}
+                        {item.downtime > 0 ? (
+                          `${formatMessage({
+                            id: 'core.Delivery_downtime',
+                            defaultMessage: 'Downtime',
+                          })}: ${item.downtime}`
+                        ) : (
+                          <></>
+                        )}
                         <Divider />
                       </Space>
                     </Flex>
-                  )
+                  );
                 }
               }}
             />
-          
-
 
             <Form.Item shouldUpdate>
               {() => (
@@ -445,28 +460,28 @@ const TransportServicesDrawerData = (props) => {
           >
             <Select options={Container_Empty_Options} />
           </Form.Item> */}
-          <Form.Item
-            name="weight"
-            label={formatMessage({
-              id: 'core.DWeight',
-              defaultMessage: 'Weight',
-            })}
-            rules={[
-              () => ({
-                validator(rule, value, callBack) {
-                  if (!value) {
+            <Form.Item
+              name="weight"
+              label={formatMessage({
+                id: 'core.DWeight',
+                defaultMessage: 'Weight',
+              })}
+              rules={[
+                () => ({
+                  validator(rule, value, callBack) {
+                    if (!value) {
+                      return Promise.resolve();
+                    }
+                    if (!/^[1-9][0-9]+$/.test(value)) {
+                      return Promise.reject('Enter a valid weight. Digit only.');
+                    }
                     return Promise.resolve();
-                  }
-                  if (!/^[1-9][0-9]+$/.test(value)) {
-                    return Promise.reject('Enter a valid weight. Digit only.');
-                  }
-                  return Promise.resolve();
-                },
-              }),
-            ]}
-          >
-            <Input disabled={formDisabled} />
-          </Form.Item>
+                  },
+                }),
+              ]}
+            >
+              <Input disabled={formDisabled} />
+            </Form.Item>
             <Form.Item
               name="length"
               label={formatMessage({

@@ -198,8 +198,7 @@ const TransportServices = (props) => {
                 }
               }}
               hidden={
-                record.application_state === 'request' ||
-                record.application_state === 'in_work'
+                record.application_state === 'request' || record.application_state === 'in_work'
               }
             />
           </Tooltip>
@@ -214,45 +213,39 @@ const TransportServices = (props) => {
       key: 'container_cargo_name',
       //    render: (text, record) => <span>{record.application_state}</span>,
       render: (text, record) => {
-        if(record.application_state !== 'request' &&
-        record.application_state !== 'in_work') {
+        if (record.application_state !== 'request' && record.application_state !== 'in_work') {
           return (
-        
-        <Tooltip
-            title={formatMessage({
-              id: 'core.transport_services.TTEditPayment',
-              defaultMessage: 'Edit payment',
-            })}
-          >
-          <div style={{ color: redux_state.settings.primaryColor, cursor: 'pointer' }}>
-            {record.all_data?.container
-              ? record.all_data?.container
-              : record.all_data?.cargo
-              ? record.all_data?.cargo
-              : ''}
-          </div>
-        </Tooltip>
-          )
+            <Tooltip
+              title={formatMessage({
+                id: 'core.transport_services.TTEditPayment',
+                defaultMessage: 'Edit payment',
+              })}
+            >
+              <div style={{ color: redux_state.settings.primaryColor, cursor: 'pointer' }}>
+                {record.all_data?.container
+                  ? record.all_data?.container
+                  : record.all_data?.cargo
+                  ? record.all_data?.cargo
+                  : ''}
+              </div>
+            </Tooltip>
+          );
         } else {
-          return (
-            record.all_data?.container
+          return record.all_data?.container
             ? record.all_data?.container
-            : record.all_data?.cargo ?
-              record.all_data?.cargo
-              : ''
-          )
+            : record.all_data?.cargo
+            ? record.all_data?.cargo
+            : '';
         }
-      
       },
       align: 'center',
       onCell: (record) => {
         return {
           onClick: () => {
-            if (record.all_data?.container &&
-              (
-                record.application_state !== 'request' &&
-                record.application_state !== 'in_work'
-              )
+            if (
+              record.all_data?.container &&
+              record.application_state !== 'request' &&
+              record.application_state !== 'in_work'
             ) {
               console.log(record);
               if (record.containers && Array.isArray(record.containers)) {
@@ -492,35 +485,33 @@ const TransportServices = (props) => {
       dataIndex: 'delivery_company',
       render: (text, record) => (
         <div style={{ color: redux_state.settings.primaryColor, cursor: 'pointer' }}>
-          {record.delivery_company ||
-            (
-              <Tooltip
-                title={formatMessage({
-                  id: 'core.transport_services.TTDeliveryRequest',
-                  defaultMessage: 'Send delivery request',
-                })}
-              >
-                <TruckOutlined
-                  style={{ color: settings.primaryColor, marginLeft: '1em' }}
-                  hidden={
-                    dataSourceApp.find((x) => x.id === record.app_id).application_state === 'request' ||
-                    dataSourceApp.find((x) => x.id === record.app_id).application_state === 'in_work'
-                  }
-                />
-              </Tooltip>
-            )  
-          }
+          {record.delivery_company || (
+            <Tooltip
+              title={formatMessage({
+                id: 'core.transport_services.TTDeliveryRequest',
+                defaultMessage: 'Send delivery request',
+              })}
+            >
+              <TruckOutlined
+                style={{ color: settings.primaryColor, marginLeft: '1em' }}
+                hidden={
+                  dataSourceApp.find((x) => x.id === record.app_id).application_state ===
+                    'request' ||
+                  dataSourceApp.find((x) => x.id === record.app_id).application_state === 'in_work'
+                }
+              />
+            </Tooltip>
+          )}
         </div>
       ),
       onCell: (record) => {
         return {
           onClick: () => {
             const recordApp = dataSourceApp.find((x) => x.id === record.app_id);
-            if (recordApp.all_data?.container &&
-              (
-                recordApp.application_state !== 'request' &&
-                recordApp.application_state !== 'in_work'
-              )
+            if (
+              recordApp.all_data?.container &&
+              recordApp.application_state !== 'request' &&
+              recordApp.application_state !== 'in_work'
             ) {
               if (recordApp.containers && Array.isArray(recordApp.containers)) {
                 console.log(recordApp);
@@ -534,7 +525,7 @@ const TransportServices = (props) => {
             } else {
               console.log("Haven't containers and cargoes", recordApp);
             }
-          }
+          },
         };
       },
     },
@@ -640,7 +631,8 @@ const TransportServices = (props) => {
               <EditOutlined
                 style={{ color: settings.primaryColor, marginLeft: '1em' }}
                 hidden={
-                  dataSourceApp.find((x) => x.id === record.app_id).application_state === 'request' ||
+                  dataSourceApp.find((x) => x.id === record.app_id).application_state ===
+                    'request' ||
                   dataSourceApp.find((x) => x.id === record.app_id).application_state === 'in_work'
                 }
               />
@@ -652,11 +644,10 @@ const TransportServices = (props) => {
         return {
           onClick: () => {
             const recordApp = dataSourceApp.find((x) => x.id === record.app_id);
-            if (recordApp.all_data?.container &&
-              (
-                recordApp.application_state !== 'request' &&
-                recordApp.application_state !== 'in_work'
-              )
+            if (
+              recordApp.all_data?.container &&
+              recordApp.application_state !== 'request' &&
+              recordApp.application_state !== 'in_work'
             ) {
               if (recordApp.containers && Array.isArray(recordApp.containers)) {
                 setSelectedContainerForApp(recordApp);
@@ -669,7 +660,7 @@ const TransportServices = (props) => {
             } else {
               console.log("Haven't containers and cargoes", record);
             }
-          }
+          },
         };
       },
     },
