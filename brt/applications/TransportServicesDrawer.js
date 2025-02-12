@@ -14,7 +14,7 @@ import {
   Typography,
   message,
 } from 'antd';
-import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
+import { gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import { useEffect, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
