@@ -74,6 +74,48 @@ const TransportServices = (props) => {
     }
   }, [updateData, updateContainerData]);
 
+   /*
+1. Запрос -клиент создает, нажимает сохранить
+2. Менеджер видит новую заявку, проверяет и подтверждает стоимость перевозки ('request')
+3. В работе – заявка направлена клиенту на подтверждение стоимости перевозки.
+4. Подтверждена – менеджер ищет перевозчика и вносит данные на водителя (или предлагает другую дату , меняет дату доставки и вносит данные на водителя)
+5. Выполняется- данные на водителя появляются в таблице клиента, далее в ходе выполнения при необходимости менеджер дополняет данными о простое и доп. Адресе стоимость перевозки пересчитывается и направляется клиенту на согласование (в течении дня, данные водителя могут манятся после подтверждения заявки)
+6. Выполнена- подтверждено клиентом факт перевозки и доп. расходы
+7. Закрыта – выставлены и оплачены счета на перевозку, акты сдачи и ТН предоставлены.
+8. Отменена заказчиком- если после 15 часов этого дня клиент отменяет заявку, ему прилетает 23.р(сумма условна , может быть другая)
+9. На доработке
+*/
+  const stateList = new Map([
+    ['request', formatMessage({
+      id: 'core.transport_services.request',
+      defaultMessage: 'Request',
+    })],
+    ['in_work', formatMessage({
+      id: 'core.transport_services.in_work',
+      defaultMessage: 'In Work',
+    })],
+    ['commited', formatMessage({
+      id: 'core.transport_services.commited',
+      defaultMessage: 'Commited',
+    })],
+    ['processing', formatMessage({
+      id: 'core.transport_services.processing',
+      defaultMessage: 'Processing',
+    })],
+    ['success', formatMessage({
+      id: 'core.transport_services.success',
+      defaultMessage: 'Success',
+    })],
+    ['closed', formatMessage({
+      id: 'core.transport_services.closed',
+      defaultMessage: 'Closed',
+    })],
+    ['canceled', formatMessage({
+      id: 'core.transport_services.canceled',
+      defaultMessage: 'Canceled',
+    })],
+  ]);
+
   function onRangeChange(value, dateString) {
     if (value) {
       const dSS = dateString[0].split('.');
@@ -272,7 +314,7 @@ const TransportServices = (props) => {
       }),
       key: 'application_state',
       //    render: (text, record) => <span>{record.application_state}</span>,
-      render: (text, record) => <span>{record.application_state || 'created'}</span>,
+      render: (text, record) => <span>{stateList.get(record.application_state) || 'request'}</span>,
       filteredValue: filteredInfo.application_state || null,
       //    onFilter: (value, record) => {
       //      return !(
@@ -578,7 +620,7 @@ const TransportServices = (props) => {
     {
       title: formatMessage({ id: 'core.ContainerDLength', defaultMessage: 'Container Length' }),
       key: 'cnt_length',
-      render: (text, record) => record.cnt_length,
+      render: (text, record) => record.length,
     },
     {
       title: formatMessage({ id: 'core.DeliveryCargoName', defaultMessage: 'Cargo Name' }),
