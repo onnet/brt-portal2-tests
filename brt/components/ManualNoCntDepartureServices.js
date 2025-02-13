@@ -23,6 +23,7 @@ const ManualNoCntDepartureServices = (props) => {
     setSwitchEvent,
     optionsForSwitchCheckCancel,
     authority,
+    settings,
   } = props;
   console.log('ManualNoCntDepartureServices maybe_account_id: ', maybe_account_id);
   const { formatMessage } = useIntl();
@@ -207,7 +208,7 @@ const ManualNoCntDepartureServices = (props) => {
               }}
               href="#"
               style={ selectedContainer?.manual_no_cnt_departure_services ? 
-                { paddingLeft: '0', color: 'rgb(227, 6, 19)', height: '26px', cursor: 'pointer' }
+                { paddingLeft: '0', color: settings.primaryColor, height: '26px', cursor: 'pointer' }
                 :
                 { paddingLeft: '0', color: '#1677ff', height: '26px', cursor: 'pointer' }
               }
@@ -224,7 +225,8 @@ const ManualNoCntDepartureServices = (props) => {
   );
 };
 
-export default connect(({ child_account, authority }) => ({
+export default connect(({ child_account, authority, settings }) => ({
   child_account,
   authority,
+  settings,
 }))(ManualNoCntDepartureServices);

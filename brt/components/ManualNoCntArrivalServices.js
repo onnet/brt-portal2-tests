@@ -23,6 +23,7 @@ const ManualNoCntArrivalServices = (props) => {
     setSwitchEvent,
     optionsForSwitchCheckCancel,
     authority,
+    settings,
   } = props;
   console.log('ManualNoCntArrivalServices maybe_account_id: ', maybe_account_id);
   const { formatMessage } = useIntl();
@@ -207,7 +208,7 @@ const ManualNoCntArrivalServices = (props) => {
               }}
               href="#"
               style={ selectedContainer?.manual_no_cnt_arrival_services ? 
-                { paddingLeft: '0', color: 'rgb(227, 6, 19)', height: '26px', cursor: 'pointer' }
+                { paddingLeft: '0', color: settings.primaryColor, height: '26px', cursor: 'pointer' }
                 :
                 { paddingLeft: '0', color: '#1677ff', height: '26px', cursor: 'pointer' }
               }
@@ -224,7 +225,8 @@ const ManualNoCntArrivalServices = (props) => {
   );
 };
 
-export default connect(({ child_account, authority }) => ({
+export default connect(({ child_account, authority, settings }) => ({
   child_account,
   authority,
+  settings,
 }))(ManualNoCntArrivalServices);

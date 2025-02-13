@@ -23,6 +23,7 @@ const MaybeGondolaSelector = (props) => {
     setSwitchEvent,
     optionsForSwitchCheckCancel,
     authority,
+    settings,
   } = props;
   console.log('MaybeGondolaSelector maybe_account_id: ', maybe_account_id);
 
@@ -219,7 +220,7 @@ const MaybeGondolaSelector = (props) => {
               }}
               href="#"
               style={ selectedContainer?.manual_inv_plan_car_type_code ? 
-                { paddingLeft: '0', color: 'rgb(227, 6, 19)', height: '26px', cursor: 'pointer' }
+                { paddingLeft: '0', color: settings.secondaryColor, height: '26px', cursor: 'pointer' }
                 :
                 { paddingLeft: '0', color: '#1677ff', height: '26px', cursor: 'pointer' }
               }
@@ -246,7 +247,8 @@ const MaybeGondolaSelector = (props) => {
   );
 };
 
-export default connect(({ child_account, authority }) => ({
+export default connect(({ child_account, authority, settings }) => ({
   child_account,
   authority,
+  settings,
 }))(MaybeGondolaSelector);

@@ -23,6 +23,7 @@ const ManualLatestEventName = (props) => {
     setSwitchEvent,
     optionsForSwitchCheckCancel,
     authority,
+    settings,
   } = props;
   console.log('ManualLatestEventName maybe_account_id: ', maybe_account_id);
   const { formatMessage } = useIntl();
@@ -241,7 +242,7 @@ const ManualLatestEventName = (props) => {
               }}
               href="#"
               style={ selectedContainer?.manual_latest_event_name ? 
-                { paddingLeft: '0', color: 'rgb(227, 6, 19)', height: '26px', cursor: 'pointer' }
+                { paddingLeft: '0', color: settings.primaryColor, height: '26px', cursor: 'pointer' }
                 :
                 { paddingLeft: '0', color: '#1677ff', height: '26px', cursor: 'pointer' }
               }
@@ -270,7 +271,8 @@ const ManualLatestEventName = (props) => {
   );
 };
 
-export default connect(({ child_account, authority }) => ({
+export default connect(({ child_account, authority, settings }) => ({
   child_account,
   authority,
+  settings,
 }))(ManualLatestEventName);
