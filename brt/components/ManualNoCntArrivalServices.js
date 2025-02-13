@@ -206,7 +206,11 @@ const ManualNoCntArrivalServices = (props) => {
                 setDisabled(true);
               }}
               href="#"
-              style={{ paddingLeft: '0', color: '#1677ff', height: '26px' }}
+              style={ selectedContainer?.manual_no_cnt_arrival_services ? 
+                { paddingLeft: '0', color: 'rgb(227, 6, 19)', height: '26px', cursor: 'pointer' }
+                :
+                { paddingLeft: '0', color: '#1677ff', height: '26px', cursor: 'pointer' }
+              }
             >
               {selectedContainer?.manual_no_cnt_arrival_services ? 'Yes' : 'not set'}{' '}
               <DownOutlined />

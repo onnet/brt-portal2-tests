@@ -240,7 +240,11 @@ const ManualLatestEventName = (props) => {
                 setDisabled(true);
               }}
               href="#"
-              style={{ paddingLeft: '0', color: '#1677ff', height: '26px', cursor: 'pointer' }}
+              style={ selectedContainer?.manual_latest_event_name ? 
+                { paddingLeft: '0', color: 'rgb(227, 6, 19)', height: '26px', cursor: 'pointer' }
+                :
+                { paddingLeft: '0', color: '#1677ff', height: '26px', cursor: 'pointer' }
+              }
             >
               {selectedContainer?.manual_latest_event_name
                 ? formatMessage({
