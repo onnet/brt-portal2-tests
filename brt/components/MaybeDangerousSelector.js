@@ -23,6 +23,7 @@ const MaybeDangerousSelector = (props) => {
     setSwitchEvent,
     optionsForSwitchCheckCancel,
     authority,
+    settings,
   } = props;
   console.log('MaybeDangerousSelector maybe_account_id: ', maybe_account_id);
   const { formatMessage } = useIntl();
@@ -209,7 +210,11 @@ const MaybeDangerousSelector = (props) => {
                 setDisabled(true);
               }}
               href="#"
-              style={{ paddingLeft: '0', color: '#1677ff', height: '26px' }}
+              style={ selectedContainer?.manual_is_danger ? 
+                { paddingLeft: '0', color: settings.primaryColor, height: '26px', cursor: 'pointer' }
+                :
+                { paddingLeft: '0', color: settings.secondaryColor, height: '26px', cursor: 'pointer' }
+              }
             >
               {selectedContainer?.manual_is_danger === '0'
                 ? 'ordinary'
@@ -233,7 +238,8 @@ const MaybeDangerousSelector = (props) => {
   );
 };
 
-export default connect(({ child_account, authority }) => ({
+export default connect(({ child_account, authority, settings }) => ({
   child_account,
   authority,
+  settings,
 }))(MaybeDangerousSelector);
