@@ -1125,7 +1125,9 @@ export function zbrtLastMileDeliveryApplication(params) {
 
 export function zbrtLastMileDeliveryApplicationDelivery(params) {
   return kzRequest(
-    `${accountsUrl(params)}/zbrt_last_mile_delivery_applications/${params.application_id}/send_request_to_chombo`,
+    `${accountsUrl(params)}/zbrt_last_mile_delivery_applications/${
+      params.application_id
+    }/send_request_to_chombo`,
     params,
   );
 }

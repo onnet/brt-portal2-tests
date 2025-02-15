@@ -74,7 +74,7 @@ const TransportServices = (props) => {
     }
   }, [updateData, updateContainerData]);
 
-   /*
+  /*
 1. Запрос -клиент создает, нажимает сохранить
 2. Менеджер видит новую заявку, проверяет и подтверждает стоимость перевозки ('request')
 3. В работе – заявка направлена клиенту на подтверждение стоимости перевозки.
@@ -86,34 +86,55 @@ const TransportServices = (props) => {
 9. На доработке
 */
   const stateList = new Map([
-    ['request', formatMessage({
-      id: 'core.transport_services.request',
-      defaultMessage: 'Request',
-    })],
-    ['in_work', formatMessage({
-      id: 'core.transport_services.in_work',
-      defaultMessage: 'In Work',
-    })],
-    ['commited', formatMessage({
-      id: 'core.transport_services.commited',
-      defaultMessage: 'Commited',
-    })],
-    ['processing', formatMessage({
-      id: 'core.transport_services.processing',
-      defaultMessage: 'Processing',
-    })],
-    ['success', formatMessage({
-      id: 'core.transport_services.success',
-      defaultMessage: 'Success',
-    })],
-    ['closed', formatMessage({
-      id: 'core.transport_services.closed',
-      defaultMessage: 'Closed',
-    })],
-    ['canceled', formatMessage({
-      id: 'core.transport_services.canceled',
-      defaultMessage: 'Canceled',
-    })],
+    [
+      'request',
+      formatMessage({
+        id: 'core.transport_services.request',
+        defaultMessage: 'Request',
+      }),
+    ],
+    [
+      'in_work',
+      formatMessage({
+        id: 'core.transport_services.in_work',
+        defaultMessage: 'In Work',
+      }),
+    ],
+    [
+      'commited',
+      formatMessage({
+        id: 'core.transport_services.commited',
+        defaultMessage: 'Commited',
+      }),
+    ],
+    [
+      'processing',
+      formatMessage({
+        id: 'core.transport_services.processing',
+        defaultMessage: 'Processing',
+      }),
+    ],
+    [
+      'success',
+      formatMessage({
+        id: 'core.transport_services.success',
+        defaultMessage: 'Success',
+      }),
+    ],
+    [
+      'closed',
+      formatMessage({
+        id: 'core.transport_services.closed',
+        defaultMessage: 'Closed',
+      }),
+    ],
+    [
+      'canceled',
+      formatMessage({
+        id: 'core.transport_services.canceled',
+        defaultMessage: 'Canceled',
+      }),
+    ],
   ]);
 
   function onRangeChange(value, dateString) {

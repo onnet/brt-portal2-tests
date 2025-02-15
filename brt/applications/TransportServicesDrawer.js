@@ -1,4 +1,5 @@
 import { cardProps } from '@/pages/brt-portal/utils/props';
+import { gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import {
   App,
   Button,
@@ -14,8 +15,9 @@ import {
   Typography,
   message,
 } from 'antd';
-import { gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
+import dayjs from 'dayjs';
 import { useEffect, useState } from 'react';
+import ReactJson from 'react-json-view';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
 import {
@@ -23,8 +25,6 @@ import {
   zbrtLastMileDeliveryApplicationDelivery,
 } from '../../services/zbrt';
 import styles from '../style.less';
-import ReactJson from 'react-json-view';
-import dayjs from 'dayjs';
 
 const TransportServicesDrawerData = (props) => {
   console.log(props);
@@ -124,7 +124,7 @@ const TransportServicesDrawerData = (props) => {
       let DataBag = {
         containers: containers,
         account_id: selectedContainer.account_id,
-        delivery_data: deliveryData
+        delivery_data: deliveryData,
       };
       setDrawerLoading(true);
       zbrtLastMileDeliveryApplication({
@@ -164,7 +164,7 @@ const TransportServicesDrawerData = (props) => {
         delivery: {
           name: values.delivery,
         },
-        delivery_data: deliveryData
+        delivery_data: deliveryData,
       };
       setDrawerLoading(true);
       zbrtLastMileDeliveryApplicationDelivery({
@@ -241,108 +241,120 @@ const TransportServicesDrawerData = (props) => {
     },
   ];
 
-  let deliveryData = 
-    {
-      "action": "create",
-      "id": selectedContainer.id ? selectedContainer.id.substr(7) : selectedContainer.id,
-      "order_date": selectedContainer.created ? dayjs(gregorianToDate(selectedContainer.created)).format('YYYY-MM-DDTHH:mm:ss') : '', 
-      "common": {
-        "comment": ""
+  let deliveryData = {
+    action: 'create',
+    id: selectedContainer.id ? selectedContainer.id.substr(7) : selectedContainer.id,
+    order_date: selectedContainer.created
+      ? dayjs(gregorianToDate(selectedContainer.created)).format('YYYY-MM-DDTHH:mm:ss')
+      : '',
+    common: {
+      comment: '',
+    },
+    cargo: {
+      container:
+        selectedContainer.containers?.length > 0
+          ? selectedContainer.containers[0].name
+          : selectedContainer.cargoes?.length > 0
+          ? selectedContainer.cargoes[0].name
+          : '',
+      weight:
+        selectedContainer.containers?.length > 0
+          ? parseInt(selectedContainer.containers[0].weight)
+          : selectedContainer.cargoes?.length > 0
+          ? parseInt(selectedContainer.cargoes[0].weight)
+          : '',
+      type:
+        selectedContainer.containers?.length > 0
+          ? selectedContainer.containers[0].length
+          : selectedContainer.cargoes?.length > 0
+          ? selectedContainer.cargoes[0].length
+          : '',
+      cost:
+        selectedContainer.containers?.length > 0
+          ? parseInt(selectedContainer.containers[0].cost) || 0
+          : selectedContainer.cargoes?.length > 0
+          ? parseInt(selectedContainer.cargoes[0].cost) || 0
+          : '',
+      description: 'тнп',
+      seal: '',
+    },
+    parties: {
+      consignor: {
+        name: selectedContainer.stakeholder_name,
+        inn: selectedContainer.stakeholder_accounting_code || '',
+        contacts: '-',
+        address: selectedContainer.stakeholder_registered_address || '',
       },
-      "cargo": {
-        "container": selectedContainer.containers?.length > 0 ?
-          selectedContainer.containers[0].name
-          :
-          selectedContainer.cargoes?.length > 0 ?
-            selectedContainer.cargoes[0].name
-            : ''
-          ,
-        "weight": selectedContainer.containers?.length > 0 ?
-          parseInt(selectedContainer.containers[0].weight)
-        :
-        selectedContainer.cargoes?.length > 0 ?
-          parseInt(selectedContainer.cargoes[0].weight)
-          : ''
-        ,
-        "type": selectedContainer.containers?.length > 0 ?
-        selectedContainer.containers[0].length
-        :
-        selectedContainer.cargoes?.length > 0 ?
-          selectedContainer.cargoes[0].length
-          : ''
-        ,
-        "cost": selectedContainer.containers?.length > 0 ?
-          parseInt(selectedContainer.containers[0].cost) || 0
-        :
-        selectedContainer.cargoes?.length > 0 ?
-          parseInt(selectedContainer.cargoes[0].cost) || 0
-          : ''
-        ,
-        "description": "тнп",
-        "seal": ""
+      consignee: {
+        name: selectedContainer.stakeholder_name,
+        inn: selectedContainer.stakeholder_accounting_code || '',
+        contacts: '-',
+        address: selectedContainer.stakeholder_registered_address || '',
       },
-      "parties": {
-        "consignor": {
-          "name": selectedContainer.stakeholder_name,
-          "inn": selectedContainer.stakeholder_accounting_code || '',
-          "contacts": "-",
-          "address": selectedContainer.stakeholder_registered_address || ''
+    },
+    route: {
+      loadingTerminal: {
+        name: selectedContainer.all_data?.point1?.name,
+        address: selectedContainer.all_data?.point1?.name,
+        coordinates: {
+          latitude: selectedContainer.all_data?.point1?.point?.llm
+            ? selectedContainer.all_data?.point1?.point?.llm.split(',')[0]
+            : 0,
+          longitude: selectedContainer.all_data?.point1?.point?.llm
+            ? selectedContainer.all_data?.point1?.point?.llm.split(',')[1]
+            : 0,
         },
-        "consignee": {
-          "name": selectedContainer.stakeholder_name,
-          "inn": selectedContainer.stakeholder_accounting_code || '',
-          "contacts": "-",
-          "address": selectedContainer.stakeholder_registered_address || ''
-        }
+        requestedDate: `${selectedContainer.all_data?.timeStart.replace(' ', 'T')}:00`,
       },
-      "route": {
-        "loadingTerminal": {
-          "name": selectedContainer.all_data?.point1?.name,
-          "address": selectedContainer.all_data?.point1?.name,
-          "coordinates": {
-            "latitude": selectedContainer.all_data?.point1?.point?.llm ? selectedContainer.all_data?.point1?.point?.llm.split(',')[0] : 0,
-            "longitude": selectedContainer.all_data?.point1?.point?.llm ? selectedContainer.all_data?.point1?.point?.llm.split(',')[1] : 0,
-          },
-          "requestedDate": `${selectedContainer.all_data?.timeStart.replace(' ','T')}:00`
-        },
-        "deliveryPoints": [
-          {
-            "name": selectedContainer.stakeholder_name,
-            "address": selectedContainer.all_data?.point2?.name,
-            "coordinates": {
-              "latitude": selectedContainer.all_data?.point2?.point?.llm ? selectedContainer.all_data?.point2?.point?.llm.split(',')[0] : 0,
-              "longitude": selectedContainer.all_data?.point2?.point?.llm ? selectedContainer.all_data?.point2?.point?.llm.split(',')[1] : 0
-            },
-            "contacts": `${selectedContainer.all_data?.point2?.contactPhone} ${selectedContainer.all_data?.point2?.contactName}`,
-            "requestedDate": `${selectedContainer.all_data?.timeStart.replace(' ','T')}:00`
-          }
-        ],
-        "terminalOfReturn": {
-          "name": selectedContainer.all_data?.point4?.name,
-          "address": selectedContainer.all_data?.point4?.name,
-          "contacts": "-",
-          "coordinates": {
-            "latitude": selectedContainer.all_data?.point4?.point?.llm ? selectedContainer.all_data?.point4?.point?.llm.split(',')[0] : 0,
-            "longitude": selectedContainer.all_data?.point4?.point?.llm ? selectedContainer.all_data?.point4?.point?.llm.split(',')[1] : 0,
-          },
-          "stockOfReturn": selectedContainer.all_data?.point4?.name,
-        }
-      }
-    }
-
-    if (selectedContainer.all_data?.point3?.point?.llm !== '') {
-      deliveryData.route.deliveryPoints[1] =  
+      deliveryPoints: [
         {
-        "name": selectedContainer.stakeholder_name,
-        "address": selectedContainer.all_data?.point3?.name,
-        "coordinates": {
-          "latitude": selectedContainer.all_data?.point3?.point?.llm ? selectedContainer.all_data?.point3?.point?.llm.split(',')[0] : 0,
-          "longitude": selectedContainer.all_data?.point3?.point?.llm ? selectedContainer.all_data?.point3?.point?.llm.split(',')[1] : 0
+          name: selectedContainer.stakeholder_name,
+          address: selectedContainer.all_data?.point2?.name,
+          coordinates: {
+            latitude: selectedContainer.all_data?.point2?.point?.llm
+              ? selectedContainer.all_data?.point2?.point?.llm.split(',')[0]
+              : 0,
+            longitude: selectedContainer.all_data?.point2?.point?.llm
+              ? selectedContainer.all_data?.point2?.point?.llm.split(',')[1]
+              : 0,
+          },
+          contacts: `${selectedContainer.all_data?.point2?.contactPhone} ${selectedContainer.all_data?.point2?.contactName}`,
+          requestedDate: `${selectedContainer.all_data?.timeStart.replace(' ', 'T')}:00`,
         },
-        "contacts": `${selectedContainer.all_data?.point3?.contactPhone} ${selectedContainer.all_data?.point3?.contactName}`,
-        "requestedDate": `${selectedContainer.all_data?.timeStart.replace(' ','T')}:00`
-      }
-    }
+      ],
+      terminalOfReturn: {
+        name: selectedContainer.all_data?.point4?.name,
+        address: selectedContainer.all_data?.point4?.name,
+        contacts: '-',
+        coordinates: {
+          latitude: selectedContainer.all_data?.point4?.point?.llm
+            ? selectedContainer.all_data?.point4?.point?.llm.split(',')[0]
+            : 0,
+          longitude: selectedContainer.all_data?.point4?.point?.llm
+            ? selectedContainer.all_data?.point4?.point?.llm.split(',')[1]
+            : 0,
+        },
+        stockOfReturn: selectedContainer.all_data?.point4?.name,
+      },
+    },
+  };
+
+  if (selectedContainer.all_data?.point3?.point?.llm !== '') {
+    deliveryData.route.deliveryPoints[1] = {
+      name: selectedContainer.stakeholder_name,
+      address: selectedContainer.all_data?.point3?.name,
+      coordinates: {
+        latitude: selectedContainer.all_data?.point3?.point?.llm
+          ? selectedContainer.all_data?.point3?.point?.llm.split(',')[0]
+          : 0,
+        longitude: selectedContainer.all_data?.point3?.point?.llm
+          ? selectedContainer.all_data?.point3?.point?.llm.split(',')[1]
+          : 0,
+      },
+      contacts: `${selectedContainer.all_data?.point3?.contactPhone} ${selectedContainer.all_data?.point3?.contactName}`,
+      requestedDate: `${selectedContainer.all_data?.timeStart.replace(' ', 'T')}:00`,
+    };
+  }
   console.log(dataList);
   console.log(deliveryData);
   console.log(selectedContainer.all_data);
@@ -368,88 +380,88 @@ const TransportServicesDrawerData = (props) => {
       <Card hoverable className={styles.card} {...cardProps}>
         {!selectedContainer.delivery?.name ? (
           <Flex vertical>
-          <ReactJson src={deliveryData} />
-          <Form
-            form={form_delivery_service}
-            name="delivery_service"
-            layout1="inline"
-            onFinish={sentRequest}
-            initialValues={{
-              delivery: selectedContainer.delivery?.name || 'chombo',
-            }}
-          >
-            <Form.Item
-              name="delivery"
-              label={formatMessage({
-                id: 'core.DeliveryService',
-                defaultMessage: 'Delivery Service',
-              })}
-            >
-              <Select options={Delivery_Services} />
-            </Form.Item>
-            <List
-              bordered
-              dataSource={dataList}
-              renderItem={(item) => {
-                if (item.name !== '' && item.name !== undefined) {
-                  return (
-                    <Flex vertical>
-                      <Typography.Text strong>{item.type_name}</Typography.Text>
-                      <Space direction="vertical">
-                        {item.name}
-                        {`${formatMessage({
-                          id: 'core.delivery.ll',
-                          defaultMessage: 'Coordinate',
-                        })}: ${item.ll}`}
-                        {item.contactName !== '' ? (
-                          `${formatMessage({
-                            id: 'core.Delivery_contact_name',
-                            defaultMessage: 'Contact Name',
-                          })}: ${item.contactName}`
-                        ) : (
-                          <></>
-                        )}
-                        {item.contactPhone !== '' ? (
-                          `${formatMessage({
-                            id: 'core.Delivery_contact_phone',
-                            defaultMessage: 'Contact phone',
-                          })}: ${item.contactPhone}`
-                        ) : (
-                          <></>
-                        )}
-                        {item.downtime > 0 ? (
-                          `${formatMessage({
-                            id: 'core.Delivery_downtime',
-                            defaultMessage: 'Downtime',
-                          })}: ${item.downtime}`
-                        ) : (
-                          <></>
-                        )}
-                        <Divider />
-                      </Space>
-                    </Flex>
-                  );
-                }
+            <ReactJson src={deliveryData} />
+            <Form
+              form={form_delivery_service}
+              name="delivery_service"
+              layout1="inline"
+              onFinish={sentRequest}
+              initialValues={{
+                delivery: selectedContainer.delivery?.name || 'chombo',
               }}
-            />
-
-            <Form.Item shouldUpdate>
-              {() => (
-                <Button
-                  type="primary"
-                  htmlType="submit"
-                  disabled={
-                    form_trans.getFieldsError().filter(({ errors }) => errors.length).length
+            >
+              <Form.Item
+                name="delivery"
+                label={formatMessage({
+                  id: 'core.DeliveryService',
+                  defaultMessage: 'Delivery Service',
+                })}
+              >
+                <Select options={Delivery_Services} />
+              </Form.Item>
+              <List
+                bordered
+                dataSource={dataList}
+                renderItem={(item) => {
+                  if (item.name !== '' && item.name !== undefined) {
+                    return (
+                      <Flex vertical>
+                        <Typography.Text strong>{item.type_name}</Typography.Text>
+                        <Space direction="vertical">
+                          {item.name}
+                          {`${formatMessage({
+                            id: 'core.delivery.ll',
+                            defaultMessage: 'Coordinate',
+                          })}: ${item.ll}`}
+                          {item.contactName !== '' ? (
+                            `${formatMessage({
+                              id: 'core.Delivery_contact_name',
+                              defaultMessage: 'Contact Name',
+                            })}: ${item.contactName}`
+                          ) : (
+                            <></>
+                          )}
+                          {item.contactPhone !== '' ? (
+                            `${formatMessage({
+                              id: 'core.Delivery_contact_phone',
+                              defaultMessage: 'Contact phone',
+                            })}: ${item.contactPhone}`
+                          ) : (
+                            <></>
+                          )}
+                          {item.downtime > 0 ? (
+                            `${formatMessage({
+                              id: 'core.Delivery_downtime',
+                              defaultMessage: 'Downtime',
+                            })}: ${item.downtime}`
+                          ) : (
+                            <></>
+                          )}
+                          <Divider />
+                        </Space>
+                      </Flex>
+                    );
                   }
-                >
-                  {formatMessage({
-                    id: 'core.SendRequestToDeliveryService',
-                    defaultMessage: 'Send Request To Delivery Service',
-                  })}
-                </Button>
-              )}
-            </Form.Item>
-          </Form>
+                }}
+              />
+
+              <Form.Item shouldUpdate>
+                {() => (
+                  <Button
+                    type="primary"
+                    htmlType="submit"
+                    disabled={
+                      form_trans.getFieldsError().filter(({ errors }) => errors.length).length
+                    }
+                  >
+                    {formatMessage({
+                      id: 'core.SendRequestToDeliveryService',
+                      defaultMessage: 'Send Request To Delivery Service',
+                    })}
+                  </Button>
+                )}
+              </Form.Item>
+            </Form>
           </Flex>
         ) : (
           <Form

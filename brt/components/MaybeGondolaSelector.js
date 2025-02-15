@@ -219,11 +219,21 @@ const MaybeGondolaSelector = (props) => {
                 setOpen(true);
               }}
               href="#"
-              style={ selectedContainer?.manual_inv_plan_car_type_code ? 
-                { paddingLeft: '0', color: settings.primaryColor, height: '26px', cursor: 'pointer' }
-                :
-                { paddingLeft: '0', color: settings.secondaryColor, height: '26px', cursor: 'pointer' }
-              //  { paddingLeft: '0', color: '#1677ff', height: '26px', cursor: 'pointer' }
+              style={
+                selectedContainer?.manual_inv_plan_car_type_code
+                  ? {
+                      paddingLeft: '0',
+                      color: settings.primaryColor,
+                      height: '26px',
+                      cursor: 'pointer',
+                    }
+                  : {
+                      paddingLeft: '0',
+                      color: settings.secondaryColor,
+                      height: '26px',
+                      cursor: 'pointer',
+                    }
+                //  { paddingLeft: '0', color: '#1677ff', height: '26px', cursor: 'pointer' }
               }
             >
               {selectedContainer?.manual_inv_plan_car_type_code === '60'

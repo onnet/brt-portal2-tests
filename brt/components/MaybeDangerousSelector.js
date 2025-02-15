@@ -210,10 +210,20 @@ const MaybeDangerousSelector = (props) => {
                 setDisabled(true);
               }}
               href="#"
-              style={ selectedContainer?.manual_is_danger ? 
-                { paddingLeft: '0', color: settings.primaryColor, height: '26px', cursor: 'pointer' }
-                :
-                { paddingLeft: '0', color: settings.secondaryColor, height: '26px', cursor: 'pointer' }
+              style={
+                selectedContainer?.manual_is_danger
+                  ? {
+                      paddingLeft: '0',
+                      color: settings.primaryColor,
+                      height: '26px',
+                      cursor: 'pointer',
+                    }
+                  : {
+                      paddingLeft: '0',
+                      color: settings.secondaryColor,
+                      height: '26px',
+                      cursor: 'pointer',
+                    }
               }
             >
               {selectedContainer?.manual_is_danger === '0'

@@ -207,10 +207,20 @@ const ManualNoCntArrivalServices = (props) => {
                 setDisabled(true);
               }}
               href="#"
-              style={ selectedContainer?.manual_no_cnt_arrival_services ? 
-                { paddingLeft: '0', color: settings.primaryColor, height: '26px', cursor: 'pointer' }
-                :
-                { paddingLeft: '0', color: settings.secondaryColor, height: '26px', cursor: 'pointer' }
+              style={
+                selectedContainer?.manual_no_cnt_arrival_services
+                  ? {
+                      paddingLeft: '0',
+                      color: settings.primaryColor,
+                      height: '26px',
+                      cursor: 'pointer',
+                    }
+                  : {
+                      paddingLeft: '0',
+                      color: settings.secondaryColor,
+                      height: '26px',
+                      cursor: 'pointer',
+                    }
               }
             >
               {selectedContainer?.manual_no_cnt_arrival_services ? 'Yes' : 'not set'}{' '}
