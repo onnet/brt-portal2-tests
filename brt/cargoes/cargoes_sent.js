@@ -76,9 +76,11 @@ const BRTCargoes = (props) => {
   }
 
   const onSearchChange = (value) => {
+    console.log('value: ', value);
+    console.log('dataCargoes: ', dataCargoes);
     if (value.length > 1) {
       const searchRes = _.filter(dataCargoes, (o) =>
-        _.includes(_.toString(Object.values(o.cargo)).toLowerCase(), value.toLowerCase()),
+        _.includes(_.toString(Object.values(o.load)).toLowerCase(), value.toLowerCase()),
       );
       setDataSource(searchRes);
     } else {
