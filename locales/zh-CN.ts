@@ -50,8 +50,7 @@ export default {
   'core.optionsForSwitchCheck.ReductionSVHFault': '由于监管区（海关）原因减免堆存天数',
   'core.optionsForSwitchCheck.ReductionStorage': '双方协商减免堆存天数',
   'core.optionsForSwitchCheck.IncreasedShelf': '由于客户原因增加堆存天数',
-  'core.optionsForSwitchCheck.AdjustmentBatches':
-    '调整货物批次。请说明原因和过错方',
+  'core.optionsForSwitchCheck.AdjustmentBatches': '调整货物批次。请说明原因和过错方',
   'core.optionsForSwitchCheck.ConclusionDS': '签署补充协议',
   'core.optionsForSwitchCheck.ExportKPVAT': '0税率出口班列',
   'core.optionsForSwitchCheck.AdjustmentCancel': '取消修改',
@@ -317,7 +316,7 @@ export default {
   'core.Auth_IP_address': '授权IP地址',
   'core.Inbound_auth': '入站呼叫授权',
   'core.SIP_URI': 'SIP URI',
-  'core.FMC': 'FMC',  
+  'core.FMC': 'FMC',
   'core.Create_cellphone': '创建手机',
   'core.Cell_Phone': '手机',
   'core.Phone_number': '电话号码',
@@ -401,7 +400,7 @@ export default {
   'core.Delivery.add_container': '添加集装箱',
   'core.Delivery.add_cargoes': '添加货物',
   'core.DeliveryFormNotEnter': '所有字段必须填写',
-  'core.delivery.ll': "坐标",
+  'core.delivery.ll': '坐标',
   'core.BRTContainersDrawerDelivery': '待交付的集装箱',
   'core.BRTCargoesDrawerDelivery': '可运输的货物',
   'core.Requests_dov': '添加授权请求',
@@ -465,13 +464,17 @@ export default {
   'account.tos_www': 'TEO（TOS）集装箱管理',
   'account.tos_www_tip': '以合同12TEO的名义在TOS系统中执行操作。',
   'account.operator': '授权代表',
-  'account.operator_tip': '以客户的名义，在“白色Rast”TLC个人账户中管理（创建、修改、删除）属于该客户的联系人账户。',
+  'account.operator_tip':
+    '以客户的名义，在“白色Rast”TLC个人账户中管理（创建、修改、删除）属于该客户的联系人账户。',
   'account.auto_carrier': '汽车承运人访问权限（个人账户，TOS）',
-  'account.auto_carrier_tip': '以客户的名义在TOS系统中执行操作，以生成货物接收和提取申请（不需要货物接收人的授权书）。',
+  'account.auto_carrier_tip':
+    '以客户的名义在TOS系统中执行操作，以生成货物接收和提取申请（不需要货物接收人的授权书）。',
   'account.cargo_owner_tos': 'TEO（TOS）货物管理',
-  'account.cargo_owner_tos_tip': '以合同TEO的名义执行操作，包括货物的接收、运输和交付，以及在TLC BR系统中提交申请、登记运输工具、处理运输和其他文件。',
+  'account.cargo_owner_tos_tip':
+    '以合同TEO的名义执行操作，包括货物的接收、运输和交付，以及在TLC BR系统中提交申请、登记运输工具、处理运输和其他文件。',
   'account.cargo_owner_wms': 'TS（WMS）货物管理',
-  'account.cargo_owner_wms_tip': '以合同13TS的名义在WMS系统中操作，包括货物接收、运输和交付，以及处理海关文件、提交申请、登记运输工具和其他文件。',
+  'account.cargo_owner_wms_tip':
+    '以合同13TS的名义在WMS系统中操作，包括货物接收、运输和交付，以及处理海关文件、提交申请、登记运输工具和其他文件。',
   'core.RequestSent': '请求已发送',
   'core.RequestOnDeleteSent': '删除请求已发送',
   'core.RequestOnEditSent': '编辑请求已发送',
@@ -741,7 +744,6 @@ export default {
   'reseller_portal.adjacent_territory': '邻近区域',
   'reseller_portal.in_temporary_storage': '在临时存储中',
 
-
   'export_permit.cnt_name': '集装箱编号',
   'export_permit.is_hold_flag': '允许出口',
   'export_permit.adjustment': '调整',
@@ -757,7 +759,6 @@ export default {
   'export_permit.way_name': '轨道',
   'export_permit.train_close_date': '实际发运日期',
   'export_permit.customs_expiration_date': '暂时进口有效期',
-
 
   'core.Portal': '门户',
   'core.PortalStakeholders': '门户中的合作方',
