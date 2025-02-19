@@ -129,6 +129,13 @@ const TransportServices = (props) => {
       }),
     ],
     [
+      'error',
+      formatMessage({
+        id: 'core.transport_services.error',
+        defaultMessage: 'Error',
+      }),
+    ],
+    [
       'canceled',
       formatMessage({
         id: 'core.transport_services.canceled',

@@ -572,6 +572,7 @@ export default {
   'core.transport_services.processing': 'Processing',
   'core.transport_services.success': 'Success',
   'core.transport_services.closed': 'Closed',
+  'core.transport_services.error': 'Error',
   'core.transport_services.canceled': 'Canceled',
   'core.delivery.start_point': 'Container delivery address',
   'core.delivery.middle_point_1': 'Unloading/loading address of cargo',

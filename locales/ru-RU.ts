@@ -466,6 +466,7 @@ export default {
   'core.transport_services.processing': 'Выполняется',
   'core.transport_services.success': 'Выполнена',
   'core.transport_services.closed': 'Закрыта',
+  'core.transport_services.error': 'Ошибка',
   'core.transport_services.canceled': 'Отменена',
   'core.delivery.start_point': 'Адрес постановки контейнера',
   'core.delivery.middle_point_1': 'Адрес выгрузки/погрузки груза',
