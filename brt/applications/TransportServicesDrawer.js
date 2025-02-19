@@ -69,21 +69,6 @@ const TransportServicesDrawerData = (props) => {
         driver_phone: selectedApplicationContainer.driver_phone,
         driver_data: selectedApplicationContainer.driver_data,
         delivery_company: selectedApplicationContainer.delivery_company,
-        //        empty_load: selectedApplicationContainer.empty_load || 'not_set',
-        //        load_unload: selectedApplicationContainer.load_unload || 'not_set',
-        //        payment_order: selectedApplicationContainer.payment_order || '',
-        //        bid: selectedApplicationContainer.bid || '',
-        //        downtime_hour: selectedApplicationContainer.downtime_hour || '',
-        //        downtime_summ: selectedApplicationContainer.downtime_summ || '',
-        //        overload: selectedApplicationContainer.overload || '',
-        //        overload_summ: selectedApplicationContainer.overload_summ || '',
-        //        income: selectedApplicationContainer.income || '',
-        //        consumption: selectedApplicationContainer.consumption || '',
-        //        adv_address_summ: selectedApplicationContainer.adv_address_summ || '',
-        //        invoice: selectedApplicationContainer.invoice || '',
-        //        upd_date: selectedApplicationContainer.upd_date || '',
-        //        profit: selectedApplicationContainer.profit || '',
-        //    comment: selectedApplicationContainer.comment || '',
       });
     }
   }, [/*selectedApplicationContainerCount, */ selectedApplicationContainer]);
