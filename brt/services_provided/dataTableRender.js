@@ -290,34 +290,64 @@ const DataTableRender = (props) => {
       dataIndex: 'other_services_registry',
       key: 'other_services_registry',
       align: 'center',
-      render: (text, record) =>
-        record?.docs_attached?.other_services_registry ? (
-          <span>
-            {record?.docs_attached?.other_services_registry?.csv_ledgers ? (
-              <DownloadDailyFeeCSV
+      render: (text, record) => (
+        <>
+          {record?.docs_attached?.other_services_registry ? (
+            <span>
+              {record?.docs_attached?.other_services_registry?.csv_ledgers ? (
+                <DownloadDailyFeeCSV
+                  account_id={child_account?.data?.id}
+                  doc_id={record?.id}
+                  registry_type="other_services_registry"
+                  filename="other_services_registry.csv"
+                />
+              ) : null}
+              {record?.docs_attached?.other_services_registry?.csv_ledgers ? (
+                <DownloadDailyFeeXLSX
+                  account_id={child_account?.data?.id}
+                  doc_id={record?.id}
+                  registry_type="other_services_registry"
+                  filename="other_services_registry.csv"
+                />
+              ) : null}
+              {formatMessage({ id: 'core.number_sign', defaultMessage: '#' })}{' '}
+              {record?.docs_attached?.other_services_registry?.doc_number}
+              <DownloadDailyFeeDoc
                 account_id={child_account?.data?.id}
                 doc_id={record?.id}
-                registry_type="other_services_registry"
-                filename="other_services_registry.csv"
+                filename={record?.docs_attached?.other_services_registry?.doc_id}
               />
-            ) : null}
-            {record?.docs_attached?.other_services_registry?.csv_ledgers ? (
-              <DownloadDailyFeeXLSX
+            </span>
+          ) : null}
+          {record?.docs_attached?.cargoes_other_services_registry ? (
+            <span>
+              {record?.docs_attached?.cargoes_other_services_registry?.csv_ledgers ? (
+                <DownloadDailyFeeCSV
+                  account_id={child_account?.data?.id}
+                  doc_id={record?.id}
+                  registry_type="cargoes_other_services_registry"
+                  filename="cargoes_other_services_registry.csv"
+                />
+              ) : null}
+              {record?.docs_attached?.cargoes_other_services_registry?.csv_ledgers ? (
+                <DownloadDailyFeeXLSX
+                  account_id={child_account?.data?.id}
+                  doc_id={record?.id}
+                  registry_type="cargoes_other_services_registry"
+                  filename="cargoes_other_services_registry.csv"
+                />
+              ) : null}
+              {formatMessage({ id: 'core.number_sign', defaultMessage: '#' })}{' '}
+              {record?.docs_attached?.cargoes_other_services_registry?.doc_number}
+              <DownloadDailyFeeDoc
                 account_id={child_account?.data?.id}
                 doc_id={record?.id}
-                registry_type="other_services_registry"
-                filename="other_services_registry.csv"
+                filename={record?.docs_attached?.cargoes_other_services_registry?.doc_id}
               />
-            ) : null}
-            {formatMessage({ id: 'core.number_sign', defaultMessage: '#' })}{' '}
-            {record?.docs_attached?.other_services_registry?.doc_number}
-            <DownloadDailyFeeDoc
-              account_id={child_account?.data?.id}
-              doc_id={record?.id}
-              filename={record?.docs_attached?.other_services_registry?.doc_id}
-            />
-          </span>
-        ) : null,
+            </span>
+          ) : null}
+        </>
+      ),
     },
     {
       title: formatMessage({ id: 'core.Docsvision', defaultMessage: 'Docsvision' }),
