@@ -1,40 +1,919 @@
+import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
+import { EditOutlined, PlusCircleOutlined, TruckOutlined } from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
-import { DatePicker } from 'antd';
-import { useState } from 'react';
+import { Card, DatePicker, Flex, Radio, Table, Tooltip } from 'antd';
+import { useEffect, useState } from 'react';
 import { connect, useIntl } from 'umi';
 //import ContainerDrawer from './components/ContainerDrawer';
 //import BRTCargoes from './cargoes/cargoes_lookup';
+import { cardProps } from '@/pages/brt-portal/utils/props';
+import dayjs from 'dayjs';
+import timezone from 'dayjs/plugin/timezone';
+import utc from 'dayjs/plugin/utc';
+import Moment from 'react-moment';
+import { useMediaQuery } from 'react-responsive';
+import { getDvaApp } from 'umi';
+import { zbrtAutovizitApplications } from '../../services/zbrt'; // Поменять на другой запрос
+import ContainerDrawerAutovizit from '../components/ContainerDrawerAutovizit';
+import DownloadAutovizitXLSX from '../components/DownloadAutovizitXLSX';
 import PageContainerExtra from '../components/PageContainerExtra';
+import styles from '../style.less';
+//import PaymentServicesDrawer from './PaymentServicesDrawer';
+//import TransportServicesDrawer from './TransportServicesDrawer';
 //import { columns } from './containers/columns_lookup';
 
 const { RangePicker } = DatePicker;
 
 const Autovizit = (props) => {
-  const { settings } = props;
+  const { settings, child_account, kz_account } = props;
   const { formatMessage } = useIntl();
-  const [isCntDrawerDeliveryVisible, setIsCntDrawerDeliveryVisible] = useState(false);
+  const [isCntDrawerAutovizitVisible, setIsCntDrawerAutovizitVisible] = useState(false);
+  const [updateData, setUpdateData] = useState(false);
+  const [dataSourceApp, setDataSourceApp] = useState([]);
+  const [dataSourceLoading, setDataSourceLoading] = useState(false);
+  const [selectedApplication, setSelectedApplication] = useState(false);
+  const [selectedContainer, setSelectedContainer] = useState(false);
+  const [selectedContainerForApp, setSelectedContainerForApp] = useState(false);
+  const [clientShow, setClientShow] = useState(false);
+  const [drawerLoading, setDrawerLoading] = useState(true);
+  const [selectedApplicationContainer, setSelectedApplicationContainer] = useState(false);
+  const [isCntDrawerAutovizitContainerVisible, setIsCntDrawerAutovizitContainerVisible] =
+    useState(false);
+  const [
+    isCntPaymentDrawerAutovizitContainerVisible,
+    setIsCntPaymentDrawerAutovizitContainerVisible,
+  ] = useState(false);
+  const [drawerContainerLoading, setDrawerContainerLoading] = useState(true);
+  const [updateContainerData, setUpdateContainerData] = useState(false);
+  const redux_state = getDvaApp()._store.getState();
+  const [createdFrom, setCreatedFrom] = useState(
+    dateToGregorian(dayjs().subtract(1, 'month').startOf('day').toDate()),
+  );
+  const [createdTo, setCreatedTo] = useState(dateToGregorian(dayjs().endOf('day').toDate()));
+  const [orderBy, setOrderBy] = useState('created');
 
-  const onDrawerDeliveryOpen = (record) => {
+  const isSmallDevice = useMediaQuery({ maxWidth: 991 });
+
+  dayjs.extend(utc);
+  dayjs.extend(timezone);
+
+  useEffect(() => {
+    if (kz_account.data) SetAppListState();
+    if (child_account.data !== undefined) {
+      setClientShow(true);
+    } else {
+      setClientShow(false);
+    }
+  }, [kz_account, child_account, createdTo, createdFrom, orderBy]);
+
+  useEffect(() => {
+    if (updateData || updateContainerData) {
+      setUpdateData(false);
+      setUpdateContainerData(false);
+      SetAppListState();
+    }
+  }, [updateData, updateContainerData]);
+
+  /*
+1. Запрос -клиент создает, нажимает сохранить
+2. Менеджер видит новую заявку, проверяет и подтверждает стоимость перевозки ('request')
+3. В работе – заявка направлена клиенту на подтверждение стоимости перевозки.
+4. Подтверждена – менеджер ищет перевозчика и вносит данные на водителя (или предлагает другую дату , меняет дату доставки и вносит данные на водителя)
+5. Выполняется- данные на водителя появляются в таблице клиента, далее в ходе выполнения при необходимости менеджер дополняет данными о простое и доп. Адресе стоимость перевозки пересчитывается и направляется клиенту на согласование (в течении дня, данные водителя могут манятся после подтверждения заявки)
+6. Выполнена- подтверждено клиентом факт перевозки и доп. расходы
+7. Закрыта – выставлены и оплачены счета на перевозку, акты сдачи и ТН предоставлены.
+8. Отменена заказчиком- если после 15 часов этого дня клиент отменяет заявку, ему прилетает 23.р(сумма условна , может быть другая)
+9. На доработке
+*/
+  const stateList = new Map([
+    [
+      'request',
+      formatMessage({
+        id: 'core.transport_services.request',
+        defaultMessage: 'Request',
+      }),
+    ],
+    [
+      'in_work',
+      formatMessage({
+        id: 'core.transport_services.in_work',
+        defaultMessage: 'In Work',
+      }),
+    ],
+    [
+      'commited',
+      formatMessage({
+        id: 'core.transport_services.commited',
+        defaultMessage: 'Commited',
+      }),
+    ],
+    [
+      'processing',
+      formatMessage({
+        id: 'core.transport_services.processing',
+        defaultMessage: 'Processing',
+      }),
+    ],
+    [
+      'success',
+      formatMessage({
+        id: 'core.transport_services.success',
+        defaultMessage: 'Success',
+      }),
+    ],
+    [
+      'closed',
+      formatMessage({
+        id: 'core.transport_services.closed',
+        defaultMessage: 'Closed',
+      }),
+    ],
+    [
+      'error',
+      formatMessage({
+        id: 'core.transport_services.error',
+        defaultMessage: 'Error',
+      }),
+    ],
+    [
+      'canceled',
+      formatMessage({
+        id: 'core.transport_services.canceled',
+        defaultMessage: 'Canceled',
+      }),
+    ],
+  ]);
+
+  function onRangeChange(value, dateString) {
+    if (value) {
+      const dSS = dateString[0].split('.');
+      const dSE = dateString[1].split('.');
+      //  console.log(dateToGregorian(value[0].startOf('day').toDate));
+
+      console.log(dateToGregorian(dayjs(`${dSS[2]}-${dSS[1]}-${dSS[0]}`).startOf('day').toDate()));
+      console.log(dateToGregorian(dayjs(`${dSE[2]}-${dSE[1]}-${dSE[0]}`).endOf('day').toDate()));
+      setCreatedFrom(
+        dateToGregorian(dayjs(`${dSS[2]}-${dSS[1]}-${dSS[0]}`).startOf('day').toDate()),
+      );
+      setCreatedTo(dateToGregorian(dayjs(`${dSE[2]}-${dSE[1]}-${dSE[0]}`).endOf('day').toDate()));
+    }
+  }
+
+  const onDrawerAutovizitOpen = (record) => {
     //    setSelectedContainer(record);
-    setIsCntDrawerDeliveryVisible(true);
+    setSelectedApplication(record);
+    setTimeout(setIsCntDrawerAutovizitVisible(true), 1000);
   };
 
-  const onDrawerDeliveryClose = () => {
-    setIsCntDrawerDeliveryVisible(false);
-    //    setSelectedContainer(false);
+  const onDrawerContainerOpen = (record) => {
+    setSelectedApplicationContainer(record);
+    setIsCntDrawerAutovizitContainerVisible(true);
   };
+
+  const onDrawerPaymentContainerOpen = (record) => {
+    //  setSelectedApplication(record);
+    setSelectedApplicationContainer(record);
+    setIsCntPaymentDrawerAutovizitContainerVisible(true);
+  };
+
+  const onDrawerAutovizitClose = () => {
+    setIsCntDrawerAutovizitVisible(false);
+    setSelectedApplication(false);
+  };
+
+  const onDrawerAutovizitContainerClose = () => {
+    setSelectedApplication(false);
+    setIsCntDrawerAutovizitContainerVisible(false);
+    setSelectedApplicationContainer(false);
+  };
+
+  const onDrawerPaymentAutovizitContainerClose = () => {
+    setIsCntPaymentDrawerAutovizitContainerVisible(false);
+    setSelectedApplicationContainer(false);
+  };
+
+  function SetAppListState() {
+    setDataSourceLoading(true);
+    console.log('orderBy: ', orderBy);
+    zbrtAutovizitApplications({
+      account_id: child_account?.data?.id || kz_account?.data?.id,
+      method: 'GET',
+      created_to: createdTo,
+      created_from: createdFrom,
+      order_by: orderBy,
+    })
+      .then((resp) => {
+        console.log('zbrtAutovizitApplications resp: ', resp);
+        if (resp.status === 'success') {
+          setSelectedApplicationContainer(false);
+          setSelectedApplication(false);
+          setDataSourceApp(resp.data);
+          setDataSourceLoading(false);
+        } else {
+          setDataSourceApp([]);
+        }
+      })
+      .catch(() => {
+        console.log('Oops zbrtAutovizitApplications errors!');
+      });
+  }
+
+  const [filteredInfo, setFilteredInfo] = useState({
+    application_state: ['filter'],
+    created: null,
+  });
+
+  const columns_applications = [
+    {
+      title: '',
+      key: 'info',
+      render: (text, record) => (
+        <Flex>
+          <Tooltip
+            title={formatMessage({
+              id: 'core.transport_services.TTEditAddresses',
+              defaultMessage: 'Edit addresses',
+            })}
+          >
+            <EditOutlined
+              style={{ color: settings.primaryColor, marginLeft: '1em' }}
+              onClick={() => {
+                onDrawerAutovizitOpen(record);
+              }}
+            />
+          </Tooltip>
+          <Tooltip
+            title={formatMessage({
+              id: 'core.transport_services.TTDeliveryRequest',
+              defaultMessage: 'Send delivery request',
+            })}
+          >
+            <TruckOutlined
+              style={{ color: settings.primaryColor, marginLeft: '1em' }}
+              onClick={() => {
+                if (record.all_data?.container) {
+                  if (record.containers && Array.isArray(record.containers)) {
+                    console.log(record);
+                    setSelectedContainerForApp(record);
+                    onDrawerContainerOpen(
+                      record.containers.find((x) => x.name === record.all_data?.container),
+                    );
+                  }
+                } else if (record.all_data?.cargo) {
+                  console.log('Cargo selected', record);
+                  //  setSelectedContainerForApp(dataSourceApp.find((x) => x.id === record.app_id));
+                  //  onDrawerCargoOpen(record.cargoes);
+                } else {
+                  console.log("Haven't containers and cargoes", record);
+                }
+              }}
+              hidden={
+                record.application_state === 'request' || record.application_state === 'in_work'
+              }
+            />
+          </Tooltip>
+        </Flex>
+      ),
+    },
+    {
+      title: formatMessage({
+        id: 'core.transport_services.ContainerCargoName',
+        defaultMessage: 'Container / Cargo name',
+      }),
+      key: 'container_cargo_name',
+      //    render: (text, record) => <span>{record.application_state}</span>,
+      render: (text, record) => {
+        if (record.application_state !== 'request' && record.application_state !== 'in_work') {
+          return (
+            <Tooltip
+              title={formatMessage({
+                id: 'core.transport_services.TTEditPayment',
+                defaultMessage: 'Edit payment',
+              })}
+            >
+              <div style={{ color: redux_state.settings.primaryColor, cursor: 'pointer' }}>
+                {record.all_data?.container
+                  ? record.all_data?.container
+                  : record.all_data?.cargo
+                  ? record.all_data?.cargo
+                  : ''}
+              </div>
+            </Tooltip>
+          );
+        } else {
+          return record.all_data?.container
+            ? record.all_data?.container
+            : record.all_data?.cargo
+            ? record.all_data?.cargo
+            : '';
+        }
+      },
+      align: 'center',
+      onCell: (record) => {
+        return {
+          onClick: () => {
+            if (
+              record.all_data?.container &&
+              record.application_state !== 'request' &&
+              record.application_state !== 'in_work'
+            ) {
+              console.log(record);
+              if (record.containers && Array.isArray(record.containers)) {
+                setSelectedContainerForApp(record);
+                onDrawerPaymentContainerOpen(
+                  record.containers.find((x) => x.name === record.all_data?.container),
+                );
+              }
+            } else if (record.all_data?.cargo) {
+              console.log('Cargo selected', record);
+              //  setSelectedContainerForApp(dataSourceApp.find((x) => x.id === record.app_id));
+              //  onDrawerCargoOpen(record.cargoes);
+            } else {
+              console.log("Haven't containers and cargoes", record);
+            }
+          },
+        };
+      },
+    },
+    {
+      title: formatMessage({
+        id: 'core.transport_services.Application_state',
+        defaultMessage: 'State',
+      }),
+      key: 'application_state',
+      //    render: (text, record) => <span>{record.application_state}</span>,
+      render: (text, record) => <span>{stateList.get(record.application_state) || 'request'}</span>,
+      filteredValue: filteredInfo.application_state || null,
+      //    onFilter: (value, record) => {
+      //      return !(
+      //        record.application_state.includes('success') ||
+      //        record.application_state.includes('reject')
+      //      );
+      //    },
+      align: 'center',
+    },
+    {
+      title: formatMessage({
+        id: 'core.transport_services.CreatedDate',
+        defaultMessage: 'Created',
+      }),
+      key: 'created',
+      render: (text, record) => {
+        return record?.created ? (
+          <Moment format="YYYY-MM-DD HH:mm">{gregorianToDate(record?.created)}</Moment>
+        ) : null;
+      },
+      sorter: (a, b) => a.created - b.created,
+      defaultSortOrder: ['descend'],
+      filteredValue: filteredInfo.created || null,
+      onFilter: (value, record) => {
+        if (
+          (record?.application_state.includes('success') ||
+            record?.application_state.includes('reject')) &&
+          record?.created < value
+        ) {
+          return false;
+        } else {
+          return true;
+        }
+      },
+      align: 'center',
+    },
+    {
+      title: formatMessage({
+        id: 'core.transport_services.Delivery_date',
+        defaultMessage: 'Delivery Date',
+      }),
+      key: 'autovizit_date',
+      render: (text, record) => (
+        <>
+          {record.all_data?.timeStart
+            ? record.all_data?.timeStart.split(' ')[0]
+            : record.all_data?.timeStart}
+        </>
+      ),
+      className: (text, record) => {
+        record.delete_mark ? 'textRed' : 'textBlack';
+      },
+      align: 'center',
+    },
+    {
+      title: formatMessage({ id: 'core.transport_services.Client', defaultMessage: 'Client' }),
+      key: 'stakeholder_name',
+      render: (text, record) => record.stakeholder_name,
+      hidden: clientShow,
+    },
+    {
+      title: formatMessage({
+        id: 'core.transport_services.SubmissionTime',
+        defaultMessage: 'Submission Time',
+      }),
+      key: 'timeStart',
+      render: (text, record) => (
+        <>
+          {record.all_data?.timeStart
+            ? record.all_data?.timeStart.split(' ')[1]
+              ? record.all_data?.timeStart.split(' ')[1]
+              : record.all_data?.timeStart
+            : record.all_data?.timeStart}
+        </>
+      ),
+      className: (text, record) => {
+        record.delete_mark ? 'textRed' : 'textBlack';
+      },
+      align: 'center',
+    },
+    {
+      title: formatMessage({
+        id: 'core.transport_services.ProductionAddress',
+        defaultMessage: 'Production address',
+      }),
+      key: 'production_address',
+      render: (text, record) => {
+        if (record.all_data?.point1?.point?.ll === '37.437244,56.134545') {
+          return formatMessage({
+            id: 'core.transport_services.TLCBeliyRast',
+            defaultMessage: 'TLC Beliy Rast',
+          });
+        } else {
+          return record.all_data?.point1?.name;
+        }
+      },
+    },
+    {
+      title: formatMessage({
+        id: 'core.transport_services.UnloadingAddress',
+        defaultMessage: 'Unloading address',
+      }),
+      key: 'unloading_address',
+      render: (text, record) => {
+        if (record.all_data?.point2?.point?.ll === '37.437244,56.134545') {
+          return formatMessage({
+            id: 'core.transport_services.TLCBeliyRast',
+            defaultMessage: 'TLC Beliy Rast',
+          });
+        } else {
+          return record.all_data?.point2?.name;
+        }
+      },
+    },
+    {
+      title: formatMessage({
+        id: 'core.transport_services.ContainerDeliveryAddress',
+        defaultMessage: 'Container delivery address',
+      }),
+      key: 'container_delivery_address',
+      render: (text, record) => {
+        if (record.all_data?.point4?.point?.ll === '37.437244,56.134545') {
+          return formatMessage({
+            id: 'core.transport_services.TLCBeliyRast',
+            defaultMessage: 'TLC Beliy Rast',
+          });
+        } else {
+          return record.all_data?.point4?.name;
+        }
+      },
+    },
+    /*    {
+      title: formatMessage({ id: 'core.Weight', defaultMessage: 'Weight' }),
+      key: 'brutto_weight',
+      render: (text, record) => record.all_data?.truckWeight,
+    }, */
+    /*    {
+      title: formatMessage({ id: 'core.Length', defaultMessage: 'Length' }),
+      key: 'cnt_length',
+      render: (text, record) => record.all_data?.truckLength,
+    }, */
+    {
+      title: formatMessage({
+        id: 'core.transport_services.AdvancedDeliveryAddress',
+        defaultMessage: 'Advanced unloading address',
+      }),
+      key: 'adv_container_delivery_address',
+      render: (text, record) => {
+        return record.all_data?.point3?.name;
+      },
+    },
+    {
+      title: formatMessage({ id: 'core.Comment', defaultMessage: 'Comment' }),
+      key: 'comment',
+      render: (text, record) => record.all_data?.comment || '',
+    },
+    {
+      title: formatMessage({
+        id: 'core.transport_services.LastEditDate',
+        defaultMessage: 'Edited Date',
+      }),
+      key: 'modified',
+      render: (text, record) =>
+        record?.modified ? (
+          <Moment format="YYYY-MM-DD HH:mm">{gregorianToDate(record?.modified)}</Moment>
+        ) : record?.created ? (
+          <Moment format="YYYY-MM-DD HH:mm">{gregorianToDate(record?.created)}</Moment>
+        ) : null,
+      sorter: (a, b) => a.modified - b.modified,
+      align: 'center',
+    },
+    {
+      title: formatMessage({ id: 'core.Id', defaultMessage: 'Id' }),
+      key: 'id',
+      render: (text, record) => record.id,
+      hidden: true,
+      //  record?.customer_notification_date
+    },
+  ];
+
+  const columns_containers = [
+    /*    {
+      title: formatMessage({
+        id: 'core.Container',
+        defaultMessage: 'Container',
+      }),
+      key: 'container_name',
+      render: (text, record) => {
+        return (
+          <div style={{ color: redux_state.settings.primaryColor, cursor: 'pointer' }}>
+            {record.name}
+          </div>
+        );
+      },
+      onCell: (record) => {
+        return {
+          onClick: () => {
+            setSelectedContainerForApp(dataSourceApp.find((x) => x.id === record.app_id));
+            onDrawerContainerOpen(record);
+          },
+        };
+      },
+    }, */
+    {
+      title: formatMessage({
+        id: 'core.transport_services.DeliveryCompany',
+        defaultMessage: 'Delivery Company',
+      }),
+      key: 'delivery_company',
+      dataIndex: 'delivery_company',
+      render: (text, record) => (
+        <div style={{ color: redux_state.settings.primaryColor, cursor: 'pointer' }}>
+          {record.delivery_company || (
+            <Tooltip
+              title={formatMessage({
+                id: 'core.transport_services.TTDeliveryRequest',
+                defaultMessage: 'Send delivery request',
+              })}
+            >
+              <TruckOutlined
+                style={{ color: settings.primaryColor, marginLeft: '1em' }}
+                hidden={
+                  dataSourceApp.find((x) => x.id === record.app_id).application_state ===
+                    'request' ||
+                  dataSourceApp.find((x) => x.id === record.app_id).application_state === 'in_work'
+                }
+              />
+            </Tooltip>
+          )}
+        </div>
+      ),
+      onCell: (record) => {
+        return {
+          onClick: () => {
+            const recordApp = dataSourceApp.find((x) => x.id === record.app_id);
+            if (
+              recordApp.all_data?.container &&
+              recordApp.application_state !== 'request' &&
+              recordApp.application_state !== 'in_work'
+            ) {
+              if (recordApp.containers && Array.isArray(recordApp.containers)) {
+                console.log(recordApp);
+                setSelectedContainerForApp(recordApp);
+                onDrawerContainerOpen(record);
+              }
+            } else if (recordApp.all_data?.cargo) {
+              console.log('Cargo selected', recordApp);
+              //  setSelectedContainerForApp(dataSourceApp.find((x) => x.id === record.app_id));
+              //  onDrawerCargoOpen(record.cargoes);
+            } else {
+              console.log("Haven't containers and cargoes", recordApp);
+            }
+          },
+        };
+      },
+    },
+    {
+      title: formatMessage({
+        id: 'core.transport_services.DriverFIO',
+        defaultMessage: 'Driver FIO',
+      }),
+      key: 'driver_fio',
+      render: (text, record) => record.driver_fio || '',
+    },
+    {
+      title: formatMessage({
+        id: 'core.transport_services.DriverPhone',
+        defaultMessage: 'Driver Phone',
+      }),
+      key: 'driver_phone',
+      render: (text, record) => record.driver_phone || '',
+    },
+    {
+      title: formatMessage({
+        id: 'core.transport_services.DriverData',
+        defaultMessage: 'Driver Data',
+      }),
+      key: 'driver_data',
+      render: (text, record) => record.driver_data || '',
+    },
+    {
+      title: formatMessage({ id: 'core.TruckNumber', defaultMessage: 'Truck #' }),
+      key: 'truck_number',
+      render: (text, record) => record.truck_number || '',
+    },
+    {
+      title: formatMessage({ id: 'core.PaymentOrder', defaultMessage: 'Payment order #' }),
+      key: 'payment_order',
+      render: (text, record) => record.payment_order || '',
+    },
+    {
+      title: formatMessage({ id: 'core.LoadUnload', defaultMessage: 'Load/Unload' }),
+      key: 'load_unload',
+      render: (text, record) => {
+        if (record.load_unload === 'load')
+          return formatMessage({ id: 'core.Load', defaultMessage: 'Load' });
+        if (record.load_unload === 'unload')
+          return formatMessage({ id: 'core.Unload', defaultMessage: 'Unload' });
+        if (record.load_unload === 'not_set') return '';
+        return record.load_unload || '';
+      },
+    },
+    {
+      title: formatMessage({ id: 'core.ContainerDLength', defaultMessage: 'Container Length' }),
+      key: 'cnt_length',
+      render: (text, record) => record.length,
+    },
+    {
+      title: formatMessage({ id: 'core.DeliveryCargoName', defaultMessage: 'Cargo Name' }),
+      key: 'cargo_name',
+      dataIndex: 'cargo_name',
+      render: (text, record) => record.cargo_name,
+      hidden: true,
+    },
+    {
+      title: formatMessage({ id: 'core.DeliveryCargoCost', defaultMessage: 'Cargo Cost' }),
+      key: 'cargo_cost',
+      dataIndex: 'cargo_cost',
+      render: (text, record) => record.cargo_cost,
+      hidden: true,
+    },
+    {
+      title: formatMessage({ id: 'core.EmptyLoaded', defaultMessage: 'Empty/Loaded' }),
+      key: 'empty_loaded',
+      render: (text, record) => {
+        if (record.empty_load === 'empty')
+          return formatMessage({ id: 'core.Empty', defaultMessage: 'Empty' });
+        if (record.empty_load === 'loaded')
+          return formatMessage({ id: 'core.Loaded', defaultMessage: 'Loaded' });
+        if (record.empty_load === 'not_set') return '';
+        return record.empty_load || '';
+      },
+    },
+    {
+      title: formatMessage({
+        id: 'core.DeliveryContainerWeight',
+        defaultMessage: 'Cargo Weight',
+      }),
+      key: 'cnt_weight',
+      dataIndex: 'cnt_weight',
+      render: (text, record) => record.cargo_weight,
+      hidden: (text, record) => record.cargo_weight === undefined || record.cargo_weight === '',
+    },
+    {
+      title: formatMessage({ id: 'core.Bid', defaultMessage: 'Bid' }),
+      key: 'bid',
+      render: (text, record) => (
+        <div style={{ color: redux_state.settings.primaryColor, cursor: 'pointer' }}>
+          {record.bid || (
+            <Tooltip
+              title={formatMessage({
+                id: 'core.Bid',
+                defaultMessage: 'Bid',
+              })}
+            >
+              <EditOutlined
+                style={{ color: settings.primaryColor, marginLeft: '1em' }}
+                hidden={
+                  dataSourceApp.find((x) => x.id === record.app_id).application_state ===
+                    'request' ||
+                  dataSourceApp.find((x) => x.id === record.app_id).application_state === 'in_work'
+                }
+              />
+            </Tooltip>
+          )}
+        </div>
+      ),
+      onCell: (record) => {
+        return {
+          onClick: () => {
+            const recordApp = dataSourceApp.find((x) => x.id === record.app_id);
+            if (
+              recordApp.all_data?.container &&
+              recordApp.application_state !== 'request' &&
+              recordApp.application_state !== 'in_work'
+            ) {
+              if (recordApp.containers && Array.isArray(recordApp.containers)) {
+                setSelectedContainerForApp(recordApp);
+                onDrawerPaymentContainerOpen(record);
+              }
+            } else if (recordApp.all_data?.cargo) {
+              console.log('Cargo selected', record);
+              //  setSelectedContainerForApp(dataSourceApp.find((x) => x.id === record.app_id));
+              //  onDrawerCargoOpen(record.cargoes);
+            } else {
+              console.log("Haven't containers and cargoes", record);
+            }
+          },
+        };
+      },
+    },
+    {
+      title: formatMessage({ id: 'core.DowntimeHour', defaultMessage: 'Downtime' }),
+      key: 'downtime_hour',
+      render: (text, record) => record.downtime_hour || '',
+    },
+    {
+      title: formatMessage({ id: 'core.DowntimeSumm', defaultMessage: 'Downtime / Summ' }),
+      key: 'downtime_summ',
+      render: (text, record) => record.downtime_summ || '',
+    },
+    {
+      title: formatMessage({ id: 'core.Overload', defaultMessage: 'Overload' }),
+      key: 'overload',
+      render: (text, record) => record.overload || '',
+    },
+    {
+      title: formatMessage({ id: 'core.OverloadSumm', defaultMessage: 'Overload / Summ' }),
+      key: 'overload_summ',
+      render: (text, record) => record.overload_summ || '',
+    },
+    {
+      title: formatMessage({ id: 'core.AdvAddressSumm', defaultMessage: 'Advanced Address Summ' }),
+      key: 'adv_address_summ',
+      render: (text, record) => record.adv_address_summ || '',
+    },
+    {
+      title: formatMessage({ id: 'core.Income', defaultMessage: 'Income' }),
+      key: 'income',
+      render: (text, record) => record.income || '',
+    },
+    {
+      title: formatMessage({ id: 'core.Consumption', defaultMessage: 'Consumption' }),
+      key: 'consumption',
+      render: (text, record) => record.consumption || '',
+    },
+    {
+      title: formatMessage({ id: 'core.Invoice', defaultMessage: 'Invoice #' }),
+      key: 'invoice',
+      render: (text, record) => record.invoice || '',
+    },
+    {
+      title: formatMessage({ id: 'core.UPDDate', defaultMessage: 'UPD, Date' }),
+      key: 'upd_date',
+      render: (text, record) => record.upd_date || '',
+    },
+    {
+      title: formatMessage({ id: 'core.Profit', defaultMessage: 'Profit' }),
+      key: 'profit',
+      render: (text, record) => record.profit || '',
+    },
+    /*    {
+      title: formatMessage({ id: 'core.Comment', defaultMessage: 'Comment' }),
+      key: 'comment',
+      render: (text, record) => record.comment || '',
+    }, */
+    /*    {
+      title: formatMessage({ id: 'core.ContainerDWeight', defaultMessage: 'Container Weight' }),
+      key: 'brutto_weight',
+      render: (text, record) => record.brutto_weight,
+    } */
+  ];
 
   return (
     <PageContainer
       breadcrumb={false}
       title={formatMessage({
-        id: 'menu.accounts.applications.autovizit',
-        defaultMessage: 'Autovizit Applications',
+        id: 'core.AutovizitApplications',
+        defaultMessage: 'Autovizit applications',
       })}
       extra={<PageContainerExtra />}
       key="pagewrapper"
     >
-      <div></div>
+      <Card
+        hoverable
+        className={styles.card}
+        {...cardProps}
+        title={
+          <Flex wrap gap="small" align="center">
+            {!isSmallDevice ? (
+              <>
+                <span style={{ marginLeft: '0.5em', display: 'inline-flex' }}>
+                  {formatMessage({
+                    id: 'core.SearchBy',
+                    defaultMessage: 'Search by date of',
+                  })}
+                </span>{' '}
+                <Radio.Group
+                  defaultValue="created"
+                  buttonStyle="solid"
+                  onChange={(e) => setOrderBy(e.target.value)}
+                >
+                  <Radio.Button value="created">
+                    {formatMessage({
+                      id: 'core.byCreate',
+                      defaultMessage: 'created',
+                    })}
+                  </Radio.Button>
+                  <Radio.Button value="delivery">
+                    {formatMessage({
+                      id: 'core.byDelivery',
+                      defaultMessage: 'delivery',
+                    })}
+                  </Radio.Button>
+                </Radio.Group>
+                <RangePicker
+                  format="DD.MM.YYYY"
+                  style={{ marginLeft: '1em', display: 'inline-flex' }}
+                  onChange={onRangeChange}
+                  defaultValue={[dayjs().subtract(1, 'month'), dayjs()]}
+                />
+              </>
+            ) : null}
+            {dataSourceApp.length > 0 ? (
+              <DownloadAutovizitXLSX dataSourceApp={dataSourceApp} orderBy={orderBy} />
+            ) : (
+              <></>
+            )}
+            {child_account?.data !== undefined ? (
+              <PlusCircleOutlined
+                style={{ color: settings.primaryColor, marginLeft: '1em' }}
+                onClick={() => {
+                  setIsCntDrawerAutovizitVisible(true);
+                  setDrawerLoading(false);
+                }}
+              />
+            ) : (
+              <></>
+            )}
+          </Flex>
+        }
+      >
+        <Card.Meta key="delivery_applications" />
+        <Table
+          pagination={false}
+          showHeader
+          size="small"
+          scroll={{ x: true }}
+          key="transport_services_table"
+          rowKey={(record) => `request_${record.id}`}
+          columns={columns_applications}
+          loading={dataSourceLoading}
+          expandable={{
+            expandedRowRender: (record) => {
+              if (record.containers) {
+                for (let i = 0; i < record.containers.length; i++) {
+                  record.containers[i].app_id = record.id;
+                }
+              }
+              return (
+                <Table
+                  pagination={false}
+                  //    showHeader
+                  size="small"
+                  scroll={{ x: true }}
+                  key={`container_${record.id}`}
+                  rowKey={(record) => `request_${record.id}`}
+                  dataSource={record.containers?.length > 0 ? record.containers.slice(0, 1) : []}
+                  columns={columns_containers}
+                />
+              );
+            },
+            rowExpandable: (record) => true,
+            //    onExpand: (expanded, record) => {
+            //      console.log(expanded);
+            //      if (expanded) setSelectedContainerForApp(record);
+            //      else setSelectedContainerForApp(false);
+            //    },
+          }}
+          dataSource={dataSourceApp}
+        />
+
+        <ContainerDrawerAutovizit
+          selectedApplication={selectedApplication}
+          onDrawerAutovizitClose={onDrawerAutovizitClose}
+          isCntDrawerAutovizitVisible={isCntDrawerAutovizitVisible}
+          drawerLoading={drawerLoading}
+          setDrawerLoading={setDrawerLoading}
+          setUpdateData={setUpdateData}
+        />
+      </Card>
     </PageContainer>
   );
 };

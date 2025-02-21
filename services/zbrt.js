@@ -1159,3 +1159,25 @@ export function zbrtCustomsWarehouseApplication(params) {
 export function zbrtCustomsWarehouseCrypto(params) {
   return kzRequest(`${accountsUrl(params)}/zcrypto/crypto`, params);
 }
+
+export function zbrtAutovizitApplications(params) {
+  if (params.method === 'PUT' || params.method === 'POST') {
+    return kzRequest(`${accountsUrl(params)}/zbrt_autovizit_applications`, params);
+  }
+  if (params.created_to && params.created_from && params.order_by) {
+    return kzRequest(
+      `${accountsUrl(params)}/zbrt_autovizit_applications?created_to=${
+        params.created_to
+      }&created_from=${params.created_from}&order_by=${params.order_by}`,
+      params,
+    );
+  }
+}
+
+export function zbrtAutovizitApplication(params) {
+  return kzRequest(
+    `${accountsUrl(params)}/zbrt_autovizit_applications/${params.application_id}`,
+    params,
+  );
+}
+

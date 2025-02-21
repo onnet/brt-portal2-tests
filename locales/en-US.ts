@@ -916,4 +916,5 @@ export default {
   'core.ManagerComfirmPrice': 'Confirm',
   'core.UserComfirmPrice': 'Comfirm Request',
   'core.DWeight': 'Weight',
+  'core.AutovizitApplications': 'Autovizit Applications'
 };
