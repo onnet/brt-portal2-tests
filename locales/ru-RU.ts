@@ -846,4 +846,5 @@ export default {
   'core.ManagerComfirmPrice': 'Подтвердить стоимость',
   'core.UserComfirmPrice': 'Подтвердить заявку',
   'core.DWeight': 'Вес',
+  'core.AutovizitApplications': 'Заявки на Автовизит',
 };
