@@ -11,7 +11,7 @@ import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
  import BRTCargoesDrawerAutovizit from '../cargoes/BRTCargoesDrawerAutovizit';
 import BRTContainersDrawerAutovizit from '../containers/BRTContainersDrawerAutovizit';
-//import Items from './ContainerDrawerAutovizitItems';
+import AddContainerOrCargoes from './ContainerDrawerAutovizitAddContAndCargoes';
 
 const ContainerDrawerAutovizitData = (props) => {
   console.log(props);
@@ -40,18 +40,13 @@ const ContainerDrawerAutovizitData = (props) => {
   const { message } = App.useApp();
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
   const [comment, setComment] = useState('');
-  const [route, setRoute] = useState({});
-  const [routes, setRoutes] = useState({});
-  const [matrix, setMatrix] = useState({ rows: [] });
   const [allData, setAllData] = useState({});
   const [autovizit, setAutovizit] = useState({});
-  const [routeShow, setRouteShow] = useState(false);
   const [isBRTContainersDrawerAutovizitVisible, setIsBRTContainersDrawerAutovizitVisible] =
     useState(false);
   const [isBRTCargoesDrawerAutovizitVisible, setIsBRTCargoesDrawerAutovizitVisible] = useState(false);
   const [isApplicationRecordSelected, setIsApplicationRecordSelected] = useState(false);
   const [applicationState, setApplicationState] = useState('');
-  const [calculateResultShow, setCalculateResultShow] = useState(false);
   const [income, setIncome] = useState(0);
   const [managerConfirmedPrice, setManagerConfirmedPrice] = useState(false);
   const [userConfirmedPrice, setUserConfirmedPrice] = useState(false);
@@ -519,7 +514,21 @@ const ContainerDrawerAutovizitData = (props) => {
         }}
         open={isCntDrawerAutovizitVisible}
       >
-        
+        <AddContainerOrCargoes
+          cntCardDisplay={cntCardDisplay}
+          cntSelectedData={cntSelectedData}
+          cntTableDisplay={cntTableDisplay}
+          crgCardDisplay={crgCardDisplay}
+          crgSelectedData={crgSelectedData}
+          crgTableDisplay={crgTableDisplay}
+          selectedApplication={selectedApplication}
+          selectedCnt={selectedCnt}
+          selectedCrg={selectedCrg}
+          setIsBRTCargoesDrawerAutovizitVisible={setIsBRTCargoesDrawerAutovizitVisible}
+          setIsBRTContainersDrawerAutovizitVisible={setIsBRTContainersDrawerAutovizitVisible}
+          applicationState={applicationState}
+          stateList={stateList}
+        />
       </Drawer>
       <Drawer
         title={
