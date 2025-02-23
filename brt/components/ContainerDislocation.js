@@ -21,6 +21,7 @@ const ContainerDislocation = (props) => {
 
   useEffect(() => {
     if (kz_account.data) {
+      //console.log('Hello cnt', selectedContainer);
       console.log('Hello cnt id', selectedContainer?.id);
       setDislocationUrl(false);
       isugdpDislocation({
