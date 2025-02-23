@@ -1478,25 +1478,27 @@ const ContainerDrawer = (props) => {
     ),
   };
 
-  const item6 = {
-    key: '6',
-    label: formatMessage({
-      id: 'core.Container_disposition',
-      defaultMessage: 'Container disposition',
-    }),
-    children: (
-      <Card hoverable className={styles.card} {...cardProps} key="cntdisposition">
-        <Card.Meta
-          description={
-            <ContainerDislocation
-              selectedContainer={selectedContainer}
-              expDataSourceLoading={expDataSourceLoading}
+  const item6 = selectedContainer?.id?.startsWith('cnt-')
+    ? null
+    : {
+        key: '6',
+        label: formatMessage({
+          id: 'core.Container_disposition',
+          defaultMessage: 'Container disposition',
+        }),
+        children: (
+          <Card hoverable className={styles.card} {...cardProps} key="cntdisposition">
+            <Card.Meta
+              description={
+                <ContainerDislocation
+                  selectedContainer={selectedContainer}
+                  expDataSourceLoading={expDataSourceLoading}
+                />
+              }
             />
-          }
-        />
-      </Card>
-    ),
-  };
+          </Card>
+        ),
+      };
 
   const collapse_items = [item1, item2, item3, item4, item5, item6].filter((element) => element);
 
