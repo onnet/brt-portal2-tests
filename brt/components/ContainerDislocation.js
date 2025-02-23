@@ -48,7 +48,7 @@ const ContainerDislocation = (props) => {
           <div width="100%">
             <Flex gap="middle" align="start" vertical>
               <Flex style={boxStyle} justify={'center'} align={'center'}>
-                <FrownOutlined size="large" />
+                <FrownOutlined style={{ fontSize: '30px', color: settings.primaryColor }} />
               </Flex>
             </Flex>
           </div>
