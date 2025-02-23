@@ -1181,3 +1181,6 @@ export function zbrtAutovizitApplication(params) {
   );
 }
 
+export function isugdpDislocation(params) {
+  return kzRequest(`${accountsUrl(params)}/isugdp/cnt_dislocation/${params.cnt_id}`, params);
+}
