@@ -1,23 +1,8 @@
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';
-import {
-  CheckCircleOutlined,
-  CloseCircleOutlined,
-  MinusCircleOutlined,
-  PlusCircleOutlined,
-} from '@ant-design/icons';
-import {
-  Button,
-  Card,
-  Col,
-  Row,
-  Space,
-  Table,
-} from 'antd';
-import dayjs from 'dayjs';
+import { Button, Card, Col, Row, Space, Table } from 'antd';
 import { useEffect, useState } from 'react';
 import { connect, useIntl } from 'umi';
-import Map from '../../utils/map1';
 //import { useEffect, useRef, useState } from 'react';
 
 const AddContainerOrCargoes = (props) => {
@@ -124,7 +109,7 @@ const AddContainerOrCargoes = (props) => {
     },
   ];
 
-/*  formItems.setFieldsValue({
+  /*  formItems.setFieldsValue({
     deliveryMode: 'truck',
     truckWeight: truckWeight,
     truckLength: truckLength,
@@ -147,96 +132,96 @@ const AddContainerOrCargoes = (props) => {
 */
 
   return (
-      <Space
-        direction="vertical"
-        style={{
-          width: '100%',
-          minWidth: 200,
-        }}
-      >
-        <Row gutter={24}>
-          <Col span={24}>
-            <Card
-              hoverable
-              className={styles.card}
-              {...cardProps}
-              style={{ display: cntCardDisplay }}
-            >
-              <Space direction="vertical">
-                {child_account.data ? (
-                  <Space.Compact>
-                    <Button
-                      type="primary"
-                      style={{ height: 40 }}
-                      hidden={selectedApplication?.id ? true : false}
-                      onClick={() => {
-                        setIsBRTContainersDrawerAutovizitVisible(true);
-                      }}
-                    >
-                      {
-                        //    onClick={setContainersState}>
-                      }
-                      {formatMessage({
-                        id: 'core.Autovizit.add_container',
-                        defaultMessage: 'Add Container',
-                      })}
-                    </Button>
-                  </Space.Compact>
-                ) : (
-                  <></>
-                )}
-                <Table
-                  style={{ display: cntTableDisplay }}
-                  dataSource={cntSelectedData}
-                  columns={selectedCnt}
-                  pagination={false}
-                  size="small"
-                />
-              </Space>
-            </Card>
-          </Col>
-          <Col span={24}>
-            <Card
-              hoverable
-              className={styles.card}
-              {...cardProps}
-              style={{ display: crgCardDisplay }}
-            >
-              <Space direction="vertical">
-                {child_account.data ? (
-                  <Space.Compact>
-                    <Button
-                      type="primary"
-                      style={{ height: 40 }}
-                      hidden={selectedApplication?.id ? true : false}
-                      onClick={() => {
-                        setIsBRTCargoesDrawerAutovizitVisible(true);
-                      }}
-                    >
-                      {
-                        //    onClick={setContainersState}>
-                      }
-                      {formatMessage({
-                        id: 'core.Autovizit.add_cargoes',
-                        defaultMessage: 'Add Cargoes',
-                      })}
-                    </Button>
-                  </Space.Compact>
-                ) : (
-                  <></>
-                )}
-                <Table
-                  style={{ display: crgTableDisplay }}
-                  dataSource={crgSelectedData}
-                  columns={selectedCrg}
-                  pagination={false}
-                  size="small"
-                />
-              </Space>
-            </Card>
-          </Col>
-        </Row>
-      </Space>
+    <Space
+      direction="vertical"
+      style={{
+        width: '100%',
+        minWidth: 200,
+      }}
+    >
+      <Row gutter={24}>
+        <Col span={24}>
+          <Card
+            hoverable
+            className={styles.card}
+            {...cardProps}
+            style={{ display: cntCardDisplay }}
+          >
+            <Space direction="vertical">
+              {child_account.data ? (
+                <Space.Compact>
+                  <Button
+                    type="primary"
+                    style={{ height: 40 }}
+                    hidden={selectedApplication?.id ? true : false}
+                    onClick={() => {
+                      setIsBRTContainersDrawerAutovizitVisible(true);
+                    }}
+                  >
+                    {
+                      //    onClick={setContainersState}>
+                    }
+                    {formatMessage({
+                      id: 'core.Autovizit.add_container',
+                      defaultMessage: 'Add Container',
+                    })}
+                  </Button>
+                </Space.Compact>
+              ) : (
+                <></>
+              )}
+              <Table
+                style={{ display: cntTableDisplay }}
+                dataSource={cntSelectedData}
+                columns={selectedCnt}
+                pagination={false}
+                size="small"
+              />
+            </Space>
+          </Card>
+        </Col>
+        <Col span={24}>
+          <Card
+            hoverable
+            className={styles.card}
+            {...cardProps}
+            style={{ display: crgCardDisplay }}
+          >
+            <Space direction="vertical">
+              {child_account.data ? (
+                <Space.Compact>
+                  <Button
+                    type="primary"
+                    style={{ height: 40 }}
+                    hidden={selectedApplication?.id ? true : false}
+                    onClick={() => {
+                      setIsBRTCargoesDrawerAutovizitVisible(true);
+                    }}
+                  >
+                    {
+                      //    onClick={setContainersState}>
+                    }
+                    {formatMessage({
+                      id: 'core.Autovizit.add_cargoes',
+                      defaultMessage: 'Add Cargoes',
+                    })}
+                  </Button>
+                </Space.Compact>
+              ) : (
+                <></>
+              )}
+              <Table
+                style={{ display: crgTableDisplay }}
+                dataSource={crgSelectedData}
+                columns={selectedCrg}
+                pagination={false}
+                size="small"
+              />
+            </Space>
+          </Card>
+        </Col>
+      </Row>
+    </Space>
     //    ),
     //  };
 

@@ -40,7 +40,8 @@ export default {
   'core.recalc_cargo': 'Recalc cargo',
   'core.Services_provided': 'Services provided',
   'core.select': 'Select',
-  'core.Container_changes_log': 'Containers Changes Log',
+  'core.Container_changes_log': 'Containers changes log',
+  'core.Container_disposition': 'Container disposition',
   'core.andReasonForChange': 'and reason for the change',
   'core.Manually_added_services': 'Manually added services',
   'core.New_messages': 'New messages',
@@ -916,5 +917,5 @@ export default {
   'core.ManagerComfirmPrice': 'Confirm',
   'core.UserComfirmPrice': 'Comfirm Request',
   'core.DWeight': 'Weight',
-  'core.AutovizitApplications': 'Autovizit Applications'
+  'core.AutovizitApplications': 'Autovizit Applications',
 };

@@ -9,7 +9,7 @@ import { useEffect, useState } from 'react';
 import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
- import BRTCargoesDrawerAutovizit from '../cargoes/BRTCargoesDrawerAutovizit';
+import BRTCargoesDrawerAutovizit from '../cargoes/BRTCargoesDrawerAutovizit';
 import BRTContainersDrawerAutovizit from '../containers/BRTContainersDrawerAutovizit';
 import AddContainerOrCargoes from './ContainerDrawerAutovizitAddContAndCargoes';
 
@@ -44,7 +44,8 @@ const ContainerDrawerAutovizitData = (props) => {
   const [autovizit, setAutovizit] = useState({});
   const [isBRTContainersDrawerAutovizitVisible, setIsBRTContainersDrawerAutovizitVisible] =
     useState(false);
-  const [isBRTCargoesDrawerAutovizitVisible, setIsBRTCargoesDrawerAutovizitVisible] = useState(false);
+  const [isBRTCargoesDrawerAutovizitVisible, setIsBRTCargoesDrawerAutovizitVisible] =
+    useState(false);
   const [isApplicationRecordSelected, setIsApplicationRecordSelected] = useState(false);
   const [applicationState, setApplicationState] = useState('');
   const [income, setIncome] = useState(0);
@@ -70,7 +71,7 @@ const ContainerDrawerAutovizitData = (props) => {
     // setContainersState();
     console.log(cntSelectedData);
     console.log(crgSelectedData);
-/*    console.log(cntSelectedData?.length, parseInt(cntSelectedData[0]?.weight));
+    /*    console.log(cntSelectedData?.length, parseInt(cntSelectedData[0]?.weight));
     if (cntSelectedData?.length > 0 && parseInt(cntSelectedData[0]?.weight) >= 0) {
       console.log(truckWeight);
       setTruckWeight(parseInt(cntSelectedData[0].weight) / 1000);
@@ -145,9 +146,9 @@ const ContainerDrawerAutovizitData = (props) => {
           if (resp.data?.cargoes.length > 0) setCrgTableDisplay('block');
           if (resp.data?.cargoes.length > 0) setCntCardDisplay('none');
           if (resp.data?.containers.length > 0) setCrgCardDisplay('none');
-//          formItems.setFieldsValue({
-//            truckWeight: resp.data?.all_data?.truckWeight,
-//          });
+          //          formItems.setFieldsValue({
+          //            truckWeight: resp.data?.all_data?.truckWeight,
+          //          });
           setApplicationState(resp.data?.application_state);
           console.log(formItems);
           //    formItems.setFieldValue("truckWeight", "25");

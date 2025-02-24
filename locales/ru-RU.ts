@@ -30,6 +30,7 @@ export default {
   'core.Cargoes': 'Грузы',
   'core.Cargo': 'Груз',
   'core.Cargo_changes_log': 'История корректировок',
+  'core.Container_disposition': 'Местоположение',
   'core.Cargo_services': 'Услуги',
   'core.Cargo_services_cost_predictions': 'Предварительный расчет услуг',
   'core.sync_cargo': 'синхронизировать груз',
