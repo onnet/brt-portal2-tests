@@ -16,6 +16,8 @@ import {
   message,
 } from 'antd';
 import dayjs from 'dayjs';
+import timezone from 'dayjs/plugin/timezone';
+import utc from 'dayjs/plugin/utc';
 import { useEffect, useState } from 'react';
 import ReactJson from 'react-json-view';
 import { useMediaQuery } from 'react-responsive';
@@ -49,6 +51,9 @@ const TransportServicesDrawerData = (props) => {
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
   const [drawerLoading, setDrawerLoading] = useState(false);
   const [formDisabled, setFormDisabled] = useState(true);
+
+  dayjs.extend(utc);
+  dayjs.extend(timezone);
 
   useEffect(() => {
     console.log(selectedContainer);
@@ -226,11 +231,13 @@ const TransportServicesDrawerData = (props) => {
     },
   ];
 
+  console.log(selectedContainer.created);
+//  console.log(dayjs.utc(gregorianToDate(selectedContainer.created)));
   let deliveryData = {
     action: 'create',
     id: selectedContainer.id ? selectedContainer.id.substr(7) : selectedContainer.id,
     order_date: selectedContainer.created
-      ? dayjs(gregorianToDate(selectedContainer.created)).format('YYYY-MM-DDTHH:mm:ss')
+      ? dayjs.utc(gregorianToDate(selectedContainer.created)).format('YYYY-MM-DDTHH:mm:ss')
       : '',
     common: {
       comment: '',
