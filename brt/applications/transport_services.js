@@ -167,6 +167,7 @@ const TransportServices = (props) => {
 
   const onDrawerContainerOpen = (record) => {
     setSelectedApplicationContainer(record);
+    console.log("setIsCntDrawerDeliveryContainerVisible: ", isCntDrawerDeliveryContainerVisible);
     setIsCntDrawerDeliveryContainerVisible(true);
   };
 
