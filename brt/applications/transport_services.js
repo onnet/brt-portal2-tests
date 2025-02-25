@@ -150,12 +150,12 @@ const TransportServices = (props) => {
       const dSE = dateString[1].split('.');
       //  console.log(dateToGregorian(value[0].startOf('day').toDate));
 
-      console.log(dateToGregorian(dayjs(`${dSS[2]}-${dSS[1]}-${dSS[0]}`).startOf('day').toDate()));
-      console.log(dateToGregorian(dayjs(`${dSE[2]}-${dSE[1]}-${dSE[0]}`).endOf('day').toDate()));
+      console.log(dateToGregorian(dayjs.utc(`${dSS[2]}-${dSS[1]}-${dSS[0]}`).startOf('day').toDate()));
+      console.log(dateToGregorian(dayjs.utc(`${dSE[2]}-${dSE[1]}-${dSE[0]}`).endOf('day').toDate()));
       setCreatedFrom(
-        dateToGregorian(dayjs(`${dSS[2]}-${dSS[1]}-${dSS[0]}`).startOf('day').toDate()),
+        dateToGregorian(dayjs.utc(`${dSS[2]}-${dSS[1]}-${dSS[0]}`).startOf('day').toDate()),
       );
-      setCreatedTo(dateToGregorian(dayjs(`${dSE[2]}-${dSE[1]}-${dSE[0]}`).endOf('day').toDate()));
+      setCreatedTo(dateToGregorian(dayjs.utc(`${dSE[2]}-${dSE[1]}-${dSE[0]}`).endOf('day').toDate()));
     }
   }
 
@@ -361,7 +361,8 @@ const TransportServices = (props) => {
       key: 'created',
       render: (text, record) => {
         return record?.created ? (
-          <Moment format="YYYY-MM-DD HH:mm">{gregorianToDate(record?.created)}</Moment>
+          dayjs(gregorianToDate(record.created)).tz("Europe/Moscow").format('YYYY-MM-DD HH:mm')
+        //  <Moment format="YYYY-MM-DD HH:mm">{gregorianToDate(record?.created)}</Moment>
         ) : null;
       },
       sorter: (a, b) => a.created - b.created,
@@ -389,7 +390,10 @@ const TransportServices = (props) => {
       render: (text, record) => (
         <>
           {record.all_data?.timeStart
-            ? record.all_data?.timeStart.split(' ')[0]
+            ? Number.isInteger(record.all_data?.timeStart) ?
+                dayjs(gregorianToDate(record.all_data?.timeStart)).tz("Europe/Moscow").format('YYYY-MM-DD')
+                :
+                record.all_data?.timeStart.split(' ')[0]
             : record.all_data?.timeStart}
         </>
       ),
@@ -413,9 +417,12 @@ const TransportServices = (props) => {
       render: (text, record) => (
         <>
           {record.all_data?.timeStart
-            ? record.all_data?.timeStart.split(' ')[1]
-              ? record.all_data?.timeStart.split(' ')[1]
-              : record.all_data?.timeStart
+            ? Number.isInteger(record.all_data?.timeStart) ?
+                dayjs(gregorianToDate(record.all_data?.timeStart)).tz("Europe/Moscow").format('HH:mm')
+                :
+                record.all_data?.timeStart.split(' ')[1]
+                  ? record.all_data?.timeStart.split(' ')[1]
+                  : record.all_data?.timeStart
             : record.all_data?.timeStart}
         </>
       ),
@@ -508,9 +515,11 @@ const TransportServices = (props) => {
       key: 'modified',
       render: (text, record) =>
         record?.modified ? (
-          <Moment format="YYYY-MM-DD HH:mm">{gregorianToDate(record?.modified)}</Moment>
+          dayjs(gregorianToDate(record.modified)).tz("Europe/Moscow").format('YYYY-MM-DD HH:mm')
+        //  <Moment format="YYYY-MM-DD HH:mm">{gregorianToDate(record?.modified)}</Moment>
         ) : record?.created ? (
-          <Moment format="YYYY-MM-DD HH:mm">{gregorianToDate(record?.created)}</Moment>
+          dayjs(gregorianToDate(record.created)).tz("Europe/Moscow").format('YYYY-MM-DD HH:mm')
+        //  <Moment format="YYYY-MM-DD HH:mm">{gregorianToDate(record?.created)}</Moment>
         ) : null,
       sorter: (a, b) => a.modified - b.modified,
       align: 'center',
