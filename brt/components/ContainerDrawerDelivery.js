@@ -1003,7 +1003,7 @@ const ContainerDrawerDeliveryData = (props) => {
           },
         };
       }
-      const dateDelivery = new Date(timeStart);
+    //  const dateDelivery = new Date(timeStart);
       const applicationDataBag = {
         //   data: {
         all_data: allDataCheck,
@@ -1013,7 +1013,8 @@ const ContainerDrawerDeliveryData = (props) => {
         matrix: matrix,
         containers: cntSelectedData,
         cargoes: crgSelectedData,
-        delivery_date: dateToGregorian(dateDelivery),
+        delivery_date: timeStart,
+      //  delivery_date: dateToGregorian(dateDelivery),
         //        },
       };
       console.log('selectedApplication: ', selectedApplication);

@@ -296,7 +296,10 @@ const TransportServicesDrawerData = (props) => {
             ? selectedContainer.all_data?.point1?.point?.llm.split(',')[1]
             : 0,
         },
-        requestedDate: `${selectedContainer.all_data?.timeStart.replace(' ', 'T')}:00`,
+        requestedDate: Number.isInteger(selectedContainer.all_data?.timeStart) ?
+          dayjs(gregorianToDate(selectedContainer.all_data?.timeStart)).tz("Europe/Moscow").format('YYYY-MM-DDTHH:mm:00')
+          :
+          `${selectedContainer.all_data?.timeStart.replace(' ', 'T')}:00`,
       },
       deliveryPoints: [
         {
@@ -311,7 +314,10 @@ const TransportServicesDrawerData = (props) => {
               : 0,
           },
           contacts: `${selectedContainer.all_data?.point2?.contactPhone} ${selectedContainer.all_data?.point2?.contactName}`,
-          requestedDate: `${selectedContainer.all_data?.timeStart.replace(' ', 'T')}:00`,
+          requestedDate: Number.isInteger(selectedContainer.all_data?.timeStart) ?
+            dayjs(gregorianToDate(selectedContainer.all_data?.timeStart)).tz("Europe/Moscow").format('YYYY-MM-DDTHH:mm:00')
+            :
+            `${selectedContainer.all_data?.timeStart.replace(' ', 'T')}:00`,
         },
       ],
       terminalOfReturn: {
@@ -344,7 +350,10 @@ const TransportServicesDrawerData = (props) => {
           : 0,
       },
       contacts: `${selectedContainer.all_data?.point3?.contactPhone} ${selectedContainer.all_data?.point3?.contactName}`,
-      requestedDate: `${selectedContainer.all_data?.timeStart.replace(' ', 'T')}:00`,
+      requestedDate: Number.isInteger(selectedContainer.all_data?.timeStart) ?
+        dayjs(gregorianToDate(selectedContainer.all_data?.timeStart)).tz("Europe/Moscow").format('YYYY-MM-DDTHH:mm:00')
+        :
+        `${selectedContainer.all_data?.timeStart.replace(' ', 'T')}:00`,
     };
   }
   console.log(dataList);
