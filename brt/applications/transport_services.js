@@ -47,7 +47,7 @@ const TransportServices = (props) => {
   const [updateContainerData, setUpdateContainerData] = useState(false);
   const redux_state = getDvaApp()._store.getState();
   const [createdFrom, setCreatedFrom] = useState(
-    dateToGregorian(dayjs().subtract(1, 'month').startOf('day').toDate()),
+    dateToGregorian(dayjs().subtract(2, 'week').startOf('day').toDate()),
   );
   const [createdTo, setCreatedTo] = useState(dateToGregorian(dayjs().endOf('day').toDate()));
   const [orderBy, setOrderBy] = useState('created');
@@ -149,13 +149,16 @@ const TransportServices = (props) => {
       const dSS = dateString[0].split('.');
       const dSE = dateString[1].split('.');
       //  console.log(dateToGregorian(value[0].startOf('day').toDate));
-
+      const CreatedFrom = dateToGregorian(dayjs.utc(`${dSS[2]}-${dSS[1]}-${dSS[0]}`).startOf('day').toDate());
+      const CreatedTo = dateToGregorian(dayjs.utc(`${dSE[2]}-${dSE[1]}-${dSE[0]}`).endOf('day').toDate());
       console.log(dateToGregorian(dayjs.utc(`${dSS[2]}-${dSS[1]}-${dSS[0]}`).startOf('day').toDate()));
       console.log(dateToGregorian(dayjs.utc(`${dSE[2]}-${dSE[1]}-${dSE[0]}`).endOf('day').toDate()));
-      setCreatedFrom(
-        dateToGregorian(dayjs.utc(`${dSS[2]}-${dSS[1]}-${dSS[0]}`).startOf('day').toDate()),
-      );
-      setCreatedTo(dateToGregorian(dayjs.utc(`${dSE[2]}-${dSE[1]}-${dSE[0]}`).endOf('day').toDate()));
+      if (CreatedTo - CreatedFrom > 2682000) {
+        setCreatedFrom(CreatedTo - 2681999)
+      } else {
+        setCreatedFrom(CreatedFrom);
+      }
+      setCreatedTo(CreatedTo);
     }
   }
 
@@ -852,7 +855,7 @@ const TransportServices = (props) => {
                   format="DD.MM.YYYY"
                   style={{ marginLeft: '1em', display: 'inline-flex' }}
                   onChange={onRangeChange}
-                  defaultValue={[dayjs().subtract(1, 'month'), dayjs()]}
+                  defaultValue={[dayjs().subtract(2, 'week'), dayjs()]}
                 />
               </>
             ) : null}

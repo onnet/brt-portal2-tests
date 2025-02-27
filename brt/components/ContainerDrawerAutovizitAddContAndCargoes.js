@@ -202,8 +202,8 @@ const AddContainerOrCargoes = (props) => {
                       //    onClick={setContainersState}>
                     }
                     {formatMessage({
-                      id: 'core.Autovizit.add_cargoes',
-                      defaultMessage: 'Add Cargoes',
+                      id: 'core.Autovizit.add_cargo',
+                      defaultMessage: 'Add Cargo',
                     })}
                   </Button>
                 </Space.Compact>

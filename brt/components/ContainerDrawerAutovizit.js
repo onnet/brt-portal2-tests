@@ -4,7 +4,7 @@ import {
 } from '@/pages/brt-portal/services/zbrt';
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import { DeleteOutlined } from '@ant-design/icons';
-import { App, Button, Drawer, Form, Tooltip } from 'antd';
+import { App, Button, Drawer, Form, Tooltip, Collapse, Flex, Select } from 'antd';
 import { useEffect, useState } from 'react';
 import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
@@ -12,6 +12,11 @@ import { connect, useIntl } from 'umi';
 import BRTCargoesDrawerAutovizit from '../cargoes/BRTCargoesDrawerAutovizit';
 import BRTContainersDrawerAutovizit from '../containers/BRTContainersDrawerAutovizit';
 import AddContainerOrCargoes from './ContainerDrawerAutovizitAddContAndCargoes';
+import { DatePicker } from 'antd';
+import dayjs from 'dayjs';
+import utc from 'dayjs/plugin/utc';
+import timezone from 'dayjs/plugin/timezone';
+import duration from 'dayjs/plugin/duration';
 
 const ContainerDrawerAutovizitData = (props) => {
   console.log(props);
@@ -51,8 +56,14 @@ const ContainerDrawerAutovizitData = (props) => {
   const [income, setIncome] = useState(0);
   const [managerConfirmedPrice, setManagerConfirmedPrice] = useState(false);
   const [userConfirmedPrice, setUserConfirmedPrice] = useState(false);
+  const [timeSlotDate, setTimeSlotDate] = useState('');
+  const [timeSlotSelectedStart, setTimeSlotSelectedStart] = useState('');
+  const [timeSlotSelectedEnd, setTimeSlotSelectedEnd] = useState('');
 
-  const [formItems] = Form.useForm();
+  const [formAutoVizit] = Form.useForm();
+  dayjs.extend(utc);
+  dayjs.extend(timezone);
+  dayjs.extend(duration);
   /*
 1. Запрос -клиент создает, нажимает сохранить
 2. Менеджер видит новую заявку, проверяет и подтверждает стоимость перевозки ('request')
@@ -71,47 +82,6 @@ const ContainerDrawerAutovizitData = (props) => {
     // setContainersState();
     console.log(cntSelectedData);
     console.log(crgSelectedData);
-    /*    console.log(cntSelectedData?.length, parseInt(cntSelectedData[0]?.weight));
-    if (cntSelectedData?.length > 0 && parseInt(cntSelectedData[0]?.weight) >= 0) {
-      console.log(truckWeight);
-      setTruckWeight(parseInt(cntSelectedData[0].weight) / 1000);
-      formItems.setFieldsValue({
-        truckWeight: parseInt(cntSelectedData[0].weight) / 1000,
-      });
-      console.log(truckWeight);
-    } else if (crgSelectedData.length > 0 && parseInt(crgSelectedData[0].weight) >= 0) {
-      setTruckWeight(parseInt(crgSelectedData[0].weight) / 1000);
-      formItems.setFieldsValue({
-        truckWeight: parseInt(crgSelectedData[0].weight) / 1000,
-      });
-    } else {
-      setTruckWeight(20);
-      formItems.setFieldsValue({
-        truckWeight: 20,
-      });
-    }
-    let length = 40;
-    if (cntSelectedData.length > 0 && parseInt(cntSelectedData[0].length) >= 0) {
-      if (parseInt(cntSelectedData[0].length) <= 20) length = 20;
-      else if (parseInt(cntSelectedData[0].length) <= 40) length = 40;
-      setTruckLength(length);
-      formItems.setFieldsValue({
-        truckLength: length,
-      });
-    } else if (crgSelectedData.length > 0 && parseInt(crgSelectedData[0].length) >= 0) {
-      if (parseInt(crgSelectedData[0].length) <= 20) length = 20;
-      else if (parseInt(crgSelectedData[0].length) <= 40) length = 40;
-      setTruckLength(length);
-      formItems.setFieldsValue({
-        truckLength: length,
-      });
-    } else {
-      setTruckLength(40);
-      formItems.setFieldsValue({
-        truckLength: 40,
-      });
-    }
-*/
   }, [cntSelectedCount, crgSelectedCount]);
 
   useEffect(() => {
@@ -150,7 +120,7 @@ const ContainerDrawerAutovizitData = (props) => {
           //            truckWeight: resp.data?.all_data?.truckWeight,
           //          });
           setApplicationState(resp.data?.application_state);
-          console.log(formItems);
+          console.log(formAutoVizit);
           //    formItems.setFieldValue("truckWeight", "25");
           //    formItems.resetFields();
           setIsApplicationRecordSelected(true);
@@ -158,7 +128,7 @@ const ContainerDrawerAutovizitData = (props) => {
           setDrawerLoading(false);
           if (resp.data?.containers.length > 0) setIncome(resp.data?.containers[0].income);
           else if (resp.data?.cargoes.length > 0) setIncome(resp.data?.cargoes[0].income);
-          console.log(formItems);
+          console.log(formAutoVizit);
         })
         .catch(() => console.log('Oops zbrtAutovizitApplications errors!'));
       // setContainersState();
@@ -189,8 +159,8 @@ const ContainerDrawerAutovizitData = (props) => {
   };
 
   const drawerOnClose = () => {
-    if (formItems !== null) formItems.resetFields();
-    console.log('drawerOnClose', formItems);
+    if (formAutoVizit !== null) formAutoVizit.resetFields();
+    console.log('drawerOnClose', formAutoVizit);
     onDrawerAutovizitClose();
     setCntSelectedData([]);
     setCrgSelectedData([]);
@@ -280,7 +250,7 @@ const ContainerDrawerAutovizitData = (props) => {
       return;
     }
     setDrawerLoading(true);
-    formItems.validateFields().then((a) => {
+    formAutoVizit.validateFields().then((a) => {
       console.log(applicationState);
       //  if(applicationState === undefined || applicationState === 'request') deliveryCalc();
       setDrawerLoading(true);
@@ -333,7 +303,7 @@ const ContainerDrawerAutovizitData = (props) => {
       data: applicationDataBag,
     }).then((result) => {
       console.log('zbrtAutovizitApplication result: ', result);
-      formItems.resetFields();
+      formAutoVizit.resetFields();
       drawerOnClose();
       message.success(
         formatMessage({
@@ -354,7 +324,7 @@ const ContainerDrawerAutovizitData = (props) => {
       data: applicationDataBag,
     }).then((result) => {
       console.log('zbrtAutovizitApplications result: ', result);
-      formItems.resetFields();
+      formAutoVizit.resetFields();
       drawerOnClose();
       message.success(
         formatMessage({
@@ -490,6 +460,117 @@ const ContainerDrawerAutovizitData = (props) => {
       ),
     },
   ];
+  const date_now = dayjs();
+
+  const TypeOfVizitOptions = [
+    {
+      value: 'vizit_for_containers',
+      label: formatMessage({ id: 'core.AutovizitTypeOptions0', defaultMessage: 'Vizit for Containers' }),
+      key: '0',
+    }
+  ];
+
+  const items = [
+    {
+      key: '1',
+      label: 'Выберите Таймслот',
+      children: 
+        <Flex vertical>
+          <div>{timeSlotSelectedStart} -- {timeSlotSelectedEnd}</div>
+          <Form.Item
+            name="timeSlotDate"
+            label={formatMessage({ id: 'core.Delivery_date', defaultMessage: 'Date/Time' })}
+            rules={[{ required: true, message: 'Please, enter Date/Time!' }]}
+            value={timeSlotDate !== '' ?
+              Number.isInteger(timeSlotDate) ?
+                dayjs(gregorianToDate(timeSlotDate)).tz('Europe/Moscow')
+                :
+                dayjs(timeSlotDate)
+              : null
+            }
+          >
+            <DatePicker
+              format="YYYY-MM-DD 08:00"
+              picker='date'
+              showTime={false}
+              mode='date'
+              onChange={(date, dateString) => {
+                console.log('delivery_datetime: ', dateString);
+                console.log('delivery_date: ', dayjs.utc(date));
+                console.log('delivery_date_toDate(): ', dayjs.utc(date).toDate());
+                console.log('delivery_date_ToGregorian: ', dateToGregorian(dayjs.utc(date).toDate()));
+                const time = new Date(dateString);
+                console.log(time.getTime() - Date.now());
+                if (time.getTime() - Date.now() > 43200) {
+                  const offset = new Date().getTimezoneOffset()/60*-1;
+                  console.log("TimeSlotDate:", timeSlotDate);
+                  console.log("Offset: ", offset);
+                  if(timeSlotDate === '') {
+                    //  dayjs().add(dayjs.duration({'days' : 1}))
+                    console.log("Set Offset", dayjs.utc(date).add(dayjs.duration({'hour' : offset - 7})).toDate());
+                    console.log("Set Offset", dayjs.utc(date).add(dayjs.duration({'hour' : offset + 8 - 3})).toDate());
+                    setTimeSlotDate(dateToGregorian(dayjs.utc(date).add(dayjs.duration({'hour' : offset - 3})).toDate()));
+                    setTimeSlotSelectedStart(dayjs.utc(date).add(dayjs.duration({'hour' : offset + 8 - 3})).format('DD.MM.YYYY 08:00'));
+                    setTimeSlotSelectedEnd(dayjs.utc(date).add(dayjs.duration({'hour' : offset + 8 - 3 + 24})).format('DD.MM.YYYY 08:00'));
+                  } else {
+                    console.log("No set offset: ", dayjs.utc(date).toDate());
+                    console.log("No set offset: ", dayjs.utc(date).add(dayjs.duration({'hour' : offset + 8 - 3})));
+                    console.log("No set offset: ", dayjs.utc(date).add(dayjs.duration({'hour' : offset + 8 - 3 + 24})));
+                    setTimeSlotDate(dateToGregorian(dayjs.utc(date).add(dayjs.duration({'hour' : offset - 3 + 8})).toDate()));
+                    setTimeSlotSelectedStart(dayjs.utc(date).add(dayjs.duration({'hour' : offset - 3 + 8})).format('DD.MM.YYYY 08:00'));
+                    setTimeSlotSelectedEnd(dayjs.utc(date).add(dayjs.duration({'hour' : offset + 8 - 3 + 24})).format('DD.MM.YYYY 08:00'));
+                  }
+                } else {
+                  setTimeSlotDate('');
+                  setTimeSlotSelectedStart('');
+                  setTimeSlotSelectedEnd('');
+                  formAutoVizit.setFieldValue('timeSlotDate', '');
+                  console.log(this);
+                }
+              }}
+              minDate={date_now.add(1, 'day')}
+            //  showTime={{ use12Hours: false }}
+              //  disabled={disabled}
+            />
+          </Form.Item>
+          'Таймслот (DatePicker c выбором только даты. При выборе указывать временной диапазон сутки с 8 до 8 часов)',
+        </Flex>
+    },
+    {
+      key: '2',
+      label: 'Организация',
+      children: "Указываем данные текущей организации заказчика + тип визита",
+    },
+    {
+      key: '3',
+      label: 'Транспорт',
+      children: "Данные Автомобиля. Можно выбрать из списка (Дроуер) автомобилей."
+                + "Данные водителя. Можно выбрать из списка или забить вручную",
+    },
+    {
+      key: '99',
+      label: formatMessage({
+        id: 'core.Autovizit.SelectContainers',
+        defaultMessage: 'Select Containers',
+      }),
+      children: 
+        <AddContainerOrCargoes
+          cntCardDisplay={cntCardDisplay}
+          cntSelectedData={cntSelectedData}
+          cntTableDisplay={cntTableDisplay}
+          crgCardDisplay={crgCardDisplay}
+          crgSelectedData={crgSelectedData}
+          crgTableDisplay={crgTableDisplay}
+          selectedApplication={selectedApplication}
+          selectedCnt={selectedCnt}
+          selectedCrg={selectedCrg}
+          setIsBRTCargoesDrawerAutovizitVisible={setIsBRTCargoesDrawerAutovizitVisible}
+          setIsBRTContainersDrawerAutovizitVisible={setIsBRTContainersDrawerAutovizitVisible}
+          applicationState={applicationState}
+          stateList={stateList}
+        />,
+    },
+  ];
 
   return (
     <>
@@ -515,21 +596,15 @@ const ContainerDrawerAutovizitData = (props) => {
         }}
         open={isCntDrawerAutovizitVisible}
       >
-        <AddContainerOrCargoes
-          cntCardDisplay={cntCardDisplay}
-          cntSelectedData={cntSelectedData}
-          cntTableDisplay={cntTableDisplay}
-          crgCardDisplay={crgCardDisplay}
-          crgSelectedData={crgSelectedData}
-          crgTableDisplay={crgTableDisplay}
-          selectedApplication={selectedApplication}
-          selectedCnt={selectedCnt}
-          selectedCrg={selectedCrg}
-          setIsBRTCargoesDrawerAutovizitVisible={setIsBRTCargoesDrawerAutovizitVisible}
-          setIsBRTContainersDrawerAutovizitVisible={setIsBRTContainersDrawerAutovizitVisible}
-          applicationState={applicationState}
-          stateList={stateList}
-        />
+        <Flex vertical>
+          <Select
+            options={TypeOfVizitOptions}
+            defaultValue="vizit_for_containers"
+          />
+          <Form form={formAutoVizit}>
+            <Collapse items={items} defaultActiveKey={['1']} />
+          </Form>
+        </Flex>
       </Drawer>
       <Drawer
         title={
