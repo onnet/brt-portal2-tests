@@ -114,7 +114,7 @@ const TransportServicesDrawerData = (props) => {
       let DataBag = {
         containers: containers,
         account_id: selectedContainer.account_id,
-        delivery_data: deliveryData,
+    //    delivery_data: deliveryData,
       };
       setDrawerLoading(true);
       zbrtLastMileDeliveryApplication({
@@ -154,7 +154,7 @@ const TransportServicesDrawerData = (props) => {
         delivery: {
           name: values.delivery,
         },
-        delivery_data: deliveryData,
+      //  delivery_data: deliveryData,
       };
       setDrawerLoading(true);
       zbrtLastMileDeliveryApplicationDelivery({
@@ -233,7 +233,7 @@ const TransportServicesDrawerData = (props) => {
 
   console.log(selectedContainer.created);
 //  console.log(dayjs.utc(gregorianToDate(selectedContainer.created)));
-  let deliveryData = {
+/*  let deliveryData = {
     action: 'create',
     id: selectedContainer.id ? selectedContainer.id.substr(7) : selectedContainer.id,
     order_date: selectedContainer.created
@@ -356,8 +356,10 @@ const TransportServicesDrawerData = (props) => {
         `${selectedContainer.all_data?.timeStart.replace(' ', 'T')}:00`,
     };
   }
-  console.log(dataList);
   console.log(deliveryData);
+  */
+  
+  console.log(dataList);
   console.log(selectedContainer.all_data);
 
   return (
@@ -381,7 +383,7 @@ const TransportServicesDrawerData = (props) => {
       <Card hoverable className={styles.card} {...cardProps}>
         {!selectedContainer.delivery?.name ? (
           <Flex vertical>
-            <ReactJson src={deliveryData} />
+          {/*  <ReactJson src={deliveryData} /> */}
             <Form
               form={form_delivery_service}
               name="delivery_service"
