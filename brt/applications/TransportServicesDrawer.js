@@ -43,6 +43,8 @@ const TransportServicesDrawerData = (props) => {
     setDrawerContainerLoading,
     setUpdateContainerData,
     SetAppListState,
+    chomboStatusList,
+    chomboStatus,
   } = props;
   const [form_trans] = Form.useForm();
   const [form_delivery_service] = Form.useForm();
@@ -231,135 +233,6 @@ const TransportServicesDrawerData = (props) => {
     },
   ];
 
-  console.log(selectedContainer.created);
-//  console.log(dayjs.utc(gregorianToDate(selectedContainer.created)));
-/*  let deliveryData = {
-    action: 'create',
-    id: selectedContainer.id ? selectedContainer.id.substr(7) : selectedContainer.id,
-    order_date: selectedContainer.created
-      ? dayjs.utc(gregorianToDate(selectedContainer.created)).format('YYYY-MM-DDTHH:mm:ss')
-      : '',
-    common: {
-      comment: '',
-    },
-    cargo: {
-      container:
-        selectedContainer.containers?.length > 0
-          ? selectedContainer.containers[0].name
-          : selectedContainer.cargoes?.length > 0
-          ? selectedContainer.cargoes[0].name
-          : '',
-      weight:
-        selectedContainer.containers?.length > 0
-          ? parseInt(selectedContainer.containers[0].weight)
-          : selectedContainer.cargoes?.length > 0
-          ? parseInt(selectedContainer.cargoes[0].weight)
-          : '',
-      type:
-        selectedContainer.containers?.length > 0
-          ? selectedContainer.containers[0].length
-          : selectedContainer.cargoes?.length > 0
-          ? selectedContainer.cargoes[0].length
-          : '',
-      cost:
-        selectedContainer.containers?.length > 0
-          ? parseInt(selectedContainer.containers[0].cost) || 0
-          : selectedContainer.cargoes?.length > 0
-          ? parseInt(selectedContainer.cargoes[0].cost) || 0
-          : '',
-      description: 'тнп',
-      seal: '',
-    },
-    parties: {
-      consignor: {
-        name: selectedContainer.stakeholder_name,
-        inn: selectedContainer.stakeholder_accounting_code || '',
-        contacts: '-',
-        address: selectedContainer.stakeholder_registered_address || '',
-      },
-      consignee: {
-        name: selectedContainer.stakeholder_name,
-        inn: selectedContainer.stakeholder_accounting_code || '',
-        contacts: '-',
-        address: selectedContainer.stakeholder_registered_address || '',
-      },
-    },
-    route: {
-      loadingTerminal: {
-        name: selectedContainer.all_data?.point1?.name,
-        address: selectedContainer.all_data?.point1?.name,
-        coordinates: {
-          latitude: selectedContainer.all_data?.point1?.point?.llm
-            ? selectedContainer.all_data?.point1?.point?.llm.split(',')[0]
-            : 0,
-          longitude: selectedContainer.all_data?.point1?.point?.llm
-            ? selectedContainer.all_data?.point1?.point?.llm.split(',')[1]
-            : 0,
-        },
-        requestedDate: Number.isInteger(selectedContainer.all_data?.timeStart) ?
-          dayjs(gregorianToDate(selectedContainer.all_data?.timeStart)).tz("Europe/Moscow").format('YYYY-MM-DDTHH:mm:00')
-          :
-          `${selectedContainer.all_data?.timeStart.replace(' ', 'T')}:00`,
-      },
-      deliveryPoints: [
-        {
-          name: selectedContainer.stakeholder_name,
-          address: selectedContainer.all_data?.point2?.name,
-          coordinates: {
-            latitude: selectedContainer.all_data?.point2?.point?.llm
-              ? selectedContainer.all_data?.point2?.point?.llm.split(',')[0]
-              : 0,
-            longitude: selectedContainer.all_data?.point2?.point?.llm
-              ? selectedContainer.all_data?.point2?.point?.llm.split(',')[1]
-              : 0,
-          },
-          contacts: `${selectedContainer.all_data?.point2?.contactPhone} ${selectedContainer.all_data?.point2?.contactName}`,
-          requestedDate: Number.isInteger(selectedContainer.all_data?.timeStart) ?
-            dayjs(gregorianToDate(selectedContainer.all_data?.timeStart)).tz("Europe/Moscow").format('YYYY-MM-DDTHH:mm:00')
-            :
-            `${selectedContainer.all_data?.timeStart.replace(' ', 'T')}:00`,
-        },
-      ],
-      terminalOfReturn: {
-        name: selectedContainer.all_data?.point4?.name,
-        address: selectedContainer.all_data?.point4?.name,
-        contacts: '-',
-        coordinates: {
-          latitude: selectedContainer.all_data?.point4?.point?.llm
-            ? selectedContainer.all_data?.point4?.point?.llm.split(',')[0]
-            : 0,
-          longitude: selectedContainer.all_data?.point4?.point?.llm
-            ? selectedContainer.all_data?.point4?.point?.llm.split(',')[1]
-            : 0,
-        },
-        stockOfReturn: selectedContainer.all_data?.point4?.name,
-      },
-    },
-  };
-
-  if (selectedContainer.all_data?.point3?.point?.llm !== '') {
-    deliveryData.route.deliveryPoints[1] = {
-      name: selectedContainer.stakeholder_name,
-      address: selectedContainer.all_data?.point3?.name,
-      coordinates: {
-        latitude: selectedContainer.all_data?.point3?.point?.llm
-          ? selectedContainer.all_data?.point3?.point?.llm.split(',')[0]
-          : 0,
-        longitude: selectedContainer.all_data?.point3?.point?.llm
-          ? selectedContainer.all_data?.point3?.point?.llm.split(',')[1]
-          : 0,
-      },
-      contacts: `${selectedContainer.all_data?.point3?.contactPhone} ${selectedContainer.all_data?.point3?.contactName}`,
-      requestedDate: Number.isInteger(selectedContainer.all_data?.timeStart) ?
-        dayjs(gregorianToDate(selectedContainer.all_data?.timeStart)).tz("Europe/Moscow").format('YYYY-MM-DDTHH:mm:00')
-        :
-        `${selectedContainer.all_data?.timeStart.replace(' ', 'T')}:00`,
-    };
-  }
-  console.log(deliveryData);
-  */
-  
-  console.log(dataList);
   console.log(selectedContainer.all_data);
 
   return (
@@ -370,7 +243,7 @@ const TransportServicesDrawerData = (props) => {
             {`${formatMessage({
               id: 'core.Container',
               defaultMessage: 'Container',
-            })} ${selectedApplicationContainer.name} (${selectedApplicationContainer.id})`}
+            })} ${selectedApplicationContainer?.name} (${selectedApplicationContainer?.id})`}
           </b>
         </>
       }
@@ -467,6 +340,13 @@ const TransportServicesDrawerData = (props) => {
             </Form>
           </Flex>
         ) : (
+          <Flex vertical>
+          <div style={{textAlign: 'center', width: '100%', marginBottom: 20 }}>
+            {formatMessage({
+              id: 'core.transport_services.ChomboStatus',
+              defaultMessage: 'Chombo delivery status',
+            })}: <span style={{ fontWeight: 900, marginLeft: 10 }}>{chomboStatusList.get(selectedContainer.chombo_last_status) || ''}</span>
+            </div>
           <Form
             form={form_trans}
             name="container"
@@ -482,23 +362,6 @@ const TransportServicesDrawerData = (props) => {
               driver_phone: selectedApplicationContainer.driver_phone,
               driver_data: selectedApplicationContainer.driver_data,
               delivery_company: selectedApplicationContainer.delivery_company,
-              /*            empty_load: selectedApplicationContainer.empty_load || 'not_set',
-            load_unload: selectedApplicationContainer.load_unload || 'not_set',
-            payment_order: selectedApplicationContainer.payment_order || '',
-            bid: selectedApplicationContainer.bid || '',
-            downtime_hour: selectedApplicationContainer.downtime_hour || '',
-            downtime_summ: selectedApplicationContainer.downtime_summ || '',
-            overload: selectedApplicationContainer.overload || '',
-            overload_summ: selectedApplicationContainer.overload_summ || '',
-            income: selectedApplicationContainer.income || '',
-            consumption: selectedApplicationContainer.consumption || '',
-            adv_address_summ: selectedApplicationContainer.adv_address_summ || '',
-            invoice: selectedApplicationContainer.invoice || '',
-            upd_date: selectedApplicationContainer.upd_date || '',
-            profit: selectedApplicationContainer.profit || '',
-//            comment: selectedApplicationContainer.comment || '',
-            //  date: dayjs(requestData.values.date).tz('Europe/Moscow'),
-*/
             }}
           >
             <Form.Item
@@ -656,223 +519,7 @@ const TransportServicesDrawerData = (props) => {
             >
               <Input disabled={formDisabled} />
             </Form.Item>
-            {/*          <Form.Item
-            name="bid"
-            label={formatMessage({
-              id: 'core.Bid',
-              defaultMessage: 'Bid',
-            })}
-          >
-            <Input />
-          </Form.Item>
-          <Flex justify="space-between" wrap>
-            <Form.Item
-              name="downtime_hour"
-              label={formatMessage({
-                id: 'core.DowntimeHour',
-                defaultMessage: 'Hour of Downtime',
-              })}
-              rules={[
-                () => ({
-                  validator(rule, value, callBack) {
-                    if (!value) {
-                      return Promise.resolve();
-                    }
-                    if (!/^[1-9]\d{0,1}$/.test(value)) {
-                      return Promise.reject('Enter digit only');
-                    }
-                    return Promise.resolve();
-                  },
-                }),
-              ]}
-            >
-              <Input />
-            </Form.Item>
-            <Form.Item
-              name="downtime_summ"
-              label={formatMessage({
-                id: 'core.DowntimeSumm',
-                defaultMessage: 'Downtime Summ',
-              })}
-              rules={[
-                () => ({
-                  validator(rule, value, callBack) {
-                    if (!value) {
-                      return Promise.resolve();
-                    }
-                    if (!/^[1-9]\d{0,10}([.,]\d{1,2})?$/.test(value)) {
-                      return Promise.reject('Enter digit, "." or "," only');
-                    }
-                    return Promise.resolve();
-                  },
-                }),
-              ]}
-            >
-              <Input />
-            </Form.Item>
-          </Flex>
-          <Flex justify="space-between" wrap>
-            <Form.Item
-              name="overload"
-              label={formatMessage({
-                id: 'core.Overload',
-                defaultMessage: 'Overload',
-              })}
-              rules={[
-                () => ({
-                  validator(rule, value, callBack) {
-                    if (!value) {
-                      return Promise.resolve();
-                    }
-                    if (!/^[1-9]\d{0,10}$/.test(value)) {
-                      return Promise.reject('Enter digit only');
-                    }
-                    return Promise.resolve();
-                  },
-                }),
-              ]}
-            >
-              <Input />
-            </Form.Item>
-            <Form.Item
-              name="overload_summ"
-              label={formatMessage({
-                id: 'core.OverloadSumm',
-                defaultMessage: 'Overload Summ',
-              })}
-              rules={[
-                () => ({
-                  validator(rule, value, callBack) {
-                    if (!value) {
-                      return Promise.resolve();
-                    }
-                    if (!/^[1-9]\d{0,10}([.,]\d{1,2})?$/.test(value)) {
-                      return Promise.reject('Enter digit, "." or "," only');
-                    }
-                    return Promise.resolve();
-                  },
-                }),
-              ]}
-            >
-              <Input />
-            </Form.Item>
-          </Flex>
-          <Form.Item
-            name="income"
-            label={formatMessage({
-              id: 'core.Income',
-              defaultMessage: 'Income',
-            })}
-            rules={[
-              () => ({
-                validator(rule, value, callBack) {
-                  if (!value) {
-                    return Promise.resolve();
-                  }
-                  if (!/^[1-9]\d{0,10}([.,]\d{1,2})?$/.test(value)) {
-                    return Promise.reject('Enter digit, "." or "," only');
-                  }
-                  return Promise.resolve();
-                },
-              }),
-            ]}
-          >
-            <Input />
-          </Form.Item>
-          <Form.Item
-            name="consumption"
-            label={formatMessage({
-              id: 'core.Consumption',
-              defaultMessage: 'Consumption',
-            })}
-            rules={[
-              () => ({
-                validator(rule, value, callBack) {
-                  if (!value) {
-                    return Promise.resolve();
-                  }
-                  if (!/^[1-9]\d{0,10}([.,]\d{1,2})?$/.test(value)) {
-                    return Promise.reject('Enter digit, "." or "," only');
-                  }
-                  return Promise.resolve();
-                },
-              }),
-            ]}
-          >
-            <Input />
-          </Form.Item>
-          <Form.Item
-            name="adv_address_summ"
-            label={formatMessage({
-              id: 'core.AdvAddressSumm',
-              defaultMessage: 'Advanced Address Summ',
-            })}
-            rules={[
-              () => ({
-                validator(rule, value, callBack) {
-                  if (!value) {
-                    return Promise.resolve();
-                  }
-                  if (!/^[1-9]\d{0,10}([.,]\d{1,2})?$/.test(value)) {
-                    return Promise.reject('Enter digit, "." or "," only');
-                  }
-                  return Promise.resolve();
-                },
-              }),
-            ]}
-          >
-            <Input />
-          </Form.Item>
-          <Form.Item
-            name="profit"
-            label={formatMessage({
-              id: 'core.Profit',
-              defaultMessage: 'Profit',
-            })}
-            rules={[
-              () => ({
-                validator(rule, value, callBack) {
-                  if (!value) {
-                    return Promise.resolve();
-                  }
-                  if (!/^[1-9]\d{0,10}([.,]\d{1,2})?$/.test(value)) {
-                    return Promise.reject('Enter digit, "." or "," only');
-                  }
-                  return Promise.resolve();
-                },
-              }),
-            ]}
-          >
-            <Input />
-          </Form.Item>
-          <Form.Item
-            name="upd_date"
-            label={formatMessage({
-              id: 'core.UPDDate',
-              defaultMessage: 'UPD, Date',
-            })}
-          >
-            <Input />
-          </Form.Item>
-          <Form.Item
-            name="invoice"
-            label={formatMessage({
-              id: 'core.Invoice',
-              defaultMessage: 'Invoice #',
-            })}
-          >
-            <Input />
-          </Form.Item> */}
-            {/*          <Form.Item
-            name="comment"
-            label={formatMessage({
-              id: 'core.Comment',
-              defaultMessage: 'Comment',
-            })}
-          >
-            <Input />
-          </Form.Item> */}
-            <Form.Item shouldUpdate>
+        {/*    <Form.Item shouldUpdate>
               {() => (
                 <Button
                   type="primary"
@@ -884,8 +531,9 @@ const TransportServicesDrawerData = (props) => {
                   {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
                 </Button>
               )}
-            </Form.Item>
-          </Form>
+            </Form.Item>*/}
+          </Form> 
+          </Flex>
         )}
       </Card>
     </Drawer>

@@ -1,7 +1,7 @@
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
-import { EditOutlined, PlusCircleOutlined, TruckOutlined } from '@ant-design/icons';
+import { EditOutlined, PlusCircleOutlined, TruckOutlined, PercentageOutlined, CloseCircleOutlined } from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
-import { Card, DatePicker, Flex, Radio, Table, Tooltip } from 'antd';
+import { Card, DatePicker, Flex, Radio, Table, Tooltip, Popconfirm, message } from 'antd';
 import { useEffect, useState } from 'react';
 import { connect, useIntl } from 'umi';
 //import ContainerDrawer from './components/ContainerDrawer';
@@ -13,7 +13,7 @@ import utc from 'dayjs/plugin/utc';
 import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
 import { getDvaApp } from 'umi';
-import { zbrtLastMileDeliveryApplications } from '../../services/zbrt'; // Поменять на другой запрос
+import { zbrtLastMileDeliveryApplications, zbrtLastMileDeliveryApplication } from '../../services/zbrt'; // Поменять на другой запрос
 import ContainerDrawerDelivery from '../components/ContainerDrawerDelivery';
 import DownloadDeliveryXLSX from '../components/DownloadDeliveryXLSX';
 import PageContainerExtra from '../components/PageContainerExtra';
@@ -51,6 +51,7 @@ const TransportServices = (props) => {
   );
   const [createdTo, setCreatedTo] = useState(dateToGregorian(dayjs().endOf('day').toDate()));
   const [orderBy, setOrderBy] = useState('created');
+  const [chomboStatus, setChomboStatus] = useState('');
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
 
@@ -143,6 +144,118 @@ const TransportServices = (props) => {
       }),
     ],
   ]);
+
+/*"ACCEPTED" - "ГП принята водителем"
+"ARRIVED_LADING" - "Прибыл для получения контейнера"
+"DEPARTED_LADING" - "Получил контейнер и убыл"
+"ARRIVED_UNLADING" - "Прибыл для разгрузки"
+"STARTED_UNLADING" - "Начал разгрузку"
+"DEPARTED_UNLADING" - "Разгрузился и убыл"
+"ARRIVED_EMPTY" - "Прибыл для сдачи порожнего"
+"PASSED_EMPTY" - "Сдал порожний"
+"FINISHED" - "ГП завершена"
+"CANCELLED" - "ГП была отменена администратором"
+*/
+  const chomboStatusList = new Map([
+    [
+      'ACCEPTED',
+      formatMessage({
+        id: 'core.transport_services.ACCEPTED',
+        defaultMessage: 'ACCEPTED',
+      }),
+    ],
+    [
+      'ARRIVED_LADING',
+      formatMessage({
+        id: 'core.transport_services.ARRIVED_LADING',
+        defaultMessage: 'ARRIVED LADING',
+      }),
+    ],
+    [
+      'DEPARTED_LADING',
+      formatMessage({
+        id: 'core.transport_services.DEPARTED_LADING',
+        defaultMessage: 'DEPARTED LADING',
+      }),
+    ],
+    [
+      'ARRIVED_UNLADING',
+      formatMessage({
+        id: 'core.transport_services.ARRIVED_UNLADING',
+        defaultMessage: 'ARRIVED UNLADING',
+      }),
+    ],
+    [
+      'STARTED_UNLADING',
+      formatMessage({
+        id: 'core.transport_services.STARTED_UNLADING',
+        defaultMessage: 'STARTED UNLADING',
+      }),
+    ],
+    [
+      'DEPARTED_UNLADING',
+      formatMessage({
+        id: 'core.transport_services.DEPARTED_UNLADING',
+        defaultMessage: 'DEPARTED UNLADING',
+      }),
+    ],
+    [
+      'ARRIVED_EMPTY',
+      formatMessage({
+        id: 'core.transport_services.ARRIVED_EMPTY',
+        defaultMessage: 'ARRIVED EMPTY',
+      }),
+    ],
+    [
+      'PASSED_EMPTY',
+      formatMessage({
+        id: 'core.transport_services.PASSED_EMPTY',
+        defaultMessage: 'PASSED EMPTY',
+      }),
+    ],
+    [
+      'FINISHED',
+      formatMessage({
+        id: 'core.transport_services.FINISHED',
+        defaultMessage: 'FINISHED',
+      }),
+    ],
+    [
+      'CANCELLED',
+      formatMessage({
+        id: 'core.transport_services.CANCELLED',
+        defaultMessage: 'Canceled',
+      }),
+    ],
+  ]);
+
+  const closeApplication = (application) => {
+    //  applicationDataBag.account_id = application.account_id;
+    //  ['in_work', 'commited', 'processing', 'success', 'closed', 'canceled'];
+    //  applicationDataBag.application_state = 'closed';
+    //  applicationDataBag.all_data.container = selectedApplication.all_data.container;
+      console.log('Close applicationDataBag: ', application);
+    //  if (applicationDataBag.containers.length > 0) applicationDataBag.containers[0].income = income;
+    //  if (applicationDataBag.cargoes.length > 0) applicationDataBag.cargoes[0].income = income;
+      zbrtLastMileDeliveryApplication({
+        account_id: application.account_id,
+        application_id: application.id,
+        method: 'POST',
+        data:
+          {'application_state': 'closed',
+           'id': application.id,
+           'account_id': application.account_id},
+      }).then((result) => {
+        console.log('zbrtLastMileDeliveryApplication result: ', result);
+        message.success(
+          formatMessage({
+            id: 'core.RequestSent',
+            defaultMessage: 'Request Sent',
+          }) + '!',
+        );
+        SetAppListState();
+      });
+    };
 
   function onRangeChange(value, dateString) {
     if (value) {
@@ -259,6 +372,7 @@ const TransportServices = (props) => {
                   if (record.containers && Array.isArray(record.containers)) {
                     console.log(record);
                     setSelectedContainerForApp(record);
+                    setChomboStatus(record.chombo_status || '');
                     onDrawerContainerOpen(
                       record.containers.find((x) => x.name === record.all_data?.container),
                     );
@@ -275,6 +389,71 @@ const TransportServices = (props) => {
                 record.application_state === 'request' || record.application_state === 'in_work'
               }
             />
+          </Tooltip>
+          <Tooltip
+            title={formatMessage({
+              id: 'core.transport_services.Payments',
+              defaultMessage: 'Payments',
+            })}
+          >
+            <PercentageOutlined
+              style={{ color: settings.primaryColor, marginLeft: '1em' }}
+              onClick={() => {
+                if (record.all_data?.container) {
+                  if (record.containers && Array.isArray(record.containers)) {
+                    console.log(record);
+                    setSelectedContainerForApp(record);
+                    onDrawerPaymentContainerOpen(record.containers[0]);
+                  }
+                } else if (record.all_data?.cargo) {
+                  console.log('Cargo selected', record);
+                  //  setSelectedContainerForApp(dataSourceApp.find((x) => x.id === record.app_id));
+                  //  onDrawerCargoOpen(record.cargoes);
+                } else {
+                  console.log("Haven't containers and cargoes", record);
+                }
+              }}
+              hidden={
+                record.chombo_last_status !== 'FINISHED'
+              }
+            />
+          </Tooltip>
+          <Tooltip
+            title={formatMessage({
+              id: 'core.transport_services.CloseApp',
+              defaultMessage: 'Close Application',
+            })}
+          >
+            <Popconfirm
+              title={formatMessage({
+                id: 'core.transport_services.CloseApp',
+                defaultMessage: 'Close Application',
+              })}
+              description={formatMessage({
+                id: 'core.transport_services.CloseAppConfirm',
+                defaultMessage: 'Are you ',
+              })}
+              onConfirm={() => closeApplication(record)}
+          //    onCancel={cancel}
+              okText={formatMessage({
+                id: 'core.transport_services.Close',
+                defaultMessage: 'Yes, Close!',
+              })}
+              cancelText={formatMessage({
+                id: 'core.No',
+                defaultMessage: 'No',
+              })}
+            >
+              <CloseCircleOutlined
+                style={{ color: settings.primaryColor, marginLeft: '1em' }}
+              //  onClick={() => {
+              //    closeApplication(record)
+              //  }}
+                hidden={
+                  record.chombo_last_status !== 'FINISHED' || record.application_state === 'closed'
+                }
+              />
+            </Popconfirm>
           </Tooltip>
         </Flex>
       ),
@@ -936,6 +1115,8 @@ const TransportServices = (props) => {
           setDrawerContainerLoading={setDrawerContainerLoading}
           setUpdateContainerData={setUpdateContainerData}
           SetAppListState={SetAppListState}
+          chomboStatusList={chomboStatusList}
+          chomboStatus={chomboStatus}
         />
         <PaymentServicesDrawer
           selectedContainer={selectedContainerForApp}
