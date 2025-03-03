@@ -130,15 +130,15 @@ const TransportServicesDrawerData = (props) => {
           setDrawerLoading(false);
           setIsCntDrawerDeliveryContainerVisible(false);
           form_trans.resetFields();
-          message.info(`Application update successfully sent.`);
+          message.info('Application update successfully sent.');
           SetAppListState();
         })
         .catch((error) => {
           console.log('Oops zbrtLastMileDeliveryApplication errors: ', error);
-          message.error(`Unknown error`);
+          message.error('Unknown error');
         });
     } else {
-      message.error(`Unknown error. Container don't found`);
+      message.error("Unknown error. Container don't found");
     }
   };
 
@@ -170,15 +170,15 @@ const TransportServicesDrawerData = (props) => {
           setDrawerLoading(false);
           setIsCntDrawerDeliveryContainerVisible(false);
           form_trans.resetFields();
-          message.info(`Application update successfully sent.`);
+          message.info('Application update successfully sent.');
           SetAppListState();
         })
         .catch((error) => {
           console.log('Oops zbrtLastMileDeliveryApplication errors: ', error);
-          message.error(`Unknown error`);
+          message.error('Unknown error');
         });
     } else {
-      message.error(`Unknown error. Container don't found`);
+      message.error("Unknown error. Container don't found");
     }
   };
 
@@ -254,7 +254,7 @@ const TransportServicesDrawerData = (props) => {
       loading={drawerLoading}
     >
       <Card hoverable className={styles.card} {...cardProps}>
-        {!selectedContainer.delivery?.name ? (
+        {!selectedContainer.delivery?.name || selectedContainer.chombo_last_status === "SEND_ERROR" ? (
           <Flex vertical>
           {/*  <ReactJson src={deliveryData} /> */}
             <Form
@@ -345,7 +345,7 @@ const TransportServicesDrawerData = (props) => {
             {formatMessage({
               id: 'core.transport_services.ChomboStatus',
               defaultMessage: 'Chombo delivery status',
-            })}: <span style={{ fontWeight: 900, marginLeft: 10 }}>{chomboStatusList.get(selectedContainer.chombo_last_status) || ''}</span>
+            })}: <span style={{ fontWeight: 900, marginLeft: 10 }}> {chomboStatusList.get(selectedContainer.chombo_last_status) || ''}</span>
             </div>
           <Form
             form={form_trans}

@@ -856,6 +856,7 @@ export default {
   'core.Autovizit.add_container': 'Выберите контейнер',
   'core.Autovizit.SelectContainers': 'Выберите контейнеры или Грузы',
   'core.transport_services.ChomboStatus': 'Статус доставки Чомбо',
+  'core.transport_services.SENDED_TO_CHOMBO': 'Запрос отправлен',
   'core.transport_services.ACCEPTED': 'ГП принята водителем',
   'core.transport_services.ARRIVED_LADING': 'Прибыл для получения контейнера',
   'core.transport_services.DEPARTED_LADING': 'Получил контейнер и убыл',

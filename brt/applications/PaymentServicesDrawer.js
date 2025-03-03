@@ -635,17 +635,20 @@ const PaymentServicesDrawerData = (props) => {
           >
             <Input />
           </Form.Item> */}
-          <Form.Item shouldUpdate>
-            {() => (
-              <Button
-                type="primary"
-                htmlType="submit"
-                disabled={form_pay.getFieldsError().filter(({ errors }) => errors.length).length}
-              >
-                {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
-              </Button>
-            )}
-          </Form.Item>
+          { selectedContainer.application_state !== 'closed' ?
+            <Form.Item shouldUpdate>
+              {() => (
+                <Button
+                  type="primary"
+                  htmlType="submit"
+                  disabled={form_pay.getFieldsError().filter(({ errors }) => errors.length).length}
+                >
+                  {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
+                </Button>
+              )}
+            </Form.Item>
+            : <></>
+          }
         </Form>
       </Card>
     </Drawer>

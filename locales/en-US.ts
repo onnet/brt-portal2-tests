@@ -926,6 +926,7 @@ export default {
   'core.Autovizit.add_container': 'Select Containers',
   'core.Autovizit.SelectContainers': 'Select Containers or Cargoes',
   'core.transport_services.ChomboStatus': 'Chombo delivery status',
+  'core.transport_services.SENDED_TO_CHOMBO': 'Request sended',
   'core.transport_services.ACCEPTED': 'GP accepted by driver',
   'core.transport_services.ARRIVED_LADING': 'Arrived to receive container',
   'core.transport_services.DEPARTED_LADING': 'Received container and departed',
