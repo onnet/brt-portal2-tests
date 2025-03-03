@@ -44,7 +44,6 @@ const TransportServicesDrawerData = (props) => {
     setUpdateContainerData,
     SetAppListState,
     chomboStatusList,
-    chomboStatus,
   } = props;
   const [form_trans] = Form.useForm();
   const [form_delivery_service] = Form.useForm();
