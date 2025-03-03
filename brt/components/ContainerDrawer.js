@@ -47,6 +47,7 @@ import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subro
 import ContainerActionDrawer from './ContainerActionDrawer';
 import ContainerChangesLog from './ContainerChangesLog';
 import ContainerDislocation from './ContainerDislocation';
+import ContainerDislocation3 from './ContainerDislocation3';
 import ContainerServicesCostPredictions from './ContainerServicesCostPredictions';
 import ManualDischargeEventName from './ManualDischargeEventName';
 import ManualDischargeEventTs from './ManualDischargeEventTs';
@@ -1502,7 +1503,31 @@ const ContainerDrawer = (props) => {
           ),
         };
 
-  const collapse_items = [item1, item2, item3, item4, item5, item6].filter((element) => element);
+  const item7 =
+    selectedContainer?.id?.startsWith('cnt-') ||
+    selectedContainer.latest_event_name != 'waggon_load_container'
+      ? null
+      : {
+          key: '7',
+          label: formatMessage({
+            id: 'core.Container_disposition_v2',
+            defaultMessage: 'Container disposition v2',
+          }),
+          children: (
+            <Card hoverable className={styles.card} {...cardProps} key="cntdisposition2">
+              <Card.Meta
+                description={
+                  <ContainerDislocation3
+                    selectedContainer={selectedContainer}
+                    expDataSourceLoading={expDataSourceLoading}
+                  />
+                }
+              />
+            </Card>
+          ),
+        };
+
+  const collapse_items = [item1, item2, item3, item4, item5, item6, item7].filter((element) => element);
 
   return (
     <>
