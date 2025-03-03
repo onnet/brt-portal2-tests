@@ -38,10 +38,14 @@ const DownloadDeliveryXLSX = (props) => {
           return record?.type === 'application'
             ? {
                 children: record?.timeStart
-                  ? Number.isInteger(record?.timeStart) ?
-                      dayjs(gregorianToDate(record?.timeStart)).tz("Europe/Moscow").format('YYYY-MM-DD')
-                      : record?.timeStart.split(' ')[0]
-                  : dayjs(gregorianToDate(record?.created)).tz("Europe/Moscow").format('YYYY-MM-DD'),
+                  ? Number.isInteger(record?.timeStart)
+                    ? dayjs(gregorianToDate(record?.timeStart))
+                        .tz('Europe/Moscow')
+                        .format('YYYY-MM-DD')
+                    : record?.timeStart.split(' ')[0]
+                  : dayjs(gregorianToDate(record?.created))
+                      .tz('Europe/Moscow')
+                      .format('YYYY-MM-DD'),
                 props: {
                   colSpan: 7,
                 },
@@ -53,7 +57,7 @@ const DownloadDeliveryXLSX = (props) => {
               }
             : {
                 children: record?.created ? (
-                  dayjs(gregorianToDate(record?.created)).tz("Europe/Moscow").format('YYYY-MM-DD')
+                  dayjs(gregorianToDate(record?.created)).tz('Europe/Moscow').format('YYYY-MM-DD')
                 ) : (
                   <></>
                 ),
@@ -98,11 +102,10 @@ const DownloadDeliveryXLSX = (props) => {
           let row_span = 0;
           if (record?.cnt_position === 'first') row_span = record?.cnt_count;
           return {
-            children: record.timeStart ?
-              Number.isInteger(record?.timeStart) ?
-                dayjs(gregorianToDate(record?.timeStart)).tz("Europe/Moscow").format('YYYY-MM-DD')
-                :
-                record.timeStart.split(' ')[0]
+            children: record.timeStart
+              ? Number.isInteger(record?.timeStart)
+                ? dayjs(gregorianToDate(record?.timeStart)).tz('Europe/Moscow').format('YYYY-MM-DD')
+                : record.timeStart.split(' ')[0]
               : record.timeStart,
             props: { rowSpan: row_span },
             __style__: {
@@ -401,10 +404,10 @@ const DownloadDeliveryXLSX = (props) => {
         dataIndex: 'timeStart',
         render: (text, record) => ({
           children: record.timeStart
-            ? Number.isInteger(record?.timeStart) ?
-                dayjs(gregorianToDate(record?.timeStart)).tz("Europe/Moscow").format('HH:mm')
-                : record.timeStart.split(' ')[1]
-                  ? record.timeStart.split(' ')[1]
+            ? Number.isInteger(record?.timeStart)
+              ? dayjs(gregorianToDate(record?.timeStart)).tz('Europe/Moscow').format('HH:mm')
+              : record.timeStart.split(' ')[1]
+              ? record.timeStart.split(' ')[1]
               : record.timeStart
             : record.timeStart,
           props: {},
@@ -678,9 +681,9 @@ const DownloadDeliveryXLSX = (props) => {
         dataIndex: 'modified',
         render: (text, record) => ({
           children: record?.modified ? (
-            dayjs(gregorianToDate(record?.modified)).tz("Europe/Moscow").format('YYYY-MM-DD HH:mm')
+            dayjs(gregorianToDate(record?.modified)).tz('Europe/Moscow').format('YYYY-MM-DD HH:mm')
           ) : record?.created ? (
-            dayjs(gregorianToDate(record?.created)).tz("Europe/Moscow").format('YYYY-MM-DD HH:mm')
+            dayjs(gregorianToDate(record?.created)).tz('Europe/Moscow').format('YYYY-MM-DD HH:mm')
           ) : (
             <></>
           ),

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
+import { MapContainer, Marker, Popup, TileLayer } from 'react-leaflet';
 import { connect, useIntl } from 'umi';
-import { MapContainer, Marker, Popup, TileLayer, useMap } from "react-leaflet";
 
 const ContainerDisposition = (props) => {
   const [fees, setFees] = useState(false);
@@ -12,7 +12,7 @@ const ContainerDisposition = (props) => {
 
   useEffect(() => {
     if (kz_account.data) {
-      console.log('Hello cnt id' , selectedContainer?.id);
+      console.log('Hello cnt id', selectedContainer?.id);
     }
   }, [kz_account, child_account, selectedContainer]);
 
@@ -23,9 +23,7 @@ const ContainerDisposition = (props) => {
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
       />
       <Marker position={[51.505, -0.09]}>
-        <Popup>
-          This is a popup
-        </Popup>
+        <Popup>This is a popup</Popup>
       </Marker>
     </MapContainer>
   );

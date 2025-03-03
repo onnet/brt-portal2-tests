@@ -4,7 +4,11 @@ import {
 } from '@/pages/brt-portal/services/zbrt';
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import { DeleteOutlined } from '@ant-design/icons';
-import { App, Button, Drawer, Form, Tooltip, Collapse, Flex, Select } from 'antd';
+import { App, Button, Collapse, DatePicker, Drawer, Flex, Form, Select, Tooltip } from 'antd';
+import dayjs from 'dayjs';
+import duration from 'dayjs/plugin/duration';
+import timezone from 'dayjs/plugin/timezone';
+import utc from 'dayjs/plugin/utc';
 import { useEffect, useState } from 'react';
 import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
@@ -12,11 +16,6 @@ import { connect, useIntl } from 'umi';
 import BRTCargoesDrawerAutovizit from '../cargoes/BRTCargoesDrawerAutovizit';
 import BRTContainersDrawerAutovizit from '../containers/BRTContainersDrawerAutovizit';
 import AddContainerOrCargoes from './ContainerDrawerAutovizitAddContAndCargoes';
-import { DatePicker } from 'antd';
-import dayjs from 'dayjs';
-import utc from 'dayjs/plugin/utc';
-import timezone from 'dayjs/plugin/timezone';
-import duration from 'dayjs/plugin/duration';
 
 const ContainerDrawerAutovizitData = (props) => {
   console.log(props);
@@ -465,60 +464,120 @@ const ContainerDrawerAutovizitData = (props) => {
   const TypeOfVizitOptions = [
     {
       value: 'vizit_for_containers',
-      label: formatMessage({ id: 'core.AutovizitTypeOptions0', defaultMessage: 'Vizit for Containers' }),
+      label: formatMessage({
+        id: 'core.AutovizitTypeOptions0',
+        defaultMessage: 'Vizit for Containers',
+      }),
       key: '0',
-    }
+    },
   ];
 
   const items = [
     {
       key: '1',
       label: 'Выберите Таймслот',
-      children: 
+      children: (
         <Flex vertical>
-          <div>{timeSlotSelectedStart} -- {timeSlotSelectedEnd}</div>
+          <div>
+            {timeSlotSelectedStart} -- {timeSlotSelectedEnd}
+          </div>
           <Form.Item
             name="timeSlotDate"
             label={formatMessage({ id: 'core.Delivery_date', defaultMessage: 'Date/Time' })}
             rules={[{ required: true, message: 'Please, enter Date/Time!' }]}
-            value={timeSlotDate !== '' ?
-              Number.isInteger(timeSlotDate) ?
-                dayjs(gregorianToDate(timeSlotDate)).tz('Europe/Moscow')
-                :
-                dayjs(timeSlotDate)
-              : null
+            value={
+              timeSlotDate !== ''
+                ? Number.isInteger(timeSlotDate)
+                  ? dayjs(gregorianToDate(timeSlotDate)).tz('Europe/Moscow')
+                  : dayjs(timeSlotDate)
+                : null
             }
           >
             <DatePicker
               format="YYYY-MM-DD 08:00"
-              picker='date'
+              picker="date"
               showTime={false}
-              mode='date'
+              mode="date"
               onChange={(date, dateString) => {
                 console.log('delivery_datetime: ', dateString);
                 console.log('delivery_date: ', dayjs.utc(date));
                 console.log('delivery_date_toDate(): ', dayjs.utc(date).toDate());
-                console.log('delivery_date_ToGregorian: ', dateToGregorian(dayjs.utc(date).toDate()));
+                console.log(
+                  'delivery_date_ToGregorian: ',
+                  dateToGregorian(dayjs.utc(date).toDate()),
+                );
                 const time = new Date(dateString);
                 console.log(time.getTime() - Date.now());
                 if (time.getTime() - Date.now() > 43200) {
-                  const offset = new Date().getTimezoneOffset()/60*-1;
-                  console.log("TimeSlotDate:", timeSlotDate);
-                  console.log("Offset: ", offset);
-                  if(timeSlotDate === '') {
+                  const offset = (new Date().getTimezoneOffset() / 60) * -1;
+                  console.log('TimeSlotDate:', timeSlotDate);
+                  console.log('Offset: ', offset);
+                  if (timeSlotDate === '') {
                     //  dayjs().add(dayjs.duration({'days' : 1}))
-                    console.log("Set Offset", dayjs.utc(date).add(dayjs.duration({'hour' : offset - 7})).toDate());
-                    console.log("Set Offset", dayjs.utc(date).add(dayjs.duration({'hour' : offset + 8 - 3})).toDate());
-                    setTimeSlotDate(dateToGregorian(dayjs.utc(date).add(dayjs.duration({'hour' : offset - 3})).toDate()));
-                    setTimeSlotSelectedStart(dayjs.utc(date).add(dayjs.duration({'hour' : offset + 8 - 3})).format('DD.MM.YYYY 08:00'));
-                    setTimeSlotSelectedEnd(dayjs.utc(date).add(dayjs.duration({'hour' : offset + 8 - 3 + 24})).format('DD.MM.YYYY 08:00'));
+                    console.log(
+                      'Set Offset',
+                      dayjs
+                        .utc(date)
+                        .add(dayjs.duration({ hour: offset - 7 }))
+                        .toDate(),
+                    );
+                    console.log(
+                      'Set Offset',
+                      dayjs
+                        .utc(date)
+                        .add(dayjs.duration({ hour: offset + 8 - 3 }))
+                        .toDate(),
+                    );
+                    setTimeSlotDate(
+                      dateToGregorian(
+                        dayjs
+                          .utc(date)
+                          .add(dayjs.duration({ hour: offset - 3 }))
+                          .toDate(),
+                      ),
+                    );
+                    setTimeSlotSelectedStart(
+                      dayjs
+                        .utc(date)
+                        .add(dayjs.duration({ hour: offset + 8 - 3 }))
+                        .format('DD.MM.YYYY 08:00'),
+                    );
+                    setTimeSlotSelectedEnd(
+                      dayjs
+                        .utc(date)
+                        .add(dayjs.duration({ hour: offset + 8 - 3 + 24 }))
+                        .format('DD.MM.YYYY 08:00'),
+                    );
                   } else {
-                    console.log("No set offset: ", dayjs.utc(date).toDate());
-                    console.log("No set offset: ", dayjs.utc(date).add(dayjs.duration({'hour' : offset + 8 - 3})));
-                    console.log("No set offset: ", dayjs.utc(date).add(dayjs.duration({'hour' : offset + 8 - 3 + 24})));
-                    setTimeSlotDate(dateToGregorian(dayjs.utc(date).add(dayjs.duration({'hour' : offset - 3 + 8})).toDate()));
-                    setTimeSlotSelectedStart(dayjs.utc(date).add(dayjs.duration({'hour' : offset - 3 + 8})).format('DD.MM.YYYY 08:00'));
-                    setTimeSlotSelectedEnd(dayjs.utc(date).add(dayjs.duration({'hour' : offset + 8 - 3 + 24})).format('DD.MM.YYYY 08:00'));
+                    console.log('No set offset: ', dayjs.utc(date).toDate());
+                    console.log(
+                      'No set offset: ',
+                      dayjs.utc(date).add(dayjs.duration({ hour: offset + 8 - 3 })),
+                    );
+                    console.log(
+                      'No set offset: ',
+                      dayjs.utc(date).add(dayjs.duration({ hour: offset + 8 - 3 + 24 })),
+                    );
+                    setTimeSlotDate(
+                      dateToGregorian(
+                        dayjs
+                          .utc(date)
+                          .add(dayjs.duration({ hour: offset - 3 + 8 }))
+                          .toDate(),
+                      ),
+                    );
+                    setTimeSlotSelectedStart(
+                      dayjs
+                        .utc(date)
+                        .add(dayjs.duration({ hour: offset - 3 + 8 }))
+                        .format('DD.MM.YYYY 08:00'),
+                    );
+                    setTimeSlotSelectedEnd(
+                      dayjs
+                        .utc(date)
+                        .add(dayjs.duration({ hour: offset + 8 - 3 + 24 }))
+                        .format('DD.MM.YYYY 08:00'),
+                    );
                   }
                 } else {
                   setTimeSlotDate('');
@@ -529,23 +588,26 @@ const ContainerDrawerAutovizitData = (props) => {
                 }
               }}
               minDate={date_now.add(1, 'day')}
-            //  showTime={{ use12Hours: false }}
+              //  showTime={{ use12Hours: false }}
               //  disabled={disabled}
             />
           </Form.Item>
-          'Таймслот (DatePicker c выбором только даты. При выборе указывать временной диапазон сутки с 8 до 8 часов)',
+          'Таймслот (DatePicker c выбором только даты. При выборе указывать временной диапазон сутки
+          с 8 до 8 часов)',
         </Flex>
+      ),
     },
     {
       key: '2',
       label: 'Организация',
-      children: "Указываем данные текущей организации заказчика + тип визита",
+      children: 'Указываем данные текущей организации заказчика + тип визита',
     },
     {
       key: '3',
       label: 'Транспорт',
-      children: "Данные Автомобиля. Можно выбрать из списка (Дроуер) автомобилей."
-                + "Данные водителя. Можно выбрать из списка или забить вручную",
+      children:
+        'Данные Автомобиля. Можно выбрать из списка (Дроуер) автомобилей.' +
+        'Данные водителя. Можно выбрать из списка или забить вручную',
     },
     {
       key: '99',
@@ -553,7 +615,7 @@ const ContainerDrawerAutovizitData = (props) => {
         id: 'core.Autovizit.SelectContainers',
         defaultMessage: 'Select Containers',
       }),
-      children: 
+      children: (
         <AddContainerOrCargoes
           cntCardDisplay={cntCardDisplay}
           cntSelectedData={cntSelectedData}
@@ -568,7 +630,8 @@ const ContainerDrawerAutovizitData = (props) => {
           setIsBRTContainersDrawerAutovizitVisible={setIsBRTContainersDrawerAutovizitVisible}
           applicationState={applicationState}
           stateList={stateList}
-        />,
+        />
+      ),
     },
   ];
 
@@ -597,10 +660,7 @@ const ContainerDrawerAutovizitData = (props) => {
         open={isCntDrawerAutovizitVisible}
       >
         <Flex vertical>
-          <Select
-            options={TypeOfVizitOptions}
-            defaultValue="vizit_for_containers"
-          />
+          <Select options={TypeOfVizitOptions} defaultValue="vizit_for_containers" />
           <Form form={formAutoVizit}>
             <Collapse items={items} defaultActiveKey={['1']} />
           </Form>

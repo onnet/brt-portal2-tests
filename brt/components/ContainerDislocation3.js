@@ -1,5 +1,5 @@
-import { useState, useEffect, useRef } from "react";
-import leaflet from "leaflet";
+import leaflet from 'leaflet';
+import { useEffect, useRef, useState } from 'react';
 
 export default function Map() {
   const mapRef = useRef();
@@ -16,16 +16,16 @@ export default function Map() {
 
   useEffect(() => {
     mapRef.current = leaflet
-  //    .map("map")
-      .map("map", {attributionControl: false})
+      //    .map("map")
+      .map('map', { attributionControl: false })
       .setView([userPosition.latitude, userPosition.longitude], 13);
 
-	  leaflet.control.attribution({prefix: ''}).addTo(mapRef.current);
+    leaflet.control.attribution({ prefix: '' }).addTo(mapRef.current);
 
- // leaflet.map("map").attributionControl.setPrefix(false).addTo(mapRef.current);
+    // leaflet.map("map").attributionControl.setPrefix(false).addTo(mapRef.current);
 
     leaflet
-      .tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      .tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 19,
         attribution:
           'Leaflet|&copy; <a href="http://osm.org/copyright">OpenStreetMap</a> contributors',
@@ -36,24 +36,17 @@ export default function Map() {
       leaflet
         .marker([latitude, longitude])
         .addTo(mapRef.current)
-        .bindPopup(
-          `lat: ${latitude.toFixed(2)}, long: ${longitude.toFixed(2)}`
-        );
+        .bindPopup(`lat: ${latitude.toFixed(2)}, long: ${longitude.toFixed(2)}`);
     });
 
-    mapRef.current.addEventListener("click", (e) => {
+    mapRef.current.addEventListener('click', (e) => {
       const { lat: latitude, lng: longitude } = e.latlng;
       leaflet
         .marker([latitude, longitude])
         .addTo(mapRef.current)
-        .bindPopup(
-          `lat: ${latitude.toFixed(2)}, long: ${longitude.toFixed(2)}`
-        );
+        .bindPopup(`lat: ${latitude.toFixed(2)}, long: ${longitude.toFixed(2)}`);
 
-      setNearbyMarkers((prevMarkers) => [
-        ...prevMarkers,
-        { latitude, longitude },
-      ]);
+      setNearbyMarkers((prevMarkers) => [...prevMarkers, { latitude, longitude }]);
     });
   }, []);
 
@@ -67,15 +60,14 @@ export default function Map() {
     userMarkerRef.current = leaflet
       .marker([location.latitude, location.longitude])
       .addTo(mapRef.current)
-      .bindPopup("User");
+      .bindPopup('User');
 
     const el = userMarkerRef.current.getElement();
     if (el) {
-      el.style.filter = "hue-rotate(120deg)";
+      el.style.filter = 'hue-rotate(120deg)';
     }
 
     mapRef.current.setView([location.latitude, location.longitude]);
   }, [location, userPosition.latitude, userPosition.longitude]);
   return <div id="map" ref={mapRef}></div>;
 }
-
