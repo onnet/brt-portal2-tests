@@ -193,7 +193,7 @@ const PaymentServicesDrawerData = (props) => {
             {`${formatMessage({
               id: 'core.Container',
               defaultMessage: 'Container',
-            })} ${selectedApplicationContainer.name} (${selectedApplicationContainer.id})`}
+            })} ${selectedApplicationContainer?.name} (${selectedApplicationContainer?.id})`}
           </b>
         </>
       }
@@ -210,30 +210,30 @@ const PaymentServicesDrawerData = (props) => {
           layout1="inline"
           onFinish={onFinish}
           initialValues={{
-            brutto_weight: selectedApplicationContainer.brutto_weight,
-            cnt_length: selectedApplicationContainer.cnt_length,
-            cargo_weight: selectedApplicationContainer.cargo_weight,
-            cargo_name: selectedApplicationContainer.cargo_name,
-            cargo_cost: selectedApplicationContainer.cargo_cost,
+            brutto_weight: selectedApplicationContainer?.brutto_weight,
+            cnt_length: selectedApplicationContainer?.cnt_length,
+            cargo_weight: selectedApplicationContainer?.cargo_weight,
+            cargo_name: selectedApplicationContainer?.cargo_name,
+            cargo_cost: selectedApplicationContainer?.cargo_cost,
             /*            truck_number: selectedApplicationContainer.truck_number,
             driver_fio: selectedApplicationContainer.driver_fio,
             driver_phone: selectedApplicationContainer.driver_phone,
             driver_data: selectedApplicationContainer.driver_data,
             delivery_company: selectedApplicationContainer.delivery_company,
-*/ empty_load: selectedApplicationContainer.empty_load || 'not_set',
-            load_unload: selectedApplicationContainer.load_unload || 'not_set',
-            payment_order: selectedApplicationContainer.payment_order || '',
-            bid: selectedApplicationContainer.bid || '',
-            downtime_hour: selectedApplicationContainer.downtime_hour || '',
-            downtime_summ: selectedApplicationContainer.downtime_summ || '',
-            overload: selectedApplicationContainer.overload || '',
-            overload_summ: selectedApplicationContainer.overload_summ || '',
-            income: selectedApplicationContainer.income || '',
-            consumption: selectedApplicationContainer.consumption || '',
-            adv_address_summ: selectedApplicationContainer.adv_address_summ || '',
-            invoice: selectedApplicationContainer.invoice || '',
-            upd_date: selectedApplicationContainer.upd_date || '',
-            profit: selectedApplicationContainer.profit || '',
+*/ empty_load: selectedApplicationContainer?.empty_load || 'not_set',
+            load_unload: selectedApplicationContainer?.load_unload || 'not_set',
+            payment_order: selectedApplicationContainer?.payment_order || '',
+            bid: selectedApplicationContainer?.bid || '',
+            downtime_hour: selectedApplicationContainer?.downtime_hour || '',
+            downtime_summ: selectedApplicationContainer?.downtime_summ || '',
+            overload: selectedApplicationContainer?.overload || '',
+            overload_summ: selectedApplicationContainer?.overload_summ || '',
+            income: selectedApplicationContainer?.income || '',
+            consumption: selectedApplicationContainer?.consumption || '',
+            adv_address_summ: selectedApplicationContainer?.adv_address_summ || '',
+            invoice: selectedApplicationContainer?.invoice || '',
+            upd_date: selectedApplicationContainer?.upd_date || '',
+            profit: selectedApplicationContainer?.profit || '',
             //            comment: selectedApplicationContainer.comment || '',
             //  date: dayjs(requestData.values.date).tz('Europe/Moscow'),
           }}
@@ -635,17 +635,20 @@ const PaymentServicesDrawerData = (props) => {
           >
             <Input />
           </Form.Item> */}
-          <Form.Item shouldUpdate>
-            {() => (
-              <Button
-                type="primary"
-                htmlType="submit"
-                disabled={form_pay.getFieldsError().filter(({ errors }) => errors.length).length}
-              >
-                {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
-              </Button>
-            )}
-          </Form.Item>
+          { selectedContainer.application_state !== 'closed' ?
+            <Form.Item shouldUpdate>
+              {() => (
+                <Button
+                  type="primary"
+                  htmlType="submit"
+                  disabled={form_pay.getFieldsError().filter(({ errors }) => errors.length).length}
+                >
+                  {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
+                </Button>
+              )}
+            </Form.Item>
+            : <></>
+          }
         </Form>
       </Card>
     </Drawer>
