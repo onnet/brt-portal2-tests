@@ -31,7 +31,15 @@ export default (api: IApi) => {
   api.addHTMLLinks(() => [{ rel: 'stylesheet', type: 'text/css', href: '/brtp/css/adaptive.css' }]);
   api.addHTMLLinks(() => [{ rel: 'icon', type: 'image/x-icon', href: '/brtp/favicon.png' }]);
 
-  api.addHTMLLinks(() => [{ rel: 'stylesheet', type: 'text/css', href: 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css', integrity: 'sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=',  crossorigin: '' }]);
+  api.addHTMLLinks(() => [
+    {
+      rel: 'stylesheet',
+      type: 'text/css',
+      href: 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css',
+      integrity: 'sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=',
+      crossorigin: '',
+    },
+  ]);
 
   api.modifyHTML(($, { path }) => {
     $('#root').addClass('root-maybe-short-page');
