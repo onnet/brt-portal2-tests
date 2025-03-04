@@ -4,11 +4,7 @@ import {
 } from '@/pages/brt-portal/services/zbrt';
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import { DeleteOutlined } from '@ant-design/icons';
-import { App, Button, Collapse, DatePicker, Drawer, Flex, Form, Select, Tooltip } from 'antd';
-import dayjs from 'dayjs';
-import duration from 'dayjs/plugin/duration';
-import timezone from 'dayjs/plugin/timezone';
-import utc from 'dayjs/plugin/utc';
+import { App, Button, Drawer, Form, Tooltip, Collapse, Flex, Select, Input, DatePicker, Row, Col, Card, Checkbox } from 'antd';
 import { useEffect, useState } from 'react';
 import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
@@ -16,6 +12,10 @@ import { connect, useIntl } from 'umi';
 import BRTCargoesDrawerAutovizit from '../cargoes/BRTCargoesDrawerAutovizit';
 import BRTContainersDrawerAutovizit from '../containers/BRTContainersDrawerAutovizit';
 import AddContainerOrCargoes from './ContainerDrawerAutovizitAddContAndCargoes';
+import dayjs from 'dayjs';
+import utc from 'dayjs/plugin/utc';
+import timezone from 'dayjs/plugin/timezone';
+import duration from 'dayjs/plugin/duration';
 
 const ContainerDrawerAutovizitData = (props) => {
   console.log(props);
@@ -30,6 +30,7 @@ const ContainerDrawerAutovizitData = (props) => {
     drawerLoading,
     setDrawerLoading,
     setUpdateData,
+    brt_account,
   } = props;
   const [cntSelectedData, setCntSelectedData] = useState([]);
   const [cntSelectedCount, setCntSelectedCount] = useState(0);
@@ -58,6 +59,8 @@ const ContainerDrawerAutovizitData = (props) => {
   const [timeSlotDate, setTimeSlotDate] = useState('');
   const [timeSlotSelectedStart, setTimeSlotSelectedStart] = useState('');
   const [timeSlotSelectedEnd, setTimeSlotSelectedEnd] = useState('');
+  const [vizitId, setVizitId] = useState('WZ000000');
+  const [personalDataCheck, setPersonalDataCheck] = useState(false);
 
   const [formAutoVizit] = Form.useForm();
   dayjs.extend(utc);
@@ -120,7 +123,7 @@ const ContainerDrawerAutovizitData = (props) => {
           //          });
           setApplicationState(resp.data?.application_state);
           console.log(formAutoVizit);
-          //    formItems.setFieldValue("truckWeight", "25");
+          //    formItems.setFieldValue('truckWeight', '25');
           //    formItems.resetFields();
           setIsApplicationRecordSelected(true);
           console.log('setDrawerLoading');
@@ -156,6 +159,9 @@ const ContainerDrawerAutovizitData = (props) => {
   const onBRTCargoesDrawerAutovizitClose = () => {
     setIsBRTCargoesDrawerAutovizitVisible(false);
   };
+
+  console.log('child_account: ', child_account);
+  console.log('brt_account: ', brt_account?.data?.mdm_stakeholder);
 
   const drawerOnClose = () => {
     if (formAutoVizit !== null) formAutoVizit.resetFields();
@@ -348,11 +354,11 @@ const ContainerDrawerAutovizitData = (props) => {
       key: 'date',
       render: (text, record) => {
         return record.discharge_event_timestamp ? (
-          <Moment format="DD.MM.YYYY HH:mm">
+          <Moment format='DD.MM.YYYY HH:mm'>
             {gregorianToDate(record.discharge_event_timestamp)}
           </Moment>
         ) : record.created ? (
-          <Moment format="DD.MM.YYYY HH:mm">{gregorianToDate(record.created)}</Moment>
+          <Moment format='DD.MM.YYYY HH:mm'>{gregorianToDate(record.created)}</Moment>
         ) : (
           'no_date'
         );
@@ -407,11 +413,11 @@ const ContainerDrawerAutovizitData = (props) => {
       key: 'date',
       render: (text, record) => {
         return record.discharge_event_timestamp ? (
-          <Moment format="DD.MM.YYYY HH:mm">
+          <Moment format='DD.MM.YYYY HH:mm'>
             {gregorianToDate(record.discharge_event_timestamp)}
           </Moment>
         ) : record.created ? (
-          <Moment format="DD.MM.YYYY HH:mm">{gregorianToDate(record.created)}</Moment>
+          <Moment format='DD.MM.YYYY HH:mm'>{gregorianToDate(record.created)}</Moment>
         ) : (
           'no_date'
         );
@@ -461,41 +467,77 @@ const ContainerDrawerAutovizitData = (props) => {
   ];
   const date_now = dayjs();
 
-  const TypeOfVizitOptions = [
+  const typeOfVizitOptions = [
     {
       value: 'vizit_for_containers',
       label: formatMessage({
-        id: 'core.AutovizitTypeOptions0',
+        id: 'core.Autovizit.TypeOptions0',
         defaultMessage: 'Vizit for Containers',
       }),
       key: '0',
     },
   ];
 
+  const typeOfVizitCompanyOptions = [
+    {
+      value: 'not_selected',
+      label: formatMessage({ id: 'core.Autovizit.TypeCompanyOptionsNotSelected', defaultMessage: "Don't selected" }),
+      key: '0',
+    },
+    {
+      value: 'import',
+      label: formatMessage({ id: 'core.Autovizit.TypeCompanyOptionsImport', defaultMessage: 'Import' }),
+      key: '1',
+    },
+    {
+      value: 'export',
+      label: formatMessage({ id: 'core.Autovizit.TypeCompanyOptionsExport', defaultMessage: 'Export' }),
+      key: '2',
+    },
+    {
+      value: 'double',
+      label: formatMessage({ id: 'core.Autovizit.TypeCompanyOptionsDouble', defaultMessage: 'Double' }),
+      key: '3',
+    }
+  ];
+
+  const docTypeOptions = [
+    {
+      value: 'not_selected',
+      label: formatMessage({ id: 'core.Autovizit.TypeDocOptionsNotSelected', defaultMessage: "Don't selected" }),
+      key: '0',
+    },
+    {
+      value: 'import',
+      label: formatMessage({ id: 'core.Autovizit.TypeDocOptionsPassport', defaultMessage: 'Passport' }),
+      key: '1',
+    },
+  ];
+
   const items = [
     {
       key: '1',
-      label: 'Выберите Таймслот',
-      children: (
+      label: `${formatMessage({ id: 'core.Autovizit.TimeSlot', defaultMessage: 'Time Slot' })}`,
+      children: 
         <Flex vertical>
           <div>
             {timeSlotSelectedStart} -- {timeSlotSelectedEnd}
           </div>
           <Form.Item
-            name="timeSlotDate"
-            label={formatMessage({ id: 'core.Delivery_date', defaultMessage: 'Date/Time' })}
-            rules={[{ required: true, message: 'Please, enter Date/Time!' }]}
-            value={
-              timeSlotDate !== ''
-                ? Number.isInteger(timeSlotDate)
-                  ? dayjs(gregorianToDate(timeSlotDate)).tz('Europe/Moscow')
-                  : dayjs(timeSlotDate)
-                : null
+            name='time_slot_date'
+            label={formatMessage({ id: 'core.Autovizit.EnterTimeSlot', defaultMessage: 'Enter Time Slot (24 hour. Start/finish in 8:00)' })}
+            rules={[{ required: true, message: 'Please, enter Time Slot!' }]}
+            value={timeSlotDate !== '' ?
+              Number.isInteger(timeSlotDate) ?
+                dayjs(gregorianToDate(timeSlotDate)).tz('Europe/Moscow')
+                :
+                dayjs(timeSlotDate)
+              : null
             }
           >
             <DatePicker
-              format="YYYY-MM-DD 08:00"
-              picker="date"
+              format='YYYY-MM-DD 08:00'
+              picker='date'
               showTime={false}
               mode="date"
               onChange={(date, dateString) => {
@@ -509,75 +551,23 @@ const ContainerDrawerAutovizitData = (props) => {
                 const time = new Date(dateString);
                 console.log(time.getTime() - Date.now());
                 if (time.getTime() - Date.now() > 43200) {
-                  const offset = (new Date().getTimezoneOffset() / 60) * -1;
+                  const offset = new Date().getTimezoneOffset()/60*-1;
                   console.log('TimeSlotDate:', timeSlotDate);
                   console.log('Offset: ', offset);
-                  if (timeSlotDate === '') {
+                  if(timeSlotDate === '') {
                     //  dayjs().add(dayjs.duration({'days' : 1}))
-                    console.log(
-                      'Set Offset',
-                      dayjs
-                        .utc(date)
-                        .add(dayjs.duration({ hour: offset - 7 }))
-                        .toDate(),
-                    );
-                    console.log(
-                      'Set Offset',
-                      dayjs
-                        .utc(date)
-                        .add(dayjs.duration({ hour: offset + 8 - 3 }))
-                        .toDate(),
-                    );
-                    setTimeSlotDate(
-                      dateToGregorian(
-                        dayjs
-                          .utc(date)
-                          .add(dayjs.duration({ hour: offset - 3 }))
-                          .toDate(),
-                      ),
-                    );
-                    setTimeSlotSelectedStart(
-                      dayjs
-                        .utc(date)
-                        .add(dayjs.duration({ hour: offset + 8 - 3 }))
-                        .format('DD.MM.YYYY 08:00'),
-                    );
-                    setTimeSlotSelectedEnd(
-                      dayjs
-                        .utc(date)
-                        .add(dayjs.duration({ hour: offset + 8 - 3 + 24 }))
-                        .format('DD.MM.YYYY 08:00'),
-                    );
+                    console.log('Set Offset', dayjs.utc(date).add(dayjs.duration({'hour' : offset - 7})).toDate());
+                    console.log('Set Offset', dayjs.utc(date).add(dayjs.duration({'hour' : offset + 8 - 3})).toDate());
+                    setTimeSlotDate(dateToGregorian(dayjs.utc(date).add(dayjs.duration({'hour' : offset - 3})).toDate()));
+                    setTimeSlotSelectedStart(dayjs.utc(date).add(dayjs.duration({'hour' : offset + 8 - 3})).format('DD.MM.YYYY 08:00'));
+                    setTimeSlotSelectedEnd(dayjs.utc(date).add(dayjs.duration({'hour' : offset + 8 - 3 + 24})).format('DD.MM.YYYY 08:00'));
                   } else {
                     console.log('No set offset: ', dayjs.utc(date).toDate());
-                    console.log(
-                      'No set offset: ',
-                      dayjs.utc(date).add(dayjs.duration({ hour: offset + 8 - 3 })),
-                    );
-                    console.log(
-                      'No set offset: ',
-                      dayjs.utc(date).add(dayjs.duration({ hour: offset + 8 - 3 + 24 })),
-                    );
-                    setTimeSlotDate(
-                      dateToGregorian(
-                        dayjs
-                          .utc(date)
-                          .add(dayjs.duration({ hour: offset - 3 + 8 }))
-                          .toDate(),
-                      ),
-                    );
-                    setTimeSlotSelectedStart(
-                      dayjs
-                        .utc(date)
-                        .add(dayjs.duration({ hour: offset - 3 + 8 }))
-                        .format('DD.MM.YYYY 08:00'),
-                    );
-                    setTimeSlotSelectedEnd(
-                      dayjs
-                        .utc(date)
-                        .add(dayjs.duration({ hour: offset + 8 - 3 + 24 }))
-                        .format('DD.MM.YYYY 08:00'),
-                    );
+                    console.log('No set offset: ', dayjs.utc(date).add(dayjs.duration({'hour' : offset + 8 - 3})));
+                    console.log('No set offset: ', dayjs.utc(date).add(dayjs.duration({'hour' : offset + 8 - 3 + 24})));
+                    setTimeSlotDate(dateToGregorian(dayjs.utc(date).add(dayjs.duration({'hour' : offset - 3 + 8})).toDate()));
+                    setTimeSlotSelectedStart(dayjs.utc(date).add(dayjs.duration({'hour' : offset - 3 + 8})).format('DD.MM.YYYY 08:00'));
+                    setTimeSlotSelectedEnd(dayjs.utc(date).add(dayjs.duration({'hour' : offset + 8 - 3 + 24})).format('DD.MM.YYYY 08:00'));
                   }
                 } else {
                   setTimeSlotDate('');
@@ -592,22 +582,189 @@ const ContainerDrawerAutovizitData = (props) => {
               //  disabled={disabled}
             />
           </Form.Item>
-          'Таймслот (DatePicker c выбором только даты. При выборе указывать временной диапазон сутки
-          с 8 до 8 часов)',
         </Flex>
-      ),
     },
     {
       key: '2',
-      label: 'Организация',
-      children: 'Указываем данные текущей организации заказчика + тип визита',
+      label: `${formatMessage({ id: 'core.Autovizit.Company', defaultMessage: 'Company' })}`,
+      children: 
+        <Row gutter={24}>
+          <Col span={12}>
+            <Form.Item
+              name='company_name'
+              label={formatMessage({ id: 'core.Autovizit.CompanyName', defaultMessage: 'Company Name' })}
+        //  rules={[{ required: true, message: 'Please, enter Date/Time!' }]}
+              value={brt_account?.data?.mdm_stakeholder?.name}
+            >
+              <Input />
+            </Form.Item>
+          </Col>
+          <Col span={12}>
+            <Form.Item
+              name='company_contract'
+              label={formatMessage({ id: 'core.Autovizit.CompanyContract', defaultMessage: 'Company Contract' })}
+        //  rules={[{ required: true, message: 'Please, enter Date/Time!' }]}
+            //  value={brt_account?.data?.mdm_stakeholder?.name}
+            >
+              <Input />
+            </Form.Item>
+          </Col>
+          <Col span={12}>
+            <Form.Item
+              name='company_vizit_type'
+              label={formatMessage({ id: 'core.Autovizit.VizitType', defaultMessage: 'Type of vizit' })}
+              rules={
+                [
+                  { required: true, message: 'Please, select type of vizit!' },
+                  () => ({
+                    validator(rule, value, callBack) {
+                      console.log('Rules check: ', value);
+                      if (value === 'not_selected') {
+                        return Promise.reject('Please, select type of vizit');
+                      }
+                      return Promise.resolve();
+                    },
+                  }),
+                ]}
+            //  value={brt_account?.data?.mdm_stakeholder?.name}
+            >
+              <Select
+                options={typeOfVizitCompanyOptions}
+              />
+            </Form.Item>
+          </Col>
+          <Col span={12}>
+            <Form.Item
+              name='vizit_id'
+              label={formatMessage({ id: 'core.Autovizit.VizitId', defaultMessage: 'Vizit Id' })}
+              value={vizitId}
+            >
+              <Input disabled/>
+            </Form.Item>
+          </Col>
+        </Row>
     },
     {
       key: '3',
-      label: 'Транспорт',
+      label: `${formatMessage({ id: 'core.Autovizit.Transport', defaultMessage: 'Transport' })}`,
       children:
-        'Данные Автомобиля. Можно выбрать из списка (Дроуер) автомобилей.' +
-        'Данные водителя. Можно выбрать из списка или забить вручную',
+        <Flex vertical>
+          <Card>
+            <Row gutter={24}>
+              <Col span={12}>
+                <Form.Item
+                  name='truck'
+                  label={formatMessage({ id: 'core.Autovizit.Truck', defaultMessage: 'Truck' })}
+                  rules={[{ required: true, message: 'Please, enter Date/Time!' }]}
+              //    value={brt_account?.data?.mdm_stakeholder?.name}
+                >
+                  <Input />
+                </Form.Item>
+              </Col>
+              <Col span={12}>
+                <Form.Item
+                  name='trailer'
+                  label={formatMessage({ id: 'core.Autovizit.Trailer', defaultMessage: 'Trailer' })}
+              //    rules={[{ required: true, message: 'Please, enter Date/Time!' }]}
+              //    value={brt_account?.data?.mdm_stakeholder?.name}
+                >
+                  <Input />
+                </Form.Item>
+              </Col>
+            </Row>
+          </Card>
+          <Card title={formatMessage({ id: 'core.Autovizit.Driver', defaultMessage: 'Driver' })}>
+            <Row gutter={24}>
+              <Col span={8}>
+                <Form.Item
+                  name='driver_family'
+                  label={formatMessage({ id: 'core.Autovizit.DriverF', defaultMessage: 'Family name' })}
+                  rules={[{ required: true, message: 'Please, enter driver family name!' }]}
+              //    value={brt_account?.data?.mdm_stakeholder?.name}
+                >
+                  <Input />
+                </Form.Item>
+              </Col>
+              <Col span={8}>
+                <Form.Item
+                  name='driver_name'
+                  label={formatMessage({ id: 'core.Autovizit.DriverN', defaultMessage: 'Name' })}
+                  rules={[{ required: true, message: 'Please, enter driver name!' }]}
+              //    value={brt_account?.data?.mdm_stakeholder?.name}
+                >
+                  <Input />
+                </Form.Item>
+              </Col>
+              <Col span={8}>
+                <Form.Item
+                  name='driver_second_name'
+                  label={formatMessage({ id: 'core.Autovizit.DriverS', defaultMessage: 'Second Name' })}
+              //    rules={[{ required: true, message: 'Please, enter Date/Time!' }]}
+              //    value={brt_account?.data?.mdm_stakeholder?.name}
+                >
+                  <Input />
+                </Form.Item>
+              </Col>
+
+              <Col span={8}>
+                <Form.Item
+                  name='driver_doc_type'
+                  label={formatMessage({ id: 'core.Autovizit.DriverDocType', defaultMessage: 'Document type' })}
+                  rules={
+                    [
+                      { required: true, message: 'Please, select driver document type!' },
+                      () => ({
+                        validator(rule, value, callBack) {
+                          console.log('Rules check: ', value);
+                          if (value === 'not_selected') {
+                            return Promise.reject('Please, select driver document type!');
+                          }
+                          return Promise.resolve();
+                        },
+                      }),
+                    ]}
+                //    value={brt_account?.data?.mdm_stakeholder?.name}
+                >
+                  <Select options={docTypeOptions} />
+                </Form.Item>
+              </Col>
+              <Col span={8}>
+                <Form.Item
+                  name='driver_doc_number'
+                  label={formatMessage({ id: 'core.Autovizit.DriverDocNumber', defaultMessage: 'Document number' })}
+                  rules={[{ required: true, message: 'Please, enter document number!' }]}
+                //    value={brt_account?.data?.mdm_stakeholder?.name}
+                >
+                  <Input />
+                </Form.Item>
+              </Col>
+              <Col span={8}>
+                <Form.Item
+                  name='personal_data_confirm'
+                  label=''
+                  rules={[
+                    { required: true, message: 'Please, confirm personal data use!' },
+                    () => ({
+                      validator(rule, value, callBack) {
+                        console.log('Rules check: ', personalDataCheck);
+                        if (personalDataCheck) {
+                          return Promise.resolve();
+                        }
+                        return Promise.reject('Please, confirm personal data use!');
+                      },
+                    }),]}
+              //    value={brt_account?.data?.mdm_stakeholder?.name}
+                >
+                  <Flex gap='middle'>
+                    <Checkbox checked={personalDataCheck} onChange={(e) => setPersonalDataCheck(e.target.checked)}/>
+                    {formatMessage({ id: 'core.Autovizit.PersonalDataConfirm', defaultMessage: 'Personal data confirm' })}
+                  </Flex>
+                </Form.Item>
+              </Col>
+            </Row>
+          </Card>
+         
+        </Flex>
     },
     {
       key: '99',
@@ -649,7 +806,7 @@ const ContainerDrawerAutovizitData = (props) => {
           </>
         }
         width={isSmallDevice ? '100%' : '75%'}
-        placement="right"
+        placement='right'
         loading={drawerLoading}
         onClose={() => {
           drawerOnClose();
@@ -660,8 +817,18 @@ const ContainerDrawerAutovizitData = (props) => {
         open={isCntDrawerAutovizitVisible}
       >
         <Flex vertical>
-          <Select options={TypeOfVizitOptions} defaultValue="vizit_for_containers" />
-          <Form form={formAutoVizit}>
+          <Select
+            options={typeOfVizitOptions}
+            defaultValue='vizit_for_containers'
+          />
+          <Form
+            form={formAutoVizit}
+            initialValues={{
+              company_name: brt_account?.data?.mdm_stakeholder?.name || '',
+              company_vizit_type: 'not_selected',
+              vizit_id: vizitId,
+            }}
+          >
             <Collapse items={items} defaultActiveKey={['1']} />
           </Form>
         </Flex>
@@ -678,7 +845,7 @@ const ContainerDrawerAutovizitData = (props) => {
           </>
         }
         width={isSmallDevice ? '75%' : '50%'}
-        placement="right"
+        placement='right'
         onClose={onBRTContainersDrawerAutovizitClose}
         open={isBRTContainersDrawerAutovizitVisible}
       >
@@ -706,7 +873,7 @@ const ContainerDrawerAutovizitData = (props) => {
           </>
         }
         width={isSmallDevice ? '75%' : '50%'}
-        placement="right"
+        placement='right'
         onClose={onBRTCargoesDrawerAutovizitClose}
         open={isBRTCargoesDrawerAutovizitVisible}
       >
@@ -733,8 +900,9 @@ const ContainerDrawerAutovizit = (props) => {
   );
 };
 
-export default connect(({ settings, kz_account, child_account }) => ({
+export default connect(({ settings, kz_account, child_account, brt_account }) => ({
   settings,
   kz_account,
   child_account,
+  brt_account,
 }))(ContainerDrawerAutovizit);
