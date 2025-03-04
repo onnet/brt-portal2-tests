@@ -360,7 +360,7 @@ const Autovizit = (props) => {
       key: 'created',
       render: (text, record) => {
         return record?.created ? (
-          <Moment format="YYYY-MM-DD HH:mm">{gregorianToDate(record?.created)}</Moment>
+          <Moment format='YYYY-MM-DD HH:mm'>{gregorianToDate(record?.created)}</Moment>
         ) : null;
       },
       sorter: (a, b) => a.created - b.created,
@@ -381,10 +381,10 @@ const Autovizit = (props) => {
     },
     {
       title: formatMessage({
-        id: 'core.transport_services.Delivery_date',
-        defaultMessage: 'Delivery Date',
+        id: 'core.Autovizit.TimeSlot',
+        defaultMessage: 'Time Slot',
       }),
-      key: 'autovizit_date',
+      key: 'time_slot_date',
       render: (text, record) => (
         <>
           {record.all_data?.timeStart
@@ -405,111 +405,15 @@ const Autovizit = (props) => {
     },
     {
       title: formatMessage({
-        id: 'core.transport_services.SubmissionTime',
-        defaultMessage: 'Submission Time',
-      }),
-      key: 'timeStart',
-      render: (text, record) => (
-        <>
-          {record.all_data?.timeStart
-            ? record.all_data?.timeStart.split(' ')[1]
-              ? record.all_data?.timeStart.split(' ')[1]
-              : record.all_data?.timeStart
-            : record.all_data?.timeStart}
-        </>
-      ),
-      className: (text, record) => {
-        record.delete_mark ? 'textRed' : 'textBlack';
-      },
-      align: 'center',
-    },
-    {
-      title: formatMessage({
-        id: 'core.transport_services.ProductionAddress',
-        defaultMessage: 'Production address',
-      }),
-      key: 'production_address',
-      render: (text, record) => {
-        if (record.all_data?.point1?.point?.ll === '37.437244,56.134545') {
-          return formatMessage({
-            id: 'core.transport_services.TLCBeliyRast',
-            defaultMessage: 'TLC Beliy Rast',
-          });
-        } else {
-          return record.all_data?.point1?.name;
-        }
-      },
-    },
-    {
-      title: formatMessage({
-        id: 'core.transport_services.UnloadingAddress',
-        defaultMessage: 'Unloading address',
-      }),
-      key: 'unloading_address',
-      render: (text, record) => {
-        if (record.all_data?.point2?.point?.ll === '37.437244,56.134545') {
-          return formatMessage({
-            id: 'core.transport_services.TLCBeliyRast',
-            defaultMessage: 'TLC Beliy Rast',
-          });
-        } else {
-          return record.all_data?.point2?.name;
-        }
-      },
-    },
-    {
-      title: formatMessage({
-        id: 'core.transport_services.ContainerDeliveryAddress',
-        defaultMessage: 'Container delivery address',
-      }),
-      key: 'container_delivery_address',
-      render: (text, record) => {
-        if (record.all_data?.point4?.point?.ll === '37.437244,56.134545') {
-          return formatMessage({
-            id: 'core.transport_services.TLCBeliyRast',
-            defaultMessage: 'TLC Beliy Rast',
-          });
-        } else {
-          return record.all_data?.point4?.name;
-        }
-      },
-    },
-    /*    {
-      title: formatMessage({ id: 'core.Weight', defaultMessage: 'Weight' }),
-      key: 'brutto_weight',
-      render: (text, record) => record.all_data?.truckWeight,
-    }, */
-    /*    {
-      title: formatMessage({ id: 'core.Length', defaultMessage: 'Length' }),
-      key: 'cnt_length',
-      render: (text, record) => record.all_data?.truckLength,
-    }, */
-    {
-      title: formatMessage({
-        id: 'core.transport_services.AdvancedDeliveryAddress',
-        defaultMessage: 'Advanced unloading address',
-      }),
-      key: 'adv_container_delivery_address',
-      render: (text, record) => {
-        return record.all_data?.point3?.name;
-      },
-    },
-    {
-      title: formatMessage({ id: 'core.Comment', defaultMessage: 'Comment' }),
-      key: 'comment',
-      render: (text, record) => record.all_data?.comment || '',
-    },
-    {
-      title: formatMessage({
         id: 'core.transport_services.LastEditDate',
         defaultMessage: 'Edited Date',
       }),
       key: 'modified',
       render: (text, record) =>
         record?.modified ? (
-          <Moment format="YYYY-MM-DD HH:mm">{gregorianToDate(record?.modified)}</Moment>
+          <Moment format='YYYY-MM-DD HH:mm'>{gregorianToDate(record?.modified)}</Moment>
         ) : record?.created ? (
-          <Moment format="YYYY-MM-DD HH:mm">{gregorianToDate(record?.created)}</Moment>
+          <Moment format='YYYY-MM-DD HH:mm'>{gregorianToDate(record?.created)}</Moment>
         ) : null,
       sorter: (a, b) => a.modified - b.modified,
       align: 'center',
@@ -523,279 +427,6 @@ const Autovizit = (props) => {
     },
   ];
 
-  const columns_containers = [
-    /*    {
-      title: formatMessage({
-        id: 'core.Container',
-        defaultMessage: 'Container',
-      }),
-      key: 'container_name',
-      render: (text, record) => {
-        return (
-          <div style={{ color: redux_state.settings.primaryColor, cursor: 'pointer' }}>
-            {record.name}
-          </div>
-        );
-      },
-      onCell: (record) => {
-        return {
-          onClick: () => {
-            setSelectedContainerForApp(dataSourceApp.find((x) => x.id === record.app_id));
-            onDrawerContainerOpen(record);
-          },
-        };
-      },
-    }, */
-    {
-      title: formatMessage({
-        id: 'core.transport_services.DeliveryCompany',
-        defaultMessage: 'Delivery Company',
-      }),
-      key: 'delivery_company',
-      dataIndex: 'delivery_company',
-      render: (text, record) => (
-        <div style={{ color: redux_state.settings.primaryColor, cursor: 'pointer' }}>
-          {record.delivery_company || (
-            <Tooltip
-              title={formatMessage({
-                id: 'core.transport_services.TTDeliveryRequest',
-                defaultMessage: 'Send delivery request',
-              })}
-            >
-              <TruckOutlined
-                style={{ color: settings.primaryColor, marginLeft: '1em' }}
-                hidden={
-                  dataSourceApp.find((x) => x.id === record.app_id).application_state ===
-                    'request' ||
-                  dataSourceApp.find((x) => x.id === record.app_id).application_state === 'in_work'
-                }
-              />
-            </Tooltip>
-          )}
-        </div>
-      ),
-      onCell: (record) => {
-        return {
-          onClick: () => {
-            const recordApp = dataSourceApp.find((x) => x.id === record.app_id);
-            if (
-              recordApp.all_data?.container &&
-              recordApp.application_state !== 'request' &&
-              recordApp.application_state !== 'in_work'
-            ) {
-              if (recordApp.containers && Array.isArray(recordApp.containers)) {
-                console.log(recordApp);
-                setSelectedContainerForApp(recordApp);
-                onDrawerContainerOpen(record);
-              }
-            } else if (recordApp.all_data?.cargo) {
-              console.log('Cargo selected', recordApp);
-              //  setSelectedContainerForApp(dataSourceApp.find((x) => x.id === record.app_id));
-              //  onDrawerCargoOpen(record.cargoes);
-            } else {
-              console.log("Haven't containers and cargoes", recordApp);
-            }
-          },
-        };
-      },
-    },
-    {
-      title: formatMessage({
-        id: 'core.transport_services.DriverFIO',
-        defaultMessage: 'Driver FIO',
-      }),
-      key: 'driver_fio',
-      render: (text, record) => record.driver_fio || '',
-    },
-    {
-      title: formatMessage({
-        id: 'core.transport_services.DriverPhone',
-        defaultMessage: 'Driver Phone',
-      }),
-      key: 'driver_phone',
-      render: (text, record) => record.driver_phone || '',
-    },
-    {
-      title: formatMessage({
-        id: 'core.transport_services.DriverData',
-        defaultMessage: 'Driver Data',
-      }),
-      key: 'driver_data',
-      render: (text, record) => record.driver_data || '',
-    },
-    {
-      title: formatMessage({ id: 'core.TruckNumber', defaultMessage: 'Truck #' }),
-      key: 'truck_number',
-      render: (text, record) => record.truck_number || '',
-    },
-    {
-      title: formatMessage({ id: 'core.PaymentOrder', defaultMessage: 'Payment order #' }),
-      key: 'payment_order',
-      render: (text, record) => record.payment_order || '',
-    },
-    {
-      title: formatMessage({ id: 'core.LoadUnload', defaultMessage: 'Load/Unload' }),
-      key: 'load_unload',
-      render: (text, record) => {
-        if (record.load_unload === 'load')
-          return formatMessage({ id: 'core.Load', defaultMessage: 'Load' });
-        if (record.load_unload === 'unload')
-          return formatMessage({ id: 'core.Unload', defaultMessage: 'Unload' });
-        if (record.load_unload === 'not_set') return '';
-        return record.load_unload || '';
-      },
-    },
-    {
-      title: formatMessage({ id: 'core.ContainerDLength', defaultMessage: 'Container Length' }),
-      key: 'cnt_length',
-      render: (text, record) => record.length,
-    },
-    {
-      title: formatMessage({ id: 'core.DeliveryCargoName', defaultMessage: 'Cargo Name' }),
-      key: 'cargo_name',
-      dataIndex: 'cargo_name',
-      render: (text, record) => record.cargo_name,
-      hidden: true,
-    },
-    {
-      title: formatMessage({ id: 'core.DeliveryCargoCost', defaultMessage: 'Cargo Cost' }),
-      key: 'cargo_cost',
-      dataIndex: 'cargo_cost',
-      render: (text, record) => record.cargo_cost,
-      hidden: true,
-    },
-    {
-      title: formatMessage({ id: 'core.EmptyLoaded', defaultMessage: 'Empty/Loaded' }),
-      key: 'empty_loaded',
-      render: (text, record) => {
-        if (record.empty_load === 'empty')
-          return formatMessage({ id: 'core.Empty', defaultMessage: 'Empty' });
-        if (record.empty_load === 'loaded')
-          return formatMessage({ id: 'core.Loaded', defaultMessage: 'Loaded' });
-        if (record.empty_load === 'not_set') return '';
-        return record.empty_load || '';
-      },
-    },
-    {
-      title: formatMessage({
-        id: 'core.DeliveryContainerWeight',
-        defaultMessage: 'Cargo Weight',
-      }),
-      key: 'cnt_weight',
-      dataIndex: 'cnt_weight',
-      render: (text, record) => record.cargo_weight,
-      hidden: (text, record) => record.cargo_weight === undefined || record.cargo_weight === '',
-    },
-    {
-      title: formatMessage({ id: 'core.Bid', defaultMessage: 'Bid' }),
-      key: 'bid',
-      render: (text, record) => (
-        <div style={{ color: redux_state.settings.primaryColor, cursor: 'pointer' }}>
-          {record.bid || (
-            <Tooltip
-              title={formatMessage({
-                id: 'core.Bid',
-                defaultMessage: 'Bid',
-              })}
-            >
-              <EditOutlined
-                style={{ color: settings.primaryColor, marginLeft: '1em' }}
-                hidden={
-                  dataSourceApp.find((x) => x.id === record.app_id).application_state ===
-                    'request' ||
-                  dataSourceApp.find((x) => x.id === record.app_id).application_state === 'in_work'
-                }
-              />
-            </Tooltip>
-          )}
-        </div>
-      ),
-      onCell: (record) => {
-        return {
-          onClick: () => {
-            const recordApp = dataSourceApp.find((x) => x.id === record.app_id);
-            if (
-              recordApp.all_data?.container &&
-              recordApp.application_state !== 'request' &&
-              recordApp.application_state !== 'in_work'
-            ) {
-              if (recordApp.containers && Array.isArray(recordApp.containers)) {
-                setSelectedContainerForApp(recordApp);
-                onDrawerPaymentContainerOpen(record);
-              }
-            } else if (recordApp.all_data?.cargo) {
-              console.log('Cargo selected', record);
-              //  setSelectedContainerForApp(dataSourceApp.find((x) => x.id === record.app_id));
-              //  onDrawerCargoOpen(record.cargoes);
-            } else {
-              console.log("Haven't containers and cargoes", record);
-            }
-          },
-        };
-      },
-    },
-    {
-      title: formatMessage({ id: 'core.DowntimeHour', defaultMessage: 'Downtime' }),
-      key: 'downtime_hour',
-      render: (text, record) => record.downtime_hour || '',
-    },
-    {
-      title: formatMessage({ id: 'core.DowntimeSumm', defaultMessage: 'Downtime / Summ' }),
-      key: 'downtime_summ',
-      render: (text, record) => record.downtime_summ || '',
-    },
-    {
-      title: formatMessage({ id: 'core.Overload', defaultMessage: 'Overload' }),
-      key: 'overload',
-      render: (text, record) => record.overload || '',
-    },
-    {
-      title: formatMessage({ id: 'core.OverloadSumm', defaultMessage: 'Overload / Summ' }),
-      key: 'overload_summ',
-      render: (text, record) => record.overload_summ || '',
-    },
-    {
-      title: formatMessage({ id: 'core.AdvAddressSumm', defaultMessage: 'Advanced Address Summ' }),
-      key: 'adv_address_summ',
-      render: (text, record) => record.adv_address_summ || '',
-    },
-    {
-      title: formatMessage({ id: 'core.Income', defaultMessage: 'Income' }),
-      key: 'income',
-      render: (text, record) => record.income || '',
-    },
-    {
-      title: formatMessage({ id: 'core.Consumption', defaultMessage: 'Consumption' }),
-      key: 'consumption',
-      render: (text, record) => record.consumption || '',
-    },
-    {
-      title: formatMessage({ id: 'core.Invoice', defaultMessage: 'Invoice #' }),
-      key: 'invoice',
-      render: (text, record) => record.invoice || '',
-    },
-    {
-      title: formatMessage({ id: 'core.UPDDate', defaultMessage: 'UPD, Date' }),
-      key: 'upd_date',
-      render: (text, record) => record.upd_date || '',
-    },
-    {
-      title: formatMessage({ id: 'core.Profit', defaultMessage: 'Profit' }),
-      key: 'profit',
-      render: (text, record) => record.profit || '',
-    },
-    /*    {
-      title: formatMessage({ id: 'core.Comment', defaultMessage: 'Comment' }),
-      key: 'comment',
-      render: (text, record) => record.comment || '',
-    }, */
-    /*    {
-      title: formatMessage({ id: 'core.ContainerDWeight', defaultMessage: 'Container Weight' }),
-      key: 'brutto_weight',
-      render: (text, record) => record.brutto_weight,
-    } */
-  ];
-
   return (
     <PageContainer
       breadcrumb={false}
@@ -804,14 +435,14 @@ const Autovizit = (props) => {
         defaultMessage: 'Autovizit applications',
       })}
       extra={<PageContainerExtra />}
-      key="pagewrapper"
+      key='pagewrapper'
     >
       <Card
         hoverable
         className={styles.card}
         {...cardProps}
         title={
-          <Flex wrap gap="small" align="center">
+          <Flex wrap gap='small' align='center'>
             {!isSmallDevice ? (
               <>
                 <span style={{ marginLeft: '0.5em', display: 'inline-flex' }}>
@@ -821,17 +452,17 @@ const Autovizit = (props) => {
                   })}
                 </span>{' '}
                 <Radio.Group
-                  defaultValue="created"
-                  buttonStyle="solid"
+                  defaultValue='created'
+                  buttonStyle='solid'
                   onChange={(e) => setOrderBy(e.target.value)}
                 >
-                  <Radio.Button value="created">
+                  <Radio.Button value='created'>
                     {formatMessage({
                       id: 'core.byCreate',
                       defaultMessage: 'created',
                     })}
                   </Radio.Button>
-                  <Radio.Button value="delivery">
+                  <Radio.Button value='delivery'>
                     {formatMessage({
                       id: 'core.byDelivery',
                       defaultMessage: 'delivery',
@@ -839,7 +470,7 @@ const Autovizit = (props) => {
                   </Radio.Button>
                 </Radio.Group>
                 <RangePicker
-                  format="DD.MM.YYYY"
+                  format='DD.MM.YYYY'
                   style={{ marginLeft: '1em', display: 'inline-flex' }}
                   onChange={onRangeChange}
                   defaultValue={[dayjs().subtract(1, 'month'), dayjs()]}
@@ -865,43 +496,16 @@ const Autovizit = (props) => {
           </Flex>
         }
       >
-        <Card.Meta key="delivery_applications" />
+        <Card.Meta key='delivery_applications' />
         <Table
           pagination={false}
           showHeader
-          size="small"
+          size='small'
           scroll={{ x: true }}
-          key="transport_services_table"
+          key='transport_services_table'
           rowKey={(record) => `request_${record.id}`}
           columns={columns_applications}
           loading={dataSourceLoading}
-          expandable={{
-            expandedRowRender: (record) => {
-              if (record.containers) {
-                for (let i = 0; i < record.containers.length; i++) {
-                  record.containers[i].app_id = record.id;
-                }
-              }
-              return (
-                <Table
-                  pagination={false}
-                  //    showHeader
-                  size="small"
-                  scroll={{ x: true }}
-                  key={`container_${record.id}`}
-                  rowKey={(record) => `request_${record.id}`}
-                  dataSource={record.containers?.length > 0 ? record.containers.slice(0, 1) : []}
-                  columns={columns_containers}
-                />
-              );
-            },
-            rowExpandable: (record) => true,
-            //    onExpand: (expanded, record) => {
-            //      console.log(expanded);
-            //      if (expanded) setSelectedContainerForApp(record);
-            //      else setSelectedContainerForApp(false);
-            //    },
-          }}
           dataSource={dataSourceApp}
         />
 
