@@ -360,7 +360,7 @@ const Autovizit = (props) => {
       key: 'created',
       render: (text, record) => {
         return record?.created ? (
-          <Moment format='YYYY-MM-DD HH:mm'>{gregorianToDate(record?.created)}</Moment>
+          <Moment format="YYYY-MM-DD HH:mm">{gregorianToDate(record?.created)}</Moment>
         ) : null;
       },
       sorter: (a, b) => a.created - b.created,
@@ -411,9 +411,9 @@ const Autovizit = (props) => {
       key: 'modified',
       render: (text, record) =>
         record?.modified ? (
-          <Moment format='YYYY-MM-DD HH:mm'>{gregorianToDate(record?.modified)}</Moment>
+          <Moment format="YYYY-MM-DD HH:mm">{gregorianToDate(record?.modified)}</Moment>
         ) : record?.created ? (
-          <Moment format='YYYY-MM-DD HH:mm'>{gregorianToDate(record?.created)}</Moment>
+          <Moment format="YYYY-MM-DD HH:mm">{gregorianToDate(record?.created)}</Moment>
         ) : null,
       sorter: (a, b) => a.modified - b.modified,
       align: 'center',
@@ -435,14 +435,14 @@ const Autovizit = (props) => {
         defaultMessage: 'Autovizit applications',
       })}
       extra={<PageContainerExtra />}
-      key='pagewrapper'
+      key="pagewrapper"
     >
       <Card
         hoverable
         className={styles.card}
         {...cardProps}
         title={
-          <Flex wrap gap='small' align='center'>
+          <Flex wrap gap="small" align="center">
             {!isSmallDevice ? (
               <>
                 <span style={{ marginLeft: '0.5em', display: 'inline-flex' }}>
@@ -452,17 +452,17 @@ const Autovizit = (props) => {
                   })}
                 </span>{' '}
                 <Radio.Group
-                  defaultValue='created'
-                  buttonStyle='solid'
+                  defaultValue="created"
+                  buttonStyle="solid"
                   onChange={(e) => setOrderBy(e.target.value)}
                 >
-                  <Radio.Button value='created'>
+                  <Radio.Button value="created">
                     {formatMessage({
                       id: 'core.byCreate',
                       defaultMessage: 'created',
                     })}
                   </Radio.Button>
-                  <Radio.Button value='delivery'>
+                  <Radio.Button value="delivery">
                     {formatMessage({
                       id: 'core.byDelivery',
                       defaultMessage: 'delivery',
@@ -470,7 +470,7 @@ const Autovizit = (props) => {
                   </Radio.Button>
                 </Radio.Group>
                 <RangePicker
-                  format='DD.MM.YYYY'
+                  format="DD.MM.YYYY"
                   style={{ marginLeft: '1em', display: 'inline-flex' }}
                   onChange={onRangeChange}
                   defaultValue={[dayjs().subtract(1, 'month'), dayjs()]}
@@ -496,13 +496,13 @@ const Autovizit = (props) => {
           </Flex>
         }
       >
-        <Card.Meta key='delivery_applications' />
+        <Card.Meta key="delivery_applications" />
         <Table
           pagination={false}
           showHeader
-          size='small'
+          size="small"
           scroll={{ x: true }}
-          key='transport_services_table'
+          key="transport_services_table"
           rowKey={(record) => `request_${record.id}`}
           columns={columns_applications}
           loading={dataSourceLoading}
