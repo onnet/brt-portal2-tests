@@ -635,7 +635,7 @@ const PaymentServicesDrawerData = (props) => {
           >
             <Input />
           </Form.Item> */}
-          { selectedContainer.application_state !== 'closed' ?
+          {selectedContainer.application_state !== 'closed' ? (
             <Form.Item shouldUpdate>
               {() => (
                 <Button
@@ -647,8 +647,9 @@ const PaymentServicesDrawerData = (props) => {
                 </Button>
               )}
             </Form.Item>
-            : <></>
-          }
+          ) : (
+            <></>
+          )}
         </Form>
       </Card>
     </Drawer>

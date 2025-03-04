@@ -4,7 +4,7 @@ import {
 } from '@/pages/brt-portal/services/zbrt';
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import { DeleteOutlined } from '@ant-design/icons';
-import { App, Button, Drawer, Form, Tooltip, Collapse, Flex, Select, Input, DatePicker, Row, Col, Card } from 'antd';
+import { App, Button, Drawer, Form, Tooltip, Collapse, Flex, Select, Input, DatePicker, Row, Col, Card, Checkbox } from 'antd';
 import { useEffect, useState } from 'react';
 import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
@@ -16,7 +16,6 @@ import dayjs from 'dayjs';
 import utc from 'dayjs/plugin/utc';
 import timezone from 'dayjs/plugin/timezone';
 import duration from 'dayjs/plugin/duration';
-import { Checkbox } from 'antd';
 
 const ContainerDrawerAutovizitData = (props) => {
   console.log(props);
@@ -61,7 +60,7 @@ const ContainerDrawerAutovizitData = (props) => {
   const [timeSlotSelectedStart, setTimeSlotSelectedStart] = useState('');
   const [timeSlotSelectedEnd, setTimeSlotSelectedEnd] = useState('');
   const [vizitId, setVizitId] = useState('WZ000000');
-  const [personalDataCheck, setPersonalDataCheck] = useState('WZ000000');
+  const [personalDataCheck, setPersonalDataCheck] = useState(false);
 
   const [formAutoVizit] = Form.useForm();
   dayjs.extend(utc);
@@ -471,9 +470,12 @@ const ContainerDrawerAutovizitData = (props) => {
   const typeOfVizitOptions = [
     {
       value: 'vizit_for_containers',
-      label: formatMessage({ id: 'core.Autovizit.TypeOptions0', defaultMessage: 'Vizit for Containers' }),
+      label: formatMessage({
+        id: 'core.Autovizit.TypeOptions0',
+        defaultMessage: 'Vizit for Containers',
+      }),
       key: '0',
-    }
+    },
   ];
 
   const typeOfVizitCompanyOptions = [
@@ -518,7 +520,9 @@ const ContainerDrawerAutovizitData = (props) => {
       label: `${formatMessage({ id: 'core.Autovizit.TimeSlot', defaultMessage: 'Time Slot' })}`,
       children: 
         <Flex vertical>
-          <div>{timeSlotSelectedStart} -- {timeSlotSelectedEnd}</div>
+          <div>
+            {timeSlotSelectedStart} -- {timeSlotSelectedEnd}
+          </div>
           <Form.Item
             name='time_slot_date'
             label={formatMessage({ id: 'core.Autovizit.EnterTimeSlot', defaultMessage: 'Enter Time Slot (24 hour. Start/finish in 8:00)' })}
@@ -535,12 +539,15 @@ const ContainerDrawerAutovizitData = (props) => {
               format='YYYY-MM-DD 08:00'
               picker='date'
               showTime={false}
-              mode='date'
+              mode="date"
               onChange={(date, dateString) => {
                 console.log('delivery_datetime: ', dateString);
                 console.log('delivery_date: ', dayjs.utc(date));
                 console.log('delivery_date_toDate(): ', dayjs.utc(date).toDate());
-                console.log('delivery_date_ToGregorian: ', dateToGregorian(dayjs.utc(date).toDate()));
+                console.log(
+                  'delivery_date_ToGregorian: ',
+                  dateToGregorian(dayjs.utc(date).toDate()),
+                );
                 const time = new Date(dateString);
                 console.log(time.getTime() - Date.now());
                 if (time.getTime() - Date.now() > 43200) {
@@ -571,11 +578,10 @@ const ContainerDrawerAutovizitData = (props) => {
                 }
               }}
               minDate={date_now.add(1, 'day')}
-            //  showTime={{ use12Hours: false }}
+              //  showTime={{ use12Hours: false }}
               //  disabled={disabled}
             />
           </Form.Item>
-        {/*  'Таймслот (DatePicker c выбором только даты. При выборе указывать временной диапазон сутки с 8 до 8 часов)', */}
         </Flex>
     },
     {
@@ -766,7 +772,7 @@ const ContainerDrawerAutovizitData = (props) => {
         id: 'core.Autovizit.SelectContainers',
         defaultMessage: 'Select Containers',
       }),
-      children: 
+      children: (
         <AddContainerOrCargoes
           cntCardDisplay={cntCardDisplay}
           cntSelectedData={cntSelectedData}
@@ -781,7 +787,8 @@ const ContainerDrawerAutovizitData = (props) => {
           setIsBRTContainersDrawerAutovizitVisible={setIsBRTContainersDrawerAutovizitVisible}
           applicationState={applicationState}
           stateList={stateList}
-        />,
+        />
+      ),
     },
   ];
 

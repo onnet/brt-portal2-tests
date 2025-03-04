@@ -42,6 +42,7 @@ export default {
   'core.select': 'Select',
   'core.Container_changes_log': 'Containers changes log',
   'core.Container_disposition': 'Container disposition',
+  'core.Container_disposition_v2': 'Container disposition v2',
   'core.andReasonForChange': 'and reason for the change',
   'core.Manually_added_services': 'Manually added services',
   'core.New_messages': 'New messages',

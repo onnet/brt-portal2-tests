@@ -31,6 +31,16 @@ export default (api: IApi) => {
   api.addHTMLLinks(() => [{ rel: 'stylesheet', type: 'text/css', href: '/brtp/css/adaptive.css' }]);
   api.addHTMLLinks(() => [{ rel: 'icon', type: 'image/x-icon', href: '/brtp/favicon.png' }]);
 
+  api.addHTMLLinks(() => [
+    {
+      rel: 'stylesheet',
+      type: 'text/css',
+      href: 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css',
+      integrity: 'sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=',
+      crossorigin: '',
+    },
+  ]);
+
   api.modifyHTML(($, { path }) => {
     $('#root').addClass('root-maybe-short-page');
     return $;
@@ -68,6 +78,15 @@ export default (api: IApi) => {
         display: flex;
         flex: 1;
         flex-direction: column;
+      }
+ `,
+  ]);
+
+  api.addHTMLStyles(() => [
+    `
+      .leaflet-container {
+        height: 100vh;
+        width: 100wh;
       }
  `,
   ]);

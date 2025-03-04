@@ -1,6 +1,6 @@
 import styles from '@/pages/brt-portal/style.less';
-import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import { cardProps } from '@/pages/brt-portal/utils/props';
+import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import {
   CheckCircleOutlined,
   CloseCircleOutlined,
@@ -23,9 +23,9 @@ import {
   Table,
 } from 'antd';
 import dayjs from 'dayjs';
-import utc from 'dayjs/plugin/utc';
-import timezone from 'dayjs/plugin/timezone';
 import duration from 'dayjs/plugin/duration';
+import timezone from 'dayjs/plugin/timezone';
+import utc from 'dayjs/plugin/utc';
 import { useEffect, useState } from 'react';
 import { connect, useIntl } from 'umi';
 import Map from '../../utils/map1';
@@ -238,8 +238,12 @@ const Items = (props) => {
     deliveryMode: 'truck',
     truckWeight: truckWeight,
     truckLength: truckLength,
-    timeStart: timeStart !== '' ?
-                    Number.isInteger(timeStart) ? dayjs(gregorianToDate(timeStart)).tz('Europe/Moscow') : dayjs(timeStart) : null,
+    timeStart:
+      timeStart !== ''
+        ? Number.isInteger(timeStart)
+          ? dayjs(gregorianToDate(timeStart)).tz('Europe/Moscow')
+          : dayjs(timeStart)
+        : null,
     downtimePoint1: downtimePoint1,
     downtimePoint2: downtimePoint2,
     downtimePoint3: downtimePoint3,
@@ -524,9 +528,14 @@ const Items = (props) => {
                   name="timeStart"
                   label={formatMessage({ id: 'core.Delivery_date', defaultMessage: 'Date/Time' })}
                   rules={[{ required: true, message: 'Please, enter Date/Time!' }]}
-                  value={timeStart !== '' ?
-                    Number.isInteger(timeStart) ? dayjs(gregorianToDate(timeStart)).tz('Europe/Moscow') : dayjs(timeStart) : null}
-                //  getValueProps={(value) => ({ value: value ? Number.isInteger(value) ? dayjs(gregorianToDate(value)).tz('Europe/Moscow') : value : '' })}
+                  value={
+                    timeStart !== ''
+                      ? Number.isInteger(timeStart)
+                        ? dayjs(gregorianToDate(timeStart)).tz('Europe/Moscow')
+                        : dayjs(timeStart)
+                      : null
+                  }
+                  //  getValueProps={(value) => ({ value: value ? Number.isInteger(value) ? dayjs(gregorianToDate(value)).tz('Europe/Moscow') : value : '' })}
                 >
                   <DatePicker
                     // ref={refDatePicker}
@@ -535,19 +544,35 @@ const Items = (props) => {
                       console.log('delivery_datetime: ', dateString);
                       console.log('delivery_date: ', dayjs.utc(date));
                       console.log('delivery_date_toDate(): ', dayjs.utc(date).toDate());
-                      console.log('delivery_date_ToGregorian: ', dateToGregorian(dayjs.utc(date).toDate()));
+                      console.log(
+                        'delivery_date_ToGregorian: ',
+                        dateToGregorian(dayjs.utc(date).toDate()),
+                      );
                       const time = new Date(dateString);
                       console.log(time.getTime() - Date.now());
                       if (time.getTime() - Date.now() > 43200) {
-                        const offset = new Date().getTimezoneOffset()/60*-1;
-                        console.log("TimeStart:", timeStart);
-                        console.log("Offset: ", offset);
-                        if(timeStart === '') {
-                        //  dayjs().add(dayjs.duration({'days' : 1}))
-                          console.log("Set Offset", dayjs.utc(date).add(dayjs.duration({'hour' : offset - 3})).toDate());
-                          setTimeStart(dateToGregorian(dayjs.utc(date).add(dayjs.duration({'hour' : offset - 3})).toDate()));
+                        const offset = (new Date().getTimezoneOffset() / 60) * -1;
+                        console.log('TimeStart:', timeStart);
+                        console.log('Offset: ', offset);
+                        if (timeStart === '') {
+                          //  dayjs().add(dayjs.duration({'days' : 1}))
+                          console.log(
+                            'Set Offset',
+                            dayjs
+                              .utc(date)
+                              .add(dayjs.duration({ hour: offset - 3 }))
+                              .toDate(),
+                          );
+                          setTimeStart(
+                            dateToGregorian(
+                              dayjs
+                                .utc(date)
+                                .add(dayjs.duration({ hour: offset - 3 }))
+                                .toDate(),
+                            ),
+                          );
                         } else {
-                          console.log("No set offset");
+                          console.log('No set offset');
                           setTimeStart(dateToGregorian(dayjs.utc(date).toDate()));
                         }
                       } else {
@@ -557,9 +582,9 @@ const Items = (props) => {
                       }
                     }}
                     minDate={date_now.add(1, 'day')}
-                //    value={timeStart !== '' ?
-                //      Number.isInteger(timeStart) ? dayjs(gregorianToDate(timeStart)) : dayjs(timeStart) : null}
-                //    getValueProps={(value) => ({ value: value ? Number.isInteger(value) ? dayjs(gregorianToDate(value)) : value : '' })}
+                    //    value={timeStart !== '' ?
+                    //      Number.isInteger(timeStart) ? dayjs(gregorianToDate(timeStart)) : dayjs(timeStart) : null}
+                    //    getValueProps={(value) => ({ value: value ? Number.isInteger(value) ? dayjs(gregorianToDate(value)) : value : '' })}
                     showTime={{ use12Hours: false }}
                     disabled={disabled}
                   />

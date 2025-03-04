@@ -1,7 +1,13 @@
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
-import { EditOutlined, PlusCircleOutlined, TruckOutlined, PercentageOutlined, CloseCircleOutlined } from '@ant-design/icons';
+import {
+  CloseCircleOutlined,
+  EditOutlined,
+  PercentageOutlined,
+  PlusCircleOutlined,
+  TruckOutlined,
+} from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
-import { Card, DatePicker, Flex, Radio, Table, Tooltip, Popconfirm, message } from 'antd';
+import { Card, DatePicker, Flex, Popconfirm, Radio, Table, Tooltip, message } from 'antd';
 import { useEffect, useState } from 'react';
 import { connect, useIntl } from 'umi';
 //import ContainerDrawer from './components/ContainerDrawer';
@@ -10,10 +16,12 @@ import { cardProps } from '@/pages/brt-portal/utils/props';
 import dayjs from 'dayjs';
 import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
-import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
 import { getDvaApp } from 'umi';
-import { zbrtLastMileDeliveryApplications, zbrtLastMileDeliveryApplication } from '../../services/zbrt'; // Поменять на другой запрос
+import {
+  zbrtLastMileDeliveryApplication,
+  zbrtLastMileDeliveryApplications,
+} from '../../services/zbrt'; // Поменять на другой запрос
 import ContainerDrawerDelivery from '../components/ContainerDrawerDelivery';
 import DownloadDeliveryXLSX from '../components/DownloadDeliveryXLSX';
 import PageContainerExtra from '../components/PageContainerExtra';
@@ -145,7 +153,7 @@ const TransportServices = (props) => {
     ],
   ]);
 
-/*"ACCEPTED" - "ГП принята водителем"
+  /*"ACCEPTED" - "ГП принята водителем"
 "ARRIVED_LADING" - "Прибыл для получения контейнера"
 "DEPARTED_LADING" - "Получил контейнер и убыл"
 "ARRIVED_UNLADING" - "Прибыл для разгрузки"
@@ -241,40 +249,45 @@ const TransportServices = (props) => {
     //  ['in_work', 'commited', 'processing', 'success', 'closed', 'canceled'];
     //  applicationDataBag.application_state = 'closed';
     //  applicationDataBag.all_data.container = selectedApplication.all_data.container;
-      console.log('Close applicationDataBag: ', application);
+    console.log('Close applicationDataBag: ', application);
     //  if (applicationDataBag.containers.length > 0) applicationDataBag.containers[0].income = income;
     //  if (applicationDataBag.cargoes.length > 0) applicationDataBag.cargoes[0].income = income;
-      zbrtLastMileDeliveryApplication({
-        account_id: application.account_id,
-        application_id: application.id,
-        method: 'POST',
-        data:
-          {'application_state': 'closed',
-           'id': application.id,
-           'account_id': application.account_id},
-      }).then((result) => {
-        console.log('zbrtLastMileDeliveryApplication result: ', result);
-        message.success(
-          formatMessage({
-            id: 'core.RequestSent',
-            defaultMessage: 'Request Sent',
-          }) + '!',
-        );
-        SetAppListState();
-      });
-    };
+    zbrtLastMileDeliveryApplication({
+      account_id: application.account_id,
+      application_id: application.id,
+      method: 'POST',
+      data: { application_state: 'closed', id: application.id, account_id: application.account_id },
+    }).then((result) => {
+      console.log('zbrtLastMileDeliveryApplication result: ', result);
+      message.success(
+        formatMessage({
+          id: 'core.RequestSent',
+          defaultMessage: 'Request Sent',
+        }) + '!',
+      );
+      SetAppListState();
+    });
+  };
 
   function onRangeChange(value, dateString) {
     if (value) {
       const dSS = dateString[0].split('.');
       const dSE = dateString[1].split('.');
       //  console.log(dateToGregorian(value[0].startOf('day').toDate));
-      const CreatedFrom = dateToGregorian(dayjs.utc(`${dSS[2]}-${dSS[1]}-${dSS[0]}`).startOf('day').toDate());
-      const CreatedTo = dateToGregorian(dayjs.utc(`${dSE[2]}-${dSE[1]}-${dSE[0]}`).endOf('day').toDate());
-      console.log(dateToGregorian(dayjs.utc(`${dSS[2]}-${dSS[1]}-${dSS[0]}`).startOf('day').toDate()));
-      console.log(dateToGregorian(dayjs.utc(`${dSE[2]}-${dSE[1]}-${dSE[0]}`).endOf('day').toDate()));
+      const CreatedFrom = dateToGregorian(
+        dayjs.utc(`${dSS[2]}-${dSS[1]}-${dSS[0]}`).startOf('day').toDate(),
+      );
+      const CreatedTo = dateToGregorian(
+        dayjs.utc(`${dSE[2]}-${dSE[1]}-${dSE[0]}`).endOf('day').toDate(),
+      );
+      console.log(
+        dateToGregorian(dayjs.utc(`${dSS[2]}-${dSS[1]}-${dSS[0]}`).startOf('day').toDate()),
+      );
+      console.log(
+        dateToGregorian(dayjs.utc(`${dSE[2]}-${dSE[1]}-${dSE[0]}`).endOf('day').toDate()),
+      );
       if (CreatedTo - CreatedFrom > 2682000) {
-        setCreatedFrom(CreatedTo - 2681999)
+        setCreatedFrom(CreatedTo - 2681999);
       } else {
         setCreatedFrom(CreatedFrom);
       }
@@ -290,7 +303,7 @@ const TransportServices = (props) => {
 
   const onDrawerContainerOpen = (record) => {
     setSelectedApplicationContainer(record);
-    console.log("setIsCntDrawerDeliveryContainerVisible: ", isCntDrawerDeliveryContainerVisible);
+    console.log('setIsCntDrawerDeliveryContainerVisible: ', isCntDrawerDeliveryContainerVisible);
     setIsCntDrawerDeliveryContainerVisible(true);
   };
 
@@ -420,9 +433,7 @@ const TransportServices = (props) => {
                   console.log("Haven't containers and cargoes", record);
                 }
               }}
-              hidden={
-                record.chombo_last_status !== 'FINISHED'
-              }
+              hidden={record.chombo_last_status !== 'FINISHED'}
             />
           </Tooltip>
           <Tooltip
@@ -441,7 +452,7 @@ const TransportServices = (props) => {
                 defaultMessage: 'Are you ',
               })}
               onConfirm={() => closeApplication(record)}
-          //    onCancel={cancel}
+              //    onCancel={cancel}
               okText={formatMessage({
                 id: 'core.transport_services.Close',
                 defaultMessage: 'Yes, Close!',
@@ -453,9 +464,9 @@ const TransportServices = (props) => {
             >
               <CloseCircleOutlined
                 style={{ color: settings.primaryColor, marginLeft: '1em' }}
-              //  onClick={() => {
-              //    closeApplication(record)
-              //  }}
+                //  onClick={() => {
+                //    closeApplication(record)
+                //  }}
                 hidden={
                   record.chombo_last_status !== 'FINISHED' || record.application_state === 'closed'
                 }
@@ -549,10 +560,10 @@ const TransportServices = (props) => {
       }),
       key: 'created',
       render: (text, record) => {
-        return record?.created ? (
-          dayjs(gregorianToDate(record.created)).tz("Europe/Moscow").format('YYYY-MM-DD HH:mm')
-        //  <Moment format="YYYY-MM-DD HH:mm">{gregorianToDate(record?.created)}</Moment>
-        ) : null;
+        return record?.created
+          ? dayjs(gregorianToDate(record.created)).tz('Europe/Moscow').format('YYYY-MM-DD HH:mm')
+          : //  <Moment format="YYYY-MM-DD HH:mm">{gregorianToDate(record?.created)}</Moment>
+            null;
       },
       sorter: (a, b) => a.created - b.created,
       defaultSortOrder: ['descend'],
@@ -579,10 +590,11 @@ const TransportServices = (props) => {
       render: (text, record) => (
         <>
           {record.all_data?.timeStart
-            ? Number.isInteger(record.all_data?.timeStart) ?
-                dayjs(gregorianToDate(record.all_data?.timeStart)).tz("Europe/Moscow").format('YYYY-MM-DD')
-                :
-                record.all_data?.timeStart.split(' ')[0]
+            ? Number.isInteger(record.all_data?.timeStart)
+              ? dayjs(gregorianToDate(record.all_data?.timeStart))
+                  .tz('Europe/Moscow')
+                  .format('YYYY-MM-DD')
+              : record.all_data?.timeStart.split(' ')[0]
             : record.all_data?.timeStart}
         </>
       ),
@@ -606,12 +618,13 @@ const TransportServices = (props) => {
       render: (text, record) => (
         <>
           {record.all_data?.timeStart
-            ? Number.isInteger(record.all_data?.timeStart) ?
-                dayjs(gregorianToDate(record.all_data?.timeStart)).tz("Europe/Moscow").format('HH:mm')
-                :
-                record.all_data?.timeStart.split(' ')[1]
-                  ? record.all_data?.timeStart.split(' ')[1]
-                  : record.all_data?.timeStart
+            ? Number.isInteger(record.all_data?.timeStart)
+              ? dayjs(gregorianToDate(record.all_data?.timeStart))
+                  .tz('Europe/Moscow')
+                  .format('HH:mm')
+              : record.all_data?.timeStart.split(' ')[1]
+              ? record.all_data?.timeStart.split(' ')[1]
+              : record.all_data?.timeStart
             : record.all_data?.timeStart}
         </>
       ),
@@ -703,13 +716,13 @@ const TransportServices = (props) => {
       }),
       key: 'modified',
       render: (text, record) =>
-        record?.modified ? (
-          dayjs(gregorianToDate(record.modified)).tz("Europe/Moscow").format('YYYY-MM-DD HH:mm')
-        //  <Moment format="YYYY-MM-DD HH:mm">{gregorianToDate(record?.modified)}</Moment>
-        ) : record?.created ? (
-          dayjs(gregorianToDate(record.created)).tz("Europe/Moscow").format('YYYY-MM-DD HH:mm')
-        //  <Moment format="YYYY-MM-DD HH:mm">{gregorianToDate(record?.created)}</Moment>
-        ) : null,
+        record?.modified
+          ? dayjs(gregorianToDate(record.modified)).tz('Europe/Moscow').format('YYYY-MM-DD HH:mm')
+          : //  <Moment format="YYYY-MM-DD HH:mm">{gregorianToDate(record?.modified)}</Moment>
+          record?.created
+          ? dayjs(gregorianToDate(record.created)).tz('Europe/Moscow').format('YYYY-MM-DD HH:mm')
+          : //  <Moment format="YYYY-MM-DD HH:mm">{gregorianToDate(record?.created)}</Moment>
+            null,
       sorter: (a, b) => a.modified - b.modified,
       align: 'center',
     },

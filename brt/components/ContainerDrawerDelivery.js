@@ -6,7 +6,7 @@ import {
   zbrtLastMileDeliveryApplication,
   zbrtLastMileDeliveryApplications,
 } from '@/pages/brt-portal/services/zbrt';
-import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
+import { gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import { DeleteOutlined } from '@ant-design/icons';
 import { App, Button, Drawer, Form, Tooltip } from 'antd';
 import { useEffect, useState } from 'react';
@@ -1003,7 +1003,7 @@ const ContainerDrawerDeliveryData = (props) => {
           },
         };
       }
-    //  const dateDelivery = new Date(timeStart);
+      //  const dateDelivery = new Date(timeStart);
       const applicationDataBag = {
         //   data: {
         all_data: allDataCheck,
@@ -1014,7 +1014,7 @@ const ContainerDrawerDeliveryData = (props) => {
         containers: cntSelectedData,
         cargoes: crgSelectedData,
         delivery_date: timeStart,
-      //  delivery_date: dateToGregorian(dateDelivery),
+        //  delivery_date: dateToGregorian(dateDelivery),
         //        },
       };
       console.log('selectedApplication: ', selectedApplication);
