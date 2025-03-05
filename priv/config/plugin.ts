@@ -85,8 +85,8 @@ export default (api: IApi) => {
   api.addHTMLStyles(() => [
     `
       .leaflet-container {
-        height: 100vh;
-        width: 100wh;
+        height: 50vh;
+        width: 50wh;
       }
  `,
   ]);

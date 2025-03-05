@@ -146,6 +146,11 @@ const ContainerDislocation3 = (props) => {
           </Flex>
         </div>
       </div>
+     <div>
+	  <div>
+	  Пункт назначения: i
+	  </div>
+    </div>
     </Fragment>
   );
 

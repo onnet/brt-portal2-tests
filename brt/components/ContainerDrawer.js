@@ -1479,29 +1479,29 @@ const ContainerDrawer = (props) => {
     ),
   };
 
-  const item6 =
-    selectedContainer?.id?.startsWith('cnt-') ||
-    selectedContainer.latest_event_name != 'waggon_load_container'
-      ? null
-      : {
-          key: '6',
-          label: formatMessage({
-            id: 'core.Container_disposition',
-            defaultMessage: 'Container disposition',
-          }),
-          children: (
-            <Card hoverable className={styles.card} {...cardProps} key="cntdisposition">
-              <Card.Meta
-                description={
-                  <ContainerDislocation
-                    selectedContainer={selectedContainer}
-                    expDataSourceLoading={expDataSourceLoading}
-                  />
-                }
-              />
-            </Card>
-          ),
-        };
+//  const item6 =
+//    selectedContainer?.id?.startsWith('cnt-') ||
+//    selectedContainer.latest_event_name != 'waggon_load_container'
+//      ? null
+//      : {
+//          key: '6',
+//          label: formatMessage({
+//            id: 'core.Container_disposition',
+//            defaultMessage: 'Container disposition',
+//          }),
+//          children: (
+//            <Card hoverable className={styles.card} {...cardProps} key="cntdisposition">
+//              <Card.Meta
+//                description={
+//                  <ContainerDislocation
+//                    selectedContainer={selectedContainer}
+//                    expDataSourceLoading={expDataSourceLoading}
+//                  />
+//                }
+//              />
+//            </Card>
+//          ),
+//        };
 
   const item7 =
     selectedContainer?.id?.startsWith('cnt-') ||
@@ -1510,8 +1510,8 @@ const ContainerDrawer = (props) => {
       : {
           key: '7',
           label: formatMessage({
-            id: 'core.Container_disposition_v2',
-            defaultMessage: 'Container disposition v2',
+            id: 'core.Container_disposition',
+            defaultMessage: 'Container disposition',
           }),
           children: (
             <Card hoverable className={styles.card} {...cardProps} key="cntdisposition2">
@@ -1527,7 +1527,7 @@ const ContainerDrawer = (props) => {
           ),
         };
 
-  const collapse_items = [item1, item2, item3, item4, item5, item6, item7].filter(
+  const collapse_items = [item1, item2, item3, item4, item5, item7].filter(
     //const collapse_items = [item1, item2, item3, item4, item5, item6].filter(
     (element) => element,
   );
