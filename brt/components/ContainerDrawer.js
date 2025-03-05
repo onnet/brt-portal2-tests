@@ -134,7 +134,9 @@ const ContainerDrawer = (props) => {
             element.startsWith('manual_discharge_event_name') ||
             element.startsWith('manual_latest_event_name') ||
             element.startsWith('manual_no_cnt_arrival_services') ||
-            element.startsWith('manual_no_cnt_departure_services'),
+            element.startsWith('manual_no_cnt_arrival_services') ||
+            element.startsWith('manual_no_cnt_departure_services') ||
+            element.startsWith('manual_no_cnt_only_automobile_services'),
         );
         setAdjustmentsHistory(filtered);
       })
