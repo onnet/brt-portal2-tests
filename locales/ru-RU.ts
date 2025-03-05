@@ -78,6 +78,7 @@ export default {
   'core.container_train_select_value': 'контейнерный поезд',
   'core.do_not_apply_cnt_arrival_services_yes_value': 'не начислять',
   'core.do_not_apply_cnt_departure_services_yes_value': 'не начислять',
+  'core.do_not_apply_cnt_onlyauto_services_yes_value': 'не начислять',
   'core.select_value_and_reason_for_change':
     'Выберите значение и укажите причину внесения изменений',
   'core.not_set_select_value': 'значение не установлено',
@@ -267,6 +268,7 @@ export default {
   'brt.manual_no_cnt_arrival_services': 'НЕ НАЧИСЛЯТЬ КОМПЛЕКС ПО ПРИБЫТИЮ',
   'brt.MaybeNoCntArrivalServices': 'No Count Arrival Services',
   'brt.manual_no_cnt_departure_services': 'НЕ НАЧИСЛЯТЬ КОМПЛЕКС ПО ОТПРАВЛЕНИЮ',
+  'brt.manual_no_cnt_only_automobile_services': 'НЕ НАЧИСЛЯТЬ КОМПЛЕКС АВТО-АВТО',
   'brt.MaybeNoCntDepartureServices': 'No Count Departure Services',
   Name: 'Имя',
   Surname: 'Фамилия',

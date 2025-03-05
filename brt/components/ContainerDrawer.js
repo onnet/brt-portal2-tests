@@ -46,7 +46,6 @@ import { cardProps } from '@/pages/brt-portal/utils/props';
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import ContainerActionDrawer from './ContainerActionDrawer';
 import ContainerChangesLog from './ContainerChangesLog';
-import ContainerDislocation from './ContainerDislocation';
 import ContainerDislocation3 from './ContainerDislocation3';
 import ContainerServicesCostPredictions from './ContainerServicesCostPredictions';
 import ManualDischargeEventName from './ManualDischargeEventName';
@@ -55,6 +54,7 @@ import ManualLatestEventName from './ManualLatestEventName';
 import ManualLatestEventTs from './ManualLatestEventTs';
 import ManualNoCntArrivalServices from './ManualNoCntArrivalServices';
 import ManualNoCntDepartureServices from './ManualNoCntDepartureServices';
+import ManualNoCntOnlyAutomobileServices from './ManualNoCntOnlyAutomobileServices';
 import ManualPartiAmountSelector from './ManualPartiAmountSelector';
 import ManualStartPermitTs from './ManualStartPermitTs';
 import ManualStartStorageTs from './ManualStartStorageTs';
@@ -1225,7 +1225,35 @@ const ContainerDrawer = (props) => {
                               hoverable
                               className={styles.card}
                               {...cardProps}
-                              key="cntmanualoverrides11"
+                              key="cntmanualoverrides16"
+                            >
+                              <Card.Meta
+                                description={
+                                  <ManualNoCntOnlyAutomobileServices
+                                    selectedContainer={selectedContainer}
+                                    setContainerState={setContainerState}
+                                    maybe_account_id={maybe_account_id}
+                                    setSwitchChange={setSwitchChange}
+                                    setSwitchSelect={setSwitchSelect}
+                                    setSwitchComment={setSwitchComment}
+                                    setSwitchCommentForChange={setSwitchCommentForChange}
+                                    setSwitchStatusForChange={setSwitchStatusForChange}
+                                    switchStatusForChange={switchStatusForChange}
+                                    switchCommentForChange={switchCommentForChange}
+                                    optionsForSwitchCheck={optionsForSwitchCheck}
+                                    setSwitchEvent={setSwitchEvent}
+                                    optionsForSwitchCheckCancel={optionsForSwitchCheckCancel}
+                                  />
+                                }
+                              />
+                            </Card>
+                          </Col>
+                          <Col span={12}>
+                            <Card
+                              hoverable
+                              className={styles.card}
+                              {...cardProps}
+                              key="cntmanualoverrides17"
                             >
                               <Card.Meta
                                 description={
@@ -1479,29 +1507,29 @@ const ContainerDrawer = (props) => {
     ),
   };
 
-//  const item6 =
-//    selectedContainer?.id?.startsWith('cnt-') ||
-//    selectedContainer.latest_event_name != 'waggon_load_container'
-//      ? null
-//      : {
-//          key: '6',
-//          label: formatMessage({
-//            id: 'core.Container_disposition',
-//            defaultMessage: 'Container disposition',
-//          }),
-//          children: (
-//            <Card hoverable className={styles.card} {...cardProps} key="cntdisposition">
-//              <Card.Meta
-//                description={
-//                  <ContainerDislocation
-//                    selectedContainer={selectedContainer}
-//                    expDataSourceLoading={expDataSourceLoading}
-//                  />
-//                }
-//              />
-//            </Card>
-//          ),
-//        };
+  //  const item6 =
+  //    selectedContainer?.id?.startsWith('cnt-') ||
+  //    selectedContainer.latest_event_name != 'waggon_load_container'
+  //      ? null
+  //      : {
+  //          key: '6',
+  //          label: formatMessage({
+  //            id: 'core.Container_disposition',
+  //            defaultMessage: 'Container disposition',
+  //          }),
+  //          children: (
+  //            <Card hoverable className={styles.card} {...cardProps} key="cntdisposition">
+  //              <Card.Meta
+  //                description={
+  //                  <ContainerDislocation
+  //                    selectedContainer={selectedContainer}
+  //                    expDataSourceLoading={expDataSourceLoading}
+  //                  />
+  //                }
+  //              />
+  //            </Card>
+  //          ),
+  //        };
 
   const item7 =
     selectedContainer?.id?.startsWith('cnt-') ||

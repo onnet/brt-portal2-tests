@@ -752,6 +752,26 @@ export function zbrtContainerManualNoCntArrivalServices(params) {
   }
 }
 
+export function zbrtContainerManualNoCntOnlyAutomobileServices(params) {
+  if (params.method === 'DELETE') {
+    return kzRequest(
+      `${accountsUrl(params)}/zbrt_container_models/${
+        params.cnt_id
+      }/manual_no_cnt_only_automobile_services?type=${params.data.type}&comment=${
+        params.data.comment
+      }`,
+      params,
+    );
+  } else {
+    return kzRequest(
+      `${accountsUrl(params)}/zbrt_container_models/${
+        params.cnt_id
+      }/manual_no_cnt_only_automobile_services`,
+      params,
+    );
+  }
+}
+
 export function zbrtContainerManualNoCntDepartureServices(params) {
   if (params.method === 'DELETE') {
     return kzRequest(

@@ -146,11 +146,13 @@ const ContainerDislocation3 = (props) => {
           </Flex>
         </div>
       </div>
-     <div>
-	  <div>
-	  Пункт назначения: i
-	  </div>
-    </div>
+      <div>
+        <div>
+          Пункт назначения: {dislocationObj?.local?.ydx_data?.title}
+          <br />
+          Расстояние (осталось): {dislocationObj?.isugdp?.rast_ost} км
+        </div>
+      </div>
     </Fragment>
   );
 
