@@ -25,7 +25,7 @@ import Moment from 'react-moment';
 import ReactQuill, { Quill } from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
 import { useMediaQuery } from 'react-responsive';
-import { useSearchParams } from 'react-router-dom';
+import { useLocation, useSearchParams } from 'react-router-dom';
 import { connect, history, useIntl } from 'umi';
 import table_styles from '../components/BRTChildrenTable.less';
 import MessageDrawer from '../components/MessageDrawer';
@@ -78,7 +78,32 @@ const AllMessagesTable = (props) => {
   const [maybePortalUsers, setMaybePortalUsers] = useState('mailing_matrix');
   const [selectedMessageWasNotRead, setSelectedMessageWasNotRead] = useState(false);
 
+  const location = useLocation();
+  const { hash, pathname, search } = location;
+  console.log('TTTT useLocation(): ', useLocation());
+  console.log('TTTT useLocation() hash: ', hash);
+  console.log('TTTT useLocation() pathname: ', pathname);
+  console.log('TTTT useLocation() search: ', search);
+
   const [searchParams] = useSearchParams();
+
+  //  console.log('TTTT searchParams: ', searchParams);
+  //  console.log('TTTT searchParams.toString() before del: ', searchParams.toString());
+  //  console.log("TTTT searchParams.delete('auth_token'): ", searchParams.delete('auth_token'));
+  //  console.log('TTTT searchParams.toString() after del: ', searchParams.toString());
+
+  const data = { auth_token: 'md5' };
+
+  if (searchParams.get('auth_token')) {
+    const authToken = searchParams.get('auth_token');
+    const queryString = searchParams.delete('auth_token').toString();
+    console.log('TTTT authToken: ', authToken);
+    console.log('TTTT queryString: ', queryString);
+    dispatch({
+      type: 'kz_login/auth_token_relogin',
+      payload: { auth_token: authToken, queryString, pathname },
+    });
+  }
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
 
@@ -93,8 +118,8 @@ const AllMessagesTable = (props) => {
   };
 
   useEffect(() => {
-    console.log('Inside useEffect messageId: ', messageId);
-    console.log('Inside useEffect paramsMsgData: ', paramsMsgData);
+    console.log('TTTT Inside useEffect messageId: ', messageId);
+    console.log('TTTT Inside useEffect paramsMsgData: ', paramsMsgData);
     if (kz_account.data) {
       if (messageId && paramsMsgData?.counterpart_account_id) {
         setSelectedMessageId(messageId);

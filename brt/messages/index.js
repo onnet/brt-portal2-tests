@@ -14,6 +14,9 @@ const BRTPortal = (props) => {
   const { formatMessage } = useIntl();
   const { messageId } = useParams();
 
+  console.log('TTTT messageId: ', messageId);
+  console.log('TTTT useParams: ', useParams());
+
   const [counterpartAccountId, setCounterpartAccountId] = useState(false);
   const [msgLookupRespStatus, setMsgLookupRespStatus] = useState(false);
   const [paramsMsgData, setParamsMsgData] = useState(false);

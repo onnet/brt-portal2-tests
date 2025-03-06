@@ -178,6 +178,16 @@ export async function checkCurrentAuthToken() {
   });
 }
 
+export async function authTokenRelogin(params) {
+  const redux_state = getDvaApp()._store.getState();
+  const API_URL_V2 = redux_state.settings.crossbarUrlV2;
+  const url = `${API_URL_V2}/auth/tokeninfo?token=${params.auth_token}`;
+  return request(url, {
+    method: 'GET',
+    headers: JSON_HEADERS(),
+  });
+}
+
 export async function kzSystemStatus() {
   const redux_state = getDvaApp()._store.getState();
   const API_URL_V2 = redux_state.settings.crossbarUrlV2;

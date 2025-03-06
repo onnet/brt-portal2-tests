@@ -193,7 +193,7 @@ const ContainerDrawerAutovizitData = (props) => {
                   value: element.id,
                   label: element.name,
                   key: index,
-                })
+                });
               });
               setContractOptions(tmpContractOptions);
               setContractOptionsDisabled(false);
@@ -207,7 +207,6 @@ const ContainerDrawerAutovizitData = (props) => {
     };
   }, [child_account]);
 
-  
   const onBRTContainersDrawerAutovizitClose = () => {
     setIsBRTContainersDrawerAutovizitVisible(false);
   };
@@ -742,7 +741,7 @@ const ContainerDrawerAutovizitData = (props) => {
               //  rules={[{ required: true, message: 'Please, enter Date/Time!' }]}
               //  value={brt_account?.data?.mdm_stakeholder?.name}
             >
-              <Select options={contractOptions} disabled={contractOptionsDisabled}/>
+              <Select options={contractOptions} disabled={contractOptionsDisabled} />
             </Form.Item>
           </Col>
           <Col span={12}>
