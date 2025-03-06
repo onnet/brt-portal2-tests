@@ -56,7 +56,7 @@ export const columns = (
       key: 'crg_name',
       render: (text, record) => (
         <div style={{ color: redux_state.settings.primaryColor, cursor: 'pointer' }}>
-          {record.container.cnt_name}
+          {record.container?.cnt_name}
         </div>
       ),
       onCell: (record) => {
@@ -78,9 +78,9 @@ export const columns = (
       key: 'crg_size',
       align: 'center',
       render: (text, record) =>
-        `${record.container.cnt_length}"\n
-             ${record.container.cnt_type} /\n
-             ${record.container.iso_code}`,
+        `${record.container?.cnt_length}"\n
+             ${record.container?.cnt_type} /\n
+             ${record.container?.iso_code}`,
       sorter: (a, b) => a.container.cnt_length - b.container.cnt_length,
     },
     {
@@ -109,7 +109,7 @@ export const columns = (
           key: 'tare_weight',
           align: 'center',
           render: (text, record) =>
-            numeral(record.container.tare_weight).format('0,0').replace(/,/g, ' '),
+            numeral(record.container?.tare_weight).format('0,0').replace(/,/g, ' '),
           sorter: (a, b) => a.container.tare_weight - b.container.tare_weight,
         },
         {
@@ -117,7 +117,7 @@ export const columns = (
           key: 'net_weight',
           align: 'center',
           render: (text, record) =>
-            numeral(record.container.brutto_weight - record.container.tare_weight)
+            numeral(record.container?.brutto_weight - record.container?.tare_weight)
               .format('0,0')
               .replace(/,/g, ' '),
           sorter: (a, b) =>
@@ -130,7 +130,7 @@ export const columns = (
           key: 'gross_weight',
           align: 'center',
           render: (text, record) =>
-            numeral(record.container.brutto_weight).format('0,0').replace(/,/g, ' '),
+            numeral(record.container?.brutto_weight).format('0,0').replace(/,/g, ' '),
           sorter: (a, b) => a.container.brutto_weight - b.container.brutto_weight,
         },
       ],
@@ -146,7 +146,7 @@ export const columns = (
       title: formatMessage({ id: 'core.TruckNumber', defaultMessage: 'Truck #' }),
       key: 'truck_number',
       align: 'center',
-      render: (text, record) => record.car_number || record.container.car_number,
+      render: (text, record) => record.car_number || record.container?.car_number,
     },
     {
       title: formatMessage({ id: 'core.Driver', defaultMessage: 'Driver' }),
@@ -177,7 +177,7 @@ export const columns = (
       key: 'empty_loaded',
       align: 'center',
       render: (text, record) =>
-        record.container.is_empty === 't'
+        record.container?.is_empty === 't'
           ? formatMessage({ id: 'core.Empty', defaultMessage: 'Empty' })
           : formatMessage({ id: 'core.Loaded', defaultMessage: 'Loaded' }),
       filters: [
@@ -197,7 +197,7 @@ export const columns = (
       title: formatMessage({ id: 'core.Destination', defaultMessage: 'Destination' }),
       key: 'destination',
       align: 'center',
-      render: (text, record) => record.container.destination,
+      render: (text, record) => record.container?.destination,
     },
   ];
 };
