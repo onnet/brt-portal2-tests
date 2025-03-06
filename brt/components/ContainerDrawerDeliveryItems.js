@@ -342,7 +342,7 @@ const Items = (props) => {
               </Space>
             </Card>
           </Col>
-          <Col span={24}>
+    {/*      <Col span={24}>
             <Card
               hoverable
               className={styles.card}
@@ -381,7 +381,7 @@ const Items = (props) => {
                 />
               </Space>
             </Card>
-          </Col>
+          </Col> */}
           <Col span={24}>
             <Card hoverable className={styles.card} {...cardProps}>
               <Space
@@ -1102,94 +1102,98 @@ const Items = (props) => {
           </Col>
           <Col span={24}>
             <Card hoverable className={styles.card} {...cardProps}>
-              <Flex wrap justify="center" align="center" gap="middle">
-                <Flex vertical>
-                  <Flex wrap justify="center" align="center" gap="large" hidden={false}>
-                    <Space direction="vertical" style={{ width: '20%' }}>
-                      {formatMessage({
-                        id: 'core.Delivery_truck_weight',
-                        defaultMessage: 'Truck Weight (tonn)',
-                      })}
-                      <Form.Item
-                        name="truckWeight"
-                        rules={[
-                          { required: true, message: 'Please input truck weight!' },
-                          () => ({
-                            validator(rule, value, callBack) {
-                              if (!value) {
-                                return Promise.reject('Enter truck Weight');
-                              }
-                              if (!/^([1-9]([0-9]*)?(\.\d{1,2})?|0)$/.test(value)) {
-                                return Promise.reject('Enter Digit only');
-                              }
-                              return Promise.resolve();
-                            },
-                          }),
-                        ]}
-                      >
-                        <Input
-                          value={truckWeight}
-                          onChange={(e) => {
-                            setTruckWeight(e.target.value);
-                          }}
-                          maxLength={5}
-                          disabled={disabled}
-                        />
-                      </Form.Item>
-                    </Space>
-                    <Space direction="vertical" style={{ width: '20%' }}>
-                      {formatMessage({
-                        id: 'core.Delivery_truck_length',
-                        defaultMessage: 'Truck length (m.)',
-                      })}
-                      <Form.Item
-                        name="truckLength"
-                        /*  rules={[
-                          { required: true, message: 'Please input truck Length!' },
-                          () => ({
-                            validator(rule, value, callBack) {
-                              if (!value) {
-                                return Promise.reject('Enter truck Length');
-                              }
-                              if (!/^([1-9][0-9]*|0)$/.test(value)) {
-                                return Promise.reject('Enter Digit only');
-                              }
-                              return Promise.resolve();
-                            },
-                          }),
-                        ]} */
-                      >
-                        <Select
-                          options={carLengthOptions}
-                          value={truckLength}
-                          onChange={(e) => {
-                            setTruckLength(e);
-                          }}
-                          disabled={disabled}
-                          //  maxLength={5}
-                        />
-                      </Form.Item>
-                    </Space>
-                  </Flex>
-                  <Flex wrap justify="center" align="center" gap="middle">
-                    <Space hidden={true}>
-                      {formatMessage({
-                        id: 'core.Delivery_avoid_tolls',
-                        defaultMessage: "Don't use Toll roads?",
-                      })}
-                      <Checkbox
-                        onChange={(e) => {
-                          console.log('avoid_tolls: ', e.target.checked);
-                          setAvoidTolls(e.target.checked);
-                        }}
-                        checked={avoidTolls}
-                        disabled={disabled}
-                      />
-                    </Space>
+              <Flex wrap justify="center" align="center" gap="large" hidden={false}>
+                <Space direction="vertical" style={{ width: '20%' }}>
+                  {formatMessage({
+                    id: 'core.Delivery_truck_weight',
+                    defaultMessage: 'Truck Weight (tonn)',
+                  })}
+                  <Form.Item
+                    name="truckWeight"
+                    rules={[
+                      { required: true, message: 'Please input truck weight!' },
+                      () => ({
+                        validator(rule, value, callBack) {
+                          if (!value) {
+                            return Promise.reject('Enter truck Weight');
+                          }
+                          if (!/^([1-9]([0-9]*)?(\.\d{1,2})?|0)$/.test(value)) {
+                            return Promise.reject('Enter Digit only');
+                          }
+                          return Promise.resolve();
+                        },
+                      }),
+                    ]}
+                  >
+                    <Input
+                      value={truckWeight}
+                      onChange={(e) => {
+                        setTruckWeight(e.target.value);
+                      }}
+                      maxLength={5}
+                      disabled={disabled}
+                    />
+                  </Form.Item>
+                </Space>
+                <Space direction="vertical" style={{ width: '20%' }}>
+                  {formatMessage({
+                    id: 'core.Delivery_truck_length',
+                    defaultMessage: 'Truck length (m.)',
+                  })}
+                  <Form.Item
+                    name="truckLength"
+                    /*  rules={[
+                      { required: true, message: 'Please input truck Length!' },
+                      () => ({
+                        validator(rule, value, callBack) {
+                          if (!value) {
+                            return Promise.reject('Enter truck Length');
+                          }
+                          if (!/^([1-9][0-9]*|0)$/.test(value)) {
+                            return Promise.reject('Enter Digit only');
+                          }
+                          return Promise.resolve();
+                        },
+                      }),
+                    ]} */
+                  >
+                    <Select
+                      options={carLengthOptions}
+                      value={truckLength}
+                      onChange={(e) => {
+                        setTruckLength(e);
+                      }}
+                      disabled={disabled}
+                      //  maxLength={5}
+                    />
+                  </Form.Item>
+                </Space>
+                <Space hidden={true}>
+                  {formatMessage({
+                    id: 'core.Delivery_avoid_tolls',
+                    defaultMessage: "Don't use Toll roads?",
+                  })}
+                  <Checkbox
+                    onChange={(e) => {
+                      console.log('avoid_tolls: ', e.target.checked);
+                      setAvoidTolls(e.target.checked);
+                    }}
+                    checked={avoidTolls}
+                    disabled={disabled}
+                  />
+                </Space>
+              </Flex>
+            </Card>
+          </Col>
+          <Col span={24}>
+            <Card hoverable className={styles.card} {...cardProps}>
+              <Row gutter={24}>
+                <Col span={12}>
+                  <Flex gap='large' align='center' justify='center'>
                     <Button
                       onClick={deliveryCalc}
                       type="primary"
-                      style={{ marginTop: 15 }}
+                 //     style={{ marginTop: 15 }}
                       disabled={route.id !== undefined}
                       //  disabled={ true }
                     >
@@ -1198,19 +1202,39 @@ const Items = (props) => {
                         defaultMessage: 'Check',
                       })}
                     </Button>
-                  </Flex>
+                    {route?.id !== undefined ? (
+                      <CheckCircleOutlined style={{ fontSize: 32, color: 'green' }} />
+                    ) : !calculateResultShow ? (
+                      <></>
+                    ) : (
+                      <CloseCircleOutlined style={{ fontSize: 32, color: 'red' }} />
+                    )}
                 </Flex>
-                <Flex>
-                  {route?.id !== undefined ? (
-                    <CheckCircleOutlined style={{ fontSize: 48, color: 'green' }} />
-                  ) : !calculateResultShow ? (
-                    <></>
-                  ) : (
-                    <CloseCircleOutlined style={{ fontSize: 48, color: 'red' }} />
-                  )}
-                </Flex>
-              </Flex>
-            </Card>
+                </Col>
+                <Col span={12}>
+                  <Flex gap='large' align='center' justify='center'>
+                  <Button
+                    type="primary"
+              //  htmlType="submit"
+              disabled={
+                route.id === undefined ||
+                (!managerConfirmedPrice && applicationState === 'request') ||
+                (!userConfirmedPrice && applicationState === 'in_work') ||
+                (applicationState !== 'in_work' &&
+                  applicationState !== 'request' &&
+                  applicationState !== '')
+                }
+                onClick={onApplicationSave}
+                >
+              {formatMessage({
+                id: 'core.Save',
+                defaultMessage: 'Save',
+              })}
+            </Button>
+            </Flex>
+          </Col>
+          </Row>
+          </Card>
           </Col>
         </Row>
         <div
@@ -1219,24 +1243,6 @@ const Items = (props) => {
           }}
         >
           {/*    <Button onClick={onApplicationSave} type="primary" htmlType="submit"> */}
-          <Button
-            type="primary"
-            //  htmlType="submit"
-            disabled={
-              route.id === undefined ||
-              (!managerConfirmedPrice && applicationState === 'request') ||
-              (!userConfirmedPrice && applicationState === 'in_work') ||
-              (applicationState !== 'in_work' &&
-                applicationState !== 'request' &&
-                applicationState !== '')
-            }
-            onClick={onApplicationSave}
-          >
-            {formatMessage({
-              id: 'core.Save',
-              defaultMessage: 'Save',
-            })}
-          </Button>
         </div>
         {point1?.ll ? (
           <Map
