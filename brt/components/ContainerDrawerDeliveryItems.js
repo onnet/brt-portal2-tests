@@ -1104,7 +1104,7 @@ const Items = (props) => {
             <Card hoverable className={styles.card} {...cardProps}>
               <Flex wrap justify="center" align="center" gap="middle">
                 <Flex vertical>
-                  <Flex wrap justify="center" align="center" gap="middle" hidden={false}>
+                  <Flex wrap justify="center" align="center" gap="large" hidden={false}>
                     <Space direction="vertical" style={{ width: '20%' }}>
                       {formatMessage({
                         id: 'core.Delivery_truck_weight',
