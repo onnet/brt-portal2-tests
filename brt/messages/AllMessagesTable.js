@@ -79,9 +79,8 @@ const AllMessagesTable = (props) => {
   const [selectedMessageWasNotRead, setSelectedMessageWasNotRead] = useState(false);
 
   const location = useLocation();
-  const { hash, pathname, search } = location;
+  const { pathname, search } = location;
   console.log('TTTT useLocation(): ', useLocation());
-  console.log('TTTT useLocation() hash: ', hash);
   console.log('TTTT useLocation() pathname: ', pathname);
   console.log('TTTT useLocation() search: ', search);
 
@@ -96,12 +95,13 @@ const AllMessagesTable = (props) => {
 
   if (searchParams.get('auth_token')) {
     const authToken = searchParams.get('auth_token');
-    const queryString = searchParams.delete('auth_token').toString();
+    searchParams.delete('auth_token');
+    const queryString = searchParams.toString();
     console.log('TTTT authToken: ', authToken);
     console.log('TTTT queryString: ', queryString);
     dispatch({
       type: 'kz_login/auth_token_relogin',
-      payload: { auth_token: authToken, queryString, pathname },
+      payload: { auth_token: authToken, path: pathname + '?' + queryString },
     });
   }
 

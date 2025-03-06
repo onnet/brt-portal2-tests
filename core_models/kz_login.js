@@ -1,3 +1,5 @@
+import { history } from '@umijs/max';
+
 import { getDvaApp } from 'umi';
 import { authTokenRelogin, checkCurrentAuthToken, kz_user_auth } from '../services/kazoo';
 
@@ -46,6 +48,7 @@ const KazooLoginModel = {
           type: 'kz_account/refresh',
           payload: { account_id: response.data.account_id },
         });
+        if (payload.path) history.push(payload.path);
       }
     },
     *check_auth(_, { call, put }) {
