@@ -22,7 +22,7 @@ import {
   zbrtLastMileDeliveryApplication,
   zbrtLastMileDeliveryApplications,
 } from '../../services/zbrt'; // Поменять на другой запрос
-import ContainerDrawerDelivery from '../components/ContainerDrawerDelivery';
+import ContainerDrawerDelivery from './ContainerDrawerDelivery';
 import DownloadDeliveryXLSX from '../components/DownloadDeliveryXLSX';
 import PageContainerExtra from '../components/PageContainerExtra';
 import styles from '../style.less';
