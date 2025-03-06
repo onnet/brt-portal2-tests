@@ -1,6 +1,7 @@
 import {
   zbrtAutovizitApplication,
   zbrtAutovizitApplications,
+  zbrtContracts,
 } from '@/pages/brt-portal/services/zbrt';
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import { DeleteOutlined } from '@ant-design/icons';
@@ -45,7 +46,7 @@ const ContainerDrawerAutovizitData = (props) => {
     drawerLoading,
     setDrawerLoading,
     setUpdateData,
-    brt_account,
+    brt_child_account,
   } = props;
   const [cntSelectedData, setCntSelectedData] = useState([]);
   const [cntSelectedCount, setCntSelectedCount] = useState(0);
@@ -76,6 +77,9 @@ const ContainerDrawerAutovizitData = (props) => {
   const [timeSlotSelectedEnd, setTimeSlotSelectedEnd] = useState('');
   const [vizitId, setVizitId] = useState('WZ000000');
   const [personalDataCheck, setPersonalDataCheck] = useState(false);
+  const [contracts, setContracts] = useState([]);
+  const [contractOptions, setContractOptions] = useState([]);
+  const [contractOptionsDisabled, setContractOptionsDisabled] = useState(true);
 
   const [formAutoVizit] = Form.useForm();
   dayjs.extend(utc);
@@ -168,6 +172,42 @@ const ContainerDrawerAutovizitData = (props) => {
     }
   }, [selectedContainer]);
 
+  useEffect(() => {
+    let isSubscribed = true;
+    if (_.get(child_account, 'data')) {
+      zbrtContracts({
+        account_id: child_account.data.id,
+        method: 'GET',
+      })
+        .then((resp) => {
+          if (isSubscribed) {
+            setContracts(resp);
+            console.log(
+              `zbrtContracts child_account.data.id: ${child_account.data.id} resp: `,
+              resp,
+            );
+            if (resp.data.length > 0) {
+              let tmpContractOptions = [];
+              resp.data?.forEach((element, index) => {
+                tmpContractOptions.push({
+                  value: element.id,
+                  label: element.name,
+                  key: index,
+                })
+              });
+              setContractOptions(tmpContractOptions);
+              setContractOptionsDisabled(false);
+            }
+          }
+        })
+        .catch(() => console.log('Oops errors!'));
+    }
+    return () => {
+      isSubscribed = false;
+    };
+  }, [child_account]);
+
+  
   const onBRTContainersDrawerAutovizitClose = () => {
     setIsBRTContainersDrawerAutovizitVisible(false);
   };
@@ -176,7 +216,8 @@ const ContainerDrawerAutovizitData = (props) => {
   };
 
   console.log('child_account: ', child_account);
-  console.log('brt_account: ', brt_account?.data?.mdm_stakeholder);
+  console.log('brt_child_account: ', brt_child_account?.data?.mdm_stakeholder);
+  console.log('contractOptions: ', contractOptions);
 
   const drawerOnClose = () => {
     if (formAutoVizit !== null) formAutoVizit.resetFields();
@@ -686,9 +727,9 @@ const ContainerDrawerAutovizitData = (props) => {
                 defaultMessage: 'Company Name',
               })}
               //  rules={[{ required: true, message: 'Please, enter Date/Time!' }]}
-              value={brt_account?.data?.mdm_stakeholder?.name}
+              value={brt_child_account?.data?.mdm_stakeholder?.name}
             >
-              <Input />
+              <Input disabled />
             </Form.Item>
           </Col>
           <Col span={12}>
@@ -701,7 +742,7 @@ const ContainerDrawerAutovizitData = (props) => {
               //  rules={[{ required: true, message: 'Please, enter Date/Time!' }]}
               //  value={brt_account?.data?.mdm_stakeholder?.name}
             >
-              <Input />
+              <Select options={contractOptions} disabled={contractOptionsDisabled}/>
             </Form.Item>
           </Col>
           <Col span={12}>
@@ -935,7 +976,7 @@ const ContainerDrawerAutovizitData = (props) => {
           <Form
             form={formAutoVizit}
             initialValues={{
-              company_name: brt_account?.data?.mdm_stakeholder?.name || '',
+              company_name: brt_child_account?.data?.mdm_stakeholder?.name || '',
               company_vizit_type: 'not_selected',
               vizit_id: vizitId,
             }}
@@ -1011,9 +1052,9 @@ const ContainerDrawerAutovizit = (props) => {
   );
 };
 
-export default connect(({ settings, kz_account, child_account, brt_account }) => ({
+export default connect(({ settings, kz_account, child_account, brt_child_account }) => ({
   settings,
   kz_account,
   child_account,
-  brt_account,
+  brt_child_account,
 }))(ContainerDrawerAutovizit);
