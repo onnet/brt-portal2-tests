@@ -75,11 +75,12 @@ const ContainerDrawerAutovizitData = (props) => {
   const [timeSlotDate, setTimeSlotDate] = useState('');
   const [timeSlotSelectedStart, setTimeSlotSelectedStart] = useState('');
   const [timeSlotSelectedEnd, setTimeSlotSelectedEnd] = useState('');
-  const [vizitId, setVizitId] = useState('WZ000000');
+  const [vizitId, setVizitId] = useState('');
   const [personalDataCheck, setPersonalDataCheck] = useState(false);
   const [contracts, setContracts] = useState([]);
   const [contractOptions, setContractOptions] = useState([]);
   const [contractOptionsDisabled, setContractOptionsDisabled] = useState(true);
+  const [step2Show, setStepShow] = useState(false);
 
   const [formAutoVizit] = Form.useForm();
   dayjs.extend(utc);
@@ -171,6 +172,10 @@ const ContainerDrawerAutovizitData = (props) => {
       setTruckLength((selectedContainer?.container?.length * 30) / 100);
     }
   }, [selectedContainer]);
+
+  useEffect(() => {
+    console.log(vizitId)
+  }, [vizitId]);
 
   useEffect(() => {
     let isSubscribed = true;
@@ -296,6 +301,14 @@ const ContainerDrawerAutovizitData = (props) => {
       setCntCardDisplay('block');
     }
   };
+
+  const onStep1Save = () => {
+    const getVizitId = "WD1234567";
+    setVizitId(getVizitId); // Получаем в ответ от запроса в ТОС????
+    formAutoVizit.setFieldValue("vizit_id", getVizitId);
+    setStepShow(true);
+    console.log("onStep1Save");
+  }
 
   const onApplicationSave = () => {
     console.log('a');
@@ -587,7 +600,7 @@ const ContainerDrawerAutovizitData = (props) => {
     },
   ];
 
-  const items = [
+  const items_fase1 = [
     {
       key: '1',
       label: `${formatMessage({ id: 'core.Autovizit.TimeSlot', defaultMessage: 'Time Slot' })}`,
@@ -769,17 +782,39 @@ const ContainerDrawerAutovizitData = (props) => {
             </Form.Item>
           </Col>
           <Col span={12}>
-            <Form.Item
-              name="vizit_id"
-              label={formatMessage({ id: 'core.Autovizit.VizitId', defaultMessage: 'Vizit Id' })}
-              value={vizitId}
-            >
-              <Input disabled />
-            </Form.Item>
+            {vizitId !== '' ?
+              <Form.Item
+                name="vizit_id"
+                label={formatMessage({ id: 'core.Autovizit.VizitId', defaultMessage: 'Vizit Id' })}
+                value={vizitId}
+              >
+                <Input disabled />
+              </Form.Item>
+              : <></>
+            }
+          </Col>
+          <Col span={24}>
+            <Flex gap='large' align='center' justify='center'>
+              <Button
+                type="primary"
+                //  htmlType="submit"
+                disabled={
+                  false
+                }
+                onClick={onStep1Save}
+              >
+                {formatMessage({
+                  id: 'core.Autovizit.Next',
+                  defaultMessage: 'Next',
+                })}
+              </Button>
+            </Flex>
           </Col>
         </Row>
       ),
-    },
+    }
+  ];
+  const items_fase2 = [
     {
       key: '3',
       label: `${formatMessage({ id: 'core.Autovizit.Transport', defaultMessage: 'Transport' })}`,
@@ -980,7 +1015,13 @@ const ContainerDrawerAutovizitData = (props) => {
               vizit_id: vizitId,
             }}
           >
-            <Collapse items={items} defaultActiveKey={['1']} />
+            <Flex vertical>
+              <Collapse items={items_fase1} defaultActiveKey={['1']} />
+              {step2Show ?
+                <Collapse items={items_fase2} defaultActiveKey={['3']} />
+                : <></>
+              }
+            </Flex>
           </Form>
         </Flex>
       </Drawer>

@@ -1213,28 +1213,28 @@ const Items = (props) => {
                 </Col>
                 <Col span={12}>
                   <Flex gap='large' align='center' justify='center'>
-                  <Button
-                    type="primary"
-              //  htmlType="submit"
-              disabled={
-                route.id === undefined ||
-                (!managerConfirmedPrice && applicationState === 'request') ||
-                (!userConfirmedPrice && applicationState === 'in_work') ||
-                (applicationState !== 'in_work' &&
-                  applicationState !== 'request' &&
-                  applicationState !== '')
-                }
-                onClick={onApplicationSave}
-                >
-              {formatMessage({
-                id: 'core.Save',
-                defaultMessage: 'Save',
-              })}
-            </Button>
-            </Flex>
-          </Col>
-          </Row>
-          </Card>
+                    <Button
+                      type="primary"
+                      //  htmlType="submit"
+                      disabled={
+                        route.id === undefined ||
+                        (!managerConfirmedPrice && applicationState === 'request') ||
+                        (!userConfirmedPrice && applicationState === 'in_work') ||
+                        (applicationState !== 'in_work' &&
+                          applicationState !== 'request' &&
+                          applicationState !== '')
+                      }
+                      onClick={onApplicationSave}
+                    >
+                      {formatMessage({
+                        id: 'core.Save',
+                        defaultMessage: 'Save',
+                      })}
+                    </Button>
+                  </Flex>
+                </Col>
+              </Row>
+            </Card>
           </Col>
         </Row>
         <div
