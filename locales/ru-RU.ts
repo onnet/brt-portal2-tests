@@ -880,6 +880,7 @@ export default {
   'core.Autovizit.DriverS': 'Отчество',
   'core.Autovizit.DriverDocType': 'Тип документа',
   'core.Autovizit.DriverDocNumber': 'Номер документа',
+  'core.Autovizit.Next': 'Далее',
   'core.Autovizit.PersonalDataConfirm':
     'Даю согласие на обработку персональных данных, их достоверность подтверждаю',
   'core.transport_services.ChomboStatus': 'Статус доставки Чомбо',

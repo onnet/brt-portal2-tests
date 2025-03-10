@@ -14,8 +14,8 @@ import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
 import { getDvaApp } from 'umi';
 import { zbrtAutovizitApplications } from '../../services/zbrt'; // Поменять на другой запрос
-import ContainerDrawerAutovizit from '../components/ContainerDrawerAutovizit';
-import DownloadAutovizitXLSX from '../components/DownloadAutovizitXLSX';
+import ContainerDrawerAutovizit from './ContainerDrawerAutovizit';
+import DownloadAutovizitXLSX from './DownloadAutovizitXLSX';
 import PageContainerExtra from '../components/PageContainerExtra';
 import styles from '../style.less';
 //import PaymentServicesDrawer from './PaymentServicesDrawer';

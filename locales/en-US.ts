@@ -950,6 +950,7 @@ export default {
   'core.Autovizit.DriverS': 'Second Name',
   'core.Autovizit.DriverDocType': 'Document Type',
   'core.Autovizit.DriverDocNumber': 'Document Number',
+  'core.Autovizit.Next': 'Next',
   'core.Autovizit.PersonalDataConfirm':
     'I agree to the processing of personal data, I confirm their accuracy',
   'core.transport_services.ChomboStatus': 'Chombo delivery status',
