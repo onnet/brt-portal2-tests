@@ -64,9 +64,9 @@ const BRTContainersDrawerAutovizit = (props) => {
     })
       .then((resp) => {
         console.log('zbrtContainers resp: ', resp);
-        setDataCnts(resp.data);
-        setDataCntsQty(resp.data.length);
-        setDataSource(resp.data);
+        setDataCnts(resp.data.filter((cont) => cont.container.svh_isover !== undefined));
+        setDataCntsQty(resp.data.filter((cont) => cont.container.svh_isover !== undefined).length);
+        setDataSource(resp.data.filter((cont) => cont.container.svh_isover !== undefined));
         setDataSourceLoading(false);
       })
       .catch(() => console.log('Oops errors!'));

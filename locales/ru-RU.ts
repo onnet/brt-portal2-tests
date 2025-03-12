@@ -861,6 +861,7 @@ export default {
   'core.Autovizit.TypeCompanyOptionsDouble': 'Сдвоенный',
   'core.Autovizit.TypeDocOptionsNotSelected': 'Не выбрано',
   'core.Autovizit.TypeDocOptionsPassport': 'Паспорт',
+  'core.Autovizit.TypeDocOptionsPassportUC': 'Паспорт иностанного гражданина',
   'core.Autovizit.add_cargo': 'Выберите груз',
   'core.Autovizit.add_container': 'Выберите контейнер',
   'core.Autovizit.SelectContainers': 'Выберите контейнеры или Грузы',
