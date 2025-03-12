@@ -931,6 +931,7 @@ export default {
   'core.Autovizit.TypeCompanyOptionsDouble': 'Double',
   'core.Autovizit.TypeDocOptionsNotSelected': "Don't selected",
   'core.Autovizit.TypeDocOptionsPassport': 'Passport',
+  'core.Autovizit.TypeDocOptionsPassportUC': 'Passport of other country citizen',
   'core.Autovizit.add_cargo': 'Select Cargoes',
   'core.Autovizit.add_container': 'Select Containers',
   'core.Autovizit.SelectContainers': 'Select Containers or Cargoes',

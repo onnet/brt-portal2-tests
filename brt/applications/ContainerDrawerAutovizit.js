@@ -174,10 +174,6 @@ const ContainerDrawerAutovizitData = (props) => {
   }, [selectedContainer]);
 
   useEffect(() => {
-    console.log(vizitId)
-  }, [vizitId]);
-
-  useEffect(() => {
     let isSubscribed = true;
     if (_.get(child_account, 'data')) {
       zbrtContracts({
@@ -195,7 +191,8 @@ const ContainerDrawerAutovizitData = (props) => {
               let tmpContractOptions = [];
               resp.data?.forEach((element, index) => {
                 tmpContractOptions.push({
-                  value: element.id,
+              //    value: element.id,
+                  value: element.name,
                   label: element.name,
                   key: index,
                 });
@@ -220,7 +217,7 @@ const ContainerDrawerAutovizitData = (props) => {
   };
 
   console.log('child_account: ', child_account);
-  console.log('brt_child_account: ', brt_child_account?.data?.mdm_stakeholder);
+  console.log('brt_child_account: ', brt_child_account);
   console.log('contractOptions: ', contractOptions);
 
   const drawerOnClose = () => {
@@ -240,7 +237,9 @@ const ContainerDrawerAutovizitData = (props) => {
   };
 
   const onCntSelect = (e) => {
+    console.log("Container: ", e);
     const data = {
+      container: e.container,
       name: e.container.cnt_name,
       id: e.id,
       key: e.id,
@@ -310,37 +309,23 @@ const ContainerDrawerAutovizitData = (props) => {
     console.log("onStep1Save");
   }
 
-  const onApplicationSave = () => {
-    console.log('a');
-    if (timeStart === '' || truckWeight === 0 || truckLength === 0) {
-      console.log(timeStart === '', truckWeight === 0, truckLength === 0);
-      message.error(
-        formatMessage({
-          id: 'core.DeliveryFormNotEnter',
-          defaultMessage: 'All fields have to be enter!',
-        }) + '!',
-      );
-      return;
-    }
-    setDrawerLoading(true);
+  const onApplicationSave = (values) => {
+    console.log(values);
     formAutoVizit.validateFields().then((a) => {
-      console.log(applicationState);
+    //  console.log(applicationState);
       //  if(applicationState === undefined || applicationState === 'request') deliveryCalc();
       setDrawerLoading(true);
-      let allDataCheck = allData;
-      if (allData.point1 === undefined) {
-        allDataCheck = {
-          comment: comment,
-          result: allData.result,
-        };
-      }
-      const dateAutovizit = new Date(timeStart);
+  //    const dateAutovizitStart = new Date(timeStart);
+  //    const dateAutovizitEnd = new Date(timeStart);
       const applicationDataBag = {
         //   data: {
-        all_data: allDataCheck,
+        values: values,
+        account_mdm: brt_child_account.data?.mdm_stakeholder?.MDM_Key,
         containers: cntSelectedData,
         cargoes: crgSelectedData,
-        autovizit_date: dateToGregorian(dateAutovizit),
+    //    timeSlotSelectedStart: timeSlotSelectedStart,
+    //    timeSlotSelectedEnd: timeSlotSelectedEnd,
+        timeSlotDate: timeSlotDate,
         //        },
       };
       console.log('selectedApplication: ', selectedApplication);
@@ -357,8 +342,7 @@ const ContainerDrawerAutovizitData = (props) => {
 
   const updateApplication = (applicationDataBag) => {
     applicationDataBag.account_id = selectedApplication.account_id;
-    ['in_work', 'commited', 'processing', 'success', 'closed', 'canceled'];
-    if (applicationState === 'request' && managerConfirmedPrice)
+/*    if (applicationState === 'request' && managerConfirmedPrice)
       applicationDataBag.application_state = 'in_work';
     else if (applicationState === 'in_work' && userConfirmedPrice)
       applicationDataBag.application_state = 'commited';
@@ -366,9 +350,10 @@ const ContainerDrawerAutovizitData = (props) => {
       applicationDataBag.application_state = 'request';
     else applicationDataBag.application_state = applicationState;
     applicationDataBag.all_data.container = selectedApplication.all_data.container;
+*/
     console.log('applicationDataBag: ', applicationDataBag);
-    if (applicationDataBag.containers.length > 0) applicationDataBag.containers[0].income = income;
-    if (applicationDataBag.cargoes.length > 0) applicationDataBag.cargoes[0].income = income;
+//    if (applicationDataBag.containers.length > 0) applicationDataBag.containers[0].income = income;
+//    if (applicationDataBag.cargoes.length > 0) applicationDataBag.cargoes[0].income = income;
     zbrtAutovizitApplication({
       account_id: selectedApplication.account_id,
       application_id: selectedApplication.id,
@@ -591,12 +576,20 @@ const ContainerDrawerAutovizitData = (props) => {
       key: '0',
     },
     {
-      value: 'import',
+      value: 'internal_passport',
       label: formatMessage({
         id: 'core.Autovizit.TypeDocOptionsPassport',
         defaultMessage: 'Passport',
       }),
       key: '1',
+    },
+    {
+      value: 'international_passport',
+      label: formatMessage({
+        id: 'core.Autovizit.TypeDocOptionsPassportUC',
+        defaultMessage: 'Passport',
+      }),
+      key: '2',
     },
   ];
 
@@ -635,7 +628,7 @@ const ContainerDrawerAutovizitData = (props) => {
                 console.log('delivery_date_toDate(): ', dayjs.utc(date).toDate());
                 console.log(
                   'delivery_date_ToGregorian: ',
-                  dateToGregorian(dayjs.utc(date).toDate()),
+                  dateToGregorian(dayjs.utc(date).startOf('day').toDate()),
                 );
                 const time = new Date(dateString);
                 console.log(time.getTime() - Date.now());
@@ -646,24 +639,29 @@ const ContainerDrawerAutovizitData = (props) => {
                   if (timeSlotDate === '') {
                     //  dayjs().add(dayjs.duration({'days' : 1}))
                     console.log(
-                      'Set Offset',
+                      'Set Offset Start Of Day',
                       dayjs
                         .utc(date)
-                        .add(dayjs.duration({ hour: offset - 7 }))
+                        .add(dayjs.duration({ hour: offset }))
+                        .startOf('day')
                         .toDate(),
                     );
                     console.log(
                       'Set Offset',
-                      dayjs
-                        .utc(date)
-                        .add(dayjs.duration({ hour: offset + 8 - 3 }))
-                        .toDate(),
+                      dateToGregorian(
+                        dayjs
+                          .utc(date)
+                          .add(dayjs.duration({ hour: offset })) // UTC
+                          .startOf('day')
+                          .toDate(),
+                      ),
                     );
                     setTimeSlotDate(
                       dateToGregorian(
                         dayjs
                           .utc(date)
-                          .add(dayjs.duration({ hour: offset - 3 }))
+                          .add(dayjs.duration({ hour: offset })) // UTC
+                          .startOf('day')
                           .toDate(),
                       ),
                     );
@@ -680,20 +678,31 @@ const ContainerDrawerAutovizitData = (props) => {
                         .format('DD.MM.YYYY 08:00'),
                     );
                   } else {
-                    console.log('No set offset: ', dayjs.utc(date).toDate());
+                    console.log('No set offset: ', dayjs.utc(date).startOf('day').startOf('day').toDate());
                     console.log(
-                      'No set offset: ',
-                      dayjs.utc(date).add(dayjs.duration({ hour: offset + 8 - 3 })),
+                      'No set offset TimeSlot Start of Day: ',
+                      dayjs
+                        .utc(date)
+                        .add(dayjs.duration({ hour: offset + 8 - 3 }))
+                        .startOf('day')
+                        .toDate()
                     );
                     console.log(
                       'No set offset: ',
-                      dayjs.utc(date).add(dayjs.duration({ hour: offset + 8 - 3 + 24 })),
+                      dateToGregorian(
+                        dayjs
+                          .utc(date)
+                          .add(dayjs.duration({ hour: offset - 3 + 8 })) //UTC???
+                          .startOf('day')
+                          .toDate(),
+                      ),
                     );
                     setTimeSlotDate(
                       dateToGregorian(
                         dayjs
                           .utc(date)
-                          .add(dayjs.duration({ hour: offset - 3 + 8 }))
+                          .add(dayjs.duration({ hour: offset - 3 + 8 })) //UTC???
+                          .startOf('day')
                           .toDate(),
                       ),
                     );
@@ -985,14 +994,17 @@ const ContainerDrawerAutovizitData = (props) => {
     <>
       <Drawer
         title={
-          <>
+          <Flex wrap gap='middle'>
             <b style={{ color: settings.primaryColor }}>
               {`${formatMessage({
                 id: 'core.AutovizitApplication',
                 defaultMessage: 'Autovizit application',
               })} `}
             </b>
-          </>
+            <b>{timeSlotDate}</b>
+            <b>{vizitId}</b>
+            <Select options={typeOfVizitOptions} defaultValue="vizit_for_containers" disabled />
+          </Flex>
         }
         width={isSmallDevice ? '100%' : '75%'}
         placement="right"
@@ -1005,22 +1017,57 @@ const ContainerDrawerAutovizitData = (props) => {
         }}
         open={isCntDrawerAutovizitVisible}
       >
-        <Flex vertical>
-          <Select options={typeOfVizitOptions} defaultValue="vizit_for_containers" />
+        <Flex vertical gap='middle'>
           <Form
             form={formAutoVizit}
+            onFinish={onApplicationSave}
             initialValues={{
               company_name: brt_child_account?.data?.mdm_stakeholder?.name || '',
               company_vizit_type: 'not_selected',
               vizit_id: vizitId,
             }}
           >
-            <Flex vertical>
+            <Flex vertical gap='middle'>
+              {step2Show ?
+                <Flex gap='middle' wrap>
+                  <Button shape="round">
+                    Copy
+                  </Button>
+                  <Button>
+                    Copy
+                  </Button>
+                  <Button>
+                    Copy
+                  </Button>
+                  <Button>
+                    Copy
+                  </Button>
+                  <Button shape="round">
+                    Copy
+                  </Button>
+
+                </Flex>
+                :
+                <></>
+              }
               <Collapse items={items_fase1} defaultActiveKey={['1']} />
               {step2Show ?
                 <Collapse items={items_fase2} defaultActiveKey={['3']} />
                 : <></>
               }
+              <Flex gap='large' align='center' justify='center'>
+                <Button
+                  type="primary"
+                  htmlType="submit"
+                  disabled={false}
+                  //onClick={onApplicationSave}
+                >
+                  {formatMessage({
+                    id: 'core.Save',
+                    defaultMessage: 'Save',
+                  })}
+                </Button>
+              </Flex>
             </Flex>
           </Form>
         </Flex>
