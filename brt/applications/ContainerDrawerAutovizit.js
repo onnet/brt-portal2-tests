@@ -576,7 +576,7 @@ const ContainerDrawerAutovizitData = (props) => {
       key: '0',
     },
     {
-      value: 'Паспорт',
+      value: 'internal_passport',
       label: formatMessage({
         id: 'core.Autovizit.TypeDocOptionsPassport',
         defaultMessage: 'Passport',
@@ -584,7 +584,7 @@ const ContainerDrawerAutovizitData = (props) => {
       key: '1',
     },
     {
-      value: 'Паспорт иностранного гражданина',
+      value: 'international_passport',
       label: formatMessage({
         id: 'core.Autovizit.TypeDocOptionsPassportUC',
         defaultMessage: 'Passport',
