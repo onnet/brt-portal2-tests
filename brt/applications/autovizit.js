@@ -224,7 +224,7 @@ const Autovizit = (props) => {
   });
 
   const columns_applications = [
-    {
+  /*  {
       title: '',
       key: 'info',
       render: (text, record) => (
@@ -274,7 +274,7 @@ const Autovizit = (props) => {
           </Tooltip>
         </Flex>
       ),
-    },
+    }, */
     {
       title: formatMessage({
         id: 'core.transport_services.ContainerCargoName',

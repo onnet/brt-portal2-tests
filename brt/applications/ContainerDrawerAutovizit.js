@@ -154,7 +154,10 @@ const ContainerDrawerAutovizitData = (props) => {
           else if (resp.data?.cargoes.length > 0) setIncome(resp.data?.cargoes[0].income);
           console.log(formAutoVizit);
         })
-        .catch(() => console.log('Oops zbrtAutovizitApplications errors!'));
+        .catch(() => {
+          console.log('Oops zbrtAutovizitApplications errors!');
+          setDrawerLoading(false);
+        });
       // setContainersState();
     } else if (selectedApplication === false) {
       console.log('No selectedApplication: ', selectedApplication);
