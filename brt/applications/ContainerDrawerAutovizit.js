@@ -49,10 +49,12 @@ const ContainerDrawerAutovizitData = (props) => {
     brt_child_account,
   } = props;
   const [cntSelectedData, setCntSelectedData] = useState([]);
+  const [cntSelectedIdsData, setCntSelectedIdsData] = useState([]);
   const [cntSelectedCount, setCntSelectedCount] = useState(0);
   const [cntTableDisplay, setCntTableDisplay] = useState('none');
   const [cntCardDisplay, setCntCardDisplay] = useState('block');
   const [crgSelectedData, setCrgSelectedData] = useState([]);
+  const [crgSelectedIdsData, setCrgSelectedIdsData] = useState([]);
   const [crgSelectedCount, setCrgSelectedCount] = useState();
   const [crgTableDisplay, setCrgTableDisplay] = useState('none');
   const [crgCardDisplay, setCrgCardDisplay] = useState('block');
@@ -191,8 +193,8 @@ const ContainerDrawerAutovizitData = (props) => {
               let tmpContractOptions = [];
               resp.data?.forEach((element, index) => {
                 tmpContractOptions.push({
-              //    value: element.id,
-                  value: element.name,
+                  value: JSON.stringify({id: element.id, name: element.name}),
+              //    value: element.name,
                   label: element.name,
                   key: index,
                 });
@@ -249,7 +251,11 @@ const ContainerDrawerAutovizitData = (props) => {
       discharge_event_timestamp: e.container.discharge_event_timestamp,
     };
     let container = cntSelectedData;
+    let containerIds = cntSelectedIdsData;
     container.push(data);
+    containerIds.push(e.id);
+    setCntSelectedData(container);
+    setCntSelectedIdsData(containerIds);
     setCntSelectedData(container);
     setCntSelectedCount(cntSelectedCount + 1);
     if (container.length > 0) {
@@ -281,8 +287,11 @@ const ContainerDrawerAutovizitData = (props) => {
       discharge_event_timestamp: e.container.discharge_event_timestamp,
     };
     let cargo = crgSelectedData;
+    let cargoIds = crgSelectedIdsData;
     cargo.push(data);
+    cargoIds.push(e.id);
     setCrgSelectedData(cargo);
+    setCrgSelectedIdsData(cargoIds);
     setCrgSelectedCount(crgSelectedCount + 1);
     if (cargo.length > 0) {
       setCrgTableDisplay('block');
@@ -321,8 +330,8 @@ const ContainerDrawerAutovizitData = (props) => {
         //   data: {
         values: values,
         account_mdm: brt_child_account.data?.mdm_stakeholder?.MDM_Key,
-        containers: cntSelectedData,
-        cargoes: crgSelectedData,
+        containers: cntSelectedIdsData,
+        cargoes: crgSelectedIdsData,
     //    timeSlotSelectedStart: timeSlotSelectedStart,
     //    timeSlotSelectedEnd: timeSlotSelectedEnd,
         timeSlotDate: timeSlotDate,
