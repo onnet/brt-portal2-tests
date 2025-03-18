@@ -810,7 +810,9 @@ const ContainerDrawerAutovizitData = (props) => {
           </Form.Item>
         </Flex>
       ),
-    },
+    }
+  ];
+  const items_fase2 = [
     {
       key: '2',
       label: `${formatMessage({ id: 'core.Autovizit.Company', defaultMessage: 'Company' })}`,
@@ -899,7 +901,7 @@ const ContainerDrawerAutovizitData = (props) => {
       ),
     },
   ];
-  const items_fase2 = [
+  const items_fase3 = [
     {
       key: '3',
       label: `${formatMessage({ id: 'core.Autovizit.Transport', defaultMessage: 'Transport' })}`,
@@ -1040,6 +1042,9 @@ const ContainerDrawerAutovizitData = (props) => {
         </Flex>
       ),
     },
+  ];
+
+  const items_fase99 = [
     {
       key: '99',
       label: formatMessage({
@@ -1116,7 +1121,10 @@ const ContainerDrawerAutovizitData = (props) => {
                 <></>
               )}
               <Collapse items={items_fase1} defaultActiveKey={['1']} />
-              {step2Show ? <Collapse items={items_fase2} defaultActiveKey={['3']} /> : <></>}
+              <Collapse items={items_fase2} defaultActiveKey={['2']} />
+              <Collapse items={items_fase3} defaultActiveKey={['3']} />
+              <Collapse items={items_fase99} defaultActiveKey={['99']} />
+          {/*    {step2Show ? <Collapse items={items_fase2} defaultActiveKey={['3']} /> : <></>} */}
               <Flex gap="large" align="center" justify="center">
                 <Button
                   type="primary"
