@@ -83,7 +83,7 @@ const ContainerDrawerAutovizitData = (props) => {
   const [contracts, setContracts] = useState([]);
   const [contractOptions, setContractOptions] = useState([]);
   const [contractOptionsDisabled, setContractOptionsDisabled] = useState(true);
-  const [step2Show, setStepShow] = useState(false);
+  const [step2Show, setStepShow] = useState(true);
 
   const [formAutoVizit] = Form.useForm();
   dayjs.extend(utc);
@@ -314,13 +314,13 @@ const ContainerDrawerAutovizitData = (props) => {
     }
   };
 
-  const onStep1Save = () => {
+/*  const onStep1Save = () => {
     const getVizitId = 'WD1234567';
     setVizitId(getVizitId); // Получаем в ответ от запроса в ТОС????
     formAutoVizit.setFieldValue('vizit_id', getVizitId);
     setStepShow(true);
     console.log('onStep1Save');
-  };
+  }; */
 
   const onApplicationSave = (values) => {
     console.log(values);
@@ -879,7 +879,7 @@ const ContainerDrawerAutovizitData = (props) => {
               <></>
             )}
           </Col>
-          <Col span={24}>
+        {/*}  <Col span={24}>
             <Flex gap="large" align="center" justify="center">
               <Button
                 type="primary"
@@ -894,6 +894,7 @@ const ContainerDrawerAutovizitData = (props) => {
               </Button>
             </Flex>
           </Col>
+        */}
         </Row>
       ),
     },
