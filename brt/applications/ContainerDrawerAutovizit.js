@@ -314,7 +314,7 @@ const ContainerDrawerAutovizitData = (props) => {
     }
   };
 
-/*  const onStep1Save = () => {
+  /*  const onStep1Save = () => {
     const getVizitId = 'WD1234567';
     setVizitId(getVizitId); // Получаем в ответ от запроса в ТОС????
     formAutoVizit.setFieldValue('vizit_id', getVizitId);
@@ -616,7 +616,7 @@ const ContainerDrawerAutovizitData = (props) => {
           <div>
             {timeSlotSelectedStart} -- {timeSlotSelectedEnd}
           </div>
-      {/*    <Form.Item
+          {/*    <Form.Item
             name="time_slot_date"
             label={formatMessage({
               id: 'core.Autovizit.EnterTimeSlot',
@@ -731,70 +731,67 @@ const ContainerDrawerAutovizitData = (props) => {
                 console.log('delivery_datetimeFull: ', dateString);
                 console.log('delivery_dateFull: ', date);
                 console.log('delivery_date_toDate(): ', date.toDate());
-                console.log('delivery_date_toDate(): ',
-                  date
-                    .add(dayjs.duration({ hour: offset -3 }))
-                    .toDate());
+                console.log(
+                  'delivery_date_toDate(): ',
+                  date.add(dayjs.duration({ hour: offset - 3 })).toDate(),
+                );
                 console.log(
                   'delivery_date_ToGregorian: ',
-                  dateToGregorian(date
-                    .add(dayjs.duration({ hour: offset -3 }))
-                    .toDate()),
+                  dateToGregorian(date.add(dayjs.duration({ hour: offset - 3 })).toDate()),
                 );
                 console.log(
                   'delivery_date_FromGregorian: ',
-                  gregorianToDate(dateToGregorian(date
-                  .add(dayjs.duration({ hour: offset -3 }))
-                  .toDate())),
+                  gregorianToDate(
+                    dateToGregorian(date.add(dayjs.duration({ hour: offset - 3 })).toDate()),
+                  ),
                 );
                 const time = new Date(dateString);
                 console.log(time.getTime() - Date.now());
                 if (time.getTime() - Date.now() > 43200) {
                   let slotDate;
                   const hourSelect = date
-                                //  .add(dayjs.duration({ hour: offset - 3 }))
-                                  .format('HH');
-                //  const utcHour = date
-                //              .add(dayjs.duration({ hour: offset - 3 }))
-                //              .format('HH');
-                  if(parseInt(hourSelect) >= 8 ) {
+                    //  .add(dayjs.duration({ hour: offset - 3 }))
+                    .format('HH');
+                  //  const utcHour = date
+                  //              .add(dayjs.duration({ hour: offset - 3 }))
+                  //              .format('HH');
+                  if (parseInt(hourSelect) >= 8) {
                     slotDate = date;
                   } else {
                     slotDate = date.subtract(dayjs.duration({ hour: 24 }));
                   }
-                    console.log("slotDate", 
-                      dateToGregorian(
-                        slotDate
-                          .startOf('day')
-                          .add(dayjs.duration({ hour: offset })) //UTC??? +8 ???
-                          .toDate()));
-                    console.log("date",
-                      dateToGregorian(date
-                        .add(dayjs.duration({ hour: offset -3 }))
-                        .toDate()));
-                    setTimeSlotDate(
-                      dateToGregorian(
-                        slotDate
-                          .startOf('day')
-                          .add(dayjs.duration({ hour: offset })) //UTC??? +8 ???
-                          .toDate(),
-                      ),
-                    );
-                    setVizitDatetime(
-                      dateToGregorian(date
-                        .add(dayjs.duration({ hour: offset -3 }))
-                        .toDate()),
-                    );
-                    setTimeSlotSelectedStart(
+                  console.log(
+                    'slotDate',
+                    dateToGregorian(
                       slotDate
-                    //    .add(dayjs.duration({ hour: offset - 3 }))
-                        .format('DD.MM.YYYY 08:00'),
-                    );
-                    setTimeSlotSelectedEnd(
+                        .startOf('day')
+                        .add(dayjs.duration({ hour: offset })) //UTC??? +8 ???
+                        .toDate(),
+                    ),
+                  );
+                  console.log(
+                    'date',
+                    dateToGregorian(date.add(dayjs.duration({ hour: offset - 3 })).toDate()),
+                  );
+                  setTimeSlotDate(
+                    dateToGregorian(
                       slotDate
-                        .add(dayjs.duration({ hour: 24 }))
-                        .format('DD.MM.YYYY 08:00'),
-                    );
+                        .startOf('day')
+                        .add(dayjs.duration({ hour: offset })) //UTC??? +8 ???
+                        .toDate(),
+                    ),
+                  );
+                  setVizitDatetime(
+                    dateToGregorian(date.add(dayjs.duration({ hour: offset - 3 })).toDate()),
+                  );
+                  setTimeSlotSelectedStart(
+                    slotDate
+                      //    .add(dayjs.duration({ hour: offset - 3 }))
+                      .format('DD.MM.YYYY 08:00'),
+                  );
+                  setTimeSlotSelectedEnd(
+                    slotDate.add(dayjs.duration({ hour: 24 })).format('DD.MM.YYYY 08:00'),
+                  );
                 } else {
                   setTimeSlotDate('');
                   setTimeSlotSelectedStart('');
@@ -810,7 +807,7 @@ const ContainerDrawerAutovizitData = (props) => {
           </Form.Item>
         </Flex>
       ),
-    }
+    },
   ];
   const items_fase2 = [
     {
@@ -881,7 +878,7 @@ const ContainerDrawerAutovizitData = (props) => {
               <></>
             )}
           </Col>
-        {/*}  <Col span={24}>
+          {/*}  <Col span={24}>
             <Flex gap="large" align="center" justify="center">
               <Button
                 type="primary"
@@ -1124,7 +1121,7 @@ const ContainerDrawerAutovizitData = (props) => {
               <Collapse items={items_fase2} defaultActiveKey={['2']} />
               <Collapse items={items_fase3} defaultActiveKey={['3']} />
               <Collapse items={items_fase99} defaultActiveKey={['99']} />
-          {/*    {step2Show ? <Collapse items={items_fase2} defaultActiveKey={['3']} /> : <></>} */}
+              {/*    {step2Show ? <Collapse items={items_fase2} defaultActiveKey={['3']} /> : <></>} */}
               <Flex gap="large" align="center" justify="center">
                 <Button
                   type="primary"
