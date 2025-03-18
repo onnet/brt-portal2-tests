@@ -342,7 +342,7 @@ const Items = (props) => {
               </Space>
             </Card>
           </Col>
-    {/*      <Col span={24}>
+          {/*      <Col span={24}>
             <Card
               hoverable
               className={styles.card}
@@ -1189,11 +1189,11 @@ const Items = (props) => {
             <Card hoverable className={styles.card} {...cardProps}>
               <Row gutter={24}>
                 <Col span={12}>
-                  <Flex gap='large' align='center' justify='center'>
+                  <Flex gap="large" align="center" justify="center">
                     <Button
                       onClick={deliveryCalc}
                       type="primary"
-                 //     style={{ marginTop: 15 }}
+                      //     style={{ marginTop: 15 }}
                       disabled={route.id !== undefined}
                       //  disabled={ true }
                     >
@@ -1209,10 +1209,10 @@ const Items = (props) => {
                     ) : (
                       <CloseCircleOutlined style={{ fontSize: 32, color: 'red' }} />
                     )}
-                </Flex>
+                  </Flex>
                 </Col>
                 <Col span={12}>
-                  <Flex gap='large' align='center' justify='center'>
+                  <Flex gap="large" align="center" justify="center">
                     <Button
                       type="primary"
                       //  htmlType="submit"

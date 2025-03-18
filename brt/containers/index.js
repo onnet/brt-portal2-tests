@@ -15,9 +15,9 @@ import gh_styles from '@/pages/brt-portal/components/HeaderSearch/globhead.less'
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import { dateToGregorian } from '@/pages/brt-portal/utils/subroutine';
+import ContainerDrawerDelivery from '../applications/ContainerDrawerDelivery';
 import BRTChildrenTable from '../components/BRTChildrenTable';
 import ContainerDrawer from '../components/ContainerDrawer';
-import ContainerDrawerDelivery from '../applications/ContainerDrawerDelivery';
 import DownloadCntListCSV from '../components/DownloadCntListCSV';
 import DownloadCntListPDF from '../components/DownloadCntListPDF';
 import { columns } from './columns_at_terminal';

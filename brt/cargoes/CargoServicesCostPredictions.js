@@ -114,7 +114,18 @@ const CargoServicesCostPredictions = (props) => {
       dataIndex: 'quantity',
       key: 'quantity',
       align: 'center',
-      render: (text, record) => record.usage.quantity,
+      render: (text, record) =>
+        record.metadata.days_amount ? (
+          <div>
+            {record.usage.quantity}
+            <small>
+              {' '}
+              ({record.metadata.effective_load_volume} * {record.metadata.days_amount})
+            </small>
+          </div>
+        ) : (
+          record.usage.quantity
+        ),
     },
     {
       title: formatMessage({ id: 'core.Amount', defaultMessage: 'Amount' }),

@@ -1,5 +1,5 @@
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
-import { EditOutlined, PlusCircleOutlined, TruckOutlined } from '@ant-design/icons';
+import { PlusCircleOutlined } from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
 import { Card, DatePicker, Flex, Radio, Table, Tooltip } from 'antd';
 import { useEffect, useState } from 'react';
@@ -14,10 +14,10 @@ import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
 import { getDvaApp } from 'umi';
 import { zbrtAutovizitApplications } from '../../services/zbrt'; // Поменять на другой запрос
-import ContainerDrawerAutovizit from './ContainerDrawerAutovizit';
-import DownloadAutovizitXLSX from './DownloadAutovizitXLSX';
 import PageContainerExtra from '../components/PageContainerExtra';
 import styles from '../style.less';
+import ContainerDrawerAutovizit from './ContainerDrawerAutovizit';
+import DownloadAutovizitXLSX from './DownloadAutovizitXLSX';
 //import PaymentServicesDrawer from './PaymentServicesDrawer';
 //import TransportServicesDrawer from './TransportServicesDrawer';
 //import { columns } from './containers/columns_lookup';
@@ -224,7 +224,7 @@ const Autovizit = (props) => {
   });
 
   const columns_applications = [
-  /*  {
+    /*  {
       title: '',
       key: 'info',
       render: (text, record) => (
