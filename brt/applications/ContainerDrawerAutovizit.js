@@ -197,8 +197,8 @@ const ContainerDrawerAutovizitData = (props) => {
               let tmpContractOptions = [];
               resp.data?.forEach((element, index) => {
                 tmpContractOptions.push({
-                  value: JSON.stringify({id: element.id, name: element.name}),
-              //    value: element.name,
+                  value: JSON.stringify({ id: element.id, name: element.name }),
+                  //    value: element.name,
                   label: element.name,
                   key: index,
                 });
@@ -243,7 +243,7 @@ const ContainerDrawerAutovizitData = (props) => {
   };
 
   const onCntSelect = (e) => {
-    console.log("Container: ", e);
+    console.log('Container: ', e);
     const data = {
       container: e.container,
       name: e.container.cnt_name,
@@ -315,29 +315,29 @@ const ContainerDrawerAutovizitData = (props) => {
   };
 
   const onStep1Save = () => {
-    const getVizitId = "WD1234567";
+    const getVizitId = 'WD1234567';
     setVizitId(getVizitId); // Получаем в ответ от запроса в ТОС????
-    formAutoVizit.setFieldValue("vizit_id", getVizitId);
+    formAutoVizit.setFieldValue('vizit_id', getVizitId);
     setStepShow(true);
-    console.log("onStep1Save");
-  }
+    console.log('onStep1Save');
+  };
 
   const onApplicationSave = (values) => {
     console.log(values);
     formAutoVizit.validateFields().then((a) => {
-    //  console.log(applicationState);
+      //  console.log(applicationState);
       //  if(applicationState === undefined || applicationState === 'request') deliveryCalc();
       setDrawerLoading(true);
-  //    const dateAutovizitStart = new Date(timeStart);
-  //    const dateAutovizitEnd = new Date(timeStart);
+      //    const dateAutovizitStart = new Date(timeStart);
+      //    const dateAutovizitEnd = new Date(timeStart);
       const applicationDataBag = {
         //   data: {
         values: values,
         account_mdm: brt_child_account.data?.mdm_stakeholder?.MDM_Key,
         containers: cntSelectedIdsData,
         cargoes: crgSelectedIdsData,
-    //    timeSlotSelectedStart: timeSlotSelectedStart,
-    //    timeSlotSelectedEnd: timeSlotSelectedEnd,
+        //    timeSlotSelectedStart: timeSlotSelectedStart,
+        //    timeSlotSelectedEnd: timeSlotSelectedEnd,
         timeSlotDate: timeSlotDate,
         vizitDatetime: vizitDatetime,
         //        },
@@ -356,7 +356,7 @@ const ContainerDrawerAutovizitData = (props) => {
 
   const updateApplication = (applicationDataBag) => {
     applicationDataBag.account_id = selectedApplication.account_id;
-/*    if (applicationState === 'request' && managerConfirmedPrice)
+    /*    if (applicationState === 'request' && managerConfirmedPrice)
       applicationDataBag.application_state = 'in_work';
     else if (applicationState === 'in_work' && userConfirmedPrice)
       applicationDataBag.application_state = 'commited';
@@ -366,8 +366,8 @@ const ContainerDrawerAutovizitData = (props) => {
     applicationDataBag.all_data.container = selectedApplication.all_data.container;
 */
     console.log('applicationDataBag: ', applicationDataBag);
-//    if (applicationDataBag.containers.length > 0) applicationDataBag.containers[0].income = income;
-//    if (applicationDataBag.cargoes.length > 0) applicationDataBag.cargoes[0].income = income;
+    //    if (applicationDataBag.containers.length > 0) applicationDataBag.containers[0].income = income;
+    //    if (applicationDataBag.cargoes.length > 0) applicationDataBag.cargoes[0].income = income;
     zbrtAutovizitApplication({
       account_id: selectedApplication.account_id,
       application_id: selectedApplication.id,
@@ -867,7 +867,7 @@ const ContainerDrawerAutovizitData = (props) => {
             </Form.Item>
           </Col>
           <Col span={12}>
-            {vizitId !== '' ?
+            {vizitId !== '' ? (
               <Form.Item
                 name="vizit_id"
                 label={formatMessage({ id: 'core.Autovizit.VizitId', defaultMessage: 'Vizit Id' })}
@@ -875,17 +875,16 @@ const ContainerDrawerAutovizitData = (props) => {
               >
                 <Input disabled />
               </Form.Item>
-              : <></>
-            }
+            ) : (
+              <></>
+            )}
           </Col>
           <Col span={24}>
-            <Flex gap='large' align='center' justify='center'>
+            <Flex gap="large" align="center" justify="center">
               <Button
                 type="primary"
                 //  htmlType="submit"
-                disabled={
-                  false
-                }
+                disabled={false}
                 onClick={onStep1Save}
               >
                 {formatMessage({
@@ -897,7 +896,7 @@ const ContainerDrawerAutovizitData = (props) => {
           </Col>
         </Row>
       ),
-    }
+    },
   ];
   const items_fase2 = [
     {
@@ -1070,7 +1069,7 @@ const ContainerDrawerAutovizitData = (props) => {
     <>
       <Drawer
         title={
-          <Flex wrap gap='middle'>
+          <Flex wrap gap="middle">
             <b style={{ color: settings.primaryColor }}>
               {`${formatMessage({
                 id: 'core.AutovizitApplication',
@@ -1093,7 +1092,7 @@ const ContainerDrawerAutovizitData = (props) => {
         }}
         open={isCntDrawerAutovizitVisible}
       >
-        <Flex vertical gap='middle'>
+        <Flex vertical gap="middle">
           <Form
             form={formAutoVizit}
             onFinish={onApplicationSave}
@@ -1103,35 +1102,21 @@ const ContainerDrawerAutovizitData = (props) => {
               vizit_id: vizitId,
             }}
           >
-            <Flex vertical gap='middle'>
-              {step2Show ?
-                <Flex gap='middle' wrap>
-                  <Button shape="round">
-                    Copy
-                  </Button>
-                  <Button>
-                    Copy
-                  </Button>
-                  <Button>
-                    Copy
-                  </Button>
-                  <Button>
-                    Copy
-                  </Button>
-                  <Button shape="round">
-                    Copy
-                  </Button>
-
+            <Flex vertical gap="middle">
+              {step2Show ? (
+                <Flex gap="middle" wrap>
+                  <Button shape="round">Copy</Button>
+                  <Button>Copy</Button>
+                  <Button>Copy</Button>
+                  <Button>Copy</Button>
+                  <Button shape="round">Copy</Button>
                 </Flex>
-                :
+              ) : (
                 <></>
-              }
+              )}
               <Collapse items={items_fase1} defaultActiveKey={['1']} />
-              {step2Show ?
-                <Collapse items={items_fase2} defaultActiveKey={['3']} />
-                : <></>
-              }
-              <Flex gap='large' align='center' justify='center'>
+              {step2Show ? <Collapse items={items_fase2} defaultActiveKey={['3']} /> : <></>}
+              <Flex gap="large" align="center" justify="center">
                 <Button
                   type="primary"
                   htmlType="submit"
