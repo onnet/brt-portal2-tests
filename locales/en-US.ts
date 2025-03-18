@@ -936,6 +936,7 @@ export default {
   'core.Autovizit.add_container': 'Select Containers',
   'core.Autovizit.SelectContainers': 'Select Containers or Cargoes',
   'core.Autovizit.TimeSlot': 'Time Slot',
+  'core.Autovizit.EnterTimeOfVizit': 'Enter time Of vizit',
   'core.Autovizit.EnterTimeSlot': 'Enter Time Slot',
   'core.Autovizit.Company': 'Company',
   'core.Autovizit.CompanyName': 'Name',

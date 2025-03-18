@@ -866,6 +866,7 @@ export default {
   'core.Autovizit.add_container': 'Выберите контейнер',
   'core.Autovizit.SelectContainers': 'Выберите контейнеры или Грузы',
   'core.Autovizit.TimeSlot': 'Временной слот',
+  'core.Autovizit.EnterTimeOfVizit': 'Время визита',
   'core.Autovizit.EnterTimeSlot': 'Укажите временной слот',
   'core.Autovizit.Company': 'Организация',
   'core.Autovizit.CompanyName': 'Наименование',
