@@ -24,6 +24,7 @@ import {
 } from '../../services/zbrt'; // Поменять на другой запрос
 import DownloadDeliveryXLSX from '../components/DownloadDeliveryXLSX';
 import PageContainerExtra from '../components/PageContainerExtra';
+import PageContainerSubTitle from '../components/PageContainerSubTitle';
 import styles from '../style.less';
 import ContainerDrawerDelivery from './ContainerDrawerDelivery';
 import PaymentServicesDrawer from './PaymentServicesDrawer';
@@ -33,7 +34,7 @@ import TransportServicesDrawer from './TransportServicesDrawer';
 const { RangePicker } = DatePicker;
 
 const TransportServices = (props) => {
-  const { settings, child_account, kz_account } = props;
+  const { settings, child_account, kz_account, brt_child_account } = props;
   const { formatMessage } = useIntl();
   const [isCntDrawerDeliveryVisible, setIsCntDrawerDeliveryVisible] = useState(false);
   const [updateData, setUpdateData] = useState(false);
@@ -1011,10 +1012,24 @@ const TransportServices = (props) => {
   return (
     <PageContainer
       breadcrumb={false}
-      title={formatMessage({
-        id: 'core.LastMileDeliveryApplications',
-        defaultMessage: 'Last mile delivery applications',
-      })}
+      title={
+        brt_child_account.data
+          ? brt_child_account.data.mdm_stakeholder.name
+          : formatMessage({ id: 'menu.billing.accounts', defaultMessage: 'Accounts' })
+      }
+      subTitle={
+        brt_child_account.data ? (
+          <>
+            <span style={{ paddingRight: '0.7em' }}>
+              {formatMessage({
+                id: 'core.LastMileDeliveryApplications',
+                defaultMessage: 'Last mile delivery applications',
+              })}
+            </span>
+            <PageContainerSubTitle />
+          </>
+        ) : null
+      }
       extra={<PageContainerExtra />}
       key="pagewrapper"
     >

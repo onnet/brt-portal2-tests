@@ -75,6 +75,7 @@ const ContainerDrawerAutovizitData = (props) => {
   const [managerConfirmedPrice, setManagerConfirmedPrice] = useState(false);
   const [userConfirmedPrice, setUserConfirmedPrice] = useState(false);
   const [timeSlotDate, setTimeSlotDate] = useState('');
+  const [vizitDatetime, setVizitDatetime] = useState('');
   const [timeSlotSelectedStart, setTimeSlotSelectedStart] = useState('');
   const [timeSlotSelectedEnd, setTimeSlotSelectedEnd] = useState('');
   const [vizitId, setVizitId] = useState('');
@@ -338,6 +339,7 @@ const ContainerDrawerAutovizitData = (props) => {
         //    timeSlotSelectedStart: timeSlotSelectedStart,
         //    timeSlotSelectedEnd: timeSlotSelectedEnd,
         timeSlotDate: timeSlotDate,
+        vizitDatetime: vizitDatetime,
         //        },
       };
       console.log('selectedApplication: ', selectedApplication);
@@ -614,7 +616,7 @@ const ContainerDrawerAutovizitData = (props) => {
           <div>
             {timeSlotSelectedStart} -- {timeSlotSelectedEnd}
           </div>
-          <Form.Item
+      {/*    <Form.Item
             name="time_slot_date"
             label={formatMessage({
               id: 'core.Autovizit.EnterTimeSlot',
@@ -646,28 +648,7 @@ const ContainerDrawerAutovizitData = (props) => {
                 console.log(time.getTime() - Date.now());
                 if (time.getTime() - Date.now() > 43200) {
                   const offset = (new Date().getTimezoneOffset() / 60) * -1;
-                  console.log('TimeSlotDate:', timeSlotDate);
-                  console.log('Offset: ', offset);
                   if (timeSlotDate === '') {
-                    //  dayjs().add(dayjs.duration({'days' : 1}))
-                    console.log(
-                      'Set Offset Start Of Day',
-                      dayjs
-                        .utc(date)
-                        .add(dayjs.duration({ hour: offset }))
-                        .startOf('day')
-                        .toDate(),
-                    );
-                    console.log(
-                      'Set Offset',
-                      dateToGregorian(
-                        dayjs
-                          .utc(date)
-                          .add(dayjs.duration({ hour: offset })) // UTC
-                          .startOf('day')
-                          .toDate(),
-                      ),
-                    );
                     setTimeSlotDate(
                       dateToGregorian(
                         dayjs
@@ -690,28 +671,6 @@ const ContainerDrawerAutovizitData = (props) => {
                         .format('DD.MM.YYYY 08:00'),
                     );
                   } else {
-                    console.log(
-                      'No set offset: ',
-                      dayjs.utc(date).startOf('day').startOf('day').toDate(),
-                    );
-                    console.log(
-                      'No set offset TimeSlot Start of Day: ',
-                      dayjs
-                        .utc(date)
-                        .add(dayjs.duration({ hour: offset + 8 - 3 }))
-                        .startOf('day')
-                        .toDate(),
-                    );
-                    console.log(
-                      'No set offset: ',
-                      dateToGregorian(
-                        dayjs
-                          .utc(date)
-                          .add(dayjs.duration({ hour: offset - 3 + 8 })) //UTC???
-                          .startOf('day')
-                          .toDate(),
-                      ),
-                    );
                     setTimeSlotDate(
                       dateToGregorian(
                         dayjs
@@ -734,6 +693,108 @@ const ContainerDrawerAutovizitData = (props) => {
                         .format('DD.MM.YYYY 08:00'),
                     );
                   }
+                } else {
+                  setTimeSlotDate('');
+                  setTimeSlotSelectedStart('');
+                  setTimeSlotSelectedEnd('');
+                  formAutoVizit.setFieldValue('timeSlotDate', '');
+                  console.log(this);
+                }
+              }}
+              minDate={date_now.add(1, 'day')}
+              //  showTime={{ use12Hours: false }}
+              //  disabled={disabled}
+            />
+          </Form.Item> */}
+          <Form.Item
+            name="vizit_datetime"
+            label={formatMessage({
+              id: 'core.Autovizit.EnterTimeOfVizit',
+              defaultMessage: 'Enter time of vizit',
+            })}
+            rules={[{ required: true, message: 'Please, enter time of vizit!' }]}
+            value={
+              timeSlotDate !== ''
+                ? Number.isInteger(timeSlotDate)
+                  ? dayjs(gregorianToDate(timeSlotDate)).tz('Europe/Moscow')
+                  : dayjs(timeSlotDate)
+                : null
+            }
+          >
+            <DatePicker
+              format="YYYY-MM-DD HH:mm:00"
+              picker="datetime"
+              showTime={false}
+              mode="date"
+              onChange={(date, dateString) => {
+                const offset = (new Date().getTimezoneOffset() / 60) * -1;
+                console.log('delivery_datetimeFull: ', dateString);
+                console.log('delivery_dateFull: ', date);
+                console.log('delivery_date_toDate(): ', date.toDate());
+                console.log('delivery_date_toDate(): ',
+                  date
+                    .add(dayjs.duration({ hour: offset -3 }))
+                    .toDate());
+                console.log(
+                  'delivery_date_ToGregorian: ',
+                  dateToGregorian(date
+                    .add(dayjs.duration({ hour: offset -3 }))
+                    .toDate()),
+                );
+                console.log(
+                  'delivery_date_FromGregorian: ',
+                  gregorianToDate(dateToGregorian(date
+                  .add(dayjs.duration({ hour: offset -3 }))
+                  .toDate())),
+                );
+                const time = new Date(dateString);
+                console.log(time.getTime() - Date.now());
+                if (time.getTime() - Date.now() > 43200) {
+                  let slotDate;
+                  const hourSelect = date
+                                //  .add(dayjs.duration({ hour: offset - 3 }))
+                                  .format('HH');
+                //  const utcHour = date
+                //              .add(dayjs.duration({ hour: offset - 3 }))
+                //              .format('HH');
+                  if(parseInt(hourSelect) >= 8 ) {
+                    slotDate = date;
+                  } else {
+                    slotDate = date.subtract(dayjs.duration({ hour: 24 }));
+                  }
+                    console.log("slotDate", 
+                      dateToGregorian(
+                        slotDate
+                          .startOf('day')
+                          .add(dayjs.duration({ hour: offset })) //UTC??? +8 ???
+                          .toDate()));
+                    console.log("date",
+                      dateToGregorian(date
+                        .add(dayjs.duration({ hour: offset -3 }))
+                        .toDate()));
+                    setTimeSlotDate(
+                      dateToGregorian(
+                        slotDate
+                          .startOf('day')
+                          .add(dayjs.duration({ hour: offset })) //UTC??? +8 ???
+                          .toDate(),
+                      ),
+                    );
+                    setVizitDatetime(
+                      dateToGregorian(date
+                        .add(dayjs.duration({ hour: offset -3 }))
+                        .toDate()),
+                    );
+                    setTimeSlotSelectedStart(
+                      slotDate
+                    //    .add(dayjs.duration({ hour: offset - 3 }))
+                        .format('DD.MM.YYYY 08:00'),
+                    );
+                    setTimeSlotSelectedEnd(
+                      slotDate
+                        .add(dayjs.duration({ hour: 24 }))
+                        .format('DD.MM.YYYY 08:00'),
+                    );
                 } else {
                   setTimeSlotDate('');
                   setTimeSlotSelectedStart('');
