@@ -429,6 +429,7 @@ export default {
   'core.All': 'Все',
   'core.Upload_sign_dov_sign': 'Подписать в браузере',
   'core.Upload_sign_dov_file': 'Загрузить подпись',
+  'core.CustomsWarehouse': 'Запросы на таможенный склад',
   'core.customs_warehouse.Marking': 'Маркировка',
   'core.customs_warehouse.Change_of_owner': 'Замена собственника',
   'core.customs_warehouse.Storage': 'Хранение',

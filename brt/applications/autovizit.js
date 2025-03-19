@@ -434,7 +434,10 @@ const Autovizit = (props) => {
       title={
         brt_child_account.data
           ? brt_child_account.data.mdm_stakeholder.name
-          : formatMessage({ id: 'menu.billing.accounts', defaultMessage: 'Accounts' })
+          : formatMessage({
+            id: 'core.AutovizitApplications',
+            defaultMessage: 'Autovizit applications',
+          })
       }
       subTitle={
         brt_child_account.data ? (
