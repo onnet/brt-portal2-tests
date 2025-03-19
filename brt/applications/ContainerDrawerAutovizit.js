@@ -707,7 +707,7 @@ const ContainerDrawerAutovizitData = (props) => {
                   setTimeSlotDate('');
                   setTimeSlotSelectedStart('');
                   setTimeSlotSelectedEnd('');
-                  formAutoVizit.setFieldValue('timeSlotDate', '');vizit_datetime
+                  formAutoVizit.setFieldValue('timeSlotDate', '');
                   console.log(this);
                 }
               }}
