@@ -63,7 +63,6 @@ const ContainerDrawerAutovizitData = (props) => {
   const { message } = App.useApp();
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
   const [comment, setComment] = useState('');
-  const [allData, setAllData] = useState({});
   const [autovizit, setAutovizit] = useState({});
   const [isBRTContainersDrawerAutovizitVisible, setIsBRTContainersDrawerAutovizitVisible] =
     useState(false);
@@ -71,9 +70,6 @@ const ContainerDrawerAutovizitData = (props) => {
     useState(false);
   const [isApplicationRecordSelected, setIsApplicationRecordSelected] = useState(false);
   const [applicationState, setApplicationState] = useState('');
-  const [income, setIncome] = useState(0);
-  const [managerConfirmedPrice, setManagerConfirmedPrice] = useState(false);
-  const [userConfirmedPrice, setUserConfirmedPrice] = useState(false);
   const [timeSlotDate, setTimeSlotDate] = useState('');
   const [vizitDatetime, setVizitDatetime] = useState('');
   const [timeSlotSelectedStart, setTimeSlotSelectedStart] = useState('');
@@ -206,6 +202,9 @@ const ContainerDrawerAutovizitData = (props) => {
               setContractOptions(tmpContractOptions);
               setContractOptionsDisabled(false);
             }
+            if (resp.data.length === 1) {
+              formAutoVizit.setFieldValue('company_contract', JSON.stringify({ id: resp.data[0].id, name: resp.data[0].name })); 
+            }
           }
         })
         .catch(() => console.log('Oops errors!'));
@@ -237,6 +236,17 @@ const ContainerDrawerAutovizitData = (props) => {
     setCrgCardDisplay('block');
     setCntCardDisplay('block');
     setIsApplicationRecordSelected(false);
+    setApplicationState('');
+    setTimeSlotDate('');
+    setVizitDatetime('');
+    setTimeSlotSelectedStart('');
+    setTimeSlotSelectedEnd('');
+    setVizitId('');
+    setPersonalDataCheck(false);
+    setContracts([]);
+    setContractOptions([]);
+    setContractOptionsDisabled(true);
+    setStepShow(true);
     setDrawerLoading(true);
     setApplicationState('');
     console.log('drawerOnClose');
@@ -714,10 +724,10 @@ const ContainerDrawerAutovizitData = (props) => {
             })}
             rules={[{ required: true, message: 'Please, enter time of vizit!' }]}
             value={
-              timeSlotDate !== ''
-                ? Number.isInteger(timeSlotDate)
-                  ? dayjs(gregorianToDate(timeSlotDate)).tz('Europe/Moscow')
-                  : dayjs(timeSlotDate)
+              vizitDatetime !== ''
+                ? Number.isInteger(vizitDatetime)
+                  ? dayjs(gregorianToDate(vizitDatetime)).tz('Europe/Moscow')
+                  : dayjs(vizitDatetime)
                 : null
             }
           >
@@ -796,7 +806,8 @@ const ContainerDrawerAutovizitData = (props) => {
                   setTimeSlotDate('');
                   setTimeSlotSelectedStart('');
                   setTimeSlotSelectedEnd('');
-                  formAutoVizit.setFieldValue('timeSlotDate', '');
+          //        formAutoVizit.setFieldValue('timeSlotDate', '');
+                  formAutoVizit.setFieldValue('vizit_datetime', '');
                   console.log(this);
                 }
               }}
@@ -838,7 +849,10 @@ const ContainerDrawerAutovizitData = (props) => {
               //  rules={[{ required: true, message: 'Please, enter Date/Time!' }]}
               //  value={brt_account?.data?.mdm_stakeholder?.name}
             >
-              <Select options={contractOptions} disabled={contractOptionsDisabled} />
+              <Select
+                options={contractOptions}
+                disabled={contractOptionsDisabled}
+              />
             </Form.Item>
           </Col>
           <Col span={12}>
@@ -1103,10 +1117,11 @@ const ContainerDrawerAutovizitData = (props) => {
               company_name: brt_child_account?.data?.mdm_stakeholder?.name || '',
               company_vizit_type: 'not_selected',
               vizit_id: vizitId,
+              driver_doc_type: 'internal_passport'
             }}
           >
             <Flex vertical gap="middle">
-              {step2Show ? (
+              {selectedApplication?.id ? (
                 <Flex gap="middle" wrap>
                   <Button shape="round">Copy</Button>
                   <Button>Copy</Button>

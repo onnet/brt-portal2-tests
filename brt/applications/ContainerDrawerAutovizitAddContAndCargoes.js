@@ -153,7 +153,7 @@ const AddContainerOrCargoes = (props) => {
                   <Button
                     type="primary"
                     style={{ height: 40 }}
-                    hidden={selectedApplication?.id ? true : false}
+                    hidden={selectedApplication?.id || cntSelectedData.length > 0 ? true : false}
                     onClick={() => {
                       setIsBRTContainersDrawerAutovizitVisible(true);
                     }}
