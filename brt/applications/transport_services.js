@@ -1015,7 +1015,10 @@ const TransportServices = (props) => {
       title={
         brt_child_account.data
           ? brt_child_account.data.mdm_stakeholder.name
-          : formatMessage({ id: 'menu.billing.accounts', defaultMessage: 'Accounts' })
+          : formatMessage({
+            id: 'core.LastMileDeliveryApplications',
+            defaultMessage: 'Last mile delivery applications',
+          })
       }
       subTitle={
         brt_child_account.data ? (

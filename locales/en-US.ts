@@ -533,6 +533,7 @@ export default {
   'core.new_applications': 'Applications',
   'core.Upload_sign_dov_sign': 'Sign in browser',
   'core.Upload_sign_dov_file': 'Upload File',
+  'core.CustomsWarehouse': 'Customs Warehouse Requests',
   'core.customs_warehouse.Marking': 'Marking',
   'core.customs_warehouse.Change_of_owner': 'Change of owner',
   'core.customs_warehouse.Storage': 'Storage',
