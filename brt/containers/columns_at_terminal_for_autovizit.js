@@ -16,6 +16,7 @@ export const columns = (
   onCntSelect,
   onCntUnSelect,
   formatMessage,
+  onBRTContainersDrawerAutovizitClose,
 ) => {
   const searchInSelected = (value) => {
     console.log('cntSelectedData:', cntSelectedData);
@@ -71,6 +72,7 @@ export const columns = (
             if (searchInSelected(record.id)) {
               onCntSelect(record);
               setCntSelectedCount(cntSelectedData.length + 1);
+              onBRTContainersDrawerAutovizitClose();
             } else {
               onCntUnSelect(record);
               setCntSelectedCount(cntSelectedData.length + 1);

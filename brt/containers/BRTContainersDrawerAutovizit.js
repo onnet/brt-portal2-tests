@@ -33,6 +33,7 @@ const BRTContainersDrawerAutovizit = (props) => {
     onCntSelect,
     onCntUnSelect,
     selectedApplication,
+    onBRTContainersDrawerAutovizitClose,
   } = props;
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
@@ -144,6 +145,7 @@ const BRTContainersDrawerAutovizit = (props) => {
                     onCntSelect,
                     onCntUnSelect,
                     formatMessage,
+                    onBRTContainersDrawerAutovizitClose,
                   )}
                   bordered
                   onChange={myOnChange}
