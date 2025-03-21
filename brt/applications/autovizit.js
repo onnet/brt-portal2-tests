@@ -1,5 +1,5 @@
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
-import { PlusCircleOutlined } from '@ant-design/icons';
+import { PlusCircleOutlined, EditOutlined } from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
 import { Card, DatePicker, Flex, Radio, Table, Tooltip } from 'antd';
 import { useEffect, useState } from 'react';
@@ -225,15 +225,15 @@ const Autovizit = (props) => {
   });
 
   const columns_applications = [
-    /*  {
+      {
       title: '',
       key: 'info',
       render: (text, record) => (
         <Flex>
           <Tooltip
             title={formatMessage({
-              id: 'core.transport_services.TTEditAddresses',
-              defaultMessage: 'Edit addresses',
+              id: 'core.Autovizit.SeeEdit',
+              defaultMessage: 'See and Edit',
             })}
           >
             <EditOutlined
@@ -243,39 +243,9 @@ const Autovizit = (props) => {
               }}
             />
           </Tooltip>
-          <Tooltip
-            title={formatMessage({
-              id: 'core.transport_services.TTDeliveryRequest',
-              defaultMessage: 'Send delivery request',
-            })}
-          >
-            <TruckOutlined
-              style={{ color: settings.primaryColor, marginLeft: '1em' }}
-              onClick={() => {
-                if (record.all_data?.container) {
-                  if (record.containers && Array.isArray(record.containers)) {
-                    console.log(record);
-                    setSelectedContainerForApp(record);
-                    onDrawerContainerOpen(
-                      record.containers.find((x) => x.name === record.all_data?.container),
-                    );
-                  }
-                } else if (record.all_data?.cargo) {
-                  console.log('Cargo selected', record);
-                  //  setSelectedContainerForApp(dataSourceApp.find((x) => x.id === record.app_id));
-                  //  onDrawerCargoOpen(record.cargoes);
-                } else {
-                  console.log("Haven't containers and cargoes", record);
-                }
-              }}
-              hidden={
-                record.application_state === 'request' || record.application_state === 'in_work'
-              }
-            />
-          </Tooltip>
         </Flex>
       ),
-    }, */
+    },
     {
       title: formatMessage({
         id: 'core.transport_services.ContainerCargoName',
@@ -284,57 +254,19 @@ const Autovizit = (props) => {
       key: 'container_cargo_name',
       //    render: (text, record) => <span>{record.application_state}</span>,
       render: (text, record) => {
-        if (record.application_state !== 'request' && record.application_state !== 'in_work') {
-          return (
-            <Tooltip
-              title={formatMessage({
-                id: 'core.transport_services.TTEditPayment',
-                defaultMessage: 'Edit payment',
-              })}
-            >
-              <div style={{ color: redux_state.settings.primaryColor, cursor: 'pointer' }}>
-                {record.all_data?.container
-                  ? record.all_data?.container
-                  : record.all_data?.cargo
-                  ? record.all_data?.cargo
-                  : ''}
-              </div>
-            </Tooltip>
-          );
-        } else {
-          return record.all_data?.container
-            ? record.all_data?.container
-            : record.all_data?.cargo
-            ? record.all_data?.cargo
-            : '';
-        }
+        if (Array.isArray(record.containers) && record.containers.length > 0) {
+          const newCont = record.containers.map((x) => {
+            return x.cnt_name;
+          })
+          return newCont.join(', ');
+        } else if (Array.isArray(record.cargoes) && record.cargoes.length > 0) {
+          const newCarg = record.cargoes.map((x) => {
+            return x.cnt_name;
+          })
+          return newCarg.join(', ');
+        } else return '';
       },
       align: 'center',
-      onCell: (record) => {
-        return {
-          onClick: () => {
-            if (
-              record.all_data?.container &&
-              record.application_state !== 'request' &&
-              record.application_state !== 'in_work'
-            ) {
-              console.log(record);
-              if (record.containers && Array.isArray(record.containers)) {
-                setSelectedContainerForApp(record);
-                onDrawerPaymentContainerOpen(
-                  record.containers.find((x) => x.name === record.all_data?.container),
-                );
-              }
-            } else if (record.all_data?.cargo) {
-              console.log('Cargo selected', record);
-              //  setSelectedContainerForApp(dataSourceApp.find((x) => x.id === record.app_id));
-              //  onDrawerCargoOpen(record.cargoes);
-            } else {
-              console.log("Haven't containers and cargoes", record);
-            }
-          },
-        };
-      },
     },
     {
       title: formatMessage({
@@ -382,20 +314,17 @@ const Autovizit = (props) => {
     },
     {
       title: formatMessage({
-        id: 'core.Autovizit.TimeSlot',
-        defaultMessage: 'Time Slot',
+        id: 'core.Autovizit.TimeOfVizit',
+        defaultMessage: 'Time Of Vizit',
       }),
-      key: 'time_slot_date',
+      key: 'vizitDatetime',
       render: (text, record) => (
-        <>
-          {record.all_data?.timeStart
-            ? record.all_data?.timeStart.split(' ')[0]
-            : record.all_data?.timeStart}
-        </>
+        Number.isInteger(record.vizitDatetime) ?
+          dayjs(gregorianToDate(record.vizitDatetime))
+          //     .subtract(dayjs.duration({ hour: offset - 3 }))
+            .tz('Europe/Moscow').format("YYYY-MM-DD HH:mm")
+          : record.vizitDatetime
       ),
-      className: (text, record) => {
-        record.delete_mark ? 'textRed' : 'textBlack';
-      },
       align: 'center',
     },
     {
@@ -480,10 +409,10 @@ const Autovizit = (props) => {
                       defaultMessage: 'created',
                     })}
                   </Radio.Button>
-                  <Radio.Button value="delivery">
+                  <Radio.Button value="vizitdatetime">
                     {formatMessage({
-                      id: 'core.byDelivery',
-                      defaultMessage: 'delivery',
+                      id: 'core.byVizitdatetime',
+                      defaultMessage: 'vizitdatetime',
                     })}
                   </Radio.Button>
                 </Radio.Group>

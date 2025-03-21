@@ -60,7 +60,7 @@ const BRTContainersDrawerAutovizit = (props) => {
       account_id: account_id,
       cnt_lookup_key: 'at_terminal',
       method: 'GET',
-      created_from: dateToGregorian(dayjs().year(2015).month(1).date(1).toDate()),
+      created_from: dateToGregorian(dayjs().year(2024).month(1).date(1).toDate()),
       created_to: dateToGregorian(dayjs().toDate()),
     })
       .then((resp) => {

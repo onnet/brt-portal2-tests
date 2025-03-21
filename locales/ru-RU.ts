@@ -841,6 +841,7 @@ export default {
   'core.SearchBy': 'Искать по дате',
   'core.byCreate': 'создания',
   'core.byDelivery': 'доставки',
+  'core.byVizitdatetime': 'визита',
   'core.PaymentOrder': '№ п/п',
   'core.DeliveryCargoName': 'Наименование груза',
   'core.DeliveryCargoCost': 'Стоимость груза',
@@ -867,6 +868,7 @@ export default {
   'core.Autovizit.add_container': 'Выберите контейнер',
   'core.Autovizit.SelectContainers': 'Выберите контейнеры или Грузы',
   'core.Autovizit.TimeSlot': 'Временной слот',
+  'core.Autovizit.TimeOfVizit': 'Время визита',
   'core.Autovizit.EnterTimeOfVizit': 'Время визита',
   'core.Autovizit.EnterTimeSlot': 'Укажите временной слот',
   'core.Autovizit.Company': 'Организация',
@@ -884,6 +886,7 @@ export default {
   'core.Autovizit.DriverDocType': 'Тип документа',
   'core.Autovizit.DriverDocNumber': 'Номер документа',
   'core.Autovizit.Next': 'Далее',
+  'core.Autovizit.SeeEdit': 'Просмотр и правка',
   'core.Autovizit.PersonalDataConfirm':
     'Даю согласие на обработку персональных данных, их достоверность подтверждаю',
   'core.transport_services.ChomboStatus': 'Статус доставки Чомбо',

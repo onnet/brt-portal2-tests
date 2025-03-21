@@ -38,7 +38,7 @@ const ContainerDrawerAutovizitData = (props) => {
   const {
     settings,
     kz_account,
-    selectedContainer,
+  //  selectedContainer,
     onDrawerAutovizitClose,
     isCntDrawerAutovizitVisible,
     child_account,
@@ -80,6 +80,8 @@ const ContainerDrawerAutovizitData = (props) => {
   const [contractOptions, setContractOptions] = useState([]);
   const [contractOptionsDisabled, setContractOptionsDisabled] = useState(true);
   const [step2Show, setStepShow] = useState(true);
+  const [disabled, setDisabled] = useState(false);
+  const [editButtonOn, setEditButtonOn] = useState(false);
 
   const [formAutoVizit] = Form.useForm();
   dayjs.extend(utc);
@@ -97,6 +99,10 @@ const ContainerDrawerAutovizitData = (props) => {
 9. На доработке
 */
   const stateList = ['in_work', 'commited', 'processing', 'success', 'closed', 'canceled'];
+
+  console.log('selectedApplication: ', selectedApplication);
+  console.log('cntSelectedData: ', cntSelectedData);
+  console.log('crgSelectedData: ', crgSelectedData);
 
   useEffect(() => {
     console.log('useEffect cntSelectedCount: ', cntSelectedCount);
@@ -130,9 +136,28 @@ const ContainerDrawerAutovizitData = (props) => {
       })
         .then((resp) => {
           console.log('zbrtAutovizitApplication resp: ', resp);
-          setComment(resp.data?.all_data?.comment);
-          setCntSelectedData(resp.data?.containers);
-          setCrgSelectedData(resp.data?.cargoes);
+          if (Array.isArray(resp.data?.containers)) {
+            const newCont = resp.data?.containers.map((x, index) => {
+              x.key = x.cnt_id;
+              return x;
+            });
+            const newContIds = resp.data?.containers.map((x, index) => {
+              return 'cnt-' + x.cnt_id;
+            });
+            setCntSelectedData(newCont);
+            setCntSelectedIdsData(newContIds);
+          }
+          if (Array.isArray(resp.data?.cargoes)) {
+            const newCarg = resp.data?.cargoes.map((x, index) => {
+              x.key = x.cnt_id;
+              return x;
+            });
+            const newCargIds = resp.data?.cargoes.map((x, index) => {
+              return 'crg-' + x.cnt_id;
+            });
+            setCrgSelectedData(newCarg);
+            setCrgSelectedIdsData(newCargIds);
+          }
           if (resp.data?.containers.length > 0) setCntTableDisplay('block');
           if (resp.data?.cargoes.length > 0) setCrgTableDisplay('block');
           if (resp.data?.cargoes.length > 0) setCntCardDisplay('none');
@@ -141,18 +166,68 @@ const ContainerDrawerAutovizitData = (props) => {
           //            truckWeight: resp.data?.all_data?.truckWeight,
           //          });
           setApplicationState(resp.data?.application_state);
-          console.log(formAutoVizit);
-          //    formItems.setFieldValue('truckWeight', '25');
+          //    console.log(formAutoVizit);
+          let CompanyContract = '';
+          let CompanyContractName = '';
+          try {
+            const doc_json = JSON.parse(selectedApplication.request_data?.values?.company_contract);
+            CompanyContract = JSON.stringify(doc_json);
+            CompanyContractName = doc_json.name;
+            setContractOptions({
+              value: CompanyContract,
+            //    value: element.name,
+              label: doc_json.name,
+              key: 0,
+            });
+          } catch (e) {
+            console.log('CompanyContract Parse Error: ', e);
+          }
+          const offset = (new Date().getTimezoneOffset() / 60) * -1;
+          const slotDate = dayjs(gregorianToDate(selectedApplication.timeSlotDate))
+                            .subtract(dayjs.duration({ hour: offset - 3 })) ;
+          setTimeSlotDate(
+            selectedApplication.timeSlotDate
+          );
+          setVizitDatetime(
+            selectedApplication.vizitDatetime
+          //  dateToGregorian(date.add(dayjs.duration({ hour: offset - 3 })).toDate()),
+          );
+          setTimeSlotSelectedStart(
+            slotDate
+                      //    .add(dayjs.duration({ hour: offset - 3 }))
+            .format('DD.MM.YYYY 08:00'),
+          );
+          setTimeSlotSelectedEnd(
+            slotDate.add(dayjs.duration({ hour: 24 })).format('DD.MM.YYYY 08:00'),
+          );
+
+          formAutoVizit.setFieldsValue({
+            ['company_name']: selectedApplication.request_for_send?.carrier.carrier_name,
+            ['company_vizit_type']: selectedApplication.request_data?.values.company_vizit_type,
+            ['vizit_id']: selectedApplication.id,
+            ['company_contract']: CompanyContractName,
+            ['company_vizit_type']: selectedApplication.request_data?.values?.company_vizit_type,
+            ['driver_doc_number']: selectedApplication.request_data?.values?.driver_doc_number,
+            ['driver_doc_type']: selectedApplication.request_data?.values?.driver_doc_type,
+            ['driver_family']: selectedApplication.request_data?.values?.driver_family,
+            ['driver_name']: selectedApplication.request_data?.values?.driver_name,
+            ['personal_data_confirm']: selectedApplication.request_data?.values?.personal_data_confirm,
+            ['truck']: selectedApplication.request_data?.values?.truck,
+            ['vizit_datetime']: Number.isInteger(selectedApplication.vizitDatetime) ?
+              dayjs(gregorianToDate(selectedApplication.vizitDatetime))
+           //     .subtract(dayjs.duration({ hour: offset - 3 }))
+                .tz('Europe/Moscow')
+              : dayjs(selectedApplication.vizitDatetime)
+          });
           //    formItems.resetFields();
           setIsApplicationRecordSelected(true);
           console.log('setDrawerLoading');
+          setDisabled(true);
           setDrawerLoading(false);
-          if (resp.data?.containers.length > 0) setIncome(resp.data?.containers[0].income);
-          else if (resp.data?.cargoes.length > 0) setIncome(resp.data?.cargoes[0].income);
           console.log(formAutoVizit);
         })
-        .catch(() => {
-          console.log('Oops zbrtAutovizitApplications errors!');
+        .catch((e) => {
+          console.log('Oops zbrtAutovizitApplications errors!', e);
           setDrawerLoading(false);
         });
       // setContainersState();
@@ -168,16 +243,18 @@ const ContainerDrawerAutovizitData = (props) => {
   }, [selectedApplication]);
 
   useEffect(() => {
-    if (selectedContainer?.container !== undefined) {
-      onCntSelect(selectedContainer);
-      setTruckWeight(selectedContainer?.container?.weight / 1000);
-      setTruckLength((selectedContainer?.container?.length * 30) / 100);
-    }
-  }, [selectedContainer]);
-
-  useEffect(() => {
     let isSubscribed = true;
+    if (!setApplicationState.id) {
+      get_contracts(isSubscribed);
+    }
+    return () => {
+      isSubscribed = false;
+    };
+  }, [child_account]);
+
+  const get_contracts = (isSubscribed) => {
     if (_.get(child_account, 'data')) {
+      setContractOptionsDisabled(true);
       zbrtContracts({
         account_id: child_account.data.id,
         method: 'GET',
@@ -200,19 +277,16 @@ const ContainerDrawerAutovizitData = (props) => {
                 });
               });
               setContractOptions(tmpContractOptions);
-              setContractOptionsDisabled(false);
             }
             if (resp.data.length === 1) {
               formAutoVizit.setFieldValue('company_contract', JSON.stringify({ id: resp.data[0].id, name: resp.data[0].name })); 
             }
+            setContractOptionsDisabled(false);
           }
         })
-        .catch(() => console.log('Oops errors!'));
+        .catch((e) => console.log('Oops errors: ',e));
     }
-    return () => {
-      isSubscribed = false;
-    };
-  }, [child_account]);
+  }
 
   const onBRTContainersDrawerAutovizitClose = () => {
     setIsBRTContainersDrawerAutovizitVisible(false);
@@ -221,16 +295,14 @@ const ContainerDrawerAutovizitData = (props) => {
     setIsBRTCargoesDrawerAutovizitVisible(false);
   };
 
-  console.log('child_account: ', child_account);
-  console.log('brt_child_account: ', brt_child_account);
-  console.log('contractOptions: ', contractOptions);
-
   const drawerOnClose = () => {
     if (formAutoVizit !== null) formAutoVizit.resetFields();
     console.log('drawerOnClose', formAutoVizit);
     onDrawerAutovizitClose();
     setCntSelectedData([]);
     setCrgSelectedData([]);
+    setCntSelectedIdsData([]);
+    setCrgSelectedIdsData([]);
     setCntTableDisplay('none');
     setCrgTableDisplay('none');
     setCrgCardDisplay('block');
@@ -249,6 +321,7 @@ const ContainerDrawerAutovizitData = (props) => {
     setStepShow(true);
     setDrawerLoading(true);
     setApplicationState('');
+    setDisabled(false);
     console.log('drawerOnClose');
   };
 
@@ -257,10 +330,12 @@ const ContainerDrawerAutovizitData = (props) => {
     const data = {
       container: e.container,
       name: e.container.cnt_name,
+      cnt_name: e.container.cnt_name,
       id: e.id,
       key: e.id,
       weight: e.container.brutto_weight,
       length: e.container.cnt_length,
+      cnt_length: e.container.cnt_length,
       created: e.created,
       discharge_event_timestamp: e.container.discharge_event_timestamp,
     };
@@ -270,7 +345,6 @@ const ContainerDrawerAutovizitData = (props) => {
     containerIds.push(e.id);
     setCntSelectedData(container);
     setCntSelectedIdsData(containerIds);
-    setCntSelectedData(container);
     setCntSelectedCount(cntSelectedCount + 1);
     if (container.length > 0) {
       setCntTableDisplay('block');
@@ -385,7 +459,6 @@ const ContainerDrawerAutovizitData = (props) => {
       data: applicationDataBag,
     }).then((result) => {
       console.log('zbrtAutovizitApplication result: ', result);
-      formAutoVizit.resetFields();
       drawerOnClose();
       message.success(
         formatMessage({
@@ -395,6 +468,7 @@ const ContainerDrawerAutovizitData = (props) => {
       );
       setUpdateData(true);
       setDrawerLoading(false);
+      onDrawerAutovizitClose();
     });
   };
 
@@ -406,7 +480,6 @@ const ContainerDrawerAutovizitData = (props) => {
       data: applicationDataBag,
     }).then((result) => {
       console.log('zbrtAutovizitApplications result: ', result);
-      formAutoVizit.resetFields();
       drawerOnClose();
       message.success(
         formatMessage({
@@ -424,38 +497,14 @@ const ContainerDrawerAutovizitData = (props) => {
 
   const selectedCnt = [
     {
-      title: formatMessage({
-        id: 'core.ContainerAdmissionDate',
-        defaultMessage: 'Container Admission Date',
-      }),
-      key: 'date',
-      render: (text, record) => {
-        return record.discharge_event_timestamp ? (
-          <Moment format="DD.MM.YYYY HH:mm">
-            {gregorianToDate(record.discharge_event_timestamp)}
-          </Moment>
-        ) : record.created ? (
-          <Moment format="DD.MM.YYYY HH:mm">{gregorianToDate(record.created)}</Moment>
-        ) : (
-          'no_date'
-        );
-      },
-      //  record?.customer_notification_date
-    },
-    {
       title: formatMessage({ id: 'core.Name', defaultMessage: 'Name' }),
       key: 'name',
-      render: (text, record) => <Tooltip title={record.id}>{record.name}</Tooltip>,
-    },
-    {
-      title: formatMessage({ id: 'core.Weight', defaultMessage: 'Weight' }),
-      key: 'weight',
-      render: (text, record) => record.weight,
+      render: (text, record) => <Tooltip title={record.id}>{record.cnt_name}</Tooltip>,
     },
     {
       title: formatMessage({ id: 'core.Length', defaultMessage: 'Length' }),
       key: 'length',
-      render: (text, record) => record.length,
+      render: (text, record) => record.cnt_length,
     },
     {
       title: '',
@@ -486,35 +535,14 @@ const ContainerDrawerAutovizitData = (props) => {
 
   const selectedCrg = [
     {
-      title: formatMessage({ id: 'core.date', defaultMessage: 'Date' }),
-      key: 'date',
-      render: (text, record) => {
-        return record.discharge_event_timestamp ? (
-          <Moment format="DD.MM.YYYY HH:mm">
-            {gregorianToDate(record.discharge_event_timestamp)}
-          </Moment>
-        ) : record.created ? (
-          <Moment format="DD.MM.YYYY HH:mm">{gregorianToDate(record.created)}</Moment>
-        ) : (
-          'no_date'
-        );
-      },
-      //  record?.customer_notification_date
-    },
-    {
       title: formatMessage({ id: 'core.Name', defaultMessage: 'Name' }),
       key: 'name',
-      render: (text, record) => <Tooltip title={record.id}>{record.name}</Tooltip>,
-    },
-    {
-      title: formatMessage({ id: 'core.Weight', defaultMessage: 'Weight' }),
-      key: 'weight',
-      render: (text, record) => record.weight,
+      render: (text, record) => <Tooltip title={record.id}>{record.crg_name}</Tooltip>,
     },
     {
       title: formatMessage({ id: 'core.Length', defaultMessage: 'Length' }),
       key: 'length',
-      render: (text, record) => record.length,
+      render: (text, record) => record.crg_length,
     },
     {
       title: '',
@@ -736,27 +764,10 @@ const ContainerDrawerAutovizitData = (props) => {
               picker="datetime"
               showTime={false}
               mode="date"
+              disabled={disabled}
               onChange={(date, dateString) => {
                 const offset = (new Date().getTimezoneOffset() / 60) * -1;
-                console.log('delivery_datetimeFull: ', dateString);
-                console.log('delivery_dateFull: ', date);
-                console.log('delivery_date_toDate(): ', date.toDate());
-                console.log(
-                  'delivery_date_toDate(): ',
-                  date.add(dayjs.duration({ hour: offset - 3 })).toDate(),
-                );
-                console.log(
-                  'delivery_date_ToGregorian: ',
-                  dateToGregorian(date.add(dayjs.duration({ hour: offset - 3 })).toDate()),
-                );
-                console.log(
-                  'delivery_date_FromGregorian: ',
-                  gregorianToDate(
-                    dateToGregorian(date.add(dayjs.duration({ hour: offset - 3 })).toDate()),
-                  ),
-                );
                 const time = new Date(dateString);
-                console.log(time.getTime() - Date.now());
                 if (time.getTime() - Date.now() > 43200) {
                   let slotDate;
                   const hourSelect = date
@@ -851,7 +862,7 @@ const ContainerDrawerAutovizitData = (props) => {
             >
               <Select
                 options={contractOptions}
-                disabled={contractOptionsDisabled}
+                disabled={contractOptionsDisabled || disabled}
               />
             </Form.Item>
           </Col>
@@ -876,7 +887,7 @@ const ContainerDrawerAutovizitData = (props) => {
               ]}
               //  value={brt_account?.data?.mdm_stakeholder?.name}
             >
-              <Select options={typeOfVizitCompanyOptions} />
+              <Select options={typeOfVizitCompanyOptions} disabled={disabled} />
             </Form.Item>
           </Col>
           <Col span={12}>
@@ -924,10 +935,10 @@ const ContainerDrawerAutovizitData = (props) => {
                 <Form.Item
                   name="truck"
                   label={formatMessage({ id: 'core.Autovizit.Truck', defaultMessage: 'Truck' })}
-                  rules={[{ required: true, message: 'Please, enter Date/Time!' }]}
+                  rules={[{ required: true, message: 'Please, enter truck number!' }]}
                   //    value={brt_account?.data?.mdm_stakeholder?.name}
                 >
-                  <Input />
+                  <Input disabled={disabled} />
                 </Form.Item>
               </Col>
               <Col span={12}>
@@ -937,7 +948,7 @@ const ContainerDrawerAutovizitData = (props) => {
                   //    rules={[{ required: true, message: 'Please, enter Date/Time!' }]}
                   //    value={brt_account?.data?.mdm_stakeholder?.name}
                 >
-                  <Input />
+                  <Input disabled={disabled} />
                 </Form.Item>
               </Col>
             </Row>
@@ -954,7 +965,7 @@ const ContainerDrawerAutovizitData = (props) => {
                   rules={[{ required: true, message: 'Please, enter driver family name!' }]}
                   //    value={brt_account?.data?.mdm_stakeholder?.name}
                 >
-                  <Input />
+                  <Input disabled={disabled} />
                 </Form.Item>
               </Col>
               <Col span={8}>
@@ -964,7 +975,7 @@ const ContainerDrawerAutovizitData = (props) => {
                   rules={[{ required: true, message: 'Please, enter driver name!' }]}
                   //    value={brt_account?.data?.mdm_stakeholder?.name}
                 >
-                  <Input />
+                  <Input disabled={disabled} />
                 </Form.Item>
               </Col>
               <Col span={8}>
@@ -977,7 +988,7 @@ const ContainerDrawerAutovizitData = (props) => {
                   //    rules={[{ required: true, message: 'Please, enter Date/Time!' }]}
                   //    value={brt_account?.data?.mdm_stakeholder?.name}
                 >
-                  <Input />
+                  <Input disabled={disabled} />
                 </Form.Item>
               </Col>
 
@@ -1002,7 +1013,7 @@ const ContainerDrawerAutovizitData = (props) => {
                   ]}
                   //    value={brt_account?.data?.mdm_stakeholder?.name}
                 >
-                  <Select options={docTypeOptions} />
+                  <Select options={docTypeOptions} disabled={disabled} />
                 </Form.Item>
               </Col>
               <Col span={8}>
@@ -1015,38 +1026,42 @@ const ContainerDrawerAutovizitData = (props) => {
                   rules={[{ required: true, message: 'Please, enter document number!' }]}
                   //    value={brt_account?.data?.mdm_stakeholder?.name}
                 >
-                  <Input />
+                  <Input disabled={disabled} />
                 </Form.Item>
               </Col>
               <Col span={8}>
-                <Form.Item
-                  name="personal_data_confirm"
-                  label=""
-                  rules={[
-                    { required: true, message: 'Please, confirm personal data use!' },
-                    () => ({
-                      validator(rule, value, callBack) {
-                        console.log('Rules check: ', personalDataCheck);
-                        if (personalDataCheck) {
-                          return Promise.resolve();
-                        }
-                        return Promise.reject('Please, confirm personal data use!');
-                      },
-                    }),
-                  ]}
-                  //    value={brt_account?.data?.mdm_stakeholder?.name}
-                >
-                  <Flex gap="middle">
-                    <Checkbox
-                      checked={personalDataCheck}
-                      onChange={(e) => setPersonalDataCheck(e.target.checked)}
-                    />
-                    {formatMessage({
-                      id: 'core.Autovizit.PersonalDataConfirm',
-                      defaultMessage: 'Personal data confirm',
-                    })}
-                  </Flex>
-                </Form.Item>
+                { !selectedApplication.id ?
+                  <Form.Item
+                    name="personal_data_confirm"
+                    label=""
+                    rules={[
+                      { required: true, message: 'Please, confirm personal data use!' },
+                      () => ({
+                        validator(rule, value, callBack) {
+                          console.log('Rules check: ', personalDataCheck);
+                          if (personalDataCheck) {
+                            return Promise.resolve();
+                          }
+                          return Promise.reject('Please, confirm personal data use!');
+                        },
+                      }),
+                    ]}
+                    //    value={brt_account?.data?.mdm_stakeholder?.name}
+                  >
+                    <Flex gap="middle">
+                      <Checkbox
+                        checked={personalDataCheck}
+                        disabled={disabled}
+                        onChange={(e) => setPersonalDataCheck(e.target.checked)}
+                      />
+                      {formatMessage({
+                        id: 'core.Autovizit.PersonalDataConfirm',
+                        defaultMessage: 'Personal data confirm',
+                      })}
+                    </Flex>
+                  </Form.Item>
+                  : <></>
+                }
               </Col>
             </Row>
           </Card>
@@ -1122,12 +1137,22 @@ const ContainerDrawerAutovizitData = (props) => {
           >
             <Flex vertical gap="middle">
               {selectedApplication?.id ? (
-                <Flex gap="middle" wrap>
-                  <Button shape="round">Copy</Button>
-                  <Button>Copy</Button>
-                  <Button>Copy</Button>
-                  <Button>Copy</Button>
-                  <Button shape="round">Copy</Button>
+                <Flex gap="middle" wrap align='center' justify='center'>
+                    <Button
+                      type="primary"
+                      //htmlType="submit"
+                      disabled={false}
+                      onClick={() => {
+                        setEditButtonOn(true);
+                        setDisabled(false);
+                        get_contracts(true);
+                      }}
+                    >
+                      {formatMessage({
+                        id: 'core.Edit',
+                        defaultMessage: 'Edit',
+                      })}
+                    </Button>
                 </Flex>
               ) : (
                 <></>
@@ -1138,17 +1163,34 @@ const ContainerDrawerAutovizitData = (props) => {
               <Collapse items={items_fase99} defaultActiveKey={['99']} />
               {/*    {step2Show ? <Collapse items={items_fase2} defaultActiveKey={['3']} /> : <></>} */}
               <Flex gap="large" align="center" justify="center">
-                <Button
-                  type="primary"
-                  htmlType="submit"
-                  disabled={false}
-                  //onClick={onApplicationSave}
-                >
-                  {formatMessage({
-                    id: 'core.Save',
-                    defaultMessage: 'Save',
-                  })}
-                </Button>
+                { !selectedApplication.id ?
+                  <Button
+                    type="primary"
+                    htmlType="submit"
+                    disabled={false}
+                    //onClick={onApplicationSave}
+                  >
+                    {formatMessage({
+                      id: 'core.Save',
+                      defaultMessage: 'Save',
+                    })}
+                  </Button>
+                  :
+                  editButtonOn ?
+                    <Button
+                      type="primary"
+                      htmlType="submit"
+                      disabled={false}
+                      //onClick={onApplicationSave}
+                    >
+                      {formatMessage({
+                        id: 'core.Edit',
+                        defaultMessage: 'Edit',
+                      })}
+                    </Button>
+                    :
+                    <></>
+                }
               </Flex>
             </Flex>
           </Form>
