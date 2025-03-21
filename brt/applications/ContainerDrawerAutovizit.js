@@ -183,7 +183,8 @@ const ContainerDrawerAutovizitData = (props) => {
             console.log('CompanyContract Parse Error: ', e);
           }
           const offset = (new Date().getTimezoneOffset() / 60) * -1;
-          const slotDate = dayjs(gregorianToDate(selectedApplication.timeSlotDate)).subtract(dayjs.duration({ hour: offset - 3 })) ;
+          const slotDate = dayjs(gregorianToDate(selectedApplication.timeSlotDate))
+                            .subtract(dayjs.duration({ hour: offset - 3 })) ;
           setTimeSlotDate(
             selectedApplication.timeSlotDate
           );
@@ -199,9 +200,6 @@ const ContainerDrawerAutovizitData = (props) => {
           setTimeSlotSelectedEnd(
             slotDate.add(dayjs.duration({ hour: 24 })).format('DD.MM.YYYY 08:00'),
           );
-
-          console.log(dayjs(gregorianToDate(selectedApplication.vizitDatetime)).tz('Europe/Moscow'));
-          console.log(dayjs(gregorianToDate(selectedApplication.vizitDatetime)).subtract(dayjs.duration({ hour: offset - 3 })).tz('Europe/Moscow'));
 
           formAutoVizit.setFieldsValue({
             ['company_name']: selectedApplication.request_for_send?.carrier.carrier_name,
