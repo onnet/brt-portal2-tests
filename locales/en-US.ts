@@ -912,6 +912,7 @@ export default {
   'core.SearchBy': 'Search by date',
   'core.byCreate': 'сreated',
   'core.byDelivery': 'delivery',
+  'core.byVizitdatetime': 'vizit',
   'core.PaymentOrder': 'Payment Order #',
   'core.DeliveryCargoName': 'Cargo name',
   'core.DeliveryCargoCost': 'Cargo cost',
@@ -937,6 +938,7 @@ export default {
   'core.Autovizit.add_container': 'Select Containers',
   'core.Autovizit.SelectContainers': 'Select Containers or Cargoes',
   'core.Autovizit.TimeSlot': 'Time Slot',
+  'core.Autovizit.TimeOfVizit': 'Time Of Vizit',
   'core.Autovizit.EnterTimeOfVizit': 'Enter time Of vizit',
   'core.Autovizit.EnterTimeSlot': 'Enter Time Slot',
   'core.Autovizit.Company': 'Company',
@@ -954,6 +956,7 @@ export default {
   'core.Autovizit.DriverDocType': 'Document Type',
   'core.Autovizit.DriverDocNumber': 'Document Number',
   'core.Autovizit.Next': 'Next',
+  'core.Autovizit.SeeEdit': 'See and Edit',
   'core.Autovizit.PersonalDataConfirm':
     'I agree to the processing of personal data, I confirm their accuracy',
   'core.transport_services.ChomboStatus': 'Chombo delivery status',
