@@ -82,6 +82,7 @@ const ContainerDrawerAutovizitData = (props) => {
   const [step2Show, setStepShow] = useState(true);
   const [disabled, setDisabled] = useState(false);
   const [editButtonOn, setEditButtonOn] = useState(false);
+  const [vizitType, setVizitType] = useState('export');
 
   const [formAutoVizit] = Form.useForm();
   dayjs.extend(utc);
@@ -200,13 +201,12 @@ const ContainerDrawerAutovizitData = (props) => {
           setTimeSlotSelectedEnd(
             slotDate.add(dayjs.duration({ hour: 24 })).format('DD.MM.YYYY 08:00'),
           );
-
+          setVizitType(selectedApplication.request_data?.values.company_vizit_type);
           formAutoVizit.setFieldsValue({
             ['company_name']: selectedApplication.request_for_send?.carrier.carrier_name,
             ['company_vizit_type']: selectedApplication.request_data?.values.company_vizit_type,
             ['vizit_id']: selectedApplication.id,
             ['company_contract']: CompanyContractName,
-            ['company_vizit_type']: selectedApplication.request_data?.values?.company_vizit_type,
             ['driver_doc_number']: selectedApplication.request_data?.values?.driver_doc_number,
             ['driver_doc_type']: selectedApplication.request_data?.values?.driver_doc_type,
             ['driver_family']: selectedApplication.request_data?.values?.driver_family,
@@ -219,6 +219,21 @@ const ContainerDrawerAutovizitData = (props) => {
                 .tz('Europe/Moscow')
               : dayjs(selectedApplication.vizitDatetime)
           });
+          if(selectedApplication.dis_containers && selectedApplication.dis_containers.length > 0) {
+            selectedApplication.dis_containers.map((x, index) => {
+              const index1 = index + 1;
+              formAutoVizit.setFieldsValue({
+                ['dis_cnt_name_' + index1]: selectedApplication.dis_containers[index]?.dis_cnt_name,
+                ['dis_forwarder_name_' + index1]: selectedApplication.dis_containers[index]?.dis_forwarder_name,
+                ['dis_cnt_type_' + index1]: selectedApplication.dis_containers[index]?.dis_cnt_type,
+                ['dis_cnt_length_' + index1]: selectedApplication.dis_containers[index]?.dis_cnt_length,
+                ['dis_is_empty_' + index1]: selectedApplication.dis_containers[index]?.dis_is_empty,
+                ['dis_tare_weight_' + index1]: selectedApplication.dis_containers[index]?.dis_tare_weight,
+                ['dis_net_weight_' + index1]: selectedApplication.dis_containers[index]?.dis_net_weight,
+                ['dis_gross_weight_' + index1]: selectedApplication.dis_containers[index]?.dis_gross_weight,
+              })
+            })
+          }
           //    formItems.resetFields();
           setIsApplicationRecordSelected(true);
           console.log('setDrawerLoading');
@@ -409,11 +424,44 @@ const ContainerDrawerAutovizitData = (props) => {
   const onApplicationSave = (values) => {
     console.log(values);
     formAutoVizit.validateFields().then((a) => {
-      //  console.log(applicationState);
-      //  if(applicationState === undefined || applicationState === 'request') deliveryCalc();
       setDrawerLoading(true);
-      //    const dateAutovizitStart = new Date(timeStart);
-      //    const dateAutovizitEnd = new Date(timeStart);
+      let dis_containers = []; 
+      if(values.dis_cnt_name_1 !== '' && values.dis_cnt_name_1 !== undefined) {
+        let dis_gross_weight = 0.0;
+        if (values.dis_gross_weight_1 === '' || values.dis_gross_weight_1 === undefined) {
+          dis_gross_weight = parseFloat(values.dis_tare_weight_1) + parseFloat(values.dis_net_weight_1);
+        }
+        dis_containers.push(
+          {
+            dis_cnt_name: values.dis_cnt_name_1,
+            dis_forwarder_name: values.dis_forwarder_name_1,
+            dis_cnt_type: values.dis_cnt_type_1,
+            dis_cnt_length: values.dis_cnt_length_1,
+            dis_is_empty: values.dis_is_empty_1,
+            dis_tare_weight: parseFloat(values.dis_tare_weight_1),
+            dis_net_weight: parseFloat(values.dis_net_weight_1),
+            dis_gross_weight: dis_gross_weight
+          }
+        )
+      }
+      if(values.dis_cnt_name_2 !== '' && values.dis_cnt_name_2 !== undefined) {
+        let dis_gross_weight = 0;
+        if (values.dis_gross_weight_2 === '' || values.dis_gross_weight_2 === undefined) {
+          dis_gross_weight = parseFloat(values.dis_tare_weight_2) + parseFloat(values.dis_net_weight_2);
+        }
+        dis_containers.push(
+          {
+            dis_cnt_name: values.dis_cnt_name_2,
+            dis_forwarder_name: values.dis_forwarder_name_2,
+            dis_cnt_type: values.dis_cnt_type_2,
+            dis_cnt_length: values.dis_cnt_length_2,
+            dis_is_empty: values.dis_is_empty_2,
+            dis_tare_weight: parseFloat(values.dis_tare_weight_2),
+            dis_net_weight: parseFloat(values.dis_net_weight_2),
+            dis_gross_weight: dis_gross_weight
+          }
+        )
+      }
       const applicationDataBag = {
         //   data: {
         values: values,
@@ -424,6 +472,7 @@ const ContainerDrawerAutovizitData = (props) => {
         //    timeSlotSelectedEnd: timeSlotSelectedEnd,
         timeSlotDate: timeSlotDate,
         vizitDatetime: vizitDatetime,
+        dis_containers: dis_containers,
         //        },
       };
       console.log('selectedApplication: ', selectedApplication);
@@ -642,6 +691,88 @@ const ContainerDrawerAutovizitData = (props) => {
         defaultMessage: 'Passport',
       }),
       key: '2',
+    },
+  ];
+
+  const isEmpty = [
+    {
+      value: 'not_selected',
+      label: formatMessage({
+        id: 'core.Autovizit.TypeDocOptionsNotSelected',
+        defaultMessage: "Don't selected",
+      }),
+      key: '0',
+    },
+    {
+      value: '0',
+      label: formatMessage({
+        id: 'core.Autovizit.IsEmpty',
+        defaultMessage: 'Empty',
+      }),
+      key: '1',
+    },
+    {
+      value: '1',
+      label: formatMessage({
+        id: 'core.Autovizit.IsLoaded',
+        defaultMessage: 'Loaded',
+      }),
+      key: '2',
+    },
+  ];
+  
+  const containerLength = [
+    {
+      value: 'not_selected',
+      label: formatMessage({
+        id: 'core.Autovizit.TypeDocOptionsNotSelected',
+        defaultMessage: "Don't selected",
+      }),
+      key: '0',
+    },
+    {
+      value: '40',
+      label: '40',
+      key: '1',
+    },
+    {
+      value: '20',
+      label: '20',
+      key: '2',
+    },
+  ];
+  
+  const containerTypeOptions = [
+    {
+      value: 'not_selected',
+      label: formatMessage({
+        id: 'core.Autovizit.TypeDocOptionsNotSelected',
+        defaultMessage: "Don't selected",
+      }),
+      key: '0',
+    },
+    {
+      value: 'DC',
+      label: 'DC',
+      key: '1',
+    },
+    {
+      value: 'RE',
+      label: 'RE',
+      key: '2',
+    },
+    {
+      value: 'HC',
+      label: 'HC',
+      key: '3',
+    },
+    {
+      value: 'other',
+      label: formatMessage({
+        id: 'core.Autovizit.OtherType',
+        defaultMessage: "Other",
+      }),
+      key: '4',
     },
   ];
 
@@ -887,7 +1018,7 @@ const ContainerDrawerAutovizitData = (props) => {
               ]}
               //  value={brt_account?.data?.mdm_stakeholder?.name}
             >
-              <Select options={typeOfVizitCompanyOptions} disabled={disabled} />
+              <Select options={typeOfVizitCompanyOptions} disabled={disabled} onChange={(e) => setVizitType(e)} />
             </Form.Item>
           </Col>
           <Col span={12}>
@@ -1070,12 +1201,12 @@ const ContainerDrawerAutovizitData = (props) => {
     },
   ];
 
-  const items_fase99 = [
+  const items_fase98 = [
     {
-      key: '99',
+      key: '98',
       label: formatMessage({
-        id: 'core.Autovizit.SelectContainers',
-        defaultMessage: 'Select Containers',
+        id: 'core.Autovizit.SelectContainersExport',
+        defaultMessage: 'Select Containers for Export',
       }),
       children: (
         <AddContainerOrCargoes
@@ -1093,6 +1224,137 @@ const ContainerDrawerAutovizitData = (props) => {
           applicationState={applicationState}
           stateList={stateList}
         />
+      ),
+    },
+  ];
+
+  const items_fase99 = [
+    {
+      key: '99',
+      label: `${formatMessage({
+        id: 'core.Autovizit.SelectContainersImport',
+        defaultMessage: 'Select Containers for Import', })}`,
+      children: (
+        <Flex vertical>
+          <Card>
+            <Row gutter={24}>
+              <Col span={12}>
+                <Form.Item
+                  name="dis_cnt_name_1"
+                  label={formatMessage({ id: 'core.Autovizit.ContainerName', defaultMessage: 'Name' })}
+                  rules={[{ required: true, message: 'Please, enter contaner Name / ID!' }]}
+                  //    value={brt_account?.data?.mdm_stakeholder?.name}
+                >
+                  <Input disabled={disabled} />
+                </Form.Item>
+              </Col>
+              <Col span={12}>
+                <Form.Item
+                  name="dis_forwarder_name_1"
+                  label={formatMessage({
+                    id: 'core.Autovizit.ForwarderName',
+                    defaultMessage: 'Forwarder Name',
+                  })}
+                  rules={[{ required: true, message: 'Please, enter forwarder name!' }]}
+                  //    value={brt_account?.data?.mdm_stakeholder?.name}
+                >
+                  <Input disabled={disabled} />
+                </Form.Item>
+              </Col>
+              <Col span={8}>
+                <Form.Item
+                  name="dis_cnt_type_1"
+                  label={formatMessage({
+                    id: 'core.Autovizit.ContainerType',
+                    defaultMessage: 'Container type',
+                  })}
+                  rules={[{ required: true, message: 'Please, select container type!' }]}
+                  //    value={brt_account?.data?.mdm_stakeholder?.name}
+                >
+                  <Select options={containerTypeOptions} disabled={disabled} />
+                </Form.Item>
+              </Col>
+              <Col span={8}>
+                <Form.Item
+                  name="dis_cnt_length_1"
+                  label={formatMessage({ id: 'core.Autovizit.ContainerLength', defaultMessage: 'Container length' })}
+                  rules={[{ required: true, message: 'Please, select container length!' }]}
+                  //    value={brt_account?.data?.mdm_stakeholder?.name}
+                >
+                  <Select options={containerLength} disabled={disabled} />
+                </Form.Item>
+              </Col>
+              <Col span={8}>
+                <Form.Item
+                  name="dis_is_empty_1"
+                  label={formatMessage({
+                    id: 'core.Autovizit.isEmptyisLoaded',
+                    defaultMessage: 'Empty / Loaded',
+                  })}
+                  rules={[{ required: true, message: 'Please, enter driver family name!' }]}
+                  //    value={brt_account?.data?.mdm_stakeholder?.name}
+                >
+                  <Select options={isEmpty} disabled={disabled}
+                    onChange={(e) => {
+                      if (e === '0')
+                      formAutoVizit.setFieldsValue({
+                        ['dis_net_weight_1']: '0'
+                      });
+                    }}
+                  />
+                </Form.Item>
+              </Col>
+              <Col span={8}>
+                <Form.Item
+                  name="dis_tare_weight_1"
+                  label={formatMessage({
+                    id: 'core.Autovizit.TareWeight',
+                    defaultMessage: 'Tare weight',
+                  })}
+                  rules={[{ required: true, message: 'Please, enter Tare weight!' }]}
+                  //    value={brt_account?.data?.mdm_stakeholder?.name}
+                >
+                  <Input disabled={disabled} />
+                </Form.Item>
+              </Col>
+              <Col span={8}>
+                <Form.Item
+                  name="dis_net_weight_1"
+                  label={formatMessage({
+                    id: 'core.Autovizit.NetWeight',
+                    defaultMessage: 'Net weight',
+                  })}
+                  rules={[{ required: true, message: 'Please, enter net weight!' }]}
+                  //    value={brt_account?.data?.mdm_stakeholder?.name}
+                >
+                  <Input disabled={disabled} />
+                </Form.Item>
+              </Col>
+              {/*selectedApplication.id && !editButtonOn ?
+                <Col span={8}>
+                  <Form.Item
+                    name="dis_gross_weight_1"
+                    label={formatMessage({
+                      id: 'core.Autovizit.GrossWeight',
+                      defaultMessage: 'Gross weight',
+                    })}
+                  //  rules={[{ required: true, message: 'Please, enter gross weight!' }]}
+                    value={() => {
+                      if (Array.isArray(selectedApplication.dis_containers) && selectedApplication.dis_containers.length > 0) {
+                        return selectedApplication.dis_containers[0].dis_gross_weight;
+                      } else {
+                        return '';
+                      }
+                    }}
+                  >
+                    <Input disabled />
+                  </Form.Item>
+                </Col>
+                : <></>
+              */}
+            </Row>
+          </Card>
+        </Flex>
       ),
     },
   ];
@@ -1160,7 +1422,14 @@ const ContainerDrawerAutovizitData = (props) => {
               <Collapse items={items_fase1} defaultActiveKey={['1']} />
               <Collapse items={items_fase2} defaultActiveKey={['2']} />
               <Collapse items={items_fase3} defaultActiveKey={['3']} />
-              <Collapse items={items_fase99} defaultActiveKey={['99']} />
+              { vizitType === 'export' || vizitType === 'double' ?
+                <Collapse items={items_fase98} defaultActiveKey={['98']} />
+                : <></>
+              }
+              { vizitType === 'import' || vizitType === 'double' ?
+                <Collapse items={items_fase99} defaultActiveKey={['99']} />
+                : <></>
+              }
               {/*    {step2Show ? <Collapse items={items_fase2} defaultActiveKey={['3']} /> : <></>} */}
               <Flex gap="large" align="center" justify="center">
                 { !selectedApplication.id ?
