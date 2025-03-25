@@ -900,6 +900,7 @@ export default {
   'core.Autovizit.TareWeight': 'Вес тары',
   'core.Autovizit.NetWeight': 'Вес нетто',
   'core.Autovizit.GrossWeight': 'Вес брутто',
+  'core.Autovizit.SelectContainer': 'Выберите контейнер или груз',
   'core.Autovizit.PersonalDataConfirm':
     'Даю согласие на обработку персональных данных, их достоверность подтверждаю',
   'core.transport_services.ChomboStatus': 'Статус доставки Чомбо',

@@ -970,6 +970,7 @@ export default {
   'core.Autovizit.TareWeight': 'Tare Weight',
   'core.Autovizit.NetWeight': 'Net Weight',
   'core.Autovizit.GrossWeight': 'Gross Weight',
+  'core.Autovizit.SelectContainer': 'Select container or cargo',
   'core.Autovizit.PersonalDataConfirm':
     'I agree to the processing of personal data, I confirm their accuracy',
   'core.transport_services.ChomboStatus': 'Chombo delivery status',

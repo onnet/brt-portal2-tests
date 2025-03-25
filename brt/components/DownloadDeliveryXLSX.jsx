@@ -206,11 +206,11 @@ const DownloadDeliveryXLSX = (props) => {
           },
         }),
       },
-      {
+/*      {
         title: formatMessage({ id: 'core.PaymentOrder', defaultMessage: 'Payment Order #' }),
         key: 'payment_order',
         render: (text, record) => ({
-          children: record.truck_number || '',
+          children: record.payment_order || '',
           props: {},
           __style__: {
             h: 'center',
@@ -230,7 +230,7 @@ const DownloadDeliveryXLSX = (props) => {
             v: 'center',
           },
         }),
-      },
+      }, */
       {
         title: formatMessage({ id: 'core.ContainerDLength', defaultMessage: 'Container Length' }),
         key: 'cnt_length',
@@ -374,7 +374,7 @@ const DownloadDeliveryXLSX = (props) => {
         title: formatMessage({ id: 'core.PaymentOrder', defaultMessage: 'Payment Order #' }),
         key: 'payment_order',
         render: (text, record) => ({
-          children: record.truck_number || '',
+          children: record.payment_order || '',
           props: {},
           __style__: {
             h: 'center',
@@ -820,8 +820,8 @@ const DownloadDeliveryXLSX = (props) => {
             truck_weight: dataSourceApp[i].all_data?.truckWeight || '',
             truck_length: dataSourceApp[i].all_data?.truckLength || '',
             adv_container_delivery_address: dataSourceApp[i].all_data?.point3 || '',
-            cnt_weight: dataSourceApp[i].containers[j].cnt_weight || '',
-            cnt_length: dataSourceApp[i].containers[j].cnt_length || '',
+            cnt_weight: dataSourceApp[i].containers[j].weight || '',
+            cnt_length: dataSourceApp[i].containers[j].length || '',
             delivery_company: dataSourceApp[i].containers[j].delivery_company || '',
             driver_fio: dataSourceApp[i].containers[j].driver_fio || '',
             driver_phone: dataSourceApp[i].containers[j].driver_phone || '',

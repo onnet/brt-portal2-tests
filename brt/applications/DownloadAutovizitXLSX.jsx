@@ -754,7 +754,7 @@ const DownloadDeliveryXLSX = (props) => {
             }
           }
         }
-        console.log('ProfitSumm: ', profit_sum);
+        console.log('dataSourceApp[i].containers: ', dataSourceApp[i].containers);
         /*    data.push({
           type: 'application',
           application_state: dataSourceApp[i].application_state || 'state',
@@ -804,7 +804,7 @@ const DownloadDeliveryXLSX = (props) => {
             truck_length: dataSourceApp[i].all_data?.truckLength || '',
             adv_container_delivery_address: dataSourceApp[i].all_data?.point3 || '',
             cnt_weight: dataSourceApp[i].containers[j].cnt_weight || '',
-            cnt_length: dataSourceApp[i].containers[j].cnt_length || '',
+            cnt_length: dataSourceApp[i].containers[j].length || '',
             delivery_company: dataSourceApp[i].containers[j].delivery_company || '',
             driver_fio: dataSourceApp[i].containers[j].driver_fio || '',
             driver_phone: dataSourceApp[i].containers[j].driver_phone || '',

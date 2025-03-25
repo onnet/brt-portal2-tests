@@ -148,12 +148,11 @@ const AddContainerOrCargoes = (props) => {
             style={{ display: cntCardDisplay }}
           >
             <Space direction="vertical">
-              {child_account.data ? (
-                <Space.Compact>
+              {child_account.data && !(selectedApplication?.id || cntSelectedData.length > 0) ? (
                   <Button
                     type="primary"
                     style={{ height: 40 }}
-                    hidden={selectedApplication?.id || cntSelectedData.length > 0 ? true : false}
+                //    hidden={selectedApplication?.id || cntSelectedData.length > 0 ? true : false}
                     onClick={() => {
                       setIsBRTContainersDrawerAutovizitVisible(true);
                     }}
@@ -166,7 +165,6 @@ const AddContainerOrCargoes = (props) => {
                       defaultMessage: 'Add Container',
                     })}
                   </Button>
-                </Space.Compact>
               ) : (
                 <></>
               )}

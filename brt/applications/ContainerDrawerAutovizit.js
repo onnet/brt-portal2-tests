@@ -303,6 +303,46 @@ const ContainerDrawerAutovizitData = (props) => {
     }
   }
 
+  const truckNumberTranslit = (word) => {
+    let answer = '';
+    const truckNumberConverter = {
+      'А': 'A', 'В': 'B', 'Е': 'E', 'К': 'K',
+      'М': 'M', 'Н': 'H', 'О': 'O', 'Р': 'P',
+      'С': 'C', 'Т': 'T', 'У': 'Y', 'Х': 'X',
+      'а': 'A', 'в': 'B', 'е': 'E', 'к': 'K',
+      'м': 'M', 'н': 'H', 'о': 'O', 'р': 'P',
+      'с': 'C', 'т': 'T', 'у': 'Y', 'х': 'X',
+      'r': '', 'u': '', 's': ''
+    }
+  /*  var converter = {
+      'а': 'a',    'б': 'b',    'в': 'v',    'г': 'g',    'д': 'd',
+      'е': 'e',    'ё': 'e',    'ж': 'zh',   'з': 'z',    'и': 'i',
+      'й': 'y',    'к': 'k',    'л': 'l',    'м': 'm',    'н': 'n',
+      'о': 'o',    'п': 'p',    'р': 'r',    'с': 's',    'т': 't',
+      'у': 'u',    'ф': 'f',    'х': 'h',    'ц': 'c',    'ч': 'ch',
+      'ш': 'sh',   'щ': 'sch',  'ь': '',     'ы': 'y',    'ъ': '',
+      'э': 'e',    'ю': 'yu',   'я': 'ya',
+   
+      'А': 'A',    'Б': 'B',    'В': 'V',    'Г': 'G',    'Д': 'D',
+      'Е': 'E',    'Ё': 'E',    'Ж': 'Zh',   'З': 'Z',    'И': 'I',
+      'Й': 'Y',    'К': 'K',    'Л': 'L',    'М': 'M',    'Н': 'N',
+      'О': 'O',    'П': 'P',    'Р': 'R',    'С': 'S',    'Т': 'T',
+      'У': 'U',    'Ф': 'F',    'Х': 'H',    'Ц': 'C',    'Ч': 'Ch',
+      'Ш': 'Sh',   'Щ': 'Sch',  'Ь': '',     'Ы': 'Y',    'Ъ': '',
+      'Э': 'E',    'Ю': 'Yu',   'Я': 'Ya'
+    }; */
+    
+    for (var i = 0; i < word.length; ++i ) {
+      if (truckNumberConverter[word[i]] == undefined){
+        answer += word[i];
+      } else {
+        answer += truckNumberConverter[word[i]];
+      }
+    }
+   
+    return answer;
+  }
+
   const onBRTContainersDrawerAutovizitClose = () => {
     setIsBRTContainersDrawerAutovizitVisible(false);
   };
@@ -424,6 +464,17 @@ const ContainerDrawerAutovizitData = (props) => {
   const onApplicationSave = (values) => {
     console.log(values);
     formAutoVizit.validateFields().then((a) => {
+      if(values.company_vizit_type !== 'import'
+        && cntSelectedIdsData.length === 0
+        && crgSelectedIdsData.length === 0) {
+        message.warning(
+          formatMessage({
+            id: 'core.Autovizit.SelectContainer',
+            defaultMessage: 'Select Container or Cargo',
+          }) + '!',
+        );
+        return;
+      }
       setDrawerLoading(true);
       let dis_containers = []; 
       if(values.dis_cnt_name_1 !== '' && values.dis_cnt_name_1 !== undefined) {
@@ -462,6 +513,8 @@ const ContainerDrawerAutovizitData = (props) => {
           }
         )
       }
+      values.truck = truckNumberTranslit(values.truck);
+      console.log('values: ', values);
       const applicationDataBag = {
         //   data: {
         values: values,
@@ -1066,7 +1119,14 @@ const ContainerDrawerAutovizitData = (props) => {
                 <Form.Item
                   name="truck"
                   label={formatMessage({ id: 'core.Autovizit.Truck', defaultMessage: 'Truck' })}
-                  rules={[{ required: true, message: 'Please, enter truck number!' }]}
+                  rules={[
+                    { required: true, message: 'Please, enter truck number!' },
+                    {
+                      pattern: /^([авекмнорстухАВЕКМНОРСТУХabekmhopctyxABEKMHOPCTYX])\d{3}(([авекмнорстухАВЕКМНОРСТУХabekmhopctyxABEKMHOPCTYX]){2})\d{2,3}(rus)?$/,
+                      message: 'Please, enter valid truck number (А123ХН177)!'
+                    }
+                  ]}
+                    
                   //    value={brt_account?.data?.mdm_stakeholder?.name}
                 >
                   <Input disabled={disabled} />
