@@ -114,7 +114,7 @@ const PaymentServicesDrawerData = (props) => {
         id: 'core.Transfer',
         defaultMessage: 'Transfer',
       }),
-      key: 'unload',
+      key: 'transfer',
     },
   ];
 
@@ -153,7 +153,9 @@ const PaymentServicesDrawerData = (props) => {
           keys[i] === 'profit' ||
           keys[i] === 'adv_address_summ'
         ) {
-          container[keys[i]] = values[keys[i]].replace(',', '.');
+          if (Number.isInteger(values[keys[i]]).isNaN)
+            console.log(values[keys[i]].replace(',', '.'));
+            container[keys[i]] = values[keys[i]].replace(',', '.');
         } else container[keys[i]] = values[keys[i]];
       }
       console.log('New Containers: ', containers);
