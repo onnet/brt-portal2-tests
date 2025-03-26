@@ -32,6 +32,7 @@ const BRTContainersDrawerAutovizit = (props) => {
     setCntSelectedCount,
     onCntSelect,
     onCntUnSelect,
+    cntSelectedLength,
     selectedApplication,
     onBRTContainersDrawerAutovizitClose,
   } = props;
@@ -142,6 +143,7 @@ const BRTContainersDrawerAutovizit = (props) => {
                     setCntSelectedData,
                     cntSelectedCount,
                     setCntSelectedCount,
+                    cntSelectedLength,
                     onCntSelect,
                     onCntUnSelect,
                     formatMessage,

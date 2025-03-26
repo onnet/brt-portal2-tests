@@ -971,6 +971,8 @@ export default {
   'core.Autovizit.NetWeight': 'Net Weight',
   'core.Autovizit.GrossWeight': 'Gross Weight',
   'core.Autovizit.SelectContainer': 'Select container or cargo',
+  'core.Autovizit.ContainerLengthMore': 'Container Length is 40" more',
+  'core.Autovizit.NoNumberedContainer': 'No numbered Container',
   'core.Autovizit.PersonalDataConfirm':
     'I agree to the processing of personal data, I confirm their accuracy',
   'core.transport_services.ChomboStatus': 'Chombo delivery status',
