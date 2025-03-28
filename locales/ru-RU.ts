@@ -903,6 +903,12 @@ export default {
   'core.Autovizit.SelectContainer': 'Выберите контейнер или груз',
   'core.Autovizit.ContainerLengthMore': 'Длинна контейнеров превышает 40"',
   'core.Autovizit.NoNumberedContainer': 'Контейнер без номера',
+  'core.Autovizit.ContainerCargoName': 'Контейнер / Груз',
+  'core.Autovizit.Application_state': 'Статус',
+  'core.Autovizit.CreatedDate': 'Дата заявки',
+  'core.Autovizit.LastEditDate': 'Дата редактирования',
+  'core.Autovizit.Client': 'Клиент',
+  'core.Autovizit.NoNumbered': 'Без номера',
   'core.Autovizit.PersonalDataConfirm':
     'Даю согласие на обработку персональных данных, их достоверность подтверждаю',
   'core.transport_services.ChomboStatus': 'Статус доставки Чомбо',

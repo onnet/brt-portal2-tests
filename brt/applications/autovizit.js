@@ -248,29 +248,80 @@ const Autovizit = (props) => {
     },
     {
       title: formatMessage({
-        id: 'core.transport_services.ContainerCargoName',
-        defaultMessage: 'Container / Cargo name',
+        id: 'core.Autovizit.TimeOfVizit',
+        defaultMessage: 'Type of vizit',
       }),
       key: 'container_cargo_name',
       //    render: (text, record) => <span>{record.application_state}</span>,
       render: (text, record) => {
-        if (Array.isArray(record.containers) && record.containers.length > 0) {
-          const newCont = record.containers.map((x) => {
-            return x.cnt_name;
-          })
-          return newCont.join(', ');
-        } else if (Array.isArray(record.cargoes) && record.cargoes.length > 0) {
-          const newCarg = record.cargoes.map((x) => {
-            return x.cnt_name;
-          })
-          return newCarg.join(', ');
-        } else return '';
+        const vizit_type = record.vizit_type || record.request_data?.values?.company_vizit_type;
+        switch(vizit_type) {
+          case 'double': 
+            return formatMessage({
+              id: 'core.Autovizit.TypeCompanyOptionsDouble',
+              defaultMessage: 'Double',
+            });
+          case 'import':
+            return formatMessage({
+              id: 'core.Autovizit.TypeCompanyOptionsImport',
+              defaultMessage: 'Import',
+            });
+          case 'export':
+            return formatMessage({
+              id: 'core.Autovizit.TypeCompanyOptionsExport',
+              defaultMessage: 'Export',
+            });
+          default: return ''
+        }
       },
       align: 'center',
     },
     {
       title: formatMessage({
-        id: 'core.transport_services.Application_state',
+        id: 'core.Autovizit.ContainerCargoName',
+        defaultMessage: 'Container / Cargo name',
+      }),
+      key: 'container_cargo_name',
+      //    render: (text, record) => <span>{record.application_state}</span>,
+      render: (text, record) => {
+        let texts = '';
+        if (Array.isArray(record.containers) && record.containers.length > 0) {
+          const newCont = record.containers.map((x) => {
+            return x.cnt_name;
+          })
+          texts += newCont.join(', ');
+        } else if (Array.isArray(record.cargoes) && record.cargoes.length > 0) {
+          const newCarg = record.cargoes.map((x) => {
+            return x.cnt_name;
+          })
+          texts += newCarg.join(', ');
+        }
+        if (Array.isArray(record.dis_containers) && record.dis_containers.length > 0) {
+          const newDisCont = record.dis_containers.map((x) => {
+            return x.dis_cnt_name;
+          })
+          if (texts === '') texts += newDisCont.join(', ')
+          else texts += '; ' + newDisCont.join(', ')
+        }
+        if (Array.isArray(record.nonumbered_containers) && record.nonumbered_containers.length > 0) {
+          if (texts === '')
+            texts += formatMessage({
+              id: 'core.Autovizit.NoNumbered',
+              defaultMessage: 'No Numbered',
+            })
+          else
+            texts += '; ' + formatMessage({
+              id: 'core.Autovizit.NoNumbered',
+              defaultMessage: 'No Numbered',
+            })
+        }
+        return texts;
+      },
+      align: 'center',
+    },
+    {
+      title: formatMessage({
+        id: 'core.Autovizit.Application_state',
         defaultMessage: 'State',
       }),
       key: 'application_state',
@@ -287,7 +338,7 @@ const Autovizit = (props) => {
     },
     {
       title: formatMessage({
-        id: 'core.transport_services.CreatedDate',
+        id: 'core.Autovizit.CreatedDate',
         defaultMessage: 'Created',
       }),
       key: 'created',
@@ -328,14 +379,14 @@ const Autovizit = (props) => {
       align: 'center',
     },
     {
-      title: formatMessage({ id: 'core.transport_services.Client', defaultMessage: 'Client' }),
+      title: formatMessage({ id: 'core.Autovizit.Client', defaultMessage: 'Client' }),
       key: 'stakeholder_name',
       render: (text, record) => record.stakeholder_name,
       hidden: clientShow,
     },
     {
       title: formatMessage({
-        id: 'core.transport_services.LastEditDate',
+        id: 'core.Autovizit.LastEditDate',
         defaultMessage: 'Edited Date',
       }),
       key: 'modified',

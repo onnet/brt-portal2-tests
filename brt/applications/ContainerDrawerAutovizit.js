@@ -21,6 +21,7 @@ import {
   Select,
   Tooltip,
   Switch,
+  Radio
 } from 'antd';
 import dayjs from 'dayjs';
 import duration from 'dayjs/plugin/duration';
@@ -385,6 +386,7 @@ const ContainerDrawerAutovizitData = (props) => {
     setDrawerLoading(true);
     setApplicationState('');
     setDisabled(false);
+    setNoNumberedContainer(false);
     setNoNumbered2(false);
     setNoNumbered2Btn(false);
     setImport2(false);
@@ -581,6 +583,7 @@ const ContainerDrawerAutovizitData = (props) => {
         vizitDatetime: vizitDatetime,
         dis_containers: dis_containers,
         nonumbered_containers: nonumbered_containers,
+        vizit_type: values.company_vizit_type,
         //        },
       };
       console.log('selectedApplication: ', selectedApplication);
@@ -1035,10 +1038,6 @@ const ContainerDrawerAutovizitData = (props) => {
                         .toDate(),
                     ),
                   );
-                  console.log(
-                    'date',
-                    dateToGregorian(date.add(dayjs.duration({ hour: offset - 3 })).toDate()),
-                  );
                   setTimeSlotDate(
                     dateToGregorian(
                       slotDate
@@ -1275,7 +1274,12 @@ const ContainerDrawerAutovizitData = (props) => {
                     id: 'core.Autovizit.DriverDocNumber',
                     defaultMessage: 'Document number',
                   })}
-                  rules={[{ required: true, message: 'Please, enter document number!' }]}
+                  rules={[
+                    { required: true, message: 'Please, enter document number!' },
+                    {
+                      pattern: /^\d{2,4}( ?)\d{6,10}$/,
+                      message: 'Please, enter valid passport number!'
+                    }]}
                   //    value={brt_account?.data?.mdm_stakeholder?.name}
                 >
                   <Input disabled={disabled} />
@@ -1326,27 +1330,29 @@ const ContainerDrawerAutovizitData = (props) => {
     {
       key: '98',
       label: (
-        <Flex gap="middle">
-          {formatMessage({
-            id: 'core.Autovizit.SelectContainersExport',
-            defaultMessage: 'Select Containers for Export',
-          })}
-          <Switch 
-            onChange={(e) => {
-              setNoNumberedContainer(e);
-              formAutoVizit.setFieldsValue({
-                ['nonumbered_cnt_type_1']: '',
-                ['nonumbered_cnt_type_2']: '',
-                ['nonumbered_cnt_length_1']: ''
-              });
-              setNoNumbered2(false);
-            }}
-          />
-          {formatMessage({
-            id: 'core.Autovizit.NoNumberedContainer',
-            defaultMessage: 'No numbered container',
-          })}
-        </Flex>
+        <Radio.Group
+          onChange={(e) => {
+            console.log(e.target.value);
+            setNoNumberedContainer(e.target.value);
+            formAutoVizit.setFieldsValue({
+              ['nonumbered_cnt_type_1']: '',
+              ['nonumbered_cnt_type_2']: '',
+              ['nonumbered_cnt_length_1']: ''
+            });
+            setNoNumbered2(false);
+          }}
+          value={noNumberedContainer}
+          options={[
+            { value: false, label: formatMessage({
+              id: 'core.Autovizit.SelectContainersExport',
+              defaultMessage: 'Select Containers for Export',
+            }) },
+            { value: true, label: formatMessage({
+              id: 'core.Autovizit.NoNumberedContainer',
+              defaultMessage: 'No numbered container',
+            }) }
+          ]}
+        />
       ),
       children: (
         noNumberedContainer ?
@@ -1729,7 +1735,7 @@ const ContainerDrawerAutovizitData = (props) => {
                 defaultMessage: 'Autovizit application',
               })} `}
             </b>
-            <b>{timeSlotDate}</b>
+          {/*  <b>{timeSlotDate}</b> */}
             <b>{vizitId}</b>
             <Select options={typeOfVizitOptions} defaultValue="vizit_for_containers" disabled />
           </Flex>
