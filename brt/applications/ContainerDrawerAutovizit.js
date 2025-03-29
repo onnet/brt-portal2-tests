@@ -21,6 +21,7 @@ import {
   Select,
   Tooltip,
   Switch,
+  Radio
 } from 'antd';
 import dayjs from 'dayjs';
 import duration from 'dayjs/plugin/duration';
@@ -90,6 +91,9 @@ const ContainerDrawerAutovizitData = (props) => {
   const [import2Btn, setImport2Btn] = useState(false);
   const [noNumbered2, setNoNumbered2] = useState(false);
   const [import2, setImport2] = useState(false);
+  const [noNumberedCntType1, setNoNumberedCntType1] = useState('not_selected');
+  const [noNumberedCntType2, setNoNumberedCntType2] = useState('not_selected');
+
 
   const [formAutoVizit] = Form.useForm();
   dayjs.extend(utc);
@@ -170,6 +174,13 @@ const ContainerDrawerAutovizitData = (props) => {
           if (resp.data?.cargoes.length > 0) setCrgTableDisplay('block');
           if (resp.data?.cargoes.length > 0) setCntCardDisplay('none');
           if (resp.data?.containers.length > 0) setCrgCardDisplay('none');
+          if (resp.data?.nonumbered_containers.length > 0) {
+            setNoNumberedContainer(true);
+          //  noNumbered2Btn(true);
+            if (resp.data?.nonumbered_containers.length > 1) {
+              setNoNumbered2(true);
+            }
+          }
           //          formItems.setFieldsValue({
           //            truckWeight: resp.data?.all_data?.truckWeight,
           //          });
@@ -210,7 +221,7 @@ const ContainerDrawerAutovizitData = (props) => {
           );
           setVizitType(selectedApplication.request_data?.values.company_vizit_type);
           formAutoVizit.setFieldsValue({
-            ['company_name']: selectedApplication.request_for_send?.carrier.carrier_name,
+            ['company_name']: selectedApplication.stakeholder_name,
             ['company_vizit_type']: selectedApplication.request_data?.values.company_vizit_type,
             ['vizit_id']: selectedApplication.id,
             ['company_contract']: CompanyContractName,
@@ -238,6 +249,17 @@ const ContainerDrawerAutovizitData = (props) => {
                 ['dis_tare_weight_' + index1]: selectedApplication.dis_containers[index]?.dis_tare_weight,
                 ['dis_net_weight_' + index1]: selectedApplication.dis_containers[index]?.dis_net_weight,
                 ['dis_gross_weight_' + index1]: selectedApplication.dis_containers[index]?.dis_gross_weight,
+              })
+            })
+          }
+          if(selectedApplication.nonumbered_containers && selectedApplication.nonumbered_containers.length > 0) {
+            selectedApplication.nonumbered_containers.map((x, index) => {
+              if(index === 0) setNoNumberedCntType1(selectedApplication.nonumbered_containers[index]?.nonumbered_cnt_type);
+              if(index === 1) setNoNumberedCntType2(selectedApplication.nonumbered_containers[index]?.nonumbered_cnt_type);
+              const index1 = index + 1;
+              formAutoVizit.setFieldsValue({
+                ['nonumbered_cnt_type_' + index1]: selectedApplication.nonumbered_containers[index]?.nonumbered_cnt_type,
+                ['nonumbered_cnt_length_' + index1]: selectedApplication.nonumbered_containers[index]?.nonumbered_cnt_length,
               })
             })
           }
@@ -385,6 +407,7 @@ const ContainerDrawerAutovizitData = (props) => {
     setDrawerLoading(true);
     setApplicationState('');
     setDisabled(false);
+    setNoNumberedContainer(false);
     setNoNumbered2(false);
     setNoNumbered2Btn(false);
     setImport2(false);
@@ -581,6 +604,7 @@ const ContainerDrawerAutovizitData = (props) => {
         vizitDatetime: vizitDatetime,
         dis_containers: dis_containers,
         nonumbered_containers: nonumbered_containers,
+        vizit_type: values.company_vizit_type,
         //        },
       };
       console.log('selectedApplication: ', selectedApplication);
@@ -881,7 +905,7 @@ const ContainerDrawerAutovizitData = (props) => {
       key: '3',
     },
     {
-      value: 'other',
+      value: 'insert',
       label: formatMessage({
         id: 'core.Autovizit.OtherType',
         defaultMessage: "Other",
@@ -1035,10 +1059,6 @@ const ContainerDrawerAutovizitData = (props) => {
                         .toDate(),
                     ),
                   );
-                  console.log(
-                    'date',
-                    dateToGregorian(date.add(dayjs.duration({ hour: offset - 3 })).toDate()),
-                  );
                   setTimeSlotDate(
                     dateToGregorian(
                       slotDate
@@ -1090,7 +1110,7 @@ const ContainerDrawerAutovizitData = (props) => {
                 defaultMessage: 'Company Name',
               })}
               //  rules={[{ required: true, message: 'Please, enter Date/Time!' }]}
-              value={brt_child_account?.data?.mdm_stakeholder?.name}
+              value={brt_child_account?.data?.mdm_stakeholder?.name || selectedApplication.stakeholder_name}
             >
               <Input disabled />
             </Form.Item>
@@ -1275,7 +1295,12 @@ const ContainerDrawerAutovizitData = (props) => {
                     id: 'core.Autovizit.DriverDocNumber',
                     defaultMessage: 'Document number',
                   })}
-                  rules={[{ required: true, message: 'Please, enter document number!' }]}
+                  rules={[
+                    { required: true, message: 'Please, enter document number!' },
+                    {
+                      pattern: /^\d{2,4}( ?)\d{6,10}$/,
+                      message: 'Please, enter valid passport number!'
+                    }]}
                   //    value={brt_account?.data?.mdm_stakeholder?.name}
                 >
                   <Input disabled={disabled} />
@@ -1326,27 +1351,29 @@ const ContainerDrawerAutovizitData = (props) => {
     {
       key: '98',
       label: (
-        <Flex gap="middle">
-          {formatMessage({
-            id: 'core.Autovizit.SelectContainersExport',
-            defaultMessage: 'Select Containers for Export',
-          })}
-          <Switch 
-            onChange={(e) => {
-              setNoNumberedContainer(e);
-              formAutoVizit.setFieldsValue({
-                ['nonumbered_cnt_type_1']: '',
-                ['nonumbered_cnt_type_2']: '',
-                ['nonumbered_cnt_length_1']: ''
-              });
-              setNoNumbered2(false);
-            }}
-          />
-          {formatMessage({
-            id: 'core.Autovizit.NoNumberedContainer',
-            defaultMessage: 'No numbered container',
-          })}
-        </Flex>
+        <Radio.Group
+          onChange={(e) => {
+            console.log(e.target.value);
+            setNoNumberedContainer(e.target.value);
+            formAutoVizit.setFieldsValue({
+              ['nonumbered_cnt_type_1']: '',
+              ['nonumbered_cnt_type_2']: '',
+              ['nonumbered_cnt_length_1']: ''
+            });
+            setNoNumbered2(false);
+          }}
+          value={noNumberedContainer}
+          options={[
+            { value: false, label: formatMessage({
+              id: 'core.Autovizit.SelectContainersExport',
+              defaultMessage: 'Select Containers for Export',
+            }) },
+            { value: true, label: formatMessage({
+              id: 'core.Autovizit.NoNumberedContainer',
+              defaultMessage: 'No numbered container',
+            }) }
+          ]}
+        />
       ),
       children: (
         noNumberedContainer ?
@@ -1362,7 +1389,22 @@ const ContainerDrawerAutovizitData = (props) => {
                   rules={[{ required: true, message: 'Please, select container type!' }]}
                   //    value={brt_account?.data?.mdm_stakeholder?.name}
                 >
-                  <Select options={containerTypeOptions} disabled={disabled} />
+                  {noNumberedCntType1 !== 'insert' ?
+                    <Select
+                      options={containerTypeOptions}
+                      disabled={disabled}
+                      onSelect={(e) => {
+                        formAutoVizit.setFieldValue('nonumbered_cnt_type_1', '');
+                        setNoNumberedCntType1(e);
+                      }}
+                    />
+                    : <Input disabled={disabled}
+                        placeholder={formatMessage({
+                          id: 'core.Autovizit.EnterTypeManualy',
+                          defaultMessage: 'Enter type manualy',
+                        })}
+                      />
+                  }
                 </Form.Item>
               </Col>
               <Col span={8}>
@@ -1415,7 +1457,22 @@ const ContainerDrawerAutovizitData = (props) => {
                     rules={[{ required: true, message: 'Please, select container type!' }]}
                     //    value={brt_account?.data?.mdm_stakeholder?.name}
                   >
-                    <Select options={containerTypeOptions} disabled={disabled} />
+                    {noNumberedCntType2 !== 'insert' ?
+                      <Select
+                        options={containerTypeOptions}
+                          disabled={disabled}
+                        onSelect={(e) => {
+                          formAutoVizit.setFieldValue('nonumbered_cnt_type_2', '');
+                          setNoNumberedCntType2(e);
+                        }}
+                      />
+                      : <Input disabled={disabled}
+                         placeholder={formatMessage({
+                          id: 'core.Autovizit.EnterTypeManualy',
+                          defaultMessage: 'Enter type manualy',
+                        })}
+                        />
+                    }
                   </Form.Item>
                 </Col>
                 <Col span={8}>
@@ -1729,7 +1786,7 @@ const ContainerDrawerAutovizitData = (props) => {
                 defaultMessage: 'Autovizit application',
               })} `}
             </b>
-            <b>{timeSlotDate}</b>
+          {/*  <b>{timeSlotDate}</b> */}
             <b>{vizitId}</b>
             <Select options={typeOfVizitOptions} defaultValue="vizit_for_containers" disabled />
           </Flex>
@@ -1750,7 +1807,7 @@ const ContainerDrawerAutovizitData = (props) => {
             form={formAutoVizit}
             onFinish={onApplicationSave}
             initialValues={{
-              company_name: brt_child_account?.data?.mdm_stakeholder?.name || '',
+              company_name: brt_child_account?.data?.mdm_stakeholder?.name || selectedApplication.stakeholder_name || '',
               company_vizit_type: 'not_selected',
               vizit_id: vizitId,
               driver_doc_type: 'internal_passport'
@@ -1809,12 +1866,12 @@ const ContainerDrawerAutovizitData = (props) => {
                     <Button
                       type="primary"
                       htmlType="submit"
-                      disabled={false}
+                      disabled={disabled}
                       //onClick={onApplicationSave}
                     >
                       {formatMessage({
-                        id: 'core.Edit',
-                        defaultMessage: 'Edit',
+                        id: 'core.Autovizit.SaveChanges',
+                        defaultMessage: 'Save changes',
                       })}
                     </Button>
                     :
