@@ -166,31 +166,9 @@ const Autovizit = (props) => {
     setTimeout(setIsCntDrawerAutovizitVisible(true), 1000);
   };
 
-  const onDrawerContainerOpen = (record) => {
-    setSelectedApplicationContainer(record);
-    setIsCntDrawerAutovizitContainerVisible(true);
-  };
-
-  const onDrawerPaymentContainerOpen = (record) => {
-    //  setSelectedApplication(record);
-    setSelectedApplicationContainer(record);
-    setIsCntPaymentDrawerAutovizitContainerVisible(true);
-  };
-
   const onDrawerAutovizitClose = () => {
     setIsCntDrawerAutovizitVisible(false);
     setSelectedApplication(false);
-  };
-
-  const onDrawerAutovizitContainerClose = () => {
-    setSelectedApplication(false);
-    setIsCntDrawerAutovizitContainerVisible(false);
-    setSelectedApplicationContainer(false);
-  };
-
-  const onDrawerPaymentAutovizitContainerClose = () => {
-    setIsCntPaymentDrawerAutovizitContainerVisible(false);
-    setSelectedApplicationContainer(false);
   };
 
   function SetAppListState() {

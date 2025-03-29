@@ -981,6 +981,8 @@ export default {
   'core.Autovizit.NoNumbered': 'No numbered',
   'core.Autovizit.NoNumberedExport': 'No numbered containers export',
   'core.Autovizit.DisContainersImport': 'No numbered containers export',
+  'core.Autovizit.EnterTypeManualy': 'Enter type manualy',
+  'core.Autovizit.SaveChanges': 'Save changes',
   'core.Autovizit.PersonalDataConfirm':
     'I agree to the processing of personal data, I confirm their accuracy',
   'core.transport_services.ChomboStatus': 'Chombo delivery status',

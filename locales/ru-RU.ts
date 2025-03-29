@@ -909,6 +909,8 @@ export default {
   'core.Autovizit.LastEditDate': 'Дата редактирования',
   'core.Autovizit.Client': 'Клиент',
   'core.Autovizit.NoNumbered': 'Без номера',
+  'core.Autovizit.EnterTypeManualy': 'Введите тип вручную',
+  'core.Autovizit.SaveChanges': 'Сохранить изменения',
   'core.Autovizit.PersonalDataConfirm':
     'Даю согласие на обработку персональных данных, их достоверность подтверждаю',
   'core.transport_services.ChomboStatus': 'Статус доставки Чомбо',
