@@ -480,9 +480,9 @@ const СustomsWarehouse = (props) => {
           brt_child_account.data
             ? brt_child_account.data.mdm_stakeholder.name
             : formatMessage({
-              id: 'core.CustomsWarehouse',
-              defaultMessage: 'Сustoms Warehouse',
-            })
+                id: 'core.CustomsWarehouse',
+                defaultMessage: 'Сustoms Warehouse',
+              })
         }
         subTitle={
           brt_child_account.data ? (

@@ -1,5 +1,5 @@
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
-import { PlusCircleOutlined, EditOutlined } from '@ant-design/icons';
+import { EditOutlined, PlusCircleOutlined } from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
 import { Card, DatePicker, Flex, Radio, Table, Tooltip } from 'antd';
 import { useEffect, useState } from 'react';
@@ -203,7 +203,7 @@ const Autovizit = (props) => {
   });
 
   const columns_applications = [
-      {
+    {
       title: '',
       key: 'info',
       render: (text, record) => (
@@ -233,8 +233,8 @@ const Autovizit = (props) => {
       //    render: (text, record) => <span>{record.application_state}</span>,
       render: (text, record) => {
         const vizit_type = record.vizit_type || record.request_data?.values?.company_vizit_type;
-        switch(vizit_type) {
-          case 'double': 
+        switch (vizit_type) {
+          case 'double':
             return formatMessage({
               id: 'core.Autovizit.TypeCompanyOptionsDouble',
               defaultMessage: 'Double',
@@ -249,7 +249,8 @@ const Autovizit = (props) => {
               id: 'core.Autovizit.TypeCompanyOptionsExport',
               defaultMessage: 'Export',
             });
-          default: return ''
+          default:
+            return '';
         }
       },
       align: 'center',
@@ -266,32 +267,37 @@ const Autovizit = (props) => {
         if (Array.isArray(record.containers) && record.containers.length > 0) {
           const newCont = record.containers.map((x) => {
             return x.cnt_name;
-          })
+          });
           texts += newCont.join(', ');
         } else if (Array.isArray(record.cargoes) && record.cargoes.length > 0) {
           const newCarg = record.cargoes.map((x) => {
             return x.cnt_name;
-          })
+          });
           texts += newCarg.join(', ');
         }
         if (Array.isArray(record.dis_containers) && record.dis_containers.length > 0) {
           const newDisCont = record.dis_containers.map((x) => {
             return x.dis_cnt_name;
-          })
-          if (texts === '') texts += newDisCont.join(', ')
-          else texts += '; ' + newDisCont.join(', ')
+          });
+          if (texts === '') texts += newDisCont.join(', ');
+          else texts += '; ' + newDisCont.join(', ');
         }
-        if (Array.isArray(record.nonumbered_containers) && record.nonumbered_containers.length > 0) {
+        if (
+          Array.isArray(record.nonumbered_containers) &&
+          record.nonumbered_containers.length > 0
+        ) {
           if (texts === '')
             texts += formatMessage({
               id: 'core.Autovizit.NoNumbered',
               defaultMessage: 'No Numbered',
-            })
+            });
           else
-            texts += '; ' + formatMessage({
-              id: 'core.Autovizit.NoNumbered',
-              defaultMessage: 'No Numbered',
-            })
+            texts +=
+              '; ' +
+              formatMessage({
+                id: 'core.Autovizit.NoNumbered',
+                defaultMessage: 'No Numbered',
+              });
         }
         return texts;
       },
@@ -347,13 +353,13 @@ const Autovizit = (props) => {
         defaultMessage: 'Time Of Vizit',
       }),
       key: 'vizitDatetime',
-      render: (text, record) => (
-        Number.isInteger(record.vizitDatetime) ?
-          dayjs(gregorianToDate(record.vizitDatetime))
-          //     .subtract(dayjs.duration({ hour: offset - 3 }))
-            .tz('Europe/Moscow').format("YYYY-MM-DD HH:mm")
-          : record.vizitDatetime
-      ),
+      render: (text, record) =>
+        Number.isInteger(record.vizitDatetime)
+          ? dayjs(gregorianToDate(record.vizitDatetime))
+              //     .subtract(dayjs.duration({ hour: offset - 3 }))
+              .tz('Europe/Moscow')
+              .format('YYYY-MM-DD HH:mm')
+          : record.vizitDatetime,
       align: 'center',
     },
     {
@@ -393,9 +399,9 @@ const Autovizit = (props) => {
         brt_child_account.data
           ? brt_child_account.data.mdm_stakeholder.name
           : formatMessage({
-            id: 'core.AutovizitApplications',
-            defaultMessage: 'Autovizit applications',
-          })
+              id: 'core.AutovizitApplications',
+              defaultMessage: 'Autovizit applications',
+            })
       }
       subTitle={
         brt_child_account.data ? (

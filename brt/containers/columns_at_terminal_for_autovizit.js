@@ -20,7 +20,7 @@ export const columns = (
   onBRTContainersDrawerAutovizitClose,
 ) => {
   const searchInSelected = (value) => {
-  //  console.log('cntSelectedData:', cntSelectedData);
+    //  console.log('cntSelectedData:', cntSelectedData);
     const filtered = cntSelectedData.filter((item) => item.id === value);
     if (filtered.length > 0) {
       return false;

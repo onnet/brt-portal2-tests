@@ -149,23 +149,23 @@ const AddContainerOrCargoes = (props) => {
             style={{ display: cntCardDisplay }}
           >
             <Space direction="vertical">
-              {child_account.data && !(selectedApplication?.id || cntSelectedLength >= 40)  ? (
-                  <Button
-                    type="primary"
-                    style={{ height: 40 }}
-                //    hidden={selectedApplication?.id || cntSelectedData.length > 0 ? true : false}
-                    onClick={() => {
-                      setIsBRTContainersDrawerAutovizitVisible(true);
-                    }}
-                  >
-                    {
-                      //    onClick={setContainersState}>
-                    }
-                    {formatMessage({
-                      id: 'core.Autovizit.add_container',
-                      defaultMessage: 'Add Container',
-                    })}
-                  </Button>
+              {child_account.data && !(selectedApplication?.id || cntSelectedLength >= 40) ? (
+                <Button
+                  type="primary"
+                  style={{ height: 40 }}
+                  //    hidden={selectedApplication?.id || cntSelectedData.length > 0 ? true : false}
+                  onClick={() => {
+                    setIsBRTContainersDrawerAutovizitVisible(true);
+                  }}
+                >
+                  {
+                    //    onClick={setContainersState}>
+                  }
+                  {formatMessage({
+                    id: 'core.Autovizit.add_container',
+                    defaultMessage: 'Add Container',
+                  })}
+                </Button>
               ) : (
                 <></>
               )}

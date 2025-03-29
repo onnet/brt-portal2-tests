@@ -155,7 +155,7 @@ const PaymentServicesDrawerData = (props) => {
         ) {
           if (Number.isInteger(values[keys[i]]).isNaN)
             console.log(values[keys[i]].replace(',', '.'));
-            container[keys[i]] = values[keys[i]].replace(',', '.');
+          container[keys[i]] = values[keys[i]].replace(',', '.');
         } else container[keys[i]] = values[keys[i]];
       }
       console.log('New Containers: ', containers);

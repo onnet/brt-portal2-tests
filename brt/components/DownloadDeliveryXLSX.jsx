@@ -206,7 +206,7 @@ const DownloadDeliveryXLSX = (props) => {
           },
         }),
       },
-/*      {
+      /*      {
         title: formatMessage({ id: 'core.PaymentOrder', defaultMessage: 'Payment Order #' }),
         key: 'payment_order',
         render: (text, record) => ({
