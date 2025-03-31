@@ -143,6 +143,13 @@ const Autovizit = (props) => {
         defaultMessage: 'Canceled',
       }),
     ],
+    [
+      'deleted',
+      formatMessage({
+        id: 'core.transport_services.deleted',
+        defaultMessage: 'Deleted',
+      }),
+    ],
   ]);
 
   function onRangeChange(value, dateString) {
@@ -459,11 +466,11 @@ const Autovizit = (props) => {
                 />
               </>
             ) : null}
-            {dataSourceApp.length > 0 ? (
+        {/*    {dataSourceApp.length > 0 ? (
               <DownloadAutovizitXLSX dataSourceApp={dataSourceApp} orderBy={orderBy} />
             ) : (
               <></>
-            )}
+            )} */}
             {child_account?.data !== undefined ? (
               <PlusCircleOutlined
                 style={{ color: settings.primaryColor, marginLeft: '1em' }}

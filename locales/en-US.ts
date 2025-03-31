@@ -579,6 +579,7 @@ export default {
   'core.transport_services.closed': 'Closed',
   'core.transport_services.error': 'Error',
   'core.transport_services.canceled': 'Canceled',
+  'core.transport_services.deleted': 'Deleted',
   'core.delivery.start_point': 'Container delivery address',
   'core.delivery.middle_point_1': 'Unloading/loading address of cargo',
   'core.delivery.middle_point_2': 'Unloading/loading address of cargo',
@@ -985,6 +986,8 @@ export default {
   'core.Autovizit.SaveChanges': 'Save changes',
   'core.Autovizit.PersonalDataConfirm':
     'I agree to the processing of personal data, I confirm their accuracy',
+  'core.Autovizit.DeleteTitle': 'Delete the application',
+  'core.Autovizit.DeleteDescr': 'Are you sure to delete this Application?',
   'core.transport_services.ChomboStatus': 'Chombo delivery status',
   'core.transport_services.SENDED_TO_CHOMBO': 'Request sended',
   'core.transport_services.ACCEPTED': 'GP accepted by driver',
