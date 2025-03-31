@@ -138,6 +138,7 @@ const AccountContacts = (props) => {
     {
       title: formatMessage({ id: 'core.Delete', defaultMessage: 'Delete' }),
       key: 'delete',
+      hidden: true,
       align: 'center',
       render: (text, record) =>
         record.is_delete_sent !== true ? (

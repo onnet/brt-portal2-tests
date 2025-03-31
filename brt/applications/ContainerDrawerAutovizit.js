@@ -17,11 +17,11 @@ import {
   Flex,
   Form,
   Input,
+  Popconfirm,
   Radio,
   Row,
   Select,
   Tooltip,
-  Popconfirm,
 } from 'antd';
 import dayjs from 'dayjs';
 import duration from 'dayjs/plugin/duration';
@@ -632,7 +632,7 @@ const ContainerDrawerAutovizitData = (props) => {
       }
       console.log('nonumbered_containers: ', nonumbered_containers);
       values.truck = truckNumberTranslit(values.truck);
-      if(values.trailer !== '') values.trailer = truckNumberTranslit(values.trailer);
+      if (values.trailer !== '') values.trailer = truckNumberTranslit(values.trailer);
       console.log('values: ', values);
       const applicationDataBag = {
         //   data: {
@@ -763,9 +763,11 @@ const ContainerDrawerAutovizitData = (props) => {
     {
       title: '',
       key: 'delete',
-      hidden: selectedApplication.application_state === 'deleted'
-        /* child_account.data === undefined || selectedApplication?.id */
-        ? true : false,
+      hidden:
+        selectedApplication.application_state === 'deleted'
+          ? /* child_account.data === undefined || selectedApplication?.id */
+            true
+          : false,
       render: (text, record) => (
         <Button
           icon={
@@ -1298,7 +1300,7 @@ const ContainerDrawerAutovizitData = (props) => {
                   name="trailer"
                   label={formatMessage({ id: 'core.Autovizit.Trailer', defaultMessage: 'Trailer' })}
                   rules={[
-                  //  { required: true, message: 'Please, enter truck number!' },
+                    //  { required: true, message: 'Please, enter truck number!' },
                     {
                       pattern:
                         /^([авекмнорстухАВЕКМНОРСТУХabekmhopctyxABEKMHOPCTYX])\d{3}(([авекмнорстухАВЕКМНОРСТУХabekmhopctyxABEKMHOPCTYX]){2})\d{2,3}(rus)?$/,
@@ -1965,14 +1967,14 @@ const ContainerDrawerAutovizitData = (props) => {
                   <Popconfirm
                     title={formatMessage({
                       id: 'core.Autovizit.DeleteTitle',
-                      defaultMessage: "Delete the application",
+                      defaultMessage: 'Delete the application',
                     })}
                     description={formatMessage({
                       id: 'core.Authvizit.DeleteDescr',
-                      defaultMessage: "Are you sure to delete this Application?",
+                      defaultMessage: 'Are you sure to delete this Application?',
                     })}
                     onConfirm={deleteApplication}
-                  //</Flex>  onCancel={cancel}
+                    //</Flex>  onCancel={cancel}
                     okText="Yes"
                     cancelText="No"
                   >

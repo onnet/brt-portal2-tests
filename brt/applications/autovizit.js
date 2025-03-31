@@ -18,7 +18,6 @@ import PageContainerExtra from '../components/PageContainerExtra';
 import PageContainerSubTitle from '../components/PageContainerSubTitle';
 import styles from '../style.less';
 import ContainerDrawerAutovizit from './ContainerDrawerAutovizit';
-import DownloadAutovizitXLSX from './DownloadAutovizitXLSX';
 //import PaymentServicesDrawer from './PaymentServicesDrawer';
 //import TransportServicesDrawer from './TransportServicesDrawer';
 //import { columns } from './containers/columns_lookup';
@@ -466,7 +465,7 @@ const Autovizit = (props) => {
                 />
               </>
             ) : null}
-        {/*    {dataSourceApp.length > 0 ? (
+            {/*    {dataSourceApp.length > 0 ? (
               <DownloadAutovizitXLSX dataSourceApp={dataSourceApp} orderBy={orderBy} />
             ) : (
               <></>
