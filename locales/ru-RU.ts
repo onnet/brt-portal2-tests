@@ -475,6 +475,7 @@ export default {
   'core.transport_services.closed': 'Закрыта',
   'core.transport_services.error': 'Ошибка',
   'core.transport_services.canceled': 'Отменена',
+  'core.transport_services.deleted': 'Удалена',
   'core.delivery.start_point': 'Адрес постановки контейнера',
   'core.delivery.middle_point_1': 'Адрес выгрузки/погрузки груза',
   'core.delivery.middle_point_2': 'Адрес выгрузки/погрузки груза',
@@ -913,6 +914,8 @@ export default {
   'core.Autovizit.SaveChanges': 'Сохранить изменения',
   'core.Autovizit.PersonalDataConfirm':
     'Даю согласие на обработку персональных данных, их достоверность подтверждаю',
+  'core.Autovizit.DeleteTitle': 'Удаление заявки',
+  'core.Autovizit.DeleteDescr': 'Вы уверены, что хотите удалить заявку?',
   'core.transport_services.ChomboStatus': 'Статус доставки Чомбо',
   'core.transport_services.SENDED_TO_CHOMBO': 'Запрос отправлен',
   'core.transport_services.ACCEPTED': 'ГП принята водителем',

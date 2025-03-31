@@ -21,6 +21,7 @@ import {
   Row,
   Select,
   Tooltip,
+  Popconfirm,
 } from 'antd';
 import dayjs from 'dayjs';
 import duration from 'dayjs/plugin/duration';
@@ -228,6 +229,7 @@ const ContainerDrawerAutovizitData = (props) => {
             ['personal_data_confirm']:
               selectedApplication.request_data?.values?.personal_data_confirm,
             ['truck']: selectedApplication.request_data?.values?.truck,
+            ['trailer']: selectedApplication.request_data?.values?.trailer,
             ['vizit_datetime']: Number.isInteger(selectedApplication.vizitDatetime)
               ? dayjs(gregorianToDate(selectedApplication.vizitDatetime))
                   //     .subtract(dayjs.duration({ hour: offset - 3 }))
@@ -630,6 +632,7 @@ const ContainerDrawerAutovizitData = (props) => {
       }
       console.log('nonumbered_containers: ', nonumbered_containers);
       values.truck = truckNumberTranslit(values.truck);
+      if(values.trailer !== '') values.trailer = truckNumberTranslit(values.trailer);
       console.log('values: ', values);
       const applicationDataBag = {
         //   data: {
@@ -712,6 +715,37 @@ const ContainerDrawerAutovizitData = (props) => {
     });
   };
 
+  const deleteApplication = () => {
+    /*    if (applicationState === 'request' && managerConfirmedPrice)
+      applicationDataBag.application_state = 'in_work';
+    else if (applicationState === 'in_work' && userConfirmedPrice)
+      applicationDataBag.application_state = 'commited';
+    else if (applicationState === 'canceled' && userConfirmedPrice)
+      applicationDataBag.application_state = 'request';
+    else applicationDataBag.application_state = applicationState;
+    applicationDataBag.all_data.container = selectedApplication.all_data.container;
+*/
+    //    if (applicationDataBag.containers.length > 0) applicationDataBag.containers[0].income = income;
+    //    if (applicationDataBag.cargoes.length > 0) applicationDataBag.cargoes[0].income = income;
+    zbrtAutovizitApplication({
+      account_id: selectedApplication.account_id,
+      application_id: selectedApplication.id,
+      method: 'DELETE',
+    }).then((result) => {
+      console.log('zbrtAutovizitApplication result: ', result);
+      drawerOnClose();
+      message.success(
+        formatMessage({
+          id: 'core.RequestSent',
+          defaultMessage: 'Request Sent',
+        }) + '!',
+      );
+      setUpdateData(true);
+      setDrawerLoading(false);
+      onDrawerAutovizitClose();
+    });
+  };
+
   const inputStyle = { maxWidth: '100%' };
   //  const [phoneValue, setphoneValue] = useState('');
 
@@ -729,7 +763,9 @@ const ContainerDrawerAutovizitData = (props) => {
     {
       title: '',
       key: 'delete',
-      hidden: child_account.data === undefined || selectedApplication?.id ? true : false,
+      hidden: selectedApplication.application_state === 'deleted'
+        /* child_account.data === undefined || selectedApplication?.id */
+        ? true : false,
       render: (text, record) => (
         <Button
           icon={
@@ -1261,6 +1297,14 @@ const ContainerDrawerAutovizitData = (props) => {
                 <Form.Item
                   name="trailer"
                   label={formatMessage({ id: 'core.Autovizit.Trailer', defaultMessage: 'Trailer' })}
+                  rules={[
+                  //  { required: true, message: 'Please, enter truck number!' },
+                    {
+                      pattern:
+                        /^([авекмнорстухАВЕКМНОРСТУХabekmhopctyxABEKMHOPCTYX])\d{3}(([авекмнорстухАВЕКМНОРСТУХabekmhopctyxABEKMHOPCTYX]){2})\d{2,3}(rus)?$/,
+                      message: 'Please, enter valid trailer number (А123ХН177)!',
+                    },
+                  ]}
                   //    rules={[{ required: true, message: 'Please, enter Date/Time!' }]}
                   //    value={brt_account?.data?.mdm_stakeholder?.name}
                 >
@@ -1409,6 +1453,7 @@ const ContainerDrawerAutovizitData = (props) => {
             setNoNumbered2(false);
           }}
           value={noNumberedContainer}
+          disabled={disabled}
           options={[
             {
               value: false,
@@ -1900,7 +1945,7 @@ const ContainerDrawerAutovizitData = (props) => {
             }}
           >
             <Flex vertical gap="middle">
-              {selectedApplication?.id ? (
+              {selectedApplication?.id && selectedApplication.application_state !== 'deleted' ? (
                 <Flex gap="middle" wrap align="center" justify="center">
                   <Button
                     type="primary"
@@ -1917,6 +1962,31 @@ const ContainerDrawerAutovizitData = (props) => {
                       defaultMessage: 'Edit',
                     })}
                   </Button>
+                  <Popconfirm
+                    title={formatMessage({
+                      id: 'core.Autovizit.DeleteTitle',
+                      defaultMessage: "Delete the application",
+                    })}
+                    description={formatMessage({
+                      id: 'core.Authvizit.DeleteDescr',
+                      defaultMessage: "Are you sure to delete this Application?",
+                    })}
+                    onConfirm={deleteApplication}
+                  //</Flex>  onCancel={cancel}
+                    okText="Yes"
+                    cancelText="No"
+                  >
+                    <Button
+                      type="primary"
+                      //htmlType="submit"
+                      disabled={false}
+                    >
+                      {formatMessage({
+                        id: 'core.Delete',
+                        defaultMessage: 'Delete',
+                      })}
+                    </Button>
+                  </Popconfirm>
                 </Flex>
               ) : (
                 <></>
