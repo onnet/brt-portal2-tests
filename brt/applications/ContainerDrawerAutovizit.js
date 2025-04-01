@@ -92,6 +92,7 @@ const ContainerDrawerAutovizitData = (props) => {
   const [import2, setImport2] = useState(false);
   const [noNumberedCntType1, setNoNumberedCntType1] = useState('not_selected');
   const [noNumberedCntType2, setNoNumberedCntType2] = useState('not_selected');
+  const [editing, setEditing] = useState(false);
 
   const [formAutoVizit] = Form.useForm();
   dayjs.extend(utc);
@@ -168,11 +169,15 @@ const ContainerDrawerAutovizitData = (props) => {
             setCrgSelectedData(newCarg);
             setCrgSelectedIdsData(newCargIds);
           }
-          if (resp.data?.containers.length > 0) setCntTableDisplay('block');
-          if (resp.data?.cargoes.length > 0) setCrgTableDisplay('block');
-          if (resp.data?.cargoes.length > 0) setCntCardDisplay('none');
-          if (resp.data?.containers.length > 0) setCrgCardDisplay('none');
-          if (resp.data?.nonumbered_containers.length > 0) {
+          if (resp.data?.cargoes && resp.data?.cargoes.length > 0) {
+            setCrgTableDisplay('block');
+            setCntCardDisplay('none');
+          }
+          if (resp.data?.containers && resp.data?.containers.length > 0) {
+            setCrgCardDisplay('none');
+            setCntTableDisplay('block');
+          }
+          if (resp.data?.nonumbered_containers && resp.data?.nonumbered_containers.length > 0) {
             setNoNumberedContainer(true);
             //  noNumbered2Btn(true);
             if (resp.data?.nonumbered_containers.length > 1) {
@@ -1949,46 +1954,67 @@ const ContainerDrawerAutovizitData = (props) => {
             <Flex vertical gap="middle">
               {selectedApplication?.id && selectedApplication.application_state !== 'deleted' ? (
                 <Flex gap="middle" wrap align="center" justify="center">
-                  <Button
-                    type="primary"
-                    //htmlType="submit"
-                    disabled={false}
-                    onClick={() => {
-                      setEditButtonOn(true);
-                      setDisabled(false);
-                      get_contracts(true);
-                    }}
-                  >
-                    {formatMessage({
-                      id: 'core.Edit',
-                      defaultMessage: 'Edit',
-                    })}
-                  </Button>
-                  <Popconfirm
-                    title={formatMessage({
-                      id: 'core.Autovizit.DeleteTitle',
-                      defaultMessage: 'Delete the application',
-                    })}
-                    description={formatMessage({
-                      id: 'core.Authvizit.DeleteDescr',
-                      defaultMessage: 'Are you sure to delete this Application?',
-                    })}
-                    onConfirm={deleteApplication}
-                    //</Flex>  onCancel={cancel}
-                    okText="Yes"
-                    cancelText="No"
-                  >
+                  { !editing ?
+                    <>
                     <Button
                       type="primary"
                       //htmlType="submit"
                       disabled={false}
+                      onClick={() => {
+                        setEditButtonOn(true);
+                        setDisabled(false);
+                        get_contracts(true);
+                        setEditing(true);
+                      }}
                     >
                       {formatMessage({
-                        id: 'core.Delete',
-                        defaultMessage: 'Delete',
+                        id: 'core.Edit',
+                        defaultMessage: 'Edit',
                       })}
                     </Button>
-                  </Popconfirm>
+                    <Popconfirm
+                      title={formatMessage({
+                        id: 'core.Autovizit.DeleteTitle',
+                        defaultMessage: 'Delete the application',
+                      })}
+                      description={formatMessage({
+                        id: 'core.Autovizit.DeleteDescr',
+                        defaultMessage: 'Are you sure to delete this Application?',
+                      })}
+                      onConfirm={deleteApplication}
+                      //</Flex>  onCancel={cancel}
+                      okText="Yes"
+                      cancelText="No"
+                    >
+                      <Button
+                        type="primary"
+                        //htmlType="submit"
+                        disabled={false}
+                      >
+                        {formatMessage({
+                          id: 'core.Delete',
+                          defaultMessage: 'Delete',
+                        })}
+                      </Button>
+                    </Popconfirm>
+                    </>
+                    :
+                    <Button
+                      type="primary"
+                      //htmlType="submit"
+                      disabled={false}
+                      onClick={() => {
+                        setEditButtonOn(false);
+                        setDisabled(true);
+                        setEditing(false);
+                      }}
+                    >
+                      {formatMessage({
+                        id: 'core.Cancel',
+                        defaultMessage: 'Cancel',
+                      })}
+                    </Button>
+                  }
                 </Flex>
               ) : (
                 <></>
@@ -2021,17 +2047,34 @@ const ContainerDrawerAutovizitData = (props) => {
                     })}
                   </Button>
                 ) : editButtonOn ? (
-                  <Button
-                    type="primary"
-                    htmlType="submit"
-                    disabled={disabled}
-                    //onClick={onApplicationSave}
-                  >
-                    {formatMessage({
-                      id: 'core.Autovizit.SaveChanges',
-                      defaultMessage: 'Save changes',
-                    })}
-                  </Button>
+                  <Flex wrap gap='middle'>
+                    <Button
+                      type="primary"
+                      //htmlType="submit"
+                      disabled={false}
+                      onClick={() => {
+                        setEditButtonOn(false);
+                        setDisabled(true);
+                        setEditing(false);
+                      }}
+                    >
+                      {formatMessage({
+                        id: 'core.Cancel',
+                        defaultMessage: 'Cancel',
+                      })}
+                    </Button>
+                    <Button
+                      type="primary"
+                      htmlType="submit"
+                      disabled={disabled}
+                      //onClick={onApplicationSave}
+                    >
+                      {formatMessage({
+                        id: 'core.Autovizit.SaveChanges',
+                        defaultMessage: 'Save changes',
+                      })}
+                    </Button>
+                  </Flex>
                 ) : (
                   <></>
                 )}
