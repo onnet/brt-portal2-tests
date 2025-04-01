@@ -17,12 +17,15 @@ const AccountContacts = (props) => {
   const { formatMessage } = useIntl();
   const [isCreateDrawerVisible, setIsCreateDrawerVisible] = useState(false);
 
-  const { settings, child_account } = props;
+  const { settings, child_account, kz_account, brt_user } = props;
 
   let isSubscribed = true;
   useEffect(() => {
     isSubscribed = true;
-    if (child_account?.data?.id) {
+    if (
+      (kz_account?.data?.is_reseller && child_account?.data?.id) ||
+      (!kz_account?.data?.is_reseller && brt_user?.contact?.operator === 'true')
+    ) {
       setDataSourceState();
     }
     return () => {
@@ -31,14 +34,15 @@ const AccountContacts = (props) => {
   }, [child_account]);
 
   function setDataSourceState() {
+    const accountId = child_account?.data?.id ? child_account?.data?.id : kz_account?.data?.id;
     zbrtContacts({
-      account_id: child_account?.data?.id,
+      account_id: accountId,
       method: 'GET',
     })
       .then((resp) => {
         if (isSubscribed) {
           setDataSource(resp);
-          console.log(`zbrtContacts child_account.data.id: ${child_account.data.id} resp: `, resp);
+          console.log(`zbrtContacts accountId: ${accountId} resp: `, resp);
         }
       })
       .catch(() => console.log('Oops errors!'));
@@ -206,8 +210,10 @@ const AccountContacts = (props) => {
   );
 };
 
-export default connect(({ settings, kz_children, child_account }) => ({
+export default connect(({ settings, kz_children, child_account, kz_account, brt_user }) => ({
   settings,
   kz_children,
   child_account,
+  kz_account,
+  brt_user,
 }))(AccountContacts);

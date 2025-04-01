@@ -4,8 +4,8 @@ import { useIntl } from '@umijs/max';
 import { connect } from 'dva';
 import { useEffect } from 'react';
 import Masonry from 'react-masonry-css';
+import AccountContactsOperator from '../../accounts/AccountContacts';
 import PageContainerExtra from '../../components/PageContainerExtra';
-import AccountContacts from './AccountContacts';
 import AccountContracts from './AccountContracts';
 import AccountDetails from './AccountDetails';
 
@@ -40,7 +40,7 @@ const BRTPortal = (props) => {
         >
           <AccountDetails key="AccountDetails" />
           {brt_user?.contact?.operator === 'true' ? (
-            <AccountContacts key="AccountContacts" />
+            <AccountContactsOperator key="AccountContacts" />
           ) : null}
           <AccountContracts key="AccountContracts" />
         </Masonry>

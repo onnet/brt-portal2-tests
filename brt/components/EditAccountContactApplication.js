@@ -30,6 +30,7 @@ const EditAccountContactApplicationData = (props) => {
     selectedUser,
     settings,
     child_account,
+    kz_account,
     onBRTChildUserDetailsDrawerClose,
     isBRTChildUserDetailsDrawerVisible,
   } = props;
@@ -53,8 +54,9 @@ const EditAccountContactApplicationData = (props) => {
     console.log('Inside setContact selectedContactId:', selectedUser.id);
     if (selectedUser !== false) {
       setItem1Loading(true);
+      const accountId = child_account?.data?.id ? child_account?.data?.id : kz_account?.data?.id;
       zbrtContactApplications({
-        account_id: child_account.data?.id ? child_account.data?.id : maybe_account_id,
+        account_id: accountId,
         contact_id: selectedUser.id,
         method: 'GET',
       })
@@ -888,6 +890,8 @@ const EditAccountContactApplication = (props) => {
   );
 };
 
-export default connect(({ settings, child_account }) => ({ settings, child_account }))(
-  EditAccountContactApplication,
-);
+export default connect(({ settings, child_account, kz_account }) => ({
+  settings,
+  child_account,
+  kz_account,
+}))(EditAccountContactApplication);

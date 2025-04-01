@@ -187,7 +187,7 @@ const BRTChildUserDetailsDrawer = (props) => {
   };
 
   let items = [];
-  if (selectedUser.contact?.brt_www === 'true') {
+  if (kz_account?.data?.is_reseller && selectedUser.contact?.brt_www === 'true') {
     const item1 = {
       key: '1',
       label: formatMessage({
