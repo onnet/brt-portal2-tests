@@ -78,7 +78,10 @@ const Autovizit = (props) => {
 
   useEffect(() => {
     if (showAll) setDataSourceApp(dataSourceAppAll)
-    else setDataSourceApp(dataSourceAppAll.filter((x) => x.application_state != 'deleted'))
+    else 
+      setDataSourceApp(dataSourceAppAll.filter((x) =>
+        !['deleted','canceled','error','closed'].includes(x.application_state)
+    ))
   }, [showAll]);
 
   /*
@@ -200,7 +203,9 @@ const Autovizit = (props) => {
           setSelectedApplicationContainer(false);
           setSelectedApplication(false);
           setDataSourceAppAll(resp.data);
-          setDataSourceApp(resp.data.filter((x) => x.application_state != 'deleted'));
+          setDataSourceApp(resp.data.filter((x) =>
+            !['deleted','canceled','error','closed'].includes(x.application_state)
+          ));
           setDataSourceLoading(false);
         } else {
           setDataSourceApp([]);
