@@ -361,6 +361,7 @@ const TransportServices = (props) => {
           setDataSourceLoading(false);
         } else {
           setDataSourceApp([]);
+          setDataSourceAppAll([]);
         }
       })
       .catch(() => {

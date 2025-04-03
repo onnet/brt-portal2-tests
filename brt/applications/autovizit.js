@@ -209,6 +209,7 @@ const Autovizit = (props) => {
           setDataSourceLoading(false);
         } else {
           setDataSourceApp([]);
+          setDataSourceAppAll([]);
         }
       })
       .catch(() => {
