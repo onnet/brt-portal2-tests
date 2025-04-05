@@ -916,6 +916,8 @@ export default {
     'Даю согласие на обработку персональных данных, их достоверность подтверждаю',
   'core.Autovizit.DeleteTitle': 'Удаление заявки',
   'core.Autovizit.DeleteDescr': 'Вы уверены, что хотите удалить заявку?',
+  'core.Autovizit.Active': 'Активные',
+  'core.Autovizit.All': 'Все',
   'core.transport_services.ChomboStatus': 'Статус доставки Чомбо',
   'core.transport_services.SENDED_TO_CHOMBO': 'Запрос отправлен',
   'core.transport_services.ACCEPTED': 'ГП принята водителем',

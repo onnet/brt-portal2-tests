@@ -30,6 +30,7 @@ const Autovizit = (props) => {
   const [isCntDrawerAutovizitVisible, setIsCntDrawerAutovizitVisible] = useState(false);
   const [updateData, setUpdateData] = useState(false);
   const [dataSourceApp, setDataSourceApp] = useState([]);
+  const [dataSourceAppAll, setDataSourceAppAll] = useState([]);
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
   const [selectedApplication, setSelectedApplication] = useState(false);
   const [selectedContainer, setSelectedContainer] = useState(false);
@@ -51,6 +52,7 @@ const Autovizit = (props) => {
   );
   const [createdTo, setCreatedTo] = useState(dateToGregorian(dayjs().endOf('day').toDate()));
   const [orderBy, setOrderBy] = useState('created');
+  const [showAll, setShowAll] = useState(false);
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
 
@@ -73,6 +75,14 @@ const Autovizit = (props) => {
       SetAppListState();
     }
   }, [updateData, updateContainerData]);
+
+  useEffect(() => {
+    if (showAll) setDataSourceApp(dataSourceAppAll)
+    else 
+      setDataSourceApp(dataSourceAppAll.filter((x) =>
+        !['deleted','canceled','error','closed'].includes(x.application_state)
+    ))
+  }, [showAll]);
 
   /*
 1. Запрос -клиент создает, нажимает сохранить
@@ -192,10 +202,14 @@ const Autovizit = (props) => {
         if (resp.status === 'success') {
           setSelectedApplicationContainer(false);
           setSelectedApplication(false);
-          setDataSourceApp(resp.data);
+          setDataSourceAppAll(resp.data);
+          setDataSourceApp(resp.data.filter((x) =>
+            !['deleted','canceled','error','closed'].includes(x.application_state)
+          ));
           setDataSourceLoading(false);
         } else {
           setDataSourceApp([]);
+          setDataSourceAppAll([]);
         }
       })
       .catch(() => {
@@ -470,6 +484,28 @@ const Autovizit = (props) => {
             ) : (
               <></>
             )} */}
+            <Radio.Group
+              style={{marginLeft: 10}}
+              value={showAll}
+            //  buttonStyle="solid"
+              onChange={(e) => setShowAll(e.target.value)}
+              options={[
+                {
+                  value: false,
+                  label: formatMessage({
+                    id: 'core.Autovizit.Active',
+                    defaultMessage: 'Active',
+                  })
+                },
+                {
+                  value:true,
+                  label: formatMessage({
+                    id: 'core.Autovizit.All',
+                    defaultMessage: 'All',
+                  })
+                }
+              ]}
+            />
             {child_account?.data !== undefined ? (
               <PlusCircleOutlined
                 style={{ color: settings.primaryColor, marginLeft: '1em' }}

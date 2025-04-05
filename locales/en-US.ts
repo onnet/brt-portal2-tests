@@ -988,6 +988,8 @@ export default {
     'I agree to the processing of personal data, I confirm their accuracy',
   'core.Autovizit.DeleteTitle': 'Delete the application',
   'core.Autovizit.DeleteDescr': 'Are you sure to delete this Application?',
+  'core.Autovizit.Active': 'Active',
+  'core.Autovizit.All': 'All',
   'core.transport_services.ChomboStatus': 'Chombo delivery status',
   'core.transport_services.SENDED_TO_CHOMBO': 'Request sended',
   'core.transport_services.ACCEPTED': 'GP accepted by driver',

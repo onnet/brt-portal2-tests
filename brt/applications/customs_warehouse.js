@@ -59,6 +59,7 @@ const СustomsWarehouse = (props) => {
   const [sigBase64, setSigBase64] = useState();
   const [form] = Form.useForm();
   const [dataSourceApp, setDataSourceApp] = useState([]);
+  const [dataSourceAppAll, setDataSourceAppAll] = useState([]);
   const [requestData, setRequestData] = useState([]);
   const [requestDataCount, setRequestDataCount] = useState(0);
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
@@ -77,6 +78,7 @@ const СustomsWarehouse = (props) => {
   const [createdFrom, setCreatedFrom] = useState(dayjs().subtract(1, 'weeks').startOf('day'));
   const [createdTo, setCreatedTo] = useState(dayjs().endOf('day'));
   const [isSigned, setIsSigned] = useState(false);
+  const [showAll, setShowAll] = useState(false);
 
   useEffect(() => {
     if (kz_account.data) SetAppListState();
@@ -106,6 +108,13 @@ const СustomsWarehouse = (props) => {
       setCertCheckResult(false);
     }
   }, [uplFile, uplSigFile, base64, sigBase64]);
+
+  useEffect(() => {
+    if (showAll) setDataSourceApp(dataSourceAppAll)
+    else setDataSourceApp(dataSourceAppAll.filter((x) =>
+      !['deleted','canceled','error','closed'].includes(x.application_state)
+    ))
+  }, [showAll]);
 
   const inputStyle = { maxWidth: '11em' };
 
@@ -140,7 +149,10 @@ const СustomsWarehouse = (props) => {
         console.log('zbrtCustomsWarehouseApplications resp: ', resp);
         setRequestData(false);
         setRequestDataCount(0);
-        setDataSourceApp(resp.data);
+        setDataSourceAppAll(resp.data);
+          setDataSourceApp(resp.data.filter((x) =>
+            !['deleted','canceled','error','closed'].includes(x.application_state)
+          ));
         setDataSourceLoading(false);
       })
       .catch(() => console.log('Oops zbrtCustomsWarehouseApplications errors!'));
@@ -523,6 +535,28 @@ const СustomsWarehouse = (props) => {
                     />
                   </>
                 ) : null}
+                <Radio.Group
+                  style={{marginLeft: 10}}
+                  value={showAll}
+                //  buttonStyle="solid"
+                  onChange={(e) => setShowAll(e.target.value)}
+                  options={[
+                    {
+                      value: false,
+                      label: formatMessage({
+                        id: 'core.Autovizit.Active',
+                        defaultMessage: 'Active',
+                      })
+                    },
+                    {
+                      value:true,
+                      label: formatMessage({
+                        id: 'core.Autovizit.All',
+                        defaultMessage: 'All',
+                      })
+                    }
+                  ]}
+                />
                 {child_account?.data !== undefined ? (
                   <PlusCircleOutlined
                     style={{ color: settings.primaryColor, marginLeft: '1em' }}
