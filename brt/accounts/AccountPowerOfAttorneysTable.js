@@ -23,7 +23,7 @@ const AccountPowerOfAttorneysTable = (props) => {
     created: null,
   });
 
-  const { isCreateDrawerVisible, isFilter, settings, child_account } = props;
+  const { isCreateDrawerVisible, isFilter, settings, child_account, owner_id } = props;
 
   let isSubscribed = true;
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
@@ -57,6 +57,9 @@ const AccountPowerOfAttorneysTable = (props) => {
       account_id: child_account?.data?.id,
       method: 'GET',
     };
+    if(owner_id) {
+      req_data.owner_id = 'zuser-' + owner_id;
+    }
     //  if (!switchFinishedChecked) {
     //    req_data.state = "pending";
     //  }

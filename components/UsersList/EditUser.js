@@ -6,7 +6,8 @@ import { useEffect, useState } from 'react';
 import ReactJson from 'react-json-view';
 import { useIntl } from 'umi';
 import { reactJsonProps } from '../../utils/props';
-import UploadUserMCHD from './UploadUserMCHD';
+// import UploadUserMCHD from './UploadUserMCHD';
+import UploadUserMCHD from './UserUploadUserMCHD';
 import UserPassword from './UserPassword';
 
 const { Panel } = Collapse;
@@ -97,24 +98,24 @@ const EditUser = (props) => {
         record.contact.brt_www === 'true' ? (
           <CheckOutlined
             style={{ color: settings.primaryColor }}
-            onClick={(event) => {
+  /*          onClick={(event) => {
               console.log('event', event);
               console.log('record', record);
               console.log('record.id: ', record.id);
               setSelectedUser(record);
               setIsBRTChildUserDetailsDrawerVisible(true);
-            }}
+            }} */
           />
         ) : (
           <CloseOutlined
             style={{ color: settings.primaryColor }}
-            onClick={(event) => {
+  /*}          onClick={(event) => {
               console.log('event', event);
               console.log('record', record);
               console.log('record.id: ', record.id);
               setSelectedUser(record);
               setIsBRTChildUserDetailsDrawerVisible(true);
-            }}
+            }} */
           />
         ),
     },

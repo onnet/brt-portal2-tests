@@ -106,7 +106,7 @@ const AccountContracts = (props) => {
             <Table
               key="contracttable1"
               rowKey={(record) => `agrm_${record.id}`}
-              dataSource={dataSource.data}
+              dataSource={dataSource?.data}
               columns={columns}
               pagination={false}
               showHeader
