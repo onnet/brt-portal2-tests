@@ -1954,51 +1954,51 @@ const ContainerDrawerAutovizitData = (props) => {
             <Flex vertical gap="middle">
               {selectedApplication?.id && selectedApplication.application_state !== 'deleted' ? (
                 <Flex gap="middle" wrap align="center" justify="center">
-                  { !editing ?
+                  {!editing ? (
                     <>
-                    <Button
-                      type="primary"
-                      //htmlType="submit"
-                      disabled={false}
-                      onClick={() => {
-                        setEditButtonOn(true);
-                        setDisabled(false);
-                        get_contracts(true);
-                        setEditing(true);
-                      }}
-                    >
-                      {formatMessage({
-                        id: 'core.Edit',
-                        defaultMessage: 'Edit',
-                      })}
-                    </Button>
-                    <Popconfirm
-                      title={formatMessage({
-                        id: 'core.Autovizit.DeleteTitle',
-                        defaultMessage: 'Delete the application',
-                      })}
-                      description={formatMessage({
-                        id: 'core.Autovizit.DeleteDescr',
-                        defaultMessage: 'Are you sure to delete this Application?',
-                      })}
-                      onConfirm={deleteApplication}
-                      //</Flex>  onCancel={cancel}
-                      okText="Yes"
-                      cancelText="No"
-                    >
                       <Button
                         type="primary"
                         //htmlType="submit"
                         disabled={false}
+                        onClick={() => {
+                          setEditButtonOn(true);
+                          setDisabled(false);
+                          get_contracts(true);
+                          setEditing(true);
+                        }}
                       >
                         {formatMessage({
-                          id: 'core.Delete',
-                          defaultMessage: 'Delete',
+                          id: 'core.Edit',
+                          defaultMessage: 'Edit',
                         })}
                       </Button>
-                    </Popconfirm>
+                      <Popconfirm
+                        title={formatMessage({
+                          id: 'core.Autovizit.DeleteTitle',
+                          defaultMessage: 'Delete the application',
+                        })}
+                        description={formatMessage({
+                          id: 'core.Autovizit.DeleteDescr',
+                          defaultMessage: 'Are you sure to delete this Application?',
+                        })}
+                        onConfirm={deleteApplication}
+                        //</Flex>  onCancel={cancel}
+                        okText="Yes"
+                        cancelText="No"
+                      >
+                        <Button
+                          type="primary"
+                          //htmlType="submit"
+                          disabled={false}
+                        >
+                          {formatMessage({
+                            id: 'core.Delete',
+                            defaultMessage: 'Delete',
+                          })}
+                        </Button>
+                      </Popconfirm>
                     </>
-                    :
+                  ) : (
                     <Button
                       type="primary"
                       //htmlType="submit"
@@ -2014,7 +2014,7 @@ const ContainerDrawerAutovizitData = (props) => {
                         defaultMessage: 'Cancel',
                       })}
                     </Button>
-                  }
+                  )}
                 </Flex>
               ) : (
                 <></>
@@ -2047,7 +2047,7 @@ const ContainerDrawerAutovizitData = (props) => {
                     })}
                   </Button>
                 ) : editButtonOn ? (
-                  <Flex wrap gap='middle'>
+                  <Flex wrap gap="middle">
                     <Button
                       type="primary"
                       //htmlType="submit"

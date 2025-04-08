@@ -621,8 +621,7 @@ const ResellerUploadUserMCHD = (props) => {
         key="AccountPowerOfAttorneysTable"
         isCreateDrawerVisible={isBRTChildUserDetailsDrawerVisible}
         isFilter={() => (user) => {
-          if (user.type && user.req_data)
-            return user.type.includes('power_of_attorney');
+          if (user.type && user.req_data) return user.type.includes('power_of_attorney');
           else false;
         }}
         owner_id={owner_id}

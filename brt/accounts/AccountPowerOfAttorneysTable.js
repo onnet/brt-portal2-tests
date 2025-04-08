@@ -57,7 +57,7 @@ const AccountPowerOfAttorneysTable = (props) => {
       account_id: child_account?.data?.id,
       method: 'GET',
     };
-    if(owner_id) {
+    if (owner_id) {
       req_data.owner_id = 'zuser-' + owner_id;
     }
     //  if (!switchFinishedChecked) {

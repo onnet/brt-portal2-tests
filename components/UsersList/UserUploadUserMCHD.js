@@ -4,13 +4,13 @@ import { Button, Flex, Form, message, Radio, Spin, Tabs, Upload } from 'antd';
 import { connect } from 'dva';
 import { useEffect, useState } from 'react';
 import { useIntl } from 'umi';
-import AccountPowerOfAttorneysTable from './AccountPowerOfAttorneysTable';
 import {
   zbrtCustomsWarehouseCrypto,
   zbrtUserUploadCPoAFileScan,
   zbrtUserUploadCPoAFileSigned,
   zbrtUserUploadMCHD64,
 } from '../../services/zbrt';
+import AccountPowerOfAttorneysTable from './AccountPowerOfAttorneysTable';
 
 const ResellerUploadUserMCHD = (props) => {
   const [, forceUpdate] = useState();
@@ -19,12 +19,7 @@ const ResellerUploadUserMCHD = (props) => {
   const [uplSigFile, setUplSigFile] = useState(false);
   const [sigBase64, setSigBase64] = useState();
 
-  const {
-    dispatch,
-    owner_id,
-    account,
-    full_users,
-  } = props;
+  const { dispatch, owner_id, account, full_users } = props;
   const [formMCHD] = Form.useForm();
   const [formSigned] = Form.useForm();
   const [formScan] = Form.useForm();
@@ -617,8 +612,7 @@ const ResellerUploadUserMCHD = (props) => {
       <AccountPowerOfAttorneysTable
         key="AccountPowerOfAttorneysTable"
         isFilter={() => (user) => {
-          if (user.type && user.req_data)
-            return user.type.includes('power_of_attorney')
+          if (user.type && user.req_data) return user.type.includes('power_of_attorney');
           else false;
         }}
         owner_id={owner_id}

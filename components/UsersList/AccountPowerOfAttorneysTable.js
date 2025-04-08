@@ -1,7 +1,7 @@
 import { zbrtContactApplications } from '@/pages/brt-portal/services/zbrt';
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
-import { DownloadOutlined, InfoCircleOutlined, SyncOutlined } from '@ant-design/icons';
+import { DownloadOutlined, SyncOutlined } from '@ant-design/icons';
 import { Button, Card, Drawer, Space, Switch, Table, Tooltip } from 'antd';
 import { Fragment, useEffect, useState } from 'react';
 import ReactJson from 'react-json-view';
@@ -44,7 +44,7 @@ const AccountPowerOfAttorneysTable = (props) => {
 
   useEffect(() => {
     isSubscribed = true;
-  //  if (kz_account?.data?.id && isCreateDrawerVisible) {
+    //  if (kz_account?.data?.id && isCreateDrawerVisible) {
     if (kz_account?.data?.id) {
       setDataSourceStateApp();
     }
@@ -62,7 +62,7 @@ const AccountPowerOfAttorneysTable = (props) => {
     //  if (!switchFinishedChecked) {
     //    req_data.state = "pending";
     //  }
-    console.log("req_data: ", req_data);
+    console.log('req_data: ', req_data);
     zbrtContactApplications(req_data)
       .then((resp) => {
         if (isSubscribed) {
@@ -198,7 +198,7 @@ const AccountPowerOfAttorneysTable = (props) => {
       },
       align: 'center',
     },
-  /*  {
+    /*  {
       title: '',
       key: 'info',
       render: (text, record) => (

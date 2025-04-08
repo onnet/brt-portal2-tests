@@ -110,10 +110,13 @@ const СustomsWarehouse = (props) => {
   }, [uplFile, uplSigFile, base64, sigBase64]);
 
   useEffect(() => {
-    if (showAll) setDataSourceApp(dataSourceAppAll)
-    else setDataSourceApp(dataSourceAppAll.filter((x) =>
-      !['deleted','canceled','error','closed'].includes(x.application_state)
-    ))
+    if (showAll) setDataSourceApp(dataSourceAppAll);
+    else
+      setDataSourceApp(
+        dataSourceAppAll.filter(
+          (x) => !['deleted', 'canceled', 'error', 'closed'].includes(x.application_state),
+        ),
+      );
   }, [showAll]);
 
   const inputStyle = { maxWidth: '11em' };
@@ -150,9 +153,11 @@ const СustomsWarehouse = (props) => {
         setRequestData(false);
         setRequestDataCount(0);
         setDataSourceAppAll(resp.data);
-          setDataSourceApp(resp.data.filter((x) =>
-            !['deleted','canceled','error','closed'].includes(x.application_state)
-          ));
+        setDataSourceApp(
+          resp.data.filter(
+            (x) => !['deleted', 'canceled', 'error', 'closed'].includes(x.application_state),
+          ),
+        );
         setDataSourceLoading(false);
       })
       .catch(() => console.log('Oops zbrtCustomsWarehouseApplications errors!'));
@@ -536,9 +541,9 @@ const СustomsWarehouse = (props) => {
                   </>
                 ) : null}
                 <Radio.Group
-                  style={{marginLeft: 10}}
+                  style={{ marginLeft: 10 }}
                   value={showAll}
-                //  buttonStyle="solid"
+                  //  buttonStyle="solid"
                   onChange={(e) => setShowAll(e.target.value)}
                   options={[
                     {
@@ -546,15 +551,15 @@ const СustomsWarehouse = (props) => {
                       label: formatMessage({
                         id: 'core.Autovizit.Active',
                         defaultMessage: 'Active',
-                      })
+                      }),
                     },
                     {
-                      value:true,
+                      value: true,
                       label: formatMessage({
                         id: 'core.Autovizit.All',
                         defaultMessage: 'All',
-                      })
-                    }
+                      }),
+                    },
                   ]}
                 />
                 {child_account?.data !== undefined ? (

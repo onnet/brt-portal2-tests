@@ -1,5 +1,5 @@
 import { UploadOutlined } from '@ant-design/icons';
-import { Button, Form, message, Upload, Tabs } from 'antd';
+import { Button, Form, message, Tabs, Upload } from 'antd';
 import { connect } from 'dva';
 import { useEffect, useState } from 'react';
 import { useIntl } from 'umi';
@@ -69,134 +69,137 @@ const UploadUserMCHD = (props) => {
     }),
     children: (
       <Form form={form} name="horizontal_login" layout1="inline" onFinish={onFinish}>
-      <Form.Item
-        name="power_of_attorney_file"
-        rules={[
-          {
-            required: true,
-            message: formatMessage({
-              id: 'ext.power_of_attorney_file',
-              defaultMessage: 'Please enter power of attorney file',
-            }),
-          },
-        ]}
-      >
-        <Upload
-          id="power_of_attorney_file_id"
-          className={'power_of_attorney_file_class'}
-          beforeUpload={(file) => {
-            setUplFile(file);
-            const reader = new FileReader();
-            reader.onload = (e) => {
-              setBase64(e.target.result.split(',')[1]);
-            };
-            reader.readAsDataURL(file);
-            if (file.type === 'text/xml') {
-              console.log('ItIS XML');
-              //              parser = new DOMParser();
-              //xmlDoc = parser.parseFromString(text,"text/xml");
-            }
-            return false;
-          }}
-          onRemove={(file) => {
-            setUplFile(false);
-            return false;
-          }}
-          fileList={uplFile ? [uplFile] : []}
-          {...upload_props}
+        <Form.Item
+          name="power_of_attorney_file"
+          rules={[
+            {
+              required: true,
+              message: formatMessage({
+                id: 'ext.power_of_attorney_file',
+                defaultMessage: 'Please enter power of attorney file',
+              }),
+            },
+          ]}
         >
-          <Button icon={<UploadOutlined />}>Загрузить доверенность</Button>
-        </Upload>
-      </Form.Item>
-
-      <Form.Item
-        name="power_of_attorney_sig_file"
-        rules={[
-          {
-            required: true,
-            message: formatMessage({
-              id: 'ext.power_of_attorney_sig_file',
-              defaultMessage: 'Please enter power of attorney signature file',
-            }),
-          },
-        ]}
-      >
-        <Upload
-          id="power_of_attorney_sig_file_id"
-          className={'power_of_attorney_sig_file_class'}
-          beforeUpload={(sig_file) => {
-            setUplSigFile(sig_file);
-            const sig_reader = new FileReader();
-            sig_reader.onload = (e) => {
-              setSigBase64(e.target.result.split(',')[1]);
-            };
-            sig_reader.readAsDataURL(sig_file);
-            return false;
-          }}
-          onRemove={(file) => {
-            setUplSigFile(false);
-            return false;
-          }}
-          fileList={uplSigFile ? [uplSigFile] : []}
-          {...upload_props}
-        >
-          <Button icon={<UploadOutlined />}>Загрузить подпись</Button>
-        </Upload>
-      </Form.Item>
-
-      <Form.Item shouldUpdate>
-        {() => (
-          <Button
-            type="primary"
-            htmlType="submit"
-            disabled={
-              !form.isFieldsTouched(true) ||
-              !uplSigFile ||
-              !uplFile ||
-              form.getFieldsError().filter(({ errors }) => errors.length).length
-            }
+          <Upload
+            id="power_of_attorney_file_id"
+            className={'power_of_attorney_file_class'}
+            beforeUpload={(file) => {
+              setUplFile(file);
+              const reader = new FileReader();
+              reader.onload = (e) => {
+                setBase64(e.target.result.split(',')[1]);
+              };
+              reader.readAsDataURL(file);
+              if (file.type === 'text/xml') {
+                console.log('ItIS XML');
+                //              parser = new DOMParser();
+                //xmlDoc = parser.parseFromString(text,"text/xml");
+              }
+              return false;
+            }}
+            onRemove={(file) => {
+              setUplFile(false);
+              return false;
+            }}
+            fileList={uplFile ? [uplFile] : []}
+            {...upload_props}
           >
-            {formatMessage({ id: 'core.Upload', defaultMessage: 'Upload' })}
-          </Button>
-        )}
-      </Form.Item>
-    </Form>
+            <Button icon={<UploadOutlined />}>Загрузить доверенность</Button>
+          </Upload>
+        </Form.Item>
+
+        <Form.Item
+          name="power_of_attorney_sig_file"
+          rules={[
+            {
+              required: true,
+              message: formatMessage({
+                id: 'ext.power_of_attorney_sig_file',
+                defaultMessage: 'Please enter power of attorney signature file',
+              }),
+            },
+          ]}
+        >
+          <Upload
+            id="power_of_attorney_sig_file_id"
+            className={'power_of_attorney_sig_file_class'}
+            beforeUpload={(sig_file) => {
+              setUplSigFile(sig_file);
+              const sig_reader = new FileReader();
+              sig_reader.onload = (e) => {
+                setSigBase64(e.target.result.split(',')[1]);
+              };
+              sig_reader.readAsDataURL(sig_file);
+              return false;
+            }}
+            onRemove={(file) => {
+              setUplSigFile(false);
+              return false;
+            }}
+            fileList={uplSigFile ? [uplSigFile] : []}
+            {...upload_props}
+          >
+            <Button icon={<UploadOutlined />}>Загрузить подпись</Button>
+          </Upload>
+        </Form.Item>
+
+        <Form.Item shouldUpdate>
+          {() => (
+            <Button
+              type="primary"
+              htmlType="submit"
+              disabled={
+                !form.isFieldsTouched(true) ||
+                !uplSigFile ||
+                !uplFile ||
+                form.getFieldsError().filter(({ errors }) => errors.length).length
+              }
+            >
+              {formatMessage({ id: 'core.Upload', defaultMessage: 'Upload' })}
+            </Button>
+          )}
+        </Form.Item>
+      </Form>
     ),
   };
 
   const item4 = {
-      key: '4',
-      label: formatMessage({
-        id: 'core.Requests',
-        defaultMessage: 'Requests',
-      }),
-      children: (
-        <AccountPowerOfAttorneysTable
-          key="AccountPowerOfAttorneysTable"
+    key: '4',
+    label: formatMessage({
+      id: 'core.Requests',
+      defaultMessage: 'Requests',
+    }),
+    children: (
+      <AccountPowerOfAttorneysTable
+        key="AccountPowerOfAttorneysTable"
         //  isCreateDrawerVisible={isBRTChildUserDetailsDrawerVisible}
-          isFilter={() => (user) => {
-            if (user.type && user.req_data)
-              return user.req_data.id === 'zuser-' + owner_id && user.type.includes('power_of_attorney_mchd');
-            else false;
-          }}
-          owner_id={owner_id}
-        />
-      ),
-    };
-  
-    const items = [item1, item4];
-    return (
-      <Tabs
-        type="card"
-        items={items}
-        onChange={() => {
-          setUplFile(false);
-          setBase64();
-          setUplSigFile(false);
-          setSigBase64();
+        isFilter={() => (user) => {
+          if (user.type && user.req_data)
+            return (
+              user.req_data.id === 'zuser-' + owner_id &&
+              user.type.includes('power_of_attorney_mchd')
+            );
+          else false;
         }}
+        owner_id={owner_id}
       />
-    );
+    ),
+  };
+
+  const items = [item1, item4];
+  return (
+    <Tabs
+      type="card"
+      items={items}
+      onChange={() => {
+        setUplFile(false);
+        setBase64();
+        setUplSigFile(false);
+        setSigBase64();
+      }}
+    />
+  );
 };
 
 export default connect(({ kz_account, kz_full_users }) => ({
