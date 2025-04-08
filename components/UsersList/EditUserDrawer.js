@@ -25,7 +25,11 @@ const EditUserDrawer = (props) => {
       onClose={onDrawerClose}
       open={isDrawerVisible}
     >
-      <EditUser selectedUser={selectedUser} />
+      <EditUser
+        selectedUser={selectedUser}
+        onDrawerClose={onDrawerClose}
+        isDrawerVisible={isDrawerVisible}
+      />
     </Drawer>
   );
 };

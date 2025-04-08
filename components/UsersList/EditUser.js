@@ -18,6 +18,8 @@ const EditUser = (props) => {
     kz_account,
     account_numbers,
     brief_devices,
+    onDrawerClose,
+    isDrawerVisible,
     brt_user,
     settings,
   } = props;
@@ -170,7 +172,12 @@ const EditUser = (props) => {
         id: 'core.Upload_mchd',
         defaultMessage: 'Change password',
       }),
-      children: <UploadUserMCHD owner_id={selectedUser} />,
+      children:
+        <UploadUserMCHD
+          owner_id={selectedUser}
+          onDrawerClose={onDrawerClose}
+          isDrawerVisible={isDrawerVisible}  
+        />,
     };
     items.push(item_upload_mchd);
   }
