@@ -56,12 +56,13 @@ const AccountPowerOfAttorneysTable = (props) => {
   function setDataSourceStateApp() {
     let req_data = {
       account_id: kz_account?.data?.id,
-      owner_id,
+      owner_id: 'zuser-' + owner_id,
       method: 'GET',
     };
     //  if (!switchFinishedChecked) {
     //    req_data.state = "pending";
     //  }
+    console.log("req_data: ", req_data);
     zbrtContactApplications(req_data)
       .then((resp) => {
         if (isSubscribed) {

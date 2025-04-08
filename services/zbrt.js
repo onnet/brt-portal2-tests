@@ -208,7 +208,7 @@ export function zbrtContactApplications(params) {
   }
   if (params.method === 'GET' && params.owner_id) {
     return kzRequest(
-      `${accountsUrl(params)}/zbrt_contact_applications/zuser-${params.owner_id}`,
+      `${accountsUrl(params)}/zbrt_contact_applications/${params.owner_id}`,
       params,
     );
   }
