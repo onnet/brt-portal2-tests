@@ -17,6 +17,7 @@ const AccountPowerOfAttorneysTable = (props) => {
   const [isRequestDetailsDrawerVisible, setIsRequestDetailsDrawerVisible] = useState(false);
   const { formatMessage } = useIntl();
   const [requestData, setRequestData] = useState([]);
+  const [loading, setLoading] = useState(false);
   const DateNow = new Date();
   const [filteredInfo, setFilteredInfo] = useState({
     application_state: ['filter'],
@@ -62,7 +63,7 @@ const AccountPowerOfAttorneysTable = (props) => {
     //  if (!switchFinishedChecked) {
     //    req_data.state = "pending";
     //  }
-    console.log("req_data: ", req_data);
+    setLoading(true);
     zbrtContactApplications(req_data)
       .then((resp) => {
         if (isSubscribed) {
@@ -72,6 +73,7 @@ const AccountPowerOfAttorneysTable = (props) => {
             resp,
           );
         }
+        setLoading(false);
       })
       .catch(() => console.log('Oops errors!'));
   }
@@ -270,6 +272,7 @@ const AccountPowerOfAttorneysTable = (props) => {
               showHeader
               size="small"
               scroll={{ x: true }}
+              loading={loading}
             />
           }
         />
