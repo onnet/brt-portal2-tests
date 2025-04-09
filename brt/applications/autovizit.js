@@ -77,11 +77,13 @@ const Autovizit = (props) => {
   }, [updateData, updateContainerData]);
 
   useEffect(() => {
-    if (showAll) setDataSourceApp(dataSourceAppAll)
-    else 
-      setDataSourceApp(dataSourceAppAll.filter((x) =>
-        !['deleted','canceled','error','closed'].includes(x.application_state)
-    ))
+    if (showAll) setDataSourceApp(dataSourceAppAll);
+    else
+      setDataSourceApp(
+        dataSourceAppAll.filter(
+          (x) => !['deleted', 'canceled', 'error', 'closed'].includes(x.application_state),
+        ),
+      );
   }, [showAll]);
 
   /*
@@ -203,9 +205,11 @@ const Autovizit = (props) => {
           setSelectedApplicationContainer(false);
           setSelectedApplication(false);
           setDataSourceAppAll(resp.data);
-          setDataSourceApp(resp.data.filter((x) =>
-            !['deleted','canceled','error','closed'].includes(x.application_state)
-          ));
+          setDataSourceApp(
+            resp.data.filter(
+              (x) => !['deleted', 'canceled', 'error', 'closed'].includes(x.application_state),
+            ),
+          );
           setDataSourceLoading(false);
         } else {
           setDataSourceApp([]);
@@ -485,9 +489,9 @@ const Autovizit = (props) => {
               <></>
             )} */}
             <Radio.Group
-              style={{marginLeft: 10}}
+              style={{ marginLeft: 10 }}
               value={showAll}
-            //  buttonStyle="solid"
+              //  buttonStyle="solid"
               onChange={(e) => setShowAll(e.target.value)}
               options={[
                 {
@@ -495,15 +499,15 @@ const Autovizit = (props) => {
                   label: formatMessage({
                     id: 'core.Autovizit.Active',
                     defaultMessage: 'Active',
-                  })
+                  }),
                 },
                 {
-                  value:true,
+                  value: true,
                   label: formatMessage({
                     id: 'core.Autovizit.All',
                     defaultMessage: 'All',
-                  })
-                }
+                  }),
+                },
               ]}
             />
             {child_account?.data !== undefined ? (

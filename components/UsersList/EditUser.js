@@ -7,8 +7,8 @@ import ReactJson from 'react-json-view';
 import { useIntl } from 'umi';
 import { reactJsonProps } from '../../utils/props';
 // import UploadUserMCHD from './UploadUserMCHD';
-import UploadUserMCHD from './UserUploadUserMCHD';
 import UserPassword from './UserPassword';
+import UploadUserMCHD from './UserUploadUserMCHD';
 
 const { Panel } = Collapse;
 
@@ -98,7 +98,7 @@ const EditUser = (props) => {
         record.contact.brt_www === 'true' ? (
           <CheckOutlined
             style={{ color: settings.primaryColor }}
-  /*          onClick={(event) => {
+            /*          onClick={(event) => {
               console.log('event', event);
               console.log('record', record);
               console.log('record.id: ', record.id);
@@ -109,7 +109,7 @@ const EditUser = (props) => {
         ) : (
           <CloseOutlined
             style={{ color: settings.primaryColor }}
-  /*}          onClick={(event) => {
+            /*}          onClick={(event) => {
               console.log('event', event);
               console.log('record', record);
               console.log('record.id: ', record.id);
@@ -173,12 +173,13 @@ const EditUser = (props) => {
         id: 'core.Upload_mchd',
         defaultMessage: 'Change password',
       }),
-      children:
+      children: (
         <UploadUserMCHD
           owner_id={selectedUser}
           onDrawerClose={onDrawerClose}
-          isDrawerVisible={isDrawerVisible}  
-        />,
+          isDrawerVisible={isDrawerVisible}
+        />
+      ),
     };
     items.push(item_upload_mchd);
   }
