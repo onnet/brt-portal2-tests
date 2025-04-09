@@ -2,7 +2,7 @@ import { zbrtContactApplications } from '@/pages/brt-portal/services/zbrt';
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import { DownloadOutlined, SyncOutlined } from '@ant-design/icons';
-import { Button, Card, Drawer, Space, Switch, Table, Tooltip } from 'antd';
+import { Button, Card, Drawer, Space, Switch, Table, Tooltip, Radio } from 'antd';
 import { Fragment, useEffect, useState } from 'react';
 import ReactJson from 'react-json-view';
 import Moment from 'react-moment';
@@ -233,25 +233,27 @@ const AccountPowerOfAttorneysTable = (props) => {
               type="link"
               icon={<SyncOutlined />}
             />
-            <Switch
-              key={`switch_finished`}
-              checked={switchFinishedChecked}
-              onChange={(checked) => {
-                console.log(checked);
-                onSwitchStateChange(checked);
-              }}
-              //  loading={expDataSourceLoading}
-              //  style={{ marginLeft: '0.5em', marginTop: '0.2em' }}
-              size="middle"
-              checkedChildren={formatMessage({
-                id: 'core.Pending',
-                defaultMessage: 'Pending',
-              })}
-              unCheckedChildren={formatMessage({
-                id: 'core.All',
-                defaultMessage: 'All',
-              })}
-              //  disabled={!authority?.currentAuthority?.includes('allow_update_requests')}
+            <Radio.Group
+              style={{ marginLeft: 10 }}
+              defaultValue={false}
+              //  buttonStyle="solid"
+              onChange={(e) => onSwitchStateChange(e.target.value)}
+              options={[
+                {
+                  value: true,
+                  label: formatMessage({
+                    id: 'core.All',
+                    defaultMessage: 'All',
+                  }),
+                },
+                {
+                  value: false,
+                  label: formatMessage({
+                    id: 'core.Pending',
+                    defaultMessage: 'Pending',
+                  }),
+                },
+              ]}
             />
           </Space>
         }

@@ -266,8 +266,8 @@ const BRTChildUserDetailsDrawer = (props) => {
   const item_upload_dov = {
     key: 'upload_dov',
     label: formatMessage({
-      id: 'core.Upload_dov',
-      defaultMessage: 'Upload Powers of attorney',
+      id: 'core.Power_of_attorney',
+      defaultMessage: 'Power of attorney',
     }),
     children: (
       <ResellerUploadUserMCHD

@@ -125,6 +125,7 @@ export default {
   'core.Upload_file': 'Upload file',
   'core.Upload_mchd': 'Upload MCHD',
   'core.Upload_dov': 'Upload Powers of attorney',
+  'core.Power_of_attorney': 'Power of attorney',
   'core.Upload_sign_dov': 'Upload Power of attorney with signature',
   'core.Upload_scan_dov': 'Upload Scanned power of attorney',
   'core.ContainerId': 'Container ID',
