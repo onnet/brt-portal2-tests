@@ -114,6 +114,7 @@ export default {
   'core.Upload_file': 'Загрузить файл',
   'core.Upload_mchd': 'МЧД',
   'core.Upload_dov': 'Загрузить доверенности',
+  'core.Power_of_attorney': 'Доверенность',
   'core.Upload_sign_dov': 'Доверенность с подписью',
   'core.Upload_scan_dov': 'Скан',
   'core.ContainerId': 'ID контейнера',

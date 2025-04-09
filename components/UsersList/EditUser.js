@@ -168,10 +168,10 @@ const EditUser = (props) => {
 
   if (!kz_account.data?.is_reseller) {
     const item_upload_mchd = {
-      key: 'upload_mchd',
+      key: 'power_of_attorney',
       label: formatMessage({
-        id: 'core.Upload_mchd',
-        defaultMessage: 'Change password',
+        id: 'core.Power_of_attorney',
+        defaultMessage: 'Power of attorney',
       }),
       children: (
         <UploadUserMCHD
