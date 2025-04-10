@@ -2,7 +2,7 @@ import { zbrtContactApplications } from '@/pages/brt-portal/services/zbrt';
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import { DownloadOutlined, SyncOutlined } from '@ant-design/icons';
-import { Button, Card, Drawer, Space, Switch, Table, Tooltip, Radio } from 'antd';
+import { Button, Card, Drawer, Radio, Space, Table, Tooltip } from 'antd';
 import { Fragment, useEffect, useState } from 'react';
 import ReactJson from 'react-json-view';
 import Moment from 'react-moment';

@@ -6,7 +6,6 @@ import { Card, Collapse, Spin, Table } from 'antd';
 import numeral from 'numeral';
 import { useEffect, useState } from 'react';
 import { connect, useIntl } from 'umi';
-import LoadDischargeOperationsCollapse from './LoadDischargeOperationsCollapse';
 import ServicesPackCollapse from './ServicesPackCollapse';
 import StorageServicesCollapse from './StorageServicesCollapse';
 
@@ -289,12 +288,28 @@ const RatesDrawerAccordion = (props) => {
         <Card hoverable className={styles.card} {...cardProps} key="loaddischargeoperations">
           <Card.Meta
             description={
-              <LoadDischargeOperationsCollapse
-                stRates={rates?.load_discharge_prr}
+              <Table
+                rowKey={(record) => record.nomenclature_key}
+                dataSource={loadDischargeOperations}
                 columns={columns}
-                onServiceSelect={onServiceSelect}
-                rowCN={rowCN}
+                pagination={false}
+                showHeader
+                size="small"
+                onRow={(record) => {
+                  return {
+                    onClick: () => {
+                      onServiceSelect(record);
+                    },
+                  };
+                }}
+                rowClassName={rowCN === 'cursorpointer' ? () => styles.cursorpointer : null}
               />
+              //   <LoadDischargeOperationsCollapse
+              //     stRates={rates?.load_discharge_prr}
+              //     columns={columns}
+              //     onServiceSelect={onServiceSelect}
+              //     rowCN={rowCN}
+              //   />
             }
           />
         </Card>
