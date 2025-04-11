@@ -53,12 +53,7 @@ const AccountContacts = (props) => {
       title: formatMessage({ id: 'core.Full_name', defaultMessage: 'Full name' }),
       key: 'name',
       render: (text, record) => {
-      //  let bg = 'none';
         let bgBold = styles.textBold;
-      //  if (record.contact.operator === 'true') {
-      //    bg = styles.textGreen;
-      //    bgBold = styles.textBoldGreen;
-      //  }
         return (
         record.contact.roles?.MDM_Key === '28ba08e9-bf59-11ea-b15c-00155d063500' ?
           (<span className={bgBold}>

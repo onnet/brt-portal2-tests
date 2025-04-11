@@ -481,6 +481,7 @@ export default {
   'core.delivery.middle_point_1': 'Адрес выгрузки/погрузки груза',
   'core.delivery.middle_point_2': 'Адрес выгрузки/погрузки груза',
   'core.delivery.finish_point': 'Адрес сдачи контейнера',
+  'core.FieldReset': 'Очистить форму',
   'account.brt_www': 'Доступ в ЛК',
   'account.brt_www_tip': 'Определяет статус КЛа в ЛК как активный или заблокированный.',
   'account.tos_www': 'Управление контейнерами ТЭО (ТОС)',
