@@ -119,12 +119,12 @@ const AccountContacts = (props) => {
       align: 'center',
       render: (text, record) => {
         let roles = [];
-        if (record.contact.brt_www === 'true') roles.push(formatMessage({ id: 'account.brt', defaultMessage: 'Portal' }))
-        if (record.contact.tos_www === 'true') roles.push(formatMessage({ id: 'account.tos', defaultMessage: 'TOS' }))
-        if (record.contact.auto_carrier === 'true') roles.push(formatMessage({ id: 'account.ac', defaultMessage: 'AC' }))
-        if (record.contact.cargo_owner_tos === 'true') roles.push(formatMessage({ id: 'account.co_tos', defaultMessage: 'CO TOS' }))
-        if (record.contact.cargo_owner_wms === 'true') roles.push(formatMessage({ id: 'account.co_wms', defaultMessage: 'CO WMS' }))
-        if (record.contact.operator === 'true') roles.push(formatMessage({ id: 'account.operator_short', defaultMessage: 'Operator' }))
+        if (record.contact.brt_www === 'true' || record.contact.brt_www === true) roles.push(formatMessage({ id: 'account.brt', defaultMessage: 'Portal' }))
+        if (record.contact.tos_www === 'true' || record.contact.tos_www === true) roles.push(formatMessage({ id: 'account.tos', defaultMessage: 'TOS' }))
+        if (record.contact.auto_carrier === 'true' || record.contact.auto_carrier === true) roles.push(formatMessage({ id: 'account.ac', defaultMessage: 'AC' }))
+        if (record.contact.cargo_owner_tos === 'true' || record.contact.cargo_owner_tos === true) roles.push(formatMessage({ id: 'account.co_tos', defaultMessage: 'CO TOS' }))
+        if (record.contact.cargo_owner_wms === 'true' || record.contact.cargo_owner_wms === true) roles.push(formatMessage({ id: 'account.co_wms', defaultMessage: 'CO WMS' }))
+        if (record.contact.operator === 'true' || record.contact.operator === true) roles.push(formatMessage({ id: 'account.operator_short', defaultMessage: 'Operator' }))
           return roles.join(', ')
       }
     },
