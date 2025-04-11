@@ -295,6 +295,12 @@ export default {
   'account.brt_www_tip': 'Определяет статус КЛа в ЛК как активный или заблокированный.',
   'account.tos_www': 'Управление контейнерами ТЭО (ТОС)',
   'account.tos_www_tip': 'Совершать действия в ИС ТОС от имени контрагента по договору 12ТЭО.',
+  'account.brt': 'Portal',
+  'account.tos': 'TOS',
+  'account.operator_short': 'Operator',
+  'account.ac': 'AC',
+  'account.co_tos': 'CO TOS',
+  'account.co_wms': 'CO WMS',
   'account.operator': 'Уполномоченный представитель',
   'account.operator_tip':
     'Выполнять от имени Контрагента в Личном кабинете ТЛЦ «Белый раст» администрирование (создание, изменение, удаление) учетных записей Контактных лиц, принадлежащих этому контрагенту.',

@@ -19,11 +19,13 @@ import styles from './style.less';
 
 const AccountContactApplicationsTable = (props) => {
   const [dataSourceApp, setDataSourceApp] = useState([]);
+  const [dataSourceAppAll, setDataSourceAppAll] = useState([]);
   const [switchFinishedChecked, setSwitchFinishedChecked] = useState(false);
   const [radioTypeCheck, setRadioTypeCheck] = useState('all');
   const [isRequestDetailsDrawerVisible, setIsRequestDetailsDrawerVisible] = useState(false);
   const { formatMessage } = useIntl();
   const [requestData, setRequestData] = useState([]);
+  const [loading, setLoading] = useState(false);
   const DateNow = new Date();
   const [filteredInfo, setFilteredInfo] = useState({
     application_state: ['filter'],
@@ -50,13 +52,16 @@ const AccountContactApplicationsTable = (props) => {
   };
 
   const onRadioTypeChange = (value) => {
+    console.log("dataSourceAppAll: ", dataSourceAppAll);
     setRadioTypeCheck(value);
+    if(value === 'all') setDataSourceApp(dataSourceAppAll)
+    else setDataSourceApp(dataSourceAppAll.filter((x) => x.type === value));
   };
 
   useEffect(() => {
     isSubscribed = true;
     if (child_account?.data?.id && isCreateDrawerVisible) {
-      setDataSourceStateApp();
+//      setDataSourceStateApp();
     }
     return () => {
       isSubscribed = false;
@@ -85,15 +90,18 @@ const AccountContactApplicationsTable = (props) => {
       req_data.type = radioTypeCheck;
     }
     //  req_data.type = "block";
+    setLoading(true);
     zbrtContactApplications(req_data)
       .then((resp) => {
         if (isSubscribed) {
-          setDataSourceApp(resp);
+          setDataSourceAppAll(resp.data);
+          setDataSourceApp(resp.data);
           console.log(
             `zbrtContactApplication child_account.data.id: ${child_account.data.id} resp: `,
             resp,
           );
         }
+        setLoading(false);
       })
       .catch(() => console.log('Oops errors!'));
   }
@@ -219,7 +227,29 @@ const AccountContactApplicationsTable = (props) => {
               type="link"
               icon={<SyncOutlined />}
             />
-            <Switch
+            <Radio.Group
+              style={{ marginLeft: 10 }}
+              defaultValue={false}
+              //  buttonStyle="solid"
+              onChange={(e) => onSwitchStateChange(e.target.value)}
+              options={[
+                {
+                  value: true,
+                  label: formatMessage({
+                    id: 'core.All',
+                    defaultMessage: 'All',
+                  }),
+                },
+                {
+                  value: false,
+                  label: formatMessage({
+                    id: 'core.Pending',
+                    defaultMessage: 'Pending',
+                  }),
+                },
+              ]}
+            />
+          {/*  <Switch
               key={`switch_finished`}
               checked={switchFinishedChecked}
               onChange={(checked) => {
@@ -238,7 +268,7 @@ const AccountContactApplicationsTable = (props) => {
                 defaultMessage: 'All',
               })}
               //  disabled={!authority?.currentAuthority?.includes('allow_update_requests')}
-            />
+            /> */}
             <Radio.Group onChange={(e) => onRadioTypeChange(e.target.value)} value={radioTypeCheck}>
               <Radio value="all">All</Radio>
               <Radio value="create">Create</Radio>
@@ -259,12 +289,13 @@ const AccountContactApplicationsTable = (props) => {
             <Table
               key="accountcontactapplicationstable"
               rowKey={(record) => `contact_${record.id}`}
-              dataSource={dataSourceApp?.data?.filter(isFilter())}
+              dataSource={dataSourceApp?.filter(isFilter())}
               columns={columns_applications}
               pagination={false}
               showHeader
               size="small"
               scroll={{ x: true }}
+              loading={loading}
             />
           }
         />
