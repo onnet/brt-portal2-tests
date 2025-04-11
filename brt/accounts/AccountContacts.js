@@ -52,13 +52,26 @@ const AccountContacts = (props) => {
     {
       title: formatMessage({ id: 'core.Full_name', defaultMessage: 'Full name' }),
       key: 'name',
-      render: (text, record) => <span>{record.contact.name}</span>,
+      render: (text, record) => {
+        let bgBold = styles.textBold;
+        return (
+        record.contact.roles?.MDM_Key === '28ba08e9-bf59-11ea-b15c-00155d063500' ?
+          (<span className={bgBold}>
+            {record.contact.name}
+          </span>)
+          :
+          (<span>
+            {record.contact.name}
+           </span>)
+        )
+      },
     },
     {
       title: formatMessage({ id: 'core.Position', defaultMessage: 'Position' }),
       key: 'position',
       render: (text, record) => <span>{record.contact.position}</span>,
       align: 'center',
+      hidden: true
     },
     {
       title: formatMessage({ id: 'core.Phone', defaultMessage: 'Phone' }),
@@ -101,33 +114,19 @@ const AccountContacts = (props) => {
         ),
     },
     {
-      title: formatMessage({ id: 'core.Portal', defaultMessage: 'Portal' }),
-      key: 'brt_www',
+      title: formatMessage({ id: 'core.Roles', defaultMessage: 'Roles' }),
+      key: 'roles',
       align: 'center',
-      render: (text, record) =>
-        record.contact.brt_www === 'true' ? (
-          <CheckOutlined
-            style={{ color: settings.primaryColor }}
-            onClick={(event) => {
-              console.log('event', event);
-              console.log('record', record);
-              console.log('record.id: ', record.id);
-              setSelectedUser(record);
-              setIsBRTChildUserDetailsDrawerVisible(true);
-            }}
-          />
-        ) : (
-          <CloseOutlined
-            style={{ color: settings.primaryColor }}
-            onClick={(event) => {
-              console.log('event', event);
-              console.log('record', record);
-              console.log('record.id: ', record.id);
-              setSelectedUser(record);
-              setIsBRTChildUserDetailsDrawerVisible(true);
-            }}
-          />
-        ),
+      render: (text, record) => {
+        let roles = [];
+        if (record.contact.brt_www === 'true') roles.push(formatMessage({ id: 'account.brt', defaultMessage: 'Portal' }))
+        if (record.contact.tos_www === 'true') roles.push(formatMessage({ id: 'account.tos', defaultMessage: 'TOS' }))
+        if (record.contact.auto_carrier === 'true') roles.push(formatMessage({ id: 'account.ac', defaultMessage: 'AC' }))
+        if (record.contact.cargo_owner_tos === 'true') roles.push(formatMessage({ id: 'account.co_tos', defaultMessage: 'CO TOS' }))
+        if (record.contact.cargo_owner_wms === 'true') roles.push(formatMessage({ id: 'account.co_wms', defaultMessage: 'CO WMS' }))
+        if (record.contact.operator === 'true') roles.push(formatMessage({ id: 'account.operator_short', defaultMessage: 'Operator' }))
+          return roles.join(', ')
+      }
     },
     {
       title: formatMessage({ id: 'core.TOS', defaultMessage: 'TOS' }),
@@ -139,6 +138,7 @@ const AccountContacts = (props) => {
         ) : (
           <CloseOutlined style={{ color: settings.primaryColor }} />
         ),
+      hidden: true
     },
     {
       title: '',
@@ -191,6 +191,7 @@ const AccountContacts = (props) => {
                 showHeader
                 size="small"
                 scroll={{ x: true }}
+                rowClassName={(record, index) => (record.contact.operator ? styles.tableRowDark : 'none')}
               />
               <CreateUserDrawer
                 isCreateDrawerVisible={isCreateDrawerVisible}

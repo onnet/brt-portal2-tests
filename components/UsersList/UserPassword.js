@@ -1,5 +1,5 @@
 import { RedoOutlined } from '@ant-design/icons';
-import { Button, Form, Input, message } from 'antd';
+import { Button, Form, Input, message, Tooltip } from 'antd';
 import { connect } from 'dva';
 import { useEffect, useState } from 'react';
 import { useIntl } from 'umi';
@@ -97,7 +97,14 @@ const UserPassword = (props) => {
         )}
       </Form.Item>
       <Form.Item>
-        <Button type="primary" icon={<RedoOutlined />} onClick={() => form.resetFields()} />
+        <Tooltip title={
+          formatMessage({
+              id: 'core.FieldReset',
+              defaultMessage: 'Field Reset',
+          })}
+        >
+          <Button type="primary" icon={<RedoOutlined />} onClick={() => form.resetFields()} />
+        </Tooltip>
       </Form.Item>
     </Form>
   );
