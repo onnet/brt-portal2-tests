@@ -191,7 +191,7 @@ const AccountContacts = (props) => {
                 showHeader
                 size="small"
                 scroll={{ x: true }}
-                rowClassName={(record, index) => (record.contact.operator ? styles.tableRowDark : 'none')}
+                rowClassName={(record, index) => (record.contact.operator === 'true' ? styles.tableRowDark : 'none')}
               />
               <CreateUserDrawer
                 isCreateDrawerVisible={isCreateDrawerVisible}
