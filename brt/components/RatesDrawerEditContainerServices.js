@@ -208,18 +208,22 @@ const RatesDrawerEditContainerServices = (props) => {
                       format="DD.MM.YYYY"
                       style={{ marginLeft: '1em', display: 'inline-flex' }}
                       //    disabled={dailyFeeDocId ? true : false}
+                      defaultValue={dayjs(gregorianToDate(selectedContainer?.latest_event_ts))}
                       disabledDate={(current) => {
                         console.log('current: ', current);
                         console.log('selectedContainer: ', selectedContainer);
+                        console.log(
+                          'selectedContainer.discharge_event_timestamp: ',
+                          selectedContainer?.discharge_event_timestamp,
+                        );
+                        const timeStamp = selectedContainer?.discharge_event_timestamp
+                          ? selectedContainer?.discharge_event_timestamp
+                          : selectedContainer?.latest_event_ts;
+                        console.log('timeStamp: ', timeStamp);
                         return (
                           current &&
-                          (dayjs(
-                            gregorianToDate(selectedContainer.discharge_event_timestamp),
-                          ).subtract(1, 'days') >= current ||
-                            dayjs(gregorianToDate(selectedContainer.discharge_event_timestamp)).add(
-                              30,
-                              'days',
-                            ) <= current)
+                          (dayjs(gregorianToDate(timeStamp)).subtract(1, 'days') >= current ||
+                            dayjs(gregorianToDate(timeStamp)).add(30, 'days') <= current)
                         );
                       }}
                     />
