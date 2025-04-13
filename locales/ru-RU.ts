@@ -604,6 +604,7 @@ export default {
   'menu.dbsync.portal_mdm': 'Портал - МДМ',
   'menu.dbsync.tos_mdm': 'ТОС - МДМ',
   'menu.dbsync.containers': 'Контейнеры',
+  'menu.dbsync.cargoes': 'Грузы',
   'menu.dbsync.late_rebuilds': 'Перерасчеты',
   'menu.svh.customs_storage': 'СВХ',
   'menu.svh.railway_feed': 'ЖД подача',

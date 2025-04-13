@@ -517,6 +517,7 @@ export default {
   'menu.dbsync.portal_mdm': 'Portal - MDM',
   'menu.dbsync.tos_mdm': 'TOS - MDM',
   'menu.dbsync.containers': 'Containers',
+  'menu.dbsync.cargoes': 'Cargoes',
   'menu.dbsync.late_rebuilds': 'Late rebuilds',
   'menu.svh.customs_storage': 'Customs storage',
   'menu.svh.railway_feed': 'Railway feed',

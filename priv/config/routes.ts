@@ -264,6 +264,11 @@ export default [
         component: './brt-portal/reseller/dbsync/containers_sync',
       },
       {
+        path: '/int/dbsync/cargoes',
+        name: 'cargoes',
+        component: './brt-portal/reseller/dbsync/cargoes_sync',
+      },
+      {
         path: '/int/dbsync/laterebuilds',
         name: 'late_rebuilds',
         component: './brt-portal/reseller/dbsync/late_rebuilds',

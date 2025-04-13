@@ -577,6 +577,7 @@ export default {
   'menu.dbsync.portal_mdm': '门户 - MDM',
   'menu.dbsync.tos_mdm': 'TOS - MDM',
   'menu.dbsync.containers': '集装箱',
+  'menu.dbsync.cargoes': '貨物',
   'menu.dbsync.late_rebuilds': '重新计算',
   'menu.svh.customs_storage': '临时存储仓库 (СВХ)',
   'menu.svh.railway_feed': '铁路提交',
