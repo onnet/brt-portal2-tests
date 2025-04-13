@@ -1,9 +1,9 @@
+import { zbrt_system_monitor } from '@/pages/brt-portal/services/zbrt';
 import { PageContainer } from '@ant-design/pro-components';
 import { Card } from 'antd';
 import { Fragment, useEffect, useState } from 'react';
 import { connect, useIntl } from 'umi';
 import PageContainerExtra from '../../brt/components/PageContainerExtra';
-import { zbrt_system_monitor } from '@/pages/brt-portal/services/zbrt';
 import CargoDrawer from './LostCargoDrawer';
 
 const DSSyncPortal = (props) => {

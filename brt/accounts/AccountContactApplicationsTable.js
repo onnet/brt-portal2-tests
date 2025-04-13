@@ -9,7 +9,7 @@ import {
   SyncOutlined,
   UserAddOutlined,
 } from '@ant-design/icons';
-import { Button, Card, Drawer, Radio, Space, Switch, Table, Tag } from 'antd';
+import { Button, Card, Drawer, Radio, Space, Table, Tag } from 'antd';
 import { Fragment, useEffect, useState } from 'react';
 import ReactJson from 'react-json-view';
 import Moment from 'react-moment';
@@ -52,16 +52,16 @@ const AccountContactApplicationsTable = (props) => {
   };
 
   const onRadioTypeChange = (value) => {
-    console.log("dataSourceAppAll: ", dataSourceAppAll);
+    console.log('dataSourceAppAll: ', dataSourceAppAll);
     setRadioTypeCheck(value);
-    if(value === 'all') setDataSourceApp(dataSourceAppAll)
+    if (value === 'all') setDataSourceApp(dataSourceAppAll);
     else setDataSourceApp(dataSourceAppAll.filter((x) => x.type === value));
   };
 
   useEffect(() => {
     isSubscribed = true;
     if (child_account?.data?.id && isCreateDrawerVisible) {
-//      setDataSourceStateApp();
+      //      setDataSourceStateApp();
     }
     return () => {
       isSubscribed = false;
@@ -249,7 +249,7 @@ const AccountContactApplicationsTable = (props) => {
                 },
               ]}
             />
-          {/*  <Switch
+            {/*  <Switch
               key={`switch_finished`}
               checked={switchFinishedChecked}
               onChange={(checked) => {

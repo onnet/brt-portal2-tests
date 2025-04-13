@@ -42,7 +42,7 @@ const CargoActionDrawer = (props) => {
         selectedAction ? (
           <>
             <b style={{ color: settings.primaryColor }}>
-              {`${_.get(actionData, 'cargo.cnt_name')}: `}
+              {`${_.get(actionData, 'load.load_name')}: `}
               {formatMessage({
                 id: `brt.${selectedAction.event_name}`,
                 defaultMessage: selectedAction.event_name,

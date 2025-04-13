@@ -7,7 +7,7 @@ import {
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps, reactJsonProps } from '@/pages/brt-portal/utils/props';
 import { DeleteOutlined, RedoOutlined, StopOutlined } from '@ant-design/icons';
-import { Button, Card, Collapse, Drawer, Popconfirm, Space, Switch, message } from 'antd';
+import { Button, Card, Collapse, Drawer, Popconfirm, Space, Switch, Tooltip, message } from 'antd';
 import * as _ from 'lodash';
 import { useEffect, useState } from 'react';
 import ReactJson from 'react-json-view';
@@ -15,7 +15,6 @@ import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
 import ResellerUploadUserMCHD from '../../components/UsersList/ResellerUploadUserMCHD';
 import EditUserDrawer from './EditAccountContactApplication';
-import { Tooltip } from 'antd';
 
 const { Panel } = Collapse;
 
@@ -228,7 +227,7 @@ const BRTChildUserDetailsDrawer = (props) => {
         </Card>
       ),
     };
-  //  items.push(item1);
+    //  items.push(item1);
   }
 
   if (selectedUser.contact?.brt_www === 'true111') {
@@ -291,95 +290,96 @@ const BRTChildUserDetailsDrawer = (props) => {
       id: 'core.EditUser',
       defaultMessage: 'Edit User',
     }),
-    extra: 
-      kz_account?.data?.is_reseller && selectedUser.contact?.brt_www === 'true' ?
-      (<Space onClick={(e) => e.stopPropagation()}>
-        <Tooltip title={
-          formatMessage({
+    extra:
+      kz_account?.data?.is_reseller && selectedUser.contact?.brt_www === 'true' ? (
+        <Space onClick={(e) => e.stopPropagation()}>
+          <Tooltip
+            title={formatMessage({
               id: 'core.BlockUser',
               defaultMessage: 'Block User',
-          })}
-        >
-          <Popconfirm
-            title={formatMessage({
-              id: 'core.BlockUserAsk',
-              defaultMessage: 'Do you want to block this user?',
             })}
-            okText={formatMessage({ id: 'core.Block', defaultMessage: 'Block' })}
-            cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
-            onConfirm={(e) => {
-              console.log('Confirmed block selectedUser: ', selectedUser);
-              console.log('Confirmed block user selectedUser.id: ', selectedUser.id);
-              e.stopPropagation();
-              blockAccountUser(selectedUser.id);
-            }}
           >
-            <Button
-              danger
-              type="link"
-              size="small"
-              icon={<StopOutlined style={{ color: settings.primaryColor }} />}
-              onClick={(e) => e.stopPropagation()}
-            />
-          </Popconfirm>
-        </Tooltip>
-        <Tooltip title={
-          formatMessage({
+            <Popconfirm
+              title={formatMessage({
+                id: 'core.BlockUserAsk',
+                defaultMessage: 'Do you want to block this user?',
+              })}
+              okText={formatMessage({ id: 'core.Block', defaultMessage: 'Block' })}
+              cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+              onConfirm={(e) => {
+                console.log('Confirmed block selectedUser: ', selectedUser);
+                console.log('Confirmed block user selectedUser.id: ', selectedUser.id);
+                e.stopPropagation();
+                blockAccountUser(selectedUser.id);
+              }}
+            >
+              <Button
+                danger
+                type="link"
+                size="small"
+                icon={<StopOutlined style={{ color: settings.primaryColor }} />}
+                onClick={(e) => e.stopPropagation()}
+              />
+            </Popconfirm>
+          </Tooltip>
+          <Tooltip
+            title={formatMessage({
               id: 'core.DeleteUser',
               defaultMessage: 'Delete User',
-          })}
-        >
-          <Popconfirm
-            title={formatMessage({
-              id: 'core.DeleteUserAsk',
-              defaultMessage: 'Do you want to delete this user?',
             })}
-            okText={formatMessage({ id: 'core.Delete', defaultMessage: 'Delete' })}
-            cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
-            onConfirm={(e) => {
-              console.log('Confirmed delete selectedUser: ', selectedUser);
-              console.log('Confirmed delete user selectedUser.id: ', selectedUser.id);
-              e.stopPropagation();
-              deleteAccountUser(selectedUser.id);
-            }}
           >
-            <Button
-              danger
-              type="link"
-              size="small"
-              icon={<DeleteOutlined style={{ color: settings.primaryColor }} />}
-              onClick={(e) => e.stopPropagation()}
-            />
-          </Popconfirm>
-        </Tooltip>
-        <Tooltip title={
-          formatMessage({
+            <Popconfirm
+              title={formatMessage({
+                id: 'core.DeleteUserAsk',
+                defaultMessage: 'Do you want to delete this user?',
+              })}
+              okText={formatMessage({ id: 'core.Delete', defaultMessage: 'Delete' })}
+              cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+              onConfirm={(e) => {
+                console.log('Confirmed delete selectedUser: ', selectedUser);
+                console.log('Confirmed delete user selectedUser.id: ', selectedUser.id);
+                e.stopPropagation();
+                deleteAccountUser(selectedUser.id);
+              }}
+            >
+              <Button
+                danger
+                type="link"
+                size="small"
+                icon={<DeleteOutlined style={{ color: settings.primaryColor }} />}
+                onClick={(e) => e.stopPropagation()}
+              />
+            </Popconfirm>
+          </Tooltip>
+          <Tooltip
+            title={formatMessage({
               id: 'core.Rebuild_webuser',
               defaultMessage: 'Rebuild webuser',
-          })}
-        >
-          <Popconfirm
-            title={`${formatMessage({
-              id: 'core.Rebuild_webuser',
-              defaultMessage: 'Rebuild webuser',
-            })}?`}
-            okText={formatMessage({ id: 'core.Rebuild_btn', defaultMessage: 'Rebuild' })}
-            cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
-            onConfirm={() => {
-              console.log('Rebuild webuser clicked: ', selectedUser.id);
-              btn_rebuild_web_portal_user_clicked(selectedUser.id);
-            }}
+            })}
           >
-            <Button
-            type="primary"
-            icon={<RedoOutlined />}
-            onClick={() => console.log('clicked')}
-            />
-          </Popconfirm>
-        </Tooltip>
-      </Space> )
-        : (<></>)
-      ,
+            <Popconfirm
+              title={`${formatMessage({
+                id: 'core.Rebuild_webuser',
+                defaultMessage: 'Rebuild webuser',
+              })}?`}
+              okText={formatMessage({ id: 'core.Rebuild_btn', defaultMessage: 'Rebuild' })}
+              cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+              onConfirm={() => {
+                console.log('Rebuild webuser clicked: ', selectedUser.id);
+                btn_rebuild_web_portal_user_clicked(selectedUser.id);
+              }}
+            >
+              <Button
+                type="primary"
+                icon={<RedoOutlined />}
+                onClick={() => console.log('clicked')}
+              />
+            </Popconfirm>
+          </Tooltip>
+        </Space>
+      ) : (
+        <></>
+      ),
     children: (
       <EditUserDrawer
         selectedUser={selectedUser}

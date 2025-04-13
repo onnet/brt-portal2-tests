@@ -97,10 +97,10 @@ const UserPassword = (props) => {
         )}
       </Form.Item>
       <Form.Item>
-        <Tooltip title={
-          formatMessage({
-              id: 'core.FieldReset',
-              defaultMessage: 'Field Reset',
+        <Tooltip
+          title={formatMessage({
+            id: 'core.FieldReset',
+            defaultMessage: 'Field Reset',
           })}
         >
           <Button type="primary" icon={<RedoOutlined />} onClick={() => form.resetFields()} />

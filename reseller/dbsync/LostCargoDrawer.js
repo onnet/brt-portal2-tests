@@ -30,7 +30,7 @@ const LostCargoDrawer = (props) => {
 
       zbrtCargo({
         account_id: kz_account.data.id,
-        cnt_id: selectedCargoId,
+        cargo_id: selectedCargoId,
         method: 'GET',
       })
         .then((resp) => {
@@ -108,7 +108,7 @@ const LostCargoDrawer = (props) => {
       defaultMessage: 'Cargo operations',
     }),
     children: (
-      <Card hoverable className={styles.card} {...cardProps} key="cntoperations">
+      <Card hoverable className={styles.card} {...cardProps} key="cargooperations">
         <Card.Meta
           description={
             <Fragment>
@@ -132,7 +132,7 @@ const LostCargoDrawer = (props) => {
       defaultMessage: 'Details',
     }),
     children: (
-      <Card hoverable className={styles.card} {...cardProps} key="cntservices">
+      <Card hoverable className={styles.card} {...cardProps} key="cargoservices">
         <Card.Meta description={<ReactJson src={selectedCargo} {...reactJsonProps} />} />
       </Card>
     ),
@@ -148,7 +148,7 @@ const LostCargoDrawer = (props) => {
             <>
               <b style={{ color: settings.primaryColor }}>
                 {`${formatMessage({ id: 'core.Cargo', defaultMessage: 'Cargo' })}: `}
-                {`${selectedCargo?.cargo?.cnt_name} (${selectedCargo?.cargo?.iso_code})`}
+                {`${selectedCargo?.load?.load_name}`}
               </b>
             </>
           ) : null
