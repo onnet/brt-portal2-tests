@@ -6,7 +6,7 @@ import {
 } from '@/pages/brt-portal/services/zbrt';
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps, reactJsonProps } from '@/pages/brt-portal/utils/props';
-import { DeleteOutlined, RedoOutlined, StopOutlined } from '@ant-design/icons';
+import { DeleteOutlined, RedoOutlined, StopOutlined, EditOutlined } from '@ant-design/icons';
 import { Button, Card, Collapse, Drawer, Popconfirm, Space, Switch, Tooltip, message } from 'antd';
 import * as _ from 'lodash';
 import { useEffect, useState } from 'react';
@@ -34,6 +34,9 @@ const BRTChildUserDetailsDrawer = (props) => {
     onBRTChildUserDetailsDrawerClose,
     isBRTChildUserDetailsDrawerVisible,
     setDataSourceState,
+    brt_user,
+    edited,
+    setEdited,
   } = props;
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
@@ -287,11 +290,11 @@ const BRTChildUserDetailsDrawer = (props) => {
   const item_edit_contact = {
     key: 'edit_contact',
     label: formatMessage({
-      id: 'core.EditUser',
-      defaultMessage: 'Edit User',
+      id: 'core.User',
+      defaultMessage: 'User',
     }),
     extra:
-      kz_account?.data?.is_reseller && selectedUser.contact?.brt_www === 'true' ? (
+      (kz_account?.data?.is_reseller && selectedUser.contact?.brt_www === 'true') || (brt_user && brt_user.contact?.operator === 'true') ? (
         <Space onClick={(e) => e.stopPropagation()}>
           <Tooltip
             title={formatMessage({
@@ -319,6 +322,7 @@ const BRTChildUserDetailsDrawer = (props) => {
                 size="small"
                 icon={<StopOutlined style={{ color: settings.primaryColor }} />}
                 onClick={(e) => e.stopPropagation()}
+                hidden={!edited}
               />
             </Popconfirm>
           </Tooltip>
@@ -348,6 +352,7 @@ const BRTChildUserDetailsDrawer = (props) => {
                 size="small"
                 icon={<DeleteOutlined style={{ color: settings.primaryColor }} />}
                 onClick={(e) => e.stopPropagation()}
+               hidden={!edited}
               />
             </Popconfirm>
           </Tooltip>
@@ -373,8 +378,24 @@ const BRTChildUserDetailsDrawer = (props) => {
                 type="primary"
                 icon={<RedoOutlined />}
                 onClick={() => console.log('clicked')}
+                hidden={!edited}
               />
             </Popconfirm>
+          </Tooltip>
+          <Tooltip
+            title={formatMessage({
+              id: 'core.Edit_user',
+              defaultMessage: 'Edit User',
+            })}
+          >
+            <Button
+              danger
+              type="link"
+              size="small"
+              icon={<EditOutlined style={{ color: settings.primaryColor }} />}
+              onClick={() => setEdited(true)}
+              hidden={edited}
+            />
           </Tooltip>
         </Space>
       ) : (
@@ -385,6 +406,8 @@ const BRTChildUserDetailsDrawer = (props) => {
         selectedUser={selectedUser}
         onBRTChildUserDetailsDrawerClose={onBRTChildUserDetailsDrawerClose}
         isBRTChildUserDetailsDrawerVisible={isBRTChildUserDetailsDrawerVisible}
+        edited={edited}
+        setEdited={setEdited}
       />
     ),
   };
@@ -458,12 +481,13 @@ const BRTChildUserDetailsDrawer = (props) => {
 };
 
 export default connect(
-  ({ settings, kz_account, kz_login, child_account, brt_child_account, authority }) => ({
+  ({ settings, kz_account, kz_login, child_account, brt_child_account, authority, brt_user }) => ({
     settings,
     kz_account,
     kz_login,
     child_account,
     brt_child_account,
     authority,
+    brt_user,
   }),
 )(BRTChildUserDetailsDrawer);
