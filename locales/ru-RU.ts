@@ -335,6 +335,7 @@ export default {
   'core.Change_password': 'Изменить пароль',
   'core.Change': 'Изменить',
   'core.Edit_user': 'Редактировать пользователя',
+  'core.Info': 'Информация',
   'core.Edit_device': 'Редактировать устройство',
   'core.Select_number': 'Выберите номер',
   'core.EmergencyCalls': 'Экстренные вызовы',

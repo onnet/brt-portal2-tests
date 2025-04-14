@@ -33,6 +33,8 @@ const EditAccountContactApplicationData = (props) => {
     kz_account,
     onBRTChildUserDetailsDrawerClose,
     isBRTChildUserDetailsDrawerVisible,
+    edited,
+    setEdited,
   } = props;
   const { formatMessage } = useIntl();
   const formRef = React.createRef();
@@ -406,6 +408,7 @@ const EditAccountContactApplicationData = (props) => {
                       placeholder={'79012345678'}
                       onChange={(e) => phoneCheck(e.target.value)}
                       value={addPhoneValue}
+                      disabled={edited}
                     />
                   </Form.Item>
                 </Form>
@@ -443,7 +446,9 @@ const EditAccountContactApplicationData = (props) => {
               setAddPhoneButtonDisabled(true);
             }}
           >
-            <PlusCircleOutlined style={{ color: settings.primaryColor }} />
+            {edited ?
+              <PlusCircleOutlined style={{ color: settings.primaryColor }} />
+              : <></>}
           </Popover>
         </Space>
       ),
@@ -461,6 +466,7 @@ const EditAccountContactApplicationData = (props) => {
           }}
         />
       ),
+      hidden: !edited
     },
   ];
 
@@ -546,7 +552,9 @@ const EditAccountContactApplicationData = (props) => {
               setAddWorkPhoneButtonDisabled(true);
             }}
           >
-            <PlusCircleOutlined style={{ color: settings.primaryColor }} />
+            {edited ? 
+              <PlusCircleOutlined style={{ color: settings.primaryColor }} />
+              : <></>}
           </Popover>
         </Space>
       ),
@@ -564,17 +572,22 @@ const EditAccountContactApplicationData = (props) => {
           }}
         />
       ),
+      hidden: !edited
     },
   ];
 
-  console.log(selectedContact);
-
   const item1 = {
     key: '1',
-    label: formatMessage({
-      id: 'core.Edit',
-      defaultMessage: 'Edit',
-    }),
+    label: edited ?
+      formatMessage({
+        id: 'core.Edit',
+        defaultMessage: 'Edit',
+      })
+      :
+      formatMessage({
+        id: 'core.Info',
+        defaultMessage: 'Info',
+      }),
     children: (
       <Card hoverable className={styles.card} {...cardProps} loading={item1Loading}>
         <Form
@@ -614,6 +627,7 @@ const EditAccountContactApplicationData = (props) => {
                 <Input
                   style={inputStyle}
                   placeholder={formatMessage({ id: 'Surname', defaultMessage: 'Surname' })}
+                  disabled={!edited}
                 />
               </Form.Item>
             </Col>
@@ -632,6 +646,7 @@ const EditAccountContactApplicationData = (props) => {
                 <Input
                   style={inputStyle}
                   placeholder={formatMessage({ id: 'Name', defaultMessage: 'Name' })}
+                  disabled={!edited}
                 />
               </Form.Item>
             </Col>
@@ -653,6 +668,7 @@ const EditAccountContactApplicationData = (props) => {
                     id: 'core.Middle_name',
                     defaultMessage: 'Middle name',
                   })}
+                  disabled={!edited}
                 />
               </Form.Item>
             </Col>
@@ -686,6 +702,7 @@ const EditAccountContactApplicationData = (props) => {
                       label: <span>Подписант</span>,
                     },
                   ]}
+                  disabled={!edited}
                 />
               </Form.Item>
             </Col>
@@ -719,7 +736,7 @@ const EditAccountContactApplicationData = (props) => {
             </Col>
             <Col span={12}>
               <Form.Item name="brt_www" valuePropName="checked">
-                <Checkbox>
+                <Checkbox disabled={!edited}>
                   {formatMessage({
                     id: 'account.brt_www',
                     defaultMessage: 'Доступ в ЛК',
@@ -738,7 +755,7 @@ const EditAccountContactApplicationData = (props) => {
                 </Checkbox>
               </Form.Item>
               <Form.Item name="tos_www" valuePropName="checked">
-                <Checkbox>
+                <Checkbox disabled={!edited}>
                   {formatMessage({
                     id: 'account.tos_www',
                     defaultMessage: 'Управление контейнерами ТЭО (ТОС)',
@@ -758,7 +775,7 @@ const EditAccountContactApplicationData = (props) => {
                 </Checkbox>
               </Form.Item>
               <Form.Item name="operator" valuePropName="checked">
-                <Checkbox>
+                <Checkbox disabled={!edited}>
                   {formatMessage({
                     id: 'account.operator',
                     defaultMessage: 'Уполномоченный представитель',
@@ -780,7 +797,7 @@ const EditAccountContactApplicationData = (props) => {
             </Col>
             <Col span={12}>
               <Form.Item name="auto_carrier" valuePropName="checked">
-                <Checkbox>
+                <Checkbox disabled={!edited}>
                   {formatMessage({
                     id: 'account.auto_carrier',
                     defaultMessage: 'Доступ автоперевозчика (ЛК, ТОС)',
@@ -800,7 +817,7 @@ const EditAccountContactApplicationData = (props) => {
                 </Checkbox>
               </Form.Item>
               <Form.Item name="cargo_owner_tos" valuePropName="checked">
-                <Checkbox>
+                <Checkbox disabled={!edited}>
                   {formatMessage({
                     id: 'account.cargo_owner_tos',
                     defaultMessage: 'Управление грузами ТЭО (ТОС)',
@@ -820,7 +837,7 @@ const EditAccountContactApplicationData = (props) => {
                 </Checkbox>
               </Form.Item>
               <Form.Item name="cargo_owner_wms" valuePropName="checked">
-                <Checkbox>
+                <Checkbox disabled={!edited}>
                   {formatMessage({
                     id: 'account.cargo_owner_wms',
                     defaultMessage: 'Управление грузами ТС (WMS)',
@@ -842,18 +859,24 @@ const EditAccountContactApplicationData = (props) => {
             </Col>
           </Row>
         </Form>
-        <div
-          style={{
-            textAlign: 'right',
-          }}
+        <Flex
+          wrap gap='middle'
+          hidden={!edited}
+          justify='flex-end'
         >
-          <Button onClick={onCloseSubmit} type="primary">
-            {formatMessage({
-              id: 'core.Save',
-              defaultMessage: 'Save',
-            })}
-          </Button>
-        </div>
+            <Button onClick={() => setEdited(false)} type="primary">
+              {formatMessage({
+                id: 'core.Cancel',
+                defaultMessage: 'Cancel',
+              })}
+            </Button>
+            <Button onClick={onCloseSubmit} type="primary">
+              {formatMessage({
+                id: 'core.Save',
+                defaultMessage: 'Save',
+              })}
+            </Button>
+        </Flex>
       </Card>
     ),
   };

@@ -359,6 +359,7 @@ export default {
   'core.Change_password': 'Change password',
   'core.Change': 'Change',
   'core.Edit_user': 'Edit user',
+  'core.Info': 'Info',
   'core.Edit_device': 'Edit device',
   'core.Select_number': 'Select number',
   'core.Phone_number': 'Phone number',

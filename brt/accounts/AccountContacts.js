@@ -16,6 +16,7 @@ const AccountContacts = (props) => {
   const [selectedUser, setSelectedUser] = useState(false);
   const { formatMessage } = useIntl();
   const [isCreateDrawerVisible, setIsCreateDrawerVisible] = useState(false);
+  const [userEdited, setUserEdited] = useState(false);
 
   const { settings, child_account, kz_account, brt_user } = props;
 
@@ -41,7 +42,10 @@ const AccountContacts = (props) => {
     })
       .then((resp) => {
         if (isSubscribed) {
-          setDataSource(resp);
+          setDataSource(resp.data.filter((x) =>
+            x.contact.is_deleted !== true
+            && x.contact.is_deleted !== 'true')
+          );
           console.log(`zbrtContacts accountId: ${accountId} resp: `, resp);
         }
       })
@@ -146,18 +150,23 @@ const AccountContacts = (props) => {
       key: 'delete',
       align: 'center',
       render: (text, record) => (
-        <EditOutlined
-          style={{ color: settings.primaryColor }}
-          onClick={() => {
-            setSelectedUser(record);
-            setIsBRTChildUserDetailsDrawerVisible(true);
-          }}
-        />
+        record.contact.is_blocked
+          || record.contact.is_blocked === 'true' ?
+          <></>
+          : 
+          <EditOutlined
+            style={{ color: settings.primaryColor }}
+            onClick={() => {
+              setSelectedUser(record);
+              setIsBRTChildUserDetailsDrawerVisible(true);
+            }}
+          />
       ),
     },
   ];
 
   const onBRTChildUserDetailsDrawerClose = () => {
+    setUserEdited(false);
     setIsBRTChildUserDetailsDrawerVisible(false);
     setSelectedUser(false);
   };
@@ -186,16 +195,19 @@ const AccountContacts = (props) => {
               <Table
                 key="accountcontactstable"
                 rowKey={(record) => `contact_${record.id}`}
-                dataSource={dataSource.data}
+                dataSource={dataSource}
                 columns={columns}
                 pagination={false}
                 showHeader
                 size="small"
                 scroll={{ x: true }}
                 rowClassName={(record, index) =>
-                  record.contact.operator === 'true' || record.contact.operator === true
-                    ? styles.tableRowDark
-                    : 'none'
+                  record.contact.is_blocked === 'true' || record.contact.is_blocked === true
+                    ? styles.tableRowGray
+                    :
+                    record.contact.operator === 'true' || record.contact.operator === true
+                      ? styles.tableRowDark
+                      : 'none'
                 }
               />
               <CreateUserDrawer
@@ -211,6 +223,8 @@ const AccountContacts = (props) => {
         onBRTChildUserDetailsDrawerClose={onBRTChildUserDetailsDrawerClose}
         selectedUser={selectedUser}
         setDataSourceState={setDataSourceState}
+        edited={userEdited}
+        setEdited={setUserEdited}
       />
     </Fragment>
   );
