@@ -1,6 +1,6 @@
 import { zbrtContacts } from '@/pages/brt-portal/services/zbrt';
 import { cardProps } from '@/pages/brt-portal/utils/props';
-import { CheckOutlined, CloseOutlined, EditOutlined, UserAddOutlined } from '@ant-design/icons';
+import { CheckOutlined, CloseOutlined, EditOutlined, InfoCircleOutlined, UserAddOutlined } from '@ant-design/icons';
 import { Card, Table, Tag } from 'antd';
 import { findPhoneNumbersInText } from 'libphonenumber-js';
 import { Fragment, useEffect, useState } from 'react';
@@ -154,7 +154,7 @@ const AccountContacts = (props) => {
           || record.contact.is_blocked === 'true' ?
           <></>
           : 
-          <EditOutlined
+          <InfoCircleOutlined
             style={{ color: settings.primaryColor }}
             onClick={() => {
               setSelectedUser(record);
