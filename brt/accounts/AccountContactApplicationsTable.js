@@ -53,6 +53,7 @@ const AccountContactApplicationsTable = (props) => {
 
   const onRadioTypeChange = (value) => {
     console.log('dataSourceAppAll: ', dataSourceAppAll);
+    console.log('value: ', value);
     setRadioTypeCheck(value);
     if (value === 'all') setDataSourceApp(dataSourceAppAll);
     else setDataSourceApp(dataSourceAppAll.filter((x) => x.type === value));
