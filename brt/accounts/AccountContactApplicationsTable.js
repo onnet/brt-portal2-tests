@@ -32,7 +32,8 @@ const AccountContactApplicationsTable = (props) => {
     created: null,
   });
 
-  const { isCreateDrawerVisible, isFilter, settings, child_account, selectedUserId, load_type } = props;
+  const { isCreateDrawerVisible, isFilter, settings, child_account, selectedUserId, load_type } =
+    props;
 
   let isSubscribed = true;
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
@@ -80,7 +81,7 @@ const AccountContactApplicationsTable = (props) => {
     let req_data = {
       account_id: child_account?.data?.id,
       method: 'GET',
-      doc_type: 'client_doc'
+      doc_type: 'client_doc',
     };
     //  if (!switchFinishedChecked) {
     //    req_data.state = "pending";
@@ -255,7 +256,7 @@ const AccountContactApplicationsTable = (props) => {
                 },
               ]}
             />
-            <div style={{fontSize: 24, marginTop: -4, color: settings.primaryColor}}> | </div>
+            <div style={{ fontSize: 24, marginTop: -4, color: settings.primaryColor }}> | </div>
             {/*  <Switch
               key={`switch_finished`}
               checked={switchFinishedChecked}

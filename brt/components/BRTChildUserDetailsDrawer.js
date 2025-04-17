@@ -6,7 +6,7 @@ import {
 } from '@/pages/brt-portal/services/zbrt';
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps, reactJsonProps } from '@/pages/brt-portal/utils/props';
-import { DeleteOutlined, RedoOutlined, StopOutlined, EditOutlined } from '@ant-design/icons';
+import { DeleteOutlined, EditOutlined, RedoOutlined, StopOutlined } from '@ant-design/icons';
 import { Button, Card, Collapse, Drawer, Popconfirm, Space, Switch, Tooltip, message } from 'antd';
 import * as _ from 'lodash';
 import { useEffect, useState } from 'react';
@@ -296,7 +296,8 @@ const BRTChildUserDetailsDrawer = (props) => {
       defaultMessage: 'User',
     }),
     extra:
-      (kz_account?.data?.is_reseller && selectedUser.contact?.brt_www === 'true') || (brt_user && brt_user.contact?.operator === 'true') ? (
+      (kz_account?.data?.is_reseller && selectedUser.contact?.brt_www === 'true') ||
+      (brt_user && brt_user.contact?.operator === 'true') ? (
         <Space onClick={(e) => e.stopPropagation()}>
           <Tooltip
             title={formatMessage({
@@ -352,7 +353,7 @@ const BRTChildUserDetailsDrawer = (props) => {
                 size="small"
                 icon={<DeleteOutlined style={{ color: settings.primaryColor }} />}
                 onClick={(e) => e.stopPropagation()}
-               hidden={!edited}
+                hidden={!edited}
               />
             </Popconfirm>
           </Tooltip>

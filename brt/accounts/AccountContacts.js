@@ -1,13 +1,18 @@
 import { zbrtContacts } from '@/pages/brt-portal/services/zbrt';
 import { cardProps } from '@/pages/brt-portal/utils/props';
-import { CheckOutlined, CloseOutlined, EditOutlined, InfoCircleOutlined, UserAddOutlined } from '@ant-design/icons';
+import {
+  CheckOutlined,
+  CloseOutlined,
+  InfoCircleOutlined,
+  UserAddOutlined,
+} from '@ant-design/icons';
 import { Card, Table, Tag } from 'antd';
 import { findPhoneNumbersInText } from 'libphonenumber-js';
 import { Fragment, useEffect, useState } from 'react';
 import { connect, useIntl } from 'umi';
 import BRTChildUserDetailsDrawer from '../components/BRTChildUserDetailsDrawer';
-import CreateUserDrawer from './CreateAccountContactApplicationDrawer';
 import styles from '../style.less';
+import CreateUserDrawer from './CreateAccountContactApplicationDrawer';
 
 const AccountContacts = (props) => {
   const [dataSource, setDataSource] = useState([]);
@@ -42,9 +47,10 @@ const AccountContacts = (props) => {
     })
       .then((resp) => {
         if (isSubscribed) {
-          setDataSource(resp.data.filter((x) =>
-            x.contact.is_deleted !== true
-            && x.contact.is_deleted !== 'true')
+          setDataSource(
+            resp.data.filter(
+              (x) => x.contact.is_deleted !== true && x.contact.is_deleted !== 'true',
+            ),
           );
           console.log(`zbrtContacts accountId: ${accountId} resp: `, resp);
         }
@@ -149,11 +155,10 @@ const AccountContacts = (props) => {
       title: '',
       key: 'delete',
       align: 'center',
-      render: (text, record) => (
-        record.contact.is_blocked
-          || record.contact.is_blocked === 'true' ?
+      render: (text, record) =>
+        record.contact.is_blocked || record.contact.is_blocked === 'true' ? (
           <></>
-          : 
+        ) : (
           <InfoCircleOutlined
             style={{ color: settings.primaryColor }}
             onClick={() => {
@@ -161,7 +166,7 @@ const AccountContacts = (props) => {
               setIsBRTChildUserDetailsDrawerVisible(true);
             }}
           />
-      ),
+        ),
     },
   ];
 
@@ -204,10 +209,9 @@ const AccountContacts = (props) => {
                 rowClassName={(record, index) =>
                   record.contact.is_blocked === 'true' || record.contact.is_blocked === true
                     ? styles.tableRowGray
-                    :
-                    record.contact.operator === 'true' || record.contact.operator === true
-                      ? styles.tableRowDark
-                      : 'none'
+                    : record.contact.operator === 'true' || record.contact.operator === true
+                    ? styles.tableRowDark
+                    : 'none'
                 }
               />
               <CreateUserDrawer

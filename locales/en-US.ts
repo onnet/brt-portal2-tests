@@ -525,6 +525,7 @@ export default {
   'menu.svh.export_permit': 'Export permit',
   'menu.svh.export_permit_2': 'Export permit',
   'menu.dbsync.nataly_dreams': 'Cheat sheet',
+  'menu.dbsync.corrections': 'Corrections',
   'menu.svh': 'TSW',
   'menu.kpi': 'KPI',
   'menu.new_applications': 'Applications',
