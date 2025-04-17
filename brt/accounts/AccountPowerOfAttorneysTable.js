@@ -8,7 +8,7 @@ import ReactJson from 'react-json-view';
 import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
-import styles from './style.less';
+import styles from '../style.less';
 
 const AccountPowerOfAttorneysTable = (props) => {
   const [dataSourceApp, setDataSourceApp] = useState([]);
@@ -24,7 +24,7 @@ const AccountPowerOfAttorneysTable = (props) => {
     created: null,
   });
 
-  const { isCreateDrawerVisible, isFilter, settings, child_account, owner_id } = props;
+  const { isCreateDrawerVisible, isFilter, settings, child_account, owner_id, selectedUserId, load_type } = props;
 
   let isSubscribed = true;
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
@@ -58,8 +58,14 @@ const AccountPowerOfAttorneysTable = (props) => {
       account_id: child_account?.data?.id,
       method: 'GET',
     };
+    if (selectedUserId && selectedUserId !== false) {
+      req_data.owner_id = selectedUserId;
+    }
     if (owner_id) {
       req_data.owner_id = 'zuser-' + owner_id;
+    }
+    if (load_type) {
+      req_data.load_type = load_type;
     }
     //  if (!switchFinishedChecked) {
     //    req_data.state = "pending";

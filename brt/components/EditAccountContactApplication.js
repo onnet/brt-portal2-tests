@@ -893,9 +893,12 @@ const EditAccountContactApplicationData = (props) => {
         isCreateDrawerVisible={isBRTChildUserDetailsDrawerVisible}
         isFilter={() => (user) => {
           if (user.type && user.req_data)
-            return user.req_data.id === selectedUser.id && !user.type.includes('power_of_attorney');
+          //  return user.req_data.id === selectedUser.id && !(user.type.includes('power_of_attorney'));
+            return !(user.type.includes('power_of_attorney'));
           else false;
         }}
+        selectedUserId={selectedUser.id}
+        load_type={'client_doc'}
       />
     ),
   };

@@ -182,32 +182,25 @@ export function zbrtContactApplications(params) {
       },
     });
   }
+  let owner_id_path = 'zbrt_contact_applications?';
+  if (params.method === 'GET' && params.owner_id) {
+    owner_id_path = `zbrt_contact_applications/${params.owner_id}?`
+  }
+  if (params.method === 'GET' && params.load_type) {
+    owner_id_path = `zbrt_contact_applications/${params.owner_id}?load_type=${params.load_type}&`
+  }
+  console.log('owner_id_path: ', owner_id_path);
   if (params.method === 'GET' && params.contact_id) {
     return kzRequest(
-      `${accountsUrl(params)}/zbrt_contact_applications?contact_id=${params.contact_id}`,
-      params,
-    );
-  }
-  if (params.method === 'GET' && params.type && params.state) {
-    return kzRequest(
-      `${accountsUrl(params)}/zbrt_contact_applications?type=${params.type}&state=${params.state}`,
-      params,
-    );
-  }
-  if (params.method === 'GET' && params.type) {
-    return kzRequest(
-      `${accountsUrl(params)}/zbrt_contact_applications?type=${params.type}`,
-      params,
-    );
-  }
-  if (params.method === 'GET' && params.state) {
-    return kzRequest(
-      `${accountsUrl(params)}/zbrt_contact_applications?state=${params.state}`,
+      `${accountsUrl(params)}/${owner_id_path}contact_id=${params.contact_id}`,
       params,
     );
   }
   if (params.method === 'GET' && params.owner_id) {
-    return kzRequest(`${accountsUrl(params)}/zbrt_contact_applications/${params.owner_id}`, params);
+    return kzRequest(`${accountsUrl(params)}/zbrt_contact_applications/${params.owner_id}?load_type=${params.load_type}`, params);
+  }
+  if (params.method === 'GET' && params.load_type) {
+    return kzRequest(`${accountsUrl(params)}/zbrt_contact_applications?load_type=${params.load_type}`, params);
   }
 
   return kzRequest(`${accountsUrl(params)}/zbrt_contact_applications`, params);
