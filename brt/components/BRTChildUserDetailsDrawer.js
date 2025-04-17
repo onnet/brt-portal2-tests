@@ -342,8 +342,6 @@ const BRTChildUserDetailsDrawer = (props) => {
               okText={formatMessage({ id: 'core.Delete', defaultMessage: 'Delete' })}
               cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
               onConfirm={(e) => {
-                console.log('Confirmed delete selectedUser: ', selectedUser);
-                console.log('Confirmed delete user selectedUser.id: ', selectedUser.id);
                 e.stopPropagation();
                 deleteAccountUser(selectedUser.id);
               }}

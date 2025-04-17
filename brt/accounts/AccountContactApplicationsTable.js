@@ -42,7 +42,6 @@ const AccountContactApplicationsTable = (props) => {
   };
 
   const onSwitchStateChange = (checked) => {
-    console.log(checked);
     if (!checked) {
       setFilteredInfo({ application_state: ['filter'], created: null });
     } else {
@@ -52,8 +51,6 @@ const AccountContactApplicationsTable = (props) => {
   };
 
   const onRadioTypeChange = (value) => {
-    console.log('dataSourceAppAll: ', dataSourceAppAll);
-    console.log('value: ', value);
     setRadioTypeCheck(value);
     if (value === 'all') setDataSourceApp(dataSourceAppAll);
     else setDataSourceApp(dataSourceAppAll.filter((x) => x.type === value));
@@ -91,9 +88,7 @@ const AccountContactApplicationsTable = (props) => {
     if (radioTypeCheck !== 'all') {
       req_data.type = radioTypeCheck;
     }
-    console.log('load_type: ', load_type);
     if (selectedUserId && selectedUserId !== false) {
-      console.log('selectedUserId: ', 'zuser-' + selectedUserId.replace('zuser-',''));
       req_data.owner_id = 'zuser-' + selectedUserId.replace('zuser-','');
     }
     if (load_type) {

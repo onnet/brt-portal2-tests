@@ -189,7 +189,6 @@ export function zbrtContactApplications(params) {
   if (params.method === 'GET' && params.load_type) {
     owner_id_path = `zbrt_contact_applications/${params.owner_id}?load_type=${params.load_type}&`
   }
-  console.log('owner_id_path: ', owner_id_path);
   if (params.method === 'GET' && params.contact_id) {
     return kzRequest(
       `${accountsUrl(params)}/${owner_id_path}contact_id=${params.contact_id}`,
