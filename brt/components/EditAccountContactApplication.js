@@ -446,9 +446,7 @@ const EditAccountContactApplicationData = (props) => {
               setAddPhoneButtonDisabled(true);
             }}
           >
-            {edited ?
-              <PlusCircleOutlined style={{ color: settings.primaryColor }} />
-              : <></>}
+            {edited ? <PlusCircleOutlined style={{ color: settings.primaryColor }} /> : <></>}
           </Popover>
         </Space>
       ),
@@ -466,7 +464,7 @@ const EditAccountContactApplicationData = (props) => {
           }}
         />
       ),
-      hidden: !edited
+      hidden: !edited,
     },
   ];
 
@@ -552,9 +550,7 @@ const EditAccountContactApplicationData = (props) => {
               setAddWorkPhoneButtonDisabled(true);
             }}
           >
-            {edited ? 
-              <PlusCircleOutlined style={{ color: settings.primaryColor }} />
-              : <></>}
+            {edited ? <PlusCircleOutlined style={{ color: settings.primaryColor }} /> : <></>}
           </Popover>
         </Space>
       ),
@@ -572,22 +568,21 @@ const EditAccountContactApplicationData = (props) => {
           }}
         />
       ),
-      hidden: !edited
+      hidden: !edited,
     },
   ];
 
   const item1 = {
     key: '1',
-    label: edited ?
-      formatMessage({
-        id: 'core.Edit',
-        defaultMessage: 'Edit',
-      })
-      :
-      formatMessage({
-        id: 'core.Info',
-        defaultMessage: 'Info',
-      }),
+    label: edited
+      ? formatMessage({
+          id: 'core.Edit',
+          defaultMessage: 'Edit',
+        })
+      : formatMessage({
+          id: 'core.Info',
+          defaultMessage: 'Info',
+        }),
     children: (
       <Card hoverable className={styles.card} {...cardProps} loading={item1Loading}>
         <Form
@@ -859,23 +854,19 @@ const EditAccountContactApplicationData = (props) => {
             </Col>
           </Row>
         </Form>
-        <Flex
-          wrap gap='middle'
-          hidden={!edited}
-          justify='flex-end'
-        >
-            <Button onClick={() => setEdited(false)} type="primary">
-              {formatMessage({
-                id: 'core.Cancel',
-                defaultMessage: 'Cancel',
-              })}
-            </Button>
-            <Button onClick={onCloseSubmit} type="primary">
-              {formatMessage({
-                id: 'core.Save',
-                defaultMessage: 'Save',
-              })}
-            </Button>
+        <Flex wrap gap="middle" hidden={!edited} justify="flex-end">
+          <Button onClick={() => setEdited(false)} type="primary">
+            {formatMessage({
+              id: 'core.Cancel',
+              defaultMessage: 'Cancel',
+            })}
+          </Button>
+          <Button onClick={onCloseSubmit} type="primary">
+            {formatMessage({
+              id: 'core.Save',
+              defaultMessage: 'Save',
+            })}
+          </Button>
         </Flex>
       </Card>
     ),
@@ -893,8 +884,8 @@ const EditAccountContactApplicationData = (props) => {
         isCreateDrawerVisible={isBRTChildUserDetailsDrawerVisible}
         isFilter={() => (user) => {
           if (user.type && user.req_data)
-          //  return user.req_data.id === selectedUser.id && !(user.type.includes('power_of_attorney'));
-            return !(user.type.includes('power_of_attorney'));
+            //  return user.req_data.id === selectedUser.id && !(user.type.includes('power_of_attorney'));
+            return !user.type.includes('power_of_attorney');
           else false;
         }}
         selectedUserId={selectedUser.id}

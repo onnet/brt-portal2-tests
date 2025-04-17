@@ -22,9 +22,9 @@ import React, { useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
 import { zbrtContactApplications } from '../../services/zbrt';
+import styles from '../style.less';
 import AccountContactApplicationsTable from './AccountContactApplicationsTable';
 import AccountPowerOfAttorneysTable from './AccountPowerOfAttorneysTable';
-import styles from '../style.less';
 
 const CreateAccountContactApplicationDrawerData = (props) => {
   console.log(props);
@@ -779,7 +779,7 @@ const CreateAccountContactApplicationDrawerData = (props) => {
         key="AccountContactApplicationsTable"
         isCreateDrawerVisible={isCreateDrawerVisible}
         isFilter={() => (user) => {
-          return !(user?.type?.includes('power_of_attorney'));
+          return !user?.type?.includes('power_of_attorney');
         }}
         selectedUserId={false}
         load_type={'client_doc'}

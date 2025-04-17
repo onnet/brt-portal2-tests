@@ -24,7 +24,16 @@ const AccountPowerOfAttorneysTable = (props) => {
     created: null,
   });
 
-  const { isCreateDrawerVisible, isFilter, settings, child_account, kz_account, owner_id, selectedUserId, load_type } = props;
+  const {
+    isCreateDrawerVisible,
+    isFilter,
+    settings,
+    child_account,
+    kz_account,
+    owner_id,
+    selectedUserId,
+    load_type,
+  } = props;
 
   let isSubscribed = true;
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
@@ -64,7 +73,7 @@ const AccountPowerOfAttorneysTable = (props) => {
     //    req_data.state = "pending";
     //  }
     if (selectedUserId !== false) {
-      req_data.owner_id = 'zuser-' + selectedUserId.replace('zuser-','');
+      req_data.owner_id = 'zuser-' + selectedUserId.replace('zuser-', '');
     }
     if (load_type) {
       req_data.load_type = load_type;

@@ -1,35 +1,17 @@
-import HeaderSearch from '@/pages/brt-portal/components/HeaderSearch';
-import gh_styles from '@/pages/brt-portal/components/HeaderSearch/globhead.less';
-import {
-  zbrtDailyFeeBatchTo1C,
-  zbrtDailyFeeBatchToDv,
-  zbrtDailyFeesState,
-  zbrtDailyFeeTo1C,
-  zbrtCorrections,
-  zbrtCorrectionsAttachment,
-} from '@/pages/brt-portal/services/zbrt';
+import { zbrtCorrections, zbrtDailyFeesState } from '@/pages/brt-portal/services/zbrt';
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
-import {
-  CheckOutlined,
-  IssuesCloseOutlined,
-  SendOutlined,
-  WarningOutlined,
-} from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
-import { Button, Card, DatePicker, Popconfirm, Switch, Table, Tooltip } from 'antd';
+import { Button, Card, DatePicker, Switch, Table } from 'antd';
 import dayjs from 'dayjs';
 import quarterOfYear from 'dayjs/plugin/quarterOfYear';
-import * as _ from 'lodash';
-import numeral from 'numeral';
 import { Fragment, useEffect, useState } from 'react';
 import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
 import { connect, getDvaApp, history, useIntl } from 'umi';
-import DownloadDailyFeesStatePDF from '../components/DownloadDailyFeesStatePDF';
-import DownloadCorrectionsPDF from './DownloadCorrectionsPDF';
 import PageContainerExtra from '../components/PageContainerExtra';
+import DownloadCorrectionsPDF from './DownloadCorrectionsPDF';
 
 const NatalyDreams = (props) => {
   const { settings, kz_account, brt_account, authority } = props;
@@ -52,7 +34,9 @@ const NatalyDreams = (props) => {
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
   const [isAccountDetailsDrawerIdVisible, setIsAccountDetailsDrawerIdVisible] = useState(false);
   const [selectedAccountId, setSelectedAccountId] = useState(false);
-  const [selectedYearMonth, setSelectedYearMonth] = useState(dayjs().startOf('month').format('YYYYMM'));
+  const [selectedYearMonth, setSelectedYearMonth] = useState(
+    dayjs().startOf('month').format('YYYYMM'),
+  );
   const [createdFrom, setCreatedFrom] = useState(dayjs().startOf('month'));
   const [createdTo, setCreatedTo] = useState(dayjs().endOf('month'));
   const [selectedRowKeys, setSelectedRowKeys] = useState([]);
@@ -86,9 +70,9 @@ const NatalyDreams = (props) => {
     })
       .then((resp) => {
         console.log('zbrtCorrections: ', resp);
-       // setDataSales(resp.data);
-       // setDataSource(resp.data);
-       // setDataSourceLoading(false);
+        // setDataSales(resp.data);
+        // setDataSource(resp.data);
+        // setDataSourceLoading(false);
       })
       .catch(() => console.log('Oops errors!'));
   }
@@ -206,19 +190,19 @@ const NatalyDreams = (props) => {
           <Card.Meta
             title={
               <Fragment>
-                    <>
-                      <DownloadCorrectionsPDF
-                        style={{ cursor: 'pointer' }}
-                        account_id={kz_account.data?.id}
-                        doc_id={`all_accounts_cnts_corrections_${selectedYearMonth}`}
-                        filename="corrections_report.pdf"
-                      />
-                      <DatePicker
-                        style={{ marginLeft: '1em' }}
-                        onChange={onMonthChange}
-                        picker="month"
-                      />
-                    </>
+                <>
+                  <DownloadCorrectionsPDF
+                    style={{ cursor: 'pointer' }}
+                    account_id={kz_account.data?.id}
+                    doc_id={`all_accounts_cnts_corrections_${selectedYearMonth}`}
+                    filename="corrections_report.pdf"
+                  />
+                  <DatePicker
+                    style={{ marginLeft: '1em' }}
+                    onChange={onMonthChange}
+                    picker="month"
+                  />
+                </>
 
                 <p style={{ float: 'right', display: 'inline-flex' }}>
                   {!isSmallDevice
