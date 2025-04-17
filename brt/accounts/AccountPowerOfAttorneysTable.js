@@ -42,7 +42,6 @@ const AccountPowerOfAttorneysTable = (props) => {
   };
 
   const onSwitchStateChange = (checked) => {
-    console.log(checked);
     if (!checked) {
       setFilteredInfo({ application_state: ['filter'], created: null });
     } else {
