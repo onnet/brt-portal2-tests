@@ -24,7 +24,7 @@ import { connect, useIntl } from 'umi';
 import { zbrtContactApplications } from '../../services/zbrt';
 import AccountContactApplicationsTable from './AccountContactApplicationsTable';
 import AccountPowerOfAttorneysTable from './AccountPowerOfAttorneysTable';
-import styles from './style.less';
+import styles from '../style.less';
 
 const CreateAccountContactApplicationDrawerData = (props) => {
   console.log(props);
@@ -779,8 +779,10 @@ const CreateAccountContactApplicationDrawerData = (props) => {
         key="AccountContactApplicationsTable"
         isCreateDrawerVisible={isCreateDrawerVisible}
         isFilter={() => (user) => {
-          return !user?.type?.includes('power_of_attorney');
+          return !(user?.type?.includes('power_of_attorney'));
         }}
+        selectedUserId={false}
+        load_type={'client_doc'}
       />
     ),
   };
@@ -798,6 +800,8 @@ const CreateAccountContactApplicationDrawerData = (props) => {
         isFilter={() => (user) => {
           return user?.type?.includes('power_of_attorney');
         }}
+        selectedUserId={false}
+        load_type={'power_of_attorney'}
       />
     ),
   };

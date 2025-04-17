@@ -7,7 +7,7 @@ import { Fragment, useEffect, useState } from 'react';
 import { connect, useIntl } from 'umi';
 import BRTChildUserDetailsDrawer from '../components/BRTChildUserDetailsDrawer';
 import CreateUserDrawer from './CreateAccountContactApplicationDrawer';
-import styles from './style.less';
+import styles from '../style.less';
 
 const AccountContacts = (props) => {
   const [dataSource, setDataSource] = useState([]);

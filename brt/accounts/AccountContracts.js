@@ -10,7 +10,7 @@ import Moment from 'react-moment';
 import { connect, useIntl } from 'umi';
 import BRTChildContractDetailsDrawer from '../components/BRTChildContractDetailsDrawer';
 import DownloadDailyFeeDoc from '../components/DownloadDailyFeeDoc';
-import styles from './style.less';
+import styles from '../style.less';
 
 const AccountContracts = (props) => {
   const [dataSource, setDataSource] = useState([]);

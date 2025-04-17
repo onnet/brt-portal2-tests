@@ -177,12 +177,14 @@ const UploadUserMCHD = (props) => {
         isFilter={() => (user) => {
           if (user.type && user.req_data)
             return (
-              user.req_data.id === 'zuser-' + owner_id &&
+              user.req_data.user_id === 'zuser-' + owner_id &&
               user.type.includes('power_of_attorney_mchd')
             );
           else false;
         }}
         owner_id={owner_id}
+        load_type={'power_of_attorney'}
+        selectedUserId={'zuser-' + owner_id}
       />
     ),
   };
