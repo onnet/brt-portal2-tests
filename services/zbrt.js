@@ -1207,3 +1207,11 @@ export function zbrtAutovizitApplication(params) {
 export function isugdpDislocation(params) {
   return kzRequest(`${accountsUrl(params)}/isugdp/cnt_dislocation/${params.cnt_id}`, params);
 }
+
+export function zbrtCorrections(params) {
+  return kzRequest(`${accountsUrl(params)}/zbrt_corrections/${params.doc_id}`, params);
+}
+
+export function zbrtCorrectionsAttachment(params) {
+  return kzRequest(`${accountsUrl(params)}/zbrt_corrections/${params.doc_id}/attachment`, params);
+}

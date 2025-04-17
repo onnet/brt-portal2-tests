@@ -584,6 +584,7 @@ export default {
   'menu.svh.export_permit': '出口许可',
   'menu.svh.export_permit_2': '出口授权',
   'menu.dbsync.nataly_dreams': '备忘录',
+  'menu.dbsync.corrections': 'Corrections',
   'menu.svh': '临时存储仓库 (СВХ)',
   'menu.kpi': 'KPI',
   'menu.new_applications': '申请',

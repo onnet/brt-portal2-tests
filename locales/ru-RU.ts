@@ -611,6 +611,7 @@ export default {
   'menu.svh.railway_feed': 'ЖД подача',
   'menu.svh.export_permit': 'Разрешение на вывоз',
   'menu.svh.export_permit_2': 'Разрешение вывоза',
+  'menu.dbsync.corrections': 'Корректировки',
   'menu.dbsync.nataly_dreams': 'Шпаргалка',
   'menu.svh': 'СВХ',
   'menu.kpi': 'KPI',

@@ -279,6 +279,11 @@ export default [
         component: './brt-portal/brt/nataly_dreams',
       },
       {
+        path: '/int/dbsync/corrections',
+        name: 'corrections',
+        component: './brt-portal/brt/corrections',
+      },
+      {
         path: '/int/dbsync/smtp_logs',
         name: 'smtp_logs',
         component: './brt-portal/reseller/dbsync/smtp_logs',
