@@ -15,7 +15,7 @@ import ReactJson from 'react-json-view';
 import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
-import styles from './style.less';
+import styles from '../style.less';
 
 const AccountContactApplicationsTable = (props) => {
   const [dataSourceApp, setDataSourceApp] = useState([]);
@@ -32,7 +32,7 @@ const AccountContactApplicationsTable = (props) => {
     created: null,
   });
 
-  const { isCreateDrawerVisible, isFilter, settings, child_account } = props;
+  const { isCreateDrawerVisible, isFilter, settings, child_account, selectedUserId, load_type } = props;
 
   let isSubscribed = true;
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
@@ -83,6 +83,7 @@ const AccountContactApplicationsTable = (props) => {
     let req_data = {
       account_id: child_account?.data?.id,
       method: 'GET',
+      doc_type: 'client_doc'
     };
     //  if (!switchFinishedChecked) {
     //    req_data.state = "pending";
@@ -90,13 +91,22 @@ const AccountContactApplicationsTable = (props) => {
     if (radioTypeCheck !== 'all') {
       req_data.type = radioTypeCheck;
     }
+    console.log('load_type: ', load_type);
+    if (selectedUserId && selectedUserId !== false) {
+      console.log('selectedUserId: ', 'zuser-' + selectedUserId.replace('zuser-',''));
+      req_data.owner_id = 'zuser-' + selectedUserId.replace('zuser-','');
+    }
+    if (load_type) {
+      req_data.load_type = load_type;
+    }
     //  req_data.type = "block";
     setLoading(true);
     zbrtContactApplications(req_data)
       .then((resp) => {
         if (isSubscribed) {
           setDataSourceAppAll(resp.data);
-          setDataSourceApp(resp.data);
+          if (radioTypeCheck === 'all') setDataSourceApp(resp.data);
+          else setDataSourceApp(resp.data.filter((x) => x.type === radioTypeCheck));
           console.log(
             `zbrtContactApplication child_account.data.id: ${child_account.data.id} resp: `,
             resp,
@@ -250,6 +260,7 @@ const AccountContactApplicationsTable = (props) => {
                 },
               ]}
             />
+            <div style={{fontSize: 24, marginTop: -4, color: settings.primaryColor}}> | </div>
             {/*  <Switch
               key={`switch_finished`}
               checked={switchFinishedChecked}

@@ -6,7 +6,7 @@ import { connect, useIntl } from 'umi';
 
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import AccountDetailsDrawer from '../components/AccountDetailsDrawer';
-import styles from './style.less';
+import styles from '../style.less';
 
 const AccountDetails = (props) => {
   const { dispatch, kz_account, child_account, brt_child_account } = props;

@@ -74,6 +74,7 @@ const BRTChildUserDetailsDrawer = (props) => {
   function deleteAccountUser(id) {
     let isSubscribed = true;
     if (typeof id !== 'undefined') {
+      onBRTChildUserDetailsDrawerClose();
       zbrtContactApplications({
         account_id: child_account.data.id,
         //  account_id: kz_account.data.id,
@@ -102,6 +103,7 @@ const BRTChildUserDetailsDrawer = (props) => {
   function blockAccountUser(id) {
     let isSubscribed = true;
     if (typeof id !== 'undefined') {
+      onBRTChildUserDetailsDrawerClose();
       zbrtContactApplications({
         account_id: child_account.data.id,
         //  account_id: kz_account.data.id,

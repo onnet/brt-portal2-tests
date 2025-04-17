@@ -183,6 +183,8 @@ const UploadUserMCHD = (props) => {
           else false;
         }}
         owner_id={owner_id}
+        load_type={'power_of_attorney'}
+        selectedUserId={'zuser-' + owner_id}
       />
     ),
   };

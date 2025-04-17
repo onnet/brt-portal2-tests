@@ -897,6 +897,8 @@ const EditAccountContactApplicationData = (props) => {
             return !(user.type.includes('power_of_attorney'));
           else false;
         }}
+        selectedUserId={selectedUser.id}
+        load_type={'client_doc'}
       />
     ),
   };
