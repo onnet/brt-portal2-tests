@@ -5,6 +5,7 @@ import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subro
 import { PageContainer } from '@ant-design/pro-components';
 import { Button, Card, DatePicker, Switch, Table } from 'antd';
 import dayjs from 'dayjs';
+import 'dayjs/locale/ru'
 import quarterOfYear from 'dayjs/plugin/quarterOfYear';
 import { Fragment, useEffect, useState } from 'react';
 import Moment from 'react-moment';
@@ -20,6 +21,8 @@ const NatalyDreams = (props) => {
   const { RangePicker } = DatePicker;
 
   dayjs.extend(quarterOfYear);
+	dayjs.locale('ru');
+
 
   const [isPaginated, setIsPaginated] = useState({
     position: 'bottom',
@@ -34,9 +37,7 @@ const NatalyDreams = (props) => {
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
   const [isAccountDetailsDrawerIdVisible, setIsAccountDetailsDrawerIdVisible] = useState(false);
   const [selectedAccountId, setSelectedAccountId] = useState(false);
-  const [selectedYearMonth, setSelectedYearMonth] = useState(
-    dayjs().startOf('month').format('YYYYMM'),
-  );
+  const [selectedYearMonth, setSelectedYearMonth] = useState(dayjs().startOf('month'));
   const [createdFrom, setCreatedFrom] = useState(dayjs().startOf('month'));
   const [createdTo, setCreatedTo] = useState(dayjs().endOf('month'));
   const [selectedRowKeys, setSelectedRowKeys] = useState([]);
@@ -66,7 +67,7 @@ const NatalyDreams = (props) => {
     zbrtCorrections({
       account_id: kz_account.data?.id,
       method: 'GET',
-      doc_id: `all_accounts_cnts_corrections_${selectedYearMonth}`,
+      doc_id: `all_accounts_cnts_corrections_${selectedYearMonth.format('YYYYMM')}`,
     })
       .then((resp) => {
         console.log('zbrtCorrections: ', resp);
@@ -99,7 +100,7 @@ const NatalyDreams = (props) => {
       console.log('onMonthChange endOf: ', value.endOf('month'));
       setCreatedFrom(value.clone().startOf('month'));
       setCreatedTo(value.clone().endOf('month'));
-      setSelectedYearMonth(value.clone().startOf('month').format('YYYYMM'));
+      setSelectedYearMonth(value.clone().startOf('month'));
     }
   }
 
@@ -190,12 +191,13 @@ const NatalyDreams = (props) => {
           <Card.Meta
             title={
               <Fragment>
+		    <h3 style={{textAlign: 'center', paddingBottom: '0.5em'}}>{`Отчет о корректировках контейнеров ООО «ТЛЦ «Белый Раст» за ${selectedYearMonth.format('MMMM')} ${selectedYearMonth.format('YYYY')} от 16.04.2025 г.`}</h3>
                 <>
                   <DownloadCorrectionsPDF
                     style={{ cursor: 'pointer' }}
                     account_id={kz_account.data?.id}
-                    doc_id={`all_accounts_cnts_corrections_${selectedYearMonth}`}
-                    filename={`corrections_report_${selectedYearMonth}.pdf`}
+                    doc_id={`all_accounts_cnts_corrections_${selectedYearMonth.format('YYYYMM')}`}
+                    filename={`corrections_report_${selectedYearMonth.format('YYYYMM')}.pdf`}
                   />
                   <DatePicker
                     style={{ marginLeft: '1em' }}
