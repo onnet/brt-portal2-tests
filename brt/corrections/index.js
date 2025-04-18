@@ -195,7 +195,7 @@ const NatalyDreams = (props) => {
                     style={{ cursor: 'pointer' }}
                     account_id={kz_account.data?.id}
                     doc_id={`all_accounts_cnts_corrections_${selectedYearMonth}`}
-                    filename="corrections_report.pdf"
+                    filename={`corrections_report_${selectedYearMonth}.pdf`}
                   />
                   <DatePicker
                     style={{ marginLeft: '1em' }}
