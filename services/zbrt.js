@@ -1214,5 +1214,11 @@ export function zbrtCorrections(params) {
 }
 
 export function zbrtCorrectionsAttachment(params) {
-  return kzRequest(`${accountsUrl(params)}/zbrt_corrections/${params.doc_id}/attachment`, params);
+ // const url = `${accountsUrl(params)}/zbrt_corrections/${params.doc_id}/attachment?accept=pdf&filename=${ params.filename }`;
+  const url = `${accountsUrl(params)}/zbrt_corrections/${params.doc_id}?accept=pdf&filename=${ params.filename }`;
+  return request(url, {
+    method: 'GET',
+    headers: PDF_HEADERS(),
+    responseType: 'blob',
+  });
 }

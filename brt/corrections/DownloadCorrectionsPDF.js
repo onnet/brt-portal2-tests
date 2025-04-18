@@ -7,7 +7,7 @@ import { zbrtCorrectionsAttachment } from '../../services/zbrt';
 const DownloadCorrectionsPDF = (props) => {
   const [isLoading, setIsLoading] = useState(false);
 
-  const { account_id, created_from, created_to, filename } = props;
+  const { account_id, doc_id, filename } = props;
 
   const downloadDoc = () => {
     setIsLoading(true);
