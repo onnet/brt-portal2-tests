@@ -196,6 +196,8 @@ const AccountContactApplicationsTable = (props) => {
       onFilter: (value, record) => {
         return !(
           record.application_state.includes('success') ||
+          record.application_state.includes('completed') ||
+          record.application_state.includes('accept') ||
           record.application_state.includes('reject')
         );
       },
