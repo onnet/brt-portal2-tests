@@ -288,6 +288,7 @@ const ResellerUserIdRoles = (props) => {
         bordered
         dataSource={dataSource}
         columns={columns}
+        pagination={false}
       />
     </div>
   );
