@@ -3,7 +3,7 @@ import styles from '@/pages/brt-portal/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import { PageContainer } from '@ant-design/pro-components';
-import { Button, Card, DatePicker, Switch, Table } from 'antd';
+import { Button, Card, DatePicker, Switch, Table, Flex, Collapse } from 'antd';
 import dayjs from 'dayjs';
 import 'dayjs/locale/ru'
 import quarterOfYear from 'dayjs/plugin/quarterOfYear';
@@ -41,6 +41,10 @@ const NatalyDreams = (props) => {
   const [createdFrom, setCreatedFrom] = useState(dayjs().startOf('month'));
   const [createdTo, setCreatedTo] = useState(dayjs().endOf('month'));
   const [selectedRowKeys, setSelectedRowKeys] = useState([]);
+  const [allCorrectionResp, setAllCorrectionResp] = useState([]);
+  const [amountPerCorrection, setAmountPerCorrection] = useState([]);
+  const [allAccountsCntsCorrections, setAllAccountsCntsCorrections] = useState({});
+  const [allAccountsData, setAllAccountsData] = useState([]);
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
 
@@ -71,11 +75,82 @@ const NatalyDreams = (props) => {
     })
       .then((resp) => {
         console.log('zbrtCorrections: ', resp);
-        // setDataSales(resp.data);
+        setAllAccountsCntsCorrections(resp.data.all_accounts_cnts_corrections);
+        setAmountPerCorrection(resp.data.amount_per_correction);
+        setAllCorrectionResp(resp.data);
+
+        let allAccountsData = [{
+          key: '',
+          collapsible: 'disabled',
+          showArrow: false,
+          label: (
+            <Table
+              dataSource={correctionsDataHeader}
+              rowKey="key"
+              showHeader={false}
+              columns={columns}
+              bordered
+              pagination={false}
+              size="small"
+              style={{ backgroundColor: 'white' }}
+            />
+          )       
+        }];
+        resp.data.all_accounts_cnts_corrections.map((account, index) => {
+          let accountData = {
+            account_name: account.account_name,
+            corrections_length: account.cnts_corrections.length,
+          };
+          let correctionsData = [];
+          account.cnts_corrections.map((correction, index_corrs) => {
+            correction.cnt_corrections.map((cnt_correction, index_corr) => {
+              let container = {};
+              if(index_corr === 0) {
+                container.rowSpan = correction.cnt_corrections.length;
+                container.isFirst = true;
+              } else {
+                container.rowSpan = 0;
+                container.isFirst = false;
+              }
+              container.index = index_corrs + 1;
+              container.key = (index_corrs + 1).toString() + (index_corr + 1).toString();;
+              container.cnt_name = correction.cnt_name;
+              container.reason_text = cnt_correction.reason_text;
+              container.comment = cnt_correction.req_data?.comment;
+              container.last_name = cnt_correction.last_name;
+              correctionsData.push(container);
+            })
+          })
+          accountData.corrections_data = correctionsData;
+          accountData.key = index;
+          accountData.label = `${account.account_name} (${account.cnts_corrections.length})`;
+          let isPaginatedLocal = false;
+          if(correctionsData.length > 50) isPaginatedLocal = {
+            position: 'bottom',
+            defaultPageSize: 50,
+            showSizeChanger: true,
+            pageSizeOptions: ['50', '100', '500'],
+          };
+          accountData.children = (
+              <Table
+                dataSource={correctionsData}
+                rowKey="key"
+                showHeader={false}
+                columns={columns}
+                bordered
+                pagination={isPaginatedLocal}
+                //      loading={dataSourceLoading}
+                size="small"
+                style={{ backgroundColor: 'white' }}
+              />
+            )
+          allAccountsData.push(accountData);
+        });       
+        setAllAccountsData(allAccountsData);
         // setDataSource(resp.data);
         // setDataSourceLoading(false);
       })
-      .catch(() => console.log('Oops errors!'));
+      .catch((e) => console.log('Oops errors! ', e));
   }
 
   const handlePagination = (e) => {
@@ -110,74 +185,94 @@ const NatalyDreams = (props) => {
 
   const columns = [
     {
-      title: formatMessage({ id: 'core.doc_date', defaultMessage: 'Doc date' }),
-      dataIndex: 'doc_date',
-      key: 'doc_date',
+      title: '',
+      dataIndex: 'rowSpan',
+      key: 'rowSpan',
       align: 'center',
-      sorter: (a, b) => {
-        if (a.doc_date && b.doc_date) {
-          return a.doc_date - b.doc_date;
-        }
-        if (a.doc_date) {
-          return 1;
-        }
-        if (b.doc_date) {
-          return -1;
-        }
-        return 0;
+      onCell: record => ({
+        rowSpan: record.rowSpan
+      }),
+      render: (text, record, index) => {
+        return record.rowSpan;
       },
-      sortDirections: ['descend', 'ascend', 'descend'],
-      defaultSortOrder: 'descend',
-      render: (text, record) => {
-        if (record.doc_date) {
-          return <Moment format="DD-MM-YYYY">{gregorianToDate(record.doc_date)}</Moment>;
-        }
-        return null;
+      hidden: true
+    },
+    {
+      title: '',
+      dataIndex: 'isFirst',
+      key: 'isFirst',
+      align: 'center',
+      onCell: record => ({
+        rowSpan: record.rowSpan
+      }),
+      render: (text, record, index) => {
+        return record.isFirst ? 'true' : 'false';
+      },
+      hidden: true
+    },
+    {
+      title: '',
+      dataIndex: 'index',
+      key: 'index',
+      align: 'center',
+      onCell: record => ({
+        rowSpan: record.rowSpan
+      }),
+      render: (text, record, index) => {
+        return record.index;
       },
     },
     {
-      title: formatMessage({ id: 'reseller_portal.account_name', defaultMessage: 'Account name' }),
-      dataIndex: 'stakeholder_name',
-      key: 'stakeholder_name',
-      width: '35%',
-      ellipsis: true,
-      render: (text, record) => (
-        <Button
-          size="small"
-          type="link"
-          onClick={() => {
-            getDvaApp()._store.dispatch({
-              type: 'child_account/refresh',
-              payload: { account_id: record.account_id },
-            });
-            getDvaApp()._store.dispatch({
-              type: 'brt_child_account/refresh',
-              payload: { account_id: record.account_id },
-            });
-            history.push('/int/brt/general_info');
-            window.scrollTo({
-              top: 0,
-              left: 0,
-              behavior: 'smooth',
-            });
-          }}
-        >
-          {text}
-        </Button>
-      ),
-
-      filters: stakeholder_filters,
-      //    filterMode: 'tree',
-      filterSearch: true,
-      onFilter: (value, record) => record.stakeholder_name.includes(value),
+      title: 'cnt_name',
+      dataIndex: 'cnt_name',
+      key: 'cnt_name',
+      align: 'center',
+      onCell: record => ({
+        rowSpan: record.rowSpan
+      }),
+      render: (text, record, index) => {
+        return record.cnt_name;
+      },
     },
     {
-      title: formatMessage({ id: 'core.Contract', defaultMessage: 'Contract' }),
-      dataIndex: 'contract_name',
-      key: 'contract_name',
-      render: (text, record) => <span>{record?.contract_name}</span>,
+      title: '',
+      dataIndex: 'reason_text',
+      key: 'reason_text',
+      align: 'center',
+      render: (text, record, index) => {
+        return record.reason_text;
+      },
     },
+    {
+      title: '',
+      dataIndex: 'comment',
+      key: 'comment',
+      align: 'center',
+      render: (text, record, index) => {
+        return record.comment;
+      },
+    },
+    {
+      title: '',
+      dataIndex: 'last_name',
+      key: 'last_name',
+      align: 'center',
+      render: (text, record, index) => {
+        return record.last_name;
+      },
+    }
   ];
+
+  const correctionsDataHeader = [{
+    key: 0,
+    rowSpan: 1,
+    isFirst: true,
+    index: "№",
+    cnt_name: "Контейнер",
+    reason_text: "Причина",
+    comment: "Комментарий",
+    last_name: "Менеджер",
+  }]
 
   return (
     <PageContainer
@@ -191,7 +286,6 @@ const NatalyDreams = (props) => {
           <Card.Meta
             title={
               <Fragment>
-		    <h3 style={{textAlign: 'center', paddingBottom: '0.5em'}}>{`Отчет о корректировках контейнеров ООО «ТЛЦ «Белый Раст» за ${selectedYearMonth.format('MMMM')} ${selectedYearMonth.format('YYYY')} от 16.04.2025 г.`}</h3>
                 <>
                   <DownloadCorrectionsPDF
                     style={{ cursor: 'pointer' }}
@@ -206,12 +300,12 @@ const NatalyDreams = (props) => {
                   />
                 </>
 
-                <p style={{ float: 'right', display: 'inline-flex' }}>
+            {/*    <p style={{ float: 'right', display: 'inline-flex' }}>
                   {!isSmallDevice
                     ? `${formatMessage({
-                        id: 'core.pagination',
-                        defaultMessage: 'pagination',
-                      })}: `
+                      id: 'core.pagination',
+                      defaultMessage: 'pagination',
+                    })}: `
                     : null}
                   <Switch
                     style={{ marginLeft: '1em', marginTop: '0.4em' }}
@@ -219,24 +313,55 @@ const NatalyDreams = (props) => {
                     onChange={handlePagination}
                     size="small"
                   />
-                </p>
+                </p> */}
               </Fragment>
             }
             description={
-              <Table
-                dataSource={dataSource}
-                rowKey="id"
-                showSorterTooltip={false}
-                columns={columns}
-                bordered
-                pagination={isPaginated}
-                loading={dataSourceLoading}
-                size="small"
-                style={{ backgroundColor: 'white' }}
-              />
-            }
+            //                <Table
+            //                  dataSource={allAccountsData}
+            //                  rowKey="id"
+            //                  showSorterTooltip={false}
+            //                  columns={columns}
+            //                  bordered
+            //                  pagination={isPaginated}
+            //                  loading={dataSourceLoading}
+            //                  size="small"
+            //                  style={{ backgroundColor: 'white' }}
+            //                />
+            ""}
           />
         </Card>
+
+        {allCorrectionResp.accounts_with_corrections_amount > 0 ?
+          <Flex vertical>
+            <h3 style={{textAlign: 'center', paddingBottom: '0.5em'}}>
+              <Flex wrap gap='small'>
+                {`Отчет о корректировках контейнеров ООО «ТЛЦ «Белый Раст» за ${selectedYearMonth.format('MMMM')}
+                  ${selectedYearMonth.format('YYYY')} от `}
+                {allCorrectionResp.modified ?  
+                  <Moment format="DD-MM-YYYY">{gregorianToDate(allCorrectionResp.modified)}</Moment>
+                  :
+                  allCorrectionResp.created ?
+                    <Moment format="DD-MM-YYYY">{gregorianToDate(allCorrectionResp.created)}</Moment>
+                    :
+                    <></>
+                }
+                г.
+              </Flex>
+            </h3>
+
+            <p>Кол-во контрагентов: { allCorrectionResp.accounts_with_corrections_amount } шт.</p>
+            <p>Кол-во контейнеров: { allCorrectionResp.cnts_corrected } шт.</p>
+            <p style={{marginBottom: '10px'}}>Кол-во корректировок: { allCorrectionResp.corrections_amount } шт.</p>
+            {allCorrectionResp.amount_per_correction.map((correction) => 
+              <span style={{fontSize: '11pt', textAlign: 'left', paddingLeft: '2em'}}>
+                <p>{ correction.correction_text }: { correction.amount } шт.</p>
+              </span>
+            )}
+            <Collapse items={allAccountsData} defaultActiveKey={['0']} />
+          </Flex>
+          : <></>
+        }
       </Fragment>
     </PageContainer>
   );
