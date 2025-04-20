@@ -71,7 +71,7 @@ const NatalyDreams = (props) => {
     zbrtCorrections({
       account_id: kz_account.data?.id,
       method: 'GET',
-      doc_id: `all_accounts_cnts_corrections_${selectedYearMonth.format('YYYYMM')}`,
+      doc_id: `all_accounts_corrections_${selectedYearMonth.format('YYYYMM')}`,
     })
       .then((resp) => {
         console.log('zbrtCorrections: ', resp);
@@ -290,8 +290,14 @@ const NatalyDreams = (props) => {
                   <DownloadCorrectionsPDF
                     style={{ cursor: 'pointer' }}
                     account_id={kz_account.data?.id}
-                    doc_id={`all_accounts_cnts_corrections_${selectedYearMonth.format('YYYYMM')}`}
-                    filename={`corrections_report_${selectedYearMonth.format('YYYYMM')}.pdf`}
+                    doc_id={`all_accounts_corrections_${selectedYearMonth.format('YYYYMM')}`}
+                    filename={`all_cnts_corrections_report_${selectedYearMonth.format('YYYYMM')}.pdf`}
+                  />
+                  <DownloadCorrectionsPDF
+                    style={{ cursor: 'pointer' }}
+                    account_id={kz_account.data?.id}
+                    doc_id={`all_accounts_corrections_${selectedYearMonth.format('YYYYMM')}`}
+                    filename={`all_df_corrections_report_${selectedYearMonth.format('YYYYMM')}.pdf`}
                   />
                   <DatePicker
                     style={{ marginLeft: '1em' }}
