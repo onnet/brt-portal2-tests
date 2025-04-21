@@ -1017,4 +1017,11 @@ export default {
   'core.transport_services.CloseApp': 'Close Application',
   'core.transport_services.CloseAppConfirm': 'Are you sure you want to CLOSE the Application?',
   'core.transport_services.Close': 'Yes, close!',
+  'core.Corrections.Conts_Corrections': 'Container Corrections',
+  'core.Corrections.DF_Corrections': 'Daily Fees Corrections',
+  'core.Corrections.Accrual': 'Accrual',
+  'core.Corrections.Cause': 'Cause',
+  'core.Corrections.ReportAboutCorrections': 'Report about corrections of containers of OOO «TLC «Beliy Rast» at',
+  'core.Corrections.From': 'from',
+  'core.Corrections.Year': 'year',
 };

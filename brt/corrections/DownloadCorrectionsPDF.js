@@ -1,5 +1,5 @@
 import { FilePdfOutlined } from '@ant-design/icons';
-import { Button } from 'antd';
+import { Button, Tooltip } from 'antd';
 import download from 'downloadjs';
 import { useState } from 'react';
 import { zbrtCorrectionsAttachment } from '../../services/zbrt';
@@ -7,7 +7,7 @@ import { zbrtCorrectionsAttachment } from '../../services/zbrt';
 const DownloadCorrectionsPDF = (props) => {
   const [isLoading, setIsLoading] = useState(false);
 
-  const { account_id, doc_id, filename } = props;
+  const { account_id, doc_id, filename, type } = props;
 
   const downloadDoc = () => {
     setIsLoading(true);
@@ -27,13 +27,15 @@ const DownloadCorrectionsPDF = (props) => {
   };
 
   return (
-    <Button
-      type="link"
-      shape="circle"
-      icon={<FilePdfOutlined />}
-      loading={isLoading}
-      onClick={() => downloadDoc()}
-    />
+    <Tooltip title={type}>
+      <Button
+        type="link"
+        shape="circle"
+        icon={<FilePdfOutlined />}
+        loading={isLoading}
+        onClick={() => downloadDoc()}
+      />
+    </Tooltip>
   );
 };
 
