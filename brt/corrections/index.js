@@ -3,7 +3,7 @@ import styles from '@/pages/brt-portal/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import { PageContainer } from '@ant-design/pro-components';
-import { Button, Card, DatePicker, Switch, Table, Flex, Collapse } from 'antd';
+import { Button, Card, DatePicker, Switch, Table, Flex, Collapse, Radio, Tooltip } from 'antd';
 import dayjs from 'dayjs';
 import 'dayjs/locale/ru'
 import quarterOfYear from 'dayjs/plugin/quarterOfYear';
@@ -41,16 +41,48 @@ const NatalyDreams = (props) => {
   const [createdFrom, setCreatedFrom] = useState(dayjs().startOf('month'));
   const [createdTo, setCreatedTo] = useState(dayjs().endOf('month'));
   const [selectedRowKeys, setSelectedRowKeys] = useState([]);
-  const [allCorrectionResp, setAllCorrectionResp] = useState([]);
-  const [amountPerCorrection, setAmountPerCorrection] = useState([]);
-  const [allAccountsCntsCorrections, setAllAccountsCntsCorrections] = useState({});
-  const [allAccountsData, setAllAccountsData] = useState([]);
+  const [allCorrectionResp, setAllCorrectionResp] = useState({});
+  const [allCntsAccountsData, setAllCntsAccountsData] = useState([]);
+  const [allDfAccountsData, setAllDfAccountsData] = useState([]);
+  const [valueCntsDf, setValueCntsDf] = useState('cnts');
+  const [tableHeader, setTableHeader] = useState([]);
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
 
   useEffect(() => {
     if (kz_account.data) SetSalesState();
   }, [kz_account, authority, createdFrom, createdTo]);
+
+  useEffect(() => {
+   const LineName = valueCntsDf === 'cnts' ?
+    formatMessage({
+      id: 'core.Container',
+      defaultMessage: 'Container',
+    })
+    :
+    formatMessage({
+      id: 'core.Contract',
+      defaultMessage: 'Contract',
+    });
+   setTableHeader([{
+    key: '',
+    collapsible: 'disabled',
+    showArrow: false,
+    label: (
+      <Table
+        dataSource={correctionsDataHeader(LineName)}
+        rowKey="key"
+        showHeader={false}
+        columns={columns}
+        bordered
+        pagination={false}
+        size="small"
+        style={{ backgroundColor: 'white' }}
+      />
+    )       
+    }]);
+    makeAllData(allCorrectionResp);
+  }, [valueCntsDf]);
 
   function SetSalesState() {
     setDataSourceLoading(true);
@@ -75,38 +107,30 @@ const NatalyDreams = (props) => {
     })
       .then((resp) => {
         console.log('zbrtCorrections: ', resp);
-        setAllAccountsCntsCorrections(resp.data.all_accounts_cnts_corrections);
-        setAmountPerCorrection(resp.data.amount_per_correction);
         setAllCorrectionResp(resp.data);
+        makeAllData(resp.data);
+        
+        // setDataSource(resp.data);
+        // setDataSourceLoading(false);
+      })
+      .catch((e) => console.log('Oops errors! ', e));
+  }
 
-        let allAccountsData = [{
-          key: '',
-          collapsible: 'disabled',
-          showArrow: false,
-          label: (
-            <Table
-              dataSource={correctionsDataHeader}
-              rowKey="key"
-              showHeader={false}
-              columns={columns}
-              bordered
-              pagination={false}
-              size="small"
-              style={{ backgroundColor: 'white' }}
-            />
-          )       
-        }];
-        resp.data.all_accounts_cnts_corrections.map((account, index) => {
+  const makeAllData = (RespData) => {
+    if(RespData.length > 0 || RespData.cnts_corrections) {
+      let allCntsAccountsDataLocal = [];
+        let allDfAccountsDataLocal = [];
+        RespData.cnts_corrections.corrs_list.map((account, index) => {
           let accountData = {
             account_name: account.account_name,
-            corrections_length: account.cnts_corrections.length,
+            corrections_length: account.corrections.length,
           };
           let correctionsData = [];
-          account.cnts_corrections.map((correction, index_corrs) => {
-            correction.cnt_corrections.map((cnt_correction, index_corr) => {
+          account.corrections.map((correction, index_corrs) => {
+            correction.line_corrections.map((cnt_correction, index_corr) => {
               let container = {};
               if(index_corr === 0) {
-                container.rowSpan = correction.cnt_corrections.length;
+                container.rowSpan = correction.line_corrections.length;
                 container.isFirst = true;
               } else {
                 container.rowSpan = 0;
@@ -114,7 +138,8 @@ const NatalyDreams = (props) => {
               }
               container.index = index_corrs + 1;
               container.key = (index_corrs + 1).toString() + (index_corr + 1).toString();;
-              container.cnt_name = correction.cnt_name;
+              container.line_name = correction.line_name;
+              container.fees_date = correction.line_date;
               container.reason_text = cnt_correction.reason_text;
               container.comment = cnt_correction.req_data?.comment;
               container.last_name = cnt_correction.last_name;
@@ -123,7 +148,7 @@ const NatalyDreams = (props) => {
           })
           accountData.corrections_data = correctionsData;
           accountData.key = index;
-          accountData.label = `${account.account_name} (${account.cnts_corrections.length})`;
+          accountData.label = `${account.account_name} (${account.corrected})`;
           let isPaginatedLocal = false;
           if(correctionsData.length > 50) isPaginatedLocal = {
             position: 'bottom',
@@ -144,15 +169,74 @@ const NatalyDreams = (props) => {
                 style={{ backgroundColor: 'white' }}
               />
             )
-          allAccountsData.push(accountData);
+          allCntsAccountsDataLocal.push(accountData);
         });       
-        setAllAccountsData(allAccountsData);
-        // setDataSource(resp.data);
-        // setDataSourceLoading(false);
-      })
-      .catch((e) => console.log('Oops errors! ', e));
+        setAllCntsAccountsData(allCntsAccountsDataLocal);
+
+        // ---------------------------------------------------------
+
+        RespData.df_corrections.corrs_list.map((account, index) => {
+          let accountData = {
+            account_name: account.account_name,
+            corrections_length: account.corrections.length,
+          };
+          let correctionsData = [];
+          account.corrections.map((correction, index_corrs) => {
+            correction.line_corrections.map((cnt_correction, index_corr) => {
+              let container = {};
+              if(index_corr === 0) {
+                container.rowSpan = correction.line_corrections.length;
+                container.isFirst = true;
+              } else {
+                container.rowSpan = 0;
+                container.isFirst = false;
+              }
+              container.index = index_corrs + 1;
+              container.key = (index_corrs + 1).toString() + (index_corr + 1).toString();;
+              container.line_name = correction.line_name;
+              container.fees_date = correction.line_date;
+              container.reason_text = cnt_correction.reason_text;
+              container.comment = cnt_correction.req_data?.comment;
+              container.last_name = cnt_correction.last_name;
+              correctionsData.push(container);
+            })
+          })
+          accountData.corrections_data = correctionsData;
+          accountData.key = index;
+          accountData.label = `${account.account_name} (${account.corrected})`;
+          let isPaginatedLocal = false;
+          if(correctionsData.length > 50) isPaginatedLocal = {
+            position: 'bottom',
+            defaultPageSize: 50,
+            showSizeChanger: true,
+            pageSizeOptions: ['50', '100', '500'],
+          };
+          accountData.children = (
+              <Table
+                dataSource={correctionsData}
+                rowKey="key"
+                showHeader={false}
+                columns={columns}
+                bordered
+                pagination={isPaginatedLocal}
+                //      loading={dataSourceLoading}
+                size="small"
+                style={{ backgroundColor: 'white' }}
+              />
+            )
+          allDfAccountsDataLocal.push(accountData);
+        });       
+        setAllDfAccountsData(allDfAccountsDataLocal);
+    }
   }
 
+  const cnts_df_change = (e) => {
+    if(e === 'df') {
+      setValueCntsDf(e.target.value);
+    } else {
+      setValueCntsDf(e.target.value);
+    }
+  }
   const handlePagination = (e) => {
     if (e) {
       setIsPaginated({
@@ -223,16 +307,32 @@ const NatalyDreams = (props) => {
       },
     },
     {
-      title: 'cnt_name',
-      dataIndex: 'cnt_name',
-      key: 'cnt_name',
+      title: 'line_name',
+      dataIndex: 'line_name',
+      key: 'line_name',
       align: 'center',
       onCell: record => ({
         rowSpan: record.rowSpan
       }),
       render: (text, record, index) => {
-        return record.cnt_name;
+        return record.line_name;
       },
+    },
+    {
+      title: 'fees_date',
+      dataIndex: 'fees_date',
+      key: 'fees_date',
+      align: 'center',
+      onCell: record => ({
+        rowSpan: record.rowSpan
+      }),
+      render: (text, record, index) => (
+        Number.isInteger(record.fees_date) ?
+          <Moment format="DD-MM-YYYY">{gregorianToDate(record.fees_date)}</Moment>
+          :
+          record.fees_date
+      ),
+      hidden: valueCntsDf === 'cnts'
     },
     {
       title: '',
@@ -262,17 +362,35 @@ const NatalyDreams = (props) => {
       },
     }
   ];
-
-  const correctionsDataHeader = [{
-    key: 0,
-    rowSpan: 1,
-    isFirst: true,
-    index: "№",
-    cnt_name: "Контейнер",
-    reason_text: "Причина",
-    comment: "Комментарий",
-    last_name: "Менеджер",
-  }]
+  
+  const correctionsDataHeader = (LineName) => {
+    return [{
+      key: 0,
+      rowSpan: 1,
+      isFirst: true,
+      index: formatMessage({
+        id: 'core.number_sign',
+        defaultMessage: '#',
+      }),
+      line_name: LineName,
+      fees_date: formatMessage({
+        id: 'core.Corrections.Accrual',
+        defaultMessage: 'Accrual',
+      }),
+      reason_text: formatMessage({
+        id: 'core.Corrections.Cause',
+        defaultMessage: 'Cause',
+      }),
+      comment: formatMessage({
+        id: 'core.Comment',
+        defaultMessage: 'Comment',
+      }),
+      last_name: formatMessage({
+        id: 'core.Manager',
+        defaultMessage: 'Manager',
+      }),
+    }]
+  }
 
   return (
     <PageContainer
@@ -285,26 +403,44 @@ const NatalyDreams = (props) => {
         <Card hoverable className={styles.card} {...cardProps}>
           <Card.Meta
             title={
-              <Fragment>
-                <>
+              <Flex gap='large' justify='space-between'>
+                <Flex gap='small'>
                   <DownloadCorrectionsPDF
                     style={{ cursor: 'pointer' }}
                     account_id={kz_account.data?.id}
                     doc_id={`all_accounts_corrections_${selectedYearMonth.format('YYYYMM')}`}
                     filename={`all_cnts_corrections_report_${selectedYearMonth.format('YYYYMM')}.pdf`}
+                    type={formatMessage({
+                      id: 'core.Corrections.Conts_Corrections',
+                      defaultMessage: 'Containers Corrections',
+                    })}
                   />
                   <DownloadCorrectionsPDF
                     style={{ cursor: 'pointer' }}
                     account_id={kz_account.data?.id}
                     doc_id={`all_accounts_corrections_${selectedYearMonth.format('YYYYMM')}`}
                     filename={`all_df_corrections_report_${selectedYearMonth.format('YYYYMM')}.pdf`}
+                    type={formatMessage({
+                      id: 'core.Corrections.DF_Corrections',
+                      defaultMessage: 'DF Corrections',
+                    })}
                   />
                   <DatePicker
                     style={{ marginLeft: '1em' }}
                     onChange={onMonthChange}
                     picker="month"
+                    value={selectedYearMonth}
                   />
-                </>
+                </Flex>
+                <Radio.Group
+                  value={valueCntsDf}
+                    options={[
+                      { value: 'cnts', label: "Containers" },
+                      { value: 'df', label: "Daily Fees" },
+                    ]}
+                    onChange={cnts_df_change}
+                />
+                
 
             {/*    <p style={{ float: 'right', display: 'inline-flex' }}>
                   {!isSmallDevice
@@ -320,7 +456,7 @@ const NatalyDreams = (props) => {
                     size="small"
                   />
                 </p> */}
-              </Fragment>
+              </Flex>
             }
             description={
             //                <Table
@@ -338,12 +474,16 @@ const NatalyDreams = (props) => {
           />
         </Card>
 
-        {allCorrectionResp.accounts_with_corrections_amount > 0 ?
-          <Flex vertical>
-            <h3 style={{textAlign: 'center', paddingBottom: '0.5em'}}>
+        {allCorrectionResp.cnts_corrections?.corrected > 0 ?
+          <Flex vertical style={{width: '100%'}}>
+            <h3 style={{textAlign: 'center', paddingBottom: '0.5em', width: '100%'}}>
               <Flex wrap gap='small'>
-                {`Отчет о корректировках контейнеров ООО «ТЛЦ «Белый Раст» за ${selectedYearMonth.format('MMMM')}
-                  ${selectedYearMonth.format('YYYY')} от `}
+                {`${
+                  formatMessage({ id: 'core.Corrections.ReportAboutCorrections', defaultMessage: 'Report about corrections of containers of OOO «TLC «Beliy Rast» at' })
+                } ${selectedYearMonth.format('MMMM')}
+                  ${selectedYearMonth.format('YYYY')} ${
+                    formatMessage({ id: 'core.Corrections.From', defaultMessage: 'from' })
+                  }`}
                 {allCorrectionResp.modified ?  
                   <Moment format="DD-MM-YYYY">{gregorianToDate(allCorrectionResp.modified)}</Moment>
                   :
@@ -352,19 +492,44 @@ const NatalyDreams = (props) => {
                     :
                     <></>
                 }
-                г.
+                {formatMessage({ id: 'core.Corrections.Year', defaultMessage: 'year' })}
+                
               </Flex>
             </h3>
 
-            <p>Кол-во контрагентов: { allCorrectionResp.accounts_with_corrections_amount } шт.</p>
-            <p>Кол-во контейнеров: { allCorrectionResp.cnts_corrected } шт.</p>
-            <p style={{marginBottom: '10px'}}>Кол-во корректировок: { allCorrectionResp.corrections_amount } шт.</p>
-            {allCorrectionResp.amount_per_correction.map((correction) => 
-              <span style={{fontSize: '11pt', textAlign: 'left', paddingLeft: '2em'}}>
-                <p>{ correction.correction_text }: { correction.amount } шт.</p>
-              </span>
-            )}
-            <Collapse items={allAccountsData} defaultActiveKey={['0']} />
+            <p>Кол-во контрагентов: {
+              valueCntsDf === 'cnts' ?
+                allCorrectionResp.cnts_corrections.accounts_with_corrections_amount
+                :  
+                allCorrectionResp.cnts_corrections.accounts_with_corrections_amount
+              } шт.</p>
+            <p>Кол-во контейнеров: {
+              valueCntsDf === 'cnts' ?
+                allCorrectionResp.cnts_corrections.corrected
+                :  
+                allCorrectionResp.df_corrections.corrected
+              } шт.</p>
+            <p style={{marginBottom: '10px'}}>Кол-во корректировок: {
+              valueCntsDf === 'cnts' ?
+                allCorrectionResp.cnts_corrections.corrections_amount
+                :
+                allCorrectionResp.df_corrections.corrections_amount
+              } шт.</p>
+            {valueCntsDf === 'cnts' ?
+              allCorrectionResp.cnts_corrections.amount_per_correction.map((correction) => 
+                <span style={{fontSize: '11pt', textAlign: 'left', paddingLeft: '2em'}}>
+                  <p>{ correction.correction_text }: { correction.amount } шт.</p>
+                </span>
+              )
+              :
+              allCorrectionResp.df_corrections.amount_per_correction.map((correction) => 
+                <span style={{fontSize: '11pt', textAlign: 'left', paddingLeft: '2em'}}>
+                  <p>{ correction.correction_text }: { correction.amount } шт.</p>
+                </span>
+              )
+            }
+            <Collapse items={tableHeader} defaultActiveKey={['0']} />
+            <Collapse items={valueCntsDf === 'cnts' ? allCntsAccountsData : allDfAccountsData} defaultActiveKey={['0']} />
           </Flex>
           : <></>
         }

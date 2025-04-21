@@ -945,4 +945,11 @@ export default {
   'core.transport_services.CloseApp': 'Закрыть заявку',
   'core.transport_services.CloseAppConfirm': 'Вы уверены, что хотите закрыть заявку?',
   'core.transport_services.Close': 'Да, закрыть!',
+  'core.Corrections.Conts_Corrections': 'Коррекции по контейнерам',
+  'core.Corrections.DF_Corrections': 'Коррекции по ежедневным начислениям',
+  'core.Corrections.Accrual': 'Начисление',
+  'core.Corrections.Cause': 'Причина',
+  'core.Corrections.ReportAboutCorrections': 'Отчет о корректировках контейнеров ООО «ТЛЦ «Белый Раст» за',
+  'core.Corrections.From': 'от',
+  'core.Corrections.Year': 'г.',
 };
