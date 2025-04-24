@@ -58,7 +58,6 @@ const NatalyDreams = (props) => {
   }, [defaultActiveKey]);
 
   useEffect(() => {
-    console.log('dataSourceLoading: ', dataSourceLoading);
   }, [dataSourceLoading]);
 
   useEffect(() => {
