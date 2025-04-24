@@ -953,4 +953,5 @@ export default {
   'core.Corrections.AboutCorrections': 'контейнеров за',
   'core.Corrections.From': 'от',
   'core.Corrections.Year': 'г.',
+  'core.Corrections.ExpandAll': 'Развернуть / Свернуть все',
 };

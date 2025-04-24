@@ -1025,4 +1025,5 @@ export default {
   'core.Corrections.AboutCorrections': 'of containers at',
   'core.Corrections.From': 'from',
   'core.Corrections.Year': 'year',
+  'core.Corrections.ExpandAll': 'Expand / Unexpand All',
 };

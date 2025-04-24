@@ -3,7 +3,7 @@ import styles from '@/pages/brt-portal/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import { PageContainer } from '@ant-design/pro-components';
-import { Button, Card, DatePicker, Switch, Table, Flex, Collapse, Radio, Tooltip } from 'antd';
+import { Button, Card, DatePicker, Switch, Table, Flex, Collapse, Radio, Tooltip, Spin } from 'antd';
 import dayjs from 'dayjs';
 import 'dayjs/locale/ru'
 import quarterOfYear from 'dayjs/plugin/quarterOfYear';
@@ -24,20 +24,19 @@ const NatalyDreams = (props) => {
   dayjs.extend(quarterOfYear);
 	dayjs.locale('ru');
 
-
   const [isPaginated, setIsPaginated] = useState({
     position: 'bottom',
     defaultPageSize: 50,
     showSizeChanger: true,
     pageSizeOptions: ['50', '100', '500'],
   });
-
+  
   const [corrections, setCorrections] = useState([]);
   const [dataSource, setDataSource] = useState([]);
   const [dataSales, setDataSales] = useState([]);
-  const [dataSourceLoading, setDataSourceLoading] = useState(false);
   const [isAccountDetailsDrawerIdVisible, setIsAccountDetailsDrawerIdVisible] = useState(false);
   const [selectedAccountId, setSelectedAccountId] = useState(false);
+  const [dataSourceLoading, setDataSourceLoading] = useState(true);
   const [selectedYearMonth, setSelectedYearMonth] = useState(dayjs().startOf('month'));
   const [createdFrom, setCreatedFrom] = useState(dayjs().startOf('month'));
   const [createdTo, setCreatedTo] = useState(dayjs().endOf('month'));
@@ -48,7 +47,6 @@ const NatalyDreams = (props) => {
   const [valueCntsDf, setValueCntsDf] = useState('cnts');
   const [tableHeader, setTableHeader] = useState([]);
   const [defaultActiveKey, setDefaultActiveKey] = useState([0]);
-
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
 
   useEffect(() => {
@@ -58,6 +56,10 @@ const NatalyDreams = (props) => {
   useEffect(() => {
     makeAllData(allCorrectionResp);
   }, [defaultActiveKey]);
+
+  useEffect(() => {
+    console.log('dataSourceLoading: ', dataSourceLoading);
+  }, [dataSourceLoading]);
 
   useEffect(() => {
    const LineName = valueCntsDf === 'cnts' ?
@@ -90,8 +92,13 @@ const NatalyDreams = (props) => {
     makeAllData(allCorrectionResp);
   }, [valueCntsDf]);
 
-  function SetSalesState() {
+  const SetSalesState = () => {
     setDataSourceLoading(true);
+    console.log('dataSourceLoading: ', dataSourceLoading);
+    setAllCorrectionResp([]);
+    makeAllData([]);
+    setDataSales([]);
+    setDataSource([]);
     zbrtDailyFeesState({
       account_id: kz_account.data?.id,
       method: 'GET',
@@ -102,10 +109,8 @@ const NatalyDreams = (props) => {
         console.log('zbrtDailyFeesState: ', resp);
         setDataSales(resp.data);
         setDataSource(resp.data);
-        setDataSourceLoading(false);
       })
       .catch(() => console.log('Oops errors!'));
-
     zbrtCorrections({
       account_id: kz_account.data?.id,
       method: 'GET',
@@ -121,9 +126,10 @@ const NatalyDreams = (props) => {
           makeAllData([]);
         }
         // setDataSource(resp.data);
-        // setDataSourceLoading(false);
+        setDataSourceLoading(false);
       })
       .catch((e) => console.log('Oops errors! ', e));
+    setDataSourceLoading(false);
   }
 
   const calcDefaultActiveKey = () => {
@@ -314,6 +320,7 @@ const NatalyDreams = (props) => {
       setCreatedFrom(value.clone().startOf('month'));
       setCreatedTo(value.clone().endOf('month'));
       setSelectedYearMonth(value.clone().startOf('month'));
+      setDataSourceLoading(true);
     }
   }
 
@@ -459,7 +466,9 @@ const NatalyDreams = (props) => {
       key="pagewrapper"
     >
       <Fragment>
-        <Card hoverable className={styles.card} {...cardProps}>
+        <Card hoverable className={styles.card}
+          {...cardProps}
+        >
           <Card.Meta
             title={
               <Flex gap='large' justify='space-between'>
@@ -508,9 +517,16 @@ const NatalyDreams = (props) => {
                     ]}
                     onChange={cnts_df_change}
                 />
-                <CheckOutlined
-                  onClick={calcDefaultActiveKey}
-                />
+                <Tooltip title={
+                  formatMessage({
+                    id: 'core.Corrections.ExpandAll',
+                    defaultMessage: 'Expand / Unexpand All',
+                  })
+                }>
+                  <CheckOutlined
+                    onClick={calcDefaultActiveKey}
+                  />
+                </Tooltip>
                 </Flex>
                 
 
@@ -545,8 +561,11 @@ const NatalyDreams = (props) => {
             ""}
           />
         </Card>
-
-        {allCorrectionResp?.cnts_corrections?.corrected > 0 ?
+        {dataSourceLoading ?
+          <Flex vertical style={{width: '100%'}}>
+            <Spin />
+          </Flex> :
+        allCorrectionResp?.cnts_corrections?.corrected > 0 ?
           <Flex vertical style={{width: '100%'}}>
             <h3 style={{textAlign: 'center', paddingBottom: '0.5em', width: '100%'}}>
               <Flex wrap gap='small'>
@@ -598,7 +617,7 @@ const NatalyDreams = (props) => {
               )
             }
             <Collapse items={tableHeader} defaultActiveKey={['0']} />
-      {/*      {defaultActiveKey.length > 1 ? */}
+        {/*      {defaultActiveKey.length > 1 ? */}
               <Collapse
                 items={valueCntsDf === 'cnts' ? allCntsAccountsData : allDfAccountsData}
                 defaultActiveKey={[0]} 
@@ -615,7 +634,7 @@ const NatalyDreams = (props) => {
                   }}/>
                 }}
               />
-      {/*        :
+        {/*        :
               <Collapse
                 items={valueCntsDf === 'cnts' ? allCntsAccountsData : allDfAccountsData}
                 defaultActiveKey={[0]}
@@ -624,6 +643,7 @@ const NatalyDreams = (props) => {
           </Flex>
           : <></>
         }
+        
       </Fragment>
     </PageContainer>
   );
