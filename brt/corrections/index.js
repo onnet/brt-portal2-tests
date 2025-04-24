@@ -244,7 +244,20 @@ const NatalyDreams = (props) => {
           })
           accountData.corrections_data = correctionsData;
           accountData.key = index;
-          accountData.label = `${account.account_name} (${account.corrected})`;
+          accountData.label = (
+            <div style={{width:'100%', padding: '10px', margin: '-10px'}}
+              onClick={() => {
+                console.log("click-click", accountData.key);
+                console.log("click-defaultActiveKey", defaultActiveKey);
+                if(defaultActiveKey.includes(accountData.key))
+                  setDefaultActiveKey(defaultActiveKey.filter((key) => accountData.key !== key))
+                else 
+                  setDefaultActiveKey([...defaultActiveKey, ...[accountData.key]])
+              }}
+            >
+              {account.account_name} ({account.corrected})
+            </div>
+          );
           let isPaginatedLocal = false;
           if(correctionsData.length > 50) isPaginatedLocal = {
             position: 'bottom',
@@ -486,7 +499,7 @@ const NatalyDreams = (props) => {
                   }
                   
                 </Flex>
-                <Flex gap='large'>
+                <Flex gap='large' >
                   <Radio.Group
                   value={valueCntsDf}
                     options={[
