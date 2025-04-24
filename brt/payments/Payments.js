@@ -45,7 +45,7 @@ const Payments = (props) => {
     bp1cPayments({
       account_id: child_account.data.id,
       method: 'GET',
-      created_from: dateToGregorian(dayjs().year(2015).month(1).date(1).toDate()),
+      created_from: dateToGregorian(dayjs().year(2018).month(1).date(1).toDate()),
       created_to: dateToGregorian(dayjs().toDate()),
     })
       .then((resp) => {
