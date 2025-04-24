@@ -90,7 +90,7 @@ const AccountContactApplicationsTable = (props) => {
       req_data.type = radioTypeCheck;
     }
     if (selectedUserId && selectedUserId !== false) {
-      req_data.owner_id = 'zuser-' + selectedUserId.replace('zuser-','');
+      req_data.owner_id = 'zuser-' + selectedUserId.replace('zuser-', '');
     }
     if (load_type) {
       req_data.load_type = load_type;
