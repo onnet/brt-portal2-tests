@@ -3,7 +3,7 @@ import styles from '@/pages/brt-portal/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import { PageContainer } from '@ant-design/pro-components';
-import { Button, Card, DatePicker, Switch, Table, Flex, Collapse, Radio, Tooltip } from 'antd';
+import { Button, Card, DatePicker, Switch, Table, Flex, Collapse, Radio, Tooltip, Spin } from 'antd';
 import dayjs from 'dayjs';
 import 'dayjs/locale/ru'
 import quarterOfYear from 'dayjs/plugin/quarterOfYear';
@@ -13,6 +13,7 @@ import { useMediaQuery } from 'react-responsive';
 import { connect, getDvaApp, history, useIntl } from 'umi';
 import PageContainerExtra from '../components/PageContainerExtra';
 import DownloadCorrectionsPDF from './DownloadCorrectionsPDF';
+import { CheckOutlined, RightOutlined, DownOutlined } from '@ant-design/icons';
 
 const NatalyDreams = (props) => {
   const { settings, kz_account, brt_account, authority } = props;
@@ -23,20 +24,19 @@ const NatalyDreams = (props) => {
   dayjs.extend(quarterOfYear);
 	dayjs.locale('ru');
 
-
   const [isPaginated, setIsPaginated] = useState({
     position: 'bottom',
     defaultPageSize: 50,
     showSizeChanger: true,
     pageSizeOptions: ['50', '100', '500'],
   });
-
+  
   const [corrections, setCorrections] = useState([]);
   const [dataSource, setDataSource] = useState([]);
   const [dataSales, setDataSales] = useState([]);
-  const [dataSourceLoading, setDataSourceLoading] = useState(false);
   const [isAccountDetailsDrawerIdVisible, setIsAccountDetailsDrawerIdVisible] = useState(false);
   const [selectedAccountId, setSelectedAccountId] = useState(false);
+  const [dataSourceLoading, setDataSourceLoading] = useState(true);
   const [selectedYearMonth, setSelectedYearMonth] = useState(dayjs().startOf('month'));
   const [createdFrom, setCreatedFrom] = useState(dayjs().startOf('month'));
   const [createdTo, setCreatedTo] = useState(dayjs().endOf('month'));
@@ -46,12 +46,19 @@ const NatalyDreams = (props) => {
   const [allDfAccountsData, setAllDfAccountsData] = useState([]);
   const [valueCntsDf, setValueCntsDf] = useState('cnts');
   const [tableHeader, setTableHeader] = useState([]);
-
+  const [defaultActiveKey, setDefaultActiveKey] = useState([0]);
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
 
   useEffect(() => {
     if (kz_account.data) SetSalesState();
   }, [kz_account, authority, createdFrom, createdTo]);
+
+  useEffect(() => {
+    makeAllData(allCorrectionResp);
+  }, [defaultActiveKey]);
+
+  useEffect(() => {
+  }, [dataSourceLoading]);
 
   useEffect(() => {
    const LineName = valueCntsDf === 'cnts' ?
@@ -84,8 +91,13 @@ const NatalyDreams = (props) => {
     makeAllData(allCorrectionResp);
   }, [valueCntsDf]);
 
-  function SetSalesState() {
+  const SetSalesState = () => {
     setDataSourceLoading(true);
+    console.log('dataSourceLoading: ', dataSourceLoading);
+    setAllCorrectionResp([]);
+    makeAllData([]);
+    setDataSales([]);
+    setDataSource([]);
     zbrtDailyFeesState({
       account_id: kz_account.data?.id,
       method: 'GET',
@@ -96,10 +108,8 @@ const NatalyDreams = (props) => {
         console.log('zbrtDailyFeesState: ', resp);
         setDataSales(resp.data);
         setDataSource(resp.data);
-        setDataSourceLoading(false);
       })
       .catch(() => console.log('Oops errors!'));
-
     zbrtCorrections({
       account_id: kz_account.data?.id,
       method: 'GET',
@@ -107,13 +117,36 @@ const NatalyDreams = (props) => {
     })
       .then((resp) => {
         console.log('zbrtCorrections: ', resp);
-        setAllCorrectionResp(resp.data);
-        makeAllData(resp.data);
-        
+        if(resp.data) {
+          setAllCorrectionResp(resp.data);
+          makeAllData(resp.data);
+        } else {
+          setAllCorrectionResp([]);
+          makeAllData([]);
+        }
         // setDataSource(resp.data);
-        // setDataSourceLoading(false);
+        setDataSourceLoading(false);
       })
       .catch((e) => console.log('Oops errors! ', e));
+    setDataSourceLoading(false);
+  }
+
+  const calcDefaultActiveKey = () => {
+    let active = [];
+    if(defaultActiveKey.length > 1) {
+      active.push(0);
+      setDefaultActiveKey([0])
+    } else if(valueCntsDf === 'cnts') {
+      for (let i=0; i<allCntsAccountsData.length;i++) {
+        active.push(i);
+      }
+      setDefaultActiveKey(active);
+    } else {
+      for (let i=0; i<allDfAccountsData.length;i++) {
+        active.push(i);
+      }
+      setDefaultActiveKey(active);
+    }
   }
 
   const makeAllData = (RespData) => {
@@ -148,7 +181,20 @@ const NatalyDreams = (props) => {
           })
           accountData.corrections_data = correctionsData;
           accountData.key = index;
-          accountData.label = `${account.account_name} (${account.corrected})`;
+          accountData.label = (
+            <div style={{width:'100%', padding: '10px', margin: '-10px'}}
+              onClick={() => {
+                console.log("click-click", accountData.key);
+                console.log("click-defaultActiveKey", defaultActiveKey);
+                if(defaultActiveKey.includes(accountData.key))
+                  setDefaultActiveKey(defaultActiveKey.filter((key) => accountData.key !== key))
+                else 
+                  setDefaultActiveKey([...defaultActiveKey, ...[accountData.key]])
+              }}
+            >
+              {account.account_name} ({account.corrected})
+            </div>
+          );
           let isPaginatedLocal = false;
           if(correctionsData.length > 50) isPaginatedLocal = {
             position: 'bottom',
@@ -203,7 +249,20 @@ const NatalyDreams = (props) => {
           })
           accountData.corrections_data = correctionsData;
           accountData.key = index;
-          accountData.label = `${account.account_name} (${account.corrected})`;
+          accountData.label = (
+            <div style={{width:'100%', padding: '10px', margin: '-10px'}}
+              onClick={() => {
+                console.log("click-click", accountData.key);
+                console.log("click-defaultActiveKey", defaultActiveKey);
+                if(defaultActiveKey.includes(accountData.key))
+                  setDefaultActiveKey(defaultActiveKey.filter((key) => accountData.key !== key))
+                else 
+                  setDefaultActiveKey([...defaultActiveKey, ...[accountData.key]])
+              }}
+            >
+              {account.account_name} ({account.corrected})
+            </div>
+          );
           let isPaginatedLocal = false;
           if(correctionsData.length > 50) isPaginatedLocal = {
             position: 'bottom',
@@ -260,6 +319,7 @@ const NatalyDreams = (props) => {
       setCreatedFrom(value.clone().startOf('month'));
       setCreatedTo(value.clone().endOf('month'));
       setSelectedYearMonth(value.clone().startOf('month'));
+      setDataSourceLoading(true);
     }
   }
 
@@ -395,44 +455,60 @@ const NatalyDreams = (props) => {
   return (
     <PageContainer
       breadcrumb={false}
-      title={formatMessage({ id: 'menu.dbsync.corrections', defaultMessage: 'Corrections' })}
+      title={`${formatMessage({ id: 'menu.dbsync.corrections', defaultMessage: 'Corrections' })}
+        ${
+        formatMessage({ id: 'core.Corrections.AboutCorrections', defaultMessage: ' of containers of OOO «TLC «Beliy Rast» at' })
+      } ${selectedYearMonth.format('MMMM')}
+        ${selectedYearMonth.format('YYYY')}`}
+    //  title={formatMessage({ id: 'menu.dbsync.corrections', defaultMessage: 'Corrections' })}
       extra={<PageContainerExtra />}
       key="pagewrapper"
     >
       <Fragment>
-        <Card hoverable className={styles.card} {...cardProps}>
+        <Card hoverable className={styles.card}
+          {...cardProps}
+        >
           <Card.Meta
             title={
               <Flex gap='large' justify='space-between'>
                 <Flex gap='small'>
-                  <DownloadCorrectionsPDF
-                    style={{ cursor: 'pointer' }}
-                    account_id={kz_account.data?.id}
-                    doc_id={`all_accounts_corrections_${selectedYearMonth.format('YYYYMM')}`}
-                    filename={`all_cnts_corrections_report_${selectedYearMonth.format('YYYYMM')}.pdf`}
-                    type={formatMessage({
-                      id: 'core.Corrections.Conts_Corrections',
-                      defaultMessage: 'Containers Corrections',
-                    })}
-                  />
-                  <DownloadCorrectionsPDF
-                    style={{ cursor: 'pointer' }}
-                    account_id={kz_account.data?.id}
-                    doc_id={`all_accounts_corrections_${selectedYearMonth.format('YYYYMM')}`}
-                    filename={`all_df_corrections_report_${selectedYearMonth.format('YYYYMM')}.pdf`}
-                    type={formatMessage({
-                      id: 'core.Corrections.DF_Corrections',
-                      defaultMessage: 'DF Corrections',
-                    })}
-                  />
                   <DatePicker
                     style={{ marginLeft: '1em' }}
                     onChange={onMonthChange}
                     picker="month"
                     value={selectedYearMonth}
                   />
+                  {valueCntsDf === 'cnts' ?
+                    allCorrectionResp?.cnts_corrections?.corrected > 0 ?
+                      <DownloadCorrectionsPDF
+                        style={{ cursor: 'pointer' }}
+                        account_id={kz_account.data?.id}
+                        doc_id={`all_accounts_corrections_${selectedYearMonth.format('YYYYMM')}`}
+                        filename={`all_cnts_corrections_report_${selectedYearMonth.format('YYYYMM')}.pdf`}
+                        type={formatMessage({
+                          id: 'core.Corrections.Conts_Corrections',
+                          defaultMessage: 'Containers Corrections',
+                        })}
+                      />
+                      : <></>
+                    :
+                    allCorrectionResp?.df_corrections?.corrected > 0 ?
+                      <DownloadCorrectionsPDF
+                        style={{ cursor: 'pointer' }}
+                        account_id={kz_account.data?.id}
+                        doc_id={`all_accounts_corrections_${selectedYearMonth.format('YYYYMM')}`}
+                        filename={`all_df_corrections_report_${selectedYearMonth.format('YYYYMM')}.pdf`}
+                        type={formatMessage({
+                          id: 'core.Corrections.DF_Corrections',
+                          defaultMessage: 'DF Corrections',
+                        })}
+                      />
+                      : <></>
+                  }
+                  
                 </Flex>
-                <Radio.Group
+                <Flex gap='large' >
+                  <Radio.Group
                   value={valueCntsDf}
                     options={[
                       { value: 'cnts', label: "Containers" },
@@ -440,6 +516,17 @@ const NatalyDreams = (props) => {
                     ]}
                     onChange={cnts_df_change}
                 />
+                <Tooltip title={
+                  formatMessage({
+                    id: 'core.Corrections.ExpandAll',
+                    defaultMessage: 'Expand / Unexpand All',
+                  })
+                }>
+                  <CheckOutlined
+                    onClick={calcDefaultActiveKey}
+                  />
+                </Tooltip>
+                </Flex>
                 
 
             {/*    <p style={{ float: 'right', display: 'inline-flex' }}>
@@ -473,27 +560,27 @@ const NatalyDreams = (props) => {
             ""}
           />
         </Card>
-
-        {allCorrectionResp.cnts_corrections?.corrected > 0 ?
+        {dataSourceLoading ?
+          <Flex vertical style={{width: '100%'}}>
+            <Spin />
+          </Flex> :
+        allCorrectionResp?.cnts_corrections?.corrected > 0 ?
           <Flex vertical style={{width: '100%'}}>
             <h3 style={{textAlign: 'center', paddingBottom: '0.5em', width: '100%'}}>
               <Flex wrap gap='small'>
                 {`${
-                  formatMessage({ id: 'core.Corrections.ReportAboutCorrections', defaultMessage: 'Report about corrections of containers of OOO «TLC «Beliy Rast» at' })
-                } ${selectedYearMonth.format('MMMM')}
-                  ${selectedYearMonth.format('YYYY')} ${
-                    formatMessage({ id: 'core.Corrections.From', defaultMessage: 'from' })
-                  }`}
+                  formatMessage({
+                    id: 'core.Corrections.ReportAboutCorrections',
+                    defaultMessage: 'The report was complited on' })
+                }`}
                 {allCorrectionResp.modified ?  
-                  <Moment format="DD-MM-YYYY">{gregorianToDate(allCorrectionResp.modified)}</Moment>
+                  <Moment format="DD-MM-YYYY HH:mm">{gregorianToDate(allCorrectionResp.modified)}</Moment>
                   :
                   allCorrectionResp.created ?
-                    <Moment format="DD-MM-YYYY">{gregorianToDate(allCorrectionResp.created)}</Moment>
+                    <Moment format="DD-MM-YYYY HH:mm">{gregorianToDate(allCorrectionResp.created)}</Moment>
                     :
                     <></>
-                }
-                {formatMessage({ id: 'core.Corrections.Year', defaultMessage: 'year' })}
-                
+                }                
               </Flex>
             </h3>
 
@@ -529,10 +616,33 @@ const NatalyDreams = (props) => {
               )
             }
             <Collapse items={tableHeader} defaultActiveKey={['0']} />
-            <Collapse items={valueCntsDf === 'cnts' ? allCntsAccountsData : allDfAccountsData} defaultActiveKey={['0']} />
+        {/*      {defaultActiveKey.length > 1 ? */}
+              <Collapse
+                items={valueCntsDf === 'cnts' ? allCntsAccountsData : allDfAccountsData}
+                defaultActiveKey={[0]} 
+              //  collapsible={'icon'}
+                activeKey={defaultActiveKey}
+                expandIcon={(e) => {
+                  if(e.isActive) {
+                    return <DownOutlined onClick={() => {
+                      setDefaultActiveKey(defaultActiveKey.filter((key) => Number.parseInt(e.panelKey) !== key))
+                    }}/>
+                  } else 
+                  return <RightOutlined onClick={() => {
+                    setDefaultActiveKey([...defaultActiveKey, ...[Number.parseInt(e.panelKey)]])
+                  }}/>
+                }}
+              />
+        {/*        :
+              <Collapse
+                items={valueCntsDf === 'cnts' ? allCntsAccountsData : allDfAccountsData}
+                defaultActiveKey={[0]}
+                activeKey={defaultActiveKey}/>
+            } */}
           </Flex>
           : <></>
         }
+        
       </Fragment>
     </PageContainer>
   );

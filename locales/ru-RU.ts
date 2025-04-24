@@ -949,7 +949,9 @@ export default {
   'core.Corrections.DF_Corrections': 'Корректировки по ежедневным начислениям',
   'core.Corrections.Accrual': 'Начисление',
   'core.Corrections.Cause': 'Причина',
-  'core.Corrections.ReportAboutCorrections': 'Отчет о корректировках контейнеров ООО «ТЛЦ «Белый Раст» за',
+  'core.Corrections.ReportAboutCorrections': 'Отчет создан',
+  'core.Corrections.AboutCorrections': 'контейнеров за',
   'core.Corrections.From': 'от',
   'core.Corrections.Year': 'г.',
+  'core.Corrections.ExpandAll': 'Развернуть / Свернуть все',
 };
