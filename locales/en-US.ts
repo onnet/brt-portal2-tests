@@ -1021,7 +1021,8 @@ export default {
   'core.Corrections.DF_Corrections': 'Daily Fees Corrections',
   'core.Corrections.Accrual': 'Accrual',
   'core.Corrections.Cause': 'Cause',
-  'core.Corrections.ReportAboutCorrections': 'Report about corrections of containers of OOO «TLC «Beliy Rast» at',
+  'core.Corrections.ReportAboutCorrections': 'The report was complited on',
+  'core.Corrections.AboutCorrections': 'of containers at',
   'core.Corrections.From': 'from',
   'core.Corrections.Year': 'year',
 };
