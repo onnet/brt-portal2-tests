@@ -117,15 +117,15 @@ export function bp1cAttachment(params) {
 }
 
 export function bp1cPayments(params) {
-  return kzRequest(`${accountsUrl(params)}/zbrt_bp1c/payments${timeRange(params)}?page_size=100000`, params);
+  return kzRequest(`${accountsUrl(params)}/zbrt_bp1c/payments${timeRange(params)}&page_size=100000`, params);
 }
 
 export function bp1cRefunds(params) {
-  return kzRequest(`${accountsUrl(params)}/zbrt_bp1c/refunds${timeRange(params)}?page_size=100000`, params);
+  return kzRequest(`${accountsUrl(params)}/zbrt_bp1c/refunds${timeRange(params)}&page_size=100000`, params);
 }
 
 export function bp1cReconciliation(params) {
-  return kzRequest(`${accountsUrl(params)}/zbrt_bp1c/reconciliation${timeRange(params)}?page_size=100000`, params);
+  return kzRequest(`${accountsUrl(params)}/zbrt_bp1c/reconciliation${timeRange(params)}&page_size=100000`, params);
 }
 
 export function zbrtContracts(params) {
