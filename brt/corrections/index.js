@@ -4,7 +4,7 @@ import { cardProps } from '@/pages/brt-portal/utils/props';
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import { CheckOutlined, DownOutlined, RightOutlined } from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
-import { Card, Collapse, DatePicker, Flex, Radio, Spin, Table, Tooltip } from 'antd';
+import { Card, Collapse, DatePicker, Flex, Radio, Spin, Table, Tooltip, Checkbox } from 'antd';
 import dayjs from 'dayjs';
 import 'dayjs/locale/ru';
 import quarterOfYear from 'dayjs/plugin/quarterOfYear';
@@ -76,16 +76,26 @@ const NatalyDreams = (props) => {
         collapsible: 'disabled',
         showArrow: false,
         label: (
-          <Table
-            dataSource={correctionsDataHeader(LineName)}
-            rowKey="key"
-            showHeader={false}
-            columns={columns}
-            bordered
-            pagination={false}
-            size="small"
-            style={{ backgroundColor: 'white' }}
-          />
+          <Flex gap='small'>
+            <Tooltip
+              title={formatMessage({
+                id: 'core.Corrections.ExpandAll',
+                defaultMessage: 'Expand / Unexpand All',
+              })}
+            >
+              <Checkbox onClick={calcDefaultActiveKey} />
+            </Tooltip>
+            <Table
+              dataSource={correctionsDataHeader(LineName)}
+              rowKey="key"
+              showHeader={false}
+              columns={columns}
+              bordered
+              pagination={false}
+              size="small"
+              style={{ backgroundColor: 'white', width: '100%' }}
+            />
+          </Flex>
         ),
       },
     ]);
@@ -132,9 +142,9 @@ const NatalyDreams = (props) => {
     setDataSourceLoading(false);
   };
 
-  const calcDefaultActiveKey = () => {
+  const calcDefaultActiveKey = (value) => {
     let active = [];
-    if (defaultActiveKey.length > 1) {
+    if (!value.target.checked) {
       active.push(0);
       setDefaultActiveKey([0]);
     } else if (valueCntsDf === 'cnts') {
@@ -152,6 +162,7 @@ const NatalyDreams = (props) => {
 
   const makeAllData = (RespData) => {
     if (RespData.length > 0 || RespData.cnts_corrections) {
+      setDataSourceLoading(true);
       let allCntsAccountsDataLocal = [];
       let allDfAccountsDataLocal = [];
       RespData.cnts_corrections.corrs_list.map((account, index) => {
@@ -289,6 +300,7 @@ const NatalyDreams = (props) => {
         allDfAccountsDataLocal.push(accountData);
       });
       setAllDfAccountsData(allDfAccountsDataLocal);
+      setDataSourceLoading(false);
     }
   };
 
@@ -368,6 +380,7 @@ const NatalyDreams = (props) => {
       render: (text, record, index) => {
         return record.index;
       },
+      width: '3%'
     },
     {
       title: 'line_name',
@@ -380,6 +393,7 @@ const NatalyDreams = (props) => {
       render: (text, record, index) => {
         return record.line_name;
       },
+      width: '11%'
     },
     {
       title: 'fees_date',
@@ -405,6 +419,7 @@ const NatalyDreams = (props) => {
       render: (text, record, index) => {
         return record.reason_text;
       },
+      width: '25%'
     },
     {
       title: '',
@@ -414,6 +429,7 @@ const NatalyDreams = (props) => {
       render: (text, record, index) => {
         return record.comment;
       },
+      width: '25%'
     },
     {
       title: '',
@@ -423,6 +439,7 @@ const NatalyDreams = (props) => {
       render: (text, record, index) => {
         return record.last_name;
       },
+      width: '11%'
     },
   ];
 
@@ -525,14 +542,6 @@ const NatalyDreams = (props) => {
                     ]}
                     onChange={cnts_df_change}
                   />
-                  <Tooltip
-                    title={formatMessage({
-                      id: 'core.Corrections.ExpandAll',
-                      defaultMessage: 'Expand / Unexpand All',
-                    })}
-                  >
-                    <CheckOutlined onClick={calcDefaultActiveKey} />
-                  </Tooltip>
                 </Flex>
 
                 {/*    <p style={{ float: 'right', display: 'inline-flex' }}>
