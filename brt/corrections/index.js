@@ -2,9 +2,9 @@ import { zbrtCorrections, zbrtDailyFeesState } from '@/pages/brt-portal/services
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
-import { CheckOutlined, DownOutlined, RightOutlined } from '@ant-design/icons';
+import { DownOutlined, RightOutlined } from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
-import { Card, Collapse, DatePicker, Flex, Radio, Spin, Table, Tooltip, Checkbox } from 'antd';
+import { Card, Checkbox, Collapse, DatePicker, Flex, Radio, Spin, Table, Tooltip } from 'antd';
 import dayjs from 'dayjs';
 import 'dayjs/locale/ru';
 import quarterOfYear from 'dayjs/plugin/quarterOfYear';
@@ -76,7 +76,7 @@ const NatalyDreams = (props) => {
         collapsible: 'disabled',
         showArrow: false,
         label: (
-          <Flex gap='small'>
+          <Flex gap="small">
             <Tooltip
               title={formatMessage({
                 id: 'core.Corrections.ExpandAll',
@@ -380,7 +380,7 @@ const NatalyDreams = (props) => {
       render: (text, record, index) => {
         return record.index;
       },
-      width: '3%'
+      width: '3%',
     },
     {
       title: 'line_name',
@@ -393,7 +393,7 @@ const NatalyDreams = (props) => {
       render: (text, record, index) => {
         return record.line_name;
       },
-      width: '11%'
+      width: '11%',
     },
     {
       title: 'fees_date',
@@ -419,7 +419,7 @@ const NatalyDreams = (props) => {
       render: (text, record, index) => {
         return record.reason_text;
       },
-      width: '25%'
+      width: '25%',
     },
     {
       title: '',
@@ -429,7 +429,7 @@ const NatalyDreams = (props) => {
       render: (text, record, index) => {
         return record.comment;
       },
-      width: '25%'
+      width: '25%',
     },
     {
       title: '',
@@ -439,7 +439,7 @@ const NatalyDreams = (props) => {
       render: (text, record, index) => {
         return record.last_name;
       },
-      width: '11%'
+      width: '11%',
     },
   ];
 
