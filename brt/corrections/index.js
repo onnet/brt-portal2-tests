@@ -54,7 +54,6 @@ const NatalyDreams = (props) => {
   }, [kz_account, authority, createdFrom, createdTo]);
 
   useEffect(() => {
-    console.log(defaultActiveKey);
     makeAllData(allCorrectionResp);
   }, [defaultActiveKey]);
 
@@ -144,8 +143,6 @@ const NatalyDreams = (props) => {
   };
 
   const calcDefaultActiveKey = (value) => {
-    console.log(value.target.checked);
-    console.log(defaultActiveKey);
     let active = [];
     if (!value.target.checked) {
       active.push(0);

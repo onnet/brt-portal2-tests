@@ -638,7 +638,6 @@ const ContainerDrawerAutovizitData = (props) => {
       console.log('nonumbered_containers: ', nonumbered_containers);
       if (values.truck !== undefined && values.truck !== '')values.truck = truckNumberTranslit(values.truck);
       if (values.trailer !== undefined && values.trailer !== '') values.trailer = truckNumberTranslit(values.trailer);
-      console.log('values: ', values);
       const applicationDataBag = {
         //   data: {
         values: values,
