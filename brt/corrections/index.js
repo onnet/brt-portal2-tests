@@ -477,12 +477,21 @@ const NatalyDreams = (props) => {
   return (
     <PageContainer
       breadcrumb={false}
-      title={`${formatMessage({ id: 'menu.dbsync.corrections', defaultMessage: 'Corrections' })}
+      title={valueCntsDf === 'cnts' ?
+        `${formatMessage({ id: 'menu.dbsync.corrections', defaultMessage: 'Corrections' })}
         ${formatMessage({
           id: 'core.Corrections.AboutCorrections',
-          defaultMessage: ' of containers of OOO «TLC «Beliy Rast» at',
+          defaultMessage: ' of containers at',
         })} ${selectedYearMonth.format('MMMM')}
-        ${selectedYearMonth.format('YYYY')}`}
+        ${selectedYearMonth.format('YYYY')}`
+        :
+        `${formatMessage({ id: 'menu.dbsync.corrections', defaultMessage: 'Corrections' })}
+        ${formatMessage({
+          id: 'core.Corrections.AboutDfCorrections',
+          defaultMessage: ' of daily fees at',
+        })} ${selectedYearMonth.format('MMMM')}
+        ${selectedYearMonth.format('YYYY')}`
+      }
       //  title={formatMessage({ id: 'menu.dbsync.corrections', defaultMessage: 'Corrections' })}
       extra={<PageContainerExtra />}
       key="pagewrapper"
@@ -589,11 +598,11 @@ const NatalyDreams = (props) => {
                   defaultMessage: 'The report was complited on',
                 })}`}
                 {allCorrectionResp.modified ? (
-                  <Moment format="DD-MM-YYYY HH:mm">
+                  <Moment format="YYYY-MM-DD HH:mm">
                     {gregorianToDate(allCorrectionResp.modified)}
                   </Moment>
                 ) : allCorrectionResp.created ? (
-                  <Moment format="DD-MM-YYYY HH:mm">
+                  <Moment format="YYYY-MM-DD HH:mm">
                     {gregorianToDate(allCorrectionResp.created)}
                   </Moment>
                 ) : (
@@ -603,21 +612,37 @@ const NatalyDreams = (props) => {
             </h3>
 
             <p>
-              Кол-во контрагентов:{' '}
+              {formatMessage({
+                  id: 'core.Corrections.Counterparties',
+                  defaultMessage: 'Number of counterparties',
+              })}
               {valueCntsDf === 'cnts'
                 ? allCorrectionResp.cnts_corrections.accounts_with_corrections_amount
-                : allCorrectionResp.cnts_corrections.accounts_with_corrections_amount}{' '}
+                : allCorrectionResp.df_corrections.accounts_with_corrections_amount}{' '}
               шт.
             </p>
             <p>
-              Кол-во контейнеров:{' '}
+              {valueCntsDf === 'cnts' ?
+                formatMessage({
+                  id: 'core.Corrections.CounterContainers',
+                  defaultMessage: 'Number of Containers',
+                })
+                :
+                formatMessage({
+                  id: 'core.Corrections.CounterDocuments',
+                  defaultMessage: 'Number of Documents',
+                })
+              }
               {valueCntsDf === 'cnts'
                 ? allCorrectionResp.cnts_corrections.corrected
                 : allCorrectionResp.df_corrections.corrected}{' '}
               шт.
             </p>
             <p style={{ marginBottom: '10px' }}>
-              Кол-во корректировок:{' '}
+              {formatMessage({
+                  id: 'core.Corrections.CounterCorrections',
+                  defaultMessage: 'Number of Corrections',
+                })}
               {valueCntsDf === 'cnts'
                 ? allCorrectionResp.cnts_corrections.corrections_amount
                 : allCorrectionResp.df_corrections.corrections_amount}{' '}
