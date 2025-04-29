@@ -1164,6 +1164,20 @@ export function zbrtLastMileDeliveryApplicationDelivery(params) {
   );
 }
 
+export function zbrtTgbot(params) {
+  if(params.method === 'PUT')
+    return kzRequest(
+      `${accountsUrl(params)}/ztgbot/send_add_chat_to_telegram`,
+      params,
+    )
+  else {
+    return kzRequest(
+      `${accountsUrl(params)}/ztgbot`,
+      params,
+    )
+  }
+}
+
 export function zbrtCustomsWarehouseApplications(params) {
   if (params.method === 'PUT' || params.method === 'POST') {
     return kzRequest(`${accountsUrl(params)}/zbrt_customs_warehouse_applications`, params);
