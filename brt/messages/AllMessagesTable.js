@@ -1,16 +1,17 @@
 import HeaderSearch from '@/pages/brt-portal/components/HeaderSearch';
 import gh_styles from '@/pages/brt-portal/components/HeaderSearch/globhead.less';
-import { zbrtMessages } from '@/pages/brt-portal/services/zbrt';
+import { zbrtMessages, zbrtTgbot, } from '@/pages/brt-portal/services/zbrt';
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import { gregorianToDate, removeEmpty } from '@/pages/brt-portal/utils/subroutine';
-import { PlusCircleOutlined, UploadOutlined } from '@ant-design/icons';
+import { PlusCircleOutlined, UploadOutlined, SendOutlined } from '@ant-design/icons';
 import {
   Alert,
   Button,
   Card,
   Checkbox,
   Form,
+  Flex,
   Input,
   Radio,
   Switch,
@@ -77,6 +78,7 @@ const AllMessagesTable = (props) => {
   const [maybeBillingOnly, setMaybeBillingOnly] = useState('all_accounts');
   const [maybePortalUsers, setMaybePortalUsers] = useState('mailing_matrix');
   const [selectedMessageWasNotRead, setSelectedMessageWasNotRead] = useState(false);
+  const [telegramChatLink, setTelegramChatLink] = useState(false);
 
   const location = useLocation();
   const { pathname, search } = location;
@@ -147,6 +149,7 @@ const AllMessagesTable = (props) => {
       } else {
         setTextAreaValue('');
       }
+      getTelegramChat();
       RefreshState();
     }
   }, [kz_account, child_account, showAllMessages, showClosedMessages]);
@@ -182,6 +185,53 @@ const AllMessagesTable = (props) => {
     });
   }
 
+  const getTelegramChat =() => {
+    const account_id = counterpartAccountId
+    ? counterpartAccountId
+    : child_account.data?.id
+    ? child_account.data?.id
+    : kz_account.data?.id;
+    console.log("getTelegramChat: ", account_id);
+    if(account_id) {
+      zbrtTgbot({
+        account_id: account_id,
+        method: 'GET'
+      })
+        .then((resp) => {
+          if (resp.data?.chat_invite_link) {
+            setTelegramChatLink(resp)
+          } else {
+            setTelegramChatLink(false)
+          }
+        })
+        .catch((e) => console.log('getTelegramChat errors: ', e));
+    }
+  }
+  
+  const addTelegramChat =() => {
+    const account_id = counterpartAccountId
+    ? counterpartAccountId
+    : child_account.data?.id
+    ? child_account.data?.id
+    : kz_account.data?.id;
+    const data={
+      account_id: account_id
+    }
+    console.log("addTelegramChat: ", account_id);
+    if(account_id) {
+      zbrtTgbot({
+        account_id: account_id,
+        method: 'PUT',
+        data: data
+      })
+        .then((resp) => {
+          console.log('addTelegramChat resp: ', resp);
+          getTelegramChat();
+        })
+        .catch((e) => console.log('addTelegramChat errors: ', e));
+    }
+  }
+
   const onSearchChange = (value) => {
     console.log('Value: ', value);
     if (value.length > 1) {
@@ -193,6 +243,7 @@ const AllMessagesTable = (props) => {
       setDataSource(dataSales);
     }
   };
+
 
   const handlePagination = (e) => {
     if (e) {
@@ -445,6 +496,7 @@ const AllMessagesTable = (props) => {
         <Card.Meta
           title={
             <Fragment>
+              <Flex gap='middle'>
               {!isSmallDevice && brt_child_account?.data?.mdm_stakeholder?.name ? (
                 <span style={{ marginRight: '1em' }}>
                   {formatMessage({
@@ -480,7 +532,6 @@ const AllMessagesTable = (props) => {
                   />
                 </Tooltip>
               ) : null}
-
               <HeaderSearch
                 className={`${gh_styles.action} ${gh_styles.search}`}
                 style={{ marginLeft: '1em', display: 'inline-flex' }}
@@ -489,6 +540,30 @@ const AllMessagesTable = (props) => {
                 }}
                 onChange={onSearchChange}
               />
+              {kz_account?.data?.is_reseller && telegramChatLink === false ?
+                <Tooltip
+                  placement="bottom"
+                  title={formatMessage({
+                    id: 'core.add_telegram_btn',
+                    defaultMessage: 'add Telegram',
+                  })}
+                  arrow={{ pointAtCenter: true }}
+                  color={settings.primaryColor}
+                >
+                  <Button
+                    danger
+                    type="link"
+                    size="small"
+                    icon={<SendOutlined rotate={-45} style={{ color: settings.primaryColor }} />}
+                    onClick={() => {
+                      console.log('Add telegram clicked: ');
+                      addTelegramChat();
+                    }}
+                  />
+                </Tooltip>
+                : <></>
+              }
+              </Flex>
               <p style={{ float: 'right', display: 'inline-flex' }}>
                 {!isSmallDevice
                   ? `${formatMessage({

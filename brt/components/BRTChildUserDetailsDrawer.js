@@ -3,10 +3,11 @@ import {
   zbrtUser,
   zbrtUserBRT,
   zbrtUserVariables,
+  zbrtTgbot,
 } from '@/pages/brt-portal/services/zbrt';
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps, reactJsonProps } from '@/pages/brt-portal/utils/props';
-import { DeleteOutlined, EditOutlined, RedoOutlined, StopOutlined } from '@ant-design/icons';
+import { DeleteOutlined, EditOutlined, RedoOutlined, StopOutlined, SendOutlined } from '@ant-design/icons';
 import { Button, Card, Collapse, Drawer, Popconfirm, Space, Switch, Tooltip, message } from 'antd';
 import * as _ from 'lodash';
 import { useEffect, useState } from 'react';
@@ -22,6 +23,8 @@ const BRTChildUserDetailsDrawer = (props) => {
   const [roles, setRoles] = useState([]);
   const [zbrtUserVars, setZbrtUserVars] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [telegramChatLink, setTelegramChatLink] = useState(false);
+  const [telegramBotLink, setTelegramBotLink] = useState(false);
 
   const {
     settings,
@@ -47,6 +50,7 @@ const BRTChildUserDetailsDrawer = (props) => {
       RefreshState();
     }
     setIsLoading({});
+    getTelegramChat()
   }, [kz_account, selectedUser?.id]);
 
   function RefreshState() {
@@ -66,6 +70,29 @@ const BRTChildUserDetailsDrawer = (props) => {
     }
   }
 
+  const getTelegramChat =() => {
+      const account_id = child_account.data?.id
+      ? child_account.data?.id
+      : kz_account.data?.id;
+      console.log("getTelegramChat: ", account_id);
+      if(account_id) {
+        zbrtTgbot({
+          account_id: account_id,
+          method: 'GET'
+        })
+          .then((resp) => {
+            if (resp.data?.chat_invite_link) {
+              setTelegramChatLink(resp.data?.chat_invite_link);
+              setTelegramBotLink(resp.data?.chat_bot_link);
+            } else {
+              setTelegramChatLink(false);
+              setTelegramBotLink(false);
+            }
+          })
+          .catch((e) => console.log('getTelegramChat errors: ', e));
+      }
+  }
+  
   const gridStyle = {
     width: '50%',
     textAlign: 'center',
@@ -398,6 +425,28 @@ const BRTChildUserDetailsDrawer = (props) => {
               hidden={edited}
             />
           </Tooltip>
+          {kz_account?.data?.is_reseller && telegramChatLink !== false ?
+            <Tooltip
+              placement="bottom"
+              title={formatMessage({
+                id: 'core.add_telegram_btn',
+                defaultMessage: 'add Telegram',
+              })}
+              arrow={{ pointAtCenter: true }}
+              color={settings.primaryColor}
+            >
+              <Button
+                danger
+                type="link"
+                size="small"
+                icon={<SendOutlined rotate={-45} style={{ color: settings.primaryColor }} />}
+                onClick={() => {
+                  window.open(telegramBotLink + '/' + child_account.data.id + selectedUser?.id.replace('zuser-',''));//eg.history.push('/login');
+                }}
+              />
+            </Tooltip>
+            : <></>
+          }
         </Space>
       ) : (
         <></>
