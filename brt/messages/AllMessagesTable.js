@@ -1,17 +1,17 @@
 import HeaderSearch from '@/pages/brt-portal/components/HeaderSearch';
 import gh_styles from '@/pages/brt-portal/components/HeaderSearch/globhead.less';
-import { zbrtMessages, zbrtTgbot, } from '@/pages/brt-portal/services/zbrt';
+import { zbrtMessages, zbrtTgbot } from '@/pages/brt-portal/services/zbrt';
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import { gregorianToDate, removeEmpty } from '@/pages/brt-portal/utils/subroutine';
-import { PlusCircleOutlined, UploadOutlined, SendOutlined } from '@ant-design/icons';
+import { PlusCircleOutlined, SendOutlined, UploadOutlined } from '@ant-design/icons';
 import {
   Alert,
   Button,
   Card,
   Checkbox,
-  Form,
   Flex,
+  Form,
   Input,
   Radio,
   Switch,
@@ -185,44 +185,44 @@ const AllMessagesTable = (props) => {
     });
   }
 
-  const getTelegramChat =() => {
+  const getTelegramChat = () => {
     const account_id = counterpartAccountId
-    ? counterpartAccountId
-    : child_account.data?.id
-    ? child_account.data?.id
-    : kz_account.data?.id;
-    console.log("getTelegramChat: ", account_id);
-    if(account_id) {
+      ? counterpartAccountId
+      : child_account.data?.id
+      ? child_account.data?.id
+      : kz_account.data?.id;
+    console.log('getTelegramChat: ', account_id);
+    if (account_id) {
       zbrtTgbot({
         account_id: account_id,
-        method: 'GET'
+        method: 'GET',
       })
         .then((resp) => {
           if (resp.data?.chat_invite_link) {
-            setTelegramChatLink(resp)
+            setTelegramChatLink(resp);
           } else {
-            setTelegramChatLink(false)
+            setTelegramChatLink(false);
           }
         })
         .catch((e) => console.log('getTelegramChat errors: ', e));
     }
-  }
-  
-  const addTelegramChat =() => {
+  };
+
+  const addTelegramChat = () => {
     const account_id = counterpartAccountId
-    ? counterpartAccountId
-    : child_account.data?.id
-    ? child_account.data?.id
-    : kz_account.data?.id;
-    const data={
-      account_id: account_id
-    }
-    console.log("addTelegramChat: ", account_id);
-    if(account_id) {
+      ? counterpartAccountId
+      : child_account.data?.id
+      ? child_account.data?.id
+      : kz_account.data?.id;
+    const data = {
+      account_id: account_id,
+    };
+    console.log('addTelegramChat: ', account_id);
+    if (account_id) {
       zbrtTgbot({
         account_id: account_id,
         method: 'PUT',
-        data: data
+        data: data,
       })
         .then((resp) => {
           console.log('addTelegramChat resp: ', resp);
@@ -230,7 +230,7 @@ const AllMessagesTable = (props) => {
         })
         .catch((e) => console.log('addTelegramChat errors: ', e));
     }
-  }
+  };
 
   const onSearchChange = (value) => {
     console.log('Value: ', value);
@@ -243,7 +243,6 @@ const AllMessagesTable = (props) => {
       setDataSource(dataSales);
     }
   };
-
 
   const handlePagination = (e) => {
     if (e) {
@@ -496,73 +495,76 @@ const AllMessagesTable = (props) => {
         <Card.Meta
           title={
             <Fragment>
-              <Flex gap='middle'>
-              {!isSmallDevice && brt_child_account?.data?.mdm_stakeholder?.name ? (
-                <span style={{ marginRight: '1em' }}>
-                  {formatMessage({
-                    id: 'core.Messages',
-                    defaultMessage: 'Messages',
-                  })}
-                </span>
-              ) : null}
+              <Flex gap="middle">
+                {!isSmallDevice && brt_child_account?.data?.mdm_stakeholder?.name ? (
+                  <span style={{ marginRight: '1em' }}>
+                    {formatMessage({
+                      id: 'core.Messages',
+                      defaultMessage: 'Messages',
+                    })}
+                  </span>
+                ) : null}
 
-              {(child_account.data?.id ||
-                !kz_login?.data?.is_reseller ||
-                brt_user?.roles?.includes('broadcast_messaging')) &&
-              addMessageHidden &&
-              authority?.currentAuthority?.includes('allow_update_requests') ? (
-                <Tooltip
-                  placement="bottom"
-                  title={formatMessage({
-                    id: 'core.add_message_btn',
-                    defaultMessage: 'add message',
-                  })}
-                  arrow={{ pointAtCenter: true }}
-                  color={settings.primaryColor}
-                >
-                  <Button
-                    danger
-                    type="link"
-                    size="small"
-                    icon={<PlusCircleOutlined style={{ color: settings.primaryColor }} />}
-                    onClick={() => {
-                      console.log('Add message clicked: ');
-                      setAddMessageHidden(false);
-                    }}
-                  />
-                </Tooltip>
-              ) : null}
-              <HeaderSearch
-                className={`${gh_styles.action} ${gh_styles.search}`}
-                style={{ marginLeft: '1em', display: 'inline-flex' }}
-                onSearch={(value) => {
-                  console.log('input', value);
-                }}
-                onChange={onSearchChange}
-              />
-              {kz_account?.data?.is_reseller && telegramChatLink === false ?
-                <Tooltip
-                  placement="bottom"
-                  title={formatMessage({
-                    id: 'core.add_telegram_btn',
-                    defaultMessage: 'add Telegram',
-                  })}
-                  arrow={{ pointAtCenter: true }}
-                  color={settings.primaryColor}
-                >
-                  <Button
-                    danger
-                    type="link"
-                    size="small"
-                    icon={<SendOutlined rotate={-45} style={{ color: settings.primaryColor }} />}
-                    onClick={() => {
-                      console.log('Add telegram clicked: ');
-                      addTelegramChat();
-                    }}
-                  />
-                </Tooltip>
-                : <></>
-              }
+                {(child_account.data?.id ||
+                  !kz_login?.data?.is_reseller ||
+                  brt_user?.roles?.includes('broadcast_messaging')) &&
+                addMessageHidden &&
+                authority?.currentAuthority?.includes('allow_update_requests') ? (
+                  <Tooltip
+                    placement="bottom"
+                    title={formatMessage({
+                      id: 'core.add_message_btn',
+                      defaultMessage: 'add message',
+                    })}
+                    arrow={{ pointAtCenter: true }}
+                    color={settings.primaryColor}
+                  >
+                    <Button
+                      danger
+                      type="link"
+                      size="small"
+                      icon={<PlusCircleOutlined style={{ color: settings.primaryColor }} />}
+                      onClick={() => {
+                        console.log('Add message clicked: ');
+                        setAddMessageHidden(false);
+                      }}
+                    />
+                  </Tooltip>
+                ) : null}
+                <HeaderSearch
+                  className={`${gh_styles.action} ${gh_styles.search}`}
+                  style={{ marginLeft: '1em', display: 'inline-flex' }}
+                  onSearch={(value) => {
+                    console.log('input', value);
+                  }}
+                  onChange={onSearchChange}
+                />
+                {authority?.currentAuthority?.includes('show_tech_details') &&
+                kz_account?.data?.is_reseller &&
+                telegramChatLink === false ? (
+                  <Tooltip
+                    placement="bottom"
+                    title={formatMessage({
+                      id: 'core.add_telegram_btn',
+                      defaultMessage: 'add Telegram',
+                    })}
+                    arrow={{ pointAtCenter: true }}
+                    color={settings.primaryColor}
+                  >
+                    <Button
+                      danger
+                      type="link"
+                      size="small"
+                      icon={<SendOutlined rotate={-45} style={{ color: settings.primaryColor }} />}
+                      onClick={() => {
+                        console.log('Add telegram clicked: ');
+                        addTelegramChat();
+                      }}
+                    />
+                  </Tooltip>
+                ) : (
+                  <></>
+                )}
               </Flex>
               <p style={{ float: 'right', display: 'inline-flex' }}>
                 {!isSmallDevice

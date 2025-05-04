@@ -1031,5 +1031,5 @@ export default {
   'core.Corrections.From': 'from',
   'core.Corrections.Year': 'year',
   'core.Corrections.ExpandAll': 'Expand / Unexpand All',
-  'core.add_telegram_btn': 'Connect with Telegram'
+  'core.add_telegram_btn': 'Connect with Telegram',
 };

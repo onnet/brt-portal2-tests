@@ -959,5 +959,5 @@ export default {
   'core.Corrections.From': 'от',
   'core.Corrections.Year': 'г.',
   'core.Corrections.ExpandAll': 'Развернуть / Свернуть все',
-  'core.add_telegram_btn': 'Подключить Телеграм'
+  'core.add_telegram_btn': 'Подключить Телеграм',
 };

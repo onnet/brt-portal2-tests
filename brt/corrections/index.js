@@ -477,15 +477,15 @@ const NatalyDreams = (props) => {
   return (
     <PageContainer
       breadcrumb={false}
-      title={valueCntsDf === 'cnts' ?
-        `${formatMessage({ id: 'menu.dbsync.corrections', defaultMessage: 'Corrections' })}
+      title={
+        valueCntsDf === 'cnts'
+          ? `${formatMessage({ id: 'menu.dbsync.corrections', defaultMessage: 'Corrections' })}
         ${formatMessage({
           id: 'core.Corrections.AboutCorrections',
           defaultMessage: ' of containers at',
         })} ${selectedYearMonth.format('MMMM')}
         ${selectedYearMonth.format('YYYY')}`
-        :
-        `${formatMessage({ id: 'menu.dbsync.corrections', defaultMessage: 'Corrections' })}
+          : `${formatMessage({ id: 'menu.dbsync.corrections', defaultMessage: 'Corrections' })}
         ${formatMessage({
           id: 'core.Corrections.AboutDfCorrections',
           defaultMessage: ' of daily fees at',
@@ -613,8 +613,8 @@ const NatalyDreams = (props) => {
 
             <p>
               {formatMessage({
-                  id: 'core.Corrections.Counterparties',
-                  defaultMessage: 'Number of counterparties',
+                id: 'core.Corrections.Counterparties',
+                defaultMessage: 'Number of counterparties',
               })}
               {valueCntsDf === 'cnts'
                 ? allCorrectionResp.cnts_corrections.accounts_with_corrections_amount
@@ -622,17 +622,15 @@ const NatalyDreams = (props) => {
               шт.
             </p>
             <p>
-              {valueCntsDf === 'cnts' ?
-                formatMessage({
-                  id: 'core.Corrections.CounterContainers',
-                  defaultMessage: 'Number of Containers',
-                })
-                :
-                formatMessage({
-                  id: 'core.Corrections.CounterDocuments',
-                  defaultMessage: 'Number of Documents',
-                })
-              }
+              {valueCntsDf === 'cnts'
+                ? formatMessage({
+                    id: 'core.Corrections.CounterContainers',
+                    defaultMessage: 'Number of Containers',
+                  })
+                : formatMessage({
+                    id: 'core.Corrections.CounterDocuments',
+                    defaultMessage: 'Number of Documents',
+                  })}
               {valueCntsDf === 'cnts'
                 ? allCorrectionResp.cnts_corrections.corrected
                 : allCorrectionResp.df_corrections.corrected}{' '}
@@ -640,9 +638,9 @@ const NatalyDreams = (props) => {
             </p>
             <p style={{ marginBottom: '10px' }}>
               {formatMessage({
-                  id: 'core.Corrections.CounterCorrections',
-                  defaultMessage: 'Number of Corrections',
-                })}
+                id: 'core.Corrections.CounterCorrections',
+                defaultMessage: 'Number of Corrections',
+              })}
               {valueCntsDf === 'cnts'
                 ? allCorrectionResp.cnts_corrections.corrections_amount
                 : allCorrectionResp.df_corrections.corrections_amount}{' '}
