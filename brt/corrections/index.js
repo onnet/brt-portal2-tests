@@ -1,4 +1,4 @@
-import { zbrtCorrections, zbrtDailyFeesState } from '@/pages/brt-portal/services/zbrt';
+import { zbrtCorrections } from '@/pages/brt-portal/services/zbrt';
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
@@ -111,21 +111,6 @@ const NatalyDreams = (props) => {
     console.log('dataSourceLoading: ', dataSourceLoading);
     setAllCorrectionResp({});
     makeAllData({});
-/*    setDataSales([]);
-    setDataSource([]);
-    zbrtDailyFeesState({
-      account_id: kz_account.data?.id,
-      method: 'GET',
-      created_from: dateToGregorian(createdFrom.add(3, 'hours').toDate()),
-      created_to: dateToGregorian(createdTo.add(3, 'hours').toDate()),
-    })
-      .then((resp) => {
-        console.log('zbrtDailyFeesState: ', resp);
-        setDataSales(resp.data);
-        setDataSource(resp.data);
-      })
-      .catch(() => console.log('Oops errors!'));
-*/
     zbrtCorrections({
       account_id: kz_account.data?.id,
       method: 'GET',

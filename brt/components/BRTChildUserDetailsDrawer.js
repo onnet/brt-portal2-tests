@@ -447,7 +447,7 @@ const BRTChildUserDetailsDrawer = (props) => {
                 onClick={() => {
                   window.open(
                     telegramBotLink +
-                      '/' +
+                      '?start=' +
                       child_account.data.id +
                       selectedUser?.id.replace('zuser-', ''),
                   ); //eg.history.push('/login');
