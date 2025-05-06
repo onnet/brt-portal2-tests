@@ -32,8 +32,8 @@ const NatalyDreams = (props) => {
   });
 
   const [corrections, setCorrections] = useState([]);
-  const [dataSource, setDataSource] = useState([]);
-  const [dataSales, setDataSales] = useState([]);
+//  const [dataSource, setDataSource] = useState([]);
+//  const [dataSales, setDataSales] = useState([]);
   const [isAccountDetailsDrawerIdVisible, setIsAccountDetailsDrawerIdVisible] = useState(false);
   const [selectedAccountId, setSelectedAccountId] = useState(false);
   const [dataSourceLoading, setDataSourceLoading] = useState(true);
@@ -45,8 +45,9 @@ const NatalyDreams = (props) => {
   const [allCntsAccountsData, setAllCntsAccountsData] = useState([]);
   const [allDfAccountsData, setAllDfAccountsData] = useState([]);
   const [valueCntsDf, setValueCntsDf] = useState('cnts');
+  const [getData, setGetData] = useState(0);
   const [tableHeader, setTableHeader] = useState([]);
-  const [defaultActiveKey, setDefaultActiveKey] = useState([0]);
+  const [defaultActiveKey, setDefaultActiveKey] = useState([]);
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
 
   useEffect(() => {
@@ -60,6 +61,7 @@ const NatalyDreams = (props) => {
   useEffect(() => {}, [dataSourceLoading]);
 
   useEffect(() => {
+    console.log(valueCntsDf, getData);
     const LineName =
       valueCntsDf === 'cnts'
         ? formatMessage({
@@ -70,6 +72,7 @@ const NatalyDreams = (props) => {
             id: 'core.Contract',
             defaultMessage: 'Contract',
           });
+    makeAllData(allCorrectionResp);
     setTableHeader([
       {
         key: '',
@@ -83,7 +86,9 @@ const NatalyDreams = (props) => {
                 defaultMessage: 'Expand / Unexpand All',
               })}
             >
-              <Checkbox onClick={calcDefaultActiveKey} />
+              <Checkbox onClick={(e) => {
+                calcDefaultActiveKey(e.target.checked)
+              }} />
             </Tooltip>
             <Table
               dataSource={correctionsDataHeader(LineName)}
@@ -99,15 +104,14 @@ const NatalyDreams = (props) => {
         ),
       },
     ]);
-    makeAllData(allCorrectionResp);
-  }, [valueCntsDf]);
+  }, [valueCntsDf, getData]);
 
   const SetSalesState = () => {
     setDataSourceLoading(true);
     console.log('dataSourceLoading: ', dataSourceLoading);
-    setAllCorrectionResp([]);
-    makeAllData([]);
-    setDataSales([]);
+    setAllCorrectionResp({});
+    makeAllData({});
+/*    setDataSales([]);
     setDataSource([]);
     zbrtDailyFeesState({
       account_id: kz_account.data?.id,
@@ -121,6 +125,7 @@ const NatalyDreams = (props) => {
         setDataSource(resp.data);
       })
       .catch(() => console.log('Oops errors!'));
+*/
     zbrtCorrections({
       account_id: kz_account.data?.id,
       method: 'GET',
@@ -131,9 +136,11 @@ const NatalyDreams = (props) => {
         if (resp.data) {
           setAllCorrectionResp(resp.data);
           makeAllData(resp.data);
+          setGetData(getData + 1);
         } else {
-          setAllCorrectionResp([]);
-          makeAllData([]);
+          setAllCorrectionResp({});
+          makeAllData({});
+          setGetData(getData + 1);
         }
         // setDataSource(resp.data);
         setDataSourceLoading(false);
@@ -143,10 +150,11 @@ const NatalyDreams = (props) => {
   };
 
   const calcDefaultActiveKey = (value) => {
+    setGetData(getData + 1);
     let active = [];
-    if (!value.target.checked) {
-      active.push(0);
-      setDefaultActiveKey([0]);
+    if (!value) {
+    //  active.push(0);
+      setDefaultActiveKey([]);
     } else if (valueCntsDf === 'cnts') {
       for (let i = 0; i < allCntsAccountsData.length; i++) {
         active.push(i);
@@ -161,7 +169,7 @@ const NatalyDreams = (props) => {
   };
 
   const makeAllData = (RespData) => {
-    if (RespData.length > 0 || RespData.cnts_corrections) {
+    if (RespData.cnts_corrections) {
       setDataSourceLoading(true);
       let allCntsAccountsDataLocal = [];
       let allDfAccountsDataLocal = [];
@@ -338,9 +346,9 @@ const NatalyDreams = (props) => {
     }
   }
 
-  const stakeholder_filters = [
-    ...new Map(dataSource?.map((item) => [item['stakeholder_name'], item])).values(),
-  ].map((rec) => ({ text: rec.stakeholder_name, value: rec.stakeholder_name }));
+//  const stakeholder_filters = [
+//    ...new Map(dataSource?.map((item) => [item['stakeholder_name'], item])).values(),
+//  ].map((rec) => ({ text: rec.stakeholder_name, value: rec.stakeholder_name }));
 
   const columns = [
     {
@@ -661,11 +669,11 @@ const NatalyDreams = (props) => {
                     </p>
                   </span>
                 ))}
-            <Collapse items={tableHeader} defaultActiveKey={['0']} />
+            <Collapse items={tableHeader} defaultActiveKey={[]} />
             {/*      {defaultActiveKey.length > 1 ? */}
             <Collapse
               items={valueCntsDf === 'cnts' ? allCntsAccountsData : allDfAccountsData}
-              defaultActiveKey={[0]}
+              defaultActiveKey={[]}
               //  collapsible={'icon'}
               activeKey={defaultActiveKey}
               expandIcon={(e) => {
