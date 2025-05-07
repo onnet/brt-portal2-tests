@@ -4,7 +4,7 @@ import { zbrtMessages, zbrtTgbot } from '@/pages/brt-portal/services/zbrt';
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import { gregorianToDate, removeEmpty } from '@/pages/brt-portal/utils/subroutine';
-import { PlusCircleOutlined, SendOutlined, UploadOutlined } from '@ant-design/icons';
+import { PlusCircleOutlined, SendOutlined, UploadOutlined, ReloadOutlined } from '@ant-design/icons';
 import {
   Alert,
   Button,
@@ -396,6 +396,9 @@ const AllMessagesTable = (props) => {
 
   const onMessageDrawerClose = () => {
     setIsMessageDrawerVisible(false);
+    setSelectedAccountId(false);
+    setSelectedMessageId(false);
+    setSelectedMessageWasNotRead(false);
   };
 
   const handleSubjectChange = (e) => {
@@ -539,7 +542,9 @@ const AllMessagesTable = (props) => {
                   }}
                   onChange={onSearchChange}
                 />
+                <ReloadOutlined style={{color: settings.primaryColor}} onClick={RefreshState} />
                 {authority?.currentAuthority?.includes('show_tech_details') &&
+                child_account.data &&
                 kz_account?.data?.is_reseller &&
                 telegramChatLink === false ? (
                   <Tooltip
