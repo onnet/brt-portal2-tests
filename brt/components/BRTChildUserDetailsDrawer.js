@@ -429,34 +429,6 @@ const BRTChildUserDetailsDrawer = (props) => {
               hidden={edited}
             />
           </Tooltip>
-          {kz_account?.data?.is_reseller && telegramChatLink !== false ? (
-            <Tooltip
-              placement="bottom"
-              title={formatMessage({
-                id: 'core.add_telegram_btn',
-                defaultMessage: 'add Telegram',
-              })}
-              arrow={{ pointAtCenter: true }}
-              color={settings.primaryColor}
-            >
-              <Button
-                danger
-                type="link"
-                size="small"
-                icon={<SendOutlined rotate={-45} style={{ color: settings.primaryColor }} />}
-                onClick={() => {
-                  window.open(
-                    telegramBotLink +
-                      '?start=' +
-                      child_account.data.id +
-                      selectedUser?.id.replace('zuser-', ''),
-                  ); //eg.history.push('/login');
-                }}
-              />
-            </Tooltip>
-          ) : (
-            <></>
-          )}
         </Space>
       ) : (
         <></>
