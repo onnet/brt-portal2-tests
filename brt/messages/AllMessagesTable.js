@@ -78,7 +78,7 @@ const AllMessagesTable = (props) => {
   const [maybeBillingOnly, setMaybeBillingOnly] = useState('all_accounts');
   const [maybePortalUsers, setMaybePortalUsers] = useState('mailing_matrix');
   const [selectedMessageWasNotRead, setSelectedMessageWasNotRead] = useState(false);
-  const [telegramChatLink, setTelegramChatLink] = useState(false);
+  const [telegramChatLink, setTelegramChatLink] = useState(true);
 
   const location = useLocation();
   const { pathname, search } = location;
