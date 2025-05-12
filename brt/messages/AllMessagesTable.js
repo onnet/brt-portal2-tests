@@ -78,7 +78,7 @@ const AllMessagesTable = (props) => {
   const [maybeBillingOnly, setMaybeBillingOnly] = useState('all_accounts');
   const [maybePortalUsers, setMaybePortalUsers] = useState('mailing_matrix');
   const [selectedMessageWasNotRead, setSelectedMessageWasNotRead] = useState(false);
-  const [telegramChatLink, setTelegramChatLink] = useState(false);
+  const [telegramChatLink, setTelegramChatLink] = useState(true);
 
   const location = useLocation();
   const { pathname, search } = location;
@@ -498,125 +498,128 @@ const AllMessagesTable = (props) => {
         <Card.Meta
           title={
             <Fragment>
-              <Flex gap="middle">
-                {!isSmallDevice && brt_child_account?.data?.mdm_stakeholder?.name ? (
-                  <span style={{ marginRight: '1em' }}>
-                    {formatMessage({
-                      id: 'core.Messages',
-                      defaultMessage: 'Messages',
-                    })}
-                  </span>
-                ) : null}
-
-                {(child_account.data?.id ||
-                  !kz_login?.data?.is_reseller ||
-                  brt_user?.roles?.includes('broadcast_messaging')) &&
-                addMessageHidden &&
-                authority?.currentAuthority?.includes('allow_update_requests') ? (
-                  <Tooltip
-                    placement="bottom"
-                    title={formatMessage({
-                      id: 'core.add_message_btn',
-                      defaultMessage: 'add message',
-                    })}
-                    arrow={{ pointAtCenter: true }}
-                    color={settings.primaryColor}
-                  >
-                    <Button
-                      danger
-                      type="link"
+              <Flex justify='space-between'>
+                <Flex gap="middle">
+                  {!isSmallDevice && brt_child_account?.data?.mdm_stakeholder?.name ? (
+                    <span style={{ marginRight: '1em' }}>
+                      {formatMessage({
+                        id: 'core.Messages',
+                        defaultMessage: 'Messages',
+                      })}
+                    </span>
+                  ) : null}
+                  {(child_account.data?.id ||
+                    !kz_login?.data?.is_reseller ||
+                    brt_user?.roles?.includes('broadcast_messaging')) &&
+                  addMessageHidden &&
+                  authority?.currentAuthority?.includes('allow_update_requests') ? (
+                    <Tooltip
+                      placement="bottom"
+                      title={formatMessage({
+                        id: 'core.add_message_btn',
+                        defaultMessage: 'add message',
+                      })}
+                      arrow={{ pointAtCenter: true }}
+                      color={settings.primaryColor}
+                    >
+                      <Button
+                        danger
+                        type="link"
+                        size="small"
+                        icon={<PlusCircleOutlined style={{ color: settings.primaryColor }} />}
+                        onClick={() => {
+                          console.log('Add message clicked: ');
+                          setAddMessageHidden(false);
+                        }}
+                      />
+                    </Tooltip>
+                  ) : null}
+                  <HeaderSearch
+                    className={`${gh_styles.action} ${gh_styles.search}`}
+                    style={{ marginLeft: '1em', display: 'inline-flex' }}
+                    onSearch={(value) => {
+                      console.log('input', value);
+                    }}
+                    onChange={onSearchChange}
+                  />
+                  <ReloadOutlined style={{color: settings.primaryColor}} onClick={RefreshState} />
+                  {authority?.currentAuthority?.includes('show_tech_details') &&
+                  child_account.data &&
+                  kz_account?.data?.is_reseller &&
+                  telegramChatLink === false ? (
+                    <Tooltip
+                      placement="bottom"
+                      title={formatMessage({
+                        id: 'core.add_telegram_btn',
+                        defaultMessage: 'add Telegram',
+                      })}
+                      arrow={{ pointAtCenter: true }}
+                      color={settings.primaryColor}
+                    >
+                      <Button
+                        danger
+                        type="link"
+                        size="small"
+                        icon={<SendOutlined rotate={-45} style={{ color: settings.primaryColor }} />}
+                        onClick={() => {
+                          console.log('Add telegram clicked: ');
+                          addTelegramChat();
+                        }}
+                      />
+                    </Tooltip>
+                  ) : (
+                    <></>
+                  )}
+                </Flex>
+                <Flex gap='middle'>
+                  <p style={{ float: 'right', display: 'inline-flex', marginRight: '2em' }}>
+                    {!isSmallDevice
+                      ? `${formatMessage({
+                          id: 'core.pagination',
+                          defaultMessage: 'pagination',
+                        })}: `
+                      : null}
+                    <Switch
+                      style={{ marginLeft: '1em', marginTop: '0.4em' }}
+                      checked={!!isPaginated}
+                      onChange={handlePagination}
                       size="small"
-                      icon={<PlusCircleOutlined style={{ color: settings.primaryColor }} />}
-                      onClick={() => {
-                        console.log('Add message clicked: ');
-                        setAddMessageHidden(false);
-                      }}
                     />
-                  </Tooltip>
-                ) : null}
-                <HeaderSearch
-                  className={`${gh_styles.action} ${gh_styles.search}`}
-                  style={{ marginLeft: '1em', display: 'inline-flex' }}
-                  onSearch={(value) => {
-                    console.log('input', value);
-                  }}
-                  onChange={onSearchChange}
-                />
-                <ReloadOutlined style={{color: settings.primaryColor}} onClick={RefreshState} />
-                {authority?.currentAuthority?.includes('show_tech_details') &&
-                child_account.data &&
-                kz_account?.data?.is_reseller &&
-                telegramChatLink === false ? (
-                  <Tooltip
-                    placement="bottom"
-                    title={formatMessage({
-                      id: 'core.add_telegram_btn',
-                      defaultMessage: 'add Telegram',
-                    })}
-                    arrow={{ pointAtCenter: true }}
-                    color={settings.primaryColor}
-                  >
-                    <Button
-                      danger
-                      type="link"
-                      size="small"
-                      icon={<SendOutlined rotate={-45} style={{ color: settings.primaryColor }} />}
-                      onClick={() => {
-                        console.log('Add telegram clicked: ');
-                        addTelegramChat();
-                      }}
-                    />
-                  </Tooltip>
-                ) : (
-                  <></>
-                )}
+                  </p>
+                  {!child_account.data?.id && kz_account?.data?.is_reseller ? (
+                    <p style={{ float: 'right', display: 'inline-flex', marginRight: '2em' }}>
+                      {!isSmallDevice
+                        ? `${formatMessage({
+                            id: 'core.show_all_messages',
+                            defaultMessage: 'show all',
+                          })}: `
+                        : null}
+                      <Switch
+                        style={{ marginLeft: '1em', marginTop: '0.4em' }}
+                        checked={!!showAllMessages}
+                        onChange={handleShowAllMessages}
+                        size="small"
+                      />
+                    </p>
+                  ) : null}
+                  {!showAllMessages ? (
+                    <p style={{ float: 'right', display: 'inline-flex', marginRight: '2em' }}>
+                      {!isSmallDevice
+                        ? `${formatMessage({
+                            id: 'core.show_closed_messages',
+                            defaultMessage: 'show closed',
+                          })}: `
+                        : null}
+                      <Switch
+                        style={{ marginLeft: '1em', marginTop: '0.4em' }}
+                        checked={!!showClosedMessages}
+                        onChange={handleShowClosedMessages}
+                        size="small"
+                      />
+                    </p>
+                  ) : null}
+                </Flex>
               </Flex>
-              <p style={{ float: 'right', display: 'inline-flex' }}>
-                {!isSmallDevice
-                  ? `${formatMessage({
-                      id: 'core.pagination',
-                      defaultMessage: 'pagination',
-                    })}: `
-                  : null}
-                <Switch
-                  style={{ marginLeft: '1em', marginTop: '0.4em' }}
-                  checked={!!isPaginated}
-                  onChange={handlePagination}
-                  size="small"
-                />
-              </p>
-              {!child_account.data?.id && kz_account?.data?.is_reseller ? (
-                <p style={{ float: 'right', display: 'inline-flex', marginRight: '2em' }}>
-                  {!isSmallDevice
-                    ? `${formatMessage({
-                        id: 'core.show_all_messages',
-                        defaultMessage: 'show all',
-                      })}: `
-                    : null}
-                  <Switch
-                    style={{ marginLeft: '1em', marginTop: '0.4em' }}
-                    checked={!!showAllMessages}
-                    onChange={handleShowAllMessages}
-                    size="small"
-                  />
-                </p>
-              ) : null}
-              {!showAllMessages ? (
-                <p style={{ float: 'right', display: 'inline-flex', marginRight: '2em' }}>
-                  {!isSmallDevice
-                    ? `${formatMessage({
-                        id: 'core.show_closed_messages',
-                        defaultMessage: 'show closed',
-                      })}: `
-                    : null}
-                  <Switch
-                    style={{ marginLeft: '1em', marginTop: '0.4em' }}
-                    checked={!!showClosedMessages}
-                    onChange={handleShowClosedMessages}
-                    size="small"
-                  />
-                </p>
-              ) : null}
               <Form
                 form={form}
                 hidden={addMessageHidden}
