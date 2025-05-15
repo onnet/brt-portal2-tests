@@ -219,7 +219,7 @@ const EditUser = (props) => {
           arrow={{ pointAtCenter: true }}
           color={'white'}
         >
-            <SendOutlined rotate={-45} style={{ color: settings.primaryColor }} />
+            <SendOutlined rotate={-45} style={{ color: settings.primaryColor }} onClick={e => e.stopPropagation()}/>
         </Tooltip>
       ) : (
         <></>
