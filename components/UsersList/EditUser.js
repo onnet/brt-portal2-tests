@@ -183,7 +183,8 @@ const EditUser = (props) => {
       extra: telegramChatLink !== false
       && authority.currentAuthority?.includes('consumer_messages') ? (
         <Tooltip
-          placement="bottom"
+          placement='leftBottom'
+          trigger='click'
           title={
             <Flex vertical justify='center' align='center'>
               <span style={{color: settings.primaryColor, textAlign: 'center', padding: '5px'}}>
