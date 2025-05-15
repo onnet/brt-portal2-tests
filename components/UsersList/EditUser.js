@@ -210,7 +210,7 @@ const EditUser = (props) => {
               >
                   {formatMessage({
                     id: 'core.add_telegram_btn_link',
-                    defaultMessage: 'Link for Windows Телеграм Application',
+                    defaultMessage: 'Link for Desktop Телеграм Application',
                   })}
               </Button>
             </Flex>
