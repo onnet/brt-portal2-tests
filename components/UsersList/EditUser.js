@@ -1,5 +1,5 @@
 import { CheckOutlined, CloseOutlined, SendOutlined } from '@ant-design/icons';
-import { Collapse, Table, Tag, Tooltip } from 'antd';
+import { Collapse, Table, Tag, Tooltip, QRCode, Flex, Button } from 'antd';
 import { connect } from 'dva';
 import { findPhoneNumbersInText } from 'libphonenumber-js';
 import { useEffect, useState } from 'react';
@@ -184,23 +184,41 @@ const EditUser = (props) => {
       && authority.currentAuthority?.includes('consumer_messages') ? (
         <Tooltip
           placement="bottom"
-          title={formatMessage({
-            id: 'core.add_telegram_btn',
-            defaultMessage: 'add Telegram',
-          })}
-          arrow={{ pointAtCenter: true }}
-          color={settings.primaryColor}
-        >
-          <SendOutlined rotate={-45} style={{ color: settings.primaryColor }} 
-            onClick={() => {
-              window.open(
+          title={
+            <Flex vertical justify='center' align='center'>
+              <span style={{color: settings.primaryColor, textAlign: 'center', padding: '5px'}}>
+                {formatMessage({
+                  id: 'core.add_telegram_btn',
+                  defaultMessage: 'add Telegram',
+                })}
+              </span>
+              <QRCode value={
                 telegramBotLink +
                   '?start=' +
                   kz_account.data.id +
-                  brt_user?.user_id.replace('zuser-', ''),
-              ); //eg.history.push('/login');
-            }}
-          />
+                  brt_user?.user_id.replace('zuser-', '') || '-'}
+              />
+              <Button type='link'
+              style={{whiteSpace: 'normal', padding: '25px 0'}}
+                href={
+                    telegramBotLink +
+                      '?start=' +
+                      kz_account.data.id +
+                      brt_user?.user_id.replace('zuser-', '')
+                }
+                target='_blank'
+              >
+                  {formatMessage({
+                    id: 'core.add_telegram_btn_link',
+                    defaultMessage: 'Link for Windows Телеграм Application',
+                  })}
+              </Button>
+            </Flex>
+          }
+          arrow={{ pointAtCenter: true }}
+          color={'white'}
+        >
+            <SendOutlined rotate={-45} style={{ color: settings.primaryColor }} />
         </Tooltip>
       ) : (
         <></>
