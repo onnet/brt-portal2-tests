@@ -191,14 +191,16 @@ const EditUser = (props) => {
                     defaultMessage: 'add Telegram',
                   })}
                 </span>
-                <QRCode
-                  value={
-                    telegramBotLink +
-                      '?start=' +
-                      kz_account.data.id +
-                      brt_user?.user_id.replace('zuser-', '') || '-'
-                  }
-                />
+                {authority?.currentAuthority?.includes('show_tech_details') ? (
+                  <QRCode
+                    value={
+                      telegramBotLink +
+                        '?start=' +
+                        kz_account.data.id +
+                        brt_user?.user_id.replace('zuser-', '') || '-'
+                    }
+                  />
+                ) : null}
                 <Button
                   type="link"
                   style={{ whiteSpace: 'normal', padding: '25px 0' }}
