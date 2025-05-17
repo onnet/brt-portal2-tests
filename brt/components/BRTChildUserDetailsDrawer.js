@@ -7,13 +7,7 @@ import {
 } from '@/pages/brt-portal/services/zbrt';
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps, reactJsonProps } from '@/pages/brt-portal/utils/props';
-import {
-  DeleteOutlined,
-  EditOutlined,
-  RedoOutlined,
-  SendOutlined,
-  StopOutlined,
-} from '@ant-design/icons';
+import { DeleteOutlined, EditOutlined, RedoOutlined, StopOutlined } from '@ant-design/icons';
 import { Button, Card, Collapse, Drawer, Popconfirm, Space, Switch, Tooltip, message } from 'antd';
 import * as _ from 'lodash';
 import { useEffect, useState } from 'react';

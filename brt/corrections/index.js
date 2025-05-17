@@ -1,7 +1,7 @@
 import { zbrtCorrections } from '@/pages/brt-portal/services/zbrt';
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';
-import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
+import { gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import { DownOutlined, RightOutlined } from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
 import { Card, Checkbox, Collapse, DatePicker, Flex, Radio, Spin, Table, Tooltip } from 'antd';
@@ -32,8 +32,8 @@ const NatalyDreams = (props) => {
   });
 
   const [corrections, setCorrections] = useState([]);
-//  const [dataSource, setDataSource] = useState([]);
-//  const [dataSales, setDataSales] = useState([]);
+  //  const [dataSource, setDataSource] = useState([]);
+  //  const [dataSales, setDataSales] = useState([]);
   const [isAccountDetailsDrawerIdVisible, setIsAccountDetailsDrawerIdVisible] = useState(false);
   const [selectedAccountId, setSelectedAccountId] = useState(false);
   const [dataSourceLoading, setDataSourceLoading] = useState(true);
@@ -86,9 +86,11 @@ const NatalyDreams = (props) => {
                 defaultMessage: 'Expand / Unexpand All',
               })}
             >
-              <Checkbox onClick={(e) => {
-                calcDefaultActiveKey(e.target.checked)
-              }} />
+              <Checkbox
+                onClick={(e) => {
+                  calcDefaultActiveKey(e.target.checked);
+                }}
+              />
             </Tooltip>
             <Table
               dataSource={correctionsDataHeader(LineName)}
@@ -138,7 +140,7 @@ const NatalyDreams = (props) => {
     setGetData(getData + 1);
     let active = [];
     if (!value) {
-    //  active.push(0);
+      //  active.push(0);
       setDefaultActiveKey([]);
     } else if (valueCntsDf === 'cnts') {
       for (let i = 0; i < allCntsAccountsData.length; i++) {
@@ -331,9 +333,9 @@ const NatalyDreams = (props) => {
     }
   }
 
-//  const stakeholder_filters = [
-//    ...new Map(dataSource?.map((item) => [item['stakeholder_name'], item])).values(),
-//  ].map((rec) => ({ text: rec.stakeholder_name, value: rec.stakeholder_name }));
+  //  const stakeholder_filters = [
+  //    ...new Map(dataSource?.map((item) => [item['stakeholder_name'], item])).values(),
+  //  ].map((rec) => ({ text: rec.stakeholder_name, value: rec.stakeholder_name }));
 
   const columns = [
     {
