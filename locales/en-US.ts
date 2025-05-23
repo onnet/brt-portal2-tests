@@ -230,6 +230,7 @@ export default {
   'core.IsDangerous': 'DANGEROUS GOODS',
   'core.Syncronise': 'Syncronise',
   'core.sync_container_with_tos': 'syncronise container with TOS',
+  'core.sync_containers_with_tos': 'syncronise containers with TOS',
   'core.FittingPlatformOrGondolaCar': 'FITTING PLATFORM / GONDOLA RAIL CAR',
   'core.FieldReset': 'Form Reset',
   'brt.waggon_arrival_dangerous_container': 'ПРИБЫТИЕ КОНТЕЙНЕРА С ОПАСНЫМ ГРУЗОМ ПО ЖД',
