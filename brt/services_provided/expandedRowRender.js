@@ -1,12 +1,12 @@
 import {
   CheckOutlined,
   ClearOutlined,
+  CloudDownloadOutlined,
   DeleteOutlined,
   EditOutlined,
   EyeInvisibleOutlined,
   EyeOutlined,
   ReloadOutlined,
-  CloudDownloadOutlined,
 } from '@ant-design/icons';
 import {
   Button,
@@ -227,8 +227,7 @@ const ExpandedRowRender = (props) => {
       daily_fee_doc_id: value,
       method: 'PUT',
       data: {},
-    })
-      .catch(() => console.log('Oops zbrtDailyFeeTOSSyncCnts errors!'));
+    }).catch(() => console.log('Oops zbrtDailyFeeTOSSyncCnts errors!'));
   };
 
   const btn_rebuild_doc_clicked = (value) => {
@@ -727,38 +726,37 @@ const ExpandedRowRender = (props) => {
                     ) : null}
                   </Fragment>
                 ) : null}{' '}
-        {authority?.currentAuthority?.includes('all_billing_corrections') ? (
-          <Popconfirm
-            placement="topLeft"
-            title={`${formatMessage({
-              id: 'core.sync_containers_with_tos',
-              defaultMessage: 'sync containers with tos',
-            })}?`}
-            okText={formatMessage({ id: 'core.Syncronise', defaultMessage: 'Syncronise' })}
-            cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
-            onConfirm={() => {
-              btn_tos_sync_cnts_clicked(record?.id);
-            }}
-          >
-            <Tooltip
-              placement="bottom"
-              title={formatMessage({
-                id: 'core.sync_containers_with_tos',
-                defaultMessage: 'sync containers with tos',
-              })}
-              arrow={{ pointAtCenter: true }}
-              color={settings.primaryColor}
-            >
-              <Button
-                danger
-                type="link"
-                size="small"
-                icon={<CloudDownloadOutlined style={{ color: settings.primaryColor }} />}
-              />
-            </Tooltip>
-          </Popconfirm>
-        ) : null}
-
+                {authority?.currentAuthority?.includes('all_billing_corrections') ? (
+                  <Popconfirm
+                    placement="topLeft"
+                    title={`${formatMessage({
+                      id: 'core.sync_containers_with_tos',
+                      defaultMessage: 'sync containers with tos',
+                    })}?`}
+                    okText={formatMessage({ id: 'core.Syncronise', defaultMessage: 'Syncronise' })}
+                    cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+                    onConfirm={() => {
+                      btn_tos_sync_cnts_clicked(record?.id);
+                    }}
+                  >
+                    <Tooltip
+                      placement="bottom"
+                      title={formatMessage({
+                        id: 'core.sync_containers_with_tos',
+                        defaultMessage: 'sync containers with tos',
+                      })}
+                      arrow={{ pointAtCenter: true }}
+                      color={settings.primaryColor}
+                    >
+                      <Button
+                        danger
+                        type="link"
+                        size="small"
+                        icon={<CloudDownloadOutlined style={{ color: settings.primaryColor }} />}
+                      />
+                    </Tooltip>
+                  </Popconfirm>
+                ) : null}
               </>
             )}
           </Fragment>
