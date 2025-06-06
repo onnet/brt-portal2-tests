@@ -14,6 +14,9 @@ import {
   Typography,
   message,
 } from 'antd';
+import {
+  InfoCircleOutlined,
+} from '@ant-design/icons';
 import dayjs from 'dayjs';
 import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
@@ -23,6 +26,7 @@ import { connect, useIntl } from 'umi';
 import {
   zbrtLastMileDeliveryApplication,
   zbrtLastMileDeliveryApplicationDelivery,
+  zbrtLastMileDeliveryApplicationDeliveryGet,
 } from '../../services/zbrt';
 import styles from '../style.less';
 
@@ -179,6 +183,30 @@ const TransportServicesDrawerData = (props) => {
     }
   };
 
+  const sentRequestGetFromChombo = () => {
+    console.log('selectedContainer: ', selectedContainer);
+    console.log('selectedApplicationContainer: ', selectedApplicationContainer);
+    const containers = selectedContainer.containers;
+    let container = containers.find((x) => x.id === selectedApplicationContainer.id);
+    if (container) {
+      zbrtLastMileDeliveryApplicationDeliveryGet({
+        method: 'GET',
+      //  account_id: selectedContainer.account_id,
+        account_id: child_account?.data?.id || kz_account?.data?.id,
+        owner_id: kz_account?.data?.id,
+        application_id: selectedContainer.id,
+      })
+        .then((resp) => {
+          console.log("zbrtLastMileDeliveryApplicationDeliveryGet resp: ", resp)
+        })
+        .catch((error) => {
+          console.log('Oops zbrtLastMileDeliveryApplicationDeliveryGet errors: ', error);
+        });
+    } else {
+      message.error("Unknown error. Container don't found");
+    }
+  };
+
   const dataList = [
     {
       type: 'point1',
@@ -244,6 +272,17 @@ const TransportServicesDrawerData = (props) => {
           </b>
         </>
       }
+      extra={
+          child_account?.data === undefined ? 
+            <InfoCircleOutlined
+              style={{ color: settings.primaryColor, marginLeft: '1em' }}
+              onClick={() => {
+                sentRequestGetFromChombo();
+              }}
+            />
+            :
+            <></>
+        }
       width={isSmallDevice ? '75%' : '50%'}
       placement="right"
       onClose={onDrawerDeliveryContainerClose}

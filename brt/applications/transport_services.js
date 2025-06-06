@@ -2,6 +2,7 @@ import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subro
 import {
   CloseCircleOutlined,
   EditOutlined,
+  InfoCircleOutlined,
   PercentageOutlined,
   PlusCircleOutlined,
   TruckOutlined,
@@ -21,6 +22,7 @@ import { getDvaApp } from 'umi';
 import {
   zbrtLastMileDeliveryApplication,
   zbrtLastMileDeliveryApplications,
+  zbrtLastMileDeliveryApplicationDeliveryCurrent,
 } from '../../services/zbrt'; // Поменять на другой запрос
 import DownloadDeliveryXLSX from '../components/DownloadDeliveryXLSX';
 import PageContainerExtra from '../components/PageContainerExtra';
@@ -371,6 +373,38 @@ const TransportServices = (props) => {
       })
       .catch(() => {
         console.log('Oops zbrtLastMileDeliveryApplications errors!');
+      });
+  }
+
+  function SetDeliveryCurrent() {
+//    setDataSourceLoading(true);
+//    console.log('orderBy: ', orderBy);
+    zbrtLastMileDeliveryApplicationDeliveryCurrent({
+      account_id: child_account?.data?.id || kz_account?.data?.id,
+      method: 'GET',
+//      created_to: createdTo,
+//      created_from: createdFrom,
+//      order_by: orderBy,
+    })
+      .then((resp) => {
+        console.log('zbrtLastMileDeliveryApplicationDeliveryCurrent resp: ', resp);
+        if (resp.status === 'success') {
+//          setSelectedApplicationContainer(false);
+//          setSelectedApplication(false);
+//          setDataSourceAppAll(resp.data);
+//          setDataSourceApp(
+//            resp.data.filter(
+//              (x) => !['deleted', 'canceled', 'error', 'closed'].includes(x.application_state),
+//            ),
+//          );
+//          setDataSourceLoading(false);
+        } else {
+//          setDataSourceApp([]);
+//          setDataSourceAppAll([]);
+        }
+      })
+      .catch(() => {
+        console.log('Oops zbrtLastMileDeliveryApplicationDeliveryCurrent errors!');
       });
   }
 
@@ -1130,7 +1164,12 @@ const TransportServices = (props) => {
                 }}
               />
             ) : (
-              <></>
+              <InfoCircleOutlined
+                style={{ color: settings.primaryColor, marginLeft: '1em' }}
+                onClick={() => {
+                  SetDeliveryCurrent();
+                }}
+              />
             )}
           </Flex>
         }

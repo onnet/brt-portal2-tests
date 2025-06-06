@@ -1164,6 +1164,23 @@ export function zbrtLastMileDeliveryApplicationDelivery(params) {
   );
 }
 
+export function zbrtLastMileDeliveryApplicationDeliveryGet(params) {
+  return kzRequest(
+    `${accountsUrl(params)}/zbrt_last_mile_delivery_applications/${
+      params.application_id
+    }/send_request_to_chombo_get`,
+    params,
+  );
+}
+
+export function zbrtLastMileDeliveryApplicationDeliveryCurrent(params) {
+  return kzRequest(
+    `${accountsUrl(params)}/zbrt_last_mile_delivery_applications/send_request_to_chombo_get_current`,
+    params,
+  );
+}
+
+
 export function zbrtTgbot(params) {
   if (params.method === 'PUT')
     return kzRequest(`${accountsUrl(params)}/ztgbot/send_add_chat_to_telegram`, params);
