@@ -198,8 +198,6 @@ const EditUser = (props) => {
                     kz_account.data.id +
                     brt_user?.user_id.replace('zuser-', '')
                   }
-                  errorLevel='H'
-                  type='svg'
                 />
                 <Button
                   type="link"
