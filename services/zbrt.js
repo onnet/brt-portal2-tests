@@ -957,6 +957,13 @@ export function zbrtDailyFeeHideFromCustomers(params) {
   );
 }
 
+export function zbrtDailyFeeTOSSyncCnts(params) {
+  return kzRequest(
+    `${accountsUrl(params)}/zbrt_daily_fee/${params.daily_fee_doc_id}/tos_sync_cnts`,
+    params,
+  );
+}
+
 export function zbrtsAPPI(params) {
   return kzRequest(`${accountsUrl(params)}/zbrts/appi${timeRange(params)}`, params);
 }

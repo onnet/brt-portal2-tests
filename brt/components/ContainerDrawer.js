@@ -28,6 +28,7 @@ import {
 import dayjs from 'dayjs';
 import * as _ from 'lodash';
 import { Fragment, useEffect, useState } from 'react';
+import ReactJson from 'react-json-view';
 import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
@@ -42,7 +43,7 @@ import {
   zbrtSyncContainerWithTOS,
 } from '@/pages/brt-portal/services/zbrt';
 import styles from '@/pages/brt-portal/style.less';
-import { cardProps } from '@/pages/brt-portal/utils/props';
+import { cardProps, reactJsonProps } from '@/pages/brt-portal/utils/props';
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import ContainerActionDrawer from './ContainerActionDrawer';
 import ContainerChangesLog from './ContainerChangesLog';
@@ -1557,8 +1558,22 @@ const ContainerDrawer = (props) => {
           ),
         };
 
-  const collapse_items = [item1, item2, item3, item4, item5, item7].filter(
-    //const collapse_items = [item1, item2, item3, item4, item5, item6].filter(
+  const item8 = authority?.currentAuthority?.includes('show_tech_details')
+    ? {
+        key: 'tem8',
+        label: formatMessage({
+          id: 'core.Details',
+          defaultMessage: 'Details',
+        }),
+        children: (
+          <Card hoverable className={styles.card} {...cardProps} key="cntservices">
+            <Card.Meta description={<ReactJson src={selectedContainer} {...reactJsonProps} />} />
+          </Card>
+        ),
+      }
+    : null;
+
+  const collapse_items = [item1, item2, item3, item4, item5, item7, item8].filter(
     (element) => element,
   );
 

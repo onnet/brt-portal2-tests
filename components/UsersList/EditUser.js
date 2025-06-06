@@ -1,5 +1,5 @@
 import { CheckOutlined, CloseOutlined, SendOutlined } from '@ant-design/icons';
-import { Collapse, Table, Tag, Tooltip, QRCode, Flex, Button } from 'antd';
+import { Button, Collapse, Flex, QRCode, Table, Tag, Tooltip } from 'antd';
 import { connect } from 'dva';
 import { findPhoneNumbersInText } from 'libphonenumber-js';
 import { useEffect, useState } from 'react';
@@ -7,11 +7,9 @@ import ReactJson from 'react-json-view';
 import { useIntl } from 'umi';
 import { reactJsonProps } from '../../utils/props';
 // import UploadUserMCHD from './UploadUserMCHD';
+import { zbrtTgbot } from '@/pages/brt-portal/services/zbrt';
 import UserPassword from './UserPassword';
 import UploadUserMCHD from './UserUploadUserMCHD';
-import {
-  zbrtTgbot,
-} from '@/pages/brt-portal/services/zbrt';
 
 const { Panel } = Collapse;
 
@@ -46,25 +44,25 @@ const EditUser = (props) => {
   if (!full_users[selectedUser]) return null;
 
   const getTelegramChat = () => {
-      const account_id = kz_account.data?.id;
-      console.log('getTelegramChat: ', account_id);
-      if (account_id) {
-        zbrtTgbot({
-          account_id: account_id,
-          method: 'GET',
+    const account_id = kz_account.data?.id;
+    console.log('getTelegramChat: ', account_id);
+    if (account_id) {
+      zbrtTgbot({
+        account_id: account_id,
+        method: 'GET',
+      })
+        .then((resp) => {
+          if (resp.data?.chat_invite_link) {
+            setTelegramChatLink(resp.data?.chat_invite_link);
+            setTelegramBotLink(resp.data?.chat_bot_link);
+          } else {
+            setTelegramChatLink(false);
+            setTelegramBotLink(false);
+          }
         })
-          .then((resp) => {
-            if (resp.data?.chat_invite_link) {
-              setTelegramChatLink(resp.data?.chat_invite_link);
-              setTelegramBotLink(resp.data?.chat_bot_link);
-            } else {
-              setTelegramChatLink(false);
-              setTelegramBotLink(false);
-            }
-          })
-          .catch((e) => console.log('getTelegramChat errors: ', e));
-      }
-    };
+        .catch((e) => console.log('getTelegramChat errors: ', e));
+    }
+  };
 
   const columns = [
     {
@@ -180,50 +178,59 @@ const EditUser = (props) => {
           scroll={{ x: true }}
         />
       ),
-      extra: telegramChatLink !== false
-      && authority.currentAuthority?.includes('consumer_messages') ? (
-        <Tooltip
-          placement='leftBottom'
-          trigger='click'
-          title={
-            <Flex vertical justify='center' align='center'>
-              <span style={{color: settings.primaryColor, textAlign: 'center', padding: '5px'}}>
-                {formatMessage({
-                  id: 'core.add_telegram_btn',
-                  defaultMessage: 'add Telegram',
-                })}
-              </span>
-              <QRCode value={
-                telegramBotLink +
-                  '?start=' +
-                  kz_account.data.id +
-                  brt_user?.user_id.replace('zuser-', '') || '-'}
-              />
-              <Button type='link'
-              style={{whiteSpace: 'normal', padding: '25px 0'}}
-                href={
+      extra:
+        telegramChatLink !== false && authority.currentAuthority?.includes('consumer_messages') ? (
+          <Tooltip
+            placement="leftBottom"
+            trigger="click"
+            title={
+              <Flex vertical justify="center" align="center">
+                <span style={{ color: settings.primaryColor, textAlign: 'center', padding: '5px' }}>
+                  {formatMessage({
+                    id: 'core.add_telegram_btn',
+                    defaultMessage: 'add Telegram',
+                  })}
+                </span>
+                {authority?.currentAuthority?.includes('show_tech_details') ? (
+                  <QRCode
+                    value={
+                      telegramBotLink +
+                        '?start=' +
+                        kz_account.data.id +
+                        brt_user?.user_id.replace('zuser-', '') || '-'
+                    }
+                  />
+                ) : null}
+                <Button
+                  type="link"
+                  style={{ whiteSpace: 'normal', padding: '25px 0' }}
+                  href={
                     telegramBotLink +
-                      '?start=' +
-                      kz_account.data.id +
-                      brt_user?.user_id.replace('zuser-', '')
-                }
-                target='_blank'
-              >
+                    '?start=' +
+                    kz_account.data.id +
+                    brt_user?.user_id.replace('zuser-', '')
+                  }
+                  target="_blank"
+                >
                   {formatMessage({
                     id: 'core.add_telegram_btn_link',
                     defaultMessage: 'Link for Desktop Телеграм Application',
                   })}
-              </Button>
-            </Flex>
-          }
-          arrow={{ pointAtCenter: true }}
-          color={'white'}
-        >
-            <SendOutlined rotate={-45} style={{ color: settings.primaryColor }} onClick={e => e.stopPropagation()}/>
-        </Tooltip>
-      ) : (
-        <></>
-      )
+                </Button>
+              </Flex>
+            }
+            arrow={{ pointAtCenter: true }}
+            color={'white'}
+          >
+            <SendOutlined
+              rotate={-45}
+              style={{ color: settings.primaryColor }}
+              onClick={(e) => e.stopPropagation()}
+            />
+          </Tooltip>
+        ) : (
+          <></>
+        ),
     };
     items.push(item_contact);
   }

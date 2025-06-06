@@ -4,7 +4,12 @@ import { zbrtMessages, zbrtTgbot } from '@/pages/brt-portal/services/zbrt';
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import { gregorianToDate, removeEmpty } from '@/pages/brt-portal/utils/subroutine';
-import { PlusCircleOutlined, SendOutlined, UploadOutlined, ReloadOutlined } from '@ant-design/icons';
+import {
+  PlusCircleOutlined,
+  ReloadOutlined,
+  SendOutlined,
+  UploadOutlined,
+} from '@ant-design/icons';
 import {
   Alert,
   Button,
@@ -498,7 +503,7 @@ const AllMessagesTable = (props) => {
         <Card.Meta
           title={
             <Fragment>
-              <Flex justify='space-between'>
+              <Flex justify="space-between">
                 <Flex gap="middle">
                   {!isSmallDevice && brt_child_account?.data?.mdm_stakeholder?.name ? (
                     <span style={{ marginRight: '1em' }}>
@@ -542,7 +547,7 @@ const AllMessagesTable = (props) => {
                     }}
                     onChange={onSearchChange}
                   />
-                  <ReloadOutlined style={{color: settings.primaryColor}} onClick={RefreshState} />
+                  <ReloadOutlined style={{ color: settings.primaryColor }} onClick={RefreshState} />
                   {authority?.currentAuthority?.includes('show_tech_details') &&
                   child_account.data &&
                   kz_account?.data?.is_reseller &&
@@ -560,7 +565,9 @@ const AllMessagesTable = (props) => {
                         danger
                         type="link"
                         size="small"
-                        icon={<SendOutlined rotate={-45} style={{ color: settings.primaryColor }} />}
+                        icon={
+                          <SendOutlined rotate={-45} style={{ color: settings.primaryColor }} />
+                        }
                         onClick={() => {
                           console.log('Add telegram clicked: ');
                           addTelegramChat();
@@ -571,7 +578,7 @@ const AllMessagesTable = (props) => {
                     <></>
                   )}
                 </Flex>
-                <Flex gap='middle'>
+                <Flex gap="middle">
                   <p style={{ float: 'right', display: 'inline-flex', marginRight: '2em' }}>
                     {!isSmallDevice
                       ? `${formatMessage({

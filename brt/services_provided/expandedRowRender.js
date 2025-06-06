@@ -1,6 +1,7 @@
 import {
   CheckOutlined,
   ClearOutlined,
+  CloudDownloadOutlined,
   DeleteOutlined,
   EditOutlined,
   EyeInvisibleOutlined,
@@ -28,6 +29,7 @@ import {
   zbrtDailyFeeNoOtherServicesCalc,
   zbrtDailyFeeNoSetOfServicesCalc,
   zbrtDailyFeeNoStorageServicesCalc,
+  zbrtDailyFeeTOSSyncCnts,
   zbrtsDailyFeeDoc,
 } from '@/pages/brt-portal/services/zbrt';
 import { gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
@@ -217,6 +219,16 @@ const ExpandedRowRender = (props) => {
       }),
     },
   ];
+
+  const btn_tos_sync_cnts_clicked = (value) => {
+    console.log('Daily fee doc id to sync all cnts with tos: ', value);
+    zbrtDailyFeeTOSSyncCnts({
+      account_id: child_account?.data?.id,
+      daily_fee_doc_id: value,
+      method: 'PUT',
+      data: {},
+    }).catch(() => console.log('Oops zbrtDailyFeeTOSSyncCnts errors!'));
+  };
 
   const btn_rebuild_doc_clicked = (value) => {
     console.log('Daily fee doc id rebuild: ', value);
@@ -714,6 +726,37 @@ const ExpandedRowRender = (props) => {
                     ) : null}
                   </Fragment>
                 ) : null}{' '}
+                {authority?.currentAuthority?.includes('all_billing_corrections') ? (
+                  <Popconfirm
+                    placement="topLeft"
+                    title={`${formatMessage({
+                      id: 'core.sync_containers_with_tos',
+                      defaultMessage: 'sync containers with tos',
+                    })}?`}
+                    okText={formatMessage({ id: 'core.Syncronise', defaultMessage: 'Syncronise' })}
+                    cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel' })}
+                    onConfirm={() => {
+                      btn_tos_sync_cnts_clicked(record?.id);
+                    }}
+                  >
+                    <Tooltip
+                      placement="bottom"
+                      title={formatMessage({
+                        id: 'core.sync_containers_with_tos',
+                        defaultMessage: 'sync containers with tos',
+                      })}
+                      arrow={{ pointAtCenter: true }}
+                      color={settings.primaryColor}
+                    >
+                      <Button
+                        danger
+                        type="link"
+                        size="small"
+                        icon={<CloudDownloadOutlined style={{ color: settings.primaryColor }} />}
+                      />
+                    </Tooltip>
+                  </Popconfirm>
+                ) : null}
               </>
             )}
           </Fragment>

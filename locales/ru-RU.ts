@@ -224,6 +224,7 @@ export default {
   'core.IsDangerous': 'ОПАСНЫЙ ГРУЗ',
   'core.Syncronise': 'Синхронизировать',
   'core.sync_container_with_tos': 'синхронизировать контейнер с ТОС',
+  'core.sync_containers_with_tos': 'синхронизировать контейнеры с ТОС',
   'core.FittingPlatformOrGondolaCar': 'ФИТИНГОВАЯ ПЛАТФОРМА / ПОЛУВАГОН',
   'brt.waggon_arrival_dangerous_container': 'ПРИБЫТИЕ КОНТЕЙНЕРА С ОПАСНЫМ ГРУЗОМ ПО ЖД',
   'brt.truck_vizit_discharge_container': 'ВЫГРУЗКА КОНТЕЙНЕРА С АВТОТРАНСПОРТА',
