@@ -8,14 +8,16 @@ const MenuSelectLang = (props) => {
   const global = useSelector((state) => state.global);
 
   const selectedLang = getLocale();
-  const locales = ['en-US', 'ru-RU'];
+  const locales = ['en-US', 'ru-RU', 'zh-CN'];
   const languageLabels = {
     'ru-RU': 'Русский',
     'en-US': 'English',
+    'zh-CN': 'Chinese',
   };
   const languageIcons = {
     'ru-RU': '🇷🇺',
     'en-US': '🇺🇸',
+    'zh-CN': '🇨🇳',
   };
 
   const [currentLanguage, setCurrentLanguage] = useState(languageLabels[selectedLang]);
