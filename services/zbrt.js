@@ -278,9 +278,7 @@ export function zbrtMessagesAtt(params) {
       data: params.data,
     });
   }
-  const url = `${accountsUrl(params)}/ztickets/${params.doc_id}/attachments?attachment_id=${
-    params.attachment_id
-  }&comment_id=${params.comment_id}`;
+  const url = `${accountsUrl(params)}/ztickets/${params.doc_id}/attachments?attachment_id=${params.attachment_id}&attachment_id2=${params.attachment_id2}&comment_id=${params.comment_id}`;
   console.log('ANY_HEADERS(params): ', ANY_HEADERS(params));
   return request(url, {
     method: 'GET',
