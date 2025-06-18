@@ -278,7 +278,9 @@ export function zbrtMessagesAtt(params) {
       data: params.data,
     });
   }
-  const url = `${accountsUrl(params)}/ztickets/${params.doc_id}/attachments?attachment_id=${params.attachment_id}&attachment_id2=${params.attachment_id2}&comment_id=${params.comment_id}`;
+  const url = `${accountsUrl(params)}/ztickets/${params.doc_id}/attachments?attachment_id=${
+    params.attachment_id
+  }&attachment_id2=${params.attachment_id2}&comment_id=${params.comment_id}`;
   console.log('ANY_HEADERS(params): ', ANY_HEADERS(params));
   return request(url, {
     method: 'GET',
@@ -1180,11 +1182,12 @@ export function zbrtLastMileDeliveryApplicationDeliveryGet(params) {
 
 export function zbrtLastMileDeliveryApplicationDeliveryCurrent(params) {
   return kzRequest(
-    `${accountsUrl(params)}/zbrt_last_mile_delivery_applications/send_request_to_chombo_get_current`,
+    `${accountsUrl(
+      params,
+    )}/zbrt_last_mile_delivery_applications/send_request_to_chombo_get_current`,
     params,
   );
 }
-
 
 export function zbrtTgbot(params) {
   if (params.method === 'PUT')

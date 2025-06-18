@@ -1,4 +1,5 @@
 import { cardProps } from '@/pages/brt-portal/utils/props';
+import { InfoCircleOutlined } from '@ant-design/icons';
 import {
   App,
   Button,
@@ -14,9 +15,6 @@ import {
   Typography,
   message,
 } from 'antd';
-import {
-  InfoCircleOutlined,
-} from '@ant-design/icons';
 import dayjs from 'dayjs';
 import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
@@ -191,13 +189,13 @@ const TransportServicesDrawerData = (props) => {
     if (container) {
       zbrtLastMileDeliveryApplicationDeliveryGet({
         method: 'GET',
-      //  account_id: selectedContainer.account_id,
+        //  account_id: selectedContainer.account_id,
         account_id: child_account?.data?.id || kz_account?.data?.id,
         owner_id: kz_account?.data?.id,
         application_id: selectedContainer.id,
       })
         .then((resp) => {
-          console.log("zbrtLastMileDeliveryApplicationDeliveryGet resp: ", resp)
+          console.log('zbrtLastMileDeliveryApplicationDeliveryGet resp: ', resp);
         })
         .catch((error) => {
           console.log('Oops zbrtLastMileDeliveryApplicationDeliveryGet errors: ', error);
@@ -273,16 +271,17 @@ const TransportServicesDrawerData = (props) => {
         </>
       }
       extra={
-          child_account?.data === undefined ? 
-            <InfoCircleOutlined
-              style={{ color: settings.primaryColor, marginLeft: '1em' }}
-              onClick={() => {
-                sentRequestGetFromChombo();
-              }}
-            />
-            :
-            <></>
-        }
+        child_account?.data === undefined ? (
+          <InfoCircleOutlined
+            style={{ color: settings.primaryColor, marginLeft: '1em' }}
+            onClick={() => {
+              sentRequestGetFromChombo();
+            }}
+          />
+        ) : (
+          <></>
+        )
+      }
       width={isSmallDevice ? '75%' : '50%'}
       placement="right"
       onClose={onDrawerDeliveryContainerClose}

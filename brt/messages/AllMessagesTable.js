@@ -504,7 +504,7 @@ const AllMessagesTable = (props) => {
           title={
             <Fragment>
               <Flex justify="space-between">
-                <Flex gap="middle" align='center'>
+                <Flex gap="middle" align="center">
                   {!isSmallDevice && brt_child_account?.data?.mdm_stakeholder?.name ? (
                     <span style={{ marginRight: '1em' }}>
                       {formatMessage({
