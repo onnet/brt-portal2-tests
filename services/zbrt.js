@@ -263,6 +263,15 @@ export function zbrtMessages(params) {
 }
 
 export function zbrtMessagesComments(params) {
+  if (params.method === 'PUT' || params.method === 'POST') {
+    const url = `${accountsUrl(params)}/ztickets/${params.doc_id}/msg_comments`;
+    return request(url, {
+      // mode: 'no-cors',
+      method: params.method,
+      headers: params.headers ? params.headers : JSON_HEADERS(),
+      data: params.data,
+    });
+  }
   return kzRequest(`${accountsUrl(params)}/ztickets/${params.doc_id}/msg_comments`, params);
 }
 

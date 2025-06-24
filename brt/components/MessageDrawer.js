@@ -5,7 +5,7 @@ import {
 } from '@/pages/brt-portal/services/zbrt';
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps, reactJsonProps } from '@/pages/brt-portal/utils/props';
-import { gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
+import { gregorianToDate, removeEmpty } from '@/pages/brt-portal/utils/subroutine';
 import { FileOutlined, PlusCircleOutlined, UploadOutlined } from '@ant-design/icons';
 import {
   Button,
@@ -27,6 +27,7 @@ import 'react-quill/dist/quill.snow.css';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
 import DownloadMsgAtt from './DownloadMsgAtt';
+import { multiply } from 'lodash';
 
 const { Panel } = Collapse;
 
@@ -39,6 +40,7 @@ const MessageDrawer = (props) => {
   const [editorValue, setEditorValue] = useState('');
   const [editorPlainTxtValue, setEditorPlainTxtValue] = useState('');
   const [addCommentHidden, setAddCommentHidden] = useState(true);
+  const [uplFiles, setUplFiles] = useState([]);
 
   const {
     dispatch,
@@ -80,6 +82,7 @@ const MessageDrawer = (props) => {
         .then((resp) => {
           console.log('useEffect selectedMessageId zbrtMessages resp: ', resp);
           setMessage(resp.data);
+          setUplFiles([]);
           if (selectedMessageWasNotRead) {
             console.log('About to start messagesRefresh because of selectedMessageWasNotRead.');
             messagesRefresh();
@@ -97,44 +100,51 @@ const MessageDrawer = (props) => {
     : [];
 
   const upload_props = {
+    multiple: false,
     customRequest: async (options) => {
       console.log('customRequest options: ', options);
       const { file } = options;
-      const formData = new FormData();
-      formData.append('file', file);
-      formData.append(
-        'data',
-        JSON.stringify({ data: { filename: file.name, comment_id: commentId } }),
-      );
-      zbrtMessagesAtt({
-        headers: {
-          'X-Auth-Token': kz_login.auth_token,
-        },
-
-        account_id: selectedAccountId,
-        doc_id: selectedMessageId,
-        method: 'POST',
-        filename: file.name,
-        data: formData,
-      })
-        .then((resp) => {
-          console.log('zbrtMessagesAtt resp: ', resp);
-          setFileList([]);
-          setUploading(false);
-          if (resp.status === 'success') {
-            ant_message.success('upload successfully.');
-          } else {
-            console.log('zbrtMessagesAtt !!!!!!!! resp.status: ', resp.status);
-            ant_message.error('upload failed!');
-          }
-          RefreshState();
-          messagesRefresh();
+      console.log("file: ", file);
+      console.log("fileList: ", fileList);
+      if(file.size < 1000000) {
+        const formData = new FormData();
+        formData.append('file', file);
+        formData.append(
+          'data',
+          JSON.stringify({ data: { filename: file.name, comment_id: commentId } }),
+        );
+        zbrtMessagesAtt({
+          headers: {
+            'X-Auth-Token': kz_login.auth_token,
+          },
+          account_id: selectedAccountId,
+          doc_id: selectedMessageId,
+          method: 'POST',
+          filename: file.name,
+          data: formData,
         })
-        .catch(() => {
-          console.log('zbrtMessagesAtt errors!');
-          setUploading(false);
-          ant_message.error('upload failed!');
-        });
+          .then((resp) => {
+            console.log('zbrtMessagesAtt resp: ', resp);
+            setFileList([]);
+            setUploading(false);
+            if (resp.status === 'success') {
+              ant_message.success('upload successfully.');
+            } else {
+              console.log('zbrtMessagesAtt !!!!!!!! resp.status: ', resp.status);
+              ant_message.error('upload failed!');
+            }
+            RefreshState();
+            messagesRefresh();
+          })
+          .catch(() => {
+            console.log('zbrtMessagesAtt errors!');
+            setUploading(false);
+            ant_message.error('upload failed!');
+          });
+      } else {
+        console.log('beforeUpload errors!');
+        ant_message.error('File is Very big.');
+      }
     },
     fileList,
   };
@@ -190,12 +200,31 @@ const MessageDrawer = (props) => {
   const handleEditorSubmit = (value, e) => {
     console.log('handleEditorSubmit value: ', value);
     console.log('handleEditorSubmit editorValue: ', editorValue);
+    console.log('handleEditorSubmit editorPlainTxtValue: ', editorPlainTxtValue);
     console.log('handleEditorSubmit: ', e);
+    console.log('handleEditorSubmit uplFiles: ', uplFiles);
+
+    let formData = new FormData();
+    if (uplFiles.length > 0) {
+      uplFiles.forEach((uplFile, index) => {
+        formData.append('file' + (index + 1), uplFile);
+      })
+    }
+    formData.append(
+      'data',
+          JSON.stringify({ data: { comment_txt: editorValue, comment_plain_txt: editorPlainTxtValue } })
+    );
+    console.log("handleEditorSubmit data: ", formData.get('data'));
+    const headers = { 'X-Auth-Token': kz_login.auth_token };
+    console.log(' headers : ', headers);
+
     zbrtMessagesComments({
       account_id: selectedAccountId,
       doc_id: selectedMessageId,
+      headers,
       method: 'POST',
-      data: { comment_txt: editorValue, comment_plain_txt: editorPlainTxtValue },
+//      data: { comment_txt: editorValue, comment_plain_txt: editorPlainTxtValue },
+      data: formData,
     })
       .then((resp) => {
         console.log('zbrtMessagesComments resp: ', resp);
@@ -203,6 +232,7 @@ const MessageDrawer = (props) => {
         setEditorValue('');
         setAddCommentHidden(true);
         messagesRefresh();
+        setUplFiles([]);
       })
       .catch(() => {
         console.log('zbrtMessagesComments errors!');
@@ -375,6 +405,34 @@ const MessageDrawer = (props) => {
     items_mess.push(item_mess);
   }
 
+  const upload_props_add_comment = {
+    listType: 'picture',
+    maxCount: '4',
+    multiple: true,
+    beforeUpload: (file) => {
+      console.log("file size: ", file.size);
+      if(file.size < 1000000) {
+        let uplFiles_local = uplFiles
+        uplFiles_local.push(file);
+        setUplFiles(uplFiles_local.filter((obj, index, self) =>
+            index === self.findIndex((t) => t.name === obj.name)
+          )
+        );
+        return false;
+      } else {
+        console.log('beforeUpload errors!');
+        ant_message.error('File is Very big.');
+      }
+    },
+    fileList: uplFiles,
+    onRemove: (file) => {
+      console.log("file: ", file);
+      let uplFiles_local = uplFiles.filter(element => element.name !== file.name);
+      console.log("uplFiles_local: ", uplFiles_local);
+      setUplFiles(uplFiles_local);
+    }
+  };
+
   return (
     <Drawer
       title={
@@ -433,6 +491,11 @@ const MessageDrawer = (props) => {
           <Form hidden={addCommentHidden} style={{ margin: '1em' }}>
             <Form.Item>
               <ReactQuill value={editorValue} onChange={handleEditorChange} />
+            </Form.Item>
+            <Form.Item>
+              <Upload {...upload_props_add_comment}>
+                <Button icon={<UploadOutlined />}>Upload (Max: 4)</Button>
+              </Upload>
             </Form.Item>
             <Form.Item>
               <Button

@@ -5,6 +5,7 @@ import styles from '@/pages/brt-portal/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import { gregorianToDate, removeEmpty } from '@/pages/brt-portal/utils/subroutine';
 import {
+  InfoCircleOutlined,
   PlusCircleOutlined,
   ReloadOutlined,
   SendOutlined,
@@ -35,6 +36,7 @@ import { useLocation, useSearchParams } from 'react-router-dom';
 import { connect, history, useIntl } from 'umi';
 import table_styles from '../components/BRTChildrenTable.less';
 import MessageDrawer from '../components/MessageDrawer';
+import MessageDrawerTree from '../components/MessageDrawerTree';
 
 const AllMessagesTable = (props) => {
   const {
@@ -71,6 +73,7 @@ const AllMessagesTable = (props) => {
   const [dataSales, setDataSales] = useState([]);
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
   const [isMessageDrawerVisible, setIsMessageDrawerVisible] = useState(false);
+  const [isMessageDrawerTreeVisible, setIsMessageDrawerTreeVisible] = useState(false);
   const [selectedMessageId, setSelectedMessageId] = useState(false);
   const [selectedAccountId, setSelectedAccountId] = useState(false);
   const [editorSubmitting] = useState(false);
@@ -78,7 +81,7 @@ const AllMessagesTable = (props) => {
   const [plainTextAreaValue, setPlainTextAreaValue] = useState('');
   const [subjectValue, setSubjectValue] = useState('');
   const [addMessageHidden, setAddMessageHidden] = useState(true);
-  const [uplFile, setUplFile] = useState(false);
+  const [uplFiles, setUplFiles] = useState([]);
   const [checkBroadcast, setCheckBroadcast] = useState(false);
   const [maybeBillingOnly, setMaybeBillingOnly] = useState('all_accounts');
   const [maybePortalUsers, setMaybePortalUsers] = useState('mailing_matrix');
@@ -397,10 +400,38 @@ const AllMessagesTable = (props) => {
     },
   ];
 
-  const columns = [...columns1, ...columns2, ...columns3];
+  const columns4 = [
+    {
+      title: '',
+      dataIndex: 'info',
+      key: 'info',
+      align: 'center',
+      render: (text, record) => (
+        <InfoCircleOutlined
+          onClick={(event) => {
+            console.log('event', event);
+            console.log('record.id: ', record.id);
+            setSelectedMessageId(record.id);
+            setSelectedAccountId(record.account_id);
+            setSelectedMessageWasNotRead(record.msg_has_fresh_update);
+            setIsMessageDrawerTreeVisible(true);
+          }}
+        />
+      ),
+    },
+  ]
+
+  const columns = [...columns1, ...columns2, ...columns3, ...columns4];
 
   const onMessageDrawerClose = () => {
     setIsMessageDrawerVisible(false);
+    setSelectedAccountId(false);
+    setSelectedMessageId(false);
+    setSelectedMessageWasNotRead(false);
+  };
+
+  const onMessageDrawerTreeClose = () => {
+    setIsMessageDrawerTreeVisible(false);
     setSelectedAccountId(false);
     setSelectedMessageId(false);
     setSelectedMessageWasNotRead(false);
@@ -423,14 +454,17 @@ const AllMessagesTable = (props) => {
     console.log('handleEditorSubmit subjectValue: ', subjectValue);
     console.log('handleEditorSubmit textAreaValue: ', textAreaValue);
     console.log('handleEditorSubmit plainTextAreaValue: ', plainTextAreaValue);
-    console.log('handleEditorSubmit uplFile: ', uplFile);
+    console.log('handleEditorSubmit uplFiles: ', uplFiles);
     const formData = new FormData();
-    if (uplFile) formData.append('file', uplFile);
+    if (uplFiles.length > 0) {
+      uplFiles.forEach((uplFile, index) => {
+        formData.append('file' + (index + 1), uplFile);
+      })
+    }
     formData.append(
       'data',
       JSON.stringify({
         data: removeEmpty({
-          filename: uplFile.name,
           //     comment_txt: textAreaValue.replace(/<p><br><\/p>/g, ''),
           comment_txt: textAreaValue,
           comment_plain_txt: plainTextAreaValue,
@@ -468,7 +502,7 @@ const AllMessagesTable = (props) => {
         setSubjectValue('');
         setTextAreaValue('');
         setPlainTextAreaValue('');
-        setUplFile(false);
+        setUplFiles([]);
         setCheckBroadcast(false);
         setParamsMsgData(false);
       });
@@ -478,19 +512,37 @@ const AllMessagesTable = (props) => {
     setTextAreaValue('');
     setPlainTextAreaValue('');
     setSubjectValue('');
-    setUplFile(false);
+    setUplFiles([]);
     setCheckBroadcast(false);
     setAddMessageHidden(true);
   };
 
   const upload_props = {
     listType: 'picture',
-    maxCount: '1',
+    maxCount: '4',
+    multiple: true,
     beforeUpload: (file) => {
-      setUplFile(file);
-      return false;
+      console.log("file size: ", file.size);
+      if(file.size < 1000000) {
+        let uplFiles_local = uplFiles
+        uplFiles_local.push(file);
+        setUplFiles(uplFiles_local.filter((obj, index, self) =>
+            index === self.findIndex((t) => t.name === obj.name)
+          )
+        );
+        return false;
+      } else {
+        console.log('beforeUpload errors!');
+        ant_message.error('File is Very big.');
+      }
     },
-    fileList: uplFile ? [uplFile] : [],
+    fileList: uplFiles,
+    onRemove: (file) => {
+      console.log("file: ", file);
+      let uplFiles_local = uplFiles.filter(element => element.name !== file.name);
+      console.log("uplFiles_local: ", uplFiles_local);
+      setUplFiles(uplFiles_local);
+    }
   };
 
   const onBroadcastCheckboxChange = (e) => {
@@ -714,7 +766,7 @@ const AllMessagesTable = (props) => {
                 </Form.Item>
                 <Form.Item>
                   <Upload {...upload_props}>
-                    <Button icon={<UploadOutlined />}>Upload (Max: 1)</Button>
+                    <Button icon={<UploadOutlined />}>Upload (Max: 4)</Button>
                   </Upload>
                 </Form.Item>
                 <Form.Item style={{ marginTop: '1em' }}>
@@ -771,6 +823,14 @@ const AllMessagesTable = (props) => {
       <MessageDrawer
         isMessageDrawerVisible={isMessageDrawerVisible}
         onMessageDrawerClose={onMessageDrawerClose}
+        selectedMessageId={selectedMessageId}
+        selectedAccountId={selectedAccountId}
+        selectedMessageWasNotRead={selectedMessageWasNotRead}
+        messagesRefresh={RefreshState}
+      />
+      <MessageDrawerTree
+        isMessageDrawerVisible={isMessageDrawerTreeVisible}
+        onMessageDrawerClose={onMessageDrawerTreeClose}
         selectedMessageId={selectedMessageId}
         selectedAccountId={selectedAccountId}
         selectedMessageWasNotRead={selectedMessageWasNotRead}
