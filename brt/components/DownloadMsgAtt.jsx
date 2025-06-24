@@ -7,7 +7,8 @@ import { useState } from 'react';
 const DownloadMsgAtt = (props) => {
   const [isLoading, setIsLoading] = useState(false);
 
-  const { account_id, doc_id, filename, comment_id, attachment_id, content_type } = props;
+  const { account_id, doc_id, filename, comment_id, attachment_id, attachment_id2, content_type } =
+    props;
 
   const downloadDoc = () => {
     setIsLoading(true);
@@ -18,6 +19,7 @@ const DownloadMsgAtt = (props) => {
       doc_id,
       comment_id,
       attachment_id,
+      attachment_id2,
     })
       .then((response) => {
         //        download(response, `${doc_id}.pdf`, 'application/pdf');

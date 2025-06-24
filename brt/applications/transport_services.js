@@ -21,8 +21,8 @@ import { useMediaQuery } from 'react-responsive';
 import { getDvaApp } from 'umi';
 import {
   zbrtLastMileDeliveryApplication,
-  zbrtLastMileDeliveryApplications,
   zbrtLastMileDeliveryApplicationDeliveryCurrent,
+  zbrtLastMileDeliveryApplications,
 } from '../../services/zbrt'; // Поменять на другой запрос
 import DownloadDeliveryXLSX from '../components/DownloadDeliveryXLSX';
 import PageContainerExtra from '../components/PageContainerExtra';
@@ -377,30 +377,30 @@ const TransportServices = (props) => {
   }
 
   function SetDeliveryCurrent() {
-//    setDataSourceLoading(true);
-//    console.log('orderBy: ', orderBy);
+    //    setDataSourceLoading(true);
+    //    console.log('orderBy: ', orderBy);
     zbrtLastMileDeliveryApplicationDeliveryCurrent({
       account_id: child_account?.data?.id || kz_account?.data?.id,
       method: 'GET',
-//      created_to: createdTo,
-//      created_from: createdFrom,
-//      order_by: orderBy,
+      //      created_to: createdTo,
+      //      created_from: createdFrom,
+      //      order_by: orderBy,
     })
       .then((resp) => {
         console.log('zbrtLastMileDeliveryApplicationDeliveryCurrent resp: ', resp);
         if (resp.status === 'success') {
-//          setSelectedApplicationContainer(false);
-//          setSelectedApplication(false);
-//          setDataSourceAppAll(resp.data);
-//          setDataSourceApp(
-//            resp.data.filter(
-//              (x) => !['deleted', 'canceled', 'error', 'closed'].includes(x.application_state),
-//            ),
-//          );
-//          setDataSourceLoading(false);
+          //          setSelectedApplicationContainer(false);
+          //          setSelectedApplication(false);
+          //          setDataSourceAppAll(resp.data);
+          //          setDataSourceApp(
+          //            resp.data.filter(
+          //              (x) => !['deleted', 'canceled', 'error', 'closed'].includes(x.application_state),
+          //            ),
+          //          );
+          //          setDataSourceLoading(false);
         } else {
-//          setDataSourceApp([]);
-//          setDataSourceAppAll([]);
+          //          setDataSourceApp([]);
+          //          setDataSourceAppAll([]);
         }
       })
       .catch(() => {

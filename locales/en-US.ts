@@ -1033,5 +1033,5 @@ export default {
   'core.Corrections.Year': 'year',
   'core.Corrections.ExpandAll': 'Expand / Unexpand All',
   'core.add_telegram_btn': 'Add notifications over Telegram',
-  'core.add_telegram_btn_link': 'Link for Desktop Телеграм Application',
+  'core.add_telegram_btn_link': 'Link for Desktop Telegram Application',
 };
