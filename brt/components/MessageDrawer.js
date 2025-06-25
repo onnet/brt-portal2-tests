@@ -329,6 +329,7 @@ const MessageDrawer = (props) => {
                                   comment_id={cmt_ts}
                                   attachment_id={item.upload_ts}
                                   attachment_id2={item.file_uuid}
+                                  attachment_id3={item.attachment_key}
                                   content_type={item.content_type}
                                 />
                               </div>

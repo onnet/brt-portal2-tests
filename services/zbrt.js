@@ -289,7 +289,7 @@ export function zbrtMessagesAtt(params) {
   }
   const url = `${accountsUrl(params)}/ztickets/${params.doc_id}/attachments?attachment_id=${
     params.attachment_id
-  }&attachment_id2=${params.attachment_id2}&comment_id=${params.comment_id}`;
+  }&attachment_id2=${params.attachment_id2}&attachment_id3=${params.attachment_id3}&comment_id=${params.comment_id}`;
   console.log('ANY_HEADERS(params): ', ANY_HEADERS(params));
   return request(url, {
     method: 'GET',
