@@ -418,6 +418,7 @@ const AllMessagesTable = (props) => {
           }}
         />
       ),
+      hidden: !(authority?.currentAuthority?.includes('show_tech_details'))
     },
   ]
 
