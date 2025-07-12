@@ -6,7 +6,7 @@ import {
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps, reactJsonProps } from '@/pages/brt-portal/utils/props';
 import { gregorianToDate, removeEmpty } from '@/pages/brt-portal/utils/subroutine';
-import { FileOutlined, PlusCircleOutlined, UploadOutlined } from '@ant-design/icons';
+import { FileOutlined, PlusCircleOutlined, UploadOutlined, RollbackOutlined } from '@ant-design/icons';
 import {
   Button,
   Card,
@@ -17,6 +17,7 @@ import {
   Tooltip,
   Upload,
   Tree,
+  Switch,
   message as ant_message,
 } from 'antd';
 import { Fragment, useEffect, useState } from 'react';
@@ -43,6 +44,10 @@ const MessageDrawerTree = (props) => {
   const [addCommentHidden, setAddCommentHidden] = useState(true);
   const [uplFiles, setUplFiles] = useState([]);
   const [replyMessageId, setReplyMessageId] = useState(false);
+  const [expandAll, setExpandAll] = useState([]);
+  const [expandAllLength, setExpandAllLength] = useState(0);
+  const [keyMax, setKeyMax] = useState(0);
+  const [treeMode, setTreeMode] = useState(false);
 
   const {
     dispatch,
@@ -72,6 +77,10 @@ const MessageDrawerTree = (props) => {
     }
   }, [kz_account, selectedMessageId, selectedAccountId]);
 
+  useEffect(() => {
+    console.log(expandAll);
+  }, [expandAllLength])
+
   function RefreshState() {
     if (selectedMessageId && selectedAccountId) {
       console.log('useEffect selectedMessageId: ', selectedMessageId);
@@ -82,8 +91,8 @@ const MessageDrawerTree = (props) => {
         method: 'GET',
       })
         .then((resp) => {
-          console.log('useEffect selectedMessageId zbrtMessages resp: ', resp);
-          console.log('useEffect selectedMessageId zbrtMessages resp.data.comments: ', resp.data.comments);
+          console.log('RefreshState zbrtMessages resp: ', resp);
+          console.log('RefreshState zbrtMessages resp.data.comments: ', resp.data.comments);
           const comments_ordered = Object.keys(resp.data.comments).sort().reduce(
             (obj, key) => { 
               obj[key] = resp.data.comments[key]; 
@@ -91,31 +100,51 @@ const MessageDrawerTree = (props) => {
             }, 
             {}
           );
-          console.log('useEffect selectedMessageId zbrtMessages comments_ordered: ', comments_ordered);
+          const comments_ordered_keys = Object.keys(comments_ordered);
+          const keyMax_obj = comments_ordered_keys.length > 0 ? comments_ordered_keys.reduce((a, b) => {
+            return a.comment_timestamp > b.comment_timestamp ? a : b
+          }) : 0;
+          const keyMax_comment_timestamp = comments_ordered_keys.length > 0 ? comments_ordered[keyMax_obj].comment_timestamp : 0;
+          let expandLocal = expandAll;
           const comments_tree = Object.keys(comments_ordered).reduce(
             (obj, key) => {
-              console.log('obj', obj);
-              console.log('key', key);
-              console.log('comments_ordered[key]', comments_ordered[key]);
-              console.log('reply_to_message: ', comments_ordered[key].reply_to_message);
-              console.log('comments_ordered[key]', comments_ordered[key]);
               if (comments_ordered[key].reply_to_message === undefined) {
-                console.log("reply_to_message undefined")
                 obj[key] = comments_ordered[key];
               } else if (updateNestedObject(obj, comments_ordered[key].reply_to_message, key, comments_ordered[key])) {
-                console.log('obj after update: ', obj);
+                expandLocal.push(comments_ordered[key].comment_timestamp);
               } else {
                 obj[key] = comments_ordered[key];
               }
-            //  obj[key] = resp.data[key]; 
+              //  obj[key] = resp.data[key]; 
               return obj;
             }, 
             {}
           );
-          console.log("useEffect selectedMessageId zbrtMessages comments_tree: ", comments_tree);
+          Object.keys(comments_tree).map(
+            (key) => {
+              if (comments_tree[key].children === undefined) {
+              } else if (typeof comments_tree[key].children === "object") {
+                const valuesArr = findValuesByKey(comments_tree[key].children, "comment_timestamp");
+                if(valuesArr.includes(keyMax_comment_timestamp)) {
+                  expandLocal.push(comments_tree[key].comment_timestamp);
+                }
+                return valuesArr;
+              } else {
+              }
+              //  obj[key] = resp.data[key];
+            }, 
+            {}
+          );
+          expandLocal = expandLocal.filter((item, index) => {
+                return expandLocal.indexOf(item) === index
+              })
+          setExpandAll(expandLocal);
+          setExpandAllLength(expandLocal.length);
+        //  setExpandAll(keyMaxTreeList);
+          
+          setKeyMax(keyMax_comment_timestamp);
           setMessage(resp.data);
           setMessageCommentTree(comments_tree);
-
 
           if (selectedMessageWasNotRead) {
             console.log('About to start messagesRefresh because of selectedMessageWasNotRead.');
@@ -127,29 +156,37 @@ const MessageDrawerTree = (props) => {
     }
   }
 
+  function findValuesByKey(obj, key) {
+    let results = [];
+
+    function recurse(current) {
+      if (typeof current === 'object' && current !== null) {
+        for (const k in current) {
+          if (current.hasOwnProperty(k)) {
+            if (k === key) {
+              results.push(current[k]);
+            }
+            recurse(current[k]);
+          }
+        }
+      }
+    }
+
+    recurse(obj);
+    return results;
+  }
+
   function updateNestedObject(obj, keyToFind, keyAdd, newValue, currentPath = []) {
-    console.log('obj: ', obj);
-    console.log('keyToFind: ', keyToFind);
-    console.log('keyAdd: ', keyAdd);
-    console.log('newValue: ', newValue);
-    console.log('currentPath: ', currentPath);
     for (const key in obj) {
-      console.log('obj key: ', key);
       if (obj.hasOwnProperty(key)) {
-        console.log('obj key === keyToFind: ', key === keyToFind);
-        console.log('obj key hasOwnProperty: ', key);
         const currentPathWithKey = [...currentPath, key];
-      //  if (key === keyToFind && typeof obj[key] !== 'object') {
         if (key === keyToFind) {
           if(obj[key].children === undefined) {
             obj[key].children = new Object();
           }
-          console.log('obj key === keyToFind: ', obj[key].children[keyAdd]);
           obj[key].children[keyAdd] = newValue;
-          console.log('obj key === keyToFind Add: ', obj[key].children[keyAdd]);
           return true; // Ключ найден и обновлен
-        } else if (typeof obj[key] === 'object' && obj[key] !== null) {
-          console.log('obj key === keyToFind: ', key === keyToFind);
+        } else if (typeof obj[key] === 'object' && obj[key] !== null && key !== 'comment_attachments') {
           if (updateNestedObject(obj[key], keyToFind, keyAdd, newValue, currentPathWithKey)) {
             return true; // Ключ найден и обновлен на более глубоком уровне
           }
@@ -159,13 +196,9 @@ const MessageDrawerTree = (props) => {
     return false; // Ключ не найден
   }
 
-//  const comments_ts = message?.comments
-  const comments_ts = messageCommentTree
-    ? Object.keys(messageCommentTree).sort(function (a, b) {
-        return b - a;
-      })
-    : [];
-
+  const onChangeTreeMode = (value) => {
+    setTreeMode(value);
+  }
   const upload_props = {
     multiple: false,
     customRequest: async (options) => {
@@ -218,25 +251,16 @@ const MessageDrawerTree = (props) => {
   };
 
   function att_to_list(msg, cmt_ts) {
-  //  console.log('inside List dataSource ts:', cmt_ts);
-  //  console.log('msg?.comments[cmt_ts]:', msg?.comments[cmt_ts]);
-  //  console.log(
-  //    'msg?.comments[cmt_ts]?.comment_attachments:',
-  //    msg?.comments[cmt_ts]?.comment_attachments,
-  //  );
     const attachments_ts = msg[cmt_ts]?.comment_attachments
       ? Object.keys(msg[cmt_ts]?.comment_attachments).sort(function (a, b) {
           return b - a;
         })
       : [];
-  //  console.log('attachments_ts: ', attachments_ts);
     const att_jobjs = attachments_ts.map(
       (att_ts) => msg[cmt_ts]?.comment_attachments[att_ts],
     );
-  //  console.log('att_jobjs: ', att_jobjs);
     if (msg[cmt_ts].user_id === kz_login?.data?.owner_id) {
       const att_jobjs2 = [...att_jobjs, { key: 'value' }];
-  //    console.log('att_jobjs2: ', att_jobjs2);
       return att_jobjs2;
     }
     return att_jobjs;
@@ -260,11 +284,20 @@ const MessageDrawerTree = (props) => {
         console.log('About to start messagesRefresh because message closed.');
         messagesRefresh();
         dispatch({ type: 'brt_unread_messages/debouncedRefresh', payload: {} });
-        onMessageDrawerClose();
+        onMessageDrawerCloseLocal();
       })
       .catch(() => console.log('zbrtMessages errors!'));
   };
 
+  const onMessageDrawerCloseLocal = () => {
+    setMessageCommentTree(false)
+    setAddCommentHidden(true);
+    setReplyMessageId(false);
+    setExpandAll([]);
+    setKeyMax(0);
+    items_mess_collapse = [];
+    onMessageDrawerClose();
+  };
   const handleEditorSubmit = (value, e) => {
     console.log('handleEditorSubmit value: ', value);
     console.log('handleEditorSubmit editorValue: ', editorValue);
@@ -311,8 +344,8 @@ const MessageDrawerTree = (props) => {
     setAddCommentHidden(true);
   };
 
-  console.log('messageCommentTree: ', messageCommentTree);
   let items_mess = [];
+  let collapse_items = [];
 
   function make_items(obj) {
     console.log('obj: ', obj);
@@ -322,20 +355,20 @@ const MessageDrawerTree = (props) => {
     })
     : [];
     let items_mess_make = [];
-    const keyMax = comments_ts_make.length > 0 ? comments_ts_make.reduce((a, b) => a > b ? a : b) : 0;
-    const keyMax_comment_timestamp = comments_ts_make.length > 0 ? obj[keyMax].comment_timestamp : 0;
+    const keyMax_obj = comments_ts_make.length > 0 ? comments_ts_make.reduce((a, b) => {
+      return a > b ? a : b
+    }) : 0;
+    const keyMax_comment_timestamp = comments_ts_make.length > 0 ? obj[keyMax_obj].comment_timestamp : 0;
 
     comments_ts_make.forEach((cmt_ts) => {
-  //  let cmt_ts = comments_ts_make[i];
-  console.log('cmt_ts: ', cmt_ts);
-    console.log('obj[cmt_ts]: ', obj[cmt_ts]);
-    console.log('obj[cmt_ts].comment_timestamp: ', obj[cmt_ts].comment_timestamp);
+    const keymax = obj[cmt_ts].children ? getKeyMax(obj[cmt_ts].children) : obj[cmt_ts].comment_timestamp;
     const item_mess = {
       key: obj[cmt_ts].comment_timestamp,
+      keymax: keymax,
       title: () => {
         const items = [
           {
-            key: '1',
+            key: obj[cmt_ts].comment_timestamp,
             label: (
               <Fragment>
                 <Moment format="YYYY-MM-DD HH:mm:ss">{gregorianToDate(obj[cmt_ts].comment_timestamp)}</Moment>{' '}
@@ -362,8 +395,8 @@ const MessageDrawerTree = (props) => {
                 <Tooltip
                   placement="bottom"
                   title={formatMessage({
-                    id: 'core.add_comment_btn',
-                    defaultMessage: 'add comment',
+                    id: 'core.reply_on_comment_btn',
+                    defaultMessage: 'Reply on comment',
                   })}
                   arrow={{ pointAtCenter: true }}
                   color={settings.primaryColor}
@@ -372,7 +405,7 @@ const MessageDrawerTree = (props) => {
                     danger
                     type="link"
                     size="small"
-                    icon={<PlusCircleOutlined style={{ color: settings.primaryColor }} />}
+                    icon={<RollbackOutlined style={{ color: settings.primaryColor }} />}
                     onClick={(event) => {
                       event.stopPropagation();
                       //          setDailyFeeDocId(record?.id);
@@ -493,24 +526,25 @@ const MessageDrawerTree = (props) => {
               </Card>
             }
         ];
-        if(keyMax_comment_timestamp === obj[cmt_ts].comment_timestamp)
-          return (<Collapse accordion defaultActiveKey={['1']} items={items} /> )
-        else  
-          return  (<Collapse accordion items={items} />)
+        collapse_items.push(items[0]);
+        if(keymax === keyMax) {
+          return (<Collapse accordion defaultActiveKey={obj[cmt_ts].comment_timestamp} items={items} /> )
+        } else  
+        return  (<Collapse accordion items={items} />)
       },
       children: (
         obj[cmt_ts].children  ?
-          make_items(obj[cmt_ts].children)
-          :
-          []
+        make_items(obj[cmt_ts].children)
+        :
+        []
       )
     };
     items_mess_make.push(item_mess);
-    console.log('items_mess_make: ', items_mess_make)
   })
+
   return items_mess_make.sort((a, b) => {
-    const keyA = a.key;
-    const keyB = b.key;
+    let keyA = a.keymax;
+    let keyB = b.keymax;
 
     if (keyA > keyB) {
       return -1;
@@ -522,7 +556,27 @@ const MessageDrawerTree = (props) => {
   });
   }
 
-  items_mess = make_items(messageCommentTree);
+  function getKeyMax(obj) {
+    const comments_ts_make = obj
+    ? Object.keys(obj).sort(function (a, b) {
+      return b.comment_timestamp - a.comment_timestamp;
+    })
+    : []
+    let keymax = new Array();
+    comments_ts_make.map((comment) => {
+      if(typeof obj[comment].children === 'object') {
+        const ts = getKeyMax(obj[comment].children);
+        keymax.push(ts);
+      } else {
+        keymax.push(obj[comment].comment_timestamp)
+      }
+    })
+    const max_of_array = Math.max.apply(Math, keymax);
+
+    return max_of_array;
+  }
+
+    items_mess = make_items(messageCommentTree);
   const upload_props_add_comment = {
     listType: 'picture',
     maxCount: '4',
@@ -551,8 +605,187 @@ const MessageDrawerTree = (props) => {
     }
   };
 
+  const comments_ts = message?.comments
+    ? Object.keys(message?.comments).sort(function (a, b) {
+        return b - a;
+      })
+    : [];
+
+  let items_mess_collapse = [];
+  for (let i = 0; i < comments_ts.length; i++) {
+    let cmt_ts = comments_ts[i];
+    let item_mess_collapse = {
+      key: 'msg_drawer_panel_key_' + i,
+      label: (
+        <Fragment>
+          <Moment format="YYYY-MM-DD HH:mm:ss">{gregorianToDate(cmt_ts)}</Moment>{' '}
+          <small>
+            (<Moment fromNow>{gregorianToDate(message?.comments[cmt_ts].comment_timestamp)}</Moment>
+            )
+          </small>
+          <b style={{ color: settings.primaryColor, paddingLeft: '1em' }}>
+            {message?.comments[cmt_ts].first_name} {message?.comments[cmt_ts].last_name} (
+            {message?.comments[cmt_ts].email
+              ? message?.comments[cmt_ts].email
+              : message?.comments[cmt_ts].username}
+            )
+          </b>
+          {message?.comments[cmt_ts]?.comment_attachments?.length > 0 ? (
+            <b style={{ color: settings.primaryColor, paddingLeft: '1em' }}>
+              <FileOutlined />
+            </b>
+          ) : null}
+        </Fragment>
+      ),
+      children: (
+        <Card hoverable className={styles.card} {...cardProps} key="cntoperations">
+          <Card.Meta
+            description={
+              <Fragment>
+                <span style={{ color: '#2a2f49', paddingBottom: '2em' }}>
+                  {ReactHtmlParser(message?.comments[cmt_ts].comment_txt)}
+                </span>
+                {att_to_list(message?.comments, cmt_ts).length > 0 ? (
+                  <Fragment>
+                    <div
+                      style={{
+                        paddingTop: '0em',
+                        paddingLeft: '1.5em',
+                        paddingBottom: '0.5em',
+                      }}
+                    >
+                      {formatMessage({
+                        id: 'core.Files',
+                        defaultMessage: 'Files',
+                      })}
+                    </div>
+                    <List
+                      grid={
+                        {
+                          //                            gutter: 8,
+                          //                            xs: 1,
+                          //                            sm: 2,
+                          //                            md: 4,
+                          //                            lg: 4,
+                          //                            xl: 6,
+                          //                            xxl: 3,
+                        }
+                      }
+                      size="small"
+                      dataSource={att_to_list(message?.comments, cmt_ts)}
+                      renderItem={(item) =>
+                        item.upload_ts ? (
+                          <List.Item>
+                            <Card
+                              size="small"
+                              title={
+                                <div style={{ textAlign: 'center' }}>
+                                  <Moment format="YYYY-MM-DD HH:mm:ss">
+                                    {gregorianToDate(item.upload_ts)}
+                                  </Moment>
+                                </div>
+                              }
+                            >
+                              <div style={{ textAlign: 'center' }}>
+                                <DownloadMsgAtt
+                                  style={{ textAlign: 'center' }}
+                                  account_id={selectedAccountId}
+                                  doc_id={selectedMessageId}
+                                  filename={item.filename}
+                                  comment_id={cmt_ts}
+                                  attachment_id={item.upload_ts}
+                                  attachment_id2={item.file_uuid}
+                                  attachment_id3={item.attachment_key}
+                                  content_type={item.content_type}
+                                />
+                              </div>
+                            </Card>
+                          </List.Item>
+                        ) : (
+                          <List.Item>
+                            <Card
+                              size="small"
+                              title={
+                                <div style={{ textAlign: 'center' }}>
+                                  {formatMessage({
+                                    id: 'core.Upload_file',
+                                    defaultMessage: 'Upload file',
+                                  })}
+                                </div>
+                              }
+                            >
+                              <div style={{ textAlign: 'center' }}>
+                                <Upload {...upload_props}>
+                                  <Tooltip
+                                    placement="bottom"
+                                    title={formatMessage({
+                                      id: 'core.add_document',
+                                      defaultMessage: 'add document',
+                                    })}
+                                    arrow={{ pointAtCenter: true }}
+                                    color={settings.primaryColor}
+                                  >
+                                    <Button
+                                      danger
+                                      type="link"
+                                      size="small"
+                                      icon={
+                                        <UploadOutlined style={{ color: settings.primaryColor }} />
+                                      }
+                                      onClick={() => {
+                                        setCommentId(cmt_ts);
+                                        //   setIsRatesDrawerEditDailyServices(true);
+                                        console.log('Add document clicked');
+                                      }}
+                                    />
+                                  </Tooltip>
+                                </Upload>
+                              </div>
+                            </Card>
+                          </List.Item>
+                        )
+                      }
+                    />
+                  </Fragment>
+                ) : null}
+              </Fragment>
+            }
+          />
+        </Card>
+      ),
+    };
+    items_mess_collapse.push(item_mess_collapse);
+  }
+  let items_mess_delails = [];
+  if (authority?.currentAuthority?.includes('show_tech_details')) {
+    const item_mess_details = {
+      key: '33',
+      label: formatMessage({
+        id: 'core.Details',
+        defaultMessage: 'Details',
+      }),
+      children: (
+        <Card hoverable className={styles.card} {...cardProps} key="craneoperations">
+          <Card.Meta description={<ReactJson src={message} {...reactJsonProps} />} />
+        </Card>
+      ),
+    };
+    items_mess_collapse.push(item_mess_details);
+    items_mess_delails.push(item_mess_details);
+  }
+
+
   return (
     <Drawer
+      extra={
+        <Fragment>
+          <Switch onChange={onChangeTreeMode}/>
+          {formatMessage({
+            id: 'core.tree_mode',
+            defaultMessage: 'Tree mode',
+          })}
+        </Fragment>
+      }
       title={
         <Fragment>
           {!child_account?.data?.id && kz_login?.data?.is_reseller ? (
@@ -585,6 +818,7 @@ const MessageDrawerTree = (props) => {
                       //          setIsRatesDrawerEditDailyServices(true);
                       console.log('Add comment clicked: ', selectedMessageId);
                       setAddCommentHidden(false);
+                      setReplyMessageId(false);
                     }}
                   />
                 </Tooltip>
@@ -593,7 +827,7 @@ const MessageDrawerTree = (props) => {
           ) : (
             <Fragment>
               <b style={{ marginRight: '0.5em', marginBottom: '0.5em' }}>
-                {'Добавить комментарий к сообщению: '}
+                {replyMessageId ? 'Ответить на комментарий к сообщению: ' : 'Добавить комментарий к сообщению: '}
               </b>
               <b
                 style={{
@@ -639,13 +873,50 @@ const MessageDrawerTree = (props) => {
       }
       width={isSmallDevice ? '100%' : '70%'}
       placement="right"
-      onClose={onMessageDrawerClose}
+      onClose={onMessageDrawerCloseLocal}
       open={isMessageDrawerVisible}
     >
       <Fragment>
-      {/*  <Collapse accordion defaultActiveKey={['msg_drawer_panel_key_0']} items={items_mess} /> */}
-        <Tree treeData={items_mess} blockNode/>
-
+        {treeMode ?
+        <Fragment>
+        <Tree treeData={items_mess}
+          blockNode
+          expandedKeys={expandAll}
+          defaultExpandedKeys={expandAll}
+          onLoad={(ex, e) => {
+            console.log("expandAll.length: ", expandAll.length);
+            setExpandAllLength(expandAll.length)
+          }}
+          onExpand={(ex, e) => {
+            console.log(e);
+            let expandLocal = expandAll;
+            if(e.expanded) {
+              console.log(e.expanded);
+              expandLocal = expandLocal.filter((item, index) => {
+                return item !== e.node.key && expandLocal.indexOf(item) === index
+              })
+              expandLocal.push(e.node.key)
+              setExpandAll(expandLocal);
+            } else {
+              console.log(e.expanded);
+              expandLocal = expandLocal.filter((item, index) => {
+                return item !== e.node.key && expandLocal.indexOf(item) === index
+              })
+              setExpandAll(expandLocal);
+            }
+            console.log("ex: ", ex);
+            console.log("e: ", e);
+          }}
+        />
+        { authority?.currentAuthority?.includes('show_tech_details') ? 
+          <Collapse accordion items={items_mess_delails} />
+          :
+          <></>
+        }
+        </Fragment>
+        :
+        <Collapse accordion defaultActiveKey={['msg_drawer_panel_key_0']} items={items_mess_collapse} />
+        }
         <Button
           style={{
             marginTop: '1em',
