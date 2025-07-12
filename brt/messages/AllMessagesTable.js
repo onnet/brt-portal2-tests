@@ -72,7 +72,7 @@ const AllMessagesTable = (props) => {
   const [dataSource, setDataSource] = useState([]);
   const [dataSales, setDataSales] = useState([]);
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
-  const [isMessageDrawerVisible, setIsMessageDrawerVisible] = useState(false);
+//  const [isMessageDrawerVisible, setIsMessageDrawerVisible] = useState(false);
   const [isMessageDrawerTreeVisible, setIsMessageDrawerTreeVisible] = useState(false);
   const [selectedMessageId, setSelectedMessageId] = useState(false);
   const [selectedAccountId, setSelectedAccountId] = useState(false);
@@ -400,7 +400,7 @@ const AllMessagesTable = (props) => {
     },
   ];
 
-  const columns4 = [
+/*  const columns4 = [
     {
       title: '',
       dataIndex: 'info',
@@ -421,8 +421,8 @@ const AllMessagesTable = (props) => {
       hidden: !(authority?.currentAuthority?.includes('show_tech_details'))
     },
   ]
-
-  const columns = [...columns1, ...columns2, ...columns3, ...columns4];
+*/
+  const columns = [...columns1, ...columns2, ...columns3];
 
   const onMessageDrawerClose = () => {
     setIsMessageDrawerVisible(false);
