@@ -35,7 +35,7 @@ import { useMediaQuery } from 'react-responsive';
 import { useLocation, useSearchParams } from 'react-router-dom';
 import { connect, history, useIntl } from 'umi';
 import table_styles from '../components/BRTChildrenTable.less';
-import MessageDrawer from '../components/MessageDrawer';
+//import MessageDrawer from '../components/MessageDrawer';
 import MessageDrawerTree from '../components/MessageDrawerTree';
 
 const AllMessagesTable = (props) => {
@@ -72,7 +72,7 @@ const AllMessagesTable = (props) => {
   const [dataSource, setDataSource] = useState([]);
   const [dataSales, setDataSales] = useState([]);
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
-  const [isMessageDrawerVisible, setIsMessageDrawerVisible] = useState(false);
+//  const [isMessageDrawerVisible, setIsMessageDrawerVisible] = useState(false);
   const [isMessageDrawerTreeVisible, setIsMessageDrawerTreeVisible] = useState(false);
   const [selectedMessageId, setSelectedMessageId] = useState(false);
   const [selectedAccountId, setSelectedAccountId] = useState(false);
@@ -287,7 +287,7 @@ const AllMessagesTable = (props) => {
             setSelectedMessageId(record.id);
             setSelectedAccountId(record.account_id);
             setSelectedMessageWasNotRead(record.msg_has_fresh_update);
-            setIsMessageDrawerVisible(true);
+            setIsMessageDrawerTreeVisible(true);
           }}
         >
           {record.msg_has_fresh_update ? (
@@ -400,7 +400,7 @@ const AllMessagesTable = (props) => {
     },
   ];
 
-  const columns4 = [
+/*  const columns4 = [
     {
       title: '',
       dataIndex: 'info',
@@ -421,8 +421,8 @@ const AllMessagesTable = (props) => {
       hidden: !(authority?.currentAuthority?.includes('show_tech_details'))
     },
   ]
-
-  const columns = [...columns1, ...columns2, ...columns3, ...columns4];
+*/
+  const columns = [...columns1, ...columns2, ...columns3];
 
   const onMessageDrawerClose = () => {
     setIsMessageDrawerVisible(false);
@@ -821,7 +821,7 @@ const AllMessagesTable = (props) => {
           }
         />
       </Card>
-      <MessageDrawer
+{/*      <MessageDrawer
         isMessageDrawerVisible={isMessageDrawerVisible}
         onMessageDrawerClose={onMessageDrawerClose}
         selectedMessageId={selectedMessageId}
@@ -829,6 +829,7 @@ const AllMessagesTable = (props) => {
         selectedMessageWasNotRead={selectedMessageWasNotRead}
         messagesRefresh={RefreshState}
       />
+*/}
       <MessageDrawerTree
         isMessageDrawerVisible={isMessageDrawerTreeVisible}
         onMessageDrawerClose={onMessageDrawerTreeClose}
