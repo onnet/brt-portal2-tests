@@ -963,5 +963,5 @@ export default {
   'core.add_telegram_btn': 'Добавить уведомления через Телеграм',
   'core.reply_on_comment_btn': 'Ответить на комментарий',
   'core.add_telegram_btn_link': 'Ссылка для Десктоп приложения Телеграм',
-  'core.tree_mode': 'Режим дерева',
+  'core.tree_mode': ' Древо',
 };

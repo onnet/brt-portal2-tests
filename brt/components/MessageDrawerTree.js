@@ -6,7 +6,7 @@ import {
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps, reactJsonProps } from '@/pages/brt-portal/utils/props';
 import { gregorianToDate, removeEmpty } from '@/pages/brt-portal/utils/subroutine';
-import { FileOutlined, PlusCircleOutlined, UploadOutlined, RollbackOutlined } from '@ant-design/icons';
+import { FileOutlined, PlusCircleOutlined, UploadOutlined, RollbackOutlined, RightOutlined, DownOutlined } from '@ant-design/icons';
 import {
   Button,
   Card,
@@ -345,7 +345,6 @@ const MessageDrawerTree = (props) => {
   };
 
   let items_mess = [];
-  let collapse_items = [];
 
   function make_items(obj) {
     console.log('obj: ', obj);
@@ -526,7 +525,6 @@ const MessageDrawerTree = (props) => {
               </Card>
             }
         ];
-        collapse_items.push(items[0]);
         if(keymax === keyMax) {
           return (<Collapse accordion defaultActiveKey={obj[cmt_ts].comment_timestamp} items={items} /> )
         } else  
@@ -576,7 +574,8 @@ const MessageDrawerTree = (props) => {
     return max_of_array;
   }
 
-    items_mess = make_items(messageCommentTree);
+  items_mess = make_items(messageCommentTree);
+
   const upload_props_add_comment = {
     listType: 'picture',
     maxCount: '4',
@@ -756,7 +755,7 @@ const MessageDrawerTree = (props) => {
     };
     items_mess_collapse.push(item_mess_collapse);
   }
-  let items_mess_delails = [];
+
   if (authority?.currentAuthority?.includes('show_tech_details')) {
     const item_mess_details = {
       key: '33',
@@ -770,10 +769,19 @@ const MessageDrawerTree = (props) => {
         </Card>
       ),
     };
+    const item_mess_tree_details = {
+      key: 0,
+      keymax: 0,
+      title: () => {
+        const items = [
+          item_mess_details
+        ]
+        return (<Collapse accordion items={items} />)
+      }
+    }
     items_mess_collapse.push(item_mess_details);
-    items_mess_delails.push(item_mess_details);
+    items_mess.push(item_mess_tree_details);
   }
-
 
   return (
     <Drawer
@@ -878,9 +886,12 @@ const MessageDrawerTree = (props) => {
     >
       <Fragment>
         {treeMode ?
-        <Fragment>
         <Tree treeData={items_mess}
+          className={styles.treeClass}
           blockNode
+          switcherIcon={
+            <DownOutlined style={{fontSize: 16, marginTop: 16}}/>
+          }
           expandedKeys={expandAll}
           defaultExpandedKeys={expandAll}
           onLoad={(ex, e) => {
@@ -908,12 +919,6 @@ const MessageDrawerTree = (props) => {
             console.log("e: ", e);
           }}
         />
-        { authority?.currentAuthority?.includes('show_tech_details') ? 
-          <Collapse accordion items={items_mess_delails} />
-          :
-          <></>
-        }
-        </Fragment>
         :
         <Collapse accordion defaultActiveKey={['msg_drawer_panel_key_0']} items={items_mess_collapse} />
         }
