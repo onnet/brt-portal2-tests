@@ -1035,5 +1035,5 @@ export default {
   'core.add_telegram_btn': 'Add notifications over Telegram',
   'core.reply_on_comment_btn': 'Reply on comment',
   'core.add_telegram_btn_link': 'Link for Desktop Telegram Application',
-  'core.tree_mode': 'Tree mode',
+  'core.tree_mode': ' Tree',
 };
