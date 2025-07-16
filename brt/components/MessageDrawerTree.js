@@ -6,7 +6,14 @@ import {
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps, reactJsonProps } from '@/pages/brt-portal/utils/props';
 import { gregorianToDate, removeEmpty } from '@/pages/brt-portal/utils/subroutine';
-import { FileOutlined, PlusCircleOutlined, UploadOutlined, RollbackOutlined, RightOutlined, DownOutlined } from '@ant-design/icons';
+import {
+  FileOutlined,
+  PlusCircleOutlined,
+  UploadOutlined,
+  RollbackOutlined,
+  RightOutlined,
+  DownOutlined,
+  PaperClipOutlined } from '@ant-design/icons';
 import {
   Button,
   Card,
@@ -18,12 +25,15 @@ import {
   Upload,
   Tree,
   Switch,
+  Flex,
   message as ant_message,
 } from 'antd';
 import { Fragment, useEffect, useState } from 'react';
 import ReactHtmlParser from 'react-html-parser';
 import ReactJson from 'react-json-view';
 import Moment from 'react-moment';
+import dayjs from 'dayjs';
+import relativeTime from 'dayjs/plugin/relativeTime';
 import ReactQuill, { Quill } from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
 import { useMediaQuery } from 'react-responsive';
@@ -45,10 +55,12 @@ const MessageDrawerTree = (props) => {
   const [uplFiles, setUplFiles] = useState([]);
   const [replyMessageId, setReplyMessageId] = useState(false);
   const [expandAll, setExpandAll] = useState([]);
+  const [expandCollapseAll, setExpandCollapseAll] = useState([]);
   const [expandAllLength, setExpandAllLength] = useState(0);
+  const [expandCollapseAllLength, setExpandCollapseAllLength] = useState(0);
   const [keyMax, setKeyMax] = useState(0);
   const [treeMode, setTreeMode] = useState(false);
-
+  
   const {
     dispatch,
     settings,
@@ -63,24 +75,27 @@ const MessageDrawerTree = (props) => {
     messagesRefresh,
     child_account,
   } = props;
-
+  
   const Block = Quill.import('blots/block');
   Block.tagName = 'div';
   Quill.register(Block, true);
-
+  
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
   const { formatMessage } = useIntl();
+  
+  dayjs.extend(relativeTime);
 
   useEffect(() => {
     if (kz_account.data) {
       RefreshState();
     }
   }, [kz_account, selectedMessageId, selectedAccountId]);
-
+  
   useEffect(() => {
-    console.log(expandAll);
-  }, [expandAllLength])
-
+    //  console.log(expandAll);
+    //  console.log(expandCollapseAll);
+  }, [expandAllLength, expandCollapseAllLength])
+  
   function RefreshState() {
     if (selectedMessageId && selectedAccountId) {
       console.log('useEffect selectedMessageId: ', selectedMessageId);
@@ -139,7 +154,9 @@ const MessageDrawerTree = (props) => {
                 return expandLocal.indexOf(item) === index
               })
           setExpandAll(expandLocal);
+          setExpandCollapseAll(expandLocal);
           setExpandAllLength(expandLocal.length);
+          setExpandCollapseAllLength(expandLocal.length);
         //  setExpandAll(keyMaxTreeList);
           
           setKeyMax(keyMax_comment_timestamp);
@@ -266,6 +283,18 @@ const MessageDrawerTree = (props) => {
     return att_jobjs;
   }
 
+  function att_to_list_tree(msg, cmt_ts) {
+    const attachments_ts = msg[cmt_ts]?.comment_attachments
+      ? Object.keys(msg[cmt_ts]?.comment_attachments).sort(function (a, b) {
+          return b - a;
+        })
+      : [];
+    const att_jobjs = attachments_ts.map(
+      (att_ts) => msg[cmt_ts]?.comment_attachments[att_ts],
+    );
+    return att_jobjs;
+  }
+
   const handleEditorChange = (value, delta, source, editor) => {
     console.log('handleEditorChange value: ', value);
     setEditorValue(value);
@@ -344,23 +373,138 @@ const MessageDrawerTree = (props) => {
     setAddCommentHidden(true);
   };
 
+  const treeAtts = (obj, cmt_ts) => {
+    const attList = att_to_list_tree(obj, cmt_ts);
+    const treeAttChildren = attList.map((item, index) => {
+      const itemData = {
+        title: () => {
+          return ( 
+            <Flex wrap align="center" justify='start'>
+              <div style={{ textAlign: 'center' }}>
+                <DownloadMsgAtt
+                  style={{ textAlign: 'center' }}
+                  account_id={selectedAccountId}
+                  doc_id={selectedMessageId}
+                  filename={item.filename}
+                  comment_id={cmt_ts}
+                  attachment_id={item.upload_ts}
+                  content_type={item.content_type}
+                />
+              </div>&nbsp;(
+              <div style={{ textAlign: 'center', fontSize: 12 }}>
+                <Moment format="YYYY-MM-DD HH:mm:ss">
+                  {gregorianToDate(item.upload_ts)}
+                </Moment>
+              </div>)
+            </Flex>
+            )
+        },
+        key: index,
+      };
+      return itemData;
+    });
+    let treeAtt = new Array();
+    if (treeAttChildren.length > 0) {
+      treeAtt.push(
+        {
+          title:
+            <Flex wrap gap="middle">
+              <PaperClipOutlined />
+              { obj[cmt_ts].user_id === kz_login?.data?.owner_id ?
+                <div style={{ textAlign: 'center' }}>
+                  <Upload {...upload_props}>
+                    <Tooltip
+                      placement="bottom"
+                      title={formatMessage({
+                        id: 'core.add_document',
+                        defaultMessage: 'add document',
+                      })}
+                      arrow={{ pointAtCenter: true }}
+                      color={settings.primaryColor}
+                    >
+                      <Button
+                        danger
+                        type="link"
+                        size="small"
+                        icon={
+                          <UploadOutlined style={{ color: settings.primaryColor }} />
+                        }
+                        onClick={() => {
+                          setCommentId(cmt_ts);
+                          //   setIsRatesDrawerEditDailyServices(true);
+                          console.log('Add document clicked');
+                        }}
+                      />
+                    </Tooltip>
+                  </Upload>
+                </div>
+                : <></>
+              }
+            </Flex>,
+          key: '0-0',
+    //      disabled: true,
+          children: treeAttChildren
+        },
+      )
+    } else if(obj[cmt_ts].user_id === kz_login?.data?.owner_id) {
+      treeAtt.push(
+        {
+          title:
+            <Flex wrap>
+{/*              <div style={{ textAlign: 'center' }}>
+                {formatMessage({
+                  id: 'core.Upload_file',
+                  defaultMessage: 'Upload file',
+                })}
+              </div> */}
+              <div style={{ textAlign: 'center' }}>
+                <Upload {...upload_props}>
+                  <Tooltip
+                    placement="bottom"
+                    title={formatMessage({
+                      id: 'core.add_document',
+                      defaultMessage: 'add document',
+                    })}
+                    arrow={{ pointAtCenter: true }}
+                    color={settings.primaryColor}
+                  >
+                    <Button
+                      danger
+                      type="link"
+                      size="small"
+                      icon={
+                        <UploadOutlined style={{ color: settings.primaryColor }} />
+                      }
+                      onClick={() => {
+                        setCommentId(cmt_ts);
+                        console.log('Add document clicked');
+                      }}
+                    />
+                  </Tooltip>
+                </Upload>
+              </div>
+            </Flex>,
+          key: '0-0',
+        },
+      )
+    };
+    return {treeAtt, attList};
+  }
+
   let items_mess = [];
 
   function make_items(obj) {
-    console.log('obj: ', obj);
     const comments_ts_make = obj
     ? Object.keys(obj).sort(function (a, b) {
       return b.comment_timestamp - a.comment_timestamp;
     })
     : [];
     let items_mess_make = [];
-    const keyMax_obj = comments_ts_make.length > 0 ? comments_ts_make.reduce((a, b) => {
-      return a > b ? a : b
-    }) : 0;
-    const keyMax_comment_timestamp = comments_ts_make.length > 0 ? obj[keyMax_obj].comment_timestamp : 0;
-
     comments_ts_make.forEach((cmt_ts) => {
     const keymax = obj[cmt_ts].children ? getKeyMax(obj[cmt_ts].children) : obj[cmt_ts].comment_timestamp;
+    
+    const {treeAtt, attList} = treeAtts(obj, cmt_ts);
+
     const item_mess = {
       key: obj[cmt_ts].comment_timestamp,
       keymax: keymax,
@@ -369,25 +513,27 @@ const MessageDrawerTree = (props) => {
           {
             key: obj[cmt_ts].comment_timestamp,
             label: (
-              <Fragment>
+              <Flex
+                gap="small"
+                style={{ color: settings.primaryColor}}
+                align="center"
+              >
                 <Moment format="YYYY-MM-DD HH:mm:ss">{gregorianToDate(obj[cmt_ts].comment_timestamp)}</Moment>{' '}
                 <small>
-                  (<Moment fromNow>{gregorianToDate(obj[cmt_ts].comment_timestamp)}</Moment>
+                  (
+                  {/*  <Moment fromNow>{gregorianToDate(obj[cmt_ts].comment_timestamp)}</Moment> */}
+                    {dayjs(gregorianToDate(obj[cmt_ts].comment_timestamp)).fromNow()}
                   )
                 </small>
-                <b style={{ color: settings.primaryColor, paddingLeft: '1em' }}>
-                  {obj[cmt_ts].first_name} {obj[cmt_ts].last_name} (
-                    {obj[cmt_ts].email
-                      ? obj[cmt_ts].email
-                      : obj[cmt_ts].username}
-                  )
-                </b>
-                {obj[cmt_ts]?.comment_attachments?.length > 0 ? (
-                  <b style={{ color: settings.primaryColor, paddingLeft: '1em' }}>
+                {obj[cmt_ts].first_name} {obj[cmt_ts].last_name} (
+                  {obj[cmt_ts].email
+                    ? obj[cmt_ts].email
+                    : obj[cmt_ts].username}
+                )
+                {treeAtt?.length > 0 ? (
                     <FileOutlined />
-                  </b>
                 ) : null}
-              </Fragment>
+              </Flex>
             ),
             extra: (
               authority?.currentAuthority?.includes('allow_update_requests') ? (
@@ -407,8 +553,6 @@ const MessageDrawerTree = (props) => {
                     icon={<RollbackOutlined style={{ color: settings.primaryColor }} />}
                     onClick={(event) => {
                       event.stopPropagation();
-                      //          setDailyFeeDocId(record?.id);
-                      //          setIsRatesDrawerEditDailyServices(true);
                       console.log('Add comment clicked: ', selectedMessageId);
                       setReplyMessageId(cmt_ts);
                       setAddCommentHidden(false);
@@ -418,117 +562,34 @@ const MessageDrawerTree = (props) => {
               ) : null
             ),
             children: 
-              <Card hoverable className={styles.card} {...cardProps} key="cntoperations">
-                <Card.Meta
-                  description={
-                    <Fragment>
-                      <span style={{ color: '#2a2f49', paddingBottom: '2em' }}>
-                        {ReactHtmlParser(obj[cmt_ts].comment_txt)}
-                      </span>
-                      {att_to_list(obj, cmt_ts).length > 0 ? (
-                        <Fragment>
-                          <div
-                            style={{
-                              paddingTop: '0em',
-                              paddingLeft: '1.5em',
-                              paddingBottom: '0.5em',
-                            }}
-                            >
-                            {formatMessage({
-                              id: 'core.Files',
-                              defaultMessage: 'Files',
-                            })}
-                          </div>
-                          <List
-                            grid={
-                              {
-                              }
-                            }
-                            size="small"
-                            dataSource={att_to_list(obj, cmt_ts)}
-                            renderItem={(item) =>
-                              item.upload_ts ? (
-                                <List.Item>
-                                  <Card
-                                    size="small"
-                                    title={
-                                      <div style={{ textAlign: 'center' }}>
-                                        <Moment format="YYYY-MM-DD HH:mm:ss">
-                                          {gregorianToDate(item.upload_ts)}
-                                        </Moment>
-                                      </div>
-                                    }
-                                  >
-                                    <div style={{ textAlign: 'center' }}>
-                                      <DownloadMsgAtt
-                                        style={{ textAlign: 'center' }}
-                                        account_id={selectedAccountId}
-                                        doc_id={selectedMessageId}
-                                        filename={item.filename}
-                                        comment_id={cmt_ts}
-                                        attachment_id={item.upload_ts}
-                                        content_type={item.content_type}
-                                        />
-                                    </div>
-                                  </Card>
-                                </List.Item>
-                              ) : (
-                                <List.Item>
-                                  <Card
-                                    size="small"
-                                    title={
-                                      <div style={{ textAlign: 'center' }}>
-                                        {formatMessage({
-                                          id: 'core.Upload_file',
-                                          defaultMessage: 'Upload file',
-                                        })}
-                                      </div>
-                                    }
-                                    >
-                                    <div style={{ textAlign: 'center' }}>
-                                      <Upload {...upload_props}>
-                                        <Tooltip
-                                          placement="bottom"
-                                          title={formatMessage({
-                                            id: 'core.add_document',
-                                            defaultMessage: 'add document',
-                                          })}
-                                          arrow={{ pointAtCenter: true }}
-                                          color={settings.primaryColor}
-                                        >
-                                          <Button
-                                            danger
-                                            type="link"
-                                            size="small"
-                                            icon={
-                                              <UploadOutlined style={{ color: settings.primaryColor }} />
-                                            }
-                                            onClick={() => {
-                                              setCommentId(cmt_ts);
-                                              //   setIsRatesDrawerEditDailyServices(true);
-                                              console.log('Add document clicked');
-                                            }}
-                                          />
-                                        </Tooltip>
-                                      </Upload>
-                                    </div>
-                                  </Card>
-                                </List.Item>
-                              )
-                            }
-                          />
-                        </Fragment>
-                      ) : null}
-                    </Fragment>
-                  }
-                />
-              </Card>
-            }
+              <Flex justify="space-between">
+                {obj[cmt_ts].comment_txt !== "" ?
+                  <span style={{ color: '#2a2f49'}}>
+                    {ReactHtmlParser(obj[cmt_ts].comment_txt)}
+                  </span>
+                  : null
+                }
+                {treeAtt.length > 0 ? (
+                  <Tree treeData={treeAtt}
+                    showLine = { attList.length > 0 ? true : false }
+                    className={styles.treeClassFiles}
+                    switcherIcon={
+                      <DownOutlined style={{fontSize: 12, marginTop: 6}}/>
+                    }
+                  />
+                ) : null}
+              </Flex>
+          }
         ];
-        if(keymax === keyMax) {
-          return (<Collapse accordion defaultActiveKey={obj[cmt_ts].comment_timestamp} items={items} /> )
-        } else  
-        return  (<Collapse accordion items={items} />)
+          return (
+            <Collapse
+              activeKey={expandCollapseAll}
+              items={items}
+              onChange={(e) => {
+                setExpandCollapseAll(e);
+                setExpandCollapseAllLength(e.length);
+              }}
+            /> )
       },
       children: (
         obj[cmt_ts].children  ?
@@ -613,144 +674,50 @@ const MessageDrawerTree = (props) => {
   let items_mess_collapse = [];
   for (let i = 0; i < comments_ts.length; i++) {
     let cmt_ts = comments_ts[i];
+    const {treeAtt, attList} = treeAtts(message?.comments, cmt_ts);
     let item_mess_collapse = {
       key: 'msg_drawer_panel_key_' + i,
       label: (
-        <Fragment>
+        <Flex
+          gap="small"
+          style={{ color: settings.primaryColor}}
+          align="center"
+        >
           <Moment format="YYYY-MM-DD HH:mm:ss">{gregorianToDate(cmt_ts)}</Moment>{' '}
           <small>
-            (<Moment fromNow>{gregorianToDate(message?.comments[cmt_ts].comment_timestamp)}</Moment>
+            (
+            {/*  <Moment fromNow>{gregorianToDate(message?.comments[cmt_ts].comment_timestamp)}</Moment> */}
+              {dayjs(gregorianToDate(message?.comments[cmt_ts].comment_timestamp)).fromNow()}
             )
           </small>
-          <b style={{ color: settings.primaryColor, paddingLeft: '1em' }}>
-            {message?.comments[cmt_ts].first_name} {message?.comments[cmt_ts].last_name} (
-            {message?.comments[cmt_ts].email
-              ? message?.comments[cmt_ts].email
-              : message?.comments[cmt_ts].username}
-            )
-          </b>
-          {message?.comments[cmt_ts]?.comment_attachments?.length > 0 ? (
-            <b style={{ color: settings.primaryColor, paddingLeft: '1em' }}>
-              <FileOutlined />
-            </b>
+          {message?.comments[cmt_ts].first_name} {message?.comments[cmt_ts].last_name} (
+          {message?.comments[cmt_ts].email
+            ? message?.comments[cmt_ts].email
+            : message?.comments[cmt_ts].username}
+          )
+          {treeAtt.length > 0 ? (
+            <FileOutlined />
           ) : null}
-        </Fragment>
+        </Flex>
       ),
       children: (
-        <Card hoverable className={styles.card} {...cardProps} key="cntoperations">
-          <Card.Meta
-            description={
-              <Fragment>
-                <span style={{ color: '#2a2f49', paddingBottom: '2em' }}>
-                  {ReactHtmlParser(message?.comments[cmt_ts].comment_txt)}
-                </span>
-                {att_to_list(message?.comments, cmt_ts).length > 0 ? (
-                  <Fragment>
-                    <div
-                      style={{
-                        paddingTop: '0em',
-                        paddingLeft: '1.5em',
-                        paddingBottom: '0.5em',
-                      }}
-                    >
-                      {formatMessage({
-                        id: 'core.Files',
-                        defaultMessage: 'Files',
-                      })}
-                    </div>
-                    <List
-                      grid={
-                        {
-                          //                            gutter: 8,
-                          //                            xs: 1,
-                          //                            sm: 2,
-                          //                            md: 4,
-                          //                            lg: 4,
-                          //                            xl: 6,
-                          //                            xxl: 3,
-                        }
-                      }
-                      size="small"
-                      dataSource={att_to_list(message?.comments, cmt_ts)}
-                      renderItem={(item) =>
-                        item.upload_ts ? (
-                          <List.Item>
-                            <Card
-                              size="small"
-                              title={
-                                <div style={{ textAlign: 'center' }}>
-                                  <Moment format="YYYY-MM-DD HH:mm:ss">
-                                    {gregorianToDate(item.upload_ts)}
-                                  </Moment>
-                                </div>
-                              }
-                            >
-                              <div style={{ textAlign: 'center' }}>
-                                <DownloadMsgAtt
-                                  style={{ textAlign: 'center' }}
-                                  account_id={selectedAccountId}
-                                  doc_id={selectedMessageId}
-                                  filename={item.filename}
-                                  comment_id={cmt_ts}
-                                  attachment_id={item.upload_ts}
-                                  attachment_id2={item.file_uuid}
-                                  attachment_id3={item.attachment_key}
-                                  content_type={item.content_type}
-                                />
-                              </div>
-                            </Card>
-                          </List.Item>
-                        ) : (
-                          <List.Item>
-                            <Card
-                              size="small"
-                              title={
-                                <div style={{ textAlign: 'center' }}>
-                                  {formatMessage({
-                                    id: 'core.Upload_file',
-                                    defaultMessage: 'Upload file',
-                                  })}
-                                </div>
-                              }
-                            >
-                              <div style={{ textAlign: 'center' }}>
-                                <Upload {...upload_props}>
-                                  <Tooltip
-                                    placement="bottom"
-                                    title={formatMessage({
-                                      id: 'core.add_document',
-                                      defaultMessage: 'add document',
-                                    })}
-                                    arrow={{ pointAtCenter: true }}
-                                    color={settings.primaryColor}
-                                  >
-                                    <Button
-                                      danger
-                                      type="link"
-                                      size="small"
-                                      icon={
-                                        <UploadOutlined style={{ color: settings.primaryColor }} />
-                                      }
-                                      onClick={() => {
-                                        setCommentId(cmt_ts);
-                                        //   setIsRatesDrawerEditDailyServices(true);
-                                        console.log('Add document clicked');
-                                      }}
-                                    />
-                                  </Tooltip>
-                                </Upload>
-                              </div>
-                            </Card>
-                          </List.Item>
-                        )
-                      }
-                    />
-                  </Fragment>
+        <Flex justify="space-between">
+                {message?.comments[cmt_ts].comment_txt !== "" ?
+                  <span style={{ color: '#2a2f49'}}>
+                    {ReactHtmlParser(message?.comments[cmt_ts].comment_txt)}
+                  </span>
+                  : null
+                }
+                {treeAtt.length > 0 ? (
+                  <Tree treeData={treeAtt}
+                    showLine = { attList.length > 0 ? true : false }
+                    className={styles.treeClassFiles}
+                    switcherIcon={
+                      <DownOutlined style={{fontSize: 12, marginTop: 6}}/>
+                    }
+                  />
                 ) : null}
-              </Fragment>
-            }
-          />
-        </Card>
+              </Flex>
       ),
     };
     items_mess_collapse.push(item_mess_collapse);
@@ -894,29 +861,31 @@ const MessageDrawerTree = (props) => {
           }
           expandedKeys={expandAll}
           defaultExpandedKeys={expandAll}
-          onLoad={(ex, e) => {
-            console.log("expandAll.length: ", expandAll.length);
+          onLoad={() => {
             setExpandAllLength(expandAll.length)
+            setExpandCollapseAllLength(expandCollapseAll.length)
           }}
           onExpand={(ex, e) => {
-            console.log(e);
             let expandLocal = expandAll;
             if(e.expanded) {
-              console.log(e.expanded);
               expandLocal = expandLocal.filter((item, index) => {
                 return item !== e.node.key && expandLocal.indexOf(item) === index
               })
               expandLocal.push(e.node.key)
               setExpandAll(expandLocal);
+              setExpandAllLength(expandLocal.length);
+              setExpandCollapseAll(expandLocal);
+              setExpandCollapseAllLength(expandLocal.length);
             } else {
               console.log(e.expanded);
               expandLocal = expandLocal.filter((item, index) => {
                 return item !== e.node.key && expandLocal.indexOf(item) === index
               })
               setExpandAll(expandLocal);
+              setExpandAllLength(expandLocal.length);
+              setExpandCollapseAll(expandLocal);
+              setExpandCollapseAllLength(expandLocal.length);
             }
-            console.log("ex: ", ex);
-            console.log("e: ", e);
           }}
         />
         :
