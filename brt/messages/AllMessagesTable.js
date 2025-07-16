@@ -29,6 +29,8 @@ import {
 import * as _ from 'lodash';
 import { Fragment, useEffect, useState } from 'react';
 import Moment from 'react-moment';
+import dayjs from 'dayjs';
+import relativeTime from 'dayjs/plugin/relativeTime';
 import ReactQuill, { Quill } from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
 import { useMediaQuery } from 'react-responsive';
@@ -103,6 +105,8 @@ const AllMessagesTable = (props) => {
 
   const data = { auth_token: 'md5' };
 
+  dayjs.extend(relativeTime);
+  
   if (searchParams.get('auth_token')) {
     const authToken = searchParams.get('auth_token');
     searchParams.delete('auth_token');
@@ -393,7 +397,8 @@ const AllMessagesTable = (props) => {
       width: '10%',
       render: (text, record) => {
         if (record.modified) {
-          return <Moment fromNow>{gregorianToDate(record.modified)}</Moment>;
+          return dayjs(gregorianToDate(record.modified)).fromNow()
+         // <Moment fromNow>{gregorianToDate(record.modified)}</Moment>;
         }
         return null;
       },
