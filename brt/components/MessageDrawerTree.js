@@ -375,7 +375,7 @@ const MessageDrawerTree = (props) => {
 
   const treeAtts = (obj, cmt_ts) => {
     const attList = att_to_list_tree(obj, cmt_ts);
-    const treeAttChildren = attList.map((item, index) => {
+    const treeAtt = attList.map((item, index) => {
       const itemData = {
         title: () => {
           return ( 
@@ -403,11 +403,8 @@ const MessageDrawerTree = (props) => {
       };
       return itemData;
     });
-    let treeAtt = new Array();
-    if (treeAttChildren.length > 0) {
-      treeAtt.push(
-        {
-          title:
+    if (treeAtt.length > 0) {
+      const header = (
             <Flex wrap gap="middle">
               <PaperClipOutlined />
               { obj[cmt_ts].user_id === kz_login?.data?.owner_id ?
@@ -440,23 +437,12 @@ const MessageDrawerTree = (props) => {
                 </div>
                 : <></>
               }
-            </Flex>,
-          key: '0-0',
-    //      disabled: true,
-          children: treeAttChildren
-        },
+            </Flex>
       )
+      return {header, treeAtt, attList}
     } else if(obj[cmt_ts].user_id === kz_login?.data?.owner_id) {
-      treeAtt.push(
-        {
-          title:
+      const header = (
             <Flex wrap>
-{/*              <div style={{ textAlign: 'center' }}>
-                {formatMessage({
-                  id: 'core.Upload_file',
-                  defaultMessage: 'Upload file',
-                })}
-              </div> */}
               <div style={{ textAlign: 'center' }}>
                 <Upload {...upload_props}>
                   <Tooltip
@@ -483,12 +469,13 @@ const MessageDrawerTree = (props) => {
                   </Tooltip>
                 </Upload>
               </div>
-            </Flex>,
-          key: '0-0',
-        },
+            </Flex>
       )
-    };
-    return {treeAtt, attList};
+      return {header, treeAtt, attList};
+    } else {
+      const header = (<></>);
+      return {header, treeAtt, attList}
+    } 
   }
 
   let items_mess = [];
@@ -503,7 +490,7 @@ const MessageDrawerTree = (props) => {
     comments_ts_make.forEach((cmt_ts) => {
     const keymax = obj[cmt_ts].children ? getKeyMax(obj[cmt_ts].children) : obj[cmt_ts].comment_timestamp;
     
-    const {treeAtt, attList} = treeAtts(obj, cmt_ts);
+    const {header, treeAtt, attList} = treeAtts(obj, cmt_ts);
 
     const item_mess = {
       key: obj[cmt_ts].comment_timestamp,
@@ -531,7 +518,7 @@ const MessageDrawerTree = (props) => {
                     : obj[cmt_ts].username}
                 )
                 {treeAtt?.length > 0 ? (
-                    <FileOutlined />
+                    <PaperClipOutlined />
                 ) : null}
               </Flex>
             ),
@@ -570,13 +557,10 @@ const MessageDrawerTree = (props) => {
                   : null
                 }
                 {treeAtt.length > 0 ? (
-                  <Tree treeData={treeAtt}
-                    showLine = { attList.length > 0 ? true : false }
-                    className={styles.treeClassFiles}
-                    switcherIcon={
-                      <DownOutlined style={{fontSize: 12, marginTop: 6}}/>
-                    }
-                  />
+                  <Flex vertical>
+                    {header}
+                    <Tree treeData={treeAtt}/>
+                  </Flex>
                 ) : null}
               </Flex>
           }
@@ -584,6 +568,7 @@ const MessageDrawerTree = (props) => {
           return (
             <Collapse
               activeKey={expandCollapseAll}
+              size={"small"}
               items={items}
               onChange={(e) => {
                 setExpandCollapseAll(e);
@@ -674,7 +659,7 @@ const MessageDrawerTree = (props) => {
   let items_mess_collapse = [];
   for (let i = 0; i < comments_ts.length; i++) {
     let cmt_ts = comments_ts[i];
-    const {treeAtt, attList} = treeAtts(message?.comments, cmt_ts);
+    const {header, treeAtt, attList} = treeAtts(message?.comments, cmt_ts);
     let item_mess_collapse = {
       key: 'msg_drawer_panel_key_' + i,
       label: (
@@ -696,7 +681,7 @@ const MessageDrawerTree = (props) => {
             : message?.comments[cmt_ts].username}
           )
           {treeAtt.length > 0 ? (
-            <FileOutlined />
+            <PaperClipOutlined />
           ) : null}
         </Flex>
       ),
@@ -709,13 +694,10 @@ const MessageDrawerTree = (props) => {
                   : null
                 }
                 {treeAtt.length > 0 ? (
-                  <Tree treeData={treeAtt}
-                    showLine = { attList.length > 0 ? true : false }
-                    className={styles.treeClassFiles}
-                    switcherIcon={
-                      <DownOutlined style={{fontSize: 12, marginTop: 6}}/>
-                    }
-                  />
+                  <Flex vertical>
+                    {header}
+                    <Tree treeData={treeAtt}/>
+                  </Flex>
                 ) : null}
               </Flex>
       ),
@@ -857,7 +839,7 @@ const MessageDrawerTree = (props) => {
           className={styles.treeClass}
           blockNode
           switcherIcon={
-            <DownOutlined style={{fontSize: 16, marginTop: 16}}/>
+            <DownOutlined style={{fontSize: 16, marginTop: 12}}/>
           }
           expandedKeys={expandAll}
           defaultExpandedKeys={expandAll}
@@ -889,7 +871,11 @@ const MessageDrawerTree = (props) => {
           }}
         />
         :
-        <Collapse accordion defaultActiveKey={['msg_drawer_panel_key_0']} items={items_mess_collapse} />
+        <Collapse 
+          defaultActiveKey={['msg_drawer_panel_key_0']}
+          items={items_mess_collapse}
+          size={"small"}
+        />
         }
         <Button
           style={{
