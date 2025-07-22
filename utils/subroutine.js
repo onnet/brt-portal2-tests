@@ -56,6 +56,7 @@ function depthOf(object) {
     if (key === 'footnotes') continue;
     if (key === 'unit') continue;
     if (key === 'rates') continue;
+    if (key === 'rates_ranges') continue;
 
     if (typeof object[key] === 'object') {
       const depth = depthOf(object[key]) + 1;
