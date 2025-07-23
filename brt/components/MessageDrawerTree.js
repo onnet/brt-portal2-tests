@@ -762,15 +762,15 @@ const MessageDrawerTree = (props) => {
   return (
     <Drawer
       extra={
-        <Fragment
-          style={{position: 'absolute', top: 15, right: 15}}
+        <Flex wrap gap='middle'
+          style={{position: 'absolute', top: 15, right: 15}} 
         >
           <Switch onChange={onChangeTreeMode}/>
           {formatMessage({
             id: 'core.tree_mode',
             defaultMessage: 'Tree mode',
           })}
-        </Fragment>
+        </Flex>
       }
       title={
         <Fragment>
