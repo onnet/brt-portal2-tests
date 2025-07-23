@@ -762,8 +762,8 @@ const MessageDrawerTree = (props) => {
   return (
     <Drawer
       extra={
-        <Flex wrap gap='middle'
-          style={{position: 'absolute', top: 15, right: 15}} 
+        <Flex wrap gap='small'
+          style={{position: 'absolute', top: 15, right: 20}} 
         >
           <Switch onChange={onChangeTreeMode}/>
           {formatMessage({
