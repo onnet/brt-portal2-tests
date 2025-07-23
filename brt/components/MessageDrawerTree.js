@@ -405,8 +405,27 @@ const MessageDrawerTree = (props) => {
     });
     if (treeAtt.length > 0) {
       const header = (
-            <Flex wrap gap="middle">
-              <PaperClipOutlined />
+            <Flex wrap gap="middle" justify='flex-end'>
+              <Tooltip
+                      placement="bottom"
+                      title={formatMessage({
+                        id: 'core.show_documents',
+                        defaultMessage: 'show documents',
+                      })}
+                      arrow={{ pointAtCenter: true }}
+                      color={settings.primaryColor}
+              >
+                <PaperClipOutlined
+                  onClick={() => {
+                    const attClasses = document.getElementsByClassName(obj[cmt_ts].comment_key);
+                    console.log('attClasses: ', attClasses);
+                    for (let i = 0; i < attClasses.length; i++) {
+                      if (attClasses[i].style.display === 'block') attClasses[i].style.display = 'none'
+                      else attClasses[i].style.display = 'block'
+                    };
+                  }}
+                />
+              </Tooltip>
               { obj[cmt_ts].user_id === kz_login?.data?.owner_id ?
                 <div style={{ textAlign: 'center' }}>
                   <Upload {...upload_props}>
@@ -442,7 +461,7 @@ const MessageDrawerTree = (props) => {
       return {header, treeAtt, attList}
     } else if(obj[cmt_ts].user_id === kz_login?.data?.owner_id) {
       const header = (
-            <Flex wrap>
+            <Flex wrap justify='flex-end'>
               <div style={{ textAlign: 'center' }}>
                 <Upload {...upload_props}>
                   <Tooltip
@@ -557,9 +576,13 @@ const MessageDrawerTree = (props) => {
                   : null
                 }
                 {treeAtt.length > 0 ? (
-                  <Flex vertical>
+                  <Flex vertical justify='flex-end'>
                     {header}
-                    <Tree treeData={treeAtt}/>
+                    <Tree
+                      treeData={treeAtt}
+                      className={`${obj[cmt_ts].comment_key} ${styles.treeDisplayClass}`}
+                      selectable={false}
+                    />
                   </Flex>
                 ) : null}
               </Flex>
@@ -694,9 +717,13 @@ const MessageDrawerTree = (props) => {
                   : null
                 }
                 {treeAtt.length > 0 ? (
-                  <Flex vertical>
+                  <Flex vertical justify='flex-end'>
                     {header}
-                    <Tree treeData={treeAtt}/>
+                    <Tree
+                      treeData={treeAtt}
+                      className={`${message?.comments[cmt_ts].comment_key} ${styles.treeDisplayClass}`}
+                      selectable={false}
+                    />
                   </Flex>
                 ) : null}
               </Flex>
@@ -735,7 +762,9 @@ const MessageDrawerTree = (props) => {
   return (
     <Drawer
       extra={
-        <Fragment>
+        <Fragment
+          style={{position: 'absolute', top: 15, right: 15}}
+        >
           <Switch onChange={onChangeTreeMode}/>
           {formatMessage({
             id: 'core.tree_mode',
@@ -847,6 +876,7 @@ const MessageDrawerTree = (props) => {
             setExpandAllLength(expandAll.length)
             setExpandCollapseAllLength(expandCollapseAll.length)
           }}
+          selectable={false}
           onExpand={(ex, e) => {
             let expandLocal = expandAll;
             if(e.expanded) {
