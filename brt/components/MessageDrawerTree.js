@@ -9,6 +9,7 @@ import { gregorianToDate, removeEmpty } from '@/pages/brt-portal/utils/subroutin
 import {
   FileOutlined,
   PlusCircleOutlined,
+  MinusCircleOutlined,
   UploadOutlined,
   RollbackOutlined,
   RightOutlined,
@@ -542,30 +543,79 @@ const MessageDrawerTree = (props) => {
               </Flex>
             ),
             extra: (
-              authority?.currentAuthority?.includes('allow_update_requests') ? (
-                <Tooltip
-                  placement="bottom"
-                  title={formatMessage({
-                    id: 'core.reply_on_comment_btn',
-                    defaultMessage: 'Reply on comment',
-                  })}
-                  arrow={{ pointAtCenter: true }}
-                  color={settings.primaryColor}
-                >
-                  <Button
-                    danger
-                    type="link"
-                    size="small"
-                    icon={<RollbackOutlined style={{ color: settings.primaryColor }} />}
-                    onClick={(event) => {
-                      event.stopPropagation();
-                      console.log('Add comment clicked: ', selectedMessageId);
-                      setReplyMessageId(cmt_ts);
-                      setAddCommentHidden(false);
-                    }}
-                  />
-                </Tooltip>
-              ) : null
+              <Flex wrap gap='small'>
+                {obj[cmt_ts].children ?
+                  <Tooltip
+                    placement="bottom"
+                    title={formatMessage({
+                      id: 'core.collapse_expand',
+                      defaultMessage: 'Collapse / Expand',
+                    })}
+                    arrow={{ pointAtCenter: true }}
+                    color={settings.primaryColor}
+                  >
+                    <Button
+                      danger
+                      type="link"
+                      size="small"
+                      icon={expandAll.includes(obj[cmt_ts].comment_timestamp) ?
+                        <MinusCircleOutlined style={{ color: settings.primaryColor }} />
+                        :
+                        <PlusCircleOutlined style={{ color: settings.primaryColor }} />
+                      }
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        console.log('Collapse / Expand: ', selectedMessageId);
+                        let expandLocal = expandAll;
+                        if(expandAll.includes(obj[cmt_ts].comment_timestamp)) {
+                          expandLocal = expandLocal.filter((item, index) => {
+                            return item !== obj[cmt_ts].comment_timestamp && expandLocal.indexOf(item) === index
+                          })
+                          setExpandAll(expandLocal);
+                          setExpandAllLength(expandLocal.length);
+                          setExpandCollapseAll(expandLocal);
+                          setExpandCollapseAllLength(expandLocal.length);
+                        } else {
+                          expandLocal = expandLocal.filter((item, index) => {
+                            return item !== obj[cmt_ts].comment_timestamp && expandLocal.indexOf(item) === index
+                          })
+                          expandLocal.push(obj[cmt_ts].comment_timestamp)
+                          setExpandAll(expandLocal);
+                          setExpandAllLength(expandLocal.length);
+                          setExpandCollapseAll(expandLocal);
+                          setExpandCollapseAllLength(expandLocal.length);
+                        }
+                      }}
+                    />
+                  </Tooltip>
+                  : null  
+                }    
+                {authority?.currentAuthority?.includes('allow_update_requests') ? (
+                  <Tooltip
+                    placement="bottom"
+                    title={formatMessage({
+                      id: 'core.reply_on_comment_btn',
+                      defaultMessage: 'Reply on comment',
+                    })}
+                    arrow={{ pointAtCenter: true }}
+                    color={settings.primaryColor}
+                  >
+                    <Button
+                      danger
+                      type="link"
+                      size="small"
+                      icon={<RollbackOutlined style={{ color: settings.primaryColor }} />}
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        console.log('Add comment clicked: ', selectedMessageId);
+                        setReplyMessageId(cmt_ts);
+                        setAddCommentHidden(false);
+                      }}
+                    />
+                  </Tooltip>
+                ) : null
+                }
+              </Flex>
             ),
             children: 
               <Flex justify="space-between">
@@ -594,6 +644,21 @@ const MessageDrawerTree = (props) => {
               size={"small"}
               items={items}
               onChange={(e) => {
+                let expandLocal = expandAll;
+                if(e.includes(obj[cmt_ts].comment_timestamp.toString())) {
+              //            expandLocal = expandLocal.filter((item, index) => {
+              //              return item !== obj[cmt_ts].comment_timestamp && expandLocal.indexOf(item) === index
+              //            })
+              //            setExpandAll(expandLocal);
+              //            setExpandAllLength(expandLocal.length);
+              //          } else {
+                          expandLocal = expandLocal.filter((item, index) => {
+                            return item !== obj[cmt_ts].comment_timestamp && expandLocal.indexOf(item) === index
+                          })
+                          expandLocal.push(obj[cmt_ts].comment_timestamp)
+                          setExpandAll(expandLocal);
+                          setExpandAllLength(expandLocal.length);
+                        }
                 setExpandCollapseAll(e);
                 setExpandCollapseAllLength(e.length);
               }}
@@ -867,8 +932,8 @@ const MessageDrawerTree = (props) => {
         <Tree treeData={items_mess}
           className={styles.treeClass}
           blockNode
-          switcherIcon={
-            <DownOutlined style={{fontSize: 16, marginTop: 12}}/>
+          switcherIcon={ false
+          //  <DownOutlined style={{fontSize: 16, marginTop: 12}}/>
           }
           expandedKeys={expandAll}
           defaultExpandedKeys={expandAll}

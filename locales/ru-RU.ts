@@ -519,6 +519,7 @@ export default {
   'core.add_edit_service_btn': 'добавить/редактировать услуги текущего периода',
   'core.add_document': 'добавить документ',
   'core.show_documents': 'показать документы',
+  'core.collapse_expand': 'Свернуть / Развернуть',
   'core.edit_services_btn': 'редактировать назначенные услуги',
   'core.add_service_btn': 'добавить услугу',
   'core.add_message_btn': 'добавить сообщение',
