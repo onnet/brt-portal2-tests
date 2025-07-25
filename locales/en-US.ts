@@ -654,6 +654,7 @@ export default {
   'core.add_edit_service_btn': 'add/edit service',
   'core.add_document': 'add document',
   'core.show_documents': 'show documents',
+  'core.collapse_expand': 'Collapse / Expand',
   'core.edit_services_btn': 'edit services',
   'core.add_service_btn': 'add service',
   'core.add_message_btn': 'add message',
