@@ -59,7 +59,7 @@ const MessageDrawerTree = (props) => {
   const [expandCollapseAll, setExpandCollapseAll] = useState([]);
   const [expandAllLength, setExpandAllLength] = useState(0);
   const [expandCollapseAllLength, setExpandCollapseAllLength] = useState(0);
-  const [keyMax, setKeyMax] = useState(0);
+  const [keyMax, setKeyMax] = useState('0');
   const [treeMode, setTreeMode] = useState(false);
   
   const {
@@ -93,7 +93,6 @@ const MessageDrawerTree = (props) => {
   }, [kz_account, selectedMessageId, selectedAccountId]);
   
   useEffect(() => {
-    //  console.log(expandAll);
     //  console.log(expandCollapseAll);
   }, [expandAllLength, expandCollapseAllLength])
   
@@ -109,7 +108,9 @@ const MessageDrawerTree = (props) => {
         .then((resp) => {
           console.log('RefreshState zbrtMessages resp: ', resp);
           console.log('RefreshState zbrtMessages resp.data.comments: ', resp.data.comments);
-          const comments_ordered = Object.keys(resp.data.comments).sort().reduce(
+          const comments_ordered = Object.keys(resp.data.comments).sort(function (a, b) {
+        return a.localeCompare(b);
+      }).reduce(
             (obj, key) => { 
               obj[key] = resp.data.comments[key]; 
               return obj;
@@ -118,16 +119,16 @@ const MessageDrawerTree = (props) => {
           );
           const comments_ordered_keys = Object.keys(comments_ordered);
           const keyMax_obj = comments_ordered_keys.length > 0 ? comments_ordered_keys.reduce((a, b) => {
-            return a.comment_timestamp > b.comment_timestamp ? a : b
+            return b.localeCompare(a) ? b : a
           }) : 0;
-          const keyMax_comment_timestamp = comments_ordered_keys.length > 0 ? comments_ordered[keyMax_obj].comment_timestamp : 0;
-          let expandLocal = expandAll;
+          const keyMax_comment_key = comments_ordered_keys.length > 0 ? keyMax_obj : 0;
+          let expandLocal = new Array();
           const comments_tree = Object.keys(comments_ordered).reduce(
             (obj, key) => {
               if (comments_ordered[key].reply_to_message === undefined) {
                 obj[key] = comments_ordered[key];
               } else if (updateNestedObject(obj, comments_ordered[key].reply_to_message, key, comments_ordered[key])) {
-                expandLocal.push(comments_ordered[key].comment_timestamp);
+            //    expandLocal.push(key);
               } else {
                 obj[key] = comments_ordered[key];
               }
@@ -140,9 +141,9 @@ const MessageDrawerTree = (props) => {
             (key) => {
               if (comments_tree[key].children === undefined) {
               } else if (typeof comments_tree[key].children === "object") {
-                const valuesArr = findValuesByKey(comments_tree[key].children, "comment_timestamp");
-                if(valuesArr.includes(keyMax_comment_timestamp)) {
-                  expandLocal.push(comments_tree[key].comment_timestamp);
+                const valuesArr = findValuesByKey(comments_tree[key], "comment_key");
+                if(valuesArr.includes(keyMax_comment_key)) {
+                  expandLocal = valuesArr;
                 }
                 return valuesArr;
               } else {
@@ -160,7 +161,7 @@ const MessageDrawerTree = (props) => {
           setExpandCollapseAllLength(expandLocal.length);
         //  setExpandAll(keyMaxTreeList);
           
-          setKeyMax(keyMax_comment_timestamp);
+          setKeyMax(keyMax_comment_key);
           setMessage(resp.data);
           setMessageCommentTree(comments_tree);
 
@@ -216,6 +217,7 @@ const MessageDrawerTree = (props) => {
 
   const onChangeTreeMode = (value) => {
     setTreeMode(value);
+    console.log('onChangeTreeMode expandAll: ', expandAll);
   }
   const upload_props = {
     multiple: false,
@@ -268,30 +270,14 @@ const MessageDrawerTree = (props) => {
     fileList,
   };
 
-  function att_to_list(msg, cmt_ts) {
-    const attachments_ts = msg[cmt_ts]?.comment_attachments
-      ? Object.keys(msg[cmt_ts]?.comment_attachments).sort(function (a, b) {
+  function att_to_list_tree(msg, cmt_key) {
+    const attachments_ts = msg[cmt_key]?.comment_attachments
+      ? Object.keys(msg[cmt_key]?.comment_attachments).sort(function (a, b) {
           return b - a;
         })
       : [];
     const att_jobjs = attachments_ts.map(
-      (att_ts) => msg[cmt_ts]?.comment_attachments[att_ts],
-    );
-    if (msg[cmt_ts].user_id === kz_login?.data?.owner_id) {
-      const att_jobjs2 = [...att_jobjs, { key: 'value' }];
-      return att_jobjs2;
-    }
-    return att_jobjs;
-  }
-
-  function att_to_list_tree(msg, cmt_ts) {
-    const attachments_ts = msg[cmt_ts]?.comment_attachments
-      ? Object.keys(msg[cmt_ts]?.comment_attachments).sort(function (a, b) {
-          return b - a;
-        })
-      : [];
-    const att_jobjs = attachments_ts.map(
-      (att_ts) => msg[cmt_ts]?.comment_attachments[att_ts],
+      (att_ts) => msg[cmt_key]?.comment_attachments[att_ts],
     );
     return att_jobjs;
   }
@@ -324,7 +310,10 @@ const MessageDrawerTree = (props) => {
     setAddCommentHidden(true);
     setReplyMessageId(false);
     setExpandAll([]);
-    setKeyMax(0);
+    setExpandCollapseAll([]);
+    setExpandAllLength(0);
+    setExpandCollapseAllLength(0);
+    setKeyMax('0');
     items_mess_collapse = [];
     onMessageDrawerClose();
   };
@@ -374,8 +363,8 @@ const MessageDrawerTree = (props) => {
     setAddCommentHidden(true);
   };
 
-  const treeAtts = (obj, cmt_ts) => {
-    const attList = att_to_list_tree(obj, cmt_ts);
+  const treeAtts = (obj, cmt_key) => {
+    const attList = att_to_list_tree(obj, cmt_key);
     const treeAtt = attList.map((item, index) => {
       const itemData = {
         title: () => {
@@ -387,7 +376,7 @@ const MessageDrawerTree = (props) => {
                   account_id={selectedAccountId}
                   doc_id={selectedMessageId}
                   filename={item.filename}
-                  comment_id={cmt_ts}
+                  comment_id={cmt_key}
                   attachment_id={item.upload_ts}
                   content_type={item.content_type}
                 />
@@ -418,7 +407,7 @@ const MessageDrawerTree = (props) => {
               >
                 <PaperClipOutlined
                   onClick={() => {
-                    const attClasses = document.getElementsByClassName(obj[cmt_ts].comment_key);
+                    const attClasses = document.getElementsByClassName(cmt_key);
                     console.log('attClasses: ', attClasses);
                     for (let i = 0; i < attClasses.length; i++) {
                       if (attClasses[i].style.display === 'block') attClasses[i].style.display = 'none'
@@ -427,7 +416,7 @@ const MessageDrawerTree = (props) => {
                   }}
                 />
               </Tooltip>
-              { obj[cmt_ts].user_id === kz_login?.data?.owner_id ?
+              { obj[cmt_key].user_id === kz_login?.data?.owner_id ?
                 <div style={{ textAlign: 'center' }}>
                   <Upload {...upload_props}>
                     <Tooltip
@@ -447,7 +436,7 @@ const MessageDrawerTree = (props) => {
                           <UploadOutlined style={{ color: settings.primaryColor }} />
                         }
                         onClick={() => {
-                          setCommentId(cmt_ts);
+                          setCommentId(cmt_key);
                           //   setIsRatesDrawerEditDailyServices(true);
                           console.log('Add document clicked');
                         }}
@@ -460,7 +449,7 @@ const MessageDrawerTree = (props) => {
             </Flex>
       )
       return {header, treeAtt, attList}
-    } else if(obj[cmt_ts].user_id === kz_login?.data?.owner_id) {
+    } else if(obj[cmt_key].user_id === kz_login?.data?.owner_id) {
       const header = (
             <Flex wrap justify='flex-end'>
               <div style={{ textAlign: 'center' }}>
@@ -482,7 +471,7 @@ const MessageDrawerTree = (props) => {
                         <UploadOutlined style={{ color: settings.primaryColor }} />
                       }
                       onClick={() => {
-                        setCommentId(cmt_ts);
+                        setCommentId(cmt_key);
                         console.log('Add document clicked');
                       }}
                     />
@@ -507,35 +496,35 @@ const MessageDrawerTree = (props) => {
     })
     : [];
     let items_mess_make = [];
-    comments_ts_make.forEach((cmt_ts) => {
-    const keymax = obj[cmt_ts].children ? getKeyMax(obj[cmt_ts].children) : obj[cmt_ts].comment_timestamp;
+    comments_ts_make.forEach((cmt_key) => {
+    const keymax = obj[cmt_key].children ? getKeyMax(obj[cmt_key].children) : cmt_key;
     
-    const {header, treeAtt, attList} = treeAtts(obj, cmt_ts);
+    const {header, treeAtt, attList} = treeAtts(obj, cmt_key);
 
     const item_mess = {
-      key: obj[cmt_ts].comment_timestamp,
+      key: cmt_key,
       keymax: keymax,
       title: () => {
         const items = [
           {
-            key: obj[cmt_ts].comment_timestamp,
+            key: cmt_key,
             label: (
               <Flex
                 gap="small"
                 style={{ color: settings.primaryColor}}
                 align="center"
               >
-                <Moment format="YYYY-MM-DD HH:mm:ss">{gregorianToDate(obj[cmt_ts].comment_timestamp)}</Moment>{' '}
+                <Moment format="YYYY-MM-DD HH:mm:ss">{gregorianToDate(obj[cmt_key].comment_timestamp)}</Moment>{' '}
                 <small>
                   (
-                  {/*  <Moment fromNow>{gregorianToDate(obj[cmt_ts].comment_timestamp)}</Moment> */}
-                    {dayjs(gregorianToDate(obj[cmt_ts].comment_timestamp)).fromNow()}
+                  {/*  <Moment fromNow>{gregorianToDate(obj[cmt_key].comment_timestamp)}</Moment> */}
+                    {dayjs(gregorianToDate(obj[cmt_key].comment_timestamp)).fromNow()}
                   )
                 </small>
-                {obj[cmt_ts].first_name} {obj[cmt_ts].last_name} (
-                  {obj[cmt_ts].email
-                    ? obj[cmt_ts].email
-                    : obj[cmt_ts].username}
+                {obj[cmt_key].first_name} {obj[cmt_key].last_name} (
+                  {obj[cmt_key].email
+                    ? obj[cmt_key].email
+                    : obj[cmt_key].username}
                 )
                 {treeAtt?.length > 0 ? (
                     <PaperClipOutlined />
@@ -544,7 +533,7 @@ const MessageDrawerTree = (props) => {
             ),
             extra: (
               <Flex wrap gap='small'>
-                {obj[cmt_ts].children ?
+                {obj[cmt_key].children ?
                   <Tooltip
                     placement="bottom"
                     title={formatMessage({
@@ -558,18 +547,17 @@ const MessageDrawerTree = (props) => {
                       danger
                       type="link"
                       size="small"
-                      icon={expandAll.includes(obj[cmt_ts].comment_timestamp) ?
+                      icon={expandAll.includes(cmt_key) ?
                         <MinusCircleOutlined style={{ color: settings.primaryColor }} />
                         :
                         <PlusCircleOutlined style={{ color: settings.primaryColor }} />
                       }
                       onClick={(event) => {
                         event.stopPropagation();
-                        console.log('Collapse / Expand: ', selectedMessageId);
                         let expandLocal = expandAll;
-                        if(expandAll.includes(obj[cmt_ts].comment_timestamp)) {
+                        if(expandAll.includes(cmt_key)) {
                           expandLocal = expandLocal.filter((item, index) => {
-                            return item !== obj[cmt_ts].comment_timestamp && expandLocal.indexOf(item) === index
+                            return item !== cmt_key && expandLocal.indexOf(item) === index
                           })
                           setExpandAll(expandLocal);
                           setExpandAllLength(expandLocal.length);
@@ -577,9 +565,12 @@ const MessageDrawerTree = (props) => {
                           setExpandCollapseAllLength(expandLocal.length);
                         } else {
                           expandLocal = expandLocal.filter((item, index) => {
-                            return item !== obj[cmt_ts].comment_timestamp && expandLocal.indexOf(item) === index
+                            return item !== cmt_key && expandLocal.indexOf(item) === index
                           })
-                          expandLocal.push(obj[cmt_ts].comment_timestamp)
+                          const keys = findValuesByKey(obj[cmt_key], "comment_key");
+                          keys.map((exp_key) =>
+                            expandLocal.push(exp_key)
+                          );
                           setExpandAll(expandLocal);
                           setExpandAllLength(expandLocal.length);
                           setExpandCollapseAll(expandLocal);
@@ -608,7 +599,7 @@ const MessageDrawerTree = (props) => {
                       onClick={(event) => {
                         event.stopPropagation();
                         console.log('Add comment clicked: ', selectedMessageId);
-                        setReplyMessageId(cmt_ts);
+                        setReplyMessageId(cmt_key);
                         setAddCommentHidden(false);
                       }}
                     />
@@ -619,9 +610,9 @@ const MessageDrawerTree = (props) => {
             ),
             children: 
               <Flex justify="space-between">
-                {obj[cmt_ts].comment_txt !== "" ?
+                {obj[cmt_key].comment_txt !== "" ?
                   <span style={{ color: '#2a2f49'}}>
-                    {ReactHtmlParser(obj[cmt_ts].comment_txt)}
+                    {ReactHtmlParser(obj[cmt_key].comment_txt)}
                   </span>
                   : null
                 }
@@ -630,7 +621,7 @@ const MessageDrawerTree = (props) => {
                     {header}
                     <Tree
                       treeData={treeAtt}
-                      className={`${obj[cmt_ts].comment_key} ${styles.treeDisplayClass}`}
+                      className={`${cmt_key} ${styles.treeDisplayClass}`}
                       selectable={false}
                     />
                   </Flex>
@@ -645,28 +636,28 @@ const MessageDrawerTree = (props) => {
               items={items}
               onChange={(e) => {
                 let expandLocal = expandAll;
-                if(e.includes(obj[cmt_ts].comment_timestamp.toString())) {
-              //            expandLocal = expandLocal.filter((item, index) => {
-              //              return item !== obj[cmt_ts].comment_timestamp && expandLocal.indexOf(item) === index
-              //            })
-              //            setExpandAll(expandLocal);
-              //            setExpandAllLength(expandLocal.length);
-              //          } else {
-                          expandLocal = expandLocal.filter((item, index) => {
-                            return item !== obj[cmt_ts].comment_timestamp && expandLocal.indexOf(item) === index
-                          })
-                          expandLocal.push(obj[cmt_ts].comment_timestamp)
-                          setExpandAll(expandLocal);
-                          setExpandAllLength(expandLocal.length);
-                        }
-                setExpandCollapseAll(e);
-                setExpandCollapseAllLength(e.length);
+                if(e.includes(cmt_key.toString())) {
+                  expandLocal = expandLocal.filter((item, index) => {
+                    return item !== cmt_key && expandLocal.indexOf(item) === index
+                  })
+                  const keys = findValuesByKey(obj[cmt_key], "comment_key");
+                  keys.map((exp_key) =>
+                    expandLocal.push(exp_key)
+                  );
+                  setExpandAll(expandLocal);
+                  setExpandAllLength(expandLocal.length);
+                  setExpandCollapseAll(expandLocal);
+                  setExpandCollapseAllLength(expandLocal);
+                } else {
+                  setExpandCollapseAll(e);
+                  setExpandCollapseAllLength(e.length);
+                }
               }}
             /> )
       },
       children: (
-        obj[cmt_ts].children  ?
-        make_items(obj[cmt_ts].children)
+        obj[cmt_key].children  ?
+        make_items(obj[cmt_key].children)
         :
         []
       )
@@ -700,11 +691,11 @@ const MessageDrawerTree = (props) => {
         const ts = getKeyMax(obj[comment].children);
         keymax.push(ts);
       } else {
-        keymax.push(obj[comment].comment_timestamp)
+        keymax.push(comment)
       }
     })
-    const max_of_array = Math.max.apply(Math, keymax);
-
+  //  const max_of_array = Math.max.apply(Math, keymax);
+    const max_of_array = keymax.reduce((max, c) => c > max ? c : max);
     return max_of_array;
   }
 
@@ -740,14 +731,14 @@ const MessageDrawerTree = (props) => {
 
   const comments_ts = message?.comments
     ? Object.keys(message?.comments).sort(function (a, b) {
-        return b - a;
+        return b.localeCompare(a);
       })
     : [];
 
   let items_mess_collapse = [];
   for (let i = 0; i < comments_ts.length; i++) {
-    let cmt_ts = comments_ts[i];
-    const {header, treeAtt, attList} = treeAtts(message?.comments, cmt_ts);
+    let cmt_key = comments_ts[i];
+    const {header, treeAtt, attList} = treeAtts(message?.comments, cmt_key);
     let item_mess_collapse = {
       key: 'msg_drawer_panel_key_' + i,
       label: (
@@ -756,17 +747,17 @@ const MessageDrawerTree = (props) => {
           style={{ color: settings.primaryColor}}
           align="center"
         >
-          <Moment format="YYYY-MM-DD HH:mm:ss">{gregorianToDate(cmt_ts)}</Moment>{' '}
+          <Moment format="YYYY-MM-DD HH:mm:ss">{gregorianToDate(cmt_key)}</Moment>{' '}
           <small>
             (
-            {/*  <Moment fromNow>{gregorianToDate(message?.comments[cmt_ts].comment_timestamp)}</Moment> */}
-              {dayjs(gregorianToDate(message?.comments[cmt_ts].comment_timestamp)).fromNow()}
+            {/*  <Moment fromNow>{gregorianToDate(message?.comments[cmt_key].comment_timestamp)}</Moment> */}
+              {dayjs(gregorianToDate(message?.comments[cmt_key].comment_timestamp)).fromNow()}
             )
           </small>
-          {message?.comments[cmt_ts].first_name} {message?.comments[cmt_ts].last_name} (
-          {message?.comments[cmt_ts].email
-            ? message?.comments[cmt_ts].email
-            : message?.comments[cmt_ts].username}
+          {message?.comments[cmt_key].first_name} {message?.comments[cmt_key].last_name} (
+          {message?.comments[cmt_key].email
+            ? message?.comments[cmt_key].email
+            : message?.comments[cmt_key].username}
           )
           {treeAtt.length > 0 ? (
             <PaperClipOutlined />
@@ -775,9 +766,9 @@ const MessageDrawerTree = (props) => {
       ),
       children: (
         <Flex justify="space-between">
-                {message?.comments[cmt_ts].comment_txt !== "" ?
+                {message?.comments[cmt_key].comment_txt !== "" ?
                   <span style={{ color: '#2a2f49'}}>
-                    {ReactHtmlParser(message?.comments[cmt_ts].comment_txt)}
+                    {ReactHtmlParser(message?.comments[cmt_key].comment_txt)}
                   </span>
                   : null
                 }
@@ -786,7 +777,7 @@ const MessageDrawerTree = (props) => {
                     {header}
                     <Tree
                       treeData={treeAtt}
-                      className={`${message?.comments[cmt_ts].comment_key} ${styles.treeDisplayClass}`}
+                      className={`${message?.comments[cmt_key].comment_key} ${styles.treeDisplayClass}`}
                       selectable={false}
                     />
                   </Flex>
@@ -937,12 +928,13 @@ const MessageDrawerTree = (props) => {
           }
           expandedKeys={expandAll}
           defaultExpandedKeys={expandAll}
-          onLoad={() => {
-            setExpandAllLength(expandAll.length)
-            setExpandCollapseAllLength(expandCollapseAll.length)
-          }}
+     //     onLoad={() => {
+     //       setExpandAllLength(expandAll.length)
+     //       setExpandCollapseAllLength(expandCollapseAll.length)
+     //     }}
           selectable={false}
           onExpand={(ex, e) => {
+            console.log('on expand e: ', e);
             let expandLocal = expandAll;
             if(e.expanded) {
               expandLocal = expandLocal.filter((item, index) => {
@@ -954,7 +946,6 @@ const MessageDrawerTree = (props) => {
               setExpandCollapseAll(expandLocal);
               setExpandCollapseAllLength(expandLocal.length);
             } else {
-              console.log(e.expanded);
               expandLocal = expandLocal.filter((item, index) => {
                 return item !== e.node.key && expandLocal.indexOf(item) === index
               })
