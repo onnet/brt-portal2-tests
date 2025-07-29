@@ -378,6 +378,8 @@ const MessageDrawerTree = (props) => {
                   filename={item.filename}
                   comment_id={cmt_key}
                   attachment_id={item.upload_ts}
+                  attachment_id2={item.file_uuid}
+                  attachment_id3={item.attachment_key}
                   content_type={item.content_type}
                 />
               </div>&nbsp;(
@@ -963,18 +965,21 @@ const MessageDrawerTree = (props) => {
           size={"small"}
         />
         }
-        <Button
-          style={{
-            marginTop: '1em',
-            color: settings.primaryColor,
-          }}
-          onClick={handleCloseConversationSubmit}
-        >
-          {formatMessage({
-            id: 'core.Close_conversation',
-            defaultMessage: 'Close conversation',
-          })}
-        </Button>
+        { message.msg_state === 'open' ?
+          <Button
+            style={{
+              marginTop: '1em',
+              color: settings.primaryColor,
+            }}
+            onClick={handleCloseConversationSubmit}
+          >
+            {formatMessage({
+              id: 'core.Close_conversation',
+              defaultMessage: 'Close conversation',
+            })}
+          </Button>
+          : <></>
+        }
       </Fragment>
     </Drawer>
   );
