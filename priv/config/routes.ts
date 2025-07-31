@@ -178,6 +178,40 @@ export default [
         ],
       },
       {
+        path: '/int/brt/cw_ts',
+        name: 'cw_ts',
+        icon: 'UserSwitchOutlined',
+        authority: ['reseller', '!superduper_admin'],
+        //     authority: ['354c50fb268bf2da40e317dee90f7de3', 'acff8fd6047d4c81dfeb0d4719342484'],
+        routes: [
+          {
+            name: 'cw_placement',
+            path: '/int/brt/cw_ts/cw_placement',
+            component: './brt-portal/brt/cw_ts/cw_placement',
+          },
+          {
+            name: 'cw_removal',
+            path: '/int/brt/cw_ts/cw_removal',
+            component: './brt-portal/brt/cw_ts/cw_removal',
+          },
+          {
+            name: 'cw_issue',
+            path: '/int/brt/cw_ts/cw_issue',
+            component: './brt-portal/brt/cw_ts/cw_issue',
+          },
+          {
+            name: 'cw_marking',
+            path: '/int/brt/cw_ts/cw_marking',
+            component: './brt-portal/brt/cw_ts/cw_marking',
+          },
+          {
+            name: 'cw_inspection_survey',
+            path: '/int/brt/cw_ts/cw_inspection_survey',
+            component: './brt-portal/brt/cw_ts/cw_inspection_survey',
+          },
+        ],
+      },
+      {
         authority: ['reseller_messages'],
         name: 'messages',
         path: '/int/brt/messages',
