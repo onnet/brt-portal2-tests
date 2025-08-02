@@ -81,6 +81,7 @@ const СustomsWarehouse = (props) => {
   const [isSigned, setIsSigned] = useState(false);
   const [showAll, setShowAll] = useState(false);
   const [incomeType, setIncomeType] = useState(false);
+  const [zavZtu, setZavZtu] = useState(false);
 
   useEffect(() => {
     if (kz_account.data) SetAppListState();
@@ -143,6 +144,7 @@ const СustomsWarehouse = (props) => {
     setRequestData([]);
     setSignTypeChoose();
     setRequestDataCount(requestDataCount + 1);
+    setZavZtu(false);
     setIncomeType(false);
   };
 
@@ -231,6 +233,7 @@ const СustomsWarehouse = (props) => {
         setFileSelected('none');
         setFilePDFSelected('none');
         setIncomeType(false);
+        setZavZtu(false);
         SetAppListState();
       })
       .catch((error) => {
@@ -281,6 +284,7 @@ const СustomsWarehouse = (props) => {
         setFileSelected('none');
         setFilePDFSelected('none');
         setIncomeType(false);
+        setZavZtu(false);
         SetAppListState();
       })
       .catch((error) => {
@@ -386,12 +390,12 @@ const СustomsWarehouse = (props) => {
       key: 'unloading',
     },
     {
-      value: 'by_truck',
+      value: 'moving_container_from_tsw',
       label: formatMessage({
-        id: 'core.customs_warehouse.by_truck',
-        defaultMessage: 'Arrival by truck (auto visit)',
+        id: 'core.customs_warehouse.moving_container_from_tsw',
+        defaultMessage: 'Moving a container from a TSW',
       }),
-      key: 'by_truck',
+      key: 'moving_container_from_tsw',
     },
     {
       value: 'by_container_ship',
@@ -402,40 +406,21 @@ const СustomsWarehouse = (props) => {
       key: 'by_container_ship',
     },
     {
-      value: 'moving_container_from_tsw',
+      value: 'by_truck',
       label: formatMessage({
-        id: 'core.customs_warehouse.moving_container_from_tsw',
-        defaultMessage: 'Moving a container from a TSW',
+        id: 'core.customs_warehouse.by_truck',
+        defaultMessage: 'Arrival by truck (auto visit)',
       }),
-      key: 'moving_container_from_tsw',
+      key: 'by_truck',
     },
-    {
+/*    {
       value: 'by_rail',
       label: formatMessage({
         id: 'core.customs_warehouse.by_rail',
         defaultMessage: 'Arrival by Rail',
       }),
       key: 'by_rail',
-    },
-  ];
-
-  const ATW_TLC_Options = [
-    {
-      value: 'tlc',
-      label: formatMessage({
-        id: 'core.customs_warehouse.Tlc',
-        defaultMessage: 'CSW of TLC',
-      }),
-      key: '0',
-    },
-    {
-      value: 'custom',
-      label: formatMessage({
-        id: 'core.customs_warehouse.Custom',
-        defaultMessage: 'Custom CSW',
-      }),
-      key: '1',
-    },
+    }, */
   ];
 
   const DateNow = new Date();
@@ -962,7 +947,7 @@ const СustomsWarehouse = (props) => {
                     })}
                   </Checkbox>
                 </Form.Item>
-                <Form.Item name="data_processing_confirm" valuePropName="checked"
+{/*                <Form.Item name="data_processing_confirm" valuePropName="checked"
                     rules={[
                       {
                         validator: async (_, checked) => {
@@ -983,7 +968,7 @@ const СustomsWarehouse = (props) => {
                       defaultMessage: 'Consent to the processing of the provided data.',
                     })}
                   </Checkbox>
-                </Form.Item>
+                </Form.Item> */}
                 <Form.Item
                   name="income_type"
                   layout="vertical"
@@ -1013,17 +998,90 @@ const СustomsWarehouse = (props) => {
                   </Form.Item>
                   : <></>
                 }
-                { incomeType === 'by_truck' || incomeType === 'by_container_ship' ?
-                  <Form.Item
-                    name="aav_data"
-                    label={formatMessage({
-                      id: 'core.customs_warehouse.aav_data',
-                      defaultMessage: 'Data for AAV',
-                    })}
-                  >
-                    <Input />
-                  </Form.Item>
-                  : <></>
+                { incomeType === 'by_container_ship' || incomeType === 'by_truck' ?
+                  <>
+                    <Flex justify='center' gap='middle'>
+                      <Button type="primary"
+                        style={{marginBottom: 20}}
+                        onClick={() => setZavZtu('zav')}
+                      >ЗАВ</Button>
+                      <Button type="primary"
+                        style={{marginBottom: 20}}
+                        onClick={() => setZavZtu('ztu')}
+                      >ЗТУ</Button>
+                    </Flex>
+                    { zavZtu === 'zav' ?
+                    <>
+                      <Form.Item
+                        name="date"
+                        label={formatMessage({
+                          id: 'core.customs_warehouse.Delivery_date',
+                          defaultMessage: 'Arrival time',
+                        })}
+                      >
+                        <DatePicker
+                          //          ref={refDatePicker}
+                          format="YYYY-MM-DD hh:mm"
+                          showTime={{ use12Hours: false }}
+                        />
+                      </Form.Item>
+                      <Form.Item
+                        name="vehicle"
+                        label={formatMessage({
+                          id: 'core.customs_warehouse.vehicle',
+                          defaultMessage: 'Vehicle',
+                        })}
+                      >
+                        <Input />
+                      </Form.Item>
+                      <Form.Item
+                        name="driver"
+                        label={formatMessage({
+                          id: 'core.customs_warehouse.driver',
+                          defaultMessage: 'Driver',
+                        })}
+                      >
+                        <Input />
+                      </Form.Item>
+                      <Form.Item name="pd_processing_confirm" valuePropName="checked"
+                        rules={[
+                          {
+                            validator: async (_, checked) => {
+                              if (!checked) {
+                                return Promise.reject(
+                                  new Error(formatMessage({
+                                    id: 'core.customs_warehouse.pd_processing_confirm_error',
+                                    defaultMessage: 'You must agree to the processing of the personal data.',
+                                  })),
+                                );
+                              }
+                            },
+                          },
+                        ]}
+                    >
+                      <Checkbox>{formatMessage({
+                          id: 'core.customs_warehouse.pd_processing_confirm',
+                          defaultMessage: 'Consent to the processing of the personal data.',
+                        })}
+                      </Checkbox>
+                    </Form.Item>
+                    </>
+                    : <></>
+                  }
+                  { zavZtu === 'ztu' ?
+                    <Form.Item
+                      name="aav_data"
+                      label={formatMessage({
+                        id: 'core.customs_warehouse.aav_data',
+                        defaultMessage: 'Data for AAV',
+                      })}
+                    >
+                      <Input />
+                    </Form.Item>
+                    : <></>
+                  }
+                </>
+                : <></>
                 }
                 { incomeType === 'unloading' || incomeType === 'by_container_ship' || incomeType === 'by_rail' || incomeType === 'moving_container_from_tsw' ?
                   <Form.Item
@@ -1050,59 +1108,6 @@ const СustomsWarehouse = (props) => {
                     //          ref={refDatePicker}
                     options={ATW_Target_Options}
                   />
-                </Form.Item>
-                <Form.Item
-                  name="date"
-                  label={formatMessage({
-                    id: 'core.customs_warehouse.Delivery_date',
-                    defaultMessage: 'Arrival time',
-                  })}
-                >
-                  <DatePicker
-                    //          ref={refDatePicker}
-                    format="YYYY-MM-DD hh:mm"
-                    showTime={{ use12Hours: false }}
-                  />
-                </Form.Item>
-                <Form.Item
-                  name="vehicle"
-                  label={formatMessage({
-                    id: 'core.customs_warehouse.vehicle',
-                    defaultMessage: 'Vehicle',
-                  })}
-                >
-                  <Input />
-                </Form.Item>
-                <Form.Item
-                  name="driver"
-                  label={formatMessage({
-                    id: 'core.customs_warehouse.driver',
-                    defaultMessage: 'Driver',
-                  })}
-                >
-                  <Input />
-                </Form.Item>
-                <Form.Item name="pd_processing_confirm" valuePropName="checked"
-                    rules={[
-                      {
-                        validator: async (_, checked) => {
-                          if (!checked) {
-                            return Promise.reject(
-                              new Error(formatMessage({
-                                id: 'core.customs_warehouse.pd_processing_confirm_error',
-                                defaultMessage: 'You must agree to the processing of the personal data.',
-                              })),
-                            );
-                          }
-                        },
-                      },
-                    ]}
-                >
-                  <Checkbox>{formatMessage({
-                      id: 'core.customs_warehouse.pd_processing_confirm',
-                      defaultMessage: 'Consent to the processing of the personal data.',
-                    })}
-                  </Checkbox>
                 </Form.Item>
                 <Form.Item
                   name="comment"

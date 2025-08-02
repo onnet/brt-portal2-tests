@@ -583,7 +583,7 @@ export default {
   'core.customs_warehouse.by_rail': 'Arrival by Rail',
   'core.customs_warehouse.income_type': 'Type of cargo arrival',
   'core.customs_warehouse.cargo_id_in_wms': 'Links by Cargo ID in WMS',
-  'core.customs_warehouse.aav_data': 'Data for registration of AAV',
+  'core.customs_warehouse.aav_data': 'Data for registration of ATS',
   'core.customs_warehouse.container_number': 'Contailner Number',
   'core.customs_warehouse.comment': 'Comment',
   'core.DontHaveContainer': "Haven't containers",
