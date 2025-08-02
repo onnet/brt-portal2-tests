@@ -1104,6 +1104,23 @@ const СustomsWarehouse = (props) => {
                     })}
                   </Checkbox>
                 </Form.Item>
+                <Form.Item
+                  name="comment"
+              //    layout="vertical"
+                //  style={{marginBottom: 44}}
+              //    label={formatMessage({
+              //      id: 'core.customs_warehouse.comment',
+              //      defaultMessage: 'Comment',
+              //    })}
+                >
+                  <Flex vertical gap='small'>
+                    {formatMessage({
+                      id: 'core.customs_warehouse.comment',
+                      defaultMessage: 'Comment',
+                    })}
+                    <Input.TextArea />
+                  </Flex>
+                </Form.Item>
                 <Form.Item shouldUpdate>
                   {() => (
                     <Button

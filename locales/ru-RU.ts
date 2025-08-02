@@ -472,6 +472,7 @@ export default {
   'core.customs_warehouse.cargo_id_in_wms': 'Ссылки на ID груза в WMS',
   'core.customs_warehouse.aav_data': 'Данные для оформления ЗАВ',
   'core.customs_warehouse.container_number': 'Номер контейнера',
+  'core.customs_warehouse.comment': 'Комментарий',
   'core.DontHaveContainer': 'Нет контейнеров',
   'core.transport_services.CreatedDate': 'Дата заявки',
   'core.transport_services.Application_state': 'Состояние',

@@ -585,6 +585,7 @@ export default {
   'core.customs_warehouse.cargo_id_in_wms': 'Links by Cargo ID in WMS',
   'core.customs_warehouse.aav_data': 'Data for registration of AAV',
   'core.customs_warehouse.container_number': 'Contailner Number',
+  'core.customs_warehouse.comment': 'Comment',
   'core.DontHaveContainer': "Haven't containers",
   'core.transport_services.CreatedDate': 'Created Date',
   'core.transport_services.Application_state': 'State',
