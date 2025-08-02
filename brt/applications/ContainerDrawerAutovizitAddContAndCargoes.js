@@ -179,7 +179,7 @@ const AddContainerOrCargoes = (props) => {
             </Space>
           </Card>
         </Col>
-        {/*    <Col span={24}>
+            <Col span={24}>
           <Card
             hoverable
             className={styles.card}
@@ -218,7 +218,7 @@ const AddContainerOrCargoes = (props) => {
               />
             </Space>
           </Card>
-        </Col> */}
+        </Col> 
       </Row>
     </Space>
     //    ),

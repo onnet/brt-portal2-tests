@@ -51,153 +51,64 @@ export const columns = (
       },
     },
     {
-      title: formatMessage({ id: 'core.Container', defaultMessage: 'Container' }),
-      dataIndex: 'crg_name',
-      key: 'crg_name',
-      render: (text, record) => (
-        <div style={{ color: redux_state.settings.primaryColor, cursor: 'pointer' }}>
-          {record.container?.cnt_name}
-        </div>
+    title: formatMessage({ id: 'core.Cargo', defaultMessage: 'Cargo' }),
+    dataIndex: 'load_name',
+    key: 'load_name',
+    render: (text, record) => (
+      <div style={{ color: redux_state.settings.primaryColor, cursor: 'pointer' }}>
+        {record.load.load_name}
+      </div>
+    ),
+    onCell: (record) => {
+      return {
+        onClick: () => {
+          if (searchInSelected(record.id)) {
+            onCrgSelect(record);
+            setCrgSelectedCount(crgSelectedData.length + 1);
+          } else {
+            onCrgUnSelect(record);
+            setCrgSelectedCount(crgSelectedData.length + 1);
+          }
+        },
+      };
+    },
+  },
+  {
+    title: formatMessage({ id: 'core.AdmissionDate', defaultMessage: 'Admission date' }),
+    dataIndex: 'created',
+    key: 'created',
+    align: 'center',
+    render: (text, record) =>
+      record.discharge_event_timestamp ? (
+        <Moment format="DD.MM.YYYY HH:mm">
+          {gregorianToDate(record.discharge_event_timestamp)}
+        </Moment>
+      ) : record.created ? (
+        <Moment format="DD.MM.YYYY HH:mm">{gregorianToDate(text)}</Moment>
+      ) : (
+        'no_date'
       ),
-      onCell: (record) => {
-        return {
-          onClick: () => {
-            if (searchInSelected(record.id)) {
-              onCrgSelect(record);
-              setCrgSelectedCount(crgSelectedData.length + 1);
-            } else {
-              onCrgUnSelect(record);
-              setCrgSelectedCount(crgSelectedData.length + 1);
-            }
-          },
-        };
-      },
-    },
-    {
-      title: formatMessage({ id: 'core.ContainerSize', defaultMessage: 'Container Size' }),
-      key: 'crg_size',
-      align: 'center',
-      render: (text, record) =>
-        `${record.container?.cnt_length}"\n
-             ${record.container?.cnt_type} /\n
-             ${record.container?.iso_code}`,
-      sorter: (a, b) => a.container.cnt_length - b.container.cnt_length,
-    },
-    {
-      title: formatMessage({ id: 'core.AdmissionDate', defaultMessage: 'Admission date' }),
-      dataIndex: 'created',
-      key: 'created',
-      align: 'center',
-      render: (text, record) =>
-        record.discharge_event_timestamp ? (
-          <Moment format="DD.MM.YYYY HH:mm">
-            {gregorianToDate(record.discharge_event_timestamp)}
-          </Moment>
-        ) : record.created ? (
-          <Moment format="DD.MM.YYYY HH:mm">{gregorianToDate(text)}</Moment>
-        ) : (
-          'no_date'
-        ),
-      sorter: (a, b) => a.created - b.created,
-    },
-    {
-      title: formatMessage({ id: 'core.Weight', defaultMessage: 'Weight' }),
-      align: 'center',
-      children: [
-        {
-          title: formatMessage({ id: 'core.ContainerWeight', defaultMessage: 'Container' }),
-          key: 'tare_weight',
-          align: 'center',
-          render: (text, record) =>
-            numeral(record.container?.tare_weight).format('0,0').replace(/,/g, ' '),
-          sorter: (a, b) => a.container.tare_weight - b.container.tare_weight,
-        },
-        {
-          title: formatMessage({ id: 'core.NetWeight', defaultMessage: 'Net' }),
-          key: 'net_weight',
-          align: 'center',
-          render: (text, record) =>
-            numeral(record.container?.brutto_weight - record.container?.tare_weight)
-              .format('0,0')
-              .replace(/,/g, ' '),
-          sorter: (a, b) =>
-            a.container.brutto_weight -
-            a.container.tare_weight -
-            (b.container.brutto_weight - b.container.tare_weight),
-        },
-        {
-          title: formatMessage({ id: 'core.GrossWeight', defaultMessage: 'Gross' }),
-          key: 'gross_weight',
-          align: 'center',
-          render: (text, record) =>
-            numeral(record.container?.brutto_weight).format('0,0').replace(/,/g, ' '),
-          sorter: (a, b) => a.container.brutto_weight - b.container.brutto_weight,
-        },
-      ],
-    },
-    {
-      title: formatMessage({ id: 'core.WaggonNumber', defaultMessage: 'Car #' }),
-      key: 'waggon_number',
-      align: 'center',
-      render: (text, record) => record.waggon_number,
-      sorter: (a, b) => (a.waggon_number || 0) - (b.waggon_number || 0),
-    },
-    {
-      title: formatMessage({ id: 'core.TruckNumber', defaultMessage: 'Truck #' }),
-      key: 'truck_number',
-      align: 'center',
-      render: (text, record) => record.car_number || record.container?.car_number,
-    },
-    {
-      title: formatMessage({ id: 'core.Driver', defaultMessage: 'Driver' }),
-      key: 'truck_driver',
-      align: 'center',
-      render: (text, record) => record.driver_name,
-    },
-    {
-      title: formatMessage({ id: 'core.Seals', defaultMessage: 'Seals' }),
-      align: 'center',
-      children: [
-        {
-          title: formatMessage({ id: 'core.CustomerSeal', defaultMessage: 'Customer' }),
-          key: 'customer_seal',
-          align: 'center',
-          render: (text, record, index) => mk_seals(record, index, '^(?!.*(R))'),
-        },
-        {
-          title: formatMessage({ id: 'core.TerminalSeal', defaultMessage: 'Terminal' }),
-          key: 'terminal_seal',
-          align: 'center',
-          render: (text, record, index) => mk_seals(record, index, '^(.*(R))'),
-        },
-      ],
-    },
-    {
-      title: formatMessage({ id: 'core.EmptyLoaded', defaultMessage: 'Empty/Loaded' }),
-      key: 'empty_loaded',
-      align: 'center',
-      render: (text, record) =>
-        record.container?.is_empty === 't'
-          ? formatMessage({ id: 'core.Empty', defaultMessage: 'Empty' })
-          : formatMessage({ id: 'core.Loaded', defaultMessage: 'Loaded' }),
-      filters: [
-        {
-          text: formatMessage({ id: 'core.Loaded', defaultMessage: 'Loaded' }),
-          value: 'f',
-        },
-        {
-          text: formatMessage({ id: 'core.Empty', defaultMessage: 'Empty' }),
-          value: 't',
-        },
-      ],
-      onFilter: (value, record) =>
-        record.container?.is_empty ? record.container?.is_empty?.indexOf(value) === 0 : false,
-    },
-    {
-      title: formatMessage({ id: 'core.Destination', defaultMessage: 'Destination' }),
-      key: 'destination',
-      align: 'center',
-      render: (text, record) => record.container?.destination,
-    },
+    sorter: (a, b) => a.created - b.created,
+  },
+  {
+    title: formatMessage({ id: 'core.Weight', defaultMessage: 'Weight' }),
+    // title: formatMessage({ id: 'core.GrossWeight', defaultMessage: 'Gross' }),
+    align: 'center',
+    key: 'gross_weight',
+    render: (text, record) => numeral(record.load.gross_weight).format('0,0').replace(/,/g, ' '),
+    sorter: (a, b) => a.load.gross_weight - b.load.gross_weight,
+  },
+  {
+    title: formatMessage({ id: 'core.WaggonNumber', defaultMessage: 'Car #' }),
+    key: 'nomenclature_name',
+    align: 'center',
+    render: (text, record) => record.load.nomenclature_name,
+  },
+  {
+    title: formatMessage({ id: 'core.Quantity', defaultMessage: 'Qty' }),
+    key: 'qty',
+    align: 'center',
+    render: (text, record) => record.load.qty,
+  },
   ];
 };
