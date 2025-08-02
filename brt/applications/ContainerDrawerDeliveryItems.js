@@ -342,7 +342,7 @@ const Items = (props) => {
               </Space>
             </Card>
           </Col>
-          {/*      <Col span={24}>
+                <Col span={24}>
             <Card
               hoverable
               className={styles.card}
@@ -381,7 +381,7 @@ const Items = (props) => {
                 />
               </Space>
             </Card>
-          </Col> */}
+          </Col> 
           <Col span={24}>
             <Card hoverable className={styles.card} {...cardProps}>
               <Space

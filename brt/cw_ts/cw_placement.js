@@ -5,6 +5,7 @@ import {
   CloseCircleOutlined,
   InfoCircleOutlined,
   PlusCircleOutlined,
+  DeleteOutlined,
   UploadOutlined,
 } from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
@@ -15,6 +16,7 @@ import {
   DatePicker,
   Drawer,
   Flex,
+  Space,
   Form,
   Input,
   message,
@@ -24,6 +26,9 @@ import {
   Table,
   Upload,
   Checkbox,
+  Row,
+  Tooltip,
+  Col,
 } from 'antd';
 import { Fragment, useEffect, useState } from 'react';
 import Moment from 'react-moment';
@@ -45,6 +50,8 @@ import {
 } from '../../services/zbrt';
 import styles from '../style.less';
 import FileSignatureCryptoPro from './cryptopro_sign';
+import BRTCargoesDrawerDelivery from './BRTCargoesDrawerDelivery';
+import BRTContainersDrawerDelivery from './BRTContainersDrawerDelivery';
 
 const { RangePicker } = DatePicker;
 
@@ -82,6 +89,18 @@ const СustomsWarehouse = (props) => {
   const [showAll, setShowAll] = useState(false);
   const [incomeType, setIncomeType] = useState(false);
   const [zavZtu, setZavZtu] = useState(false);
+
+  const [cntSelectedData, setCntSelectedData] = useState([]);
+  const [cntSelectedCount, setCntSelectedCount] = useState(0);
+  const [cntTableDisplay, setCntTableDisplay] = useState('none');
+  const [cntCardDisplay, setCntCardDisplay] = useState('block');
+  const [crgSelectedData, setCrgSelectedData] = useState([]);
+  const [crgSelectedCount, setCrgSelectedCount] = useState();
+  const [crgTableDisplay, setCrgTableDisplay] = useState('none');
+  const [crgCardDisplay, setCrgCardDisplay] = useState('block');
+  const [isBRTContainersDrawerDeliveryVisible, setIsBRTContainersDrawerDeliveryVisible] =
+    useState(false);
+  const [isBRTCargoesDrawerDeliveryVisible, setIsBRTCargoesDrawerDeliveryVisible] = useState(false);
 
   useEffect(() => {
     if (kz_account.data) SetAppListState();
@@ -123,6 +142,197 @@ const СustomsWarehouse = (props) => {
   }, [showAll]);
 
   const inputStyle = { maxWidth: '11em' };
+
+  const onCntSelect = (e) => {
+    const data = {
+      name: e.container.cnt_name,
+      id: e.id,
+      key: e.id,
+      weight: e.container.brutto_weight,
+      length: e.container.cnt_length,
+      created: e.created,
+      discharge_event_timestamp: e.container.discharge_event_timestamp,
+    };
+    let container = cntSelectedData;
+    container.push(data);
+    setCntSelectedData(container);
+    setCntSelectedCount(cntSelectedCount + 1);
+    if (container.length > 0) {
+      setCntTableDisplay('block');
+      setCrgCardDisplay('none');
+    }
+  };
+
+  const onCntUnSelect = (e) => {
+    const filtered = cntSelectedData.filter((item) => item.id !== e.id);
+    setCntSelectedData(filtered);
+    setCntSelectedCount(cntSelectedCount + 1);
+    if (filtered.length === 0) {
+      setCntTableDisplay('none');
+      setCrgTableDisplay('none');
+      setCrgCardDisplay('block');
+    }
+  };
+
+  const onCrgSelect = (e) => {
+    console.log(e);
+    const data = {
+      name: e.load.cnt_name,
+      id: e.id,
+      key: e.id,
+      weight: e.load.gross_weight,
+      qty: e.load.qty,
+      created: e.created,
+      discharge_event_timestamp: e.discharge_event_timestamp,
+    };
+    let cargo = crgSelectedData;
+    cargo.push(data);
+    setCrgSelectedData(cargo);
+    setCrgSelectedCount(crgSelectedCount + 1);
+    if (cargo.length > 0) {
+      setCrgTableDisplay('block');
+      setCntCardDisplay('none');
+    }
+  };
+
+  const onCrgUnSelect = (e) => {
+    const filtered = crgSelectedData.filter((item) => item.id !== e.id);
+    setCrgSelectedData(filtered);
+    setCrgSelectedCount(crgSelectedCount + 1);
+    if (filtered.length === 0) {
+      setCrgTableDisplay('none');
+      setCntTableDisplay('none');
+      setCntCardDisplay('block');
+    }
+  };
+
+  const selectedCnt = [
+    {
+      title: formatMessage({
+        id: 'core.ContainerAdmissionDate',
+        defaultMessage: 'Container Admission Date',
+      }),
+      key: 'date',
+      render: (text, record) => {
+        return record.discharge_event_timestamp ? (
+          <Moment format="DD.MM.YYYY HH:mm">
+            {gregorianToDate(record.discharge_event_timestamp)}
+          </Moment>
+        ) : record.created ? (
+          <Moment format="DD.MM.YYYY HH:mm">{gregorianToDate(record.created)}</Moment>
+        ) : (
+          'no_date'
+        );
+      },
+      //  record?.customer_notification_date
+    },
+    {
+      title: formatMessage({ id: 'core.Name', defaultMessage: 'Name' }),
+      key: 'name',
+      render: (text, record) => <Tooltip title={record.id}>{record.name}</Tooltip>,
+    },
+    {
+      title: formatMessage({ id: 'core.Weight', defaultMessage: 'Weight' }),
+      key: 'weight',
+      render: (text, record) => record.weight,
+    },
+    {
+      title: formatMessage({ id: 'core.Length', defaultMessage: 'Length' }),
+      key: 'length',
+      render: (text, record) => record.length,
+    },
+    {
+      title: '',
+      key: 'delete',
+      hidden: child_account.data === undefined || requestData?.id ? true : false,
+      render: (text, record) => (
+        <Button
+          icon={
+            <DeleteOutlined
+              onClick={() => {
+                let container = cntSelectedData;
+                const filtered = container.filter((item) => item.id !== record.id);
+                console.log(filtered);
+                setCntSelectedData(filtered);
+                setCntSelectedCount(filtered.length);
+                if (filtered.length === 0) {
+                  setCntTableDisplay('none');
+                  setCrgTableDisplay('none');
+                  setCrgCardDisplay('block');
+                }
+              }}
+            />
+          }
+        />
+      ),
+    },
+  ];
+
+  const selectedCrg = [
+    {
+      title: formatMessage({ id: 'core.date', defaultMessage: 'Date' }),
+      key: 'date',
+      render: (text, record) => {
+        return record.discharge_event_timestamp ? (
+          <Moment format="DD.MM.YYYY HH:mm">
+            {gregorianToDate(record.discharge_event_timestamp)}
+          </Moment>
+        ) : record.created ? (
+          <Moment format="DD.MM.YYYY HH:mm">{gregorianToDate(record.created)}</Moment>
+        ) : (
+          'no_date'
+        );
+      },
+      //  record?.customer_notification_date
+    },
+    {
+      title: formatMessage({ id: 'core.Name', defaultMessage: 'Name' }),
+      key: 'name',
+      render: (text, record) => <Tooltip title={record.id}>{record.name}</Tooltip>,
+    },
+    {
+      title: formatMessage({ id: 'core.Weight', defaultMessage: 'Weight' }),
+      key: 'weight',
+      render: (text, record) => record.weight,
+    },
+    {
+      title: formatMessage({ id: 'core.Quantity', defaultMessage: 'Quantity' }),
+      key: 'qty',
+      render: (text, record) => record.qty,
+    },
+    {
+      title: '',
+      key: 'delete',
+      hidden: child_account.data === undefined || requestData?.id ? true : false,
+      render: (text, record) => (
+        <Button
+          icon={
+            <DeleteOutlined
+              onClick={() => {
+                let container = crgSelectedData;
+                const filtered = container.filter((item) => item.id !== record.id);
+                console.log(filtered);
+                setCrgSelectedData(filtered);
+                setCrgSelectedCount(filtered.length);
+                if (filtered.length === 0) {
+                  setCrgTableDisplay('none');
+                  setCntTableDisplay('none');
+                  setCntCardDisplay('block');
+                }
+              }}
+            />
+          }
+        />
+      ),
+    },
+  ];
+
+  const onBRTContainersDrawerDeliveryClose = () => {
+    setIsBRTContainersDrawerDeliveryVisible(false);
+  };
+  const onBRTCargoesDrawerDeliveryClose = () => {
+    setIsBRTCargoesDrawerDeliveryVisible(false);
+  };
 
   const onisCWDrawerVisible = () => {
     setIsRequestDetailsDrawerVisible(false);
@@ -665,7 +875,7 @@ const СustomsWarehouse = (props) => {
                     })}
               </b>
             }
-            width={isSmallDevice ? '100%' : '40%'}
+            width={isSmallDevice ? '100%' : '70%'}
             placement="right"
             onClose={onisCWDrawerVisible}
             open={isCWDrawerVisible}
@@ -983,19 +1193,56 @@ const СustomsWarehouse = (props) => {
                     options={ATW_Income_Options}
                     onChange={(e) => {
                       setIncomeType(e);
+                      setCntSelectedData([]);
+                      setCntSelectedCount(0);
+                      setCntTableDisplay('none');
+                      setCntCardDisplay('block');
+                      setCrgSelectedData([]);
+                      setCrgSelectedCount();
+                      setCrgTableDisplay('none');
+                      setCrgCardDisplay('block');
                     }}
                   />
                 </Form.Item>
                 { incomeType === 'moving_from_covw_tsw' ?
-                  <Form.Item
-                    name="cargo_id_in_wms"
-                    label={formatMessage({
-                      id: 'core.customs_warehouse.cargo_id_in_wms',
-                      defaultMessage: 'Link by Cargo ID in WMS',
-                    })}
+                  <Card
+                    hoverable
+                    className={styles.card}
+                    {...cardProps}
+                    style={{ display: crgCardDisplay }}
                   >
-                    <Input />
-                  </Form.Item>
+                    <Space direction="vertical">
+                      {child_account.data ? (
+                        <Space.Compact>
+                          <Button
+                            type="primary"
+                            style={{ height: 40 }}
+                            hidden={requestData?.id ? true : false}
+                            onClick={() => {
+                              setIsBRTCargoesDrawerDeliveryVisible(true);
+                            }}
+                          >
+                            {
+                              //    onClick={setContainersState}>
+                            }
+                            {formatMessage({
+                              id: 'core.Delivery.add_cargoes',
+                              defaultMessage: 'Add Cargoes',
+                            })}
+                          </Button>
+                        </Space.Compact>
+                      ) : (
+                        <></>
+                      )}
+                      <Table
+                        style={{ display: crgTableDisplay }}
+                        dataSource={crgSelectedData}
+                        columns={selectedCrg}
+                        pagination={false}
+                        size="small"
+                      />
+                    </Space>
+                  </Card>
                   : <></>
                 }
                 { incomeType === 'by_container_ship' || incomeType === 'by_truck' ?
@@ -1084,16 +1331,56 @@ const СustomsWarehouse = (props) => {
                 : <></>
                 }
                 { incomeType === 'unloading' || incomeType === 'by_container_ship' || incomeType === 'by_rail' || incomeType === 'moving_container_from_tsw' ?
-                  <Form.Item
-                    name="container_number"
-                    label={formatMessage({
-                      id: 'core.customs_warehouse.container_number',
-                      defaultMessage: 'Container Number',
-                    })}
-                  >
-                    <Input />
-                  </Form.Item>
-                  : <></>
+                  incomeType === 'by_container_ship' ?
+                    <Form.Item
+                      name="container_number"
+                      label={formatMessage({
+                        id: 'core.customs_warehouse.container_number',
+                        defaultMessage: 'Container Number',
+                      })}
+                    >
+                      <Input />
+                    </Form.Item>
+                    :
+                    <Card
+                      hoverable
+                      className={styles.card}
+                      {...cardProps}
+                      style={{ display: cntCardDisplay }}
+                    >
+                      <Space direction="vertical">
+                        {child_account.data ? (
+                          <Space.Compact>
+                            <Button
+                              type="primary"
+                              style={{ height: 40 }}
+                              hidden={requestData?.id ? true : false}
+                              onClick={() => {
+                                setIsBRTContainersDrawerDeliveryVisible(true);
+                              }}
+                            >
+                              {
+                                //    onClick={setContainersState}>
+                              }
+                              {formatMessage({
+                                id: 'core.Delivery.add_container',
+                                defaultMessage: 'Add Container',
+                              })}
+                            </Button>
+                          </Space.Compact>
+                        ) : (
+                          <></>
+                        )}
+                        <Table
+                          style={{ display: cntTableDisplay }}
+                          dataSource={cntSelectedData}
+                          columns={selectedCnt}
+                          pagination={false}
+                          size="small"
+                        />
+                      </Space>
+                    </Card>
+                    : <></>
                 }
                 <Form.Item
                   name="purpose"
@@ -1146,6 +1433,61 @@ const СustomsWarehouse = (props) => {
               </Form>
             </Card>
           </Drawer>
+          <Drawer
+                  title={
+                    <>
+                      <b style={{ color: settings.primaryColor }}>
+                        {`${formatMessage({
+                          id: 'core.BRTContainersDrawerDelivery',
+                          defaultMessage: 'Containers for Delivery',
+                        })} `}
+                      </b>
+                    </>
+                  }
+                  width={isSmallDevice ? '75%' : '50%'}
+                  placement="right"
+                  onClose={onBRTContainersDrawerDeliveryClose}
+                  open={isBRTContainersDrawerDeliveryVisible}
+                >
+                  <BRTContainersDrawerDelivery
+                    onBRTContainersDrawerDeliveryClose={onBRTContainersDrawerDeliveryClose}
+                    isCntDrawerDeliveryVisible={isBRTContainersDrawerDeliveryVisible}
+                    cntSelectedData={cntSelectedData}
+                    setCntSelectedData={setCntSelectedData}
+                    cntSelectedCount={cntSelectedCount}
+                    setCntSelectedCount={setCntSelectedCount}
+                    onCntSelect={onCntSelect}
+                    onCntUnSelect={onCntUnSelect}
+                    selectedApplication={requestData}
+                  />
+                </Drawer>
+                <Drawer
+                  title={
+                    <>
+                      <b style={{ color: settings.primaryColor }}>
+                        {`${formatMessage({
+                          id: 'core.BRTCargoesDrawerDelivery',
+                          defaultMessage: 'Cargoes for Delivery',
+                        })} `}
+                      </b>
+                    </>
+                  }
+                  width={isSmallDevice ? '75%' : '50%'}
+                  placement="right"
+                  onClose={onBRTCargoesDrawerDeliveryClose}
+                  open={isBRTCargoesDrawerDeliveryVisible}
+                >
+                  <BRTCargoesDrawerDelivery
+                    onBRTCargoesDrawerDeliveryClose={onBRTCargoesDrawerDeliveryClose}
+                    isCrgDrawerDeliveryVisible={isBRTCargoesDrawerDeliveryVisible}
+                    crgSelectedData={crgSelectedData}
+                    setCrgSelectedData={setCrgSelectedData}
+                    crgSelectedCount={crgSelectedCount}
+                    setCrgSelectedCount={setCrgSelectedCount}
+                    onCrgSelect={onCrgSelect}
+                    onCrgUnSelect={onCrgUnSelect}
+                  />
+                </Drawer>
         </Fragment>
       </PageContainer>
     </App>
