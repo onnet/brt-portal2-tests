@@ -181,8 +181,7 @@ export default [
         path: '/int/brt/cw_ts',
         name: 'cw_ts',
         icon: 'UserSwitchOutlined',
-        authority: ['reseller', '!superduper_admin'],
-        //     authority: ['354c50fb268bf2da40e317dee90f7de3', 'acff8fd6047d4c81dfeb0d4719342484'],
+        authority: ['show_syncronisation'],
         routes: [
           {
             name: 'cw_placement',
