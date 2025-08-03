@@ -552,8 +552,10 @@ export default {
   'core.Upload_sign_dov_sign': 'Sign in browser',
   'core.Upload_sign_dov_file': 'Upload File',
   'core.customs_warehouse.confirm_error': 'You must confirm the accuracy of the data provided.',
-  'core.customs_warehouse.data_processing_confirm_error': 'You must agree to the processing of the data provided.',
-  'core.customs_warehouse.pd_processing_confirm_error': 'You must agree to the processing of personal data.',
+  'core.customs_warehouse.data_processing_confirm_error':
+    'You must agree to the processing of the data provided.',
+  'core.customs_warehouse.pd_processing_confirm_error':
+    'You must agree to the processing of personal data.',
   'core.CustomsWarehouse': 'Customs Warehouse Requests',
   'core.customs_warehouse.operations': 'Conducting warehouse operations',
   'core.customs_warehouse.Change_of_owner': 'Change of ownership',
@@ -573,7 +575,8 @@ export default {
   'core.customs_warehouse.add_new_request': 'Add new Customs Warehouse Application',
   'core.customs_warehouse.OR': 'OR',
   'core.customs_warehouse.data_confirm': 'I confirm the accuracy of the data provided',
-  'core.customs_warehouse.data_processing_confirm': 'I agree to the processing of the provided data',
+  'core.customs_warehouse.data_processing_confirm':
+    'I agree to the processing of the provided data',
   'core.customs_warehouse.pd_processing_confirm': 'I agree to the processing of personal data.',
   'core.customs_warehouse.moving_from_covw_tsw': 'Moving from a covered warehouse TSW',
   'core.customs_warehouse.unloading': 'Unloading from a container TSW',

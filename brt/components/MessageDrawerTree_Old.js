@@ -5,8 +5,14 @@ import {
 } from '@/pages/brt-portal/services/zbrt';
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps, reactJsonProps } from '@/pages/brt-portal/utils/props';
-import { gregorianToDate, removeEmpty } from '@/pages/brt-portal/utils/subroutine';
-import { FileOutlined, PlusCircleOutlined, UploadOutlined, RollbackOutlined, RightOutlined, DownOutlined } from '@ant-design/icons';
+import { gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
+import {
+  DownOutlined,
+  FileOutlined,
+  PlusCircleOutlined,
+  RollbackOutlined,
+  UploadOutlined,
+} from '@ant-design/icons';
 import {
   Button,
   Card,
@@ -14,10 +20,10 @@ import {
   Drawer,
   Form,
   List,
-  Tooltip,
-  Upload,
-  Tree,
   Switch,
+  Tooltip,
+  Tree,
+  Upload,
   message as ant_message,
 } from 'antd';
 import { Fragment, useEffect, useState } from 'react';
@@ -80,9 +86,9 @@ const MessageDrawerTree = (props) => {
   }, [kz_account, selectedMessageId, selectedAccountId]);
 
   useEffect(() => {
-  //  console.log(expandAll);
-  //  console.log(expandCollapseAll);
-  }, [expandAllLength, expandCollapseAllLength])
+    //  console.log(expandAll);
+    //  console.log(expandCollapseAll);
+  }, [expandAllLength, expandCollapseAllLength]);
 
   function RefreshState() {
     if (selectedMessageId && selectedAccountId) {
@@ -96,57 +102,61 @@ const MessageDrawerTree = (props) => {
         .then((resp) => {
           console.log('RefreshState zbrtMessages resp: ', resp);
           console.log('RefreshState zbrtMessages resp.data.comments: ', resp.data.comments);
-          const comments_ordered = Object.keys(resp.data.comments).sort().reduce(
-            (obj, key) => { 
-              obj[key] = resp.data.comments[key]; 
+          const comments_ordered = Object.keys(resp.data.comments)
+            .sort()
+            .reduce((obj, key) => {
+              obj[key] = resp.data.comments[key];
               return obj;
-            }, 
-            {}
-          );
+            }, {});
           const comments_ordered_keys = Object.keys(comments_ordered);
-          const keyMax_obj = comments_ordered_keys.length > 0 ? comments_ordered_keys.reduce((a, b) => {
-            return a.comment_timestamp > b.comment_timestamp ? a : b
-          }) : 0;
-          const keyMax_comment_timestamp = comments_ordered_keys.length > 0 ? comments_ordered[keyMax_obj].comment_timestamp : 0;
+          const keyMax_obj =
+            comments_ordered_keys.length > 0
+              ? comments_ordered_keys.reduce((a, b) => {
+                  return a.comment_timestamp > b.comment_timestamp ? a : b;
+                })
+              : 0;
+          const keyMax_comment_timestamp =
+            comments_ordered_keys.length > 0 ? comments_ordered[keyMax_obj].comment_timestamp : 0;
           let expandLocal = expandAll;
-          const comments_tree = Object.keys(comments_ordered).reduce(
-            (obj, key) => {
-              if (comments_ordered[key].reply_to_message === undefined) {
-                obj[key] = comments_ordered[key];
-              } else if (updateNestedObject(obj, comments_ordered[key].reply_to_message, key, comments_ordered[key])) {
-                expandLocal.push(comments_ordered[key].comment_timestamp);
-              } else {
-                obj[key] = comments_ordered[key];
+          const comments_tree = Object.keys(comments_ordered).reduce((obj, key) => {
+            if (comments_ordered[key].reply_to_message === undefined) {
+              obj[key] = comments_ordered[key];
+            } else if (
+              updateNestedObject(
+                obj,
+                comments_ordered[key].reply_to_message,
+                key,
+                comments_ordered[key],
+              )
+            ) {
+              expandLocal.push(comments_ordered[key].comment_timestamp);
+            } else {
+              obj[key] = comments_ordered[key];
+            }
+            //  obj[key] = resp.data[key];
+            return obj;
+          }, {});
+          Object.keys(comments_tree).map((key) => {
+            if (comments_tree[key].children === undefined) {
+            } else if (typeof comments_tree[key].children === 'object') {
+              const valuesArr = findValuesByKey(comments_tree[key].children, 'comment_timestamp');
+              if (valuesArr.includes(keyMax_comment_timestamp)) {
+                expandLocal.push(comments_tree[key].comment_timestamp);
               }
-              //  obj[key] = resp.data[key]; 
-              return obj;
-            }, 
-            {}
-          );
-          Object.keys(comments_tree).map(
-            (key) => {
-              if (comments_tree[key].children === undefined) {
-              } else if (typeof comments_tree[key].children === "object") {
-                const valuesArr = findValuesByKey(comments_tree[key].children, "comment_timestamp");
-                if(valuesArr.includes(keyMax_comment_timestamp)) {
-                  expandLocal.push(comments_tree[key].comment_timestamp);
-                }
-                return valuesArr;
-              } else {
-              }
-              //  obj[key] = resp.data[key];
-            }, 
-            {}
-          );
+              return valuesArr;
+            } else {
+            }
+            //  obj[key] = resp.data[key];
+          }, {});
           expandLocal = expandLocal.filter((item, index) => {
-                return expandLocal.indexOf(item) === index
-              })
+            return expandLocal.indexOf(item) === index;
+          });
           setExpandAll(expandLocal);
           setExpandCollapseAll(expandLocal);
           setExpandAllLength(expandLocal.length);
           setExpandCollapseAllLength(expandLocal.length);
-        //  setExpandAll(keyMaxTreeList);
-          
+          //  setExpandAll(keyMaxTreeList);
+
           setKeyMax(keyMax_comment_timestamp);
           setMessage(resp.data);
           setMessageCommentTree(comments_tree);
@@ -186,12 +196,16 @@ const MessageDrawerTree = (props) => {
       if (obj.hasOwnProperty(key)) {
         const currentPathWithKey = [...currentPath, key];
         if (key === keyToFind) {
-          if(obj[key].children === undefined) {
+          if (obj[key].children === undefined) {
             obj[key].children = new Object();
           }
           obj[key].children[keyAdd] = newValue;
           return true; // Ключ найден и обновлен
-        } else if (typeof obj[key] === 'object' && obj[key] !== null && key !== 'comment_attachments') {
+        } else if (
+          typeof obj[key] === 'object' &&
+          obj[key] !== null &&
+          key !== 'comment_attachments'
+        ) {
           if (updateNestedObject(obj[key], keyToFind, keyAdd, newValue, currentPathWithKey)) {
             return true; // Ключ найден и обновлен на более глубоком уровне
           }
@@ -203,15 +217,15 @@ const MessageDrawerTree = (props) => {
 
   const onChangeTreeMode = (value) => {
     setTreeMode(value);
-  }
+  };
   const upload_props = {
     multiple: false,
     customRequest: async (options) => {
       console.log('customRequest options: ', options);
       const { file } = options;
-      console.log("file: ", file);
-      console.log("fileList: ", fileList);
-      if(file.size < 1000000) {
+      console.log('file: ', file);
+      console.log('fileList: ', fileList);
+      if (file.size < 1000000) {
         const formData = new FormData();
         formData.append('file', file);
         formData.append(
@@ -261,9 +275,7 @@ const MessageDrawerTree = (props) => {
           return b - a;
         })
       : [];
-    const att_jobjs = attachments_ts.map(
-      (att_ts) => msg[cmt_ts]?.comment_attachments[att_ts],
-    );
+    const att_jobjs = attachments_ts.map((att_ts) => msg[cmt_ts]?.comment_attachments[att_ts]);
     if (msg[cmt_ts].user_id === kz_login?.data?.owner_id) {
       const att_jobjs2 = [...att_jobjs, { key: 'value' }];
       return att_jobjs2;
@@ -295,7 +307,7 @@ const MessageDrawerTree = (props) => {
   };
 
   const onMessageDrawerCloseLocal = () => {
-    setMessageCommentTree(false)
+    setMessageCommentTree(false);
     setAddCommentHidden(true);
     setReplyMessageId(false);
     setExpandAll([]);
@@ -312,13 +324,19 @@ const MessageDrawerTree = (props) => {
     if (uplFiles.length > 0) {
       uplFiles.forEach((uplFile, index) => {
         formData.append('file' + (index + 1), uplFile);
-      })
+      });
     }
     formData.append(
       'data',
-          JSON.stringify({ data: { comment_txt: editorValue, comment_plain_txt: editorPlainTxtValue, reply_to_message: replyMessageId } })
+      JSON.stringify({
+        data: {
+          comment_txt: editorValue,
+          comment_plain_txt: editorPlainTxtValue,
+          reply_to_message: replyMessageId,
+        },
+      }),
     );
-    console.log("handleEditorSubmit data: ", formData.get('data'));
+    console.log('handleEditorSubmit data: ', formData.get('data'));
     const headers = { 'X-Auth-Token': kz_login.auth_token };
     console.log(' headers : ', headers);
     console.log('handleEditorSubmit formData: ', formData);
@@ -353,48 +371,51 @@ const MessageDrawerTree = (props) => {
 
   function make_items(obj) {
     const comments_ts_make = obj
-    ? Object.keys(obj).sort(function (a, b) {
-      return b.comment_timestamp - a.comment_timestamp;
-    })
-    : [];
+      ? Object.keys(obj).sort(function (a, b) {
+          return b.comment_timestamp - a.comment_timestamp;
+        })
+      : [];
     let items_mess_make = [];
-    const keyMax_obj = comments_ts_make.length > 0 ? comments_ts_make.reduce((a, b) => {
-      return a > b ? a : b
-    }) : 0;
-    const keyMax_comment_timestamp = comments_ts_make.length > 0 ? obj[keyMax_obj].comment_timestamp : 0;
+    const keyMax_obj =
+      comments_ts_make.length > 0
+        ? comments_ts_make.reduce((a, b) => {
+            return a > b ? a : b;
+          })
+        : 0;
+    const keyMax_comment_timestamp =
+      comments_ts_make.length > 0 ? obj[keyMax_obj].comment_timestamp : 0;
 
     comments_ts_make.forEach((cmt_ts) => {
-    const keymax = obj[cmt_ts].children ? getKeyMax(obj[cmt_ts].children) : obj[cmt_ts].comment_timestamp;
-    const item_mess = {
-      key: obj[cmt_ts].comment_timestamp,
-      keymax: keymax,
-      title: () => {
-        const items = [
-          {
-            key: obj[cmt_ts].comment_timestamp,
-            label: (
-              <Fragment>
-                <Moment format="YYYY-MM-DD HH:mm:ss">{gregorianToDate(obj[cmt_ts].comment_timestamp)}</Moment>{' '}
-                <small>
-                  (<Moment fromNow>{gregorianToDate(obj[cmt_ts].comment_timestamp)}</Moment>
-                  )
-                </small>
-                <b style={{ color: settings.primaryColor, paddingLeft: '1em' }}>
-                  {obj[cmt_ts].first_name} {obj[cmt_ts].last_name} (
-                    {obj[cmt_ts].email
-                      ? obj[cmt_ts].email
-                      : obj[cmt_ts].username}
-                  )
-                </b>
-                {obj[cmt_ts]?.comment_attachments?.length > 0 ? (
+      const keymax = obj[cmt_ts].children
+        ? getKeyMax(obj[cmt_ts].children)
+        : obj[cmt_ts].comment_timestamp;
+      const item_mess = {
+        key: obj[cmt_ts].comment_timestamp,
+        keymax: keymax,
+        title: () => {
+          const items = [
+            {
+              key: obj[cmt_ts].comment_timestamp,
+              label: (
+                <Fragment>
+                  <Moment format="YYYY-MM-DD HH:mm:ss">
+                    {gregorianToDate(obj[cmt_ts].comment_timestamp)}
+                  </Moment>{' '}
+                  <small>
+                    (<Moment fromNow>{gregorianToDate(obj[cmt_ts].comment_timestamp)}</Moment>)
+                  </small>
                   <b style={{ color: settings.primaryColor, paddingLeft: '1em' }}>
-                    <FileOutlined />
+                    {obj[cmt_ts].first_name} {obj[cmt_ts].last_name} (
+                    {obj[cmt_ts].email ? obj[cmt_ts].email : obj[cmt_ts].username})
                   </b>
-                ) : null}
-              </Fragment>
-            ),
-            extra: (
-              authority?.currentAuthority?.includes('allow_update_requests') ? (
+                  {obj[cmt_ts]?.comment_attachments?.length > 0 ? (
+                    <b style={{ color: settings.primaryColor, paddingLeft: '1em' }}>
+                      <FileOutlined />
+                    </b>
+                  ) : null}
+                </Fragment>
+              ),
+              extra: authority?.currentAuthority?.includes('allow_update_requests') ? (
                 <Tooltip
                   placement="bottom"
                   title={formatMessage({
@@ -419,117 +440,116 @@ const MessageDrawerTree = (props) => {
                     }}
                   />
                 </Tooltip>
-              ) : null
-            ),
-            children: 
-//              <Card hoverable className={styles.card} {...cardProps} key="cntoperations">
-//                <Card.Meta
-//                  description={
+              ) : null,
+              children: (
+                //              <Card hoverable className={styles.card} {...cardProps} key="cntoperations">
+                //                <Card.Meta
+                //                  description={
+                <Fragment>
+                  <span style={{ color: '#2a2f49', paddingBottom: '2em' }}>
+                    {ReactHtmlParser(obj[cmt_ts].comment_txt)}
+                  </span>
+                  {att_to_list(obj, cmt_ts).length > 0 ? (
                     <Fragment>
-                      <span style={{ color: '#2a2f49', paddingBottom: '2em' }}>
-                        {ReactHtmlParser(obj[cmt_ts].comment_txt)}
-                      </span>
-                      {att_to_list(obj, cmt_ts).length > 0 ? (
-                        <Fragment>
-                          <div
-                            style={{
-                              paddingTop: '0em',
-                              paddingLeft: '1.5em',
-                              paddingBottom: '0.5em',
-                            }}
-                            >
-                            {formatMessage({
-                              id: 'core.Files',
-                              defaultMessage: 'Files',
-                            })}
-                          </div>
-                          <List
-                            grid={
-                              {
-                              }
-                            }
-                            size="small"
-                            dataSource={att_to_list(obj, cmt_ts)}
-                            renderItem={(item) =>
-                              item.upload_ts ? (
-                                <List.Item>
-                                  <Card
-                                    size="small"
-                                    title={
-                                      <div style={{ textAlign: 'center' }}>
-                                        <Moment format="YYYY-MM-DD HH:mm:ss">
-                                          {gregorianToDate(item.upload_ts)}
-                                        </Moment>
-                                      </div>
-                                    }
-                                  >
-                                    <div style={{ textAlign: 'center' }}>
-                                      <DownloadMsgAtt
-                                        style={{ textAlign: 'center' }}
-                                        account_id={selectedAccountId}
-                                        doc_id={selectedMessageId}
-                                        filename={item.filename}
-                                        comment_id={cmt_ts}
-                                        attachment_id={item.upload_ts}
-                                        content_type={item.content_type}
-                                        />
-                                    </div>
-                                  </Card>
-                                </List.Item>
-                              ) : (
-                                <List.Item>
-                                  <Card
-                                    size="small"
-                                    title={
-                                      <div style={{ textAlign: 'center' }}>
-                                        {formatMessage({
-                                          id: 'core.Upload_file',
-                                          defaultMessage: 'Upload file',
-                                        })}
-                                      </div>
-                                    }
+                      <div
+                        style={{
+                          paddingTop: '0em',
+                          paddingLeft: '1.5em',
+                          paddingBottom: '0.5em',
+                        }}
+                      >
+                        {formatMessage({
+                          id: 'core.Files',
+                          defaultMessage: 'Files',
+                        })}
+                      </div>
+                      <List
+                        grid={{}}
+                        size="small"
+                        dataSource={att_to_list(obj, cmt_ts)}
+                        renderItem={(item) =>
+                          item.upload_ts ? (
+                            <List.Item>
+                              <Card
+                                size="small"
+                                title={
+                                  <div style={{ textAlign: 'center' }}>
+                                    <Moment format="YYYY-MM-DD HH:mm:ss">
+                                      {gregorianToDate(item.upload_ts)}
+                                    </Moment>
+                                  </div>
+                                }
+                              >
+                                <div style={{ textAlign: 'center' }}>
+                                  <DownloadMsgAtt
+                                    style={{ textAlign: 'center' }}
+                                    account_id={selectedAccountId}
+                                    doc_id={selectedMessageId}
+                                    filename={item.filename}
+                                    comment_id={cmt_ts}
+                                    attachment_id={item.upload_ts}
+                                    content_type={item.content_type}
+                                  />
+                                </div>
+                              </Card>
+                            </List.Item>
+                          ) : (
+                            <List.Item>
+                              <Card
+                                size="small"
+                                title={
+                                  <div style={{ textAlign: 'center' }}>
+                                    {formatMessage({
+                                      id: 'core.Upload_file',
+                                      defaultMessage: 'Upload file',
+                                    })}
+                                  </div>
+                                }
+                              >
+                                <div style={{ textAlign: 'center' }}>
+                                  <Upload {...upload_props}>
+                                    <Tooltip
+                                      placement="bottom"
+                                      title={formatMessage({
+                                        id: 'core.add_document',
+                                        defaultMessage: 'add document',
+                                      })}
+                                      arrow={{ pointAtCenter: true }}
+                                      color={settings.primaryColor}
                                     >
-                                    <div style={{ textAlign: 'center' }}>
-                                      <Upload {...upload_props}>
-                                        <Tooltip
-                                          placement="bottom"
-                                          title={formatMessage({
-                                            id: 'core.add_document',
-                                            defaultMessage: 'add document',
-                                          })}
-                                          arrow={{ pointAtCenter: true }}
-                                          color={settings.primaryColor}
-                                        >
-                                          <Button
-                                            danger
-                                            type="link"
-                                            size="small"
-                                            icon={
-                                              <UploadOutlined style={{ color: settings.primaryColor }} />
-                                            }
-                                            onClick={() => {
-                                              setCommentId(cmt_ts);
-                                              //   setIsRatesDrawerEditDailyServices(true);
-                                              console.log('Add document clicked');
-                                            }}
+                                      <Button
+                                        danger
+                                        type="link"
+                                        size="small"
+                                        icon={
+                                          <UploadOutlined
+                                            style={{ color: settings.primaryColor }}
                                           />
-                                        </Tooltip>
-                                      </Upload>
-                                    </div>
-                                  </Card>
-                                </List.Item>
-                              )
-                            }
-                          />
-                        </Fragment>
-                      ) : null}
+                                        }
+                                        onClick={() => {
+                                          setCommentId(cmt_ts);
+                                          //   setIsRatesDrawerEditDailyServices(true);
+                                          console.log('Add document clicked');
+                                        }}
+                                      />
+                                    </Tooltip>
+                                  </Upload>
+                                </div>
+                              </Card>
+                            </List.Item>
+                          )
+                        }
+                      />
                     </Fragment>
-//                  }
-//                />
-//              </Card>
-            }
-        ];
-//        if(keymax === keyMax) {
+                  ) : null}
+                </Fragment>
+              ),
+              //                  }
+              //                />
+              //              </Card>
+            },
+          ];
+          //        if(keymax === keyMax) {
           return (
             <Collapse
               activeKey={expandCollapseAll}
@@ -538,8 +558,9 @@ const MessageDrawerTree = (props) => {
                 setExpandCollapseAll(e);
                 setExpandCollapseAllLength(e.length);
               }}
-            /> )
-/*        } else  
+            />
+          );
+          /*        } else  
         return  (
           <Collapse activeKey={expandCollapseAll}
             items={items}
@@ -548,46 +569,41 @@ const MessageDrawerTree = (props) => {
               setExpandCollapseAll(e);
             }}
           />) */
-      },
-      children: (
-        obj[cmt_ts].children  ?
-        make_items(obj[cmt_ts].children)
-        :
-        []
-      )
-    };
-    items_mess_make.push(item_mess);
-  })
+        },
+        children: obj[cmt_ts].children ? make_items(obj[cmt_ts].children) : [],
+      };
+      items_mess_make.push(item_mess);
+    });
 
-  return items_mess_make.sort((a, b) => {
-    let keyA = a.keymax;
-    let keyB = b.keymax;
+    return items_mess_make.sort((a, b) => {
+      let keyA = a.keymax;
+      let keyB = b.keymax;
 
-    if (keyA > keyB) {
-      return -1;
-    }
-    if (keyA < keyB) {
-      return 1;
-    }
-    return 0;
-  });
+      if (keyA > keyB) {
+        return -1;
+      }
+      if (keyA < keyB) {
+        return 1;
+      }
+      return 0;
+    });
   }
 
   function getKeyMax(obj) {
     const comments_ts_make = obj
-    ? Object.keys(obj).sort(function (a, b) {
-      return b.comment_timestamp - a.comment_timestamp;
-    })
-    : []
+      ? Object.keys(obj).sort(function (a, b) {
+          return b.comment_timestamp - a.comment_timestamp;
+        })
+      : [];
     let keymax = new Array();
     comments_ts_make.map((comment) => {
-      if(typeof obj[comment].children === 'object') {
+      if (typeof obj[comment].children === 'object') {
         const ts = getKeyMax(obj[comment].children);
         keymax.push(ts);
       } else {
-        keymax.push(obj[comment].comment_timestamp)
+        keymax.push(obj[comment].comment_timestamp);
       }
-    })
+    });
     const max_of_array = Math.max.apply(Math, keymax);
 
     return max_of_array;
@@ -600,13 +616,14 @@ const MessageDrawerTree = (props) => {
     maxCount: '4',
     multiple: true,
     beforeUpload: (file) => {
-      console.log("file size: ", file.size);
-      if(file.size < 1000000) {
-        let uplFiles_local = uplFiles
+      console.log('file size: ', file.size);
+      if (file.size < 1000000) {
+        let uplFiles_local = uplFiles;
         uplFiles_local.push(file);
-        setUplFiles(uplFiles_local.filter((obj, index, self) =>
-            index === self.findIndex((t) => t.name === obj.name)
-          )
+        setUplFiles(
+          uplFiles_local.filter(
+            (obj, index, self) => index === self.findIndex((t) => t.name === obj.name),
+          ),
         );
         return false;
       } else {
@@ -616,11 +633,11 @@ const MessageDrawerTree = (props) => {
     },
     fileList: uplFiles,
     onRemove: (file) => {
-      console.log("file: ", file);
-      let uplFiles_local = uplFiles.filter(element => element.name !== file.name);
-      console.log("uplFiles_local: ", uplFiles_local);
+      console.log('file: ', file);
+      let uplFiles_local = uplFiles.filter((element) => element.name !== file.name);
+      console.log('uplFiles_local: ', uplFiles_local);
       setUplFiles(uplFiles_local);
-    }
+    },
   };
 
   const comments_ts = message?.comments
@@ -792,12 +809,10 @@ const MessageDrawerTree = (props) => {
       key: 0,
       keymax: 0,
       title: () => {
-        const items = [
-          item_mess_details
-        ]
-        return (<Collapse accordion items={items} />)
-      }
-    }
+        const items = [item_mess_details];
+        return <Collapse accordion items={items} />;
+      },
+    };
     items_mess_collapse.push(item_mess_details);
     items_mess.push(item_mess_tree_details);
   }
@@ -806,7 +821,7 @@ const MessageDrawerTree = (props) => {
     <Drawer
       extra={
         <Fragment>
-          <Switch onChange={onChangeTreeMode}/>
+          <Switch onChange={onChangeTreeMode} />
           {formatMessage({
             id: 'core.tree_mode',
             defaultMessage: 'Tree mode',
@@ -854,7 +869,9 @@ const MessageDrawerTree = (props) => {
           ) : (
             <Fragment>
               <b style={{ marginRight: '0.5em', marginBottom: '0.5em' }}>
-                {replyMessageId ? 'Ответить на комментарий к сообщению: ' : 'Добавить комментарий к сообщению: '}
+                {replyMessageId
+                  ? 'Ответить на комментарий к сообщению: '
+                  : 'Добавить комментарий к сообщению: '}
               </b>
               <b
                 style={{
@@ -904,58 +921,61 @@ const MessageDrawerTree = (props) => {
       open={isMessageDrawerVisible}
     >
       <Fragment>
-        {treeMode ?
-        <Tree treeData={items_mess}
-          className={styles.treeClass}
-          blockNode
-          switcherIcon={
-            <DownOutlined style={{fontSize: 16, marginTop: 16}}/>
-          }
-          expandedKeys={expandAll}
-          defaultExpandedKeys={expandAll}
-          onLoad={(ex, e) => {
-            console.log("expandAll.length: ", expandAll.length);
-            setExpandAllLength(expandAll.length)
-            setExpandCollapseAllLength(expandCollapseAll.length)
-          }}
-          onExpand={(ex, e) => {
-            console.log(e);
-            let expandLocal = expandAll;
-            let expandCollapseLocal = expandCollapseAll;
-            if(e.expanded) {
-              console.log(e.expanded);
-              expandLocal = expandLocal.filter((item, index) => {
-                return item !== e.node.key && expandLocal.indexOf(item) === index
-              })
-              expandLocal.push(e.node.key)
-              setExpandAll(expandLocal);
-              setExpandAllLength(expandLocal.length);
-//              expandCollapseLocal = expandCollapseLocal.filter((item, index) => {
-//                return item !== e.node.key && expandLocal.indexOf(item) === index
-//              })
-//              expandCollapseLocal.push(e.node.key)
-              setExpandCollapseAll(expandLocal);
-              setExpandCollapseAllLength(expandLocal.length);
-            } else {
-              console.log(e.expanded);
-              expandLocal = expandLocal.filter((item, index) => {
-                return item !== e.node.key && expandLocal.indexOf(item) === index
-              })
-              setExpandAll(expandLocal);
-              setExpandAllLength(expandLocal.length);
-//              expandCollapseLocal = expandCollapseLocal.filter((item, index) => {
-//                return item !== e.node.key && expandCollapseLocal.indexOf(item) === index
-//              })
-              setExpandCollapseAll(expandLocal);
-              setExpandCollapseAllLength(expandLocal.length);
-            }
-            console.log("ex: ", ex);
-            console.log("e: ", e);
-          }}
-        />
-        :
-        <Collapse accordion defaultActiveKey={['msg_drawer_panel_key_0']} items={items_mess_collapse} />
-        }
+        {treeMode ? (
+          <Tree
+            treeData={items_mess}
+            className={styles.treeClass}
+            blockNode
+            switcherIcon={<DownOutlined style={{ fontSize: 16, marginTop: 16 }} />}
+            expandedKeys={expandAll}
+            defaultExpandedKeys={expandAll}
+            onLoad={(ex, e) => {
+              console.log('expandAll.length: ', expandAll.length);
+              setExpandAllLength(expandAll.length);
+              setExpandCollapseAllLength(expandCollapseAll.length);
+            }}
+            onExpand={(ex, e) => {
+              console.log(e);
+              let expandLocal = expandAll;
+              let expandCollapseLocal = expandCollapseAll;
+              if (e.expanded) {
+                console.log(e.expanded);
+                expandLocal = expandLocal.filter((item, index) => {
+                  return item !== e.node.key && expandLocal.indexOf(item) === index;
+                });
+                expandLocal.push(e.node.key);
+                setExpandAll(expandLocal);
+                setExpandAllLength(expandLocal.length);
+                //              expandCollapseLocal = expandCollapseLocal.filter((item, index) => {
+                //                return item !== e.node.key && expandLocal.indexOf(item) === index
+                //              })
+                //              expandCollapseLocal.push(e.node.key)
+                setExpandCollapseAll(expandLocal);
+                setExpandCollapseAllLength(expandLocal.length);
+              } else {
+                console.log(e.expanded);
+                expandLocal = expandLocal.filter((item, index) => {
+                  return item !== e.node.key && expandLocal.indexOf(item) === index;
+                });
+                setExpandAll(expandLocal);
+                setExpandAllLength(expandLocal.length);
+                //              expandCollapseLocal = expandCollapseLocal.filter((item, index) => {
+                //                return item !== e.node.key && expandCollapseLocal.indexOf(item) === index
+                //              })
+                setExpandCollapseAll(expandLocal);
+                setExpandCollapseAllLength(expandLocal.length);
+              }
+              console.log('ex: ', ex);
+              console.log('e: ', e);
+            }}
+          />
+        ) : (
+          <Collapse
+            accordion
+            defaultActiveKey={['msg_drawer_panel_key_0']}
+            items={items_mess_collapse}
+          />
+        )}
         <Button
           style={{
             marginTop: '1em',

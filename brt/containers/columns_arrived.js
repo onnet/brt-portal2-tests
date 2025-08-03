@@ -23,7 +23,7 @@ export const columns = (onDrawerOpen, formatMessage) => [
         },
       };
     },
-    sorter: (a, b) => a.container.cnt_name.localeCompare(b.container.cnt_name)
+    sorter: (a, b) => a.container.cnt_name.localeCompare(b.container.cnt_name),
   },
   {
     title: formatMessage({ id: 'core.ContainerSize', defaultMessage: 'Container Size' }),

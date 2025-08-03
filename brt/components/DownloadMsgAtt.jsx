@@ -7,8 +7,16 @@ import { useState } from 'react';
 const DownloadMsgAtt = (props) => {
   const [isLoading, setIsLoading] = useState(false);
 
-  const { account_id, doc_id, filename, comment_id, attachment_id, attachment_id2, attachment_id3, content_type } =
-    props;
+  const {
+    account_id,
+    doc_id,
+    filename,
+    comment_id,
+    attachment_id,
+    attachment_id2,
+    attachment_id3,
+    content_type,
+  } = props;
 
   const downloadDoc = () => {
     setIsLoading(true);

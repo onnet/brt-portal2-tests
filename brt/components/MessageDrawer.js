@@ -5,7 +5,7 @@ import {
 } from '@/pages/brt-portal/services/zbrt';
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps, reactJsonProps } from '@/pages/brt-portal/utils/props';
-import { gregorianToDate, removeEmpty } from '@/pages/brt-portal/utils/subroutine';
+import { gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import { FileOutlined, PlusCircleOutlined, UploadOutlined } from '@ant-design/icons';
 import {
   Button,
@@ -27,7 +27,6 @@ import 'react-quill/dist/quill.snow.css';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
 import DownloadMsgAtt from './DownloadMsgAtt';
-import { multiply } from 'lodash';
 
 const { Panel } = Collapse;
 
@@ -104,9 +103,9 @@ const MessageDrawer = (props) => {
     customRequest: async (options) => {
       console.log('customRequest options: ', options);
       const { file } = options;
-      console.log("file: ", file);
-      console.log("fileList: ", fileList);
-      if(file.size < 1000000) {
+      console.log('file: ', file);
+      console.log('fileList: ', fileList);
+      if (file.size < 1000000) {
         const formData = new FormData();
         formData.append('file', file);
         formData.append(
@@ -208,13 +207,15 @@ const MessageDrawer = (props) => {
     if (uplFiles.length > 0) {
       uplFiles.forEach((uplFile, index) => {
         formData.append('file' + (index + 1), uplFile);
-      })
+      });
     }
     formData.append(
       'data',
-          JSON.stringify({ data: { comment_txt: editorValue, comment_plain_txt: editorPlainTxtValue } })
+      JSON.stringify({
+        data: { comment_txt: editorValue, comment_plain_txt: editorPlainTxtValue },
+      }),
     );
-    console.log("handleEditorSubmit data: ", formData.get('data'));
+    console.log('handleEditorSubmit data: ', formData.get('data'));
     const headers = { 'X-Auth-Token': kz_login.auth_token };
     console.log(' headers : ', headers);
 
@@ -223,7 +224,7 @@ const MessageDrawer = (props) => {
       doc_id: selectedMessageId,
       headers,
       method: 'POST',
-//      data: { comment_txt: editorValue, comment_plain_txt: editorPlainTxtValue },
+      //      data: { comment_txt: editorValue, comment_plain_txt: editorPlainTxtValue },
       data: formData,
     })
       .then((resp) => {
@@ -411,13 +412,14 @@ const MessageDrawer = (props) => {
     maxCount: '4',
     multiple: true,
     beforeUpload: (file) => {
-      console.log("file size: ", file.size);
-      if(file.size < 1000000) {
-        let uplFiles_local = uplFiles
+      console.log('file size: ', file.size);
+      if (file.size < 1000000) {
+        let uplFiles_local = uplFiles;
         uplFiles_local.push(file);
-        setUplFiles(uplFiles_local.filter((obj, index, self) =>
-            index === self.findIndex((t) => t.name === obj.name)
-          )
+        setUplFiles(
+          uplFiles_local.filter(
+            (obj, index, self) => index === self.findIndex((t) => t.name === obj.name),
+          ),
         );
         return false;
       } else {
@@ -427,11 +429,11 @@ const MessageDrawer = (props) => {
     },
     fileList: uplFiles,
     onRemove: (file) => {
-      console.log("file: ", file);
-      let uplFiles_local = uplFiles.filter(element => element.name !== file.name);
-      console.log("uplFiles_local: ", uplFiles_local);
+      console.log('file: ', file);
+      let uplFiles_local = uplFiles.filter((element) => element.name !== file.name);
+      console.log('uplFiles_local: ', uplFiles_local);
       setUplFiles(uplFiles_local);
-    }
+    },
   };
 
   return (

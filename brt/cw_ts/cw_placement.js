@@ -3,9 +3,9 @@ import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subro
 import {
   CheckCircleOutlined,
   CloseCircleOutlined,
+  DeleteOutlined,
   InfoCircleOutlined,
   PlusCircleOutlined,
-  DeleteOutlined,
   UploadOutlined,
 } from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
@@ -13,22 +13,20 @@ import {
   App,
   Button,
   Card,
+  Checkbox,
   DatePicker,
   Drawer,
   Flex,
-  Space,
   Form,
   Input,
   message,
   Radio,
   Select,
+  Space,
   Spin,
   Table,
-  Upload,
-  Checkbox,
-  Row,
   Tooltip,
-  Col,
+  Upload,
 } from 'antd';
 import { Fragment, useEffect, useState } from 'react';
 import Moment from 'react-moment';
@@ -49,9 +47,9 @@ import {
   zbrtCustomsWarehouseCrypto,
 } from '../../services/zbrt';
 import styles from '../style.less';
-import FileSignatureCryptoPro from './cryptopro_sign';
 import BRTCargoesDrawerDelivery from './BRTCargoesDrawerDelivery';
 import BRTContainersDrawerDelivery from './BRTContainersDrawerDelivery';
+import FileSignatureCryptoPro from './cryptopro_sign';
 
 const { RangePicker } = DatePicker;
 
@@ -623,7 +621,7 @@ const СustomsWarehouse = (props) => {
       }),
       key: 'by_truck',
     },
-/*    {
+    /*    {
       value: 'by_rail',
       label: formatMessage({
         id: 'core.customs_warehouse.by_rail',
@@ -1135,29 +1133,35 @@ const СustomsWarehouse = (props) => {
                     </Button>
                   </Upload>
                 </Form.Item>
-                <Form.Item name="data_confirm" valuePropName="checked"
-                    rules={[
-                      {
-                        validator: async (_, checked) => {
-                          if (!checked) {
-                            return Promise.reject(
-                              new Error(formatMessage({
+                <Form.Item
+                  name="data_confirm"
+                  valuePropName="checked"
+                  rules={[
+                    {
+                      validator: async (_, checked) => {
+                        if (!checked) {
+                          return Promise.reject(
+                            new Error(
+                              formatMessage({
                                 id: 'core.customs_warehouse.confirm_error',
-                                defaultMessage: 'You must confirm that the data provided is accurate.',
-                              })),
-                            );
-                          }
-                        },
+                                defaultMessage:
+                                  'You must confirm that the data provided is accurate.',
+                              }),
+                            ),
+                          );
+                        }
                       },
-                    ]}
+                    },
+                  ]}
                 >
-                  <Checkbox>{formatMessage({
+                  <Checkbox>
+                    {formatMessage({
                       id: 'core.customs_warehouse.data_confirm',
                       defaultMessage: 'I confirm the provided data',
                     })}
                   </Checkbox>
                 </Form.Item>
-{/*                <Form.Item name="data_processing_confirm" valuePropName="checked"
+                {/*                <Form.Item name="data_processing_confirm" valuePropName="checked"
                     rules={[
                       {
                         validator: async (_, checked) => {
@@ -1182,7 +1186,7 @@ const СustomsWarehouse = (props) => {
                 <Form.Item
                   name="income_type"
                   layout="vertical"
-                  style={{marginBottom: 44}}
+                  style={{ marginBottom: 44 }}
                   label={formatMessage({
                     id: 'core.customs_warehouse.income_type',
                     defaultMessage: 'Type of cargo arrival',
@@ -1204,7 +1208,7 @@ const СustomsWarehouse = (props) => {
                     }}
                   />
                 </Form.Item>
-                { incomeType === 'moving_from_covw_tsw' ?
+                {incomeType === 'moving_from_covw_tsw' ? (
                   <Card
                     hoverable
                     className={styles.card}
@@ -1243,95 +1247,114 @@ const СustomsWarehouse = (props) => {
                       />
                     </Space>
                   </Card>
-                  : <></>
-                }
-                { incomeType === 'by_container_ship' || incomeType === 'by_truck' ?
+                ) : (
+                  <></>
+                )}
+                {incomeType === 'by_container_ship' || incomeType === 'by_truck' ? (
                   <>
-                    <Flex justify='center' gap='middle'>
-                      <Button type="primary"
-                        style={{marginBottom: 20}}
+                    <Flex justify="center" gap="middle">
+                      <Button
+                        type="primary"
+                        style={{ marginBottom: 20 }}
                         onClick={() => setZavZtu('zav')}
-                      >ЗАВ</Button>
-                      <Button type="primary"
-                        style={{marginBottom: 20}}
+                      >
+                        ЗАВ
+                      </Button>
+                      <Button
+                        type="primary"
+                        style={{ marginBottom: 20 }}
                         onClick={() => setZavZtu('ztu')}
-                      >ЗТУ</Button>
+                      >
+                        ЗТУ
+                      </Button>
                     </Flex>
-                    { zavZtu === 'zav' ?
-                    <>
-                      <Form.Item
-                        name="date"
-                        label={formatMessage({
-                          id: 'core.customs_warehouse.Delivery_date',
-                          defaultMessage: 'Arrival time',
-                        })}
-                      >
-                        <DatePicker
-                          //          ref={refDatePicker}
-                          format="YYYY-MM-DD hh:mm"
-                          showTime={{ use12Hours: false }}
-                        />
-                      </Form.Item>
-                      <Form.Item
-                        name="vehicle"
-                        label={formatMessage({
-                          id: 'core.customs_warehouse.vehicle',
-                          defaultMessage: 'Vehicle',
-                        })}
-                      >
-                        <Input />
-                      </Form.Item>
-                      <Form.Item
-                        name="driver"
-                        label={formatMessage({
-                          id: 'core.customs_warehouse.driver',
-                          defaultMessage: 'Driver',
-                        })}
-                      >
-                        <Input />
-                      </Form.Item>
-                      <Form.Item name="pd_processing_confirm" valuePropName="checked"
-                        rules={[
-                          {
-                            validator: async (_, checked) => {
-                              if (!checked) {
-                                return Promise.reject(
-                                  new Error(formatMessage({
-                                    id: 'core.customs_warehouse.pd_processing_confirm_error',
-                                    defaultMessage: 'You must agree to the processing of the personal data.',
-                                  })),
-                                );
-                              }
+                    {zavZtu === 'zav' ? (
+                      <>
+                        <Form.Item
+                          name="date"
+                          label={formatMessage({
+                            id: 'core.customs_warehouse.Delivery_date',
+                            defaultMessage: 'Arrival time',
+                          })}
+                        >
+                          <DatePicker
+                            //          ref={refDatePicker}
+                            format="YYYY-MM-DD hh:mm"
+                            showTime={{ use12Hours: false }}
+                          />
+                        </Form.Item>
+                        <Form.Item
+                          name="vehicle"
+                          label={formatMessage({
+                            id: 'core.customs_warehouse.vehicle',
+                            defaultMessage: 'Vehicle',
+                          })}
+                        >
+                          <Input />
+                        </Form.Item>
+                        <Form.Item
+                          name="driver"
+                          label={formatMessage({
+                            id: 'core.customs_warehouse.driver',
+                            defaultMessage: 'Driver',
+                          })}
+                        >
+                          <Input />
+                        </Form.Item>
+                        <Form.Item
+                          name="pd_processing_confirm"
+                          valuePropName="checked"
+                          rules={[
+                            {
+                              validator: async (_, checked) => {
+                                if (!checked) {
+                                  return Promise.reject(
+                                    new Error(
+                                      formatMessage({
+                                        id: 'core.customs_warehouse.pd_processing_confirm_error',
+                                        defaultMessage:
+                                          'You must agree to the processing of the personal data.',
+                                      }),
+                                    ),
+                                  );
+                                }
+                              },
                             },
-                          },
-                        ]}
-                    >
-                      <Checkbox>{formatMessage({
-                          id: 'core.customs_warehouse.pd_processing_confirm',
-                          defaultMessage: 'Consent to the processing of the personal data.',
+                          ]}
+                        >
+                          <Checkbox>
+                            {formatMessage({
+                              id: 'core.customs_warehouse.pd_processing_confirm',
+                              defaultMessage: 'Consent to the processing of the personal data.',
+                            })}
+                          </Checkbox>
+                        </Form.Item>
+                      </>
+                    ) : (
+                      <></>
+                    )}
+                    {zavZtu === 'ztu' ? (
+                      <Form.Item
+                        name="aav_data"
+                        label={formatMessage({
+                          id: 'core.customs_warehouse.aav_data',
+                          defaultMessage: 'Data for AAV',
                         })}
-                      </Checkbox>
-                    </Form.Item>
-                    </>
-                    : <></>
-                  }
-                  { zavZtu === 'ztu' ?
-                    <Form.Item
-                      name="aav_data"
-                      label={formatMessage({
-                        id: 'core.customs_warehouse.aav_data',
-                        defaultMessage: 'Data for AAV',
-                      })}
-                    >
-                      <Input />
-                    </Form.Item>
-                    : <></>
-                  }
-                </>
-                : <></>
-                }
-                { incomeType === 'unloading' || incomeType === 'by_container_ship' || incomeType === 'by_rail' || incomeType === 'moving_container_from_tsw' ?
-                  incomeType === 'by_container_ship' ?
+                      >
+                        <Input />
+                      </Form.Item>
+                    ) : (
+                      <></>
+                    )}
+                  </>
+                ) : (
+                  <></>
+                )}
+                {incomeType === 'unloading' ||
+                incomeType === 'by_container_ship' ||
+                incomeType === 'by_rail' ||
+                incomeType === 'moving_container_from_tsw' ? (
+                  incomeType === 'by_container_ship' ? (
                     <Form.Item
                       name="container_number"
                       label={formatMessage({
@@ -1341,7 +1364,7 @@ const СustomsWarehouse = (props) => {
                     >
                       <Input />
                     </Form.Item>
-                    :
+                  ) : (
                     <Card
                       hoverable
                       className={styles.card}
@@ -1380,12 +1403,14 @@ const СustomsWarehouse = (props) => {
                         />
                       </Space>
                     </Card>
-                    : <></>
-                }
+                  )
+                ) : (
+                  <></>
+                )}
                 <Form.Item
                   name="purpose"
                   layout="vertical"
-                  style={{marginBottom: 44}}
+                  style={{ marginBottom: 44 }}
                   label={formatMessage({
                     id: 'core.customs_warehouse.purpose',
                     defaultMessage: 'Purpose of placing goods on a CW',
@@ -1398,14 +1423,14 @@ const СustomsWarehouse = (props) => {
                 </Form.Item>
                 <Form.Item
                   name="comment"
-              //    layout="vertical"
-                //  style={{marginBottom: 44}}
-              //    label={formatMessage({
-              //      id: 'core.customs_warehouse.comment',
-              //      defaultMessage: 'Comment',
-              //    })}
+                  //    layout="vertical"
+                  //  style={{marginBottom: 44}}
+                  //    label={formatMessage({
+                  //      id: 'core.customs_warehouse.comment',
+                  //      defaultMessage: 'Comment',
+                  //    })}
                 >
-                  <Flex vertical gap='small'>
+                  <Flex vertical gap="small">
                     {formatMessage({
                       id: 'core.customs_warehouse.comment',
                       defaultMessage: 'Comment',
@@ -1434,60 +1459,60 @@ const СustomsWarehouse = (props) => {
             </Card>
           </Drawer>
           <Drawer
-                  title={
-                    <>
-                      <b style={{ color: settings.primaryColor }}>
-                        {`${formatMessage({
-                          id: 'core.BRTContainersDrawerDelivery',
-                          defaultMessage: 'Containers for Delivery',
-                        })} `}
-                      </b>
-                    </>
-                  }
-                  width={isSmallDevice ? '75%' : '50%'}
-                  placement="right"
-                  onClose={onBRTContainersDrawerDeliveryClose}
-                  open={isBRTContainersDrawerDeliveryVisible}
-                >
-                  <BRTContainersDrawerDelivery
-                    onBRTContainersDrawerDeliveryClose={onBRTContainersDrawerDeliveryClose}
-                    isCntDrawerDeliveryVisible={isBRTContainersDrawerDeliveryVisible}
-                    cntSelectedData={cntSelectedData}
-                    setCntSelectedData={setCntSelectedData}
-                    cntSelectedCount={cntSelectedCount}
-                    setCntSelectedCount={setCntSelectedCount}
-                    onCntSelect={onCntSelect}
-                    onCntUnSelect={onCntUnSelect}
-                    selectedApplication={requestData}
-                  />
-                </Drawer>
-                <Drawer
-                  title={
-                    <>
-                      <b style={{ color: settings.primaryColor }}>
-                        {`${formatMessage({
-                          id: 'core.BRTCargoesDrawerDelivery',
-                          defaultMessage: 'Cargoes for Delivery',
-                        })} `}
-                      </b>
-                    </>
-                  }
-                  width={isSmallDevice ? '75%' : '50%'}
-                  placement="right"
-                  onClose={onBRTCargoesDrawerDeliveryClose}
-                  open={isBRTCargoesDrawerDeliveryVisible}
-                >
-                  <BRTCargoesDrawerDelivery
-                    onBRTCargoesDrawerDeliveryClose={onBRTCargoesDrawerDeliveryClose}
-                    isCrgDrawerDeliveryVisible={isBRTCargoesDrawerDeliveryVisible}
-                    crgSelectedData={crgSelectedData}
-                    setCrgSelectedData={setCrgSelectedData}
-                    crgSelectedCount={crgSelectedCount}
-                    setCrgSelectedCount={setCrgSelectedCount}
-                    onCrgSelect={onCrgSelect}
-                    onCrgUnSelect={onCrgUnSelect}
-                  />
-                </Drawer>
+            title={
+              <>
+                <b style={{ color: settings.primaryColor }}>
+                  {`${formatMessage({
+                    id: 'core.BRTContainersDrawerDelivery',
+                    defaultMessage: 'Containers for Delivery',
+                  })} `}
+                </b>
+              </>
+            }
+            width={isSmallDevice ? '75%' : '50%'}
+            placement="right"
+            onClose={onBRTContainersDrawerDeliveryClose}
+            open={isBRTContainersDrawerDeliveryVisible}
+          >
+            <BRTContainersDrawerDelivery
+              onBRTContainersDrawerDeliveryClose={onBRTContainersDrawerDeliveryClose}
+              isCntDrawerDeliveryVisible={isBRTContainersDrawerDeliveryVisible}
+              cntSelectedData={cntSelectedData}
+              setCntSelectedData={setCntSelectedData}
+              cntSelectedCount={cntSelectedCount}
+              setCntSelectedCount={setCntSelectedCount}
+              onCntSelect={onCntSelect}
+              onCntUnSelect={onCntUnSelect}
+              selectedApplication={requestData}
+            />
+          </Drawer>
+          <Drawer
+            title={
+              <>
+                <b style={{ color: settings.primaryColor }}>
+                  {`${formatMessage({
+                    id: 'core.BRTCargoesDrawerDelivery',
+                    defaultMessage: 'Cargoes for Delivery',
+                  })} `}
+                </b>
+              </>
+            }
+            width={isSmallDevice ? '75%' : '50%'}
+            placement="right"
+            onClose={onBRTCargoesDrawerDeliveryClose}
+            open={isBRTCargoesDrawerDeliveryVisible}
+          >
+            <BRTCargoesDrawerDelivery
+              onBRTCargoesDrawerDeliveryClose={onBRTCargoesDrawerDeliveryClose}
+              isCrgDrawerDeliveryVisible={isBRTCargoesDrawerDeliveryVisible}
+              crgSelectedData={crgSelectedData}
+              setCrgSelectedData={setCrgSelectedData}
+              crgSelectedCount={crgSelectedCount}
+              setCrgSelectedCount={setCrgSelectedCount}
+              onCrgSelect={onCrgSelect}
+              onCrgUnSelect={onCrgUnSelect}
+            />
+          </Drawer>
         </Fragment>
       </PageContainer>
     </App>

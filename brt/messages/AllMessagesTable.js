@@ -5,7 +5,6 @@ import styles from '@/pages/brt-portal/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import { gregorianToDate, removeEmpty } from '@/pages/brt-portal/utils/subroutine';
 import {
-  InfoCircleOutlined,
   PlusCircleOutlined,
   ReloadOutlined,
   SendOutlined,
@@ -26,11 +25,11 @@ import {
   Upload,
   message as ant_message,
 } from 'antd';
+import dayjs from 'dayjs';
+import relativeTime from 'dayjs/plugin/relativeTime';
 import * as _ from 'lodash';
 import { Fragment, useEffect, useState } from 'react';
 import Moment from 'react-moment';
-import dayjs from 'dayjs';
-import relativeTime from 'dayjs/plugin/relativeTime';
 import ReactQuill, { Quill } from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
 import { useMediaQuery } from 'react-responsive';
@@ -74,7 +73,7 @@ const AllMessagesTable = (props) => {
   const [dataSource, setDataSource] = useState([]);
   const [dataSales, setDataSales] = useState([]);
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
-//  const [isMessageDrawerVisible, setIsMessageDrawerVisible] = useState(false);
+  //  const [isMessageDrawerVisible, setIsMessageDrawerVisible] = useState(false);
   const [isMessageDrawerTreeVisible, setIsMessageDrawerTreeVisible] = useState(false);
   const [selectedMessageId, setSelectedMessageId] = useState(false);
   const [selectedAccountId, setSelectedAccountId] = useState(false);
@@ -106,7 +105,7 @@ const AllMessagesTable = (props) => {
   const data = { auth_token: 'md5' };
 
   dayjs.extend(relativeTime);
-  
+
   if (searchParams.get('auth_token')) {
     const authToken = searchParams.get('auth_token');
     searchParams.delete('auth_token');
@@ -397,15 +396,15 @@ const AllMessagesTable = (props) => {
       width: '10%',
       render: (text, record) => {
         if (record.modified) {
-          return dayjs(gregorianToDate(record.modified)).fromNow()
-         // <Moment fromNow>{gregorianToDate(record.modified)}</Moment>;
+          return dayjs(gregorianToDate(record.modified)).fromNow();
+          // <Moment fromNow>{gregorianToDate(record.modified)}</Moment>;
         }
         return null;
       },
     },
   ];
 
-/*  const columns4 = [
+  /*  const columns4 = [
     {
       title: '',
       dataIndex: 'info',
@@ -465,7 +464,7 @@ const AllMessagesTable = (props) => {
     if (uplFiles.length > 0) {
       uplFiles.forEach((uplFile, index) => {
         formData.append('file' + (index + 1), uplFile);
-      })
+      });
     }
     formData.append(
       'data',
@@ -528,13 +527,14 @@ const AllMessagesTable = (props) => {
     maxCount: '4',
     multiple: true,
     beforeUpload: (file) => {
-      console.log("file size: ", file.size);
-      if(file.size < 1000000) {
-        let uplFiles_local = uplFiles
+      console.log('file size: ', file.size);
+      if (file.size < 1000000) {
+        let uplFiles_local = uplFiles;
         uplFiles_local.push(file);
-        setUplFiles(uplFiles_local.filter((obj, index, self) =>
-            index === self.findIndex((t) => t.name === obj.name)
-          )
+        setUplFiles(
+          uplFiles_local.filter(
+            (obj, index, self) => index === self.findIndex((t) => t.name === obj.name),
+          ),
         );
         return false;
       } else {
@@ -544,11 +544,11 @@ const AllMessagesTable = (props) => {
     },
     fileList: uplFiles,
     onRemove: (file) => {
-      console.log("file: ", file);
-      let uplFiles_local = uplFiles.filter(element => element.name !== file.name);
-      console.log("uplFiles_local: ", uplFiles_local);
+      console.log('file: ', file);
+      let uplFiles_local = uplFiles.filter((element) => element.name !== file.name);
+      console.log('uplFiles_local: ', uplFiles_local);
       setUplFiles(uplFiles_local);
-    }
+    },
   };
 
   const onBroadcastCheckboxChange = (e) => {
@@ -826,7 +826,7 @@ const AllMessagesTable = (props) => {
           }
         />
       </Card>
-{/*      <MessageDrawer
+      {/*      <MessageDrawer
         isMessageDrawerVisible={isMessageDrawerVisible}
         onMessageDrawerClose={onMessageDrawerClose}
         selectedMessageId={selectedMessageId}

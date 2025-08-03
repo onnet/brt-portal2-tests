@@ -5,36 +5,33 @@ import {
 } from '@/pages/brt-portal/services/zbrt';
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps, reactJsonProps } from '@/pages/brt-portal/utils/props';
-import { gregorianToDate, removeEmpty } from '@/pages/brt-portal/utils/subroutine';
+import { gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import {
-  FileOutlined,
-  PlusCircleOutlined,
   MinusCircleOutlined,
-  UploadOutlined,
+  PaperClipOutlined,
+  PlusCircleOutlined,
   RollbackOutlined,
-  RightOutlined,
-  DownOutlined,
-  PaperClipOutlined } from '@ant-design/icons';
+  UploadOutlined,
+} from '@ant-design/icons';
 import {
   Button,
   Card,
   Collapse,
   Drawer,
-  Form,
-  List,
-  Tooltip,
-  Upload,
-  Tree,
-  Switch,
   Flex,
+  Form,
+  Switch,
+  Tooltip,
+  Tree,
+  Upload,
   message as ant_message,
 } from 'antd';
+import dayjs from 'dayjs';
+import relativeTime from 'dayjs/plugin/relativeTime';
 import { Fragment, useEffect, useState } from 'react';
 import ReactHtmlParser from 'react-html-parser';
 import ReactJson from 'react-json-view';
 import Moment from 'react-moment';
-import dayjs from 'dayjs';
-import relativeTime from 'dayjs/plugin/relativeTime';
 import ReactQuill, { Quill } from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
 import { useMediaQuery } from 'react-responsive';
@@ -61,7 +58,7 @@ const MessageDrawerTree = (props) => {
   const [expandCollapseAllLength, setExpandCollapseAllLength] = useState(0);
   const [keyMax, setKeyMax] = useState('0');
   const [treeMode, setTreeMode] = useState(false);
-  
+
   const {
     dispatch,
     settings,
@@ -76,14 +73,14 @@ const MessageDrawerTree = (props) => {
     messagesRefresh,
     child_account,
   } = props;
-  
+
   const Block = Quill.import('blots/block');
   Block.tagName = 'div';
   Quill.register(Block, true);
-  
+
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
   const { formatMessage } = useIntl();
-  
+
   dayjs.extend(relativeTime);
 
   useEffect(() => {
@@ -91,11 +88,11 @@ const MessageDrawerTree = (props) => {
       RefreshState();
     }
   }, [kz_account, selectedMessageId, selectedAccountId]);
-  
+
   useEffect(() => {
     //  console.log(expandCollapseAll);
-  }, [expandAllLength, expandCollapseAllLength])
-  
+  }, [expandAllLength, expandCollapseAllLength]);
+
   function RefreshState() {
     if (selectedMessageId && selectedAccountId) {
       console.log('useEffect selectedMessageId: ', selectedMessageId);
@@ -108,59 +105,62 @@ const MessageDrawerTree = (props) => {
         .then((resp) => {
           console.log('RefreshState zbrtMessages resp: ', resp);
           console.log('RefreshState zbrtMessages resp.data.comments: ', resp.data.comments);
-          const comments_ordered = Object.keys(resp.data.comments).sort(function (a, b) {
-        return a.localeCompare(b);
-      }).reduce(
-            (obj, key) => { 
-              obj[key] = resp.data.comments[key]; 
+          const comments_ordered = Object.keys(resp.data.comments)
+            .sort(function (a, b) {
+              return a.localeCompare(b);
+            })
+            .reduce((obj, key) => {
+              obj[key] = resp.data.comments[key];
               return obj;
-            }, 
-            {}
-          );
+            }, {});
           const comments_ordered_keys = Object.keys(comments_ordered);
-          const keyMax_obj = comments_ordered_keys.length > 0 ? comments_ordered_keys.reduce((a, b) => {
-            return b.localeCompare(a) ? b : a
-          }) : 0;
+          const keyMax_obj =
+            comments_ordered_keys.length > 0
+              ? comments_ordered_keys.reduce((a, b) => {
+                  return b.localeCompare(a) ? b : a;
+                })
+              : 0;
           const keyMax_comment_key = comments_ordered_keys.length > 0 ? keyMax_obj : 0;
           let expandLocal = new Array();
-          const comments_tree = Object.keys(comments_ordered).reduce(
-            (obj, key) => {
-              if (comments_ordered[key].reply_to_message === undefined) {
-                obj[key] = comments_ordered[key];
-              } else if (updateNestedObject(obj, comments_ordered[key].reply_to_message, key, comments_ordered[key])) {
-            //    expandLocal.push(key);
-              } else {
-                obj[key] = comments_ordered[key];
+          const comments_tree = Object.keys(comments_ordered).reduce((obj, key) => {
+            if (comments_ordered[key].reply_to_message === undefined) {
+              obj[key] = comments_ordered[key];
+            } else if (
+              updateNestedObject(
+                obj,
+                comments_ordered[key].reply_to_message,
+                key,
+                comments_ordered[key],
+              )
+            ) {
+              //    expandLocal.push(key);
+            } else {
+              obj[key] = comments_ordered[key];
+            }
+            //  obj[key] = resp.data[key];
+            return obj;
+          }, {});
+          Object.keys(comments_tree).map((key) => {
+            if (comments_tree[key].children === undefined) {
+            } else if (typeof comments_tree[key].children === 'object') {
+              const valuesArr = findValuesByKey(comments_tree[key], 'comment_key');
+              if (valuesArr.includes(keyMax_comment_key)) {
+                expandLocal = valuesArr;
               }
-              //  obj[key] = resp.data[key]; 
-              return obj;
-            }, 
-            {}
-          );
-          Object.keys(comments_tree).map(
-            (key) => {
-              if (comments_tree[key].children === undefined) {
-              } else if (typeof comments_tree[key].children === "object") {
-                const valuesArr = findValuesByKey(comments_tree[key], "comment_key");
-                if(valuesArr.includes(keyMax_comment_key)) {
-                  expandLocal = valuesArr;
-                }
-                return valuesArr;
-              } else {
-              }
-              //  obj[key] = resp.data[key];
-            }, 
-            {}
-          );
+              return valuesArr;
+            } else {
+            }
+            //  obj[key] = resp.data[key];
+          }, {});
           expandLocal = expandLocal.filter((item, index) => {
-                return expandLocal.indexOf(item) === index
-              })
+            return expandLocal.indexOf(item) === index;
+          });
           setExpandAll(expandLocal);
           setExpandCollapseAll(expandLocal);
           setExpandAllLength(expandLocal.length);
           setExpandCollapseAllLength(expandLocal.length);
-        //  setExpandAll(keyMaxTreeList);
-          
+          //  setExpandAll(keyMaxTreeList);
+
           setKeyMax(keyMax_comment_key);
           setMessage(resp.data);
           setMessageCommentTree(comments_tree);
@@ -200,12 +200,16 @@ const MessageDrawerTree = (props) => {
       if (obj.hasOwnProperty(key)) {
         const currentPathWithKey = [...currentPath, key];
         if (key === keyToFind) {
-          if(obj[key].children === undefined) {
+          if (obj[key].children === undefined) {
             obj[key].children = new Object();
           }
           obj[key].children[keyAdd] = newValue;
           return true; // Ключ найден и обновлен
-        } else if (typeof obj[key] === 'object' && obj[key] !== null && key !== 'comment_attachments') {
+        } else if (
+          typeof obj[key] === 'object' &&
+          obj[key] !== null &&
+          key !== 'comment_attachments'
+        ) {
           if (updateNestedObject(obj[key], keyToFind, keyAdd, newValue, currentPathWithKey)) {
             return true; // Ключ найден и обновлен на более глубоком уровне
           }
@@ -218,15 +222,15 @@ const MessageDrawerTree = (props) => {
   const onChangeTreeMode = (value) => {
     setTreeMode(value);
     console.log('onChangeTreeMode expandAll: ', expandAll);
-  }
+  };
   const upload_props = {
     multiple: false,
     customRequest: async (options) => {
       console.log('customRequest options: ', options);
       const { file } = options;
-      console.log("file: ", file);
-      console.log("fileList: ", fileList);
-      if(file.size < 1000000) {
+      console.log('file: ', file);
+      console.log('fileList: ', fileList);
+      if (file.size < 1000000) {
         const formData = new FormData();
         formData.append('file', file);
         formData.append(
@@ -276,9 +280,7 @@ const MessageDrawerTree = (props) => {
           return b - a;
         })
       : [];
-    const att_jobjs = attachments_ts.map(
-      (att_ts) => msg[cmt_key]?.comment_attachments[att_ts],
-    );
+    const att_jobjs = attachments_ts.map((att_ts) => msg[cmt_key]?.comment_attachments[att_ts]);
     return att_jobjs;
   }
 
@@ -306,7 +308,7 @@ const MessageDrawerTree = (props) => {
   };
 
   const onMessageDrawerCloseLocal = () => {
-    setMessageCommentTree(false)
+    setMessageCommentTree(false);
     setAddCommentHidden(true);
     setReplyMessageId(false);
     setExpandAll([]);
@@ -326,13 +328,19 @@ const MessageDrawerTree = (props) => {
     if (uplFiles.length > 0) {
       uplFiles.forEach((uplFile, index) => {
         formData.append('file' + (index + 1), uplFile);
-      })
+      });
     }
     formData.append(
       'data',
-          JSON.stringify({ data: { comment_txt: editorValue, comment_plain_txt: editorPlainTxtValue, reply_to_message: replyMessageId } })
+      JSON.stringify({
+        data: {
+          comment_txt: editorValue,
+          comment_plain_txt: editorPlainTxtValue,
+          reply_to_message: replyMessageId,
+        },
+      }),
     );
-    console.log("handleEditorSubmit data: ", formData.get('data'));
+    console.log('handleEditorSubmit data: ', formData.get('data'));
     const headers = { 'X-Auth-Token': kz_login.auth_token };
     console.log(' headers : ', headers);
     console.log('handleEditorSubmit formData: ', formData);
@@ -368,8 +376,8 @@ const MessageDrawerTree = (props) => {
     const treeAtt = attList.map((item, index) => {
       const itemData = {
         title: () => {
-          return ( 
-            <Flex wrap align="center" justify='start'>
+          return (
+            <Flex wrap align="center" justify="start">
               <div style={{ textAlign: 'center' }}>
                 <DownloadMsgAtt
                   style={{ textAlign: 'center' }}
@@ -382,14 +390,14 @@ const MessageDrawerTree = (props) => {
                   attachment_id3={item.attachment_key}
                   content_type={item.content_type}
                 />
-              </div>&nbsp;(
+              </div>
+              &nbsp;(
               <div style={{ textAlign: 'center', fontSize: 12 }}>
-                <Moment format="YYYY-MM-DD HH:mm:ss">
-                  {gregorianToDate(item.upload_ts)}
-                </Moment>
-              </div>)
+                <Moment format="YYYY-MM-DD HH:mm:ss">{gregorianToDate(item.upload_ts)}</Moment>
+              </div>
+              )
             </Flex>
-            )
+          );
         },
         key: index,
       };
@@ -397,35 +405,139 @@ const MessageDrawerTree = (props) => {
     });
     if (treeAtt.length > 0) {
       const header = (
-            <Flex wrap gap="middle" justify='flex-end'>
+        <Flex wrap gap="middle" justify="flex-end">
+          <Tooltip
+            placement="bottom"
+            title={formatMessage({
+              id: 'core.show_documents',
+              defaultMessage: 'show documents',
+            })}
+            arrow={{ pointAtCenter: true }}
+            color={settings.primaryColor}
+          >
+            <PaperClipOutlined
+              onClick={() => {
+                const attClasses = document.getElementsByClassName(cmt_key);
+                console.log('attClasses: ', attClasses);
+                for (let i = 0; i < attClasses.length; i++) {
+                  if (attClasses[i].style.display === 'block') attClasses[i].style.display = 'none';
+                  else attClasses[i].style.display = 'block';
+                }
+              }}
+            />
+          </Tooltip>
+          {obj[cmt_key].user_id === kz_login?.data?.owner_id ? (
+            <div style={{ textAlign: 'center' }}>
+              <Upload {...upload_props}>
+                <Tooltip
+                  placement="bottom"
+                  title={formatMessage({
+                    id: 'core.add_document',
+                    defaultMessage: 'add document',
+                  })}
+                  arrow={{ pointAtCenter: true }}
+                  color={settings.primaryColor}
+                >
+                  <Button
+                    danger
+                    type="link"
+                    size="small"
+                    icon={<UploadOutlined style={{ color: settings.primaryColor }} />}
+                    onClick={() => {
+                      setCommentId(cmt_key);
+                      //   setIsRatesDrawerEditDailyServices(true);
+                      console.log('Add document clicked');
+                    }}
+                  />
+                </Tooltip>
+              </Upload>
+            </div>
+          ) : (
+            <></>
+          )}
+        </Flex>
+      );
+      return { header, treeAtt, attList };
+    } else if (obj[cmt_key].user_id === kz_login?.data?.owner_id) {
+      const header = (
+        <Flex wrap justify="flex-end">
+          <div style={{ textAlign: 'center' }}>
+            <Upload {...upload_props}>
               <Tooltip
-                      placement="bottom"
-                      title={formatMessage({
-                        id: 'core.show_documents',
-                        defaultMessage: 'show documents',
-                      })}
-                      arrow={{ pointAtCenter: true }}
-                      color={settings.primaryColor}
+                placement="bottom"
+                title={formatMessage({
+                  id: 'core.add_document',
+                  defaultMessage: 'add document',
+                })}
+                arrow={{ pointAtCenter: true }}
+                color={settings.primaryColor}
               >
-                <PaperClipOutlined
+                <Button
+                  danger
+                  type="link"
+                  size="small"
+                  icon={<UploadOutlined style={{ color: settings.primaryColor }} />}
                   onClick={() => {
-                    const attClasses = document.getElementsByClassName(cmt_key);
-                    console.log('attClasses: ', attClasses);
-                    for (let i = 0; i < attClasses.length; i++) {
-                      if (attClasses[i].style.display === 'block') attClasses[i].style.display = 'none'
-                      else attClasses[i].style.display = 'block'
-                    };
+                    setCommentId(cmt_key);
+                    console.log('Add document clicked');
                   }}
                 />
               </Tooltip>
-              { obj[cmt_key].user_id === kz_login?.data?.owner_id ?
-                <div style={{ textAlign: 'center' }}>
-                  <Upload {...upload_props}>
+            </Upload>
+          </div>
+        </Flex>
+      );
+      return { header, treeAtt, attList };
+    } else {
+      const header = <></>;
+      return { header, treeAtt, attList };
+    }
+  };
+
+  let items_mess = [];
+
+  function make_items(obj) {
+    const comments_ts_make = obj
+      ? Object.keys(obj).sort(function (a, b) {
+          return b.comment_timestamp - a.comment_timestamp;
+        })
+      : [];
+    let items_mess_make = [];
+    comments_ts_make.forEach((cmt_key) => {
+      const keymax = obj[cmt_key].children ? getKeyMax(obj[cmt_key].children) : cmt_key;
+
+      const { header, treeAtt, attList } = treeAtts(obj, cmt_key);
+
+      const item_mess = {
+        key: cmt_key,
+        keymax: keymax,
+        title: () => {
+          const items = [
+            {
+              key: cmt_key,
+              label: (
+                <Flex gap="small" style={{ color: settings.primaryColor }} align="center">
+                  <Moment format="YYYY-MM-DD HH:mm:ss">
+                    {gregorianToDate(obj[cmt_key].comment_timestamp)}
+                  </Moment>{' '}
+                  <small>
+                    (
+                    {/*  <Moment fromNow>{gregorianToDate(obj[cmt_key].comment_timestamp)}</Moment> */}
+                    {dayjs(gregorianToDate(obj[cmt_key].comment_timestamp)).fromNow()})
+                  </small>
+                  {obj[cmt_key].first_name} {obj[cmt_key].last_name} (
+                  {obj[cmt_key].email ? obj[cmt_key].email : obj[cmt_key].username})
+                  {treeAtt?.length > 0 ? <PaperClipOutlined /> : null}
+                </Flex>
+              ),
+              extra: (
+                <Flex wrap gap="small">
+                  {obj[cmt_key].children ? (
                     <Tooltip
                       placement="bottom"
                       title={formatMessage({
-                        id: 'core.add_document',
-                        defaultMessage: 'add document',
+                        id: 'core.collapse_expand',
+                        defaultMessage: 'Collapse / Expand',
                       })}
                       arrow={{ pointAtCenter: true }}
                       color={settings.primaryColor}
@@ -435,217 +547,98 @@ const MessageDrawerTree = (props) => {
                         type="link"
                         size="small"
                         icon={
-                          <UploadOutlined style={{ color: settings.primaryColor }} />
+                          expandAll.includes(cmt_key) ? (
+                            <MinusCircleOutlined style={{ color: settings.primaryColor }} />
+                          ) : (
+                            <PlusCircleOutlined style={{ color: settings.primaryColor }} />
+                          )
                         }
-                        onClick={() => {
-                          setCommentId(cmt_key);
-                          //   setIsRatesDrawerEditDailyServices(true);
-                          console.log('Add document clicked');
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          let expandLocal = expandAll;
+                          if (expandAll.includes(cmt_key)) {
+                            expandLocal = expandLocal.filter((item, index) => {
+                              return item !== cmt_key && expandLocal.indexOf(item) === index;
+                            });
+                            setExpandAll(expandLocal);
+                            setExpandAllLength(expandLocal.length);
+                            setExpandCollapseAll(expandLocal);
+                            setExpandCollapseAllLength(expandLocal.length);
+                          } else {
+                            expandLocal = expandLocal.filter((item, index) => {
+                              return item !== cmt_key && expandLocal.indexOf(item) === index;
+                            });
+                            const keys = findValuesByKey(obj[cmt_key], 'comment_key');
+                            keys.map((exp_key) => expandLocal.push(exp_key));
+                            setExpandAll(expandLocal);
+                            setExpandAllLength(expandLocal.length);
+                            setExpandCollapseAll(expandLocal);
+                            setExpandCollapseAllLength(expandLocal.length);
+                          }
                         }}
                       />
                     </Tooltip>
-                  </Upload>
-                </div>
-                : <></>
-              }
-            </Flex>
-      )
-      return {header, treeAtt, attList}
-    } else if(obj[cmt_key].user_id === kz_login?.data?.owner_id) {
-      const header = (
-            <Flex wrap justify='flex-end'>
-              <div style={{ textAlign: 'center' }}>
-                <Upload {...upload_props}>
-                  <Tooltip
-                    placement="bottom"
-                    title={formatMessage({
-                      id: 'core.add_document',
-                      defaultMessage: 'add document',
-                    })}
-                    arrow={{ pointAtCenter: true }}
-                    color={settings.primaryColor}
-                  >
-                    <Button
-                      danger
-                      type="link"
-                      size="small"
-                      icon={
-                        <UploadOutlined style={{ color: settings.primaryColor }} />
-                      }
-                      onClick={() => {
-                        setCommentId(cmt_key);
-                        console.log('Add document clicked');
-                      }}
-                    />
-                  </Tooltip>
-                </Upload>
-              </div>
-            </Flex>
-      )
-      return {header, treeAtt, attList};
-    } else {
-      const header = (<></>);
-      return {header, treeAtt, attList}
-    } 
-  }
-
-  let items_mess = [];
-
-  function make_items(obj) {
-    const comments_ts_make = obj
-    ? Object.keys(obj).sort(function (a, b) {
-      return b.comment_timestamp - a.comment_timestamp;
-    })
-    : [];
-    let items_mess_make = [];
-    comments_ts_make.forEach((cmt_key) => {
-    const keymax = obj[cmt_key].children ? getKeyMax(obj[cmt_key].children) : cmt_key;
-    
-    const {header, treeAtt, attList} = treeAtts(obj, cmt_key);
-
-    const item_mess = {
-      key: cmt_key,
-      keymax: keymax,
-      title: () => {
-        const items = [
-          {
-            key: cmt_key,
-            label: (
-              <Flex
-                gap="small"
-                style={{ color: settings.primaryColor}}
-                align="center"
-              >
-                <Moment format="YYYY-MM-DD HH:mm:ss">{gregorianToDate(obj[cmt_key].comment_timestamp)}</Moment>{' '}
-                <small>
-                  (
-                  {/*  <Moment fromNow>{gregorianToDate(obj[cmt_key].comment_timestamp)}</Moment> */}
-                    {dayjs(gregorianToDate(obj[cmt_key].comment_timestamp)).fromNow()}
-                  )
-                </small>
-                {obj[cmt_key].first_name} {obj[cmt_key].last_name} (
-                  {obj[cmt_key].email
-                    ? obj[cmt_key].email
-                    : obj[cmt_key].username}
-                )
-                {treeAtt?.length > 0 ? (
-                    <PaperClipOutlined />
-                ) : null}
-              </Flex>
-            ),
-            extra: (
-              <Flex wrap gap='small'>
-                {obj[cmt_key].children ?
-                  <Tooltip
-                    placement="bottom"
-                    title={formatMessage({
-                      id: 'core.collapse_expand',
-                      defaultMessage: 'Collapse / Expand',
-                    })}
-                    arrow={{ pointAtCenter: true }}
-                    color={settings.primaryColor}
-                  >
-                    <Button
-                      danger
-                      type="link"
-                      size="small"
-                      icon={expandAll.includes(cmt_key) ?
-                        <MinusCircleOutlined style={{ color: settings.primaryColor }} />
-                        :
-                        <PlusCircleOutlined style={{ color: settings.primaryColor }} />
-                      }
-                      onClick={(event) => {
-                        event.stopPropagation();
-                        let expandLocal = expandAll;
-                        if(expandAll.includes(cmt_key)) {
-                          expandLocal = expandLocal.filter((item, index) => {
-                            return item !== cmt_key && expandLocal.indexOf(item) === index
-                          })
-                          setExpandAll(expandLocal);
-                          setExpandAllLength(expandLocal.length);
-                          setExpandCollapseAll(expandLocal);
-                          setExpandCollapseAllLength(expandLocal.length);
-                        } else {
-                          expandLocal = expandLocal.filter((item, index) => {
-                            return item !== cmt_key && expandLocal.indexOf(item) === index
-                          })
-                          const keys = findValuesByKey(obj[cmt_key], "comment_key");
-                          keys.map((exp_key) =>
-                            expandLocal.push(exp_key)
-                          );
-                          setExpandAll(expandLocal);
-                          setExpandAllLength(expandLocal.length);
-                          setExpandCollapseAll(expandLocal);
-                          setExpandCollapseAllLength(expandLocal.length);
-                        }
-                      }}
-                    />
-                  </Tooltip>
-                  : null  
-                }    
-                {authority?.currentAuthority?.includes('allow_update_requests') ? (
-                  <Tooltip
-                    placement="bottom"
-                    title={formatMessage({
-                      id: 'core.reply_on_comment_btn',
-                      defaultMessage: 'Reply on comment',
-                    })}
-                    arrow={{ pointAtCenter: true }}
-                    color={settings.primaryColor}
-                  >
-                    <Button
-                      danger
-                      type="link"
-                      size="small"
-                      icon={<RollbackOutlined style={{ color: settings.primaryColor }} />}
-                      onClick={(event) => {
-                        event.stopPropagation();
-                        console.log('Add comment clicked: ', selectedMessageId);
-                        setReplyMessageId(cmt_key);
-                        setAddCommentHidden(false);
-                      }}
-                    />
-                  </Tooltip>
-                ) : null
-                }
-              </Flex>
-            ),
-            children: 
-              <Flex justify="space-between">
-                {obj[cmt_key].comment_txt !== "" ?
-                  <span style={{ color: '#2a2f49'}}>
-                    {ReactHtmlParser(obj[cmt_key].comment_txt)}
-                  </span>
-                  : null
-                }
-                {treeAtt.length > 0 ? (
-                  <Flex vertical justify='flex-end'>
-                    {header}
-                    <Tree
-                      treeData={treeAtt}
-                      className={`${cmt_key} ${styles.treeDisplayClass}`}
-                      selectable={false}
-                    />
-                  </Flex>
-                ) : null}
-              </Flex>
-          }
-        ];
+                  ) : null}
+                  {authority?.currentAuthority?.includes('allow_update_requests') ? (
+                    <Tooltip
+                      placement="bottom"
+                      title={formatMessage({
+                        id: 'core.reply_on_comment_btn',
+                        defaultMessage: 'Reply on comment',
+                      })}
+                      arrow={{ pointAtCenter: true }}
+                      color={settings.primaryColor}
+                    >
+                      <Button
+                        danger
+                        type="link"
+                        size="small"
+                        icon={<RollbackOutlined style={{ color: settings.primaryColor }} />}
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          console.log('Add comment clicked: ', selectedMessageId);
+                          setReplyMessageId(cmt_key);
+                          setAddCommentHidden(false);
+                        }}
+                      />
+                    </Tooltip>
+                  ) : null}
+                </Flex>
+              ),
+              children: (
+                <Flex justify="space-between">
+                  {obj[cmt_key].comment_txt !== '' ? (
+                    <span style={{ color: '#2a2f49' }}>
+                      {ReactHtmlParser(obj[cmt_key].comment_txt)}
+                    </span>
+                  ) : null}
+                  {treeAtt.length > 0 ? (
+                    <Flex vertical justify="flex-end">
+                      {header}
+                      <Tree
+                        treeData={treeAtt}
+                        className={`${cmt_key} ${styles.treeDisplayClass}`}
+                        selectable={false}
+                      />
+                    </Flex>
+                  ) : null}
+                </Flex>
+              ),
+            },
+          ];
           return (
             <Collapse
               activeKey={expandCollapseAll}
-              size={"small"}
+              size={'small'}
               items={items}
               onChange={(e) => {
                 let expandLocal = expandAll;
-                if(e.includes(cmt_key.toString())) {
+                if (e.includes(cmt_key.toString())) {
                   expandLocal = expandLocal.filter((item, index) => {
-                    return item !== cmt_key && expandLocal.indexOf(item) === index
-                  })
-                  const keys = findValuesByKey(obj[cmt_key], "comment_key");
-                  keys.map((exp_key) =>
-                    expandLocal.push(exp_key)
-                  );
+                    return item !== cmt_key && expandLocal.indexOf(item) === index;
+                  });
+                  const keys = findValuesByKey(obj[cmt_key], 'comment_key');
+                  keys.map((exp_key) => expandLocal.push(exp_key));
                   setExpandAll(expandLocal);
                   setExpandAllLength(expandLocal.length);
                   setExpandCollapseAll(expandLocal);
@@ -655,49 +648,45 @@ const MessageDrawerTree = (props) => {
                   setExpandCollapseAllLength(e.length);
                 }
               }}
-            /> )
-      },
-      children: (
-        obj[cmt_key].children  ?
-        make_items(obj[cmt_key].children)
-        :
-        []
-      )
-    };
-    items_mess_make.push(item_mess);
-  })
+            />
+          );
+        },
+        children: obj[cmt_key].children ? make_items(obj[cmt_key].children) : [],
+      };
+      items_mess_make.push(item_mess);
+    });
 
-  return items_mess_make.sort((a, b) => {
-    let keyA = a.keymax;
-    let keyB = b.keymax;
+    return items_mess_make.sort((a, b) => {
+      let keyA = a.keymax;
+      let keyB = b.keymax;
 
-    if (keyA > keyB) {
-      return -1;
-    }
-    if (keyA < keyB) {
-      return 1;
-    }
-    return 0;
-  });
+      if (keyA > keyB) {
+        return -1;
+      }
+      if (keyA < keyB) {
+        return 1;
+      }
+      return 0;
+    });
   }
 
   function getKeyMax(obj) {
     const comments_ts_make = obj
-    ? Object.keys(obj).sort(function (a, b) {
-      return b.comment_timestamp - a.comment_timestamp;
-    })
-    : []
+      ? Object.keys(obj).sort(function (a, b) {
+          return b.comment_timestamp - a.comment_timestamp;
+        })
+      : [];
     let keymax = new Array();
     comments_ts_make.map((comment) => {
-      if(typeof obj[comment].children === 'object') {
+      if (typeof obj[comment].children === 'object') {
         const ts = getKeyMax(obj[comment].children);
         keymax.push(ts);
       } else {
-        keymax.push(comment)
+        keymax.push(comment);
       }
-    })
-  //  const max_of_array = Math.max.apply(Math, keymax);
-    const max_of_array = keymax.reduce((max, c) => c > max ? c : max);
+    });
+    //  const max_of_array = Math.max.apply(Math, keymax);
+    const max_of_array = keymax.reduce((max, c) => (c > max ? c : max));
     return max_of_array;
   }
 
@@ -708,13 +697,14 @@ const MessageDrawerTree = (props) => {
     maxCount: '4',
     multiple: true,
     beforeUpload: (file) => {
-      console.log("file size: ", file.size);
-      if(file.size < 1000000) {
-        let uplFiles_local = uplFiles
+      console.log('file size: ', file.size);
+      if (file.size < 1000000) {
+        let uplFiles_local = uplFiles;
         uplFiles_local.push(file);
-        setUplFiles(uplFiles_local.filter((obj, index, self) =>
-            index === self.findIndex((t) => t.name === obj.name)
-          )
+        setUplFiles(
+          uplFiles_local.filter(
+            (obj, index, self) => index === self.findIndex((t) => t.name === obj.name),
+          ),
         );
         return false;
       } else {
@@ -724,11 +714,11 @@ const MessageDrawerTree = (props) => {
     },
     fileList: uplFiles,
     onRemove: (file) => {
-      console.log("file: ", file);
-      let uplFiles_local = uplFiles.filter(element => element.name !== file.name);
-      console.log("uplFiles_local: ", uplFiles_local);
+      console.log('file: ', file);
+      let uplFiles_local = uplFiles.filter((element) => element.name !== file.name);
+      console.log('uplFiles_local: ', uplFiles_local);
       setUplFiles(uplFiles_local);
-    }
+    },
   };
 
   const comments_ts = message?.comments
@@ -740,51 +730,42 @@ const MessageDrawerTree = (props) => {
   let items_mess_collapse = [];
   for (let i = 0; i < comments_ts.length; i++) {
     let cmt_key = comments_ts[i];
-    const {header, treeAtt, attList} = treeAtts(message?.comments, cmt_key);
+    const { header, treeAtt, attList } = treeAtts(message?.comments, cmt_key);
     let item_mess_collapse = {
       key: 'msg_drawer_panel_key_' + i,
       label: (
-        <Flex
-          gap="small"
-          style={{ color: settings.primaryColor}}
-          align="center"
-        >
+        <Flex gap="small" style={{ color: settings.primaryColor }} align="center">
           <Moment format="YYYY-MM-DD HH:mm:ss">{gregorianToDate(cmt_key)}</Moment>{' '}
           <small>
             (
             {/*  <Moment fromNow>{gregorianToDate(message?.comments[cmt_key].comment_timestamp)}</Moment> */}
-              {dayjs(gregorianToDate(message?.comments[cmt_key].comment_timestamp)).fromNow()}
-            )
+            {dayjs(gregorianToDate(message?.comments[cmt_key].comment_timestamp)).fromNow()})
           </small>
           {message?.comments[cmt_key].first_name} {message?.comments[cmt_key].last_name} (
           {message?.comments[cmt_key].email
             ? message?.comments[cmt_key].email
             : message?.comments[cmt_key].username}
-          )
-          {treeAtt.length > 0 ? (
-            <PaperClipOutlined />
-          ) : null}
+          ){treeAtt.length > 0 ? <PaperClipOutlined /> : null}
         </Flex>
       ),
       children: (
         <Flex justify="space-between">
-                {message?.comments[cmt_key].comment_txt !== "" ?
-                  <span style={{ color: '#2a2f49'}}>
-                    {ReactHtmlParser(message?.comments[cmt_key].comment_txt)}
-                  </span>
-                  : null
-                }
-                {treeAtt.length > 0 ? (
-                  <Flex vertical justify='flex-end'>
-                    {header}
-                    <Tree
-                      treeData={treeAtt}
-                      className={`${message?.comments[cmt_key].comment_key} ${styles.treeDisplayClass}`}
-                      selectable={false}
-                    />
-                  </Flex>
-                ) : null}
-              </Flex>
+          {message?.comments[cmt_key].comment_txt !== '' ? (
+            <span style={{ color: '#2a2f49' }}>
+              {ReactHtmlParser(message?.comments[cmt_key].comment_txt)}
+            </span>
+          ) : null}
+          {treeAtt.length > 0 ? (
+            <Flex vertical justify="flex-end">
+              {header}
+              <Tree
+                treeData={treeAtt}
+                className={`${message?.comments[cmt_key].comment_key} ${styles.treeDisplayClass}`}
+                selectable={false}
+              />
+            </Flex>
+          ) : null}
+        </Flex>
       ),
     };
     items_mess_collapse.push(item_mess_collapse);
@@ -807,12 +788,10 @@ const MessageDrawerTree = (props) => {
       key: 0,
       keymax: 0,
       title: () => {
-        const items = [
-          item_mess_details
-        ]
-        return (<Collapse accordion items={items} />)
-      }
-    }
+        const items = [item_mess_details];
+        return <Collapse accordion items={items} />;
+      },
+    };
     items_mess_collapse.push(item_mess_details);
     items_mess.push(item_mess_tree_details);
   }
@@ -820,10 +799,8 @@ const MessageDrawerTree = (props) => {
   return (
     <Drawer
       extra={
-        <Flex wrap gap='small'
-          style={{position: 'absolute', top: 15, right: 20}} 
-        >
-          <Switch onChange={onChangeTreeMode}/>
+        <Flex wrap gap="small" style={{ position: 'absolute', top: 15, right: 20 }}>
+          <Switch onChange={onChangeTreeMode} />
           {formatMessage({
             id: 'core.tree_mode',
             defaultMessage: 'Tree mode',
@@ -871,7 +848,9 @@ const MessageDrawerTree = (props) => {
           ) : (
             <Fragment>
               <b style={{ marginRight: '0.5em', marginBottom: '0.5em' }}>
-                {replyMessageId ? 'Ответить на комментарий к сообщению: ' : 'Добавить комментарий к сообщению: '}
+                {replyMessageId
+                  ? 'Ответить на комментарий к сообщению: '
+                  : 'Добавить комментарий к сообщению: '}
               </b>
               <b
                 style={{
@@ -921,51 +900,53 @@ const MessageDrawerTree = (props) => {
       open={isMessageDrawerVisible}
     >
       <Fragment>
-        {treeMode ?
-        <Tree treeData={items_mess}
-          className={styles.treeClass}
-          blockNode
-          switcherIcon={ false
-          //  <DownOutlined style={{fontSize: 16, marginTop: 12}}/>
-          }
-          expandedKeys={expandAll}
-          defaultExpandedKeys={expandAll}
-     //     onLoad={() => {
-     //       setExpandAllLength(expandAll.length)
-     //       setExpandCollapseAllLength(expandCollapseAll.length)
-     //     }}
-          selectable={false}
-          onExpand={(ex, e) => {
-            console.log('on expand e: ', e);
-            let expandLocal = expandAll;
-            if(e.expanded) {
-              expandLocal = expandLocal.filter((item, index) => {
-                return item !== e.node.key && expandLocal.indexOf(item) === index
-              })
-              expandLocal.push(e.node.key)
-              setExpandAll(expandLocal);
-              setExpandAllLength(expandLocal.length);
-              setExpandCollapseAll(expandLocal);
-              setExpandCollapseAllLength(expandLocal.length);
-            } else {
-              expandLocal = expandLocal.filter((item, index) => {
-                return item !== e.node.key && expandLocal.indexOf(item) === index
-              })
-              setExpandAll(expandLocal);
-              setExpandAllLength(expandLocal.length);
-              setExpandCollapseAll(expandLocal);
-              setExpandCollapseAllLength(expandLocal.length);
+        {treeMode ? (
+          <Tree
+            treeData={items_mess}
+            className={styles.treeClass}
+            blockNode
+            switcherIcon={
+              false
+              //  <DownOutlined style={{fontSize: 16, marginTop: 12}}/>
             }
-          }}
-        />
-        :
-        <Collapse 
-          defaultActiveKey={['msg_drawer_panel_key_0']}
-          items={items_mess_collapse}
-          size={"small"}
-        />
-        }
-        { message.msg_state === 'open' ?
+            expandedKeys={expandAll}
+            defaultExpandedKeys={expandAll}
+            //     onLoad={() => {
+            //       setExpandAllLength(expandAll.length)
+            //       setExpandCollapseAllLength(expandCollapseAll.length)
+            //     }}
+            selectable={false}
+            onExpand={(ex, e) => {
+              console.log('on expand e: ', e);
+              let expandLocal = expandAll;
+              if (e.expanded) {
+                expandLocal = expandLocal.filter((item, index) => {
+                  return item !== e.node.key && expandLocal.indexOf(item) === index;
+                });
+                expandLocal.push(e.node.key);
+                setExpandAll(expandLocal);
+                setExpandAllLength(expandLocal.length);
+                setExpandCollapseAll(expandLocal);
+                setExpandCollapseAllLength(expandLocal.length);
+              } else {
+                expandLocal = expandLocal.filter((item, index) => {
+                  return item !== e.node.key && expandLocal.indexOf(item) === index;
+                });
+                setExpandAll(expandLocal);
+                setExpandAllLength(expandLocal.length);
+                setExpandCollapseAll(expandLocal);
+                setExpandCollapseAllLength(expandLocal.length);
+              }
+            }}
+          />
+        ) : (
+          <Collapse
+            defaultActiveKey={['msg_drawer_panel_key_0']}
+            items={items_mess_collapse}
+            size={'small'}
+          />
+        )}
+        {message.msg_state === 'open' ? (
           <Button
             style={{
               marginTop: '1em',
@@ -978,8 +959,9 @@ const MessageDrawerTree = (props) => {
               defaultMessage: 'Close conversation',
             })}
           </Button>
-          : <></>
-        }
+        ) : (
+          <></>
+        )}
       </Fragment>
     </Drawer>
   );
