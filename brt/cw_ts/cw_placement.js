@@ -51,6 +51,7 @@ import BRTCargoesDrawerDelivery from './BRTCargoesDrawerDelivery';
 import BRTContainersDrawerDelivery from './BRTContainersDrawerDelivery';
 import FileSignatureCryptoPro from './cryptopro_sign';
 
+const { TextArea } = Input;
 const { RangePicker } = DatePicker;
 
 const СustomsWarehouse = (props) => {
@@ -87,6 +88,9 @@ const СustomsWarehouse = (props) => {
   const [showAll, setShowAll] = useState(false);
   const [incomeType, setIncomeType] = useState(false);
   const [zavZtu, setZavZtu] = useState(false);
+  const [comment, setComment] = useState('');
+  const [showAddButton, setShowAddButton] = useState(true);
+  const [disabled, setDisabled] = useState(false);
 
   const [cntSelectedData, setCntSelectedData] = useState([]);
   const [cntSelectedCount, setCntSelectedCount] = useState(0);
@@ -105,14 +109,43 @@ const СustomsWarehouse = (props) => {
   }, [kz_account, child_account, createdTo, createdFrom]);
 
   useEffect(() => {
+    console.log('UseEffect requestData: ', requestData);
     form.setFieldsValue({
       purpose: requestData?.values?.purpose,
       vehicle: requestData?.values?.vehicle,
       driver: requestData?.values?.driver,
       terminal: requestData?.values?.terminal,
-      //  date: requestData?.values?.date ? dayjs(requestData?.values?.date).tz('Europe/Moscow') : null,
-      date: requestData?.values?.date ? dayjs(requestData?.values?.date) : null,
+      data_confirm: requestData?.values?.data_confirm ? "checked" : null,
+      pd_processing_confirm: requestData?.values?.pd_processing_confirm ? "checked" : null,
+      sign_type_choose: requestData?.values?.sign_type_choose,
+      comment: requestData?.values?.comment,
+      income_type: requestData?.values?.income_type,
+      aav_data: requestData?.values?.aav_data,
+      container_number: requestData?.values?.container_number,
+      date: requestData?.values?.date ? dayjs(requestData?.values?.date.replace('T', ' ')) : null,
     });
+    setComment(requestData?.values?.comment);
+    setIncomeType(requestData?.values?.income_type);
+    setZavZtu(requestData?.values?.zav_ztu);
+    if(requestData.containers) {
+      setCntSelectedData(requestData.containers);
+      setCntSelectedCount(requestData.containers.length);
+      setCntTableDisplay('block');
+      setCntCardDisplay('block');
+    }
+    if(requestData.cargoes) {
+      setCrgSelectedData(requestData.cargoes);
+      setCrgSelectedCount(requestData.cargoes.length);
+      setCrgTableDisplay('block');
+      setCrgCardDisplay('block');
+    }
+    if(requestData.id === undefined) {
+      setShowAddButton(true);
+      setDisabled(false);
+    } else {
+      setShowAddButton(false);
+      setDisabled(true)
+    }
   }, [requestDataCount, requestData]);
 
   useEffect(() => {
@@ -351,9 +384,20 @@ const СustomsWarehouse = (props) => {
     form.resetFields();
     setRequestData([]);
     setSignTypeChoose();
-    setRequestDataCount(requestDataCount + 1);
+    setCntSelectedData([]);
+    setCrgSelectedData([]);
+    setIncomeType(false);
+    setCntSelectedCount(0);
+    setCntTableDisplay('none');
+    setCntCardDisplay('block');
+    setCrgSelectedCount(0);
+    setCrgTableDisplay('none');
+    setCrgCardDisplay('block');
     setZavZtu(false);
     setIncomeType(false);
+    setRequestData([])
+    setComment('');
+    setRequestDataCount(0);
   };
 
   function SetAppListState() {
@@ -369,6 +413,17 @@ const СustomsWarehouse = (props) => {
         setRequestData(false);
         setRequestDataCount(0);
         setDataSourceAppAll(resp.data);
+/*        setCntSelectedData(resp.data.containers || []);
+        setCrgSelectedData(resp.data.cargoes || []);
+        setIncomeType(resp.data?.values?.income_type);
+        setCntSelectedData(resp.data.containers || []);
+        setCntSelectedCount(resp.data.containers ? requestData.containers.length : 0);
+        setCntTableDisplay(resp.data.containers ? 'block' : 'none');
+        setCntCardDisplay(resp.data.containers ? 'none' : 'block');
+        setCrgSelectedData(resp.data.cargoes || []);
+        setCrgSelectedCount(resp.data.cargoes ? requestData.cargoes.length : 0);
+        setCrgTableDisplay(resp.data.cargoes ? 'block' : 'none');
+        setCrgCardDisplay(resp.data.cargoes ? 'none' : 'block'); */
         setDataSourceApp(
           resp.data.filter(
             (x) => !['deleted', 'canceled', 'error', 'closed'].includes(x.application_state),
@@ -395,6 +450,7 @@ const СustomsWarehouse = (props) => {
   const onFinish = (values) => {
     console.log('values: ', values);
     values.date = dayjs(values.date).format('YYYY-MM-DDTHH:mm:00');
+    values.zav_ztu = zavZtu;
     let check = false;
     if (certCheckResult || isSigned) check = true;
     let DataBag = {
@@ -409,6 +465,8 @@ const СustomsWarehouse = (props) => {
       declaration_xml_sig_file_base64: sigBase64,
       cert_check_result: check,
       values: values,
+      containers:  cntSelectedData,
+      cargoes:  crgSelectedData,
     };
     var account_id_check = kz_account?.data?.id;
     if (child_account?.data?.id !== undefined) {
@@ -442,6 +500,8 @@ const СustomsWarehouse = (props) => {
         setFilePDFSelected('none');
         setIncomeType(false);
         setZavZtu(false);
+        setCntSelectedData([]);
+        setCrgSelectedData([]);
         SetAppListState();
       })
       .catch((error) => {
@@ -689,6 +749,17 @@ const СustomsWarehouse = (props) => {
     },
     {
       title: formatMessage({
+        id: 'core.customs_warehouse.income_type',
+        defaultMessage: 'Type of cargo arrival',
+      }),
+      key: 'income_type',
+      align: 'center',
+      render: (text, record) => {
+        return record.values.income_type;
+      },
+    },
+    {
+      title: formatMessage({
         id: 'core.customs_warehouse.purpose',
         defaultMessage: 'Purpose of placing goods on a CW',
       }),
@@ -698,7 +769,7 @@ const СustomsWarehouse = (props) => {
         return record.values.purpose;
       },
     },
-    {
+/*    {
       title: formatMessage({ id: 'core.customs_warehouse.vehicle', defaultMessage: 'Vehicle' }),
       key: 'vehicle',
       align: 'center',
@@ -721,6 +792,21 @@ const СustomsWarehouse = (props) => {
       render: (text, record) => {
         return record.values.terminal;
       },
+    }, */
+    {
+      title: formatMessage({ id: 'core.Comment', defaultMessage: 'Comment' }),
+      key: 'comment',
+      render: (text, record) => {
+        return record.values.comment;
+      },
+      //  filteredValue: filteredInfo.application_state || null,
+      //  onFilter: (value, record) => {
+      //    return !(
+      //      record.application_state.includes('success') ||
+      //      record.application_state.includes('reject')
+      //    );
+      //  },
+      align: 'center',
     },
     {
       title: formatMessage({ id: 'core.Application_state', defaultMessage: 'State' }),
@@ -885,14 +971,18 @@ const СustomsWarehouse = (props) => {
                 name="horizontal_login"
                 layout1="inline"
                 onFinish={requestData.id ? onFinishUpdate : onFinish}
-                initialValues={{
-                  purpose: requestData?.values?.purpose,
-                  vehicle: requestData?.values?.vehicle,
-                  driver: requestData?.values?.driver,
-                  terminal: requestData?.values?.terminal,
-                  //      date: requestData?.values?.date ? dayjs(requestData?.values?.date).tz('Europe/Moscow') : null,
-                  date: requestData?.values?.date ? dayjs(requestData?.values?.date) : null,
-                }}
+//                initialValues={{
+//                  data_confirm: requestData?.values?.data_confirm ? "checked" : null,
+//                  sign_type_choose: requestData?.values?.sign_type_choose,
+//                  comment: requestData?.values?.comment,
+//                  purpose: requestData?.values?.purpose,
+//                  income_type: requestData?.values?.income_type,
+//                  vehicle: requestData?.values?.vehicle,
+//                  driver: requestData?.values?.driver,
+//                  terminal: requestData?.values?.terminal,
+//                  //      date: requestData?.values?.date ? dayjs(requestData?.values?.date).tz('Europe/Moscow') : null,
+//                  date: requestData?.values?.date ? dayjs(requestData?.values?.date) : null,
+//                }}
               >
                 <Flex wrap justify="space-between" align="center" gap="small">
                   {!requestData.cert_check_result ? (
@@ -1066,13 +1156,117 @@ const СustomsWarehouse = (props) => {
                           )}
                         </Flex>
                       </div>
+                      <Form.Item
+                        name="declaration_pdf"
+                        rules={[
+                          {
+                            required: true,
+                            message: formatMessage({
+                              id: 'core.customs_warehouse.declaration_pdf',
+                              defaultMessage: 'Please enter PDF declaration I70 file',
+                            }),
+                          },
+                        ]}
+                      >
+                        <Upload
+                          id="declaration_pdf_id"
+                          style={{ maxWidth: 400 }}
+                          beforeUpload={(file) => {
+                            if (file.type === 'application/pdf') {
+                              console.log('ItIS PDF');
+                              setUplPDFFile(file);
+                              const reader = new FileReader();
+                              reader.onload = (e) => {
+                                setFilePDFSelected('block');
+                                setBase64PDF(e.target.result.split(',')[1]);
+                              };
+                              reader.readAsDataURL(file);
+                              return false;
+                            } else {
+                              console.log('ItIS not PDF', file.type);
+                              message.error(`${file.name} is not a PDF file`);
+                              return Upload.LIST_IGNORE;
+                            }
+                          }}
+                          onRemove={(file) => {
+                            setUplPDFFile(false);
+                            setBase64PDF();
+                            setFilePDFSelected('none');
+                            return false;
+                          }}
+                          fileList={uplPDFFile ? [uplPDFFile] : []}
+                          {...upload_props}
+                        >
+                          <Button icon={<UploadOutlined />}>
+                            {formatMessage({
+                              id: 'core.customs_warehouse.declaration_pdf',
+                              defaultMessage: 'Upload PDF declaration I70',
+                            })}
+                          </Button>
+                        </Upload>
+                      </Form.Item>
+                      <Form.Item
+                        name="data_confirm"
+                        valuePropName="checked"
+                        rules={[
+                          {
+                            validator: async (_, checked) => {
+                              if (!checked) {
+                                return Promise.reject(
+                                  new Error(
+                                    formatMessage({
+                                      id: 'core.customs_warehouse.confirm_error',
+                                      defaultMessage:
+                                        'You must confirm that the data provided is accurate.',
+                                    }),
+                                  ),
+                                );
+                              }
+                            },
+                          },
+                        ]}
+                      >
+                        <Checkbox>
+                          {formatMessage({
+                            id: 'core.customs_warehouse.data_confirm',
+                            defaultMessage: 'I confirm the provided data',
+                          })}
+                        </Checkbox>
+                      </Form.Item>
                     </Flex>
                   ) : (
-                    <></>
+                    <Flex vertical justify='flex-start'>
+                      <Button
+                        type='link'
+                        style={{textAlign: 'left', display: 'block'}}
+                      //  href={`data:${requestData.declaration_xml_file_type};base64,${requestData.declaration_xml_file_base64}`}
+                        onClick={() => {
+                          var a = document.createElement("a"); //Create <a>
+                          a.href = `data:${requestData.declaration_xml_file_type};base64,${requestData.declaration_xml_file_base64}`; //Image Base64 Goes here
+                          a.download = requestData.declaration_xml_file_name; //File name Here
+                          a.click();
+                        }}
+                      >
+                        {requestData.declaration_xml_file_name}
+                      </Button>
+                      <Button
+                        type='link'
+                        style={{textAlign: 'left', display: 'block'}}
+                      //  href={`data:${requestData.declaration_pdf_file_type};base64,${requestData.declaration_pdf_file_base64}`}
+                        onClick={() => {
+                          var a = document.createElement("a"); //Create <a>
+                          a.href = `data:${requestData.declaration_pdf_file_type};base64,${requestData.declaration_pdf_file_base64}`; //Image Base64 Goes here
+                          a.download = requestData.declaration_pdf_file_name; //File name Here
+                          a.click();
+                        }}
+                      >
+                        {requestData.declaration_pdf_file_name}
+                      </Button>
+                    </Flex>
                   )}
                   {certCheckResult === true ? (
                     <CheckCircleOutlined
-                      style={{ fontSize: 48, color: 'green', display: certCheckShow }}
+                      style={{ fontSize: 48, color: 'green', display: certCheckShow, marginBottom: 20 }}
                     />
                   ) : certCheckShow === 'none' ? (
                     <Spin style={{ display: spinShow }} />
@@ -1084,83 +1278,7 @@ const СustomsWarehouse = (props) => {
                 </Flex>
 
                 {/*  <SelectCert /> */}
-                <Form.Item
-                  name="declaration_pdf"
-                  rules={[
-                    {
-                      required: true,
-                      message: formatMessage({
-                        id: 'core.customs_warehouse.declaration_pdf',
-                        defaultMessage: 'Please enter PDF declaration I70 file',
-                      }),
-                    },
-                  ]}
-                >
-                  <Upload
-                    id="declaration_pdf_id"
-                    style={{ maxWidth: 400 }}
-                    beforeUpload={(file) => {
-                      if (file.type === 'application/pdf') {
-                        console.log('ItIS PDF');
-                        setUplPDFFile(file);
-                        const reader = new FileReader();
-                        reader.onload = (e) => {
-                          setFilePDFSelected('block');
-                          setBase64PDF(e.target.result.split(',')[1]);
-                        };
-                        reader.readAsDataURL(file);
-                        return false;
-                      } else {
-                        console.log('ItIS not PDF', file.type);
-                        message.error(`${file.name} is not a PDF file`);
-                        return Upload.LIST_IGNORE;
-                      }
-                    }}
-                    onRemove={(file) => {
-                      setUplPDFFile(false);
-                      setBase64PDF();
-                      setFilePDFSelected('none');
-                      return false;
-                    }}
-                    fileList={uplPDFFile ? [uplPDFFile] : []}
-                    {...upload_props}
-                  >
-                    <Button icon={<UploadOutlined />}>
-                      {formatMessage({
-                        id: 'core.customs_warehouse.declaration_pdf',
-                        defaultMessage: 'Upload PDF declaration I70',
-                      })}
-                    </Button>
-                  </Upload>
-                </Form.Item>
-                <Form.Item
-                  name="data_confirm"
-                  valuePropName="checked"
-                  rules={[
-                    {
-                      validator: async (_, checked) => {
-                        if (!checked) {
-                          return Promise.reject(
-                            new Error(
-                              formatMessage({
-                                id: 'core.customs_warehouse.confirm_error',
-                                defaultMessage:
-                                  'You must confirm that the data provided is accurate.',
-                              }),
-                            ),
-                          );
-                        }
-                      },
-                    },
-                  ]}
-                >
-                  <Checkbox>
-                    {formatMessage({
-                      id: 'core.customs_warehouse.data_confirm',
-                      defaultMessage: 'I confirm the provided data',
-                    })}
-                  </Checkbox>
-                </Form.Item>
+                
                 {/*                <Form.Item name="data_processing_confirm" valuePropName="checked"
                     rules={[
                       {
@@ -1194,6 +1312,7 @@ const СustomsWarehouse = (props) => {
                 >
                   <Select
                     //          ref={refDatePicker}
+                    disabled={disabled}
                     options={ATW_Income_Options}
                     onChange={(e) => {
                       setIncomeType(e);
@@ -1205,6 +1324,7 @@ const СustomsWarehouse = (props) => {
                       setCrgSelectedCount();
                       setCrgTableDisplay('none');
                       setCrgCardDisplay('block');
+                      setShowAddButton(true);
                     }}
                   />
                 </Form.Item>
@@ -1216,12 +1336,13 @@ const СustomsWarehouse = (props) => {
                     style={{ display: crgCardDisplay }}
                   >
                     <Space direction="vertical">
-                      {child_account.data ? (
+                      {child_account.data && showAddButton ? (
                         <Space.Compact>
                           <Button
+                            disabled={disabled}
                             type="primary"
                             style={{ height: 40 }}
-                            hidden={requestData?.id ? true : false}
+                            hidden={!showAddButton}
                             onClick={() => {
                               setIsBRTCargoesDrawerDeliveryVisible(true);
                             }}
@@ -1254,16 +1375,20 @@ const СustomsWarehouse = (props) => {
                   <>
                     <Flex justify="center" gap="middle">
                       <Button
+                        disabled={disabled}
                         type="primary"
                         style={{ marginBottom: 20 }}
                         onClick={() => setZavZtu('zav')}
+                        hidden={requestData.id && zavZtu === 'ztu'}
                       >
                         ЗАВ
                       </Button>
                       <Button
+                        disabled={disabled}
                         type="primary"
                         style={{ marginBottom: 20 }}
                         onClick={() => setZavZtu('ztu')}
+                        hidden={requestData.id && zavZtu === 'zav'}
                       >
                         ЗТУ
                       </Button>
@@ -1278,9 +1403,11 @@ const СustomsWarehouse = (props) => {
                           })}
                         >
                           <DatePicker
+                            disabled={disabled}
                             //          ref={refDatePicker}
-                            format="YYYY-MM-DD hh:mm"
-                            showTime={{ use12Hours: false }}
+                            format="YYYY-MM-DD HH:mm"
+                            showTime
+                        //    showTime={{ use12Hours: false }}
                           />
                         </Form.Item>
                         <Form.Item
@@ -1290,7 +1417,9 @@ const СustomsWarehouse = (props) => {
                             defaultMessage: 'Vehicle',
                           })}
                         >
-                          <Input />
+                          <Input
+                            disabled={disabled}
+                          />
                         </Form.Item>
                         <Form.Item
                           name="driver"
@@ -1299,7 +1428,9 @@ const СustomsWarehouse = (props) => {
                             defaultMessage: 'Driver',
                           })}
                         >
-                          <Input />
+                          <Input
+                            disabled={disabled}
+                          />
                         </Form.Item>
                         <Form.Item
                           name="pd_processing_confirm"
@@ -1322,7 +1453,9 @@ const СustomsWarehouse = (props) => {
                             },
                           ]}
                         >
-                          <Checkbox>
+                          <Checkbox
+                            disabled={disabled}
+                          >
                             {formatMessage({
                               id: 'core.customs_warehouse.pd_processing_confirm',
                               defaultMessage: 'Consent to the processing of the personal data.',
@@ -1341,7 +1474,9 @@ const СustomsWarehouse = (props) => {
                           defaultMessage: 'Data for AAV',
                         })}
                       >
-                        <Input />
+                        <Input
+                          disabled={disabled}
+                        />
                       </Form.Item>
                     ) : (
                       <></>
@@ -1362,7 +1497,9 @@ const СustomsWarehouse = (props) => {
                         defaultMessage: 'Container Number',
                       })}
                     >
-                      <Input />
+                      <Input
+                        disabled={disabled}
+                      />
                     </Form.Item>
                   ) : (
                     <Card
@@ -1372,12 +1509,13 @@ const СustomsWarehouse = (props) => {
                       style={{ display: cntCardDisplay }}
                     >
                       <Space direction="vertical">
-                        {child_account.data ? (
+                        {child_account.data && showAddButton ? (
                           <Space.Compact>
                             <Button
+                              disabled={disabled}
                               type="primary"
                               style={{ height: 40 }}
-                              hidden={requestData?.id ? true : false}
+                              hidden={!showAddButton}
                               onClick={() => {
                                 setIsBRTContainersDrawerDeliveryVisible(true);
                               }}
@@ -1417,6 +1555,7 @@ const СustomsWarehouse = (props) => {
                   })}
                 >
                   <Select
+                    disabled={disabled}
                     //          ref={refDatePicker}
                     options={ATW_Target_Options}
                   />
@@ -1435,7 +1574,14 @@ const СustomsWarehouse = (props) => {
                       id: 'core.customs_warehouse.comment',
                       defaultMessage: 'Comment',
                     })}
-                    <Input.TextArea />
+                    <TextArea
+                      disabled={disabled}
+                      value={comment}
+                      onChange={(e) => {
+                      console.log(e);
+                      setComment(e.target.value);
+                    }}
+                  />
                   </Flex>
                 </Form.Item>
                 <Form.Item shouldUpdate>
@@ -1448,7 +1594,9 @@ const СustomsWarehouse = (props) => {
                         //    !form.isFieldsTouched(true) ||
                         !(uplSigFile || isSigned || requestData) ||
                         !(uplFile || requestData) ||
-                        form.getFieldsError().filter(({ errors }) => errors.length).length
+                        !uplPDFFile ||
+                        form.getFieldsError().filter(({ errors }) => errors.length).length ||
+                        disabled
                       }
                     >
                       {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
