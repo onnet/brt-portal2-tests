@@ -473,13 +473,13 @@ const ContainerDrawerDeliveryData = (props) => {
   const onCrgSelect = (e) => {
     console.log(e);
     const data = {
-      name: e.container.cnt_name,
+      name: e.load.cnt_name,
       id: e.id,
       key: e.id,
-      weight: e.container.brutto_weight,
-      length: e.container.cnt_length,
+      weight: e.load.gross_weight,
+      qty: e.load.qty,
       created: e.created,
-      discharge_event_timestamp: e.container.discharge_event_timestamp,
+      discharge_event_timestamp: e.discharge_event_timestamp,
     };
     let cargo = crgSelectedData;
     cargo.push(data);
@@ -1177,9 +1177,9 @@ const ContainerDrawerDeliveryData = (props) => {
       render: (text, record) => record.weight,
     },
     {
-      title: formatMessage({ id: 'core.Length', defaultMessage: 'Length' }),
-      key: 'length',
-      render: (text, record) => record.length,
+      title: formatMessage({ id: 'core.Quantity', defaultMessage: 'Quantity' }),
+      key: 'qty',
+      render: (text, record) => record.qty,
     },
     {
       title: '',
