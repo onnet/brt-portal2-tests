@@ -42,8 +42,8 @@ import dayjs from 'dayjs';
 import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
 import {
-  zbrtCustomsWarehouseApplication,
-  zbrtCustomsWarehouseApplications,
+  ztsCustomsWarehouseApplication,
+  ztsCustomsWarehouseApplications,
   zbrtCustomsWarehouseCrypto,
 } from '../../services/zbrt';
 import styles from '../style.less';
@@ -54,7 +54,7 @@ import FileSignatureCryptoPro from './cryptopro_sign';
 const { TextArea } = Input;
 const { RangePicker } = DatePicker;
 
-const СustomsWarehouse = (props) => {
+const cw_placement = (props) => {
   const { settings, kz_account, child_account, brt_child_account } = props;
   const { formatMessage } = useIntl();
   const [isCWDrawerVisible, setIsCWDrawerVisible] = useState(false);
@@ -394,19 +394,18 @@ const СustomsWarehouse = (props) => {
     setCrgTableDisplay('none');
     setCrgCardDisplay('block');
     setZavZtu(false);
-    setIncomeType(false);
-    setRequestData([])
     setComment('');
     setRequestDataCount(0);
   };
 
   function SetAppListState() {
     setDataSourceLoading(true);
-    zbrtCustomsWarehouseApplications({
+    ztsCustomsWarehouseApplications({
       account_id: child_account?.data?.id || kz_account?.data?.id,
       method: 'GET',
       created_to: dateToGregorian(createdTo.toDate()),
       created_from: dateToGregorian(createdFrom.toDate()),
+      type: 'placement'
     })
       .then((resp) => {
         console.log('zbrtCustomsWarehouseApplications resp: ', resp);
@@ -467,13 +466,14 @@ const СustomsWarehouse = (props) => {
       values: values,
       containers:  cntSelectedData,
       cargoes:  crgSelectedData,
+      type: 'placement'
     };
     var account_id_check = kz_account?.data?.id;
     if (child_account?.data?.id !== undefined) {
       account_id_check = child_account?.data?.id;
     }
     setDrawerLoading(true);
-    zbrtCustomsWarehouseApplications({
+    ztsCustomsWarehouseApplications({
       method: 'PUT',
       account_id: account_id_check,
       owner_id: kz_account?.data?.id,
@@ -502,6 +502,15 @@ const СustomsWarehouse = (props) => {
         setZavZtu(false);
         setCntSelectedData([]);
         setCrgSelectedData([]);
+        setComment('');
+        setRequestData([]);
+        setCntSelectedCount(0);
+        setCntTableDisplay('none');
+        setCntCardDisplay('block');
+        setCrgSelectedCount(0);
+        setCrgTableDisplay('none');
+        setCrgCardDisplay('block');
+        setRequestDataCount(0);
         SetAppListState();
       })
       .catch((error) => {
@@ -525,7 +534,7 @@ const СustomsWarehouse = (props) => {
       account_id: requestData.account_id,
     };
     setDrawerLoading(true);
-    zbrtCustomsWarehouseApplication({
+    ztsCustomsWarehouseApplication({
       method: 'POST',
       account_id: requestData.account_id,
       owner_id: kz_account?.data?.id,
@@ -546,13 +555,21 @@ const СustomsWarehouse = (props) => {
         setCertCheckShow('none');
         setCertCheckResult(false);
         setSignTypeChoose();
-        //    setMethodSelected('block');
-        //    setSignSelected(false);
-        //    setUploadSelected(false);
         setFileSelected('none');
         setFilePDFSelected('none');
         setIncomeType(false);
         setZavZtu(false);
+        setCntSelectedData([]);
+        setCrgSelectedData([]);
+        setComment('');
+        setRequestData([]);
+        setCntSelectedCount(0);
+        setCntTableDisplay('none');
+        setCntCardDisplay('block');
+        setCrgSelectedCount(0);
+        setCrgTableDisplay('none');
+        setCrgCardDisplay('block');
+        setRequestDataCount(0);
         SetAppListState();
       })
       .catch((error) => {
@@ -755,7 +772,12 @@ const СustomsWarehouse = (props) => {
       key: 'income_type',
       align: 'center',
       render: (text, record) => {
-        return record.values.income_type;
+    //    let localATW_Income_Options = ATW_Income_Options;
+        const localATW_Income_Options = ATW_Income_Options.filter((val) => val.key === record.values.income_type);
+        if(localATW_Income_Options.length>0)
+          return localATW_Income_Options[0].label;
+        else
+          return record.values.income_type;
       },
     },
     {
@@ -766,6 +788,11 @@ const СustomsWarehouse = (props) => {
       key: 'purpose',
       align: 'center',
       render: (text, record) => {
+        ATW_Target_Options
+        const localATW_Target_Options = ATW_Target_Options.filter((val) => val.key === record.values.purpose);
+        if(localATW_Target_Options.length>0)
+        return localATW_Target_Options[0].label;
+      else
         return record.values.purpose;
       },
     },
@@ -1676,4 +1703,4 @@ export default connect(
     brt_child_account,
     settings,
   }),
-)(СustomsWarehouse);
+)(cw_placement);
