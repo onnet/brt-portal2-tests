@@ -42,11 +42,10 @@ const cw_placement = (props) => {
   const [createdFrom, setCreatedFrom] = useState(dayjs().subtract(1, 'weeks').startOf('day'));
   const [createdTo, setCreatedTo] = useState(dayjs().endOf('day'));
   const [showAll, setShowAll] = useState(false);
-  const [requestData, setRequestData] = useState([]);
+  const [requestData, setRequestData] = useState(false);
   const [requestDataCount, setRequestDataCount] = useState(0);
 
   const [isCWDrawerVisible, setIsCWDrawerVisible] = useState(false);
-  const [cwDrawerLoading, setCwDrawerLoading] = useState(false);
 //  const [isRequestDetailsDrawerVisible, setIsRequestDetailsDrawerVisible] = useState(false);
   
   useEffect(() => {
@@ -69,8 +68,8 @@ const cw_placement = (props) => {
   const onisCWDrawerVisible = () => {
     //  setIsRequestDetailsDrawerVisible(false);
     setIsCWDrawerVisible(false);
-    setRequestData([]);
-    setRequestDataCount(0);
+    setRequestData(false);
+    setRequestDataCount(0)
   };
   
   function SetAppListState() {
@@ -85,7 +84,7 @@ const cw_placement = (props) => {
       .then((resp) => {
         console.log('zbrtCustomsWarehouseApplications resp: ', resp);
         setRequestData(false);
-        setRequestDataCount(0);
+        setRequestDataCount(0)
         setDataSourceAppAll(resp.data);
         setDataSourceApp(
           resp.data.filter(
@@ -301,8 +300,8 @@ const cw_placement = (props) => {
           style={{ color: settings.primaryColor, marginLeft: '1em' }}
           onClick={() => {
             setRequestData(record);
+            setRequestDataCount(1)
             setIsCWDrawerVisible(true);
-            setRequestDataCount(requestDataCount + 1);
           }}
         />
       ),
@@ -416,11 +415,10 @@ const cw_placement = (props) => {
           { isCWDrawerVisible ? 
             <CWPlacementDrawer 
               requestData={requestData}
-              setCwDrawerLoading={setCwDrawerLoading}
+              requestDataCount={requestDataCount}
               isCWDrawerVisible={isCWDrawerVisible}
               setIsCWDrawerVisible={setIsCWDrawerVisible}
               onisCWDrawerVisible={onisCWDrawerVisible}
-              cwDrawerLoading={cwDrawerLoading}
               ATW_Target_Options={ATW_Target_Options}
               ATW_Income_Options={ATW_Income_Options}
               SetAppListState={SetAppListState}
