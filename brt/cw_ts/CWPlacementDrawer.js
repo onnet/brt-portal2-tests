@@ -38,8 +38,6 @@ const CWPlacementDrawer = ({
   requestDataCount,
   isCWDrawerVisible,
   setIsCWDrawerVisible,
-  cwDrawerLoading,
-  setCwDrawerLoading,
   ATW_Target_Options,
   ATW_Income_Options,
 //  setIsRequestDetailsDrawerVisible,
@@ -78,52 +76,82 @@ const CWPlacementDrawer = ({
   const [disabled, setDisabled] = useState(false);
   const [isSigned, setIsSigned] = useState(false);
   const [certCheckResult, setCertCheckResult] = useState(false);
+  const [selectedApplication, setSelectedApplication] = useState([]);
+  const [isApplicationRecordSelected, setIsApplicationRecordSelected] = useState(false);
+  const [cwDrawerLoading, setCwDrawerLoading] = useState(false);
 
   const { formatMessage } = useIntl();
 
   useEffect(() => {
-      console.log('UseEffect requestData: ', requestData);
-      form.setFieldsValue({
-        purpose: requestData?.values?.purpose,
-        vehicle: requestData?.values?.vehicle,
-        driver: requestData?.values?.driver,
-        terminal: requestData?.values?.terminal,
-        data_confirm: requestData?.values?.data_confirm ? "checked" : null,
-        pd_processing_confirm: requestData?.values?.pd_processing_confirm ? "checked" : null,
-        sign_type_choose: requestData?.values?.sign_type_choose,
-        comment: requestData?.values?.comment,
-        income_type: requestData?.values?.income_type,
-        aav_data: requestData?.values?.aav_data,
-        container_number: requestData?.values?.container_number,
-        date: requestData?.values?.date ? dayjs(requestData?.values?.date.replace('T', ' ')) : null,
-      });
-      setComment(requestData?.values?.comment);
-      setIncomeType(requestData?.values?.income_type);
-      setZavZtu(requestData?.values?.zav_ztu);
-      if(requestData.containers) {
-        setCntSelectedData(requestData.containers);
-        setCntSelectedCount(requestData.containers.length);
-        setCntTableDisplay('block');
-        setCntCardDisplay('block');
-      }
-      if(requestData.cargoes) {
-        setCrgSelectedData(requestData.cargoes);
-        setCrgSelectedCount(requestData.cargoes.length);
-        setCrgTableDisplay('block');
-        setCrgCardDisplay('block');
-      }
-      if(requestData.id === undefined) {
-        setShowAddButton(true);
-        setDisabled(false);
-      } else {
-        setShowAddButton(false);
-        setDisabled(true);
-    //    setCertCheckResult(false);
-        console.log("certCheckResult before: ", certCheckResult);
-        setCertCheckResult(requestData.cert_check_result);
-        console.log("certCheckResult after: ", certCheckResult);
-      }
-    }, [requestDataCount, requestData]);
+      console.log('useEffext selectedApplication: ', selectedApplication);
+      console.log('useEffext isApplicationRecordSelected: ', isApplicationRecordSelected);
+      if (
+        requestData?.account_id !== undefined &&
+        requestData?.id !== undefined &&
+        !isApplicationRecordSelected
+      ) {
+        setCwDrawerLoading(true);
+        ztsCustomsWarehouseApplication({
+          account_id: requestData.account_id,
+          method: 'GET',
+          application_id: requestData.id,
+        })
+          .then((resp) => {
+            console.log('ztsCustomsWarehouseApplication resp: ', resp);
+            setSelectedApplication(resp.data);
+            form.setFieldsValue({
+              purpose: resp.data?.values?.purpose,
+              vehicle: resp.data?.values?.vehicle,
+              driver: resp.data?.values?.driver,
+              terminal: resp.data?.values?.terminal,
+              data_confirm: resp.data?.values?.data_confirm ? "checked" : null,
+              pd_processing_confirm: resp.data?.values?.pd_processing_confirm ? "checked" : null,
+              sign_type_choose: resp.data?.values?.sign_type_choose,
+              comment: resp.data?.values?.comment,
+              income_type: resp.data?.values?.income_type,
+              aav_data: resp.data?.values?.aav_data,
+              container_number: resp.data?.values?.container_number,
+              date: resp.data?.values?.date ? dayjs(resp.data?.values?.date.replace('T', ' ')) : null,
+            });
+            setComment(resp.data?.values?.comment);
+            setIncomeType(resp.data?.values?.income_type);
+            setZavZtu(resp.data?.values?.zav_ztu);
+            if(resp.data.containers) {
+              setCntSelectedData(resp.data.containers);
+              setCntSelectedCount(resp.data.containers.length);
+              setCntTableDisplay('block');
+              setCntCardDisplay('block');
+            }
+            if(resp.data.cargoes) {
+              setCrgSelectedData(resp.data.cargoes);
+              setCrgSelectedCount(resp.data.cargoes.length);
+              setCrgTableDisplay('block');
+              setCrgCardDisplay('block');
+            }
+            if(resp.data.id === undefined) {
+              setShowAddButton(true);
+              setDisabled(false);
+            } else {
+              setShowAddButton(false);
+              setDisabled(true);
+          //    setCertCheckResult(false);
+              setCertCheckResult(resp.data.cert_check_result);
+            }
+            setCwDrawerLoading(false);
+            setIsApplicationRecordSelected(true);
+          })
+          .catch(() => console.log('Oops zbrtLastMileDeliveryApplications errors!'));
+        // setContainersState();
+      } else if (selectedApplication === false) {
+        console.log('No selectedApplication: ', selectedApplication);
+        console.log('setDrawerLoading');
+        setCwDrawerLoading(false);
+      } else if (selectedApplication === undefined) {
+        console.log('selectedApplication: ', selectedApplication);
+        console.log('setDrawerLoading');
+        setCwDrawerLoading(false);
+      }    
+    }, [requestData, requestDataCount]);
 
     const onFinish = (values) => {
     console.log('values: ', values);
@@ -202,14 +230,14 @@ const CWPlacementDrawer = ({
       // declaration_xml_sig_file_base64: sigBase64,
       // cert_check_result: certCheckResult,
       values: values,
-      account_id: requestData.account_id,
+      account_id: selectedApplication.account_id,
     };
     setCwDrawerLoading(true);
     ztsCustomsWarehouseApplication({
       method: 'POST',
-      account_id: requestData.account_id,
+      account_id: selectedApplication.account_id,
       owner_id: kz_account?.data?.id,
-      application_id: requestData.id,
+      application_id: selectedApplication.id,
       data: DataBag,
     })
       .then(() => {
@@ -352,7 +380,7 @@ const CWPlacementDrawer = ({
       {
         title: '',
         key: 'delete',
-        hidden: child_account.data === undefined || requestData?.id ? true : false,
+        hidden: child_account.data === undefined || selectedApplication?.id ? true : false,
         render: (text, record) => (
           <Button
             icon={
@@ -411,7 +439,7 @@ const CWPlacementDrawer = ({
       {
         title: '',
         key: 'delete',
-        hidden: child_account.data === undefined || requestData?.id ? true : false,
+        hidden: child_account.data === undefined || selectedApplication?.id ? true : false,
         render: (text, record) => (
           <Button
             icon={
@@ -440,8 +468,8 @@ const CWPlacementDrawer = ({
       <Drawer
             title={
               <b style={{ color: settings.primaryColor }}>
-                {requestData.id
-                  ? requestData.id
+                {selectedApplication?.id
+                  ? selectedApplication?.id
                   : formatMessage({
                       id: 'core.customs_warehouse.add_new_request',
                       defaultMessage: 'Add new request',
@@ -459,7 +487,7 @@ const CWPlacementDrawer = ({
                 form={form}
                 name="horizontal_login"
                 layout1="inline"
-                onFinish={requestData.id ? onFinishUpdate : onFinish}
+                onFinish={selectedApplication?.id ? onFinishUpdate : onFinish}
               >
                 <SingAndFilesBlock 
                   setIsSigned={setIsSigned}
@@ -476,7 +504,7 @@ const CWPlacementDrawer = ({
                   uplPDFFile={uplPDFFile}
                   setUplPDFFile={setUplPDFFile}
                   setBase64PDF={setBase64PDF}
-                  requestData={requestData}
+                  selectedApplication={selectedApplication}
                 />
                 {/*  <SelectCert /> */}
                 
@@ -581,7 +609,7 @@ const CWPlacementDrawer = ({
                         type="primary"
                     //    style={{ marginBottom: 20 }}
                         onClick={() => setZavZtu('zav')}
-                        hidden={requestData.id && zavZtu === 'ztu'}
+                        hidden={selectedApplication?.id && zavZtu === 'ztu'}
                       >
                         ЗАВ
                       </Button>
@@ -590,7 +618,7 @@ const CWPlacementDrawer = ({
                         type="primary"
                     //    style={{ marginBottom: 20 }}
                         onClick={() => setZavZtu('ztu')}
-                        hidden={requestData.id && zavZtu === 'zav'}
+                        hidden={selectedApplication?.id && zavZtu === 'zav'}
                       >
                         ЗТУ
                       </Button>
@@ -794,8 +822,8 @@ const CWPlacementDrawer = ({
                       disabled={
                         !(certCheckResult || isSigned) ||
                         !form.isFieldsTouched(true) ||
-                        !(uplSigFile || isSigned || requestData) ||
-                        !(uplFile || requestData) ||
+                        !(uplSigFile || isSigned || selectedApplication) ||
+                        !(uplFile || selectedApplication) ||
                         !uplPDFFile ||
                         form.getFieldsError().filter(({ errors }) => errors.length).length ||
                         disabled
@@ -834,7 +862,7 @@ const CWPlacementDrawer = ({
                 setCntSelectedCount={setCntSelectedCount}
                 onCntSelect={onCntSelect}
                 onCntUnSelect={onCntUnSelect}
-                selectedApplication={requestData}
+                selectedApplication={selectedApplication}
               />
             </Drawer>
             : <></>

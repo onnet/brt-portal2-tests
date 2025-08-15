@@ -35,7 +35,7 @@ const SingAndFilesBlock = ({
   setBase64PDF,
   sigBase64,
   setSigBase64,
-  requestData,
+  selectedApplication,
   kz_account,
   child_account,
 }) => {
@@ -63,16 +63,16 @@ const SingAndFilesBlock = ({
 
   useEffect(() => {
       if (
-        requestData &&
-        requestData.cert_check_result
+        selectedApplication &&
+        selectedApplication.cert_check_result
       ) {
-        console.log("useEffect requestData");
+        console.log("useEffect selectedApplication");
         setCertCheckShow('block');
       }
-    }, [requestData]);
+    }, [selectedApplication]);
 
   const signReset = () => {
-    if (!requestData.id) {
+    if (!selectedApplication.id) {
       setCertCheckShow('none');
       setCertCheckResult(false);
       setSignTypeChoose();
@@ -125,7 +125,7 @@ const SingAndFilesBlock = ({
 
   return (
     <Flex wrap justify="space-between" align="center" gap="small">
-      {!(requestData && requestData.cert_check_result) ? (
+      {!(selectedApplication && selectedApplication.cert_check_result) ? (
                     <Flex vertical>
                       <Form.Item
                         name="declaration_xml"
@@ -374,32 +374,35 @@ const SingAndFilesBlock = ({
                       <Button
                         type='link'
                         style={{textAlign: 'left', display: 'block'}}
-                      //  href={`data:${requestData.declaration_xml_file_type};base64,${requestData.declaration_xml_file_base64}`}
+                      //  href={`data:${selectedApplication.declaration_xml_file_type};
+                      //    base64,${selectedApplication.declaration_xml_file_base64}`}
                         onClick={() => {
                           var a = document.createElement("a"); //Create <a>
-                          a.href = `data:${requestData.declaration_xml_file_type};base64,${requestData.declaration_xml_file_base64}`; //Image Base64 Goes here
-                          a.download = requestData.declaration_xml_file_name; //File name Here
+                          a.href = `data:${selectedApplication.declaration_xml_file_type};
+                            base64,${selectedApplication.declaration_xml_file_base64}`; //Image Base64 Goes here
+                          a.download = selectedApplication.declaration_xml_file_name; //File name Here
                           a.click();
                         }}
                       >
-                        {requestData.declaration_xml_file_name}
+                        {selectedApplication.declaration_xml_file_name}
                       </Button>
                       <Button
                         type='link'
                         style={{textAlign: 'left', display: 'block'}}
                         onClick={() => {
                           var a = document.createElement("a"); //Create <a>
-                          a.href = `data:${requestData.declaration_pdf_file_type};base64,${requestData.declaration_pdf_file_base64}`; //Image Base64 Goes here
-                          a.download = requestData.declaration_pdf_file_name; //File name Here
+                          a.href = `data:${selectedApplication.declaration_pdf_file_type};
+                            base64,${selectedApplication.declaration_pdf_file_base64}`; //Image Base64 Goes here
+                          a.download = selectedApplication.declaration_pdf_file_name; //File name Here
                           a.click();
                         }}
                       >
-                        {requestData.declaration_pdf_file_name}
+                        {selectedApplication.declaration_pdf_file_name}
                       </Button>
                     </Flex>
                   )}
 
-                  {certCheckResult === true || (requestData && requestData.cert_check_result === true) ? (
+                  {certCheckResult === true || (selectedApplication && selectedApplication.cert_check_result === true) ? (
                     <CheckCircleOutlined
                       style={{ fontSize: 48, color: 'green', display: certCheckShow, marginBottom: 20 }}
                     />
