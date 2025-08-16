@@ -1,6 +1,8 @@
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import {
   DeleteOutlined,
+  EditOutlined,
+  CloseOutlined,
 } from '@ant-design/icons';
 import {
   Button,
@@ -14,6 +16,7 @@ import {
   Select,
   Space,
   Table,
+  Popconfirm,
   Tooltip,
   message,
 } from 'antd';
@@ -98,49 +101,52 @@ const CWPlacementDrawer = ({
         })
           .then((resp) => {
             console.log('ztsCustomsWarehouseApplication resp: ', resp);
-            setSelectedApplication(resp.data);
-            form.setFieldsValue({
-              purpose: resp.data?.values?.purpose,
-              vehicle: resp.data?.values?.vehicle,
-              driver: resp.data?.values?.driver,
-              terminal: resp.data?.values?.terminal,
-              data_confirm: resp.data?.values?.data_confirm ? "checked" : null,
-              pd_processing_confirm: resp.data?.values?.pd_processing_confirm ? "checked" : null,
-              sign_type_choose: resp.data?.values?.sign_type_choose,
-              comment: resp.data?.values?.comment,
-              income_type: resp.data?.values?.income_type,
-              aav_data: resp.data?.values?.aav_data,
-              container_number: resp.data?.values?.container_number,
-              date: resp.data?.values?.date ? dayjs(resp.data?.values?.date.replace('T', ' ')) : null,
-            });
-            setComment(resp.data?.values?.comment);
-            setIncomeType(resp.data?.values?.income_type);
-            setZavZtu(resp.data?.values?.zav_ztu);
-            if(resp.data.containers) {
-              setCntSelectedData(resp.data.containers);
-              setCntSelectedCount(resp.data.containers.length);
-              setCntTableDisplay('block');
-              setCntCardDisplay('block');
-            }
-            if(resp.data.cargoes) {
-              setCrgSelectedData(resp.data.cargoes);
-              setCrgSelectedCount(resp.data.cargoes.length);
-              setCrgTableDisplay('block');
-              setCrgCardDisplay('block');
-            }
-            if(resp.data.id === undefined) {
-              setShowAddButton(true);
-              setDisabled(false);
+            if(resp.data.length > 0) {
+              setSelectedApplication(resp.data[0]);
+              form.setFieldsValue({
+                purpose: resp.data[0]?.values?.purpose,
+                vehicle: resp.data[0]?.values?.vehicle,
+                driver: resp.data[0]?.values?.driver,
+                terminal: resp.data[0]?.values?.terminal,
+                data_confirm: resp.data[0]?.values?.data_confirm ? "checked" : null,
+                pd_processing_confirm: resp.data[0]?.values?.pd_processing_confirm ? "checked" : null,
+                sign_type_choose: resp.data[0]?.values?.sign_type_choose,
+                comment: resp.data[0]?.values?.comment,
+                income_type: resp.data[0]?.values?.income_type,
+                aav_data: resp.data[0]?.values?.aav_data,
+                container_number: resp.data[0]?.values?.container_number,
+                date: resp.data[0]?.values?.date ? dayjs(resp.data[0]?.values?.date.replace('T', ' ')) : null,
+              });
+              setComment(resp.data[0]?.values?.comment);
+              setIncomeType(resp.data[0]?.values?.income_type);
+              setZavZtu(resp.data[0]?.values?.zav_ztu);
+              if(resp.data[0].containers) {
+                setCntSelectedData(resp.data[0].containers);
+                setCntSelectedCount(resp.data[0].containers.length);
+                setCntTableDisplay('block');
+                setCntCardDisplay('block');
+              }
+              if(resp.data.cargoes) {
+                setCrgSelectedData(resp.data[0].cargoes);
+                setCrgSelectedCount(resp.data[0].cargoes.length);
+                setCrgTableDisplay('block');
+                setCrgCardDisplay('block');
+              }
+              if(resp.data[0].id === undefined) {
+                setShowAddButton(true);
+                setDisabled(false);
+              } else {
+                setShowAddButton(false);
+                setDisabled(true);
+              //  setCertCheckResult(false);
+                setCertCheckResult(resp.data[0].cert_check_result);
+              }
+              setCwDrawerLoading(false);
+              setIsApplicationRecordSelected(true);
             } else {
-              setShowAddButton(false);
-              setDisabled(true);
-          //    setCertCheckResult(false);
-              setCertCheckResult(resp.data.cert_check_result);
-            }
-            setCwDrawerLoading(false);
-            setIsApplicationRecordSelected(true);
-          })
-          .catch(() => console.log('Oops zbrtLastMileDeliveryApplications errors!'));
+              console.log('Oops zbrtLastMileDeliveryApplications no data!')
+            }})
+            .catch(() => console.log('Oops zbrtLastMileDeliveryApplications errors!'));
         // setContainersState();
       } else if (selectedApplication === false) {
         console.log('No selectedApplication: ', selectedApplication);
@@ -220,7 +226,12 @@ const CWPlacementDrawer = ({
 
   const onFinishUpdate = (values) => {
     console.log('values: ', values);
-    values.date = dayjs(values.date).format('YYYY-MM-DDTHH:mm:00');
+    console.log('selectedApplication values: ', selectedApplication.values);
+    const new_values = { ...selectedApplication.values, ...values };
+    console.log("new_values: ", new_values);
+
+  //  values.date = dayjs(values.date).format('YYYY-MM-DDTHH:mm:00');
+
     let DataBag = {
       // declaration_xml_file_name: uplFile?.name,
       // declaration_xml_file_type: uplFile?.type,
@@ -229,13 +240,13 @@ const CWPlacementDrawer = ({
       // declaration_xml_sig_file_type: uplSigFile?.type,
       // declaration_xml_sig_file_base64: sigBase64,
       // cert_check_result: certCheckResult,
-      values: values,
+      values: new_values,
       account_id: selectedApplication.account_id,
     };
     setCwDrawerLoading(true);
     ztsCustomsWarehouseApplication({
       method: 'POST',
-      account_id: selectedApplication.account_id,
+      account_id: requestData.account_id,
       owner_id: kz_account?.data?.id,
       application_id: selectedApplication.id,
       data: DataBag,
@@ -243,6 +254,48 @@ const CWPlacementDrawer = ({
       .then(() => {
         setCwDrawerLoading(false);
         message.info(`Application update successfully sent.`);
+        form.resetFields();
+        setIsCWDrawerVisible(false);
+        setUplFile(false);
+        setUplPDFFile(false);
+        setBase64();
+        setBase64PDF();
+        setUplSigFile(false);
+        setSigBase64();
+  //      setFileSelected('none');
+        setIncomeType(false);
+        setZavZtu(false);
+        setCntSelectedData([]);
+        setCrgSelectedData([]);
+        setComment('');
+        setCntSelectedCount(0);
+        setCntTableDisplay('none');
+        setCntCardDisplay('block');
+        setCrgSelectedCount(0);
+        setCrgTableDisplay('none');
+        setCrgCardDisplay('block');
+        onisCWDrawerVisible();
+        SetAppListState();
+      })
+      .catch((error) => {
+        console.log('Oops zbrtCustomsWarehouseApplication errors: ', error);
+        message.error(`Unknown error`);
+      });
+  };
+
+  const onDelete = () => {
+    console.log('Delete: ', selectedApplication.id);
+    setCwDrawerLoading(true);
+    ztsCustomsWarehouseApplication({
+      method: 'DELETE',
+      account_id: requestData.account_id,
+      owner_id: kz_account?.data?.id,
+      application_id: selectedApplication.id,
+    //  data: DataBag,
+    })
+      .then(() => {
+        setCwDrawerLoading(false);
+        message.info(`Application delete successfully sent.`);
         form.resetFields();
         setIsCWDrawerVisible(false);
         setUplFile(false);
@@ -481,6 +534,63 @@ const CWPlacementDrawer = ({
             onClose={onisCWDrawerVisible}
             open={isCWDrawerVisible}
             loading={cwDrawerLoading}
+            extra={
+              selectedApplication.id ? 
+                <Flex gap='middle'>
+                  {disabled ?
+                    <Tooltip
+                      title={formatMessage({
+                      id: 'core.Edit',
+                      defaultMessage: 'Edit',
+                    })}
+                    >
+                      <Button type='link' icon={<EditOutlined />}
+                        onClick={() => {
+                        console.log("Set Disabled");
+                        setDisabled(false)
+                      }}
+                      />
+                    </Tooltip>
+                    :
+                    <Tooltip
+                      title={formatMessage({
+                      id: 'core.Cancel',
+                      defaultMessage: 'Cancel',
+                    })}
+                    >
+                      <Button type='link' icon={<CloseOutlined />}
+                        onClick={() => {
+                        console.log("Set Disabled");
+                        setDisabled(true)
+                      }}
+                      />
+                    </Tooltip>
+                  }
+                  <Popconfirm
+                    title={formatMessage({
+                      id: 'core.customs_warehouse.deleteTitle',
+                      defaultMessage: 'Confirm deletion of the applicationAre you sure you want to delete this request',
+                    })}
+                    description={formatMessage({
+                      id: 'core.customs_warehouse.deleteDescription',
+                      defaultMessage: 'Are you sure for delete this Application?',
+                    })}
+                    okText="Yes"
+                    cancelText="No"
+                    onConfirm={onDelete}
+                  >
+                    <Tooltip
+                      title={formatMessage({
+                      id: 'core.Delete',
+                      defaultMessage: 'Delete',
+                    })}
+                    >
+                      <Button type='link' icon={<DeleteOutlined />} />
+                    </Tooltip>
+                  </Popconfirm>
+                </Flex>
+                : <></>
+            }
           >
             <Card hoverable className={styles.card} {...cardProps}>
               <Form
@@ -815,23 +925,37 @@ const CWPlacementDrawer = ({
                   </Flex>
                 </Form.Item>
                 <Form.Item shouldUpdate>
-                  {() => (
-                    <Button
-                      type="primary"
-                      htmlType="submit"
-                      disabled={
-                        !(certCheckResult || isSigned) ||
-                        !form.isFieldsTouched(true) ||
-                        !(uplSigFile || isSigned || selectedApplication) ||
-                        !(uplFile || selectedApplication) ||
-                        !uplPDFFile ||
-                        form.getFieldsError().filter(({ errors }) => errors.length).length ||
-                        disabled
-                      }
-                    >
-                      {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
-                    </Button>
-                  )}
+                  { disabled ?
+                    () => (
+                      <Button
+                        type="primary"
+                        htmlType="submit"
+                        disabled={
+                          !(certCheckResult || isSigned) ||
+                          !form.isFieldsTouched(true) ||
+                          !(uplSigFile || isSigned || selectedApplication) ||
+                          !(uplFile || selectedApplication) ||
+                          !uplPDFFile ||
+                          form.getFieldsError().filter(({ errors }) => errors.length).length
+                        }
+                      >
+                        {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
+                      </Button>
+                    )
+                    :
+                    () => (
+                      <Button
+                        type="primary"
+                        htmlType="submit"
+                        disabled={
+                        //  !form.isFieldsTouched(true) ||
+                          form.getFieldsError().filter(({ errors }) => errors.length).length                      
+                        }
+                      >
+                        {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
+                      </Button>
+                    )
+                  }
                 </Form.Item>
               </Form>
             </Card>

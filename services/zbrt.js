@@ -1262,6 +1262,13 @@ export function ztsCustomsWarehouseApplication(params) {
   );
 }
 
+export function ztsCustomsWarehouseApplicationAttachment(params) {
+  return kzRequest(
+    `${accountsUrl(params)}/zts_customs_warehouse_applications/${params.application_id}?filename=${params.filename}`,
+    params,
+  );
+}
+
 export function zbrtCustomsWarehouseCrypto(params) {
   return kzRequest(`${accountsUrl(params)}/zcrypto/crypto`, params);
 }

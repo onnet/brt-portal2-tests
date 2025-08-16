@@ -184,6 +184,72 @@ const cw_placement = (props) => {
     },
   ];
 
+  const statuses = [
+    {
+      value: 'created',
+      label: formatMessage({
+        id: 'core.customs_warehouse.created',
+        defaultMessage: 'Created',
+      }),
+      key: 'created',
+      color: 'lightyellow'
+    },
+    {
+      value: 'sended',
+      label: formatMessage({
+        id: 'core.customs_warehouse.sended',
+        defaultMessage: 'Sended',
+      }),
+      key: 'sended',
+      color: 'lightping'
+    },
+    {
+      value: 'confirmed',
+      label: formatMessage({
+        id: 'core.customs_warehouse.confirmed',
+        defaultMessage: 'Confirmed',
+      }),
+      key: 'confirmed',
+      color: 'lightgray'
+    },
+    {
+      value: 'waiting',
+      label: formatMessage({
+        id: 'core.customs_warehouse.waiting',
+        defaultMessage: 'Waiting',
+      }),
+      key: 'waiting',
+      color: 'lightgreen'
+    },
+    {
+      value: 'ready',
+      label: formatMessage({
+        id: 'core.customs_warehouse.ready',
+        defaultMessage: 'Ready',
+      }),
+      key: 'ready',
+      color: 'green'
+    },
+    {
+      value: 'finished',
+      label: formatMessage({
+        id: 'core.customs_warehouse.finished',
+        defaultMessage: 'Finished',
+      }),
+      key: 'finished',
+      color: 'darkgreen'
+    },
+    {
+      value: 'deleted',
+      label: formatMessage({
+        id: 'core.customs_warehouse.deleted',
+        defaultMessage: 'Deleted',
+      }),
+      key: 'deleted',
+      color: 'red'
+    },
+  ];
+
   const DateNow = new Date();
   const [filteredInfo, setFilteredInfo] = useState({
     application_state: ['filter'],
@@ -280,9 +346,18 @@ const cw_placement = (props) => {
     {
       title: formatMessage({ id: 'core.Application_state', defaultMessage: 'State' }),
       key: 'application_state',
-      render: (text, record) => (
-        <span>{record.application_state ? record.application_state : ''}</span>
-      ),
+      render: (text, record) => {
+        const localStatuses = statuses.filter((val) => val.key === record.application_state);
+        if(localStatuses.length>0)
+          return {
+            props: {
+              style: { background: localStatuses[0].color }
+            },
+            children: localStatuses[0].label
+          };
+        else
+          return record.application_state;
+      },
       //  filteredValue: filteredInfo.application_state || null,
       //  onFilter: (value, record) => {
       //    return !(
@@ -291,6 +366,13 @@ const cw_placement = (props) => {
       //    );
       //  },
       align: 'center',
+      style: (text, record) => {
+        const localStatuses = statuses.filter((val) => val.key === record.application_state);
+        if(localStatuses.length>0)
+          return {backgroundColor: localStatuses[0].color};
+        else
+          return {backgroundColor: 'white'};
+      }
     },
     {
       title: '',
