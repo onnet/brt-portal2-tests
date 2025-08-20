@@ -561,6 +561,8 @@ export default {
     'You must agree to the processing of personal data.',
   'core.CustomsWarehouse': 'Customs Warehouse Requests',
   'core.customs_warehouse.operations': 'Conducting warehouse operations',
+  'core.customs_warehouse.Marking': 'Marking',
+  'core.customs_warehouse.Storage': 'Storage',
   'core.customs_warehouse.Change_of_owner': 'Change of ownership',
   'core.customs_warehouse.preparing_goods': 'Preparing goods for further procedure',
   'core.customs_warehouse.long_storage': 'Long-term storage',

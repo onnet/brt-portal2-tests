@@ -449,6 +449,8 @@ export default {
   'core.customs_warehouse.pd_processing_confirm_error':
     'Вы должны дать согласие на обработку персональных данных.',
   'core.customs_warehouse.operations': 'Проведение складских операций',
+  'core.customs_warehouse.Marking': 'Маркировка',
+  'core.customs_warehouse.Storage': 'Хранение',
   'core.customs_warehouse.Change_of_owner': 'Смена собственника',
   'core.customs_warehouse.preparing_goods': 'Подготовка товаров к дальнейшей процедуре',
   'core.customs_warehouse.long_storage': 'Длительное хранение',
