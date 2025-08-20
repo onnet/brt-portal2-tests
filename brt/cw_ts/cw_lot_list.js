@@ -5,9 +5,8 @@ import { Fragment, useEffect, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
 
-import { zbrtContainers } from '@/pages/brt-portal/services/zbrt';
-import { ztsLots, } from '../../services/zts';
 import { PageContainer } from '@ant-design/pro-components';
+import { ztsLots } from '../../services/zts';
 import PageContainerExtra from '../components/PageContainerExtra';
 import PageContainerSubTitle from '../components/PageContainerSubTitle';
 
@@ -17,10 +16,8 @@ import styles from '@/pages/brt-portal/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import { dateToGregorian } from '@/pages/brt-portal/utils/subroutine';
 import BRTChildrenTable from '../components/BRTChildrenTable';
-import ContainerDrawer from './LotDrawer';
-import DownloadCntListCSV from '../components/DownloadCntListCSV';
-import DownloadCntListPDF from '../components/DownloadCntListPDF';
 import { columns } from './columns_at_cw';
+import ContainerDrawer from './LotDrawer';
 
 const BRTContainers = (props) => {
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });

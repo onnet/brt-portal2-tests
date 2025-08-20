@@ -1,24 +1,9 @@
-import FileSignatureCryptoPro from './cryptopro_sign';
-import {
-  CheckCircleOutlined,
-  CloseCircleOutlined,
-  UploadOutlined,
-} from '@ant-design/icons';
-import {
-  Button,
-  Checkbox,
-  Flex,
-  Form,
-  message,
-  Radio,
-  Spin,
-  Upload,
-} from 'antd';
-import {
-  zbrtCustomsWarehouseCrypto,
-} from '../../services/zbrt';
+import { CheckCircleOutlined, CloseCircleOutlined, UploadOutlined } from '@ant-design/icons';
+import { Button, Checkbox, Flex, Form, message, Radio, Spin, Upload } from 'antd';
 import { useEffect, useState } from 'react';
 import { connect, useIntl } from 'umi';
+import { zbrtCustomsWarehouseCrypto } from '../../services/zbrt';
+import FileSignatureCryptoPro from './cryptopro_sign';
 import DownloadMsgAtt from './DownloadMsgAtt';
 
 const SingAndFilesBlock = ({
@@ -47,30 +32,27 @@ const SingAndFilesBlock = ({
   const [signTypeChoose, setSignTypeChoose] = useState();
 
   useEffect(() => {
-      if (
-        uplFile !== false &&
-        uplSigFile !== false &&
-        base64 !== undefined &&
-        sigBase64 !== undefined
-      ) {
-        console.log("cryptoRequests");
-        cryptoRequests();
-      } else {
-        console.log("Not cryptoRequests");
-        setCertCheckShow('none');
-        setCertCheckResult(false);
-      }
-    }, [uplFile, uplSigFile, base64, sigBase64]);
+    if (
+      uplFile !== false &&
+      uplSigFile !== false &&
+      base64 !== undefined &&
+      sigBase64 !== undefined
+    ) {
+      console.log('cryptoRequests');
+      cryptoRequests();
+    } else {
+      console.log('Not cryptoRequests');
+      setCertCheckShow('none');
+      setCertCheckResult(false);
+    }
+  }, [uplFile, uplSigFile, base64, sigBase64]);
 
   useEffect(() => {
-      if (
-        selectedApplication &&
-        selectedApplication.cert_check_result
-      ) {
-        console.log("useEffect selectedApplication");
-        setCertCheckShow('block');
-      }
-    }, [selectedApplication]);
+    if (selectedApplication && selectedApplication.cert_check_result) {
+      console.log('useEffect selectedApplication');
+      setCertCheckShow('block');
+    }
+  }, [selectedApplication]);
 
   const signReset = () => {
     if (!selectedApplication.id) {
@@ -78,8 +60,8 @@ const SingAndFilesBlock = ({
       setCertCheckResult(false);
       setSignTypeChoose();
     }
-//    setCertCheckResult(record.cert_check_result);
-//    setCertCheckShow('block');
+    //    setCertCheckResult(record.cert_check_result);
+    //    setCertCheckShow('block');
   };
 
   const upload_props = {
@@ -218,10 +200,7 @@ const SingAndFilesBlock = ({
                     className={'declaration_sig_file_class'}
                     beforeUpload={(sig_file) => {
                       const type = sig_file.name.split('.');
-                      if (
-                        sig_file.type === 'text/sig' ||
-                        type[type.length - 1] === 'sig'
-                      ) {
+                      if (sig_file.type === 'text/sig' || type[type.length - 1] === 'sig') {
                         setUplSigFile(sig_file);
                         const sig_reader = new FileReader();
                         sig_reader.onload = (e) => {
@@ -352,8 +331,7 @@ const SingAndFilesBlock = ({
                       new Error(
                         formatMessage({
                           id: 'core.customs_warehouse.confirm_error',
-                          defaultMessage:
-                            'You must confirm that the data provided is accurate.',
+                          defaultMessage: 'You must confirm that the data provided is accurate.',
                         }),
                       ),
                     );
@@ -371,43 +349,41 @@ const SingAndFilesBlock = ({
           </Form.Item>
         </Flex>
       ) : (
-        <Flex vertical justify='flex-start' style={{marginBottom: 20}}>
+        <Flex vertical justify="flex-start" style={{ marginBottom: 20 }}>
           <DownloadMsgAtt
             account_id={child_account?.data?.id || kz_account?.data?.id}
             doc_id={selectedApplication.id}
             filename={selectedApplication.declaration_xml_file_name}
-            file='declaration_xml_file_base64'
+            file="declaration_xml_file_base64"
             content_type={selectedApplication.declaration_xml_file_type}
-        //    filebase64={selectedApplication.declaration_xml_file_base64}
+            //    filebase64={selectedApplication.declaration_xml_file_base64}
           />
           <DownloadMsgAtt
             account_id={child_account?.data?.id || kz_account?.data?.id}
             doc_id={selectedApplication.id}
             filename={selectedApplication.declaration_pdf_file_name}
-            file='declaration_pdf_file_base64'
+            file="declaration_pdf_file_base64"
             content_type={selectedApplication.declaration_pdf_file_type}
-        //    filebase64={selectedApplication.declaration_pdf_file_base64}
+            //    filebase64={selectedApplication.declaration_pdf_file_base64}
           />
         </Flex>
       )}
 
-      {certCheckResult === true || (selectedApplication && selectedApplication.cert_check_result === true) ? (
+      {certCheckResult === true ||
+      (selectedApplication && selectedApplication.cert_check_result === true) ? (
         <CheckCircleOutlined
           style={{ fontSize: 48, color: 'green', display: certCheckShow, marginBottom: 20 }}
         />
       ) : certCheckShow === 'none' ? (
         <Spin style={{ display: spinShow }} />
       ) : (
-        <CloseCircleOutlined
-          style={{ fontSize: 48, color: 'red', display: certCheckShow }}
-        />
+        <CloseCircleOutlined style={{ fontSize: 48, color: 'red', display: certCheckShow }} />
       )}
     </Flex>
-  )
-}
+  );
+};
 
-export default connect(
-  ({ kz_account, child_account }) => ({
-    kz_account, child_account,
-  }),
-)(SingAndFilesBlock);
+export default connect(({ kz_account, child_account }) => ({
+  kz_account,
+  child_account,
+}))(SingAndFilesBlock);

@@ -1,29 +1,18 @@
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
-import {
-  InfoCircleOutlined,
-  PlusCircleOutlined,
-} from '@ant-design/icons';
+import { InfoCircleOutlined, PlusCircleOutlined } from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
-import {
-  App,
-  Card,
-  DatePicker,
-  Radio,
-  Table,
-} from 'antd';
-import { Fragment, useEffect, useState } from 'react';
-import Moment from 'react-moment';
+import { App, Card, DatePicker, Radio, Table } from 'antd';
 import dayjs from 'dayjs';
 import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
+import { Fragment, useEffect, useState } from 'react';
+import Moment from 'react-moment';
+import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
+import { ztsCustomsWarehouseApplications } from '../../services/zbrt';
 import PageContainerExtra from '../components/PageContainerExtra';
 import PageContainerSubTitle from '../components/PageContainerSubTitle';
-import { useMediaQuery } from 'react-responsive';
-import {
-  ztsCustomsWarehouseApplications,
-} from '../../services/zbrt';
 import styles from '../style.less';
 
 import CWRemovalDrawer from './CWRemovalDrawer';
@@ -34,8 +23,8 @@ const cw_removal = (props) => {
   const { settings, kz_account, child_account, brt_child_account } = props;
   const { formatMessage } = useIntl();
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
-  
-//  const [, forceUpdate] = useState();
+
+  //  const [, forceUpdate] = useState();
   const [dataSourceApp, setDataSourceApp] = useState([]);
   const [dataSourceAppAll, setDataSourceAppAll] = useState([]);
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
@@ -46,13 +35,12 @@ const cw_removal = (props) => {
   const [requestDataCount, setRequestDataCount] = useState(0);
 
   const [isCWDrawerVisible, setIsCWDrawerVisible] = useState(false);
-//  const [isRequestDetailsDrawerVisible, setIsRequestDetailsDrawerVisible] = useState(false);
-  
+  //  const [isRequestDetailsDrawerVisible, setIsRequestDetailsDrawerVisible] = useState(false);
+
   useEffect(() => {
     if (kz_account.data) SetAppListState();
   }, [kz_account, child_account, createdTo, createdFrom]);
 
-  
   useEffect(() => {
     if (showAll) setDataSourceApp(dataSourceAppAll);
     else
@@ -62,16 +50,16 @@ const cw_removal = (props) => {
         ),
       );
   }, [showAll]);
-  
+
   const inputStyle = { maxWidth: '11em' };
 
   const onisCWDrawerVisible = () => {
     //  setIsRequestDetailsDrawerVisible(false);
     setIsCWDrawerVisible(false);
     setRequestData(false);
-    setRequestDataCount(0)
+    setRequestDataCount(0);
   };
-  
+
   function SetAppListState() {
     setDataSourceLoading(true);
     ztsCustomsWarehouseApplications({
@@ -79,12 +67,12 @@ const cw_removal = (props) => {
       method: 'GET',
       created_to: dateToGregorian(createdTo.toDate()),
       created_from: dateToGregorian(createdFrom.toDate()),
-      type: 'removal'
+      type: 'removal',
     })
       .then((resp) => {
         console.log('zbrtCustomsWarehouseApplications resp: ', resp);
         setRequestData(false);
-        setRequestDataCount(0)
+        setRequestDataCount(0);
         setDataSourceAppAll(resp.data);
         setDataSourceApp(
           resp.data.filter(
@@ -102,7 +90,7 @@ const cw_removal = (props) => {
       setCreatedTo(value[1].endOf('day'));
     }
   }
-  
+
   dayjs.extend(utc);
   dayjs.extend(timezone);
 
@@ -192,7 +180,7 @@ const cw_removal = (props) => {
         defaultMessage: 'Created',
       }),
       key: 'created',
-      color: 'lightyellow'
+      color: 'lightyellow',
     },
     {
       value: 'sended',
@@ -201,7 +189,7 @@ const cw_removal = (props) => {
         defaultMessage: 'Sended',
       }),
       key: 'sended',
-      color: 'lightping'
+      color: 'lightping',
     },
     {
       value: 'confirmed',
@@ -210,7 +198,7 @@ const cw_removal = (props) => {
         defaultMessage: 'Confirmed',
       }),
       key: 'confirmed',
-      color: 'lightgray'
+      color: 'lightgray',
     },
     {
       value: 'waiting',
@@ -219,7 +207,7 @@ const cw_removal = (props) => {
         defaultMessage: 'Waiting',
       }),
       key: 'waiting',
-      color: 'lightgreen'
+      color: 'lightgreen',
     },
     {
       value: 'ready',
@@ -228,7 +216,7 @@ const cw_removal = (props) => {
         defaultMessage: 'Ready',
       }),
       key: 'ready',
-      color: 'green'
+      color: 'green',
     },
     {
       value: 'finished',
@@ -237,7 +225,7 @@ const cw_removal = (props) => {
         defaultMessage: 'Finished',
       }),
       key: 'finished',
-      color: 'darkgreen'
+      color: 'darkgreen',
     },
     {
       value: 'deleted',
@@ -246,7 +234,7 @@ const cw_removal = (props) => {
         defaultMessage: 'Deleted',
       }),
       key: 'deleted',
-      color: 'red'
+      color: 'red',
     },
   ];
 
@@ -282,9 +270,7 @@ const cw_removal = (props) => {
       defaultSortOrder: ['descend'],
       filteredValue: filteredInfo.created || null,
       onFilter: (value, record) => {
-        if (
-          record?.created < value
-        ) {
+        if (record?.created < value) {
           return false;
         } else {
           return true;
@@ -312,11 +298,11 @@ const cw_removal = (props) => {
       key: 'income_type',
       align: 'center',
       render: (text, record) => {
-        const localATW_Income_Options = ATW_Income_Options.filter((val) => val.key === record.values.income_type);
-        if(localATW_Income_Options.length>0)
-          return localATW_Income_Options[0].label;
-        else
-          return record.values.income_type;
+        const localATW_Income_Options = ATW_Income_Options.filter(
+          (val) => val.key === record.values.income_type,
+        );
+        if (localATW_Income_Options.length > 0) return localATW_Income_Options[0].label;
+        else return record.values.income_type;
       },
     },
     {
@@ -327,12 +313,12 @@ const cw_removal = (props) => {
       key: 'purpose',
       align: 'center',
       render: (text, record) => {
-        ATW_Target_Options
-        const localATW_Target_Options = ATW_Target_Options.filter((val) => val.key === record.values.purpose);
-        if(localATW_Target_Options.length>0)
-        return localATW_Target_Options[0].label;
-      else
-        return record.values.purpose;
+        ATW_Target_Options;
+        const localATW_Target_Options = ATW_Target_Options.filter(
+          (val) => val.key === record.values.purpose,
+        );
+        if (localATW_Target_Options.length > 0) return localATW_Target_Options[0].label;
+        else return record.values.purpose;
       },
     },
     {
@@ -348,15 +334,14 @@ const cw_removal = (props) => {
       key: 'application_state',
       render: (text, record) => {
         const localStatuses = statuses.filter((val) => val.key === record.application_state);
-        if(localStatuses.length>0)
+        if (localStatuses.length > 0)
           return {
             props: {
-              style: { background: localStatuses[0].color }
+              style: { background: localStatuses[0].color },
             },
-            children: localStatuses[0].label
+            children: localStatuses[0].label,
           };
-        else
-          return record.application_state;
+        else return record.application_state;
       },
       //  filteredValue: filteredInfo.application_state || null,
       //  onFilter: (value, record) => {
@@ -368,11 +353,9 @@ const cw_removal = (props) => {
       align: 'center',
       style: (text, record) => {
         const localStatuses = statuses.filter((val) => val.key === record.application_state);
-        if(localStatuses.length>0)
-          return {backgroundColor: localStatuses[0].color};
-        else
-          return {backgroundColor: 'white'};
-      }
+        if (localStatuses.length > 0) return { backgroundColor: localStatuses[0].color };
+        else return { backgroundColor: 'white' };
+      },
     },
     {
       title: '',
@@ -382,7 +365,7 @@ const cw_removal = (props) => {
           style={{ color: settings.primaryColor, marginLeft: '1em' }}
           onClick={() => {
             setRequestData(record);
-            setRequestDataCount(1)
+            setRequestDataCount(1);
             setIsCWDrawerVisible(true);
           }}
         />
@@ -494,8 +477,8 @@ const cw_removal = (props) => {
               }
             />
           </Card>
-          { isCWDrawerVisible ? 
-            <CWRemovalDrawer 
+          {isCWDrawerVisible ? (
+            <CWRemovalDrawer
               requestData={requestData}
               requestDataCount={requestDataCount}
               isCWDrawerVisible={isCWDrawerVisible}
@@ -504,11 +487,11 @@ const cw_removal = (props) => {
               ATW_Target_Options={ATW_Target_Options}
               ATW_Income_Options={ATW_Income_Options}
               SetAppListState={SetAppListState}
-//              setIsRequestDetailsDrawerVisible={setIsRequestDetailsDrawerVisible}
+              //              setIsRequestDetailsDrawerVisible={setIsRequestDetailsDrawerVisible}
             />
-            :
+          ) : (
             <></>
-          }
+          )}
         </Fragment>
       </PageContainer>
     </App>

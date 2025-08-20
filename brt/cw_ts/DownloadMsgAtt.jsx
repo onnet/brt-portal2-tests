@@ -1,11 +1,8 @@
-import { zbrtMessagesAtt } from '@/pages/brt-portal/services/zbrt';
 import { DownloadOutlined } from '@ant-design/icons';
 import { Button } from 'antd';
-import { useState } from 'react';
 import download from 'downloadjs';
-import {
-  ztsCustomsWarehouseApplicationAttachment,
-} from '../../services/zbrt';
+import { useState } from 'react';
+import { ztsCustomsWarehouseApplicationAttachment } from '../../services/zbrt';
 
 const DownloadMsgAtt = (props) => {
   const [isLoading, setIsLoading] = useState(false);
@@ -15,7 +12,7 @@ const DownloadMsgAtt = (props) => {
     doc_id,
     filename,
     file,
-  //  filebase64,
+    //  filebase64,
     content_type,
   } = props;
 
@@ -28,8 +25,8 @@ const DownloadMsgAtt = (props) => {
       filename: file,
     })
       .then((resp) => {
-      //  console.log('ztsCustomsWarehouseApplicationAttachment resp: ', resp);
-      //  console.log('ztsCustomsWarehouseApplicationAttachment resp: ', resp.data?.filebase64);
+        //  console.log('ztsCustomsWarehouseApplicationAttachment resp: ', resp);
+        //  console.log('ztsCustomsWarehouseApplicationAttachment resp: ', resp.data?.filebase64);
         const byteCharacters = atob(resp.data?.filebase64);
         const byteNumbers = new Array(byteCharacters.length);
         for (let i = 0; i < byteCharacters.length; i++) {
@@ -49,13 +46,13 @@ const DownloadMsgAtt = (props) => {
 
   return (
     <Button
-      style={{justifyContent: 'flex-start'}}
+      style={{ justifyContent: 'flex-start' }}
       type="link"
       shape="circle"
       icon={<DownloadOutlined />}
       loading={isLoading}
       onClick={() => {
-        downloadDoc()
+        downloadDoc();
       }}
     >
       {filename}

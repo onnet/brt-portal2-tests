@@ -1,35 +1,7 @@
-import {
-  CloudDownloadOutlined,
-  DeleteOutlined,
-  IssuesCloseOutlined,
-  PlusCircleOutlined,
-  ReloadOutlined,
-} from '@ant-design/icons';
-import {
-  Button,
-  Card,
-  Col,
-  Collapse,
-  DatePicker,
-  Drawer,
-  Flex,
-  Input,
-  Popconfirm,
-  Popover,
-  Row,
-  Select,
-  Space,
-  Switch,
-  Table,
-  Timeline,
-  Tooltip,
-  message,
-} from 'antd';
+import { Card, Collapse, Drawer, message } from 'antd';
 import dayjs from 'dayjs';
-import * as _ from 'lodash';
-import { Fragment, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import ReactJson from 'react-json-view';
-import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
 
@@ -37,15 +9,13 @@ import { ztsLot } from '../../services/zts';
 
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps, reactJsonProps } from '@/pages/brt-portal/utils/props';
-import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 
 const { Panel } = Collapse;
 const dateFormat = 'YYYY-MM-DD';
 
 const LotDrawer = (props) => {
   const [isActionDrawerVisible, setIsActionDrawerVisible] = useState(false);
-  const [isRatesDrawerEditLotServices, setIsRatesDrawerEditLotServices] =
-    useState(false);
+  const [isRatesDrawerEditLotServices, setIsRatesDrawerEditLotServices] = useState(false);
   const [expDataSourceLoading, setExpDataSourceLoading] = useState(false);
   const [servicesLoading, setServicesLoading] = useState(false);
   const [selectedAction, setSelectedAction] = useState(false);
@@ -138,9 +108,7 @@ const LotDrawer = (props) => {
       }
     : null;
 
-  const collapse_items = [item8].filter(
-    (element) => element,
-  );
+  const collapse_items = [item8].filter((element) => element);
 
   return (
     <>

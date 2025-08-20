@@ -1009,5 +1009,4 @@ export default {
   'zts.LotId': 'Партия',
   'zts.Declaration': 'Декларация',
   'zts.Goods_at_cw': 'Товары на таможенном складе',
-
 };

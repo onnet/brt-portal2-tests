@@ -1,10 +1,6 @@
 import { gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
-import { TruckOutlined } from '@ant-design/icons';
-import { Button } from 'antd';
-import numeral from 'numeral';
 import Moment from 'react-moment';
 import { getDvaApp } from 'umi';
-import { mk_seals } from '../utils/subroutines';
 
 const redux_state = getDvaApp()._store.getState();
 
@@ -30,11 +26,7 @@ export const columns = (onDrawerOpen, onDrawerDeliveryOpen, setDrawerLoading, fo
     title: formatMessage({ id: 'zts.Declaration', defaultMessage: 'Declaration' }),
     key: 'declaration',
     align: 'center',
-    render: (text, record) => (
-	    <div>
-      {record.Declaration}
-	    </div>
-      ),
+    render: (text, record) => <div>{record.Declaration}</div>,
   },
   {
     title: formatMessage({ id: 'core.Date', defaultMessage: 'Date' }),
@@ -43,9 +35,7 @@ export const columns = (onDrawerOpen, onDrawerDeliveryOpen, setDrawerLoading, fo
     align: 'center',
     render: (text, record) =>
       record.pvt_created ? (
-        <Moment format="DD.MM.YYYY HH:mm">
-          {gregorianToDate(record.pvt_created)}
-        </Moment>
+        <Moment format="DD.MM.YYYY HH:mm">{gregorianToDate(record.pvt_created)}</Moment>
       ) : (
         'no_date'
       ),
