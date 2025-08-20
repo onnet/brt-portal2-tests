@@ -646,7 +646,6 @@ const СustomsWarehouse = (props) => {
                           style={{ maxWidth: 400 }}
                           beforeUpload={(file) => {
                             if (file.type === 'text/xml') {
-                              //    if (file.type !== 'text/xml') {
                               console.log('ItIS XML');
                               setUplFile(file);
                               const reader = new FileReader();
@@ -656,8 +655,6 @@ const СustomsWarehouse = (props) => {
                               };
                               reader.readAsDataURL(file);
                               return false;
-                              //              parser = new DOMParser();
-                              //xmlDoc = parser.parseFromString(text,"text/xml");
                             } else {
                               message.error(`${file.name} is not a XML file`);
                               return Upload.LIST_IGNORE;
@@ -874,9 +871,9 @@ const СustomsWarehouse = (props) => {
                       type="primary"
                       htmlType="submit"
                       disabled={
-                        !(certCheckResult || isSigned) ||
+                        //!(certCheckResult || isSigned) ||
                         //    !form.isFieldsTouched(true) ||
-                        !(uplSigFile || isSigned || requestData) ||
+                        //!(uplSigFile || isSigned || requestData) ||
                         !(uplFile || requestData) ||
                         form.getFieldsError().filter(({ errors }) => errors.length).length
                       }

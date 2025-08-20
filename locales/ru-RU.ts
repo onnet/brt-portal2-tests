@@ -33,6 +33,7 @@ export default {
   'menu.accounts.cw_ts.cw_issue': 'Выдача',
   'menu.accounts.cw_ts.cw_marking': 'Маркировка',
   'menu.accounts.cw_ts.cw_inspection_survey': 'Досмотр/Oсмотр',
+  'menu.accounts.cw_ts.cw_lot_list': 'Товары',
   'core.Cargoes': 'Грузы',
   'core.Cargo': 'Груз',
   'core.Cargo_changes_log': 'История корректировок',
@@ -1003,4 +1004,10 @@ export default {
   'core.reply_on_comment_btn': 'Ответить на комментарий',
   'core.add_telegram_btn_link': 'Ссылка для Десктоп приложения Телеграм',
   'core.tree_mode': ' Древо',
+
+  'zts.Lot': 'Партия',
+  'zts.LotId': 'Партия',
+  'zts.Declaration': 'Декларация',
+  'zts.Goods_at_cw': 'Товары на таможенном складе',
+
 };

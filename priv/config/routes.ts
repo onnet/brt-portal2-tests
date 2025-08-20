@@ -208,6 +208,11 @@ export default [
             path: '/int/brt/cw_ts/cw_inspection_survey',
             component: './brt-portal/brt/cw_ts/cw_inspection_survey',
           },
+          {
+            name: 'cw_lot_list',
+            path: '/int/brt/cw_ts/lot_list',
+            component: './brt-portal/brt/cw_ts/cw_lot_list',
+          },
         ],
       },
       {

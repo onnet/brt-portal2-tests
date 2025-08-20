@@ -37,6 +37,7 @@ export default {
   'menu.accounts.cw_ts.cw_issue': 'Issue',
   'menu.accounts.cw_ts.cw_marking': 'Marking',
   'menu.accounts.cw_ts.cw_inspection_survey': 'Inspection/Survey',
+  'menu.accounts.cw_ts.cw_lot_list': 'Goods',
   'core.Cargoes': 'Cargoes',
   'core.Cargo': 'Cargo',
   'core.Cargo_changes_log': 'Cargo Changes Log',
@@ -1075,4 +1076,9 @@ export default {
   'core.reply_on_comment_btn': 'Reply on comment',
   'core.add_telegram_btn_link': 'Link for Desktop Telegram Application',
   'core.tree_mode': ' Tree',
+
+  'zts.Lot': 'Lot',
+  'zts.LotId': 'LotId',
+  'zts.Declaration': 'Declaration',
+  'zts.Goods_at_cw': 'Goods at customs warehouse',
 };
