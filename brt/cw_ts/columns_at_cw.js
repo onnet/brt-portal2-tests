@@ -10,7 +10,7 @@ const redux_state = getDvaApp()._store.getState();
 
 export const columns = (onDrawerOpen, onDrawerDeliveryOpen, setDrawerLoading, formatMessage) => [
   {
-    title: formatMessage({ id: 'core.Container', defaultMessage: 'Container' }),
+    title: formatMessage({ id: 'zts.LotId', defaultMessage: 'LotId' }),
     dataIndex: '_id',
     key: '_id',
     render: (text, record) => (

@@ -1077,6 +1077,7 @@ export default {
   'core.add_telegram_btn_link': 'Link for Desktop Telegram Application',
   'core.tree_mode': ' Tree',
 
+  'zts.LotId': 'LotId',
   'zts.Declaration': 'Declaration',
   'zts.Goods_at_cw': 'Goods at customs warehouse',
 };
