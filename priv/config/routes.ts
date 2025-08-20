@@ -140,6 +140,20 @@ export default [
           },
         ],
       },
+
+      {
+        name: 'cw_goods',
+        path: '/int/brt/cw_goods',
+        authority: ['brt_child_selected'],
+        routes: [
+          {
+            name: 'at_cw',
+            path: '/int/brt/cw_goods/lot_list',
+            component: './brt-portal/brt/cw_ts/cw_lot_list',
+          },
+        ],
+      },
+
       {
         path: '/int/brt/applications',
         name: 'applications',
@@ -207,12 +221,6 @@ export default [
             name: 'cw_inspection_survey',
             path: '/int/brt/cw_ts/cw_inspection_survey',
             component: './brt-portal/brt/cw_ts/cw_inspection_survey',
-          },
-          {
-            name: 'cw_lot_list',
-            authority: ['brt_child_selected'],
-            path: '/int/brt/cw_ts/lot_list',
-            component: './brt-portal/brt/cw_ts/cw_lot_list',
           },
         ],
       },
