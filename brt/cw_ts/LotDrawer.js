@@ -44,12 +44,12 @@ const dateFormat = 'YYYY-MM-DD';
 
 const LotDrawer = (props) => {
   const [isActionDrawerVisible, setIsActionDrawerVisible] = useState(false);
-  const [isRatesDrawerEditContainerServices, setIsRatesDrawerEditContainerServices] =
+  const [isRatesDrawerEditLotServices, setIsRatesDrawerEditLotServices] =
     useState(false);
   const [expDataSourceLoading, setExpDataSourceLoading] = useState(false);
   const [servicesLoading, setServicesLoading] = useState(false);
   const [selectedAction, setSelectedAction] = useState(false);
-  const [selectedContainer, setSelectedContainer] = useState(false);
+  const [selectedLot, setSelectedLot] = useState(false);
   const [predictionDate, setPredictionDate] = useState(dayjs().startOf('day'));
   const [openManualServicesSwitch, setOpenManualServicesSwitch] = useState(false);
   const [disabled, setDisabled] = useState(true);
@@ -62,7 +62,7 @@ const LotDrawer = (props) => {
     maybe_account_id,
     brt_child_account,
     authority,
-    selectedContainerId,
+    selectedLotId,
     onDrawerClose,
     isCntDrawerVisible,
   } = props;
@@ -71,49 +71,49 @@ const LotDrawer = (props) => {
   const { formatMessage } = useIntl();
 
   useEffect(() => {
-    console.log('Inside useEffect selectedContainer', selectedContainer);
-    console.log('Inside useEffect selectedContainerId', selectedContainerId);
-    if (kz_account.data && selectedContainerId) {
+    console.log('Inside useEffect selectedLot', selectedLot);
+    console.log('Inside useEffect selectedLotId', selectedLotId);
+    if (kz_account.data && selectedLotId) {
       console.log('Inside useEffect 2');
       setLotState();
     }
-  }, [kz_account, brt_child_account, child_account, selectedContainerId]);
+  }, [kz_account, brt_child_account, child_account, selectedLotId]);
 
   function setLotState() {
-    console.log('Inside setLotState selectedLotId:', selectedContainerId);
+    console.log('Inside setLotState selectedLotId:', selectedLotId);
     setAdjustmentsHistory();
     ztsLot({
       account_id: child_account.data?.id ? child_account.data?.id : maybe_account_id,
-      lot_id: selectedContainerId,
+      lot_id: selectedLotId,
       method: 'GET',
     })
       .then((cnt_resp) => {
-        console.log('setContainerState zbrtContainer resp: ', cnt_resp);
-        setSelectedContainer(cnt_resp.data);
+        console.log('setLotState zbrtLot resp: ', cnt_resp);
+        setSelectedLot(cnt_resp.data);
       })
       .catch(() => {
         console.log('Oops errors!');
-        setSelectedContainer(false);
+        setSelectedLot(false);
       });
   }
 
   function btn_sync_container_with_tos() {
-    console.log('btn_sync_container_with_tos selectedContainerId: ', selectedContainerId);
-    zbrtSyncContainerWithTOS({
+    console.log('btn_sync_container_with_tos selectedLotId: ', selectedLotId);
+    zbrtSyncLotWithTOS({
       method: 'PUT',
       account_id: child_account.data?.id ? child_account.data?.id : maybe_account_id,
-      cnt_id: selectedContainerId,
+      cnt_id: selectedLotId,
       data: {
-        cnt_id: selectedContainerId,
+        cnt_id: selectedLotId,
       },
     })
       .then((res) => {
-        console.log('zbrtSyncContainerWithTOS res: ', res);
+        console.log('zbrtSyncLotWithTOS res: ', res);
         if (!(res.status === 'success')) message.error('Something went wrong!');
-        setContainerState();
+        setLotState();
       })
       .catch(() => {
-        console.log('Oops zbrtSyncContainerWithTOS errors!');
+        console.log('Oops zbrtSyncLotWithTOS errors!');
         message.error('Something went wrong!');
       });
   }
@@ -132,7 +132,7 @@ const LotDrawer = (props) => {
         }),
         children: (
           <Card hoverable className={styles.card} {...cardProps} key="cntservices">
-            <Card.Meta description={<ReactJson src={selectedContainer} {...reactJsonProps} />} />
+            <Card.Meta description={<ReactJson src={selectedLot} {...reactJsonProps} />} />
           </Card>
         ),
       }
@@ -146,11 +146,11 @@ const LotDrawer = (props) => {
     <>
       <Drawer
         title={
-          selectedContainer ? (
+          selectedLot ? (
             <>
               <b style={{ color: settings.primaryColor }}>
-                {`${formatMessage({ id: 'core.Container', defaultMessage: 'Container' })}: `}
-                {`${selectedContainer?.container?.cnt_name} (${selectedContainer?.container?.iso_code})`}
+                {`${formatMessage({ id: 'zts.Lot', defaultMessage: 'Lot' })}: `}
+                {`${selectedLot?.LotID}`}
               </b>
             </>
           ) : (

@@ -1005,6 +1005,7 @@ export default {
   'core.add_telegram_btn_link': 'Ссылка для Десктоп приложения Телеграм',
   'core.tree_mode': ' Древо',
 
+  'zts.Lot': 'Партия',
   'zts.LotId': 'Партия',
   'zts.Declaration': 'Декларация',
   'zts.Goods_at_cw': 'Товары на таможенном складе',
