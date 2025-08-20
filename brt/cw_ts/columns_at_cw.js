@@ -4,7 +4,7 @@ import { getDvaApp } from 'umi';
 
 const redux_state = getDvaApp()._store.getState();
 
-export const columns = (onDrawerOpen, onDrawerDeliveryOpen, setDrawerLoading, formatMessage) => [
+export const columns = (onDrawerOpen, formatMessage) => [
   {
     title: formatMessage({ id: 'zts.LotId', defaultMessage: 'LotId' }),
     dataIndex: '_id',

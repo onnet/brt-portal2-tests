@@ -210,6 +210,7 @@ export default [
           },
           {
             name: 'cw_lot_list',
+            authority: ['brt_child_selected'],
             path: '/int/brt/cw_ts/lot_list',
             component: './brt-portal/brt/cw_ts/cw_lot_list',
           },

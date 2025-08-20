@@ -26,10 +26,8 @@ const BRTContainers = (props) => {
   const [dataLots, setDataLots] = useState([]);
   const [dataCntsQty, setDataCntsQty] = useState(0);
   const [isCntDrawerVisible, setIsCntDrawerVisible] = useState(false);
-  const [isCntDrawerDeliveryVisible, setIsCntDrawerDeliveryVisible] = useState(false);
   const [selectedContainer, setSelectedContainer] = useState(false);
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
-  const [drawerLoading, setDrawerLoading] = useState(true);
   const [updateData, setUpdateData] = useState(false);
 
   const { dispatch, kz_account, child_account, brt_child_account } = props;
@@ -39,7 +37,7 @@ const BRTContainers = (props) => {
 
   useEffect(() => {
     if (kz_account.data) {
-      if (child_account.data && brt_child_account.data) setContainersState();
+      if (child_account.data && brt_child_account.data) setLotsState();
       dispatch({
         type: 'kz_children/refresh',
         payload: { account_id: kz_account.data.id, method: 'GET' },
@@ -57,7 +55,7 @@ const BRTContainers = (props) => {
     }
   }, [updateData]);
 
-  function setContainersState() {
+  function setLotsState() {
     setDataSourceLoading(true);
     setDataCnts([]);
     setDataCntsQty(0);
@@ -105,16 +103,6 @@ const BRTContainers = (props) => {
 
   const onDrawerClose = () => {
     setIsCntDrawerVisible(false);
-    setSelectedContainer(false);
-  };
-
-  const onDrawerDeliveryOpen = (record) => {
-    setSelectedContainer(record);
-    setIsCntDrawerDeliveryVisible(true);
-  };
-
-  const onDrawerDeliveryClose = () => {
-    setIsCntDrawerDeliveryVisible(false);
     setSelectedContainer(false);
   };
 
@@ -238,8 +226,6 @@ const BRTContainers = (props) => {
                   size="small"
                   columns={columns(
                     onDrawerOpen,
-                    onDrawerDeliveryOpen,
-                    setDrawerLoading,
                     formatMessage,
                   )}
                   bordered
