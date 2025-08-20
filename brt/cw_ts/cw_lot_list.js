@@ -125,6 +125,55 @@ const BRTContainers = (props) => {
 
   if (!brt_child_account) return null;
 
+  const expandedRowRender = (eRecord) => {
+    const cols = [
+      {
+        title: formatMessage({ id: 'zts.Zone', defaultMessage: 'Zone' }),
+        dataIndex: 'Zone',
+        key: 'Zone',
+        align: 'left',
+      },
+      {
+        title: formatMessage({ id: 'zts.Cell', defaultMessage: 'Cell' }),
+        dataIndex: 'Cell',
+        key: 'Cell',
+        align: 'center',
+      },
+      {
+        title: formatMessage({ id: 'zts.Pallet', defaultMessage: 'Pallet' }),
+        dataIndex: 'Pallet',
+        key: 'Pallet',
+        align: 'center',
+      },
+      {
+        title: formatMessage({ id: 'zts.Box', defaultMessage: 'Box' }),
+        dataIndex: 'Box',
+        key: 'Box',
+        align: 'center',
+        render: (text, rec) =>
+          rec.Box,
+
+      },
+      {
+        title: formatMessage({ id: 'zts.Count', defaultMessage: 'Count' }),
+        dataIndex: 'Count',
+        key: 'Count',
+        align: 'center',
+      },
+    ];
+    return (
+      <Table
+        columns={cols}
+        dataSource={eRecord.Goods}
+        pagination={false}
+        footer={() => <p />}
+        bordered
+        style={{ margin: '2em' }}
+        scroll={{ x: true }}
+      />
+    );
+  };
+
   return (
     <PageContainer
       breadcrumb={false}
@@ -182,6 +231,7 @@ const BRTContainers = (props) => {
               }
               description={
                 <Table
+		  expandable={{ expandedRowRender }}
                   dataSource={dataSource}
                   pagination={isPaginated}
                   loading={dataSourceLoading}
