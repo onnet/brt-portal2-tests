@@ -1008,9 +1008,16 @@ export default {
   'core.reply_on_comment_btn': 'Ответить на комментарий',
   'core.add_telegram_btn_link': 'Ссылка для Десктоп приложения Телеграм',
   'core.tree_mode': ' Древо',
-
+  'core.BRTLotsDrawerDelivery': 'Лоты для вывоза из Таможенного склада',
+  'zts.Zone': 'Зона',
+  'zts.Cell': 'Ячейка',
+  'zts.Pallet': 'Палет',
+  'zts.Box': 'Ящик',
+  'zts.Count': 'Кол-во',
+  'zts.RegDate': 'Рег. дата',
   'zts.Lot': 'Партия',
   'zts.LotId': 'Партия',
   'zts.Declaration': 'Декларация',
+  'zts.Volume': 'Кол-во',
   'zts.Goods_at_cw': 'Товары на таможенном складе',
 };

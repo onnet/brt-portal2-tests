@@ -33,8 +33,8 @@ const LotDrawer = (props) => {
     brt_child_account,
     authority,
     selectedLotId,
-    onDrawerClose,
-    isCntDrawerVisible,
+    onLotInfoDrawerClose,
+    isLotInfoDrawerVisible,
   } = props;
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
@@ -129,9 +129,9 @@ const LotDrawer = (props) => {
         placement="right"
         onClose={() => {
           setAdjustmentsHistory();
-          onDrawerClose();
+          onLotInfoDrawerClose();
         }}
-        open={isCntDrawerVisible}
+        open={isLotInfoDrawerVisible}
       >
         <Collapse defaultActiveKey={['1']} items={collapse_items} accordion />
       </Drawer>

@@ -24,6 +24,7 @@ const SingAndFilesBlock = ({
   selectedApplication,
   kz_account,
   child_account,
+  signing_on,
 }) => {
   const [browserPluginOn, setBrowserPluginOn] = useState(false);
   const [fileSelected, setFileSelected] = useState('none');
@@ -164,6 +165,7 @@ const SingAndFilesBlock = ({
               </Button>
             </Upload>
           </Form.Item>
+          { signing_on ?
           <div style={{ display: fileSelected }}>
             <Form.Item name={'sign_type_choose'}>
               <Radio.Group onChange={onRadioSignatoryTypeChange}>
@@ -273,6 +275,9 @@ const SingAndFilesBlock = ({
               )}
             </Flex>
           </div>
+          :
+          <></>
+          }
           <Form.Item
             name="declaration_pdf"
             rules={[

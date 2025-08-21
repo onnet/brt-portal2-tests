@@ -1080,9 +1080,16 @@ export default {
   'core.reply_on_comment_btn': 'Reply on comment',
   'core.add_telegram_btn_link': 'Link for Desktop Telegram Application',
   'core.tree_mode': ' Tree',
-
+  'core.BRTLotsDrawerDelivery': 'Lots for removal from CW',
+  'zts.Zone': 'Zone',
+  'zts.Cell': 'Cell',
+  'zts.Pallet': 'Pallet',
+  'zts.Box': 'Box',
+  'zts.Count': 'Count',
   'zts.Lot': 'Lot',
   'zts.LotId': 'LotId',
+  'zts.RegDate': 'Reg. Date',
   'zts.Declaration': 'Declaration',
+  'zts.Volume': 'Volume',
   'zts.Goods_at_cw': 'Goods at customs warehouse',
 };
