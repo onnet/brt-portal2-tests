@@ -40,12 +40,12 @@ import { useMediaQuery } from 'react-responsive';
 import dayjs from 'dayjs';
 import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
-import { ztsIM70Check } from '../../services/zts';
 import {
   zbrtCustomsWarehouseApplication,
   zbrtCustomsWarehouseApplications,
   zbrtCustomsWarehouseCrypto,
 } from '../../services/zbrt';
+import { ztsIM70Check } from '../../services/zts';
 import styles from '../style.less';
 import FileSignatureCryptoPro from './cryptopro_sign';
 
@@ -279,7 +279,7 @@ const СustomsWarehouse = (props) => {
   };
 
   const checkIM70 = async (val) => {
-	  console.log("checkIM70 val: ", val);
+    console.log('checkIM70 val: ', val);
     let DataBag = {
       declaration_xml_file_base64: val,
     };
@@ -515,6 +515,39 @@ const СustomsWarehouse = (props) => {
       ),
     },
   ];
+  const columns_im70_lots = [
+    {
+      title: formatMessage({ id: 'zts.LotId', defaultMessage: 'LotID' }),
+      key: 'LotID',
+      align: 'center',
+      hidden: true,
+      render: (text, record) => <div>{record.LotID}</div>,
+    },
+    {
+      title: formatMessage({ id: 'zts.Position', defaultMessage: 'Position' }),
+      key: 'Position',
+      align: 'center',
+      render: (text, record) => <div>{record.Position}</div>,
+    },
+    {
+      title: formatMessage({ id: 'zts.Weight', defaultMessage: 'Weight' }),
+      key: 'Weight',
+      align: 'center',
+      render: (text, record) => <div>{record.Weight}</div>,
+    },
+    {
+      title: formatMessage({ id: 'zts.Volume', defaultMessage: 'Volume' }),
+      key: 'Volume',
+      align: 'center',
+      render: (text, record) => <div>{record.Volume}</div>,
+    },
+    {
+      title: formatMessage({ id: 'zts.Description', defaultMessage: 'Description' }),
+      key: 'Description',
+      align: 'center',
+      render: (text, record) => <div>{record.Description}</div>,
+    },
+  ];
 
   return (
     <App>
@@ -698,7 +731,7 @@ const СustomsWarehouse = (props) => {
                             //    setSignSelected(false);
                             //    setUploadSelected(false);
                             setFileSelected('none');
-				   setIm70Check(false);
+                            setIm70Check(false);
                             return false;
                           }}
                           fileList={uplFile ? [uplFile] : []}
@@ -776,6 +809,7 @@ const СustomsWarehouse = (props) => {
                                   //    setSignSelected(false);
                                   //    setUploadSelected(false);
                                   setFileSelected('block');
+                                  setIm70Check(false);
                                   return false;
                                 }}
                                 fileList={uplSigFile ? [uplSigFile] : []}
@@ -913,7 +947,20 @@ const СustomsWarehouse = (props) => {
                 </Form.Item>
               </Form>
             </Card>
-		    {im70Check ? <ReactJson src={im70Check} {...reactJsonProps} /> : null}
+            {im70Check ? (
+              <Card hoverable className={styles.card} {...cardProps}>
+                <Table
+                  key="im70_lots_table"
+                  rowKey={(record) => `im70_${record.LotID}`}
+                  dataSource={im70Check?.Lots}
+                  columns={columns_im70_lots}
+                  pagination={false}
+                  size="small"
+                  scroll={{ x: true }}
+                />
+              </Card>
+            ) : null}
+            {im70Check ? <ReactJson src={im70Check} {...reactJsonProps} /> : null}
           </Drawer>
         </Fragment>
       </PageContainer>

@@ -138,9 +138,7 @@ const BRTContainers = (props) => {
         dataIndex: 'Box',
         key: 'Box',
         align: 'center',
-        render: (text, rec) =>
-          rec.Box,
-
+        render: (text, rec) => rec.Box,
       },
       {
         title: formatMessage({ id: 'zts.Count', defaultMessage: 'Count' }),
@@ -219,15 +217,12 @@ const BRTContainers = (props) => {
               }
               description={
                 <Table
-		  expandable={{ expandedRowRender }}
+                  expandable={{ expandedRowRender }}
                   dataSource={dataSource}
                   pagination={isPaginated}
                   loading={dataSourceLoading}
                   size="small"
-                  columns={columns(
-                    onDrawerOpen,
-                    formatMessage,
-                  )}
+                  columns={columns(onDrawerOpen, formatMessage)}
                   bordered
                   onChange={myOnChange}
                   rowKey={(record) => record.LotID}
