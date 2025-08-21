@@ -144,6 +144,7 @@ const СustomsWarehouse = (props) => {
     setRequestData([]);
     setSignTypeChoose();
     setRequestDataCount(requestDataCount + 1);
+    setIm70Check(false);
   };
 
   function SetAppListState() {
@@ -220,11 +221,13 @@ const СustomsWarehouse = (props) => {
         setCertCheckShow('none');
         setCertCheckResult(false);
         setSignTypeChoose();
+        setIm70Check(false);
         //    setMethodSelected('block');
         //    setSignSelected(false);
         //    setUploadSelected(false);
         setFileSelected('none');
         SetAppListState();
+        setIm70Check(false);
       })
       .catch((error) => {
         console.log('Oops zbrtCustomsWarehouseApplications errors: ', error);
@@ -271,6 +274,7 @@ const СustomsWarehouse = (props) => {
         //    setUploadSelected(false);
         setFileSelected('none');
         SetAppListState();
+        setIm70Check(false);
       })
       .catch((error) => {
         console.log('Oops zbrtCustomsWarehouseApplication errors: ', error);
@@ -530,7 +534,7 @@ const СustomsWarehouse = (props) => {
       render: (text, record) => <div>{record.Position}</div>,
     },
     {
-      title: formatMessage({ id: 'zts.Weight', defaultMessage: 'Weight' }),
+      title: formatMessage({ id: 'core.Weight', defaultMessage: 'Weight' }),
       key: 'Weight',
       align: 'center',
       render: (text, record) => <div>{record.Weight}</div>,
@@ -540,6 +544,12 @@ const СustomsWarehouse = (props) => {
       key: 'Volume',
       align: 'center',
       render: (text, record) => <div>{record.Volume}</div>,
+    },
+    {
+      title: formatMessage({ id: 'zts.TNVED', defaultMessage: 'TNVED' }),
+      key: 'TNVED',
+      align: 'center',
+      render: (text, record) => <div>{record.TNVED}</div>,
     },
     {
       title: formatMessage({ id: 'zts.Description', defaultMessage: 'Description' }),

@@ -1085,4 +1085,7 @@ export default {
   'zts.LotId': 'LotId',
   'zts.Declaration': 'Declaration',
   'zts.Goods_at_cw': 'Goods at customs warehouse',
+  'zts.Position': 'Position',
+  'zts.Description': 'Description',
+  'zts.TNVED': 'TNVED',
 };
