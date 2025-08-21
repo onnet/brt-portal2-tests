@@ -1087,5 +1087,6 @@ export default {
   'zts.Goods_at_cw': 'Goods at customs warehouse',
   'zts.Position': 'Position',
   'zts.Description': 'Description',
+  'zts.Volume': 'Volume',
   'zts.TNVED': 'TNVED',
 };

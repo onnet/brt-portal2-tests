@@ -1015,5 +1015,6 @@ export default {
   'zts.Goods_at_cw': 'Товары на таможенном складе',
   'zts.Position': 'Position',
   'zts.Description': 'Description',
+  'zts.Volume': 'Кол-во',
   'zts.TNVED': 'TNVED',
 };
