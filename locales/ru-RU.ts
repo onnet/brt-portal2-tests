@@ -1020,4 +1020,8 @@ export default {
   'zts.Declaration': 'Декларация',
   'zts.Volume': 'Кол-во',
   'zts.Goods_at_cw': 'Товары на таможенном складе',
+  'zts.Position': 'Строка',
+  'zts.Description': 'Описание',
+  'zts.Volume': 'Кол-во',
+  'zts.TNVED': 'ТН ВЭД',
 };

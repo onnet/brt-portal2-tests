@@ -1,3 +1,6 @@
+import { reactJsonProps } from '@/pages/brt-portal/utils/props';
+import ReactJson from 'react-json-view';
+
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import {
@@ -42,6 +45,7 @@ import {
   zbrtCustomsWarehouseApplications,
   zbrtCustomsWarehouseCrypto,
 } from '../../services/zbrt';
+import { ztsIM70Check } from '../../services/zts';
 import styles from '../style.less';
 import FileSignatureCryptoPro from './cryptopro_sign';
 
@@ -79,6 +83,8 @@ const СustomsWarehouse = (props) => {
   const [createdTo, setCreatedTo] = useState(dayjs().endOf('day'));
   const [isSigned, setIsSigned] = useState(false);
   const [showAll, setShowAll] = useState(false);
+
+  const [im70Check, setIm70Check] = useState(false);
 
   useEffect(() => {
     if (kz_account.data) SetAppListState();
@@ -138,6 +144,7 @@ const СustomsWarehouse = (props) => {
     setRequestData([]);
     setSignTypeChoose();
     setRequestDataCount(requestDataCount + 1);
+    setIm70Check(false);
   };
 
   function SetAppListState() {
@@ -214,11 +221,13 @@ const СustomsWarehouse = (props) => {
         setCertCheckShow('none');
         setCertCheckResult(false);
         setSignTypeChoose();
+        setIm70Check(false);
         //    setMethodSelected('block');
         //    setSignSelected(false);
         //    setUploadSelected(false);
         setFileSelected('none');
         SetAppListState();
+        setIm70Check(false);
       })
       .catch((error) => {
         console.log('Oops zbrtCustomsWarehouseApplications errors: ', error);
@@ -265,11 +274,33 @@ const СustomsWarehouse = (props) => {
         //    setUploadSelected(false);
         setFileSelected('none');
         SetAppListState();
+        setIm70Check(false);
       })
       .catch((error) => {
         console.log('Oops zbrtCustomsWarehouseApplication errors: ', error);
         message.error(`Unknown error`);
       });
+  };
+
+  const checkIM70 = async (val) => {
+    console.log('checkIM70 val: ', val);
+    let DataBag = {
+      declaration_xml_file_base64: val,
+    };
+    ztsIM70Check({
+      method: 'PUT',
+      account_id: child_account?.data?.id || kz_account?.data?.id,
+      owner_id: kz_account?.data?.id,
+      data: DataBag,
+    }).then((response) => {
+      console.log(response);
+      if (response?.data) {
+        setIm70Check(response?.data);
+      } else {
+        setIm70Check(false);
+      }
+      //  message.info(`Sing with declaration XML I70 successfully check.`);
+    });
   };
 
   const cryptoRequests = async () => {
@@ -488,6 +519,45 @@ const СustomsWarehouse = (props) => {
       ),
     },
   ];
+  const columns_im70_lots = [
+    {
+      title: formatMessage({ id: 'zts.LotId', defaultMessage: 'LotID' }),
+      key: 'LotID',
+      align: 'center',
+      hidden: true,
+      render: (text, record) => <div>{record.LotID}</div>,
+    },
+    {
+      title: formatMessage({ id: 'zts.Position', defaultMessage: 'Position' }),
+      key: 'Position',
+      align: 'center',
+      render: (text, record) => <div>{record.Position}</div>,
+    },
+    {
+      title: formatMessage({ id: 'core.Weight', defaultMessage: 'Weight' }),
+      key: 'Weight',
+      align: 'center',
+      render: (text, record) => <div>{record.Weight}</div>,
+    },
+    {
+      title: formatMessage({ id: 'zts.Volume', defaultMessage: 'Volume' }),
+      key: 'Volume',
+      align: 'center',
+      render: (text, record) => <div>{record.Volume}</div>,
+    },
+    {
+      title: formatMessage({ id: 'zts.TNVED', defaultMessage: 'TNVED' }),
+      key: 'TNVED',
+      align: 'center',
+      render: (text, record) => <div>{record.TNVED}</div>,
+    },
+    {
+      title: formatMessage({ id: 'zts.Description', defaultMessage: 'Description' }),
+      key: 'Description',
+      align: 'center',
+      render: (text, record) => <div>{record.Description}</div>,
+    },
+  ];
 
   return (
     <App>
@@ -652,6 +722,7 @@ const СustomsWarehouse = (props) => {
                               reader.onload = (e) => {
                                 setFileSelected('block');
                                 setBase64(e.target.result.split(',')[1]);
+                                checkIM70(e.target.result.split(',')[1]);
                               };
                               reader.readAsDataURL(file);
                               return false;
@@ -670,6 +741,7 @@ const СustomsWarehouse = (props) => {
                             //    setSignSelected(false);
                             //    setUploadSelected(false);
                             setFileSelected('none');
+                            setIm70Check(false);
                             return false;
                           }}
                           fileList={uplFile ? [uplFile] : []}
@@ -747,6 +819,7 @@ const СustomsWarehouse = (props) => {
                                   //    setSignSelected(false);
                                   //    setUploadSelected(false);
                                   setFileSelected('block');
+                                  setIm70Check(false);
                                   return false;
                                 }}
                                 fileList={uplSigFile ? [uplSigFile] : []}
@@ -884,6 +957,20 @@ const СustomsWarehouse = (props) => {
                 </Form.Item>
               </Form>
             </Card>
+            {im70Check ? (
+              <Card hoverable className={styles.card} {...cardProps}>
+                <Table
+                  key="im70_lots_table"
+                  rowKey={(record) => `im70_${record.LotID}`}
+                  dataSource={im70Check?.Lots}
+                  columns={columns_im70_lots}
+                  pagination={false}
+                  size="small"
+                  scroll={{ x: true }}
+                />
+              </Card>
+            ) : null}
+            {im70Check ? <ReactJson src={im70Check} {...reactJsonProps} /> : null}
           </Drawer>
         </Fragment>
       </PageContainer>

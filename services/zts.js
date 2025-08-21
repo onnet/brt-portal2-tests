@@ -7,3 +7,7 @@ export function ztsLots(params) {
 export function ztsLot(params) {
   return kzRequest(`${accountsUrl(params)}/zts_lots/${params.lot_id}`, params);
 }
+
+export function ztsIM70Check(params) {
+  return kzRequest(`${accountsUrl(params)}/zts_im/im70_check`, params);
+}
