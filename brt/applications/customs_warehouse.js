@@ -1,3 +1,6 @@
+import { reactJsonProps } from '@/pages/brt-portal/utils/props';
+import ReactJson from 'react-json-view';
+
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import {
@@ -37,6 +40,7 @@ import { useMediaQuery } from 'react-responsive';
 import dayjs from 'dayjs';
 import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
+import { ztsIM70Check } from '../../services/zts';
 import {
   zbrtCustomsWarehouseApplication,
   zbrtCustomsWarehouseApplications,
@@ -79,6 +83,8 @@ const СustomsWarehouse = (props) => {
   const [createdTo, setCreatedTo] = useState(dayjs().endOf('day'));
   const [isSigned, setIsSigned] = useState(false);
   const [showAll, setShowAll] = useState(false);
+
+  const [im70Check, setIm70Check] = useState(false);
 
   useEffect(() => {
     if (kz_account.data) SetAppListState();
@@ -270,6 +276,27 @@ const СustomsWarehouse = (props) => {
         console.log('Oops zbrtCustomsWarehouseApplication errors: ', error);
         message.error(`Unknown error`);
       });
+  };
+
+  const checkIM70 = async (val) => {
+	  console.log("checkIM70 val: ", val);
+    let DataBag = {
+      declaration_xml_file_base64: val,
+    };
+    ztsIM70Check({
+      method: 'PUT',
+      account_id: child_account?.data?.id || kz_account?.data?.id,
+      owner_id: kz_account?.data?.id,
+      data: DataBag,
+    }).then((response) => {
+      console.log(response);
+      if (response?.data) {
+        setIm70Check(response?.data);
+      } else {
+        setIm70Check(false);
+      }
+      //  message.info(`Sing with declaration XML I70 successfully check.`);
+    });
   };
 
   const cryptoRequests = async () => {
@@ -652,6 +679,7 @@ const СustomsWarehouse = (props) => {
                               reader.onload = (e) => {
                                 setFileSelected('block');
                                 setBase64(e.target.result.split(',')[1]);
+                                checkIM70(e.target.result.split(',')[1]);
                               };
                               reader.readAsDataURL(file);
                               return false;
@@ -670,6 +698,7 @@ const СustomsWarehouse = (props) => {
                             //    setSignSelected(false);
                             //    setUploadSelected(false);
                             setFileSelected('none');
+				   setIm70Check(false);
                             return false;
                           }}
                           fileList={uplFile ? [uplFile] : []}
@@ -884,6 +913,7 @@ const СustomsWarehouse = (props) => {
                 </Form.Item>
               </Form>
             </Card>
+		    {im70Check ? <ReactJson src={im70Check} {...reactJsonProps} /> : null}
           </Drawer>
         </Fragment>
       </PageContainer>
