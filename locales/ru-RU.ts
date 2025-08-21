@@ -1013,8 +1013,8 @@ export default {
   'zts.LotId': 'Партия',
   'zts.Declaration': 'Декларация',
   'zts.Goods_at_cw': 'Товары на таможенном складе',
-  'zts.Position': 'Position',
-  'zts.Description': 'Description',
+  'zts.Position': 'Строка',
+  'zts.Description': 'Описание',
   'zts.Volume': 'Кол-во',
-  'zts.TNVED': 'TNVED',
+  'zts.TNVED': 'ТН ВЭД',
 };
