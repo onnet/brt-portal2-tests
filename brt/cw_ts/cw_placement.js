@@ -334,14 +334,16 @@ const cw_placement = (props) => {
       key: 'application_state',
       render: (text, record) => {
         const localStatuses = statuses.filter((val) => val.key === record.application_state);
-        if (localStatuses.length > 0)
-          return {
-            props: {
-              style: { background: localStatuses[0].color },
-            },
-            children: localStatuses[0].label,
-          };
+        if (localStatuses.length > 0) return localStatuses[0].label
         else return record.application_state;
+      },
+      onCell: (record) => {
+        const localStatuses = statuses.filter((val) => val.key === record.application_state);
+        if (localStatuses.length > 0)
+          return ({
+            style: { background: localStatuses[0].color }, 
+          })
+        else return ({})
       },
       //  filteredValue: filteredInfo.application_state || null,
       //  onFilter: (value, record) => {

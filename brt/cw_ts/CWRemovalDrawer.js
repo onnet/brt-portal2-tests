@@ -27,8 +27,9 @@ import {
   ztsCustomsWarehouseApplications,
 } from '../../services/zbrt';
 import styles from '../style.less';
-import BRTCargoesDrawerDelivery from './BRTCargoesDrawerDelivery';
-import BRTContainersDrawerDelivery from './BRTContainersDrawerDelivery';
+//import BRTCargoesDrawerDelivery from './BRTCargoesDrawerDelivery';
+//import BRTContainersDrawerDelivery from './BRTContainersDrawerDelivery';
+import BRTLotListDrawerRemoval from './BRTLotListDrawerRemoval';
 import SingAndFilesBlock from './sing_and_files_block';
 
 const CWRemovalDrawer = ({
@@ -48,9 +49,9 @@ const CWRemovalDrawer = ({
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
   const { TextArea } = Input;
 
-  const [isBRTContainersDrawerDeliveryVisible, setIsBRTContainersDrawerDeliveryVisible] =
-    useState(false);
-  const [isBRTCargoesDrawerDeliveryVisible, setIsBRTCargoesDrawerDeliveryVisible] = useState(false);
+//  const [isBRTContainersDrawerDeliveryVisible, setIsBRTContainersDrawerDeliveryVisible] =
+//    useState(false);
+  const [isBRTLotListDrawerRemovalVisible, setIsBRTLotListDrawerRemovalVisible] = useState(false);
 
   const [uplFile, setUplFile] = useState(false);
   const [base64, setBase64] = useState();
@@ -59,17 +60,13 @@ const CWRemovalDrawer = ({
   const [uplSigFile, setUplSigFile] = useState(false);
   const [sigBase64, setSigBase64] = useState();
   const [form] = Form.useForm();
-  const [cntSelectedData, setCntSelectedData] = useState([]);
-  const [crgSelectedData, setCrgSelectedData] = useState([]);
+  const [lotSelectedData, setLotSelectedData] = useState([]);
+  const [lotSelectedCount, setLotSelectedCount] = useState(0);
+  const [lotTableDisplay, setLotTableDisplay] = useState('none');
+  const [lotCardDisplay, setLotCardDisplay] = useState('block');
   const [incomeType, setIncomeType] = useState(false);
   const [zavZtu, setZavZtu] = useState(false);
   const [comment, setComment] = useState('');
-  const [cntSelectedCount, setCntSelectedCount] = useState(0);
-  const [cntTableDisplay, setCntTableDisplay] = useState('none');
-  const [cntCardDisplay, setCntCardDisplay] = useState('block');
-  const [crgSelectedCount, setCrgSelectedCount] = useState();
-  const [crgTableDisplay, setCrgTableDisplay] = useState('none');
-  const [crgCardDisplay, setCrgCardDisplay] = useState('block');
   const [showAddButton, setShowAddButton] = useState(true);
   const [disabled, setDisabled] = useState(false);
   const [isSigned, setIsSigned] = useState(false);
@@ -77,6 +74,7 @@ const CWRemovalDrawer = ({
   const [selectedApplication, setSelectedApplication] = useState([]);
   const [isApplicationRecordSelected, setIsApplicationRecordSelected] = useState(false);
   const [cwDrawerLoading, setCwDrawerLoading] = useState(false);
+  const [signing_on, setSigning_on] = useState(false);
 
   const { formatMessage } = useIntl();
 
@@ -117,17 +115,11 @@ const CWRemovalDrawer = ({
             setComment(resp.data[0]?.values?.comment);
             setIncomeType(resp.data[0]?.values?.income_type);
             setZavZtu(resp.data[0]?.values?.zav_ztu);
-            if (resp.data[0].containers) {
-              setCntSelectedData(resp.data[0].containers);
-              setCntSelectedCount(resp.data[0].containers.length);
-              setCntTableDisplay('block');
-              setCntCardDisplay('block');
-            }
-            if (resp.data.cargoes) {
-              setCrgSelectedData(resp.data[0].cargoes);
-              setCrgSelectedCount(resp.data[0].cargoes.length);
-              setCrgTableDisplay('block');
-              setCrgCardDisplay('block');
+            if (resp.data.lots) {
+              setLotSelectedData(resp.data[0].lots);
+              setLotSelectedCount(resp.data[0].lots.length);
+              setLotTableDisplay('block');
+              setLotCardDisplay('block');
             }
             if (resp.data[0].id === undefined) {
               setShowAddButton(true);
@@ -141,10 +133,10 @@ const CWRemovalDrawer = ({
             setCwDrawerLoading(false);
             setIsApplicationRecordSelected(true);
           } else {
-            console.log('Oops zbrtLastMileDeliveryApplications no data!');
+            console.log('Oops ztsCustomsWarehouseApplication no data!');
           }
         })
-        .catch(() => console.log('Oops zbrtLastMileDeliveryApplications errors!'));
+        .catch(() => console.log('Oops ztsCustomsWarehouseApplication errors!'));
       // setContainersState();
     } else if (selectedApplication === false) {
       console.log('No selectedApplication: ', selectedApplication);
@@ -154,6 +146,10 @@ const CWRemovalDrawer = ({
       console.log('selectedApplication: ', selectedApplication);
       console.log('setDrawerLoading');
       setCwDrawerLoading(false);
+    }
+    if (!signing_on) {
+      setIsSigned(true);
+      setCertCheckResult(true);
     }
   }, [requestData, requestDataCount]);
 
@@ -175,8 +171,7 @@ const CWRemovalDrawer = ({
       declaration_xml_sig_file_base64: sigBase64,
       cert_check_result: check,
       values: values,
-      containers: cntSelectedData,
-      cargoes: crgSelectedData,
+      lots: lotSelectedData,
       type: 'removal',
     };
     var account_id_check = kz_account?.data?.id;
@@ -204,15 +199,11 @@ const CWRemovalDrawer = ({
         //      setFileSelected('none');
         setIncomeType(false);
         setZavZtu(false);
-        setCntSelectedData([]);
-        setCrgSelectedData([]);
+        setLotSelectedData([]);
         setComment('');
-        setCntSelectedCount(0);
-        setCntTableDisplay('none');
-        setCntCardDisplay('block');
-        setCrgSelectedCount(0);
-        setCrgTableDisplay('none');
-        setCrgCardDisplay('block');
+        setLotSelectedCount(0);
+        setLotTableDisplay('none');
+        setLotCardDisplay('block');
         onisCWDrawerVisible();
         SetAppListState();
       })
@@ -263,20 +254,16 @@ const CWRemovalDrawer = ({
         //      setFileSelected('none');
         setIncomeType(false);
         setZavZtu(false);
-        setCntSelectedData([]);
-        setCrgSelectedData([]);
+        setLotSelectedData([]);
         setComment('');
-        setCntSelectedCount(0);
-        setCntTableDisplay('none');
-        setCntCardDisplay('block');
-        setCrgSelectedCount(0);
-        setCrgTableDisplay('none');
-        setCrgCardDisplay('block');
+        setLotSelectedCount(0);
+        setLotTableDisplay('none');
+        setLotCardDisplay('block');
         onisCWDrawerVisible();
         SetAppListState();
       })
       .catch((error) => {
-        console.log('Oops zbrtCustomsWarehouseApplication errors: ', error);
+        console.log('Oops ztsCustomsWarehouseApplication errors: ', error);
         message.error(`Unknown error`);
       });
   };
@@ -305,15 +292,14 @@ const CWRemovalDrawer = ({
         //      setFileSelected('none');
         setIncomeType(false);
         setZavZtu(false);
-        setCntSelectedData([]);
-        setCrgSelectedData([]);
+        setLotSelectedData([]);
         setComment('');
-        setCntSelectedCount(0);
-        setCntTableDisplay('none');
-        setCntCardDisplay('block');
-        setCrgSelectedCount(0);
-        setCrgTableDisplay('none');
-        setCrgCardDisplay('block');
+        setLotSelectedCount(0);
+        setLotTableDisplay('none');
+        setLotCardDisplay('block');
+        setLotSelectedCount(0);
+        setLotTableDisplay('none');
+        setLotCardDisplay('block');
         onisCWDrawerVisible();
         SetAppListState();
       })
@@ -323,152 +309,55 @@ const CWRemovalDrawer = ({
       });
   };
 
-  const onCntSelect = (e) => {
-    const data = {
-      name: e.container.cnt_name,
-      id: e.id,
-      key: e.id,
-      weight: e.container.brutto_weight,
-      length: e.container.cnt_length,
-      created: e.created,
-      discharge_event_timestamp: e.container.discharge_event_timestamp,
-    };
-    let container = cntSelectedData;
-    container.push(data);
-    setCntSelectedData(container);
-    setCntSelectedCount(cntSelectedCount + 1);
-    if (container.length > 0) {
-      setCntTableDisplay('block');
-      setCrgCardDisplay('none');
-    }
-  };
-
-  const onCntUnSelect = (e) => {
-    const filtered = cntSelectedData.filter((item) => item.id !== e.id);
-    setCntSelectedData(filtered);
-    setCntSelectedCount(cntSelectedCount + 1);
-    if (filtered.length === 0) {
-      setCntTableDisplay('none');
-      setCrgTableDisplay('none');
-      setCrgCardDisplay('block');
-    }
-  };
-
-  const onCrgSelect = (e) => {
+  function onLotSelect(e) {
     console.log(e);
     const data = {
-      name: e.load.cnt_name,
-      id: e.id,
-      key: e.id,
-      weight: e.load.gross_weight,
-      qty: e.load.qty,
-      created: e.created,
-      discharge_event_timestamp: e.discharge_event_timestamp,
+      name: e.LotID,
+      id: e._id,
+      key: e.LotID,
+      weight: e.Weight,
+      volume: e.Volume,
+      regdate: e.RegDate,
+      date: e.Date,
     };
-    let cargo = crgSelectedData;
-    cargo.push(data);
-    setCrgSelectedData(cargo);
-    setCrgSelectedCount(crgSelectedCount + 1);
-    if (cargo.length > 0) {
-      setCrgTableDisplay('block');
-      setCntCardDisplay('none');
+    let lots = lotSelectedData;
+    lots.push(data);
+    setLotSelectedData(lots);
+    setLotSelectedCount(lots.length);
+    console.log('lotSelectedCount: ', lotSelectedCount);
+    if (lots.length > 0) {
+      setLotTableDisplay('block');
     }
   };
-
-  const onCrgUnSelect = (e) => {
-    const filtered = crgSelectedData.filter((item) => item.id !== e.id);
-    setCrgSelectedData(filtered);
-    setCrgSelectedCount(crgSelectedCount + 1);
+  
+  function onLotUnSelect(e) {
+    const filtered = lotSelectedData.filter((item) => item.id !== e._id);
+    setLotSelectedData(filtered);
+    setLotSelectedCount(filtered.length);
     if (filtered.length === 0) {
-      setCrgTableDisplay('none');
-      setCntTableDisplay('none');
-      setCntCardDisplay('block');
+      setLotTableDisplay('none');
     }
+    console.log('lotSelectedCount: ', lotSelectedCount);
   };
 
-  const onBRTContainersDrawerDeliveryClose = () => {
-    setIsBRTContainersDrawerDeliveryVisible(false);
-  };
-  const onBRTCargoesDrawerDeliveryClose = () => {
-    setIsBRTCargoesDrawerDeliveryVisible(false);
+  const onBRTLotListDrawerRemovalClose = () => {
+    setIsBRTLotListDrawerRemovalVisible(false);
   };
 
-  const selectedCnt = [
+  const selectedLot = [
     {
-      title: formatMessage({
-        id: 'core.ContainerAdmissionDate',
-        defaultMessage: 'Container Admission Date',
-      }),
-      key: 'date',
+      title: formatMessage({ id: 'zts.RegDate', defaultMessage: 'RegDate' }),
+      key: 'regdate',
       render: (text, record) => {
-        return record.discharge_event_timestamp ? (
-          <Moment format="DD.MM.YYYY HH:mm">
-            {gregorianToDate(record.discharge_event_timestamp)}
-          </Moment>
-        ) : record.created ? (
-          <Moment format="DD.MM.YYYY HH:mm">{gregorianToDate(record.created)}</Moment>
-        ) : (
-          'no_date'
-        );
+        return record.regdate
       },
       //  record?.customer_notification_date
     },
-    {
-      title: formatMessage({ id: 'core.Name', defaultMessage: 'Name' }),
-      key: 'name',
-      render: (text, record) => <Tooltip title={record.id}>{record.name}</Tooltip>,
-    },
-    {
-      title: formatMessage({ id: 'core.Weight', defaultMessage: 'Weight' }),
-      key: 'weight',
-      render: (text, record) => record.weight,
-    },
-    {
-      title: formatMessage({ id: 'core.Length', defaultMessage: 'Length' }),
-      key: 'length',
-      render: (text, record) => record.length,
-    },
-    {
-      title: '',
-      key: 'delete',
-      hidden: child_account.data === undefined || selectedApplication?.id ? true : false,
-      render: (text, record) => (
-        <Button
-          icon={
-            <DeleteOutlined
-              onClick={() => {
-                let container = cntSelectedData;
-                const filtered = container.filter((item) => item.id !== record.id);
-                console.log(filtered);
-                setCntSelectedData(filtered);
-                setCntSelectedCount(filtered.length);
-                if (filtered.length === 0) {
-                  setCntTableDisplay('none');
-                  setCrgTableDisplay('none');
-                  setCrgCardDisplay('block');
-                }
-              }}
-            />
-          }
-        />
-      ),
-    },
-  ];
-
-  const selectedCrg = [
     {
       title: formatMessage({ id: 'core.date', defaultMessage: 'Date' }),
       key: 'date',
       render: (text, record) => {
-        return record.discharge_event_timestamp ? (
-          <Moment format="DD.MM.YYYY HH:mm">
-            {gregorianToDate(record.discharge_event_timestamp)}
-          </Moment>
-        ) : record.created ? (
-          <Moment format="DD.MM.YYYY HH:mm">{gregorianToDate(record.created)}</Moment>
-        ) : (
-          'no_date'
-        );
+        return record.date
       },
       //  record?.customer_notification_date
     },
@@ -483,9 +372,9 @@ const CWRemovalDrawer = ({
       render: (text, record) => record.weight,
     },
     {
-      title: formatMessage({ id: 'core.Quantity', defaultMessage: 'Quantity' }),
-      key: 'qty',
-      render: (text, record) => record.qty,
+      title: formatMessage({ id: 'zts.Volume', defaultMessage: 'Volume' }),
+      key: 'volume',
+      render: (text, record) => record.volume,
     },
     {
       title: '',
@@ -496,15 +385,13 @@ const CWRemovalDrawer = ({
           icon={
             <DeleteOutlined
               onClick={() => {
-                let container = crgSelectedData;
-                const filtered = container.filter((item) => item.id !== record.id);
+                let lot = lotSelectedData;
+                const filtered = lot.filter((item) => item.LotID !== record.LotID);
                 console.log(filtered);
-                setCrgSelectedData(filtered);
-                setCrgSelectedCount(filtered.length);
+                setLotSelectedData(filtered);
+                setLotSelectedCount(filtered.length);
                 if (filtered.length === 0) {
-                  setCrgTableDisplay('none');
-                  setCntTableDisplay('none');
-                  setCntCardDisplay('block');
+                  setLotTableDisplay('none');
                 }
               }}
             />
@@ -620,6 +507,7 @@ const CWRemovalDrawer = ({
               setUplPDFFile={setUplPDFFile}
               setBase64PDF={setBase64PDF}
               selectedApplication={selectedApplication}
+              signing_on={signing_on}
             />
             {/*  <SelectCert /> */}
 
@@ -645,40 +533,12 @@ const CWRemovalDrawer = ({
                     })}
                   </Checkbox>
                 </Form.Item> */}
-            <Form.Item
-              name="income_type"
-              //    layout="vertical"
-              //    style={{ marginBottom: 44 }}
-              label={formatMessage({
-                id: 'core.customs_warehouse.income_type',
-                defaultMessage: 'Type of cargo arrival',
-              })}
-              rules={[{ required: true, message: 'Type of arrival required.' }]}
-            >
-              <Select
-                //          ref={refDatePicker}
-                disabled={disabled}
-                options={ATW_Income_Options}
-                onChange={(e) => {
-                  setIncomeType(e);
-                  setCntSelectedData([]);
-                  setCntSelectedCount(0);
-                  setCntTableDisplay('none');
-                  setCntCardDisplay('block');
-                  setCrgSelectedData([]);
-                  setCrgSelectedCount();
-                  setCrgTableDisplay('none');
-                  setCrgCardDisplay('block');
-                  setShowAddButton(true);
-                }}
-              />
-            </Form.Item>
-            {incomeType === 'moving_from_covw_tsw' ? (
+        
               <Card
                 hoverable
                 className={styles.card}
                 {...cardProps}
-                style={{ display: crgCardDisplay, marginBottom: 20 }}
+                style={{ display: lotCardDisplay, marginBottom: 20 }}
               >
                 <Space direction="vertical">
                   {child_account.data && showAddButton ? (
@@ -689,12 +549,9 @@ const CWRemovalDrawer = ({
                         style={{ height: 40 }}
                         hidden={!showAddButton}
                         onClick={() => {
-                          setIsBRTCargoesDrawerDeliveryVisible(true);
+                          setIsBRTLotListDrawerRemovalVisible(true);
                         }}
                       >
-                        {
-                          //    onClick={setContainersState}>
-                        }
                         {formatMessage({
                           id: 'core.Delivery.add_cargoes',
                           defaultMessage: 'Add Cargoes',
@@ -705,202 +562,14 @@ const CWRemovalDrawer = ({
                     <></>
                   )}
                   <Table
-                    style={{ display: crgTableDisplay }}
-                    dataSource={crgSelectedData}
-                    columns={selectedCrg}
+                    style={{ display: lotTableDisplay }}
+                    dataSource={lotSelectedData}
+                    columns={selectedLot}
                     pagination={false}
                     size="small"
                   />
                 </Space>
               </Card>
-            ) : (
-              <></>
-            )}
-            {incomeType === 'by_container_ship' || incomeType === 'by_truck' ? (
-              <Form.Item>
-                <Flex justify="center" gap="middle">
-                  <Button
-                    disabled={disabled}
-                    type="primary"
-                    //    style={{ marginBottom: 20 }}
-                    onClick={() => setZavZtu('zav')}
-                    hidden={selectedApplication?.id && zavZtu === 'ztu'}
-                  >
-                    ЗАВ
-                  </Button>
-                  <Button
-                    disabled={disabled}
-                    type="primary"
-                    //    style={{ marginBottom: 20 }}
-                    onClick={() => setZavZtu('ztu')}
-                    hidden={selectedApplication?.id && zavZtu === 'zav'}
-                  >
-                    ЗТУ
-                  </Button>
-                </Flex>
-                {zavZtu === 'zav' ? (
-                  <Form.Item>
-                    <Form.Item
-                      name="date"
-                      label={formatMessage({
-                        id: 'core.customs_warehouse.Delivery_date',
-                        defaultMessage: 'Arrival time',
-                      })}
-                      rules={[{ required: true, message: 'Arrival time required.' }]}
-                    >
-                      <DatePicker
-                        disabled={disabled}
-                        //          ref={refDatePicker}
-                        format="YYYY-MM-DD HH:mm"
-                        showTime
-                        //    showTime={{ use12Hours: false }}
-                      />
-                    </Form.Item>
-                    <Form.Item
-                      name="vehicle"
-                      label={formatMessage({
-                        id: 'core.customs_warehouse.vehicle',
-                        defaultMessage: 'Vehicle',
-                      })}
-                      rules={[{ required: true, message: 'Vehicle required.' }]}
-                    >
-                      <Input disabled={disabled} />
-                    </Form.Item>
-                    <Form.Item
-                      name="driver"
-                      label={formatMessage({
-                        id: 'core.customs_warehouse.driver',
-                        defaultMessage: 'Driver',
-                      })}
-                      rules={[{ required: true, message: 'Driver required.' }]}
-                    >
-                      <Input disabled={disabled} />
-                    </Form.Item>
-                    <Form.Item
-                      name="pd_processing_confirm"
-                      valuePropName="checked"
-                      rules={[
-                        {
-                          validator: async (_, checked) => {
-                            if (!checked) {
-                              return Promise.reject(
-                                new Error(
-                                  formatMessage({
-                                    id: 'core.customs_warehouse.pd_processing_confirm_error',
-                                    defaultMessage:
-                                      'You must agree to the processing of the personal data.',
-                                  }),
-                                ),
-                              );
-                            }
-                          },
-                        },
-                      ]}
-                    >
-                      <Checkbox disabled={disabled}>
-                        {formatMessage({
-                          id: 'core.customs_warehouse.pd_processing_confirm',
-                          defaultMessage: 'Consent to the processing of the personal data.',
-                        })}
-                      </Checkbox>
-                    </Form.Item>
-                  </Form.Item>
-                ) : (
-                  <></>
-                )}
-                {zavZtu === 'ztu' ? (
-                  <Form.Item
-                    name="aav_data"
-                    label={formatMessage({
-                      id: 'core.customs_warehouse.aav_data',
-                      defaultMessage: 'Data for AAV',
-                    })}
-                    rules={[{ required: true, message: 'Data for AAV required.' }]}
-                  >
-                    <Input disabled={disabled} />
-                  </Form.Item>
-                ) : (
-                  <></>
-                )}
-              </Form.Item>
-            ) : (
-              <></>
-            )}
-            {incomeType === 'unloading' ||
-            incomeType === 'by_container_ship' ||
-            incomeType === 'by_rail' ||
-            incomeType === 'moving_container_from_tsw' ? (
-              incomeType === 'by_container_ship' ? (
-                <Form.Item
-                  name="container_number"
-                  label={formatMessage({
-                    id: 'core.customs_warehouse.container_number',
-                    defaultMessage: 'Container Number',
-                  })}
-                  rules={[{ required: true, message: 'Container Number required.' }]}
-                >
-                  <Input disabled={disabled} />
-                </Form.Item>
-              ) : (
-                <Card
-                  hoverable
-                  className={styles.card}
-                  {...cardProps}
-                  style={{ display: cntCardDisplay, marginBottom: 20 }}
-                >
-                  <Space direction="vertical">
-                    {child_account.data && showAddButton ? (
-                      <Space.Compact>
-                        <Button
-                          disabled={disabled}
-                          type="primary"
-                          style={{ height: 40 }}
-                          hidden={!showAddButton}
-                          onClick={() => {
-                            setIsBRTContainersDrawerDeliveryVisible(true);
-                          }}
-                        >
-                          {
-                            //    onClick={setContainersState}>
-                          }
-                          {formatMessage({
-                            id: 'core.Delivery.add_container',
-                            defaultMessage: 'Add Container',
-                          })}
-                        </Button>
-                      </Space.Compact>
-                    ) : (
-                      <></>
-                    )}
-                    <Table
-                      style={{ display: cntTableDisplay }}
-                      dataSource={cntSelectedData}
-                      columns={selectedCnt}
-                      pagination={false}
-                      size="small"
-                    />
-                  </Space>
-                </Card>
-              )
-            ) : (
-              <></>
-            )}
-            <Form.Item
-              name="purpose"
-              //    layout="vertical"
-              //    style={{ marginBottom: 44 }}
-              label={formatMessage({
-                id: 'core.customs_warehouse.purpose',
-                defaultMessage: 'Purpose of placing goods on a CW',
-              })}
-              rules={[{ required: true, message: 'Purpose of placing goods on a CW required.' }]}
-            >
-              <Select
-                disabled={disabled}
-                //          ref={refDatePicker}
-                options={ATW_Target_Options}
-              />
-            </Form.Item>
             <Form.Item name="comment">
               <Flex vertical gap="small">
                 {formatMessage({
@@ -950,64 +619,29 @@ const CWRemovalDrawer = ({
           </Form>
         </Card>
       </Drawer>
-      {isBRTContainersDrawerDeliveryVisible ? (
+      {isBRTLotListDrawerRemovalVisible ? (
         <Drawer
           title={
             <>
               <b style={{ color: settings.primaryColor }}>
                 {`${formatMessage({
-                  id: 'core.BRTContainersDrawerDelivery',
-                  defaultMessage: 'Containers for Delivery',
+                  id: 'core.BRTLotsDrawerDelivery',
+                  defaultMessage: 'Lots for Delivery',
                 })} `}
               </b>
             </>
           }
           width={isSmallDevice ? '75%' : '50%'}
           placement="right"
-          onClose={onBRTContainersDrawerDeliveryClose}
-          open={isBRTContainersDrawerDeliveryVisible}
+          onClose={onBRTLotListDrawerRemovalClose}
+          open={isBRTLotListDrawerRemovalVisible}
         >
-          <BRTContainersDrawerDelivery
-            onBRTContainersDrawerDeliveryClose={onBRTContainersDrawerDeliveryClose}
-            isCntDrawerDeliveryVisible={isBRTContainersDrawerDeliveryVisible}
-            cntSelectedData={cntSelectedData}
-            setCntSelectedData={setCntSelectedData}
-            cntSelectedCount={cntSelectedCount}
-            setCntSelectedCount={setCntSelectedCount}
-            onCntSelect={onCntSelect}
-            onCntUnSelect={onCntUnSelect}
-            selectedApplication={selectedApplication}
-          />
-        </Drawer>
-      ) : (
-        <></>
-      )}
-      {isBRTCargoesDrawerDeliveryVisible ? (
-        <Drawer
-          title={
-            <>
-              <b style={{ color: settings.primaryColor }}>
-                {`${formatMessage({
-                  id: 'core.BRTCargoesDrawerDelivery',
-                  defaultMessage: 'Cargoes for Delivery',
-                })} `}
-              </b>
-            </>
-          }
-          width={isSmallDevice ? '75%' : '50%'}
-          placement="right"
-          onClose={onBRTCargoesDrawerDeliveryClose}
-          open={isBRTCargoesDrawerDeliveryVisible}
-        >
-          <BRTCargoesDrawerDelivery
-            onBRTCargoesDrawerDeliveryClose={onBRTCargoesDrawerDeliveryClose}
-            isCrgDrawerDeliveryVisible={isBRTCargoesDrawerDeliveryVisible}
-            crgSelectedData={crgSelectedData}
-            setCrgSelectedData={setCrgSelectedData}
-            crgSelectedCount={crgSelectedCount}
-            setCrgSelectedCount={setCrgSelectedCount}
-            onCrgSelect={onCrgSelect}
-            onCrgUnSelect={onCrgUnSelect}
+          <BRTLotListDrawerRemoval
+            onBRTLotListDrawerRemovalClose={onBRTLotListDrawerRemovalClose}
+            isLotDrawerDeliveryVisible={isBRTLotListDrawerRemovalVisible}
+            lotSelectedData={lotSelectedData}
+            onLotSelect={onLotSelect}
+            onLotUnSelect={onLotUnSelect}
           />
         </Drawer>
       ) : (

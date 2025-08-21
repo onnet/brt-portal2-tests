@@ -969,7 +969,7 @@ const CWPlacementDrawer = ({
         >
           <BRTContainersDrawerDelivery
             onBRTContainersDrawerDeliveryClose={onBRTContainersDrawerDeliveryClose}
-            isCntDrawerDeliveryVisible={isBRTContainersDrawerDeliveryVisible}
+            isCntDrawerDeliveryVisible={isCrgDrawerDeliveryVisible}
             cntSelectedData={cntSelectedData}
             setCntSelectedData={setCntSelectedData}
             cntSelectedCount={cntSelectedCount}
@@ -1001,7 +1001,7 @@ const CWPlacementDrawer = ({
         >
           <BRTCargoesDrawerDelivery
             onBRTCargoesDrawerDeliveryClose={onBRTCargoesDrawerDeliveryClose}
-            isCrgDrawerDeliveryVisible={isBRTCargoesDrawerDeliveryVisible}
+            isCrgDrawerDeliveryVisible={isCrgDrawerDeliveryVisible}
             crgSelectedData={crgSelectedData}
             setCrgSelectedData={setCrgSelectedData}
             crgSelectedCount={crgSelectedCount}
