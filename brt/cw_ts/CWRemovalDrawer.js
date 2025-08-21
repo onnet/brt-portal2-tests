@@ -1,17 +1,13 @@
 import { cardProps } from '@/pages/brt-portal/utils/props';
-import { gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import { CloseOutlined, DeleteOutlined, EditOutlined } from '@ant-design/icons';
 import {
   Button,
   Card,
-  Checkbox,
-  DatePicker,
   Drawer,
   Flex,
   Form,
   Input,
   Popconfirm,
-  Select,
   Space,
   Table,
   Tooltip,
@@ -19,7 +15,6 @@ import {
 } from 'antd';
 import dayjs from 'dayjs';
 import { Fragment, useEffect, useState } from 'react';
-import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
 import {
@@ -49,8 +44,8 @@ const CWRemovalDrawer = ({
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
   const { TextArea } = Input;
 
-//  const [isBRTContainersDrawerDeliveryVisible, setIsBRTContainersDrawerDeliveryVisible] =
-//    useState(false);
+  //  const [isBRTContainersDrawerDeliveryVisible, setIsBRTContainersDrawerDeliveryVisible] =
+  //    useState(false);
   const [isBRTLotListDrawerRemovalVisible, setIsBRTLotListDrawerRemovalVisible] = useState(false);
 
   const [uplFile, setUplFile] = useState(false);
@@ -328,8 +323,8 @@ const CWRemovalDrawer = ({
     if (lots.length > 0) {
       setLotTableDisplay('block');
     }
-  };
-  
+  }
+
   function onLotUnSelect(e) {
     const filtered = lotSelectedData.filter((item) => item.id !== e._id);
     setLotSelectedData(filtered);
@@ -338,7 +333,7 @@ const CWRemovalDrawer = ({
       setLotTableDisplay('none');
     }
     console.log('lotSelectedCount: ', lotSelectedCount);
-  };
+  }
 
   const onBRTLotListDrawerRemovalClose = () => {
     setIsBRTLotListDrawerRemovalVisible(false);
@@ -349,7 +344,7 @@ const CWRemovalDrawer = ({
       title: formatMessage({ id: 'zts.RegDate', defaultMessage: 'RegDate' }),
       key: 'regdate',
       render: (text, record) => {
-        return record.regdate
+        return record.regdate;
       },
       //  record?.customer_notification_date
     },
@@ -357,7 +352,7 @@ const CWRemovalDrawer = ({
       title: formatMessage({ id: 'core.date', defaultMessage: 'Date' }),
       key: 'date',
       render: (text, record) => {
-        return record.date
+        return record.date;
       },
       //  record?.customer_notification_date
     },
@@ -533,43 +528,43 @@ const CWRemovalDrawer = ({
                     })}
                   </Checkbox>
                 </Form.Item> */}
-        
-              <Card
-                hoverable
-                className={styles.card}
-                {...cardProps}
-                style={{ display: lotCardDisplay, marginBottom: 20 }}
-              >
-                <Space direction="vertical">
-                  {child_account.data && showAddButton ? (
-                    <Space.Compact>
-                      <Button
-                        disabled={disabled}
-                        type="primary"
-                        style={{ height: 40 }}
-                        hidden={!showAddButton}
-                        onClick={() => {
-                          setIsBRTLotListDrawerRemovalVisible(true);
-                        }}
-                      >
-                        {formatMessage({
-                          id: 'core.Delivery.add_cargoes',
-                          defaultMessage: 'Add Cargoes',
-                        })}
-                      </Button>
-                    </Space.Compact>
-                  ) : (
-                    <></>
-                  )}
-                  <Table
-                    style={{ display: lotTableDisplay }}
-                    dataSource={lotSelectedData}
-                    columns={selectedLot}
-                    pagination={false}
-                    size="small"
-                  />
-                </Space>
-              </Card>
+
+            <Card
+              hoverable
+              className={styles.card}
+              {...cardProps}
+              style={{ display: lotCardDisplay, marginBottom: 20 }}
+            >
+              <Space direction="vertical">
+                {child_account.data && showAddButton ? (
+                  <Space.Compact>
+                    <Button
+                      disabled={disabled}
+                      type="primary"
+                      style={{ height: 40 }}
+                      hidden={!showAddButton}
+                      onClick={() => {
+                        setIsBRTLotListDrawerRemovalVisible(true);
+                      }}
+                    >
+                      {formatMessage({
+                        id: 'core.Delivery.add_cargoes',
+                        defaultMessage: 'Add Cargoes',
+                      })}
+                    </Button>
+                  </Space.Compact>
+                ) : (
+                  <></>
+                )}
+                <Table
+                  style={{ display: lotTableDisplay }}
+                  dataSource={lotSelectedData}
+                  columns={selectedLot}
+                  pagination={false}
+                  size="small"
+                />
+              </Space>
+            </Card>
             <Form.Item name="comment">
               <Flex vertical gap="small">
                 {formatMessage({

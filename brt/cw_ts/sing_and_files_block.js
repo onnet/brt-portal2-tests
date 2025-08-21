@@ -165,119 +165,119 @@ const SingAndFilesBlock = ({
               </Button>
             </Upload>
           </Form.Item>
-          { signing_on ?
-          <div style={{ display: fileSelected }}>
-            <Form.Item name={'sign_type_choose'}>
-              <Radio.Group onChange={onRadioSignatoryTypeChange}>
-                <Radio value={'power_of_attorney_with_sign'}>
-                  {formatMessage({
-                    id: 'ext.power_of_attorney_with_sign',
-                    defaultMessage: 'Electronically signed power of attorney',
-                  })}
-                </Radio>
-                <Radio value={'power_of_attorney_signing'}>
-                  {formatMessage({
-                    id: 'ext.power_of_attorney_signing',
-                    defaultMessage: 'Power of attorney (sign in browser)',
-                  })}
-                </Radio>
-              </Radio.Group>
-            </Form.Item>
-            <Flex wrap gap="middle" justify="space-left" align="flex-start">
-              {signTypeChoose === 'power_of_attorney_with_sign' ? (
-                <Form.Item
-                  name="declaration_sig_file"
-                  rules={[
-                    {
-                      required: true,
-                      message: formatMessage({
-                        id: 'core.customs_warehouse.declaration_sig',
-                        defaultMessage: 'Please enter signature file',
-                      }),
-                    },
-                  ]}
-                >
-                  <Upload
-                    id="declaration_sig_file_id"
-                    className={'declaration_sig_file_class'}
-                    beforeUpload={(sig_file) => {
-                      const type = sig_file.name.split('.');
-                      if (sig_file.type === 'text/sig' || type[type.length - 1] === 'sig') {
-                        setUplSigFile(sig_file);
-                        const sig_reader = new FileReader();
-                        sig_reader.onload = (e) => {
-                          //    setMethodSelected('none');
-                          //    setSignSelected(false);
-                          //    setUploadSelected(true);
-                          setSigBase64(e.target.result.split(',')[1]);
-                        };
-                        sig_reader.readAsDataURL(sig_file);
+          {signing_on ? (
+            <div style={{ display: fileSelected }}>
+              <Form.Item name={'sign_type_choose'}>
+                <Radio.Group onChange={onRadioSignatoryTypeChange}>
+                  <Radio value={'power_of_attorney_with_sign'}>
+                    {formatMessage({
+                      id: 'ext.power_of_attorney_with_sign',
+                      defaultMessage: 'Electronically signed power of attorney',
+                    })}
+                  </Radio>
+                  <Radio value={'power_of_attorney_signing'}>
+                    {formatMessage({
+                      id: 'ext.power_of_attorney_signing',
+                      defaultMessage: 'Power of attorney (sign in browser)',
+                    })}
+                  </Radio>
+                </Radio.Group>
+              </Form.Item>
+              <Flex wrap gap="middle" justify="space-left" align="flex-start">
+                {signTypeChoose === 'power_of_attorney_with_sign' ? (
+                  <Form.Item
+                    name="declaration_sig_file"
+                    rules={[
+                      {
+                        required: true,
+                        message: formatMessage({
+                          id: 'core.customs_warehouse.declaration_sig',
+                          defaultMessage: 'Please enter signature file',
+                        }),
+                      },
+                    ]}
+                  >
+                    <Upload
+                      id="declaration_sig_file_id"
+                      className={'declaration_sig_file_class'}
+                      beforeUpload={(sig_file) => {
+                        const type = sig_file.name.split('.');
+                        if (sig_file.type === 'text/sig' || type[type.length - 1] === 'sig') {
+                          setUplSigFile(sig_file);
+                          const sig_reader = new FileReader();
+                          sig_reader.onload = (e) => {
+                            //    setMethodSelected('none');
+                            //    setSignSelected(false);
+                            //    setUploadSelected(true);
+                            setSigBase64(e.target.result.split(',')[1]);
+                          };
+                          sig_reader.readAsDataURL(sig_file);
+                          return false;
+                        } else {
+                          message.error(`${sig_file.name} is not a Signature file`);
+                          return Upload.LIST_IGNORE;
+                        }
+                      }}
+                      onRemove={(file) => {
+                        setUplSigFile(false);
+                        setSigBase64();
+                        setCertCheckShow('none');
+                        setCertCheckResult(false);
+                        //    setMethodSelected('block');
+                        //    setSignSelected(false);
+                        //    setUploadSelected(false);
+                        setFileSelected('block');
                         return false;
-                      } else {
-                        message.error(`${sig_file.name} is not a Signature file`);
-                        return Upload.LIST_IGNORE;
+                      }}
+                      fileList={uplSigFile ? [uplSigFile] : []}
+                      {...upload_props}
+                    >
+                      <Button icon={<UploadOutlined />}>
+                        {formatMessage({
+                          id: 'core.customs_warehouse.declaration_sig',
+                          defaultMessage: 'Upload signature file',
+                        })}
+                      </Button>
+                    </Upload>
+                  </Form.Item>
+                ) : (
+                  <></>
+                )}
+                {signTypeChoose === 'power_of_attorney_signing' ? (
+                  <Form.Item
+                    name="sing_button"
+                    onClick={() => {
+                      //    setMethodSelected('none');
+                      if (browserPluginOn) {
+                        //      setSignSelected(true);
+                        //      setUploadSelected(false);
                       }
                     }}
-                    onRemove={(file) => {
-                      setUplSigFile(false);
-                      setSigBase64();
-                      setCertCheckShow('none');
-                      setCertCheckResult(false);
-                      //    setMethodSelected('block');
-                      //    setSignSelected(false);
-                      //    setUploadSelected(false);
-                      setFileSelected('block');
-                      return false;
-                    }}
-                    fileList={uplSigFile ? [uplSigFile] : []}
-                    {...upload_props}
                   >
-                    <Button icon={<UploadOutlined />}>
-                      {formatMessage({
-                        id: 'core.customs_warehouse.declaration_sig',
-                        defaultMessage: 'Upload signature file',
-                      })}
-                    </Button>
-                  </Upload>
-                </Form.Item>
-              ) : (
-                <></>
-              )}
-              {signTypeChoose === 'power_of_attorney_signing' ? (
-                <Form.Item
-                  name="sing_button"
-                  onClick={() => {
-                    //    setMethodSelected('none');
-                    if (browserPluginOn) {
-                      //      setSignSelected(true);
-                      //      setUploadSelected(false);
-                    }
-                  }}
-                >
-                  <FileSignatureCryptoPro
-                    base64={base64}
-                    setBase64={setBase64}
-                    sigBase64={sigBase64}
-                    setSigBase64={setSigBase64}
-                    uplFile={uplFile}
-                    setUplFile={setUplFile}
-                    showUploadButton={false}
-                    fileType={['application/pdf', 'text/xml', 'application/rtf', 'any']}
-                    browserPluginOn={browserPluginOn}
-                    setBrowserPluginOn={setBrowserPluginOn}
-                    signReset={signReset}
-                    setIsSigned={setIsSigned}
-                    style={{}}
-                  />
-                </Form.Item>
-              ) : (
-                <></>
-              )}
-            </Flex>
-          </div>
-          :
-          <></>
-          }
+                    <FileSignatureCryptoPro
+                      base64={base64}
+                      setBase64={setBase64}
+                      sigBase64={sigBase64}
+                      setSigBase64={setSigBase64}
+                      uplFile={uplFile}
+                      setUplFile={setUplFile}
+                      showUploadButton={false}
+                      fileType={['application/pdf', 'text/xml', 'application/rtf', 'any']}
+                      browserPluginOn={browserPluginOn}
+                      setBrowserPluginOn={setBrowserPluginOn}
+                      signReset={signReset}
+                      setIsSigned={setIsSigned}
+                      style={{}}
+                    />
+                  </Form.Item>
+                ) : (
+                  <></>
+                )}
+              </Flex>
+            </div>
+          ) : (
+            <></>
+          )}
           <Form.Item
             name="declaration_pdf"
             rules={[

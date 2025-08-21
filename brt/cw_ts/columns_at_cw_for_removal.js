@@ -20,9 +20,9 @@ export const columns = (
       return true;
     }
   };
-    
+
   return [
-      {
+    {
       title: '',
       dataIndex: 'select',
       key: 'select',
@@ -37,10 +37,10 @@ export const columns = (
           onClick: () => {
             if (searchInSelected(record._id)) {
               onLotSelect(record);
-        //      setLotSelectedCount(lotSelectedData.length + 1);
+              //      setLotSelectedCount(lotSelectedData.length + 1);
             } else {
               onLotUnSelect(record);
-        //      setLotSelectedCount(lotSelectedData.length + 1);
+              //      setLotSelectedCount(lotSelectedData.length + 1);
             }
           },
         };
@@ -60,50 +60,51 @@ export const columns = (
           onClick: () => {
             if (searchInSelected(record._id)) {
               onLotSelect(record);
-        //      setLotSelectedCount(lotSelectedData.length + 1);
+              //      setLotSelectedCount(lotSelectedData.length + 1);
             } else {
               onLotUnSelect(record);
-        //      setLotSelectedCount(lotSelectedData.length + 1);
+              //      setLotSelectedCount(lotSelectedData.length + 1);
             }
           },
         };
       },
     },
-  {
-    title: formatMessage({ id: 'zts.LotId', defaultMessage: 'LotId' }),
-    dataIndex: 'LotID',
-    key: 'LotID',
-    render: (text, record) => (
-      <div style={{ color: redux_state.settings.primaryColor, cursor: 'pointer' }}>
-        {record.LotID}
-      </div>
-    ),
-    onCell: (record) => {
-      return {
-        onClick: () => {
-          onLotInfoDrawerOpen(record);
-        },
-      };
-    },
-  },
-  {
-    title: formatMessage({ id: 'zts.Declaration', defaultMessage: 'Declaration' }),
-    key: 'declaration',
-    align: 'center',
-    render: (text, record) => <div>{record.Declaration}</div>,
-  },
-  {
-    title: formatMessage({ id: 'core.Date', defaultMessage: 'Date' }),
-    dataIndex: 'created',
-    key: 'created',
-    align: 'center',
-    render: (text, record) =>
-      record.pvt_created ? (
-        <Moment format="DD.MM.YYYY HH:mm">{gregorianToDate(record.pvt_created)}</Moment>
-      ) : (
-        'no_date'
+    {
+      title: formatMessage({ id: 'zts.LotId', defaultMessage: 'LotId' }),
+      dataIndex: 'LotID',
+      key: 'LotID',
+      render: (text, record) => (
+        <div style={{ color: redux_state.settings.primaryColor, cursor: 'pointer' }}>
+          {record.LotID}
+        </div>
       ),
-    sorter: (a, b) => a.pvt_created - b.pvt_created,
-  },
-];
-}
+      onCell: (record) => {
+        return {
+          onClick: () => {
+            onLotInfoDrawerOpen(record);
+          },
+        };
+      },
+    },
+    {
+      title: formatMessage({ id: 'zts.Declaration', defaultMessage: 'Declaration' }),
+      key: 'declaration',
+      align: 'center',
+      render: (text, record) => <div>{record.Declaration}</div>,
+    },
+    {
+      title: formatMessage({ id: 'core.Date', defaultMessage: 'Date' }),
+      dataIndex: 'created',
+      key: 'created',
+      align: 'center',
+      render: (text, record) =>
+        record.pvt_created ? (
+          <Moment format="DD.MM.YYYY HH:mm">{gregorianToDate(record.pvt_created)}</Moment>
+        ) : (
+          'no_date'
+        ),
+      sorter: (a, b) => a.pvt_created - b.pvt_created,
+    },
+  ];
+};
+

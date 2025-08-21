@@ -5,17 +5,13 @@ import { Fragment, useEffect, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
 
-import { PageContainer } from '@ant-design/pro-components';
 import { ztsLots } from '../../services/zts';
-import PageContainerExtra from '../components/PageContainerExtra';
-import PageContainerSubTitle from '../components/PageContainerSubTitle';
 
 import HeaderSearch from '@/pages/brt-portal/components/HeaderSearch';
 import gh_styles from '@/pages/brt-portal/components/HeaderSearch/globhead.less';
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import { dateToGregorian } from '@/pages/brt-portal/utils/subroutine';
-import BRTChildrenTable from '../components/BRTChildrenTable';
 import { columns } from './columns_at_cw_for_removal';
 import LotDrawer from './LotDrawer';
 
@@ -64,11 +60,11 @@ const BRTLotListDrawerRemoval = (props) => {
       .then((resp) => {
         console.log('zbrtContainers resp: ', resp);
         resp.data.map((data) => {
-          if(!data.key) data.key = data._id;
-          data.Goods.map((good,index) => {
-            if(!good.key) good.key = index;
-          })
-        })
+          if (!data.key) data.key = data._id;
+          data.Goods.map((good, index) => {
+            if (!good.key) good.key = index;
+          });
+        });
         setDataLots(resp.data);
         setDataLotsQty(resp.data.length);
         setDataSource(resp.data);
@@ -111,7 +107,6 @@ const BRTLotListDrawerRemoval = (props) => {
     console.log('currentDataSource :', currentDataSource);
   };
 
-
   if (!brt_child_account) return null;
 
   const expandedRowRender = (eRecord) => {
@@ -139,9 +134,7 @@ const BRTLotListDrawerRemoval = (props) => {
         dataIndex: 'Box',
         key: 'Box',
         align: 'center',
-        render: (text, rec) =>
-          rec.Box,
-
+        render: (text, rec) => rec.Box,
       },
       {
         title: formatMessage({ id: 'zts.Count', defaultMessage: 'Count' }),
