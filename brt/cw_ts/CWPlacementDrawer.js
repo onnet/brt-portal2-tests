@@ -1,3 +1,5 @@
+import { reactJsonProps } from '@/pages/brt-portal/utils/props';
+import ReactJson from 'react-json-view';
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import { gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import { CloseOutlined, DeleteOutlined, EditOutlined } from '@ant-design/icons';
@@ -78,6 +80,7 @@ const CWPlacementDrawer = ({
   const [selectedApplication, setSelectedApplication] = useState([]);
   const [isApplicationRecordSelected, setIsApplicationRecordSelected] = useState(false);
   const [cwDrawerLoading, setCwDrawerLoading] = useState(false);
+  const [signing_on, setSigning_on] = useState(false);
 
   const [im70Check, setIm70Check] = useState(false);
 
@@ -158,6 +161,10 @@ const CWPlacementDrawer = ({
       console.log('setDrawerLoading');
       setCwDrawerLoading(false);
     }
+    if (!signing_on) {
+      setIsSigned(true);
+      setCertCheckResult(true);
+    }
   }, [requestData, requestDataCount]);
 
    const checkIM70 = async (val) => {
@@ -171,10 +178,13 @@ const CWPlacementDrawer = ({
       owner_id: kz_account?.data?.id,
       data: DataBag,
     }).then((response) => {
-      console.log(response);
+//      console.log(response);
       if (response?.data) {
         setIm70Check(response?.data);
       } else {
+        message.error(`It's not IM70 File`);
+        setUplFile(false);
+        setBase64();
         setIm70Check(false);
       }
       //  message.info(`Sing with declaration XML I70 successfully check.`);
@@ -538,6 +548,46 @@ const CWPlacementDrawer = ({
     },
   ];
 
+  const columns_im70_lots = [
+    {
+      title: formatMessage({ id: 'zts.LotId', defaultMessage: 'LotID' }),
+      key: 'LotID',
+      align: 'center',
+      hidden: true,
+      render: (text, record) => <div>{record.LotID}</div>,
+    },
+    {
+      title: formatMessage({ id: 'zts.Position', defaultMessage: 'Position' }),
+      key: 'Position',
+      align: 'center',
+      render: (text, record) => <div>{record.Position}</div>,
+    },
+    {
+      title: formatMessage({ id: 'core.Weight', defaultMessage: 'Weight' }),
+      key: 'Weight',
+      align: 'center',
+      render: (text, record) => <div>{record.Weight}</div>,
+    },
+    {
+      title: formatMessage({ id: 'zts.Volume', defaultMessage: 'Volume' }),
+      key: 'Volume',
+      align: 'center',
+      render: (text, record) => <div>{record.Volume}</div>,
+    },
+    {
+      title: formatMessage({ id: 'zts.TNVED', defaultMessage: 'TNVED' }),
+      key: 'TNVED',
+      align: 'center',
+      render: (text, record) => <div>{record.TNVED}</div>,
+    },
+    {
+      title: formatMessage({ id: 'zts.Description', defaultMessage: 'Description' }),
+      key: 'Description',
+      align: 'center',
+      render: (text, record) => <div>{record.Description}</div>,
+    },
+  ];
+
   return (
     <Fragment>
       <Drawer
@@ -621,6 +671,7 @@ const CWPlacementDrawer = ({
           )
         }
       >
+        <Flex vertical gap='middle'>
         <Card hoverable className={styles.card} {...cardProps}>
           <Form
             form={form}
@@ -644,6 +695,7 @@ const CWPlacementDrawer = ({
               setUplPDFFile={setUplPDFFile}
               setBase64PDF={setBase64PDF}
               selectedApplication={selectedApplication}
+              signing_on={signing_on}
               checkDocument={checkIM70}
             />
             {/*  <SelectCert /> */}
@@ -974,6 +1026,42 @@ const CWPlacementDrawer = ({
             </Form.Item>
           </Form>
         </Card>
+        {im70Check ? (
+              <Card
+                hoverable
+                className={styles.card}
+                {...cardProps}
+                title={
+                  <Fragment>
+                    <span style={{ color: settings.primaryColor, marginRight: '1em' }}>
+                      {im70Check.CustomsProcedure}
+                      {im70Check.CustomsModeCode}
+                    </span>
+                    <span style={{ marginRight: '0.5em' }}>{im70Check.Declaration}</span>
+                    <span>
+                      <small style={{ fontWeight: 'normal' }}>({im70Check.Date})</small>
+                    </span>
+                    {im70Check.CustomsModeCode === '70' ? null : (
+                      <span style={{ color: settings.primaryColor, marginLeft: '1em' }}>
+                        !!!!! Не ИМ70 !!!!!
+                      </span>
+                    )}
+                  </Fragment>
+                }
+              >
+                <Table
+                  key="im70_lots_table"
+                  rowKey={(record) => `im70_${record.LotID}`}
+                  dataSource={im70Check?.Lots}
+                  columns={columns_im70_lots}
+                  pagination={false}
+                  size="small"
+                  scroll={{ x: true }}
+                />
+              </Card>
+            ) : null}
+            {im70Check ? <ReactJson src={im70Check} {...reactJsonProps} /> : null}
+        </Flex>
       </Drawer>
       {isBRTContainersDrawerDeliveryVisible ? (
         <Drawer

@@ -154,6 +154,7 @@ const SingAndFilesBlock = ({
                 setCertCheckShow('none');
                 setCertCheckResult(false);
                 setFileSelected('none');
+                setIm70Check(false);
                 return false;
               }}
               fileList={uplFile ? [uplFile] : []}
@@ -363,6 +364,9 @@ const SingAndFilesBlock = ({
             filename={selectedApplication.declaration_xml_file_name}
             file="declaration_xml_file_base64"
             content_type={selectedApplication.declaration_xml_file_type}
+            showFile={true}
+            setBase64={setBase64}
+            checkDocument={checkDocument}
             //    filebase64={selectedApplication.declaration_xml_file_base64}
           />
           <DownloadMsgAtt
@@ -371,6 +375,9 @@ const SingAndFilesBlock = ({
             filename={selectedApplication.declaration_pdf_file_name}
             file="declaration_pdf_file_base64"
             content_type={selectedApplication.declaration_pdf_file_type}
+            showFile={false}
+            setBase64={setBase64PDF}
+            checkDocument={checkDocument}
             //    filebase64={selectedApplication.declaration_pdf_file_base64}
           />
         </Flex>
