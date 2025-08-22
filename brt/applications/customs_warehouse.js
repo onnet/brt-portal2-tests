@@ -972,6 +972,11 @@ const СustomsWarehouse = (props) => {
                     <span>
                       <small style={{ fontWeight: 'normal' }}>({im70Check.Date})</small>
                     </span>
+                    {im70Check.CustomsModeCode === '70' ? null : (
+                      <span style={{ color: settings.primaryColor, marginLeft: '1em' }}>
+                        !!!!! Не ИМ70 !!!!!
+                      </span>
+                    )}
                   </Fragment>
                 }
               >
