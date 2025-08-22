@@ -25,6 +25,7 @@ const SingAndFilesBlock = ({
   kz_account,
   child_account,
   signing_on,
+  checkDocument,
 }) => {
   const [browserPluginOn, setBrowserPluginOn] = useState(false);
   const [fileSelected, setFileSelected] = useState('none');
@@ -135,6 +136,7 @@ const SingAndFilesBlock = ({
                   reader.onload = (e) => {
                     setFileSelected('block');
                     setBase64(e.target.result.split(',')[1]);
+                    checkDocument(e.target.result.split(',')[1]);
                   };
                   reader.readAsDataURL(file);
                   return false;

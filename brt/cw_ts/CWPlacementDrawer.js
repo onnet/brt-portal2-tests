@@ -26,6 +26,7 @@ import {
   ztsCustomsWarehouseApplication,
   ztsCustomsWarehouseApplications,
 } from '../../services/zbrt';
+import { ztsIM70Check } from '../../services/zts';
 import styles from '../style.less';
 import BRTCargoesDrawerDelivery from './BRTCargoesDrawerDelivery';
 import BRTContainersDrawerDelivery from './BRTContainersDrawerDelivery';
@@ -77,6 +78,8 @@ const CWPlacementDrawer = ({
   const [selectedApplication, setSelectedApplication] = useState([]);
   const [isApplicationRecordSelected, setIsApplicationRecordSelected] = useState(false);
   const [cwDrawerLoading, setCwDrawerLoading] = useState(false);
+
+  const [im70Check, setIm70Check] = useState(false);
 
   const { formatMessage } = useIntl();
 
@@ -156,6 +159,27 @@ const CWPlacementDrawer = ({
       setCwDrawerLoading(false);
     }
   }, [requestData, requestDataCount]);
+
+   const checkIM70 = async (val) => {
+    console.log('checkIM70 val: ', val);
+    let DataBag = {
+      declaration_xml_file_base64: val,
+    };
+    ztsIM70Check({
+      method: 'PUT',
+      account_id: child_account?.data?.id || kz_account?.data?.id,
+      owner_id: kz_account?.data?.id,
+      data: DataBag,
+    }).then((response) => {
+      console.log(response);
+      if (response?.data) {
+        setIm70Check(response?.data);
+      } else {
+        setIm70Check(false);
+      }
+      //  message.info(`Sing with declaration XML I70 successfully check.`);
+    });
+  };
 
   const onFinish = (values) => {
     console.log('values: ', values);
@@ -620,6 +644,7 @@ const CWPlacementDrawer = ({
               setUplPDFFile={setUplPDFFile}
               setBase64PDF={setBase64PDF}
               selectedApplication={selectedApplication}
+              checkDocument={checkIM70}
             />
             {/*  <SelectCert /> */}
 
@@ -969,7 +994,7 @@ const CWPlacementDrawer = ({
         >
           <BRTContainersDrawerDelivery
             onBRTContainersDrawerDeliveryClose={onBRTContainersDrawerDeliveryClose}
-            isCntDrawerDeliveryVisible={isCrgDrawerDeliveryVisible}
+            isCntDrawerDeliveryVisible={isBRTContainersDrawerDeliveryVisible}
             cntSelectedData={cntSelectedData}
             setCntSelectedData={setCntSelectedData}
             cntSelectedCount={cntSelectedCount}
@@ -1001,7 +1026,7 @@ const CWPlacementDrawer = ({
         >
           <BRTCargoesDrawerDelivery
             onBRTCargoesDrawerDeliveryClose={onBRTCargoesDrawerDeliveryClose}
-            isCrgDrawerDeliveryVisible={isCrgDrawerDeliveryVisible}
+            isCrgDrawerDeliveryVisible={isBRTCargoesDrawerDeliveryVisible}
             crgSelectedData={crgSelectedData}
             setCrgSelectedData={setCrgSelectedData}
             crgSelectedCount={crgSelectedCount}
