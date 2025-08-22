@@ -958,7 +958,28 @@ const СustomsWarehouse = (props) => {
               </Form>
             </Card>
             {im70Check ? (
-              <Card hoverable className={styles.card} {...cardProps}>
+              <Card
+                hoverable
+                className={styles.card}
+                {...cardProps}
+                title={
+                  <Fragment>
+                    <span style={{ color: settings.primaryColor, marginRight: '1em' }}>
+                      {im70Check.CustomsProcedure}
+                      {im70Check.CustomsModeCode}
+                    </span>
+                    <span style={{ marginRight: '0.5em' }}>{im70Check.Declaration}</span>
+                    <span>
+                      <small style={{ fontWeight: 'normal' }}>({im70Check.Date})</small>
+                    </span>
+                    {im70Check.CustomsModeCode === '70' ? null : (
+                      <span style={{ color: settings.primaryColor, marginLeft: '1em' }}>
+                        !!!!! Не ИМ70 !!!!!
+                      </span>
+                    )}
+                  </Fragment>
+                }
+              >
                 <Table
                   key="im70_lots_table"
                   rowKey={(record) => `im70_${record.LotID}`}
