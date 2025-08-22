@@ -1,5 +1,5 @@
-import { DownloadOutlined } from '@ant-design/icons';
-import { Button } from 'antd';
+import { DownloadOutlined, EyeOutlined } from '@ant-design/icons';
+import { Button, Tooltip, Flex } from 'antd';
 import download from 'downloadjs';
 import { useState } from 'react';
 import { ztsCustomsWarehouseApplicationAttachment } from '../../services/zbrt';
@@ -14,6 +14,9 @@ const DownloadMsgAtt = (props) => {
     file,
     //  filebase64,
     content_type,
+    showFile,
+    setBase64,
+    checkDocument,
   } = props;
 
   const downloadDoc = () => {
@@ -44,19 +47,58 @@ const DownloadMsgAtt = (props) => {
     setIsLoading(false);
   };
 
+  const loadDoc = () => {
+    setIsLoading(true);
+    ztsCustomsWarehouseApplicationAttachment({
+      account_id: account_id,
+      method: 'GET',
+      application_id: doc_id,
+      filename: file,
+    })
+      .then((resp) => {
+        //  console.log('ztsCustomsWarehouseApplicationAttachment resp: ', resp);
+        //  console.log('ztsCustomsWarehouseApplicationAttachment resp: ', resp.data?.filebase64);
+        setBase64(resp.data?.filebase64);
+        checkDocument(resp.data?.filebase64);
+        setIsLoading(false);
+      })
+      .catch((error) => {
+        console.log(error);
+        setIsLoading(false);
+      });
+    setIsLoading(false);
+  };
+
   return (
-    <Button
-      style={{ justifyContent: 'flex-start' }}
-      type="link"
-      shape="circle"
-      icon={<DownloadOutlined />}
-      loading={isLoading}
-      onClick={() => {
-        downloadDoc();
-      }}
-    >
-      {filename}
-    </Button>
+    <Flex gap='middle'>
+      <Button
+        style={{ justifyContent: 'flex-start' }}
+        type="link"
+        shape="circle"
+        icon={<DownloadOutlined />}
+        loading={isLoading}
+        onClick={() => {
+          downloadDoc();
+        }}
+      >
+        {filename}
+      </Button>
+      {showFile ?
+        <Tooltip
+          title="Show Data"
+        >
+          <Button
+          type='link'
+            icon={<EyeOutlined />}
+            onClick={() => {
+              loadDoc();
+            }}
+          />
+        </Tooltip>
+        :
+        <></>
+      }
+    </Flex>
   );
 };
 
