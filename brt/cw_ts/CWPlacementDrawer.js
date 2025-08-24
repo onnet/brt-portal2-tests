@@ -1,6 +1,4 @@
-import { reactJsonProps } from '@/pages/brt-portal/utils/props';
-import ReactJson from 'react-json-view';
-import { cardProps } from '@/pages/brt-portal/utils/props';
+import { cardProps, reactJsonProps } from '@/pages/brt-portal/utils/props';
 import { gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import { CloseOutlined, DeleteOutlined, EditOutlined } from '@ant-design/icons';
 import {
@@ -21,6 +19,7 @@ import {
 } from 'antd';
 import dayjs from 'dayjs';
 import { Fragment, useEffect, useState } from 'react';
+import ReactJson from 'react-json-view';
 import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
@@ -167,7 +166,7 @@ const CWPlacementDrawer = ({
     }
   }, [requestData, requestDataCount]);
 
-   const checkIM70 = async (val) => {
+  const checkIM70 = async (val) => {
     console.log('checkIM70 val: ', val);
     let DataBag = {
       declaration_xml_file_base64: val,
@@ -178,7 +177,7 @@ const CWPlacementDrawer = ({
       owner_id: kz_account?.data?.id,
       data: DataBag,
     }).then((response) => {
-//      console.log(response);
+      //      console.log(response);
       if (response?.data) {
         setIm70Check(response?.data);
       } else {
@@ -671,36 +670,36 @@ const CWPlacementDrawer = ({
           )
         }
       >
-        <Flex vertical gap='middle'>
-        <Card hoverable className={styles.card} {...cardProps}>
-          <Form
-            form={form}
-            name="horizontal_login"
-            layout1="inline"
-            onFinish={selectedApplication?.id ? onFinishUpdate : onFinish}
-          >
-            <SingAndFilesBlock
-              setIsSigned={setIsSigned}
-              certCheckResult={certCheckResult}
-              setCertCheckResult={setCertCheckResult}
-              uplFile={uplFile}
-              setUplFile={setUplFile}
-              base64={base64}
-              setBase64={setBase64}
-              uplSigFile={uplSigFile}
-              setUplSigFile={setUplSigFile}
-              sigBase64={sigBase64}
-              setSigBase64={setSigBase64}
-              uplPDFFile={uplPDFFile}
-              setUplPDFFile={setUplPDFFile}
-              setBase64PDF={setBase64PDF}
-              selectedApplication={selectedApplication}
-              signing_on={signing_on}
-              checkDocument={checkIM70}
-            />
-            {/*  <SelectCert /> */}
+        <Flex vertical gap="middle">
+          <Card hoverable className={styles.card} {...cardProps}>
+            <Form
+              form={form}
+              name="horizontal_login"
+              layout1="inline"
+              onFinish={selectedApplication?.id ? onFinishUpdate : onFinish}
+            >
+              <SingAndFilesBlock
+                setIsSigned={setIsSigned}
+                certCheckResult={certCheckResult}
+                setCertCheckResult={setCertCheckResult}
+                uplFile={uplFile}
+                setUplFile={setUplFile}
+                base64={base64}
+                setBase64={setBase64}
+                uplSigFile={uplSigFile}
+                setUplSigFile={setUplSigFile}
+                sigBase64={sigBase64}
+                setSigBase64={setSigBase64}
+                uplPDFFile={uplPDFFile}
+                setUplPDFFile={setUplPDFFile}
+                setBase64PDF={setBase64PDF}
+                selectedApplication={selectedApplication}
+                signing_on={signing_on}
+                checkDocument={checkIM70}
+              />
+              {/*  <SelectCert /> */}
 
-            {/*                <Form.Item name="data_processing_confirm" valuePropName="checked"
+              {/*                <Form.Item name="data_processing_confirm" valuePropName="checked"
                     rules={[
                       {
                         validator: async (_, checked) => {
@@ -722,208 +721,40 @@ const CWPlacementDrawer = ({
                     })}
                   </Checkbox>
                 </Form.Item> */}
-            <Form.Item
-              name="income_type"
-              //    layout="vertical"
-              //    style={{ marginBottom: 44 }}
-              label={formatMessage({
-                id: 'core.customs_warehouse.income_type',
-                defaultMessage: 'Type of cargo arrival',
-              })}
-              rules={[{ required: true, message: 'Type of arrival required.' }]}
-            >
-              <Select
-                //          ref={refDatePicker}
-                disabled={disabled}
-                options={ATW_Income_Options}
-                onChange={(e) => {
-                  setIncomeType(e);
-                  setCntSelectedData([]);
-                  setCntSelectedCount(0);
-                  setCntTableDisplay('none');
-                  setCntCardDisplay('block');
-                  setCrgSelectedData([]);
-                  setCrgSelectedCount();
-                  setCrgTableDisplay('none');
-                  setCrgCardDisplay('block');
-                  setShowAddButton(true);
-                }}
-              />
-            </Form.Item>
-            {incomeType === 'moving_from_covw_tsw' ? (
-              <Card
-                hoverable
-                className={styles.card}
-                {...cardProps}
-                style={{ display: crgCardDisplay, marginBottom: 20 }}
+              <Form.Item
+                name="income_type"
+                //    layout="vertical"
+                //    style={{ marginBottom: 44 }}
+                label={formatMessage({
+                  id: 'core.customs_warehouse.income_type',
+                  defaultMessage: 'Type of cargo arrival',
+                })}
+                rules={[{ required: true, message: 'Type of arrival required.' }]}
               >
-                <Space direction="vertical">
-                  {child_account.data && showAddButton ? (
-                    <Space.Compact>
-                      <Button
-                        disabled={disabled}
-                        type="primary"
-                        style={{ height: 40 }}
-                        hidden={!showAddButton}
-                        onClick={() => {
-                          setIsBRTCargoesDrawerDeliveryVisible(true);
-                        }}
-                      >
-                        {
-                          //    onClick={setContainersState}>
-                        }
-                        {formatMessage({
-                          id: 'core.Delivery.add_cargoes',
-                          defaultMessage: 'Add Cargoes',
-                        })}
-                      </Button>
-                    </Space.Compact>
-                  ) : (
-                    <></>
-                  )}
-                  <Table
-                    style={{ display: crgTableDisplay }}
-                    dataSource={crgSelectedData}
-                    columns={selectedCrg}
-                    pagination={false}
-                    size="small"
-                  />
-                </Space>
-              </Card>
-            ) : (
-              <></>
-            )}
-            {incomeType === 'by_container_ship' || incomeType === 'by_truck' ? (
-              <Form.Item>
-                <Flex justify="center" gap="middle">
-                  <Button
-                    disabled={disabled}
-                    type="primary"
-                    //    style={{ marginBottom: 20 }}
-                    onClick={() => setZavZtu('zav')}
-                    hidden={selectedApplication?.id && zavZtu === 'ztu'}
-                  >
-                    ЗАВ
-                  </Button>
-                  <Button
-                    disabled={disabled}
-                    type="primary"
-                    //    style={{ marginBottom: 20 }}
-                    onClick={() => setZavZtu('ztu')}
-                    hidden={selectedApplication?.id && zavZtu === 'zav'}
-                  >
-                    ЗТУ
-                  </Button>
-                </Flex>
-                {zavZtu === 'zav' ? (
-                  <Form.Item>
-                    <Form.Item
-                      name="date"
-                      label={formatMessage({
-                        id: 'core.customs_warehouse.Delivery_date',
-                        defaultMessage: 'Arrival time',
-                      })}
-                      rules={[{ required: true, message: 'Arrival time required.' }]}
-                    >
-                      <DatePicker
-                        disabled={disabled}
-                        //          ref={refDatePicker}
-                        format="YYYY-MM-DD HH:mm"
-                        showTime
-                        //    showTime={{ use12Hours: false }}
-                      />
-                    </Form.Item>
-                    <Form.Item
-                      name="vehicle"
-                      label={formatMessage({
-                        id: 'core.customs_warehouse.vehicle',
-                        defaultMessage: 'Vehicle',
-                      })}
-                      rules={[{ required: true, message: 'Vehicle required.' }]}
-                    >
-                      <Input disabled={disabled} />
-                    </Form.Item>
-                    <Form.Item
-                      name="driver"
-                      label={formatMessage({
-                        id: 'core.customs_warehouse.driver',
-                        defaultMessage: 'Driver',
-                      })}
-                      rules={[{ required: true, message: 'Driver required.' }]}
-                    >
-                      <Input disabled={disabled} />
-                    </Form.Item>
-                    <Form.Item
-                      name="pd_processing_confirm"
-                      valuePropName="checked"
-                      rules={[
-                        {
-                          validator: async (_, checked) => {
-                            if (!checked) {
-                              return Promise.reject(
-                                new Error(
-                                  formatMessage({
-                                    id: 'core.customs_warehouse.pd_processing_confirm_error',
-                                    defaultMessage:
-                                      'You must agree to the processing of the personal data.',
-                                  }),
-                                ),
-                              );
-                            }
-                          },
-                        },
-                      ]}
-                    >
-                      <Checkbox disabled={disabled}>
-                        {formatMessage({
-                          id: 'core.customs_warehouse.pd_processing_confirm',
-                          defaultMessage: 'Consent to the processing of the personal data.',
-                        })}
-                      </Checkbox>
-                    </Form.Item>
-                  </Form.Item>
-                ) : (
-                  <></>
-                )}
-                {zavZtu === 'ztu' ? (
-                  <Form.Item
-                    name="aav_data"
-                    label={formatMessage({
-                      id: 'core.customs_warehouse.aav_data',
-                      defaultMessage: 'Data for AAV',
-                    })}
-                    rules={[{ required: true, message: 'Data for AAV required.' }]}
-                  >
-                    <Input disabled={disabled} />
-                  </Form.Item>
-                ) : (
-                  <></>
-                )}
+                <Select
+                  //          ref={refDatePicker}
+                  disabled={disabled}
+                  options={ATW_Income_Options}
+                  onChange={(e) => {
+                    setIncomeType(e);
+                    setCntSelectedData([]);
+                    setCntSelectedCount(0);
+                    setCntTableDisplay('none');
+                    setCntCardDisplay('block');
+                    setCrgSelectedData([]);
+                    setCrgSelectedCount();
+                    setCrgTableDisplay('none');
+                    setCrgCardDisplay('block');
+                    setShowAddButton(true);
+                  }}
+                />
               </Form.Item>
-            ) : (
-              <></>
-            )}
-            {incomeType === 'unloading' ||
-            incomeType === 'by_container_ship' ||
-            incomeType === 'by_rail' ||
-            incomeType === 'moving_container_from_tsw' ? (
-              incomeType === 'by_container_ship' ? (
-                <Form.Item
-                  name="container_number"
-                  label={formatMessage({
-                    id: 'core.customs_warehouse.container_number',
-                    defaultMessage: 'Container Number',
-                  })}
-                  rules={[{ required: true, message: 'Container Number required.' }]}
-                >
-                  <Input disabled={disabled} />
-                </Form.Item>
-              ) : (
+              {incomeType === 'moving_from_covw_tsw' ? (
                 <Card
                   hoverable
                   className={styles.card}
                   {...cardProps}
-                  style={{ display: cntCardDisplay, marginBottom: 20 }}
+                  style={{ display: crgCardDisplay, marginBottom: 20 }}
                 >
                   <Space direction="vertical">
                     {child_account.data && showAddButton ? (
@@ -934,15 +765,15 @@ const CWPlacementDrawer = ({
                           style={{ height: 40 }}
                           hidden={!showAddButton}
                           onClick={() => {
-                            setIsBRTContainersDrawerDeliveryVisible(true);
+                            setIsBRTCargoesDrawerDeliveryVisible(true);
                           }}
                         >
                           {
                             //    onClick={setContainersState}>
                           }
                           {formatMessage({
-                            id: 'core.Delivery.add_container',
-                            defaultMessage: 'Add Container',
+                            id: 'core.Delivery.add_cargoes',
+                            defaultMessage: 'Add Cargoes',
                           })}
                         </Button>
                       </Space.Compact>
@@ -950,117 +781,285 @@ const CWPlacementDrawer = ({
                       <></>
                     )}
                     <Table
-                      style={{ display: cntTableDisplay }}
-                      dataSource={cntSelectedData}
-                      columns={selectedCnt}
+                      style={{ display: crgTableDisplay }}
+                      dataSource={crgSelectedData}
+                      columns={selectedCrg}
                       pagination={false}
                       size="small"
                     />
                   </Space>
                 </Card>
-              )
-            ) : (
-              <></>
-            )}
-            <Form.Item
-              name="purpose"
-              //    layout="vertical"
-              //    style={{ marginBottom: 44 }}
-              label={formatMessage({
-                id: 'core.customs_warehouse.purpose',
-                defaultMessage: 'Purpose of placing goods on a CW',
-              })}
-              rules={[{ required: true, message: 'Purpose of placing goods on a CW required.' }]}
-            >
-              <Select
-                disabled={disabled}
-                //          ref={refDatePicker}
-                options={ATW_Target_Options}
-              />
-            </Form.Item>
-            <Form.Item name="comment">
-              <Flex vertical gap="small">
-                {formatMessage({
-                  id: 'core.customs_warehouse.comment',
-                  defaultMessage: 'Comment',
-                })}
-                <TextArea
-                  disabled={disabled}
-                  value={comment}
-                  onChange={(e) => {
-                    setComment(e.target.value);
-                  }}
-                />
-              </Flex>
-            </Form.Item>
-            <Form.Item shouldUpdate>
-              {disabled
-                ? () => (
+              ) : (
+                <></>
+              )}
+              {incomeType === 'by_container_ship' || incomeType === 'by_truck' ? (
+                <Form.Item>
+                  <Flex justify="center" gap="middle">
                     <Button
+                      disabled={disabled}
                       type="primary"
-                      htmlType="submit"
-                      disabled={
-                        !(certCheckResult || isSigned) ||
-                        !form.isFieldsTouched(true) ||
-                        !(uplSigFile || isSigned || selectedApplication) ||
-                        !(uplFile || selectedApplication) ||
-                        !uplPDFFile ||
-                        form.getFieldsError().filter(({ errors }) => errors.length).length
-                      }
+                      //    style={{ marginBottom: 20 }}
+                      onClick={() => setZavZtu('zav')}
+                      hidden={selectedApplication?.id && zavZtu === 'ztu'}
                     >
-                      {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
+                      ЗАВ
                     </Button>
-                  )
-                : () => (
                     <Button
+                      disabled={disabled}
                       type="primary"
-                      htmlType="submit"
-                      disabled={
-                        //  !form.isFieldsTouched(true) ||
-                        form.getFieldsError().filter(({ errors }) => errors.length).length
-                      }
+                      //    style={{ marginBottom: 20 }}
+                      onClick={() => setZavZtu('ztu')}
+                      hidden={selectedApplication?.id && zavZtu === 'zav'}
                     >
-                      {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
+                      ЗТУ
                     </Button>
+                  </Flex>
+                  {zavZtu === 'zav' ? (
+                    <Form.Item>
+                      <Form.Item
+                        name="date"
+                        label={formatMessage({
+                          id: 'core.customs_warehouse.Delivery_date',
+                          defaultMessage: 'Arrival time',
+                        })}
+                        rules={[{ required: true, message: 'Arrival time required.' }]}
+                      >
+                        <DatePicker
+                          disabled={disabled}
+                          //          ref={refDatePicker}
+                          format="YYYY-MM-DD HH:mm"
+                          showTime
+                          //    showTime={{ use12Hours: false }}
+                        />
+                      </Form.Item>
+                      <Form.Item
+                        name="vehicle"
+                        label={formatMessage({
+                          id: 'core.customs_warehouse.vehicle',
+                          defaultMessage: 'Vehicle',
+                        })}
+                        rules={[{ required: true, message: 'Vehicle required.' }]}
+                      >
+                        <Input disabled={disabled} />
+                      </Form.Item>
+                      <Form.Item
+                        name="driver"
+                        label={formatMessage({
+                          id: 'core.customs_warehouse.driver',
+                          defaultMessage: 'Driver',
+                        })}
+                        rules={[{ required: true, message: 'Driver required.' }]}
+                      >
+                        <Input disabled={disabled} />
+                      </Form.Item>
+                      <Form.Item
+                        name="pd_processing_confirm"
+                        valuePropName="checked"
+                        rules={[
+                          {
+                            validator: async (_, checked) => {
+                              if (!checked) {
+                                return Promise.reject(
+                                  new Error(
+                                    formatMessage({
+                                      id: 'core.customs_warehouse.pd_processing_confirm_error',
+                                      defaultMessage:
+                                        'You must agree to the processing of the personal data.',
+                                    }),
+                                  ),
+                                );
+                              }
+                            },
+                          },
+                        ]}
+                      >
+                        <Checkbox disabled={disabled}>
+                          {formatMessage({
+                            id: 'core.customs_warehouse.pd_processing_confirm',
+                            defaultMessage: 'Consent to the processing of the personal data.',
+                          })}
+                        </Checkbox>
+                      </Form.Item>
+                    </Form.Item>
+                  ) : (
+                    <></>
                   )}
-            </Form.Item>
-          </Form>
-        </Card>
-        {im70Check ? (
-              <Card
-                hoverable
-                className={styles.card}
-                {...cardProps}
-                title={
-                  <Fragment>
-                    <span style={{ color: settings.primaryColor, marginRight: '1em' }}>
-                      {im70Check.CustomsProcedure}
-                      {im70Check.CustomsModeCode}
-                    </span>
-                    <span style={{ marginRight: '0.5em' }}>{im70Check.Declaration}</span>
-                    <span>
-                      <small style={{ fontWeight: 'normal' }}>({im70Check.Date})</small>
-                    </span>
-                    {im70Check.CustomsModeCode === '70' ? null : (
-                      <span style={{ color: settings.primaryColor, marginLeft: '1em' }}>
-                        !!!!! Не ИМ70 !!!!!
-                      </span>
-                    )}
-                  </Fragment>
-                }
+                  {zavZtu === 'ztu' ? (
+                    <Form.Item
+                      name="aav_data"
+                      label={formatMessage({
+                        id: 'core.customs_warehouse.aav_data',
+                        defaultMessage: 'Data for AAV',
+                      })}
+                      rules={[{ required: true, message: 'Data for AAV required.' }]}
+                    >
+                      <Input disabled={disabled} />
+                    </Form.Item>
+                  ) : (
+                    <></>
+                  )}
+                </Form.Item>
+              ) : (
+                <></>
+              )}
+              {incomeType === 'unloading' ||
+              incomeType === 'by_container_ship' ||
+              incomeType === 'by_rail' ||
+              incomeType === 'moving_container_from_tsw' ? (
+                incomeType === 'by_container_ship' ? (
+                  <Form.Item
+                    name="container_number"
+                    label={formatMessage({
+                      id: 'core.customs_warehouse.container_number',
+                      defaultMessage: 'Container Number',
+                    })}
+                    rules={[{ required: true, message: 'Container Number required.' }]}
+                  >
+                    <Input disabled={disabled} />
+                  </Form.Item>
+                ) : (
+                  <Card
+                    hoverable
+                    className={styles.card}
+                    {...cardProps}
+                    style={{ display: cntCardDisplay, marginBottom: 20 }}
+                  >
+                    <Space direction="vertical">
+                      {child_account.data && showAddButton ? (
+                        <Space.Compact>
+                          <Button
+                            disabled={disabled}
+                            type="primary"
+                            style={{ height: 40 }}
+                            hidden={!showAddButton}
+                            onClick={() => {
+                              setIsBRTContainersDrawerDeliveryVisible(true);
+                            }}
+                          >
+                            {
+                              //    onClick={setContainersState}>
+                            }
+                            {formatMessage({
+                              id: 'core.Delivery.add_container',
+                              defaultMessage: 'Add Container',
+                            })}
+                          </Button>
+                        </Space.Compact>
+                      ) : (
+                        <></>
+                      )}
+                      <Table
+                        style={{ display: cntTableDisplay }}
+                        dataSource={cntSelectedData}
+                        columns={selectedCnt}
+                        pagination={false}
+                        size="small"
+                      />
+                    </Space>
+                  </Card>
+                )
+              ) : (
+                <></>
+              )}
+              <Form.Item
+                name="purpose"
+                //    layout="vertical"
+                //    style={{ marginBottom: 44 }}
+                label={formatMessage({
+                  id: 'core.customs_warehouse.purpose',
+                  defaultMessage: 'Purpose of placing goods on a CW',
+                })}
+                rules={[{ required: true, message: 'Purpose of placing goods on a CW required.' }]}
               >
-                <Table
-                  key="im70_lots_table"
-                  rowKey={(record) => `im70_${record.LotID}`}
-                  dataSource={im70Check?.Lots}
-                  columns={columns_im70_lots}
-                  pagination={false}
-                  size="small"
-                  scroll={{ x: true }}
+                <Select
+                  disabled={disabled}
+                  //          ref={refDatePicker}
+                  options={ATW_Target_Options}
                 />
-              </Card>
-            ) : null}
-            {im70Check ? <ReactJson src={im70Check} {...reactJsonProps} /> : null}
+              </Form.Item>
+              <Form.Item name="comment">
+                <Flex vertical gap="small">
+                  {formatMessage({
+                    id: 'core.customs_warehouse.comment',
+                    defaultMessage: 'Comment',
+                  })}
+                  <TextArea
+                    disabled={disabled}
+                    value={comment}
+                    onChange={(e) => {
+                      setComment(e.target.value);
+                    }}
+                  />
+                </Flex>
+              </Form.Item>
+              <Form.Item shouldUpdate>
+                {disabled
+                  ? () => (
+                      <Button
+                        type="primary"
+                        htmlType="submit"
+                        disabled={
+                          !(certCheckResult || isSigned) ||
+                          !form.isFieldsTouched(true) ||
+                          !(uplSigFile || isSigned || selectedApplication) ||
+                          !(uplFile || selectedApplication) ||
+                          !uplPDFFile ||
+                          form.getFieldsError().filter(({ errors }) => errors.length).length
+                        }
+                      >
+                        {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
+                      </Button>
+                    )
+                  : () => (
+                      <Button
+                        type="primary"
+                        htmlType="submit"
+                        disabled={
+                          //  !form.isFieldsTouched(true) ||
+                          form.getFieldsError().filter(({ errors }) => errors.length).length
+                        }
+                      >
+                        {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
+                      </Button>
+                    )}
+              </Form.Item>
+            </Form>
+          </Card>
+          {im70Check ? (
+            <Card
+              hoverable
+              className={styles.card}
+              {...cardProps}
+              title={
+                <Fragment>
+                  <span style={{ color: settings.primaryColor, marginRight: '1em' }}>
+                    {im70Check.CustomsProcedure}
+                    {im70Check.CustomsModeCode}
+                  </span>
+                  <span style={{ marginRight: '0.5em' }}>{im70Check.Declaration}</span>
+                  <span>
+                    <small style={{ fontWeight: 'normal' }}>({im70Check.Date})</small>
+                  </span>
+                  {im70Check.CustomsModeCode === '70' ? null : (
+                    <span style={{ color: settings.primaryColor, marginLeft: '1em' }}>
+                      !!!!! Не ИМ70 !!!!!
+                    </span>
+                  )}
+                </Fragment>
+              }
+            >
+              <Table
+                key="im70_lots_table"
+                rowKey={(record) => `im70_${record.LotID}`}
+                dataSource={im70Check?.Lots}
+                columns={columns_im70_lots}
+                pagination={false}
+                size="small"
+                scroll={{ x: true }}
+              />
+            </Card>
+          ) : null}
+          {im70Check ? <ReactJson src={im70Check} {...reactJsonProps} /> : null}
         </Flex>
       </Drawer>
       {isBRTContainersDrawerDeliveryVisible ? (

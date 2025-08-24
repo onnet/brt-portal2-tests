@@ -1,5 +1,5 @@
 import { DownloadOutlined, EyeOutlined } from '@ant-design/icons';
-import { Button, Tooltip, Flex } from 'antd';
+import { Button, Flex, Tooltip } from 'antd';
 import download from 'downloadjs';
 import { useState } from 'react';
 import { ztsCustomsWarehouseApplicationAttachment } from '../../services/zbrt';
@@ -70,7 +70,7 @@ const DownloadMsgAtt = (props) => {
   };
 
   return (
-    <Flex gap='middle'>
+    <Flex gap="middle">
       <Button
         style={{ justifyContent: 'flex-start' }}
         type="link"
@@ -83,21 +83,19 @@ const DownloadMsgAtt = (props) => {
       >
         {filename}
       </Button>
-      {showFile ?
-        <Tooltip
-          title="Show Data"
-        >
+      {showFile ? (
+        <Tooltip title="Show Data">
           <Button
-          type='link'
+            type="link"
             icon={<EyeOutlined />}
             onClick={() => {
               loadDoc();
             }}
           />
         </Tooltip>
-        :
+      ) : (
         <></>
-      }
+      )}
     </Flex>
   );
 };
