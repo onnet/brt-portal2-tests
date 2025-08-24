@@ -233,8 +233,8 @@ const BRTContainers = (props) => {
           </Card>
           <ContainerDrawer
             selectedLotId={selectedContainer.LotID}
-            onDrawerClose={onDrawerClose}
-            isCntDrawerVisible={isCntDrawerVisible}
+            onLotInfoDrawerClose={onDrawerClose}
+            isLotInfoDrawerVisible={isCntDrawerVisible}
           />
         </Fragment>
       ) : (
