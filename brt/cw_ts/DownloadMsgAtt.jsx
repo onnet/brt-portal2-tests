@@ -1,7 +1,7 @@
 import { DownloadOutlined, EyeOutlined } from '@ant-design/icons';
-import { Button, Flex, Tooltip, Spin } from 'antd';
+import { Button, Flex, Tooltip } from 'antd';
 import download from 'downloadjs';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { ztsCustomsWarehouseApplicationAttachment } from '../../services/zbrt';
 
 const DownloadMsgAtt = (props) => {
