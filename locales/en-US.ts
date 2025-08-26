@@ -600,6 +600,7 @@ export default {
   'core.customs_warehouse.waiting': 'Waiting',
   'core.customs_warehouse.ready': 'Ready',
   'core.customs_warehouse.finished': 'Finished',
+  'core.customs_warehouse.on_wirehouse': 'On wirehouse',
   'core.customs_warehouse.deleted': 'Deleted',
   'core.customs_warehouse.deleteDescription': 'Are you sure you want to delete this request?',
   'core.customs_warehouse.deleteTitle': 'Confirm deletion of the application',
@@ -1081,6 +1082,7 @@ export default {
   'core.add_telegram_btn_link': 'Link for Desktop Telegram Application',
   'core.tree_mode': ' Tree',
   'core.BRTLotsDrawerDelivery': 'Lots for removal from CW',
+  'zts.Client': 'Client',
   'zts.Zone': 'Zone',
   'zts.Cell': 'Cell',
   'zts.Pallet': 'Pallet',
@@ -1094,6 +1096,5 @@ export default {
   'zts.Goods_at_cw': 'Goods at customs warehouse',
   'zts.Position': 'Position',
   'zts.Description': 'Description',
-  'zts.Volume': 'Volume',
   'zts.TNVED': 'TNVED',
 };

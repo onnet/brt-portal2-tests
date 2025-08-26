@@ -16,6 +16,7 @@ import {
   Table,
   Tooltip,
   message,
+  Spin,
 } from 'antd';
 import dayjs from 'dayjs';
 import { Fragment, useEffect, useState } from 'react';
@@ -82,6 +83,7 @@ const CWPlacementDrawer = ({
   const [signing_on, setSigning_on] = useState(false);
 
   const [im70Check, setIm70Check] = useState(false);
+  const [im70CheckLoader, setIm70CheckLoader] = useState(false);
 
   const { formatMessage } = useIntl();
 
@@ -171,6 +173,7 @@ const CWPlacementDrawer = ({
     let DataBag = {
       declaration_xml_file_base64: val,
     };
+    setIm70CheckLoader(true);
     ztsIM70Check({
       method: 'PUT',
       account_id: child_account?.data?.id || kz_account?.data?.id,
@@ -186,6 +189,7 @@ const CWPlacementDrawer = ({
         setBase64();
         setIm70Check(false);
       }
+      setIm70CheckLoader(false);
       //  message.info(`Sing with declaration XML I70 successfully check.`);
     });
   };
@@ -697,30 +701,10 @@ const CWPlacementDrawer = ({
                 signing_on={signing_on}
                 checkDocument={checkIM70}
               />
-              {/*  <SelectCert /> */}
-
-              {/*                <Form.Item name="data_processing_confirm" valuePropName="checked"
-                    rules={[
-                      {
-                        validator: async (_, checked) => {
-                          if (!checked) {
-                            return Promise.reject(
-                              new Error(formatMessage({
-                                id: 'core.customs_warehouse.data_processing_confirm_error',
-                                defaultMessage: 'You must agree to the processing of the data provided.',
-                              })),
-                            );
-                          }
-                        },
-                      },
-                    ]}
-                >
-                  <Checkbox>{formatMessage({
-                      id: 'core.customs_warehouse.data_processing_confirm',
-                      defaultMessage: 'Consent to the processing of the provided data.',
-                    })}
-                  </Checkbox>
-                </Form.Item> */}
+              {im70CheckLoader ?
+                <Spin size="large" />
+                :
+                <>
               <Form.Item
                 name="income_type"
                 //    layout="vertical"
@@ -923,6 +907,7 @@ const CWPlacementDrawer = ({
                     className={styles.card}
                     {...cardProps}
                     style={{ display: cntCardDisplay, marginBottom: 20 }}
+                    hidden={true}
                   >
                     <Space direction="vertical">
                       {child_account.data && showAddButton ? (
@@ -1023,6 +1008,8 @@ const CWPlacementDrawer = ({
                       </Button>
                     )}
               </Form.Item>
+              </>
+            }
             </Form>
           </Card>
           {im70Check ? (
