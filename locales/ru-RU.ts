@@ -487,6 +487,7 @@ export default {
   'core.customs_warehouse.waiting': 'Ожидание',
   'core.customs_warehouse.ready': 'Готова',
   'core.customs_warehouse.finished': 'Выполнена',
+  'core.customs_warehouse.on_wirehouse': 'На складе',
   'core.customs_warehouse.deleted': 'Удалена',
   'core.customs_warehouse.deleteDescription': 'Вы действительно хотите удалить эту заявку?',
   'core.customs_warehouse.deleteTitle': 'Подтвердите удаление заявки',
@@ -1009,6 +1010,7 @@ export default {
   'core.add_telegram_btn_link': 'Ссылка для Десктоп приложения Телеграм',
   'core.tree_mode': ' Древо',
   'core.BRTLotsDrawerDelivery': 'Лоты для вывоза из Таможенного склада',
+  'zts.Client': 'Клиент',
   'zts.Zone': 'Зона',
   'zts.Cell': 'Ячейка',
   'zts.Pallet': 'Палет',
@@ -1022,6 +1024,5 @@ export default {
   'zts.Goods_at_cw': 'Товары на таможенном складе',
   'zts.Position': 'Строка',
   'zts.Description': 'Описание',
-  'zts.Volume': 'Кол-во',
   'zts.TNVED': 'ТН ВЭД',
 };

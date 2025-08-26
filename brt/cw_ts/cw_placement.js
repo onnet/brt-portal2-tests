@@ -30,6 +30,7 @@ const cw_placement = (props) => {
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
   const [createdFrom, setCreatedFrom] = useState(dayjs().subtract(1, 'weeks').startOf('day'));
   const [createdTo, setCreatedTo] = useState(dayjs().endOf('day'));
+  const [clientShow, setClientShow] = useState(false);
   const [showAll, setShowAll] = useState(false);
   const [requestData, setRequestData] = useState(false);
   const [requestDataCount, setRequestDataCount] = useState(0);
@@ -39,6 +40,11 @@ const cw_placement = (props) => {
 
   useEffect(() => {
     if (kz_account.data) SetAppListState();
+    if (child_account.data !== undefined) {
+      setClientShow(true);
+    } else {
+      setClientShow(false);
+    }
   }, [kz_account, child_account, createdTo, createdFrom]);
 
   useEffect(() => {
@@ -221,8 +227,8 @@ const cw_placement = (props) => {
     {
       value: 'finished',
       label: formatMessage({
-        id: 'core.customs_warehouse.finished',
-        defaultMessage: 'Finished',
+        id: 'core.customs_warehouse.on_wirehouse',
+        defaultMessage: 'On Wirehouse',
       }),
       key: 'finished',
       color: 'darkgreen',
@@ -259,6 +265,17 @@ const cw_placement = (props) => {
           : //    : dayjs(record?.values.date).tz('Europe/Moscow').format('YYYY-MM-DD HH:mm'),
             dayjs(record?.values.date).format('YYYY-MM-DD HH:mm'),
       sorter: (a, b) => a.values.date - b.values.date,
+    },
+    {
+      title: formatMessage({
+        id: 'zts.Client',
+        defaultMessage: 'Client',
+      }),
+      key: 'stakeholder_name',
+      render: (text, record) =>
+        record?.stakeholder_name,
+      sorter: (a, b) => a.stakeholder_name - b.stakeholder_name,
+      hidden: clientShow
     },
     {
       title: formatMessage({ id: 'core.CreatedDate', defaultMessage: 'Created' }),

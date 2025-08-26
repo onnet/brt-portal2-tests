@@ -44,7 +44,6 @@ const DownloadMsgAtt = (props) => {
         console.log(error);
         setIsLoading(false);
       });
-    setIsLoading(false);
   };
 
   const loadDoc = () => {
@@ -66,7 +65,6 @@ const DownloadMsgAtt = (props) => {
         console.log(error);
         setIsLoading(false);
       });
-    setIsLoading(false);
   };
 
   return (
@@ -88,6 +86,7 @@ const DownloadMsgAtt = (props) => {
           <Button
             type="link"
             icon={<EyeOutlined />}
+            loading={isLoading}
             onClick={() => {
               loadDoc();
             }}
