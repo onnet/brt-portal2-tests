@@ -272,10 +272,9 @@ const cw_placement = (props) => {
         defaultMessage: 'Client',
       }),
       key: 'stakeholder_name',
-      render: (text, record) =>
-        record?.stakeholder_name,
+      render: (text, record) => record?.stakeholder_name,
       sorter: (a, b) => a.stakeholder_name - b.stakeholder_name,
-      hidden: clientShow
+      hidden: clientShow,
     },
     {
       title: formatMessage({ id: 'core.CreatedDate', defaultMessage: 'Created' }),
