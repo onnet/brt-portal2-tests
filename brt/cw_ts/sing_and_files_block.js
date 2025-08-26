@@ -40,10 +40,8 @@ const SingAndFilesBlock = ({
       base64 !== undefined &&
       sigBase64 !== undefined
     ) {
-      console.log('cryptoRequests');
       cryptoRequests();
     } else {
-      console.log('Not cryptoRequests');
       setCertCheckShow('none');
       setCertCheckResult(false);
     }
@@ -51,7 +49,6 @@ const SingAndFilesBlock = ({
 
   useEffect(() => {
     if (selectedApplication && selectedApplication.cert_check_result) {
-      console.log('useEffect selectedApplication');
       setCertCheckShow('block');
     }
   }, [selectedApplication]);

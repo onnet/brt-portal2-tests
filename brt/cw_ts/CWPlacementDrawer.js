@@ -169,7 +169,7 @@ const CWPlacementDrawer = ({
   }, [requestData, requestDataCount]);
 
   const checkIM70 = async (val) => {
-    console.log('checkIM70 val: ', val);
+    // console.log('checkIM70 val: ', val);
     let DataBag = {
       declaration_xml_file_base64: val,
     };

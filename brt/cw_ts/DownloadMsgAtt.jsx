@@ -1,7 +1,7 @@
 import { DownloadOutlined, EyeOutlined } from '@ant-design/icons';
-import { Button, Flex, Tooltip } from 'antd';
+import { Button, Flex, Tooltip, Spin } from 'antd';
 import download from 'downloadjs';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { ztsCustomsWarehouseApplicationAttachment } from '../../services/zbrt';
 
 const DownloadMsgAtt = (props) => {
@@ -44,7 +44,6 @@ const DownloadMsgAtt = (props) => {
         console.log(error);
         setIsLoading(false);
       });
-    setIsLoading(false);
   };
 
   const loadDoc = () => {
@@ -66,7 +65,6 @@ const DownloadMsgAtt = (props) => {
         console.log(error);
         setIsLoading(false);
       });
-    setIsLoading(false);
   };
 
   return (
@@ -88,6 +86,7 @@ const DownloadMsgAtt = (props) => {
           <Button
             type="link"
             icon={<EyeOutlined />}
+            loading={isLoading}
             onClick={() => {
               loadDoc();
             }}
