@@ -296,7 +296,7 @@ const cw_placement = (props) => {
           {record?.stakeholder_name}
         </Button>,
       sorter: (a, b) => a.stakeholder_name - b.stakeholder_name,
-      hidden: clientShow
+      hidden: clientShow,
     },
     {
       title: formatMessage({ id: 'core.CreatedDate', defaultMessage: 'Created' }),
