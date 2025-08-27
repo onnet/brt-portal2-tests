@@ -573,6 +573,7 @@ export default {
   'core.customs_warehouse.purpose': 'Purpose of placing goods on a CW',
   'core.customs_warehouse.vehicle': 'Vehicle',
   'core.customs_warehouse.driver': 'Driver',
+  'core.customs_warehouse.Client': 'Client',
   'core.customs_warehouse.terminal': 'Which CWS',
   'core.customs_warehouse.Tlc': 'CSW of TLC',
   'core.customs_warehouse.Custom': 'Custom CSW',
