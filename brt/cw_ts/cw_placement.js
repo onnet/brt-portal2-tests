@@ -2,14 +2,14 @@ import { cardProps } from '@/pages/brt-portal/utils/props';
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import { InfoCircleOutlined, PlusCircleOutlined } from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
-import { App, Card, DatePicker, Radio, Table } from 'antd';
+import { App, Card, DatePicker, Radio, Table, Button } from 'antd';
 import dayjs from 'dayjs';
 import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
 import { Fragment, useEffect, useState } from 'react';
 import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
-import { connect, useIntl } from 'umi';
+import { connect, history, useIntl } from 'umi';
 import { ztsCustomsWarehouseApplications } from '../../services/zbrt';
 import PageContainerExtra from '../components/PageContainerExtra';
 import PageContainerSubTitle from '../components/PageContainerSubTitle';
@@ -20,7 +20,7 @@ import CWPlacementDrawer from './CWPlacementDrawer';
 const { RangePicker } = DatePicker;
 
 const cw_placement = (props) => {
-  const { settings, kz_account, child_account, brt_child_account } = props;
+  const { dispatch, settings, kz_account, child_account, brt_child_account } = props;
   const { formatMessage } = useIntl();
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
 
@@ -272,7 +272,29 @@ const cw_placement = (props) => {
         defaultMessage: 'Client',
       }),
       key: 'stakeholder_name',
-      render: (text, record) => record?.stakeholder_name,
+      render: (text, record) =>
+        <Button
+          size="small"
+          type="link"
+          onClick={() => {
+            dispatch({
+                type: 'child_account/refresh',
+                payload: { account_id: record.account_id },
+              });
+            dispatch({
+                type: 'brt_child_account/refresh',
+                payload: { account_id: record.account_id },
+              });
+            history.push('/int/brt/cw_ts/cw_placement');
+            window.scrollTo({
+              top: 0,
+              left: 0,
+              behavior: 'smooth',
+            });
+          }}
+        >
+          {record?.stakeholder_name}
+        </Button>,
       sorter: (a, b) => a.stakeholder_name - b.stakeholder_name,
       hidden: clientShow,
     },

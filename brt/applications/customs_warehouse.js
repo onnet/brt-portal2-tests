@@ -29,7 +29,7 @@ import {
 } from 'antd';
 import { Fragment, useEffect, useState } from 'react';
 import Moment from 'react-moment';
-import { connect, useIntl } from 'umi';
+import { connect, history, useIntl } from 'umi';
 //import ContainerDrawer from './components/ContainerDrawer';
 //import BRTCargoes from './cargoes/cargoes_lookup';
 import PageContainerExtra from '../components/PageContainerExtra';
@@ -52,7 +52,7 @@ import FileSignatureCryptoPro from './cryptopro_sign';
 const { RangePicker } = DatePicker;
 
 const СustomsWarehouse = (props) => {
-  const { settings, kz_account, child_account, brt_child_account } = props;
+  const { dispatch, settings, kz_account, child_account, brt_child_account } = props;
   const { formatMessage } = useIntl();
   const [isCWDrawerVisible, setIsCWDrawerVisible] = useState(false);
 
@@ -70,6 +70,7 @@ const СustomsWarehouse = (props) => {
   const [isRequestDetailsDrawerVisible, setIsRequestDetailsDrawerVisible] = useState(false);
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
   const [spinShow, setSpinShow] = useState('none');
+  const [clientShow, setClientShow] = useState(false);
   const [certCheckShow, setCertCheckShow] = useState('none');
   const [certCheckResult, setCertCheckResult] = useState(false);
   //  const [methodSelected, setMethodSelected] = useState('block');
@@ -88,6 +89,11 @@ const СustomsWarehouse = (props) => {
 
   useEffect(() => {
     if (kz_account.data) SetAppListState();
+    if (child_account.data !== undefined) {
+      setClientShow(true);
+    } else {
+      setClientShow(false);
+    }
   }, [kz_account, child_account, createdTo, createdFrom]);
 
   useEffect(() => {
@@ -448,6 +454,34 @@ const СustomsWarehouse = (props) => {
         ),
       sorter: (a, b) => a.modified - b.modified,
       align: 'center',
+    },
+    {
+      title: formatMessage({ id: 'core.customs_warehouse.Client', defaultMessage: 'Client' }),
+      key: 'stakeholder_name',
+      render: (text, record) => 
+        <Button
+          size="small"
+          type="link"
+          onClick={() => {
+            dispatch({
+                type: 'child_account/refresh',
+                payload: { account_id: record.account_id },
+              });
+            dispatch({
+                type: 'brt_child_account/refresh',
+                payload: { account_id: record.account_id },
+              });
+            history.push('/int/brt/applications/customs_warehouse');
+            window.scrollTo({
+              top: 0,
+              left: 0,
+              behavior: 'smooth',
+            });
+          }}
+        >
+          {record?.stakeholder_name}
+        </Button>,
+      hidden: clientShow,
     },
     {
       title: formatMessage({

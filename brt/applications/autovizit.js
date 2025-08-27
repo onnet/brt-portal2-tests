@@ -1,9 +1,9 @@
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import { EditOutlined, PlusCircleOutlined } from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
-import { Card, DatePicker, Flex, Radio, Table, Tooltip } from 'antd';
+import { Card, DatePicker, Flex, Radio, Table, Tooltip, Button } from 'antd';
 import { useEffect, useState } from 'react';
-import { connect, useIntl } from 'umi';
+import { connect, history, useIntl } from 'umi';
 //import ContainerDrawer from './components/ContainerDrawer';
 //import BRTCargoes from './cargoes/cargoes_lookup';
 import { cardProps } from '@/pages/brt-portal/utils/props';
@@ -25,7 +25,7 @@ import ContainerDrawerAutovizit from './ContainerDrawerAutovizit';
 const { RangePicker } = DatePicker;
 
 const Autovizit = (props) => {
-  const { settings, child_account, kz_account, brt_child_account } = props;
+  const { dispatch, settings, child_account, kz_account, brt_child_account } = props;
   const { formatMessage } = useIntl();
   const [isCntDrawerAutovizitVisible, setIsCntDrawerAutovizitVisible] = useState(false);
   const [updateData, setUpdateData] = useState(false);
@@ -389,7 +389,29 @@ const Autovizit = (props) => {
     {
       title: formatMessage({ id: 'core.Autovizit.Client', defaultMessage: 'Client' }),
       key: 'stakeholder_name',
-      render: (text, record) => record.stakeholder_name,
+      render: (text, record) => 
+        <Button
+          size="small"
+          type="link"
+          onClick={() => {
+            dispatch({
+                type: 'child_account/refresh',
+                payload: { account_id: record.account_id },
+              });
+            dispatch({
+                type: 'brt_child_account/refresh',
+                payload: { account_id: record.account_id },
+              });
+            history.push('/int/brt/applications/autovizit');
+            window.scrollTo({
+              top: 0,
+              left: 0,
+              behavior: 'smooth',
+            });
+          }}
+        >
+          {record?.stakeholder_name}
+        </Button>,
       hidden: clientShow,
     },
     {

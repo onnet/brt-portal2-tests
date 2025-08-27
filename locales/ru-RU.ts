@@ -461,6 +461,7 @@ export default {
   'core.customs_warehouse.purpose': 'Цель помещения товара на ТС',
   'core.customs_warehouse.vehicle': 'Транспортное средство',
   'core.customs_warehouse.driver': 'Водитель',
+  'core.customs_warehouse.Client': 'Клиент',
   'core.customs_warehouse.terminal': 'Чей СВХ',
   'core.customs_warehouse.Tlc': 'СВХ ТЛЦ',
   'core.customs_warehouse.Custom': 'Сторонний СВХ',
