@@ -112,7 +112,6 @@ const MessageDrawerTree = (props) => {
             .reduce((obj, key) => {
               obj[key] = resp.data.comments[key];
               if(obj[key].comment_key === undefined) obj[key].comment_key = key;
-              console.log('comment_key: ', obj[key].comment_key);
               return obj;
             }, {});
           const comments_ordered_keys = Object.keys(comments_ordered);
@@ -147,9 +146,7 @@ const MessageDrawerTree = (props) => {
             } else if (typeof comments_tree[key].children === 'object') {
               const valuesArr = findValuesByKey(comments_tree[key], 'comment_key');
               if (valuesArr.includes(keyMax_comment_key)) {
-                console.log('expandLocal Before: ', expandLocal)
                 expandLocal = valuesArr;
-                console.log('expandLocal After: ', expandLocal)
               }
               return valuesArr;
             } else {
