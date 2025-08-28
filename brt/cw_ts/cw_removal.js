@@ -360,6 +360,19 @@ const cw_removal = (props) => {
       },
     },
     {
+      title: formatMessage({ id: 'core.Containers', defaultMessage: 'Containers' }),
+      key: 'containers',
+      render: (text, record) => (
+          <Tooltip
+            title={record.declaration_data.DeclarationCntsString}
+          >
+            {record.declaration_data.DeclarationCntsString}
+           </Tooltip>
+      ),
+      align: 'center',
+      ellipsis: true,
+    },
+    {
       title: formatMessage({ id: 'core.Comment', defaultMessage: 'Comment' }),
       key: 'comment',
       render: (text, record) => {

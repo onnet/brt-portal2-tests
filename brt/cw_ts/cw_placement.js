@@ -359,14 +359,6 @@ const cw_placement = (props) => {
         else return record.values.purpose;
       },
     },
-     {
-      title: formatMessage({ id: 'core.Comment', defaultMessage: 'Comment' }),
-      key: 'comment',
-      render: (text, record) => {
-        return record.values.comment;
-      },
-      align: 'center',
-    },
     {
       title: formatMessage({ id: 'core.Containers', defaultMessage: 'Containers' }),
       key: 'containers',
@@ -379,6 +371,14 @@ const cw_placement = (props) => {
       ),
       align: 'center',
       ellipsis: true,
+    },
+    {
+      title: formatMessage({ id: 'core.Comment', defaultMessage: 'Comment' }),
+      key: 'comment',
+      render: (text, record) => {
+        return record.values.comment;
+      },
+      align: 'center',
     },
     {
       title: formatMessage({ id: 'core.Application_state', defaultMessage: 'State' }),
