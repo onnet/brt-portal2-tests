@@ -56,6 +56,7 @@ export default {
   'core.Contact_applications': 'Запросы на добавление контактов',
   'core.Create_contact_application': 'Создать заявку',
   'core.ContactExists': 'Заявка уже создана',
+  'core.Containers': 'Контейнеры',
   'core.selectReasonForChange': 'Укажите причину изменения',
   'core.optionsForSwitchCheck.ReductionTerminalFault': 'Уменьшение дней хранения по вине терминала',
   'core.optionsForSwitchCheck.ReductionSVHFault': 'Уменьшение дней хранения по вине СВХ (таможни)',
