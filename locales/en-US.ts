@@ -56,6 +56,7 @@ export default {
   'core.Manually_added_services': 'Manually added services',
   'core.New_messages': 'New messages',
   'core.Create_contact': 'Create contact',
+  'core.Containers': 'Containers',
   'core.Application_state': 'State',
   'core.Contact_applications': 'Contact applications',
   'core.Create_contact_application': 'Create application',

@@ -2,7 +2,7 @@ import { cardProps } from '@/pages/brt-portal/utils/props';
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import { InfoCircleOutlined, PlusCircleOutlined } from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
-import { App, Card, DatePicker, Radio, Table, Button, } from 'antd';
+import { App, Card, DatePicker, Radio, Table, Button, Tooltip, } from 'antd';
 import dayjs from 'dayjs';
 import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
@@ -358,6 +358,19 @@ const cw_removal = (props) => {
         if (localATW_Target_Options.length > 0) return localATW_Target_Options[0].label;
         else return record.values.purpose;
       },
+    },
+    {
+      title: formatMessage({ id: 'core.Containers', defaultMessage: 'Containers' }),
+      key: 'containers',
+      render: (text, record) => (
+          <Tooltip
+            title={record.declaration_data.DeclarationCntsString}
+          >
+            {record.declaration_data.DeclarationCntsString}
+           </Tooltip>
+      ),
+      align: 'center',
+      ellipsis: true,
     },
     {
       title: formatMessage({ id: 'core.Comment', defaultMessage: 'Comment' }),
