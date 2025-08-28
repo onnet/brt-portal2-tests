@@ -171,11 +171,13 @@ export default [
             path: '/int/brt/applications/transport_services',
             component: './brt-portal/brt/applications/transport_services',
           },
+	  /*
           {
             name: 'customs_warehouse',
             path: '/int/brt/applications/customs_warehouse',
             component: './brt-portal/brt/applications/customs_warehouse',
           },
+	  */
           /*          {
             name: 'customs_warehouse_test',
             path: '/int/brt/applications/customs_warehouse_test',
