@@ -2,7 +2,7 @@ import { cardProps } from '@/pages/brt-portal/utils/props';
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import { InfoCircleOutlined, PlusCircleOutlined } from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
-import { App, Card, DatePicker, Radio, Table, Button, } from 'antd';
+import { App, Card, DatePicker, Radio, Table, Button, Tooltip, } from 'antd';
 import dayjs from 'dayjs';
 import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
