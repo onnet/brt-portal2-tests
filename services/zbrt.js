@@ -500,6 +500,18 @@ export function zbrtContainers(params) {
   return kzRequest(`${accountsUrl(params)}/zbrt_containers`, params);
 }
 
+export function zbrtContainersFiltered(params) {
+  if (params.cnt_lookup_key && params.containers) {
+    return kzRequest(
+      `${accountsUrl(params)}/zbrt_containers/${params.cnt_lookup_key}${timeRange(
+        params,
+      )}&page_size=100000&containers=${params.containers}`,
+      params,
+    );
+  }
+  return kzRequest(`${accountsUrl(params)}/zbrt_containers`, params);
+}
+
 export function zbrtContainersPdf(params) {
   const url = `${accountsUrl(params)}/zbrt_containers/${params.cnt_lookup_key}${timeRange(
     params,

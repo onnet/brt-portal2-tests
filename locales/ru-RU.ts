@@ -1027,4 +1027,5 @@ export default {
   'zts.Position': 'Строка',
   'zts.Description': 'Описание',
   'zts.TNVED': 'ТН ВЭД',
+  'zts.notFoundContainers': 'Контейнеры, не найденные на ТС:',
 };
