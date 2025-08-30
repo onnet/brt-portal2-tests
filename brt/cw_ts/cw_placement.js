@@ -364,9 +364,9 @@ const cw_placement = (props) => {
       key: 'containers',
       render: (text, record) => (
           <Tooltip
-            title={record.declaration_data.DeclarationCntsString}
+            title={record.declaration_data.DeclarationCntsString || record.im70Containers}
           >
-            {record.declaration_data.DeclarationCntsString}
+            {record.declaration_data.DeclarationCntsString || record.im70Containers}
            </Tooltip>
       ),
       align: 'center',
