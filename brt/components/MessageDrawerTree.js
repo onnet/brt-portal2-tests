@@ -111,7 +111,7 @@ const MessageDrawerTree = (props) => {
             })
             .reduce((obj, key) => {
               obj[key] = resp.data.comments[key];
-              if(obj[key].comment_key === undefined) obj[key].comment_key = key;
+              if (obj[key].comment_key === undefined) obj[key].comment_key = key;
               return obj;
             }, {});
           const comments_ordered_keys = Object.keys(comments_ordered);
@@ -124,7 +124,10 @@ const MessageDrawerTree = (props) => {
           const keyMax_comment_key = comments_ordered_keys.length > 0 ? keyMax_obj : 0;
           let expandLocal = new Array();
           const comments_tree = Object.keys(comments_ordered).reduce((obj, key) => {
-            if (comments_ordered[key].reply_to_message === undefined || comments_ordered[key].reply_to_message === false ) {
+            if (
+              comments_ordered[key].reply_to_message === undefined ||
+              comments_ordered[key].reply_to_message === false
+            ) {
               obj[key] = comments_ordered[key];
             } else if (
               updateNestedObject(

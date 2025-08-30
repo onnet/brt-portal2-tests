@@ -458,19 +458,19 @@ const СustomsWarehouse = (props) => {
     {
       title: formatMessage({ id: 'core.customs_warehouse.Client', defaultMessage: 'Client' }),
       key: 'stakeholder_name',
-      render: (text, record) => 
+      render: (text, record) => (
         <Button
           size="small"
           type="link"
           onClick={() => {
             dispatch({
-                type: 'child_account/refresh',
-                payload: { account_id: record.account_id },
-              });
+              type: 'child_account/refresh',
+              payload: { account_id: record.account_id },
+            });
             dispatch({
-                type: 'brt_child_account/refresh',
-                payload: { account_id: record.account_id },
-              });
+              type: 'brt_child_account/refresh',
+              payload: { account_id: record.account_id },
+            });
             history.push('/int/brt/applications/customs_warehouse');
             window.scrollTo({
               top: 0,
@@ -480,7 +480,8 @@ const СustomsWarehouse = (props) => {
           }}
         >
           {record?.stakeholder_name}
-        </Button>,
+        </Button>
+      ),
       hidden: clientShow,
     },
     {

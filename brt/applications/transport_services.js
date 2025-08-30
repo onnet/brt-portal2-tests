@@ -8,7 +8,7 @@ import {
   TruckOutlined,
 } from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
-import { Card, DatePicker, Flex, Popconfirm, Radio, Table, Tooltip, message, Button, } from 'antd';
+import { Button, Card, DatePicker, Flex, Popconfirm, Radio, Table, Tooltip, message } from 'antd';
 import { useEffect, useState } from 'react';
 import { connect, history, useIntl } from 'umi';
 //import ContainerDrawer from './components/ContainerDrawer';
@@ -659,19 +659,19 @@ const TransportServices = (props) => {
     {
       title: formatMessage({ id: 'core.transport_services.Client', defaultMessage: 'Client' }),
       key: 'stakeholder_name',
-      render: (text, record) => 
+      render: (text, record) => (
         <Button
           size="small"
           type="link"
           onClick={() => {
             dispatch({
-                type: 'child_account/refresh',
-                payload: { account_id: record.account_id },
-              });
+              type: 'child_account/refresh',
+              payload: { account_id: record.account_id },
+            });
             dispatch({
-                type: 'brt_child_account/refresh',
-                payload: { account_id: record.account_id },
-              });
+              type: 'brt_child_account/refresh',
+              payload: { account_id: record.account_id },
+            });
             history.push('/int/brt/applications/transport_services');
             window.scrollTo({
               top: 0,
@@ -681,7 +681,8 @@ const TransportServices = (props) => {
           }}
         >
           {record?.stakeholder_name}
-        </Button>,
+        </Button>
+      ),
       hidden: clientShow,
     },
     {

@@ -2,7 +2,7 @@ import { cardProps } from '@/pages/brt-portal/utils/props';
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import { InfoCircleOutlined, PlusCircleOutlined } from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
-import { App, Card, DatePicker, Radio, Table, Button, Tooltip, } from 'antd';
+import { App, Button, Card, DatePicker, Radio, Table, Tooltip } from 'antd';
 import dayjs from 'dayjs';
 import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
@@ -272,19 +272,19 @@ const cw_removal = (props) => {
         defaultMessage: 'Client',
       }),
       key: 'stakeholder_name',
-      render: (text, record) =>
+      render: (text, record) => (
         <Button
           size="small"
           type="link"
           onClick={() => {
             dispatch({
-                type: 'child_account/refresh',
-                payload: { account_id: record.account_id },
-              });
+              type: 'child_account/refresh',
+              payload: { account_id: record.account_id },
+            });
             dispatch({
-                type: 'brt_child_account/refresh',
-                payload: { account_id: record.account_id },
-              });
+              type: 'brt_child_account/refresh',
+              payload: { account_id: record.account_id },
+            });
             history.push('/int/brt/cw_ts/cw_removal');
             window.scrollTo({
               top: 0,
@@ -294,9 +294,10 @@ const cw_removal = (props) => {
           }}
         >
           {record?.stakeholder_name}
-        </Button>,
+        </Button>
+      ),
       sorter: (a, b) => a.stakeholder_name - b.stakeholder_name,
-      hidden: clientShow
+      hidden: clientShow,
     },
     {
       title: formatMessage({ id: 'core.CreatedDate', defaultMessage: 'Created' }),
@@ -363,11 +364,9 @@ const cw_removal = (props) => {
       title: formatMessage({ id: 'core.Containers', defaultMessage: 'Containers' }),
       key: 'containers',
       render: (text, record) => (
-          <Tooltip
-            title={record.declaration_data.DeclarationCntsString}
-          >
-            {record.declaration_data.DeclarationCntsString}
-           </Tooltip>
+        <Tooltip title={record.declaration_data.DeclarationCntsString}>
+          {record.declaration_data.DeclarationCntsString}
+        </Tooltip>
       ),
       align: 'center',
       ellipsis: true,

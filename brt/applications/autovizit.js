@@ -1,7 +1,7 @@
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import { EditOutlined, PlusCircleOutlined } from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
-import { Card, DatePicker, Flex, Radio, Table, Tooltip, Button } from 'antd';
+import { Button, Card, DatePicker, Flex, Radio, Table, Tooltip } from 'antd';
 import { useEffect, useState } from 'react';
 import { connect, history, useIntl } from 'umi';
 //import ContainerDrawer from './components/ContainerDrawer';
@@ -389,19 +389,19 @@ const Autovizit = (props) => {
     {
       title: formatMessage({ id: 'core.Autovizit.Client', defaultMessage: 'Client' }),
       key: 'stakeholder_name',
-      render: (text, record) => 
+      render: (text, record) => (
         <Button
           size="small"
           type="link"
           onClick={() => {
             dispatch({
-                type: 'child_account/refresh',
-                payload: { account_id: record.account_id },
-              });
+              type: 'child_account/refresh',
+              payload: { account_id: record.account_id },
+            });
             dispatch({
-                type: 'brt_child_account/refresh',
-                payload: { account_id: record.account_id },
-              });
+              type: 'brt_child_account/refresh',
+              payload: { account_id: record.account_id },
+            });
             history.push('/int/brt/applications/autovizit');
             window.scrollTo({
               top: 0,
@@ -411,7 +411,8 @@ const Autovizit = (props) => {
           }}
         >
           {record?.stakeholder_name}
-        </Button>,
+        </Button>
+      ),
       hidden: clientShow,
     },
     {

@@ -1,5 +1,6 @@
+import { zbrtContainersFiltered } from '@/pages/brt-portal/services/zbrt';
 import { cardProps, reactJsonProps } from '@/pages/brt-portal/utils/props';
-import { gregorianToDate, dateToGregorian } from '@/pages/brt-portal/utils/subroutine';
+import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import { CloseOutlined, DeleteOutlined, EditOutlined } from '@ant-design/icons';
 import {
   Button,
@@ -33,7 +34,6 @@ import styles from '../style.less';
 import BRTCargoesDrawerDelivery from './BRTCargoesDrawerDelivery';
 import BRTContainersDrawerDelivery from './BRTContainersDrawerDelivery';
 import SingAndFilesBlock from './sing_and_files_block';
-import { zbrtContainersFiltered } from '@/pages/brt-portal/services/zbrt';
 
 const CWPlacementDrawer = ({
   requestData,
@@ -203,37 +203,37 @@ const CWPlacementDrawer = ({
 
   function setContainersState(Cnts) {
     setIm70CheckLoader(true);
-      zbrtContainersFiltered({
-        account_id: child_account.data.id,
-        cnt_lookup_key: 'at_terminal_filtered',
-        method: 'GET',
-        created_from: dateToGregorian(dayjs().year(2015).month(1).date(1).toDate()),
-        created_to: dateToGregorian(dayjs().toDate()),
-        containers: Cnts
+    zbrtContainersFiltered({
+      account_id: child_account.data.id,
+      cnt_lookup_key: 'at_terminal_filtered',
+      method: 'GET',
+      created_from: dateToGregorian(dayjs().year(2015).month(1).date(1).toDate()),
+      created_to: dateToGregorian(dayjs().toDate()),
+      containers: Cnts,
+    })
+      .then((resp) => {
+        console.log('zbrtContainersFiltered resp: ', resp);
+        if (resp.data) {
+          console.log('containers: ', Cnts);
+          Cnts = Cnts.split(',');
+          resp.data.map((Cnt) => {
+            onCntSelect(Cnt);
+            if (Cnts.includes(Cnt.container.cnt_name)) {
+              Cnts = Cnts.filter((item) => {
+                item !== Cnt.container.cnt_name;
+              });
+            }
+          });
+          const regex = new RegExp(',', 'g');
+          setNotFoundContainers(Cnts.toString().replace(regex, ', '));
+        }
+        setIm70CheckLoader(false);
       })
-        .then((resp) => {
-          console.log('zbrtContainersFiltered resp: ', resp);
-          if (resp.data) {
-            console.log('containers: ', Cnts);
-            Cnts = Cnts.split(',');
-            resp.data.map((Cnt) => {
-              onCntSelect(Cnt);
-              if (Cnts.includes(Cnt.container.cnt_name)) {
-                Cnts = Cnts.filter((item) => {
-                  item !== Cnt.container.cnt_name
-                });
-              }
-            })
-            const regex = new RegExp(',', 'g');
-            setNotFoundContainers(Cnts.toString().replace(regex, ', '));                
-          }
-          setIm70CheckLoader(false);
-        })
-        .catch((e) => {
-          console.log('Oops errors! ', e);
-          setIm70CheckLoader(false);
-        });
-    }
+      .catch((e) => {
+        console.log('Oops errors! ', e);
+        setIm70CheckLoader(false);
+      });
+  }
 
   const onFinish = (values) => {
     console.log('values: ', values);
@@ -419,7 +419,7 @@ const CWPlacementDrawer = ({
     };
     let container = cntSelectedData;
     const filtered = cntSelectedData.filter((item) => item.id === e.id);
-    if(filtered.length === 0) {
+    if (filtered.length === 0) {
       container.push(data);
       setCntSelectedData(container);
       setCntSelectedDataIm70(container);
@@ -775,7 +775,7 @@ const CWPlacementDrawer = ({
                         setIncomeType(e);
                         console.log('cntSelectedDataIm70: ', cntSelectedDataIm70);
                         console.log('cntSelectedDataIm70 Length: ', cntSelectedDataIm70.length);
-                        if(cntSelectedDataIm70.length > 0) {
+                        if (cntSelectedDataIm70.length > 0) {
                           setCntSelectedData(cntSelectedDataIm70);
                           setCntSelectedCount(cntSelectedDataIm70.length);
                           setCntTableDisplay('block');
@@ -993,9 +993,9 @@ const CWPlacementDrawer = ({
                           ) : (
                             <></>
                           )}
-                          {notFoundContainers != '' ?
+                          {notFoundContainers != '' ? (
                             <div>
-                              <span style={{fontWeight: 600}}>
+                              <span style={{ fontWeight: 600 }}>
                                 {`${formatMessage({
                                   id: 'zts.notFoundContainers',
                                   defaultMessage: 'Containers not found in the CW:',
@@ -1003,8 +1003,9 @@ const CWPlacementDrawer = ({
                               </span>
                               {notFoundContainers}
                             </div>
-                            : <></>
-                          }
+                          ) : (
+                            <></>
+                          )}
                           <Table
                             style={{ display: cntTableDisplay }}
                             dataSource={cntSelectedData}
