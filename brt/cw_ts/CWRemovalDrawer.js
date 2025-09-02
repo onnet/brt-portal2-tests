@@ -167,10 +167,10 @@ const CWRemovalDrawer = ({
             setCwDrawerLoading(false);
             setIsApplicationRecordSelected(true);
           } else {
-            console.log('Oops zbrtLastMileDeliveryApplications no data!');
+            console.log('Oops ztsCustomsWarehouseApplication no data!');
           }
         })
-        .catch(() => console.log('Oops zbrtLastMileDeliveryApplications errors!'));
+        .catch(() => console.log('Oops ztsCustomsWarehouseApplication errors!'));
       // setContainersState();
     } else if (selectedApplication === false) {
       console.log('No selectedApplication: ', selectedApplication);
