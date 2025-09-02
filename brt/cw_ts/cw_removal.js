@@ -227,8 +227,8 @@ const cw_removal = (props) => {
     {
       value: 'finished',
       label: formatMessage({
-        id: 'core.customs_warehouse.on_wirehouse',
-        defaultMessage: 'On Wirehouse',
+        id: 'core.customs_warehouse.finished',
+        defaultMessage: 'Finished',
       }),
       key: 'finished',
       color: 'darkgreen',
@@ -285,7 +285,7 @@ const cw_removal = (props) => {
               type: 'brt_child_account/refresh',
               payload: { account_id: record.account_id },
             });
-            history.push('/int/brt/cw_ts/cw_placement');
+            history.push('/int/brt/cw_ts/cw_removal');
             window.scrollTo({
               top: 0,
               left: 0,
