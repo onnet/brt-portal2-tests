@@ -651,8 +651,8 @@ const CWPlacementDrawer = ({
             {selectedApplication?.id
               ? selectedApplication?.id
               : formatMessage({
-                  id: 'core.customs_warehouse.add_new_request',
-                  defaultMessage: 'Add new request',
+                  id: 'core.customs_warehouse.add_new_request_placement',
+                  defaultMessage: 'Add new request placement',
                 })}
           </b>
         }
@@ -752,6 +752,7 @@ const CWPlacementDrawer = ({
                 selectedApplication={selectedApplication}
                 signing_on={signing_on}
                 checkDocument={checkIM70}
+                xmlName={'IM70'}
               />
               {im70CheckLoader ? (
                 <Spin size="large" />

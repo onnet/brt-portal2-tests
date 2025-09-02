@@ -30,9 +30,9 @@ const cw_removal = (props) => {
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
   const [createdFrom, setCreatedFrom] = useState(dayjs().subtract(1, 'weeks').startOf('day'));
   const [createdTo, setCreatedTo] = useState(dayjs().endOf('day'));
+  const [clientShow, setClientShow] = useState(false);
   const [showAll, setShowAll] = useState(false);
   const [requestData, setRequestData] = useState(false);
-  const [clientShow, setClientShow] = useState(false);
   const [requestDataCount, setRequestDataCount] = useState(0);
 
   const [isCWDrawerVisible, setIsCWDrawerVisible] = useState(false);
@@ -227,8 +227,8 @@ const cw_removal = (props) => {
     {
       value: 'finished',
       label: formatMessage({
-        id: 'core.customs_warehouse.finished',
-        defaultMessage: 'Finished',
+        id: 'core.customs_warehouse.on_wirehouse',
+        defaultMessage: 'On Wirehouse',
       }),
       key: 'finished',
       color: 'darkgreen',
@@ -285,7 +285,7 @@ const cw_removal = (props) => {
               type: 'brt_child_account/refresh',
               payload: { account_id: record.account_id },
             });
-            history.push('/int/brt/cw_ts/cw_removal');
+            history.push('/int/brt/cw_ts/cw_placement');
             window.scrollTo({
               top: 0,
               left: 0,
@@ -364,8 +364,8 @@ const cw_removal = (props) => {
       title: formatMessage({ id: 'core.Containers', defaultMessage: 'Containers' }),
       key: 'containers',
       render: (text, record) => (
-        <Tooltip title={record.declaration_data.DeclarationCntsString}>
-          {record.declaration_data.DeclarationCntsString}
+        <Tooltip title={record.declaration_data.DeclarationCntsString || record.im70Containers}>
+          {record.declaration_data.DeclarationCntsString || record.im70Containers}
         </Tooltip>
       ),
       align: 'center',
@@ -384,14 +384,16 @@ const cw_removal = (props) => {
       key: 'application_state',
       render: (text, record) => {
         const localStatuses = statuses.filter((val) => val.key === record.application_state);
+        if (localStatuses.length > 0) return localStatuses[0].label;
+        else return record.application_state;
+      },
+      onCell: (record) => {
+        const localStatuses = statuses.filter((val) => val.key === record.application_state);
         if (localStatuses.length > 0)
           return {
-            props: {
-              style: { background: localStatuses[0].color },
-            },
-            children: localStatuses[0].label,
+            style: { background: localStatuses[0].color },
           };
-        else return record.application_state;
+        else return {};
       },
       //  filteredValue: filteredInfo.application_state || null,
       //  onFilter: (value, record) => {

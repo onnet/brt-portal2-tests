@@ -26,6 +26,7 @@ const SingAndFilesBlock = ({
   child_account,
   signing_on,
   checkDocument,
+  xmlName,
 }) => {
   const [browserPluginOn, setBrowserPluginOn] = useState(false);
   const [fileSelected, setFileSelected] = useState('none');
@@ -115,8 +116,8 @@ const SingAndFilesBlock = ({
               {
                 required: true,
                 message: formatMessage({
-                  id: 'core.customs_warehouse.declaration_xml',
-                  defaultMessage: 'Please enter XML declaration I70 file',
+                  id: `core.customs_warehouse.declaration_xml_${xmlName}`,
+                  defaultMessage: `Please enter XML declaration ${xmlName} file`,
                 }),
               },
             ]}
@@ -159,8 +160,8 @@ const SingAndFilesBlock = ({
             >
               <Button icon={<UploadOutlined />}>
                 {formatMessage({
-                  id: 'core.customs_warehouse.declaration_xml',
-                  defaultMessage: 'Upload XML declaration I70',
+                  id: `core.customs_warehouse.declaration_xml_${xmlName}`,
+                  defaultMessage: `Upload XML declaration ${xmlName}`,
                 })}
               </Button>
             </Upload>
@@ -284,8 +285,8 @@ const SingAndFilesBlock = ({
               {
                 required: true,
                 message: formatMessage({
-                  id: 'core.customs_warehouse.declaration_pdf',
-                  defaultMessage: 'Please enter PDF declaration I70 file',
+                  id: `core.customs_warehouse.declaration_pdf_${xmlName}`,
+                  defaultMessage: `Please enter PDF declaration ${xmlName} file`,
                 }),
               },
             ]}
@@ -319,8 +320,8 @@ const SingAndFilesBlock = ({
             >
               <Button icon={<UploadOutlined />}>
                 {formatMessage({
-                  id: 'core.customs_warehouse.declaration_pdf',
-                  defaultMessage: 'Upload PDF declaration I70',
+                  id: `core.customs_warehouse.declaration_pdf_${xmlName}`,
+                  defaultMessage: `Upload PDF declaration ${xmlName}`,
                 })}
               </Button>
             </Upload>
