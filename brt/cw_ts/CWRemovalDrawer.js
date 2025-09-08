@@ -59,6 +59,8 @@ const CWRemovalDrawer = ({
   const [allLotsDataCount, setAllLotsDataCount] = useState(0);
   const [lotSelectedData, setLotSelectedData] = useState([]);
   const [lotSelectedDataCount, setLotSelectedDataCount] = useState(0);
+  const [selectedLots, setSelectedLots] = useState([]);
+  const [selectedLotsCount, setSelectedLotsCount] = useState(0);
   const [lotOptionsData, setLotoptionsData] = useState([]);
   const [disabled, setDisabled] = useState(false);
   const [selectedApplication, setSelectedApplication] = useState([]);
@@ -261,11 +263,12 @@ const CWRemovalDrawer = ({
   const rowSelection = {
     onChange: (selectedRowKeys, selectedRows) => {
       console.log(`selectedRowKeys: ${selectedRowKeys}`, 'selectedRows: ', selectedRows);
+      setSelectedLots(selectedRows);
     },
-    getCheckboxProps: record => ({
-      disabled: record.name === 'Disabled User', // Column configuration not to be checked
-      name: record.name,
-    }),
+  //  getCheckboxProps: record => ({
+  //  //  disabled: record.name === 'Disabled User', // Column configuration not to be checked
+  //    name: record.LotID,
+  //  }),
   };
 
   return (
@@ -404,7 +407,7 @@ const CWRemovalDrawer = ({
                           <Button
                             type="primary"
                             htmlType="submit"
-                            disabled={
+                            disabled={ true ||
                               !form.isFieldsTouched(true) ||
                               form.getFieldsError().filter(({ errors }) => errors.length).length
                             }
