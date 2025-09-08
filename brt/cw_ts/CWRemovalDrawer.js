@@ -419,7 +419,7 @@ const CWRemovalDrawer = ({
                           <Button
                             type="primary"
                             htmlType="submit"
-                            disabled={
+                            disabled={ true || 
                               //  !form.isFieldsTouched(true) ||
                               form.getFieldsError().filter(({ errors }) => errors.length).length
                             }
