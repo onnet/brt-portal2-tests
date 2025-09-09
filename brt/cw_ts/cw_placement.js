@@ -364,8 +364,8 @@ const cw_placement = (props) => {
       title: formatMessage({ id: 'core.Containers', defaultMessage: 'Containers' }),
       key: 'containers',
       render: (text, record) => (
-        <Tooltip title={record.declaration_data.DeclarationCntsString || record.im70Containers}>
-          {record.declaration_data.DeclarationCntsString || record.im70Containers}
+        <Tooltip title={record.declaration_data?.DeclarationCntsString || record.im70Containers}>
+          {record.declaration_data?.DeclarationCntsString || record.im70Containers}
         </Tooltip>
       ),
       align: 'center',

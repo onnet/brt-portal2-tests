@@ -29,10 +29,8 @@ import {
   ztsCustomsWarehouseApplication,
   ztsCustomsWarehouseApplications,
 } from '../../services/zbrt';
-import { ztsIM70Check } from '../../services/zts';
+import { ztsLots } from '../../services/zts';
 import styles from '../style.less';
-import BRTCargoesDrawerDelivery from './BRTCargoesDrawerDelivery';
-import BRTContainersDrawerDelivery from './BRTContainersDrawerDelivery';
 import BRTLotListDrawerRemoval from './BRTLotListDrawerRemoval';
 import SingAndFilesBlock from './sing_and_files_block';
 
@@ -53,48 +51,25 @@ const CWRemovalDrawer = ({
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
   const { TextArea } = Input;
 
-  const [isBRTContainersDrawerDeliveryVisible, setIsBRTContainersDrawerDeliveryVisible] =
-    useState(false);
-  const [isBRTCargoesDrawerDeliveryVisible, setIsBRTCargoesDrawerDeliveryVisible] = useState(false);
-
-  const [isBRTLotListDrawerRemovalVisible, setIsBRTLotListDrawerRemovalVisible] = useState(false);
-
-  const [uplFile, setUplFile] = useState(false);
-  const [base64, setBase64] = useState();
-  const [uplPDFFile, setUplPDFFile] = useState(false);
-  const [base64PDF, setBase64PDF] = useState();
-  const [uplSigFile, setUplSigFile] = useState(false);
-  const [sigBase64, setSigBase64] = useState();
   const [form] = Form.useForm();
-  const [cntSelectedData, setCntSelectedData] = useState([]);
-  const [cntSelectedDataIm70, setCntSelectedDataIm70] = useState([]);
-  const [crgSelectedData, setCrgSelectedData] = useState([]);
   const [incomeType, setIncomeType] = useState(false);
   const [zavZtu, setZavZtu] = useState(false);
   const [comment, setComment] = useState('');
+  const [allLotsData, setAllLotsData] = useState([]);
+  const [allLotsDataCount, setAllLotsDataCount] = useState(0);
   const [lotSelectedData, setLotSelectedData] = useState([]);
-  const [lotSelectedCount, setLotSelectedCount] = useState(0);
-  const [lotTableDisplay, setLotTableDisplay] = useState('none');
-  const [lotCardDisplay, setLotCardDisplay] = useState('block');
-  const [cntSelectedCount, setCntSelectedCount] = useState(0);
-  const [cntTableDisplay, setCntTableDisplay] = useState('none');
-  const [cntCardDisplay, setCntCardDisplay] = useState('block');
-  const [crgSelectedCount, setCrgSelectedCount] = useState();
-  const [crgTableDisplay, setCrgTableDisplay] = useState('none');
-  const [crgCardDisplay, setCrgCardDisplay] = useState('block');
-  const [showAddButton, setShowAddButton] = useState(true);
+  const [lotSelectedDataCount, setLotSelectedDataCount] = useState(0);
+  const [selectedLots, setSelectedLots] = useState([]);
+  const [selectedLotsCount, setSelectedLotsCount] = useState(0);
+  const [lotOptionsData, setLotoptionsData] = useState([]);
   const [disabled, setDisabled] = useState(false);
-  const [isSigned, setIsSigned] = useState(false);
-  const [certCheckResult, setCertCheckResult] = useState(false);
   const [selectedApplication, setSelectedApplication] = useState([]);
-  const [isApplicationRecordSelected, setIsApplicationRecordSelected] = useState(false);
   const [cwDrawerLoading, setCwDrawerLoading] = useState(false);
-  const [signing_on, setSigning_on] = useState(false);
+  const [isApplicationRecordSelected, setIsApplicationRecordSelected] = useState(false);
 
-  const [im70Check, setIm70Check] = useState(false);
   const [im70Containers, setIm70Containers] = useState(false);
-  const [im70CheckLoader, setIm70CheckLoader] = useState(false);
-  const [notFoundContainers, setNotFoundContainers] = useState('');
+
+  const [isBRTLotListDrawerRemovalVisible, setIsBRTLotListDrawerRemovalVisible] = useState(false);
 
   const { formatMessage } = useIntl();
 
@@ -115,19 +90,9 @@ const CWRemovalDrawer = ({
         .then((resp) => {
           console.log('ztsCustomsWarehouseApplication resp: ', resp);
           if (resp.data.length > 0) {
-            setSelectedApplication(resp.data[0]);
             form.setFieldsValue({
-              purpose: resp.data[0]?.values?.purpose,
-              vehicle: resp.data[0]?.values?.vehicle,
-              driver: resp.data[0]?.values?.driver,
-              terminal: resp.data[0]?.values?.terminal,
-              data_confirm: resp.data[0]?.values?.data_confirm ? 'checked' : null,
-              pd_processing_confirm: resp.data[0]?.values?.pd_processing_confirm ? 'checked' : null,
-              sign_type_choose: resp.data[0]?.values?.sign_type_choose,
               comment: resp.data[0]?.values?.comment,
               income_type: resp.data[0]?.values?.income_type,
-              aav_data: resp.data[0]?.values?.aav_data,
-              container_number: resp.data[0]?.values?.container_number,
               date: resp.data[0]?.values?.date
                 ? dayjs(resp.data[0]?.values?.date.replace('T', ' '))
                 : null,
@@ -136,32 +101,8 @@ const CWRemovalDrawer = ({
             setIncomeType(resp.data[0]?.values?.income_type);
             setZavZtu(resp.data[0]?.values?.zav_ztu);
             if (resp.data.lots) {
-              setLotSelectedData(resp.data[0].lots);
-              setLotSelectedCount(resp.data[0].lots.length);
-              setLotTableDisplay('block');
-              setLotCardDisplay('block');
-            }
-            if (resp.data[0].containers) {
-              setCntSelectedData(resp.data[0].containers);
-              setCntSelectedCount(resp.data[0].containers.length);
-              setCntTableDisplay('block');
-              setCntCardDisplay('block');
-              
-            }
-            if (resp.data.cargoes) {
-              setCrgSelectedData(resp.data[0].cargoes);
-              setCrgSelectedCount(resp.data[0].cargoes.length);
-              setCrgTableDisplay('block');
-              setCrgCardDisplay('block');
-            }
-            if (resp.data[0].id === undefined) {
-              setShowAddButton(true);
-              setDisabled(false);
-            } else {
-              setShowAddButton(false);
-              setDisabled(true);
-              //  setCertCheckResult(false);
-              setCertCheckResult(resp.data[0].cert_check_result);
+              setLotSelectedData(resp.data);
+              setLotSelectedCount(resp.data.length);
             }
             setIm70Containers(resp.data[0].DeclarationCntsString);
             setCwDrawerLoading(false);
@@ -172,82 +113,44 @@ const CWRemovalDrawer = ({
         })
         .catch(() => console.log('Oops ztsCustomsWarehouseApplication errors!'));
       // setContainersState();
-    } else if (selectedApplication === false) {
+    } else {
       console.log('No selectedApplication: ', selectedApplication);
       console.log('setDrawerLoading');
+      setLotsState();
       setCwDrawerLoading(false);
-    } else if (selectedApplication === undefined) {
-      console.log('selectedApplication: ', selectedApplication);
-      console.log('setDrawerLoading');
-      setCwDrawerLoading(false);
-    }
-    if (!signing_on) {
-      setIsSigned(true);
-      setCertCheckResult(true);
     }
   }, [requestData, requestDataCount]);
 
-  const checkIM70 = async (val) => {
-    // console.log('checkIM70 val: ', val);
-    let DataBag = {
-      declaration_xml_file_base64: val,
-    };
-    setIm70CheckLoader(true);
-    ztsIM70Check({
-      method: 'PUT',
-      account_id: child_account?.data?.id || kz_account?.data?.id,
-      owner_id: kz_account?.data?.id,
-      data: DataBag,
-    }).then((response) => {
-      //      console.log(response);
-      if (response?.data) {
-        setIm70Check(response?.data);
-        setIm70Containers(response?.data.DeclarationCntsString || '');
-        setContainersState(response?.data.DeclarationCntsString);
-      } else {
-        message.error(`It's not IM70 File`);
-        setUplFile(false);
-        setBase64();
-        setIm70Check(false);
-        setIm70CheckLoader(false);
-      }
-      //  message.info(`Sing with declaration XML I70 successfully check.`);
-    });
-  };
-
-  function setContainersState(Cnts) {
-    setIm70CheckLoader(true);
-    zbrtContainersFiltered({
-      account_id: child_account.data.id,
-      cnt_lookup_key: 'at_terminal_filtered',
-      method: 'GET',
-      created_from: dateToGregorian(dayjs().year(2015).month(1).date(1).toDate()),
-      created_to: dateToGregorian(dayjs().toDate()),
-      containers: Cnts,
-    })
-      .then((resp) => {
-        console.log('zbrtContainersFiltered resp: ', resp);
-        if (resp.data) {
-          console.log('containers: ', Cnts);
-          Cnts = Cnts.split(',');
-          resp.data.map((Cnt) => {
-            onCntSelect(Cnt);
-            if (Cnts.includes(Cnt.container.cnt_name)) {
-              Cnts = Cnts.filter((item) => {
-                item !== Cnt.container.cnt_name;
-              });
-            }
-          });
-          const regex = new RegExp(',', 'g');
-          setNotFoundContainers(Cnts.toString().replace(regex, ', '));
-        }
-        setIm70CheckLoader(false);
+  function setLotsState() {
+      setLotSelectedData([]);
+      setLotSelectedDataCount(0);
+      ztsLots({
+        account_id: child_account.data.id,
+        cnt_lookup_key: 'at_cw',
+        method: 'GET',
+        created_from: dateToGregorian(dayjs().year(2015).month(1).date(1).toDate()),
+        created_to: dateToGregorian(dayjs().toDate()),
       })
-      .catch((e) => {
-        console.log('Oops errors! ', e);
-        setIm70CheckLoader(false);
-      });
-  }
+        .then((resp) => {
+          console.log('zbrtContainers resp: ', resp);
+          const newData = resp.data.map((lot) => {
+            lot.key = lot.LotID;
+            return lot;
+          })
+          setAllLotsData(newData);
+          setAllLotsDataCount(newData.length);
+          const options = resp.data.map((lot) => {
+            return { key: lot.LotID, value: lot.LotID, label: lot.Declaration }
+          }).filter((lot) => lot.label !== undefined && lot.label !== '');
+          console.log(options);
+          setLotoptionsData(options);
+        })
+        .catch((e) => console.log('Oops errors! ', e));
+    }
+
+  const onBRTLotListDrawerRemovalClose = () => {
+    setIsBRTLotListDrawerRemovalVisible(false);
+  };
 
   const onFinish = (values) => {
     console.log('values: ', values);
@@ -256,22 +159,9 @@ const CWRemovalDrawer = ({
     let check = false;
     if (certCheckResult || isSigned) check = true;
     let DataBag = {
-      declaration_xml_file_name: uplFile?.name,
-      declaration_xml_file_type: uplFile?.type,
-      declaration_xml_file_base64: base64,
-      declaration_pdf_file_name: uplPDFFile?.name,
-      declaration_pdf_file_type: uplPDFFile?.type,
-      declaration_pdf_file_base64: base64PDF,
-      declaration_xml_sig_file_name: uplSigFile?.name,
-      declaration_xml_sig_file_type: uplSigFile?.type,
-      declaration_xml_sig_file_base64: sigBase64,
-      cert_check_result: check,
       values: values,
-      containers: cntSelectedData,
-      cargoes: crgSelectedData,
       lots: lotSelectedData,
       type: 'removal',
-      im70Containers: im70Containers,
     };
     var account_id_check = kz_account?.data?.id;
     if (child_account?.data?.id !== undefined) {
@@ -289,29 +179,13 @@ const CWRemovalDrawer = ({
         setCwDrawerLoading(false);
         form.resetFields();
         setIsCWDrawerVisible(false);
-        setUplFile(false);
-        setUplPDFFile(false);
-        setBase64();
-        setBase64PDF();
-        setUplSigFile(false);
-        setSigBase64();
-        //      setFileSelected('none');
         setIncomeType(false);
         setZavZtu(false);
         setLotSelectedCount(0);
         setLotTableDisplay('none');
         setLotCardDisplay('block');
-        setCntSelectedData([]);
-        setCrgSelectedData([]);
         setComment('');
-        setCntSelectedCount(0);
-        setCntTableDisplay('none');
-        setCntCardDisplay('block');
-        setCrgSelectedCount(0);
-        setCrgTableDisplay('none');
-        setCrgCardDisplay('block');
         onisCWDrawerVisible();
-        setNotFoundContainers('');
         SetAppListState();
       })
       .catch((error) => {
@@ -329,13 +203,6 @@ const CWRemovalDrawer = ({
     //  values.date = dayjs(values.date).format('YYYY-MM-DDTHH:mm:00');
 
     let DataBag = {
-      // declaration_xml_file_name: uplFile?.name,
-      // declaration_xml_file_type: uplFile?.type,
-      // declaration_xml_file_base64: base64,
-      // declaration_xml_sig_file_name: uplSigFile?.name,
-      // declaration_xml_sig_file_type: uplSigFile?.type,
-      // declaration_xml_sig_file_base64: sigBase64,
-      // cert_check_result: certCheckResult,
       values: new_values,
       account_id: selectedApplication.account_id,
     };
@@ -352,30 +219,12 @@ const CWRemovalDrawer = ({
         message.info(`Application update successfully sent.`);
         form.resetFields();
         setIsCWDrawerVisible(false);
-        setUplFile(false);
-        setUplPDFFile(false);
-        setBase64();
-        setBase64PDF();
-        setUplSigFile(false);
-        setSigBase64();
-        //      setFileSelected('none');
         setIncomeType(false);
         setZavZtu(false);
         setLotSelectedCount(0);
         setLotTableDisplay('none');
-        setLotCardDisplay('block');
-        setCntSelectedData([]);
-        setCntSelectedDataIm70([]);
-        setCrgSelectedData([]);
         setComment('');
-        setCntSelectedCount(0);
-        setCntTableDisplay('none');
-        setCntCardDisplay('block');
-        setCrgSelectedCount(0);
-        setCrgTableDisplay('none');
-        setCrgCardDisplay('block');
         onisCWDrawerVisible();
-        setNotFoundContainers();
         SetAppListState();
       })
       .catch((error) => {
@@ -384,136 +233,43 @@ const CWRemovalDrawer = ({
       });
   };
 
-  function onLotSelect(e) {
-    console.log(e);
-    const data = {
-      name: e.LotID,
-      id: e._id,
-      key: e.LotID,
-      weight: e.Weight,
-      volume: e.Volume,
-      regdate: e.RegDate,
-      date: e.Date,
-    };
-    let lots = lotSelectedData;
-    lots.push(data);
-    setLotSelectedData(lots);
-    setLotSelectedCount(lots.length);
-    console.log('lotSelectedCount: ', lotSelectedCount);
-    if (lots.length > 0) {
-      setLotTableDisplay('block');
-    }
-  }
-
-  function onLotUnSelect(e) {
-    const filtered = lotSelectedData.filter((item) => item.id !== e._id);
-    setLotSelectedData(filtered);
-    setLotSelectedCount(filtered.length);
-    if (filtered.length === 0) {
-      setLotTableDisplay('none');
-    }
-    console.log('lotSelectedCount: ', lotSelectedCount);
-  }
-
-  const onBRTLotListDrawerRemovalClose = () => {
-    setIsBRTLotListDrawerRemovalVisible(false);
-  };
-
-  const selectedLot = [
-    {
-      title: formatMessage({ id: 'zts.RegDate', defaultMessage: 'RegDate' }),
-      key: 'regdate',
-      render: (text, record) => {
-        return record.regdate;
-      },
-      //  record?.customer_notification_date
-    },
-    {
-      title: formatMessage({ id: 'core.date', defaultMessage: 'Date' }),
-      key: 'date',
-      render: (text, record) => {
-        return record.date;
-      },
-      //  record?.customer_notification_date
-    },
-    {
-      title: formatMessage({ id: 'core.Name', defaultMessage: 'Name' }),
-      key: 'name',
-      render: (text, record) => <Tooltip title={record.id}>{record.name}</Tooltip>,
-    },
-    {
-      title: formatMessage({ id: 'core.Weight', defaultMessage: 'Weight' }),
-      key: 'weight',
-      render: (text, record) => record.weight,
-    },
-    {
-      title: formatMessage({ id: 'zts.Volume', defaultMessage: 'Volume' }),
-      key: 'volume',
-      render: (text, record) => record.volume,
-    },
-    {
-      title: '',
-      key: 'delete',
-      hidden: child_account.data === undefined || selectedApplication?.id ? true : false,
-      render: (text, record) => (
-        <Button
-          icon={
-            <DeleteOutlined
-              onClick={() => {
-                let lot = lotSelectedData;
-                const filtered = lot.filter((item) => item.id !== record.id);
-                setLotSelectedData(filtered);
-                setLotSelectedCount(filtered.length);
-                if (filtered.length === 0) {
-                  setLotTableDisplay('none');
-                }
-              }}
-            />
-          }
-        />
-      ),
-    },
-  ];
-
-  const columns_im70_lots = [
+  const columns_lots = [
     {
       title: formatMessage({ id: 'zts.LotId', defaultMessage: 'LotID' }),
       key: 'LotID',
       align: 'center',
-      hidden: true,
       render: (text, record) => <div>{record.LotID}</div>,
     },
     {
-      title: formatMessage({ id: 'zts.Position', defaultMessage: 'Position' }),
-      key: 'Position',
+      title: formatMessage({ id: 'zts.Declaration', defaultMessage: 'Declaration' }),
+      key: 'Declaration',
       align: 'center',
-      render: (text, record) => <div>{record.Position}</div>,
+      render: (text, record) => <div>{record.Declaration}</div>,
     },
     {
-      title: formatMessage({ id: 'core.Weight', defaultMessage: 'Weight' }),
-      key: 'Weight',
+      title: formatMessage({ id: 'core.Date', defaultMessage: 'Date' }),
+      key: 'Date',
       align: 'center',
-      render: (text, record) => <div>{record.Weight}</div>,
-    },
-    {
-      title: formatMessage({ id: 'zts.Volume', defaultMessage: 'Volume' }),
-      key: 'Volume',
-      align: 'center',
-      render: (text, record) => <div>{record.Volume}</div>,
-    },
-    {
-      title: formatMessage({ id: 'zts.TNVED', defaultMessage: 'TNVED' }),
-      key: 'TNVED',
-      align: 'center',
-      render: (text, record) => <div>{record.TNVED}</div>,
-    },
-    {
-      title: formatMessage({ id: 'zts.Description', defaultMessage: 'Description' }),
-      key: 'Description',
-      align: 'center',
-      render: (text, record) => <div>{record.Description}</div>,
+      render: (text, record) => <div>{record.Date}</div>,
     },
   ];
+
+  const selectLots = (value) => {
+    const filtered = allLotsData.filter((lot) => lot.LotID === value);
+    setLotSelectedData(filtered);
+    setLotSelectedDataCount(filtered.length)
+  }
+
+  const rowSelection = {
+    onChange: (selectedRowKeys, selectedRows) => {
+      console.log(`selectedRowKeys: ${selectedRowKeys}`, 'selectedRows: ', selectedRows);
+      setSelectedLots(selectedRows);
+    },
+  //  getCheckboxProps: record => ({
+  //  //  disabled: record.name === 'Disabled User', // Column configuration not to be checked
+  //    name: record.LotID,
+  //  }),
+  };
 
   return (
     <Fragment>
@@ -606,66 +362,30 @@ const CWRemovalDrawer = ({
               layout1="inline"
               onFinish={selectedApplication?.id ? onFinishUpdate : onFinish}
             >
-              <SingAndFilesBlock
-                setIsSigned={setIsSigned}
-                certCheckResult={certCheckResult}
-                setCertCheckResult={setCertCheckResult}
-                uplFile={uplFile}
-                setUplFile={setUplFile}
-                base64={base64}
-                setBase64={setBase64}
-                uplSigFile={uplSigFile}
-                setUplSigFile={setUplSigFile}
-                sigBase64={sigBase64}
-                setSigBase64={setSigBase64}
-                uplPDFFile={uplPDFFile}
-                setUplPDFFile={setUplPDFFile}
-                setBase64PDF={setBase64PDF}
-                selectedApplication={selectedApplication}
-                signing_on={signing_on}
-                checkDocument={checkIM70}
-                xmlName={'IM40'}
-              />
-              {im70CheckLoader ? (
-                <Spin size="large" />
-              ) : (
-                <>
-                  <Card
-                    hoverable
-                    className={styles.card}
-                    {...cardProps}
-                    style={{ display: lotCardDisplay, marginBottom: 20 }}
-                  >
-                    <Space direction="vertical">
-                      {child_account.data && showAddButton ? (
-                        <Space.Compact>
-                          <Button
-                            disabled={disabled}
-                            type="primary"
-                            style={{ height: 40 }}
-                            hidden={!showAddButton}
-                            onClick={() => {
-                              setIsBRTLotListDrawerRemovalVisible(true);
-                            }}
-                          >
-                            {formatMessage({
-                              id: 'core.Delivery.add_cargoes',
-                              defaultMessage: 'Add Cargoes',
-                            })}
-                          </Button>
-                        </Space.Compact>
-                      ) : (
-                        <></>
-                      )}
+              <>
+                <Form.Item>
+                  <Select
+                    options={lotOptionsData}
+                    onSelect={(e) => selectLots(e)}
+                  />
+                </Form.Item>
+                  {lotSelectedDataCount > 0 ?
+                    <Card
+                      hoverable
+                      className={styles.card}
+                      {...cardProps}
+                    >
                       <Table
-                        style={{ display: lotTableDisplay }}
+                        rowSelection={{ type: 'checkbox', ...rowSelection }}
                         dataSource={lotSelectedData}
-                        columns={selectedLot}
+                        columns={columns_lots}
                         pagination={false}
                         size="small"
                       />
-                    </Space>
-                  </Card>
+                    </Card>
+                    :
+                    <></>
+                  }
                   <Form.Item name="comment">
                     <Flex vertical gap="small">
                       {formatMessage({
@@ -687,12 +407,8 @@ const CWRemovalDrawer = ({
                           <Button
                             type="primary"
                             htmlType="submit"
-                            disabled={
-                              !(certCheckResult || isSigned) ||
+                            disabled={ true ||
                               !form.isFieldsTouched(true) ||
-                              !(uplSigFile || isSigned || selectedApplication) ||
-                              !(uplFile || selectedApplication) ||
-                              !uplPDFFile ||
                               form.getFieldsError().filter(({ errors }) => errors.length).length
                             }
                           >
@@ -703,7 +419,7 @@ const CWRemovalDrawer = ({
                           <Button
                             type="primary"
                             htmlType="submit"
-                            disabled={
+                            disabled={ true || 
                               //  !form.isFieldsTouched(true) ||
                               form.getFieldsError().filter(({ errors }) => errors.length).length
                             }
@@ -712,46 +428,10 @@ const CWRemovalDrawer = ({
                           </Button>
                         )}
                   </Form.Item>
-                </>
-              )}
+              </>
             </Form>
           </Card>
-          {im70Check ? (
-            <Card
-              hoverable
-              className={styles.card}
-              {...cardProps}
-              title={
-                <Fragment>
-                  <span style={{ color: settings.primaryColor, marginRight: '1em' }}>
-                    {im70Check.CustomsProcedure}
-                    {im70Check.CustomsModeCode}
-                  </span>
-                  <span style={{ marginRight: '0.5em' }}>{im70Check.Declaration}</span>
-                  <span>
-                    <small style={{ fontWeight: 'normal' }}>({im70Check.Date})</small>
-                  </span>
-                  {im70Check.CustomsModeCode === '70' ? null : (
-                    <span style={{ color: settings.primaryColor, marginLeft: '1em' }}>
-                      !!!!! Не ИМ70 !!!!!
-                    </span>
-                  )}
-                </Fragment>
-              }
-            >
-              <Table
-                key="im70_lots_table"
-                rowKey={(record) => `im70_${record.LotID}`}
-                dataSource={im70Check?.Lots}
-                columns={columns_im70_lots}
-                pagination={false}
-                size="small"
-                scroll={{ x: true }}
-              />
-            </Card>
-          ) : null}
-          {im70Check ? <ReactJson src={im70Check} {...reactJsonProps} /> : null}
-        </Flex>
+          </Flex>
       </Drawer>
       {isBRTLotListDrawerRemovalVisible ? (
         <Drawer
@@ -781,7 +461,7 @@ const CWRemovalDrawer = ({
       ) : (
         <></>
       )}
-      {isBRTCargoesDrawerDeliveryVisible ? (
+      {isBRTLotListDrawerRemovalVisible ? (
         <Drawer
           title={
             <>
@@ -795,8 +475,8 @@ const CWRemovalDrawer = ({
           }
           width={isSmallDevice ? '75%' : '50%'}
           placement="right"
-          onClose={onBRTCargoesDrawerDeliveryClose}
-          open={isBRTCargoesDrawerDeliveryVisible}
+          onClose={onBRTLotListDrawerRemovalClose}
+          open={isBRTLotListDrawerRemovalVisible}
         >
           <BRTLotListDrawerRemoval
             onBRTLotListDrawerRemovalClose={onBRTLotListDrawerRemovalClose}
