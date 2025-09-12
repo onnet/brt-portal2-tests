@@ -11,3 +11,47 @@ export function ztsLot(params) {
 export function ztsIM70Check(params) {
   return kzRequest(`${accountsUrl(params)}/zts_im/im70_check`, params);
 }
+
+export function ztsCustomsWarehouseApplications(params) {
+  if (params.method === 'PUT' || params.method === 'POST') {
+    if (params.type === 'removal') {
+      return kzRequest(`${accountsUrl(params)}/zts_customs_warehouse_applications/removal`, params);
+    } else {
+      return kzRequest(`${accountsUrl(params)}/zts_customs_warehouse_applications`, params);
+    }
+  }
+  if (params.created_to && params.created_from && params.type /* && params.order_by */) {
+    //  return kzRequest(`${accountsUrl(params)}/zbrt_customs_warehouse_applications?created_to=${params.created_to}&created_from=${params.created_from}&order_by=${params.order_by}`, params);
+    return kzRequest(
+      `${accountsUrl(params)}/zts_customs_warehouse_applications?created_to=${
+        params.created_to
+      }&created_from=${params.created_from}&type=${params.type}`,
+      params,
+    );
+  } else if (params.created_to && params.created_from /* && params.order_by */) {
+    return kzRequest(
+      `${accountsUrl(params)}/zts_customs_warehouse_applications?created_to=${
+        params.created_to
+      }&created_from=${params.created_from}`,
+      params,
+    );
+  } else {
+    return kzRequest(`${accountsUrl(params)}/zts_customs_warehouse_applications`, params);
+  }
+}
+
+export function ztsCustomsWarehouseApplication(params) {
+  return kzRequest(
+    `${accountsUrl(params)}/zts_customs_warehouse_applications/${params.application_id}`,
+    params,
+  );
+}
+
+export function ztsCustomsWarehouseApplicationAttachment(params) {
+  return kzRequest(
+    `${accountsUrl(params)}/zts_customs_warehouse_applications/${params.application_id}?filename=${
+      params.filename
+    }`,
+    params,
+  );
+}

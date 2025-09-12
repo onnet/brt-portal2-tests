@@ -28,7 +28,7 @@ import { connect, useIntl } from 'umi';
 import {
   ztsCustomsWarehouseApplication,
   ztsCustomsWarehouseApplications,
-} from '../../services/zbrt';
+} from '../../services/zts';
 import { ztsIM70Check } from '../../services/zts';
 import styles from '../style.less';
 import BRTCargoesDrawerDelivery from './BRTCargoesDrawerDelivery';

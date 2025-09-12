@@ -1022,6 +1022,7 @@ export default {
   'zts.Zone': 'Зона',
   'zts.Cell': 'Ячейка',
   'zts.Pallet': 'Палет',
+  'zts.PalletId': 'Палет ID',
   'zts.Box': 'Ящик',
   'zts.Count': 'Кол-во',
   'zts.RegDate': 'Рег. дата',
