@@ -1,7 +1,7 @@
 import { zbrtContainersFiltered } from '@/pages/brt-portal/services/zbrt';
 import { cardProps, reactJsonProps } from '@/pages/brt-portal/utils/props';
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
-import { CloseOutlined, DeleteOutlined, EditOutlined } from '@ant-design/icons';
+import { CloseOutlined, DeleteOutlined, EditOutlined, } from '@ant-design/icons';
 import {
   Button,
   Card,
@@ -18,6 +18,7 @@ import {
   Spin,
   Table,
   Tooltip,
+  Typography,
 } from 'antd';
 import dayjs from 'dayjs';
 import { Fragment, useEffect, useState } from 'react';
@@ -28,11 +29,44 @@ import { connect, useIntl } from 'umi';
 import {
   ztsCustomsWarehouseApplication,
   ztsCustomsWarehouseApplications,
-} from '../../services/zbrt';
+} from '../../services/zts';
 import { ztsLots } from '../../services/zts';
 import styles from '../style.less';
 import BRTLotListDrawerRemoval from './BRTLotListDrawerRemoval';
 import SingAndFilesBlock from './sing_and_files_block';
+
+const EditableCell = ({
+  editing,
+  dataIndex,
+  title,
+  inputType,
+  record,
+  index,
+  children,
+  ...restProps
+}) => {
+  const inputNode = inputType === 'number' ? <InputNumber /> : <Input />;
+  return (
+    <td {...restProps}>
+      {editing ? (
+        <Form.Item
+          name={dataIndex}
+          style={{ margin: 0 }}
+          rules={[
+            {
+              required: true,
+              message: `Please Input ${title}!`,
+            },
+          ]}
+        >
+          {inputNode}
+        </Form.Item>
+      ) : (
+        children
+      )}
+    </td>
+  );
+};
 
 const CWRemovalDrawer = ({
   requestData,
@@ -53,25 +87,35 @@ const CWRemovalDrawer = ({
 
   const [form] = Form.useForm();
   const [incomeType, setIncomeType] = useState(false);
-  const [zavZtu, setZavZtu] = useState(false);
+  const [zavZtu, setZavZtu] = useState('zav');
   const [comment, setComment] = useState('');
   const [allLotsData, setAllLotsData] = useState([]);
   const [allLotsDataCount, setAllLotsDataCount] = useState(0);
+  const [selectedDeclaration, setSelectedDeclaration] = useState('');
   const [lotSelectedData, setLotSelectedData] = useState([]);
   const [lotSelectedDataCount, setLotSelectedDataCount] = useState(0);
-  const [selectedLots, setSelectedLots] = useState([]);
-  const [selectedLotsCount, setSelectedLotsCount] = useState(0);
+  const [userSelectedLots, setUserSelectedLots] = useState([]);
+  const [userSelectedLotsCount, setUserSelectedLotsCount] = useState(0);
   const [lotOptionsData, setLotoptionsData] = useState([]);
   const [disabled, setDisabled] = useState(false);
   const [selectedApplication, setSelectedApplication] = useState([]);
   const [cwDrawerLoading, setCwDrawerLoading] = useState(false);
+  const [lotsLoading, setLotsLoading] = useState(false);
   const [isApplicationRecordSelected, setIsApplicationRecordSelected] = useState(false);
 
   const [im70Containers, setIm70Containers] = useState(false);
 
   const [isBRTLotListDrawerRemovalVisible, setIsBRTLotListDrawerRemovalVisible] = useState(false);
 
+  const [editingKey, setEditingKey] = useState('');
+  const isEditing = record => record.key === editingKey;
+  const [data, setData] = useState([]);
+
   const { formatMessage } = useIntl();
+
+  useEffect(() => {
+    console.log('useEffect: ', userSelectedLots, userSelectedLotsCount)
+  }, [userSelectedLots, userSelectedLotsCount])
 
   useEffect(() => {
     console.log('useEffext selectedApplication: ', selectedApplication);
@@ -102,7 +146,7 @@ const CWRemovalDrawer = ({
             setZavZtu(resp.data[0]?.values?.zav_ztu);
             if (resp.data.lots) {
               setLotSelectedData(resp.data);
-              setLotSelectedCount(resp.data.length);
+              setLotSelectedDataCount(resp.data.length);
             }
             setIm70Containers(resp.data[0].DeclarationCntsString);
             setCwDrawerLoading(false);
@@ -124,6 +168,7 @@ const CWRemovalDrawer = ({
   function setLotsState() {
       setLotSelectedData([]);
       setLotSelectedDataCount(0);
+      setLotsLoading(true);
       ztsLots({
         account_id: child_account.data.id,
         cnt_lookup_key: 'at_cw',
@@ -135,15 +180,23 @@ const CWRemovalDrawer = ({
           console.log('zbrtContainers resp: ', resp);
           const newData = resp.data.map((lot) => {
             lot.key = lot.LotID;
+            lot.Goods = lot.Goods.map((good) => {
+              good.key = good.Tovar;
+              return good;
+            });
             return lot;
           })
           setAllLotsData(newData);
           setAllLotsDataCount(newData.length);
-          const options = resp.data.map((lot) => {
-            return { key: lot.LotID, value: lot.LotID, label: lot.Declaration }
-          }).filter((lot) => lot.label !== undefined && lot.label !== '');
+          const options = resp.data.map((lot, index) => {
+            return { key: index, value: lot.Declaration, label: lot.Declaration }
+          }).filter((lot, index, self) => {
+            return self.findIndex(o => o.value === lot.value) === index
+              && lot.label !== undefined && lot.label !== ''
+        });
           console.log(options);
           setLotoptionsData(options);
+          setLotsLoading(false);
         })
         .catch((e) => console.log('Oops errors! ', e));
     }
@@ -152,17 +205,59 @@ const CWRemovalDrawer = ({
     setIsBRTLotListDrawerRemovalVisible(false);
   };
 
+  const edit = record => {
+    console.log("Edit record: ", record);
+    form.setFieldsValue({
+      tnved: record.tnved,
+      gtin: record.gtin,
+      articul: record.articul,
+      kiz: record.kiz,
+      ean13: record.ean13,
+      ...record });
+    setEditingKey(record.key);
+  };
+
+  const cancel = () => {
+    setEditingKey('');
+  };
+  const save = async record => {
+    const key = record.key;
+    const editedLot = lotSelectedData.filter(lot => lot.LotID === key);
+    try {
+      const row = await form.validateFields();
+      const newData = [...lotSelectedData];
+      const index = newData.findIndex(item => key === item.LotID);
+      if (index > -1) {
+        const item = newData[index];
+        row.key = key;
+        delete row.comment;
+        newData[index].advanced = [row];
+        console.log("Save newData: ", newData)
+        setData(newData);
+        setEditingKey('');
+      } else {
+        console.log("Save Error: ", newData)
+      }
+    } catch (errInfo) {
+      console.log('Validate Failed:', errInfo);
+    }
+    console.log("Save lotSelectedData: ", lotSelectedData);
+  };
+
   const onFinish = (values) => {
     console.log('values: ', values);
     values.date = dayjs(values.date).format('YYYY-MM-DDTHH:mm:00');
-    values.zav_ztu = zavZtu;
-    let check = false;
-    if (certCheckResult || isSigned) check = true;
+//    values.zav_ztu = zavZtu;
+    values.comment = comment;
+//    let check = false;
+//    if (certCheckResult || isSigned) check = true;
     let DataBag = {
       values: values,
-      lots: lotSelectedData,
+      lots: userSelectedLots,
+      declaration: selectedDeclaration,
       type: 'removal',
     };
+    console.log('DataBag: ', DataBag);
     var account_id_check = kz_account?.data?.id;
     if (child_account?.data?.id !== undefined) {
       account_id_check = child_account?.data?.id;
@@ -172,18 +267,19 @@ const CWRemovalDrawer = ({
       method: 'PUT',
       account_id: account_id_check,
       owner_id: kz_account?.data?.id,
+      type: 'removal',
       data: DataBag,
     })
       .then(() => {
-        message.info(`Application with declaration XML I70 successfully sent.`);
+        message.info(`Application successfully sent.`);
         setCwDrawerLoading(false);
         form.resetFields();
         setIsCWDrawerVisible(false);
-        setIncomeType(false);
+//        setIncomeType(false);
         setZavZtu(false);
-        setLotSelectedCount(0);
-        setLotTableDisplay('none');
-        setLotCardDisplay('block');
+        setLotSelectedDataCount(0);
+//        setLotTableDisplay('none');
+//        setLotCardDisplay('block');
         setComment('');
         onisCWDrawerVisible();
         SetAppListState();
@@ -201,11 +297,11 @@ const CWRemovalDrawer = ({
     console.log('new_values: ', new_values);
 
     //  values.date = dayjs(values.date).format('YYYY-MM-DDTHH:mm:00');
-
     let DataBag = {
       values: new_values,
       account_id: selectedApplication.account_id,
     };
+    console.log('DataBag', DataBag);
     setCwDrawerLoading(true);
     ztsCustomsWarehouseApplication({
       method: 'POST',
@@ -221,7 +317,7 @@ const CWRemovalDrawer = ({
         setIsCWDrawerVisible(false);
         setIncomeType(false);
         setZavZtu(false);
-        setLotSelectedCount(0);
+        setLotSelectedDataCount(0);
         setLotTableDisplay('none');
         setComment('');
         onisCWDrawerVisible();
@@ -241,35 +337,172 @@ const CWRemovalDrawer = ({
       render: (text, record) => <div>{record.LotID}</div>,
     },
     {
-      title: formatMessage({ id: 'zts.Declaration', defaultMessage: 'Declaration' }),
-      key: 'Declaration',
+      title: formatMessage({ id: 'core.Name', defaultMessage: 'Name' }),
+      key: 'name',
       align: 'center',
-      render: (text, record) => <div>{record.Declaration}</div>,
+      render: (text, record) => <div>{record.ReceiptType}</div>,
+      hide: true
     },
     {
-      title: formatMessage({ id: 'core.Date', defaultMessage: 'Date' }),
-      key: 'Date',
+      title: formatMessage({ id: 'core.Quantity', defaultMessage: 'Quantity' }),
+      key: 'Quantity',
       align: 'center',
-      render: (text, record) => <div>{record.Date}</div>,
+      render: (text, record) => {
+        console.log(record.GoodsSum);
+        let qnt = 0
+        record.GoodsSum.map((good) => {
+          if(good.Count) {
+            qnt = qnt + parseInt(good.Count);
+          }
+        })
+        if (qnt === 0.0) {
+          record.Goods.map((good) => {
+          if(good.Count) {
+            qnt = qnt + parseFloat(good.Count);
+          }
+        })}
+        console.log(qnt);
+        return qnt;
+      },
+    },
+    {
+      title: formatMessage({ id: 'core.GrossWeight', defaultMessage: 'GrossWeight' }),
+      key: 'GrossWeight',
+      align: 'center',
+      render: (text, record) => {
+        console.log(record.GoodsSum);
+        let brutto = 0.0;
+        record.GoodsSum.map((good) => {
+          if(good.BruttoSum) {
+            brutto = brutto + parseFloat(good.BruttoSum);
+          }
+        })
+        if (brutto === 0.0) {
+          record.Goods.map((good) => {
+          if(good.Brutto) {
+            brutto = brutto + parseFloat(good.Brutto);
+          }
+        })}
+        console.log(brutto);
+        return brutto;
+      },
+    },
+  ];
+
+  const columns_goods = [
+    {
+      title: formatMessage({ id: 'zts.Pallet', defaultMessage: 'Pallet' }),
+      key: 'Pallet',
+      align: 'center',
+      render: (text, record) => <div>{record.Pallet}</div>,
+      hide: true
+    },
+    {
+      title: formatMessage({ id: 'zts.Box', defaultMessage: 'Box' }),
+      key: 'Box',
+      align: 'center',
+      render: (text, record) => <div>{record.Box || ''}</div>,
+    },
+    {
+      title: formatMessage({ id: 'zts.Cell', defaultMessage: 'Cell' }),
+      key: 'Cell',
+      align: 'center',
+      render: (text, record) => <div>{record.Box || ''}</div>,
+    },
+    {
+      title: formatMessage({ id: 'zts.Zone', defaultMessage: 'Zone' }),
+      key: 'Zone',
+      align: 'center',
+      render: (text, record) => <div>{record.Zone || ''}</div>,
+    },
+    {
+      title: formatMessage({ id: 'core.Quantity', defaultMessage: 'Quantity' }),
+      key: 'Quantity',
+      align: 'center',
+      render: (text, record) => <div>{record.Unit ? record.Count + ' ' + record.Unit : record.Count}</div>,
+    },
+    {
+      title: formatMessage({ id: 'core.GrossWeight', defaultMessage: 'GrossWeight' }),
+      key: 'GrossWeight',
+      align: 'center',
+      render: (text, record) => <div>{record.Brutto}</div>,
+    },
+  ];
+
+  const expand_row = [
+    {
+      title: 'tnved',
+      dataIndex: 'tnved',
+      width: '25%',
+      editable: true,
+    },
+    {
+      title: 'gtin',
+      dataIndex: 'gtin',
+      width: '15%',
+      editable: true,
+    },
+    {
+      title: 'articul',
+      dataIndex: 'articul',
+      width: '40%',
+      editable: true,
+    },
+    {
+      title: 'kiz',
+      dataIndex: 'kiz',
+      width: '15%',
+      editable: true,
+    },
+    {
+      title: 'ean13',
+      dataIndex: 'ean13',
+      width: '40%',
+      editable: true,
+    },
+    {
+      title: 'operation',
+      dataIndex: 'operation',
+      render: (_, record) => {
+        const editable = isEditing(record);
+        return editable ? (
+          <span>
+            <Typography.Link onClick={() => save(record)} style={{ marginInlineEnd: 8 }}>
+              Save
+            </Typography.Link>
+            <Popconfirm title="Sure to cancel?" onConfirm={cancel}>
+              <a>Cancel</a>
+            </Popconfirm>
+          </span>
+        ) : (
+          <Typography.Link disabled={editingKey !== ''} onClick={() => edit(record)}>
+            Edit
+          </Typography.Link>
+        );
+      },
     },
   ];
 
   const selectLots = (value) => {
-    const filtered = allLotsData.filter((lot) => lot.LotID === value);
-    setLotSelectedData(filtered);
-    setLotSelectedDataCount(filtered.length)
+    const filtered = allLotsData.filter((lot) => lot.Declaration === value);
+    const advancedFiltered = filtered.map((lot) => {
+      if(!lot.advanced) {
+        lot.advanced = [{
+          "key": lot.LotID,
+          "tnved": "",
+          "gtin": "",
+          "articul": "",
+          "kiz": "",
+          "ean13": ""
+        }]
+      }
+      return lot;
+    })
+    console.log(advancedFiltered);
+    setSelectedDeclaration(value);
+    setLotSelectedData(advancedFiltered);
+    setLotSelectedDataCount(advancedFiltered.length)
   }
-
-  const rowSelection = {
-    onChange: (selectedRowKeys, selectedRows) => {
-      console.log(`selectedRowKeys: ${selectedRowKeys}`, 'selectedRows: ', selectedRows);
-      setSelectedLots(selectedRows);
-    },
-  //  getCheckboxProps: record => ({
-  //  //  disabled: record.name === 'Disabled User', // Column configuration not to be checked
-  //    name: record.LotID,
-  //  }),
-  };
 
   return (
     <Fragment>
@@ -365,7 +598,14 @@ const CWRemovalDrawer = ({
               <>
                 <Form.Item>
                   <Select
+                    showSearch
+                    loading={lotsLoading}
+                    placeholder="Select a Declaration"
+                    optionFilterProp="label"
+                  //  onChange={onChange}
+                  //  onSearch={onSearch}
                     options={lotOptionsData}
+                  //  mode="tags"
                     onSelect={(e) => selectLots(e)}
                   />
                 </Form.Item>
@@ -376,16 +616,178 @@ const CWRemovalDrawer = ({
                       {...cardProps}
                     >
                       <Table
-                        rowSelection={{ type: 'checkbox', ...rowSelection }}
+                        rowSelection={{
+                          type: 'checkbox',
+                          onSelect: (record, selected, selectedRows, nativeEvent) => {
+                            console.log('onSelect record: ', selected, selectedRows);
+                            setUserSelectedLots(selectedRows);
+                            setUserSelectedLotsCount(selectedRows.length);
+                            console.log('userSelectedLots: ', userSelectedLots);
+                          },
+                          onSelectAll: (record, selected, selectedRows, nativeEvent) => {
+                            console.log('onSelect record: ', selected, selectedRows);
+                            setUserSelectedLots(selected);
+                            setUserSelectedLotsCount(selected.length);
+                            console.log('userSelectedLots: ', userSelectedLots);
+                          }
+                        }}
+                        selectedRowKeys={Object.keys(userSelectedLots)}
                         dataSource={lotSelectedData}
                         columns={columns_lots}
                         pagination={false}
                         size="small"
+                        expandable={{
+                          expandedRowRender: record =>
+                            <Table
+                              rowSelection={{
+                                type: 'checkbox',
+                                onSelect: (record, selected, selectedRows, nativeEvent) => {
+                                  console.log('onSelect record: ', record, selected, selectedRows, nativeEvent);
+//                                  setSelectedLots(selectedRows)
+                                },
+                                onSelectAll: (record, selected, selectedRows, nativeEvent) => {
+                                  console.log('onSelect record: ', record, selected, selectedRows, nativeEvent);
+//                                  setSelectedLots(selectedRows)
+                                }
+                              }}
+                              dataSource={record.Goods || []}
+                              columns={columns_goods}
+                              pagination={false}
+                              size="small"
+//                              expandable={{
+//                                expandedRowRender: record_ex =>
+//                                  <Form form={form} component={false}>
+//                                    <Table
+//                                      components={{
+//                                        body: { cell: EditableCell },
+//                                      }}
+//                                      bordered
+//                                      dataSource={record.advanced}
+//                                      columns={mergedColumns}
+//                                      pagination={false}
+//                                      size="small"
+//                                      rowClassName="editable-row"
+//                                    />,
+//                                  </Form>
+//                        //  rowExpandable: record => record.name !== 'Not Expandable',
+//                              }}
+                            />
+                        //  rowExpandable: record => record.name !== 'Not Expandable',
+                        }}
                       />
                     </Card>
                     :
                     <></>
                   }
+
+                  <Form.Item>
+                      <Flex justify="center" gap="middle">
+                        <Button
+                          disabled={disabled}
+                          type="primary"
+                          //    style={{ marginBottom: 20 }}
+                          onClick={() => setZavZtu('zav')}
+                          hidden={selectedApplication?.id && zavZtu === 'ztu'}
+                        >
+                          ЗАВ
+                        </Button>
+                {/*        <Button
+                          disabled={disabled}
+                          type="primary"
+                          //    style={{ marginBottom: 20 }}
+                          onClick={() => setZavZtu('ztu')}
+                          hidden={selectedApplication?.id && zavZtu === 'zav'}
+                        >
+                          ЗТУ
+                        </Button> */}
+                      </Flex>
+                      {zavZtu === 'zav' ? (
+                        <Form.Item>
+                          <Form.Item
+                            name="date"
+                            label={formatMessage({
+                              id: 'core.customs_warehouse.Delivery_date',
+                              defaultMessage: 'Arrival time',
+                            })}
+                            rules={[{ required: true, message: 'Arrival time required.' }]}
+                          >
+                            <DatePicker
+                              disabled={disabled}
+                              //          ref={refDatePicker}
+                              format="YYYY-MM-DD HH:mm"
+                              showTime
+                              //    showTime={{ use12Hours: false }}
+                            />
+                          </Form.Item>
+                          <Form.Item
+                            name="vehicle"
+                            label={formatMessage({
+                              id: 'core.customs_warehouse.vehicle',
+                              defaultMessage: 'Vehicle',
+                            })}
+                            rules={[{ required: true, message: 'Vehicle required.' }]}
+                          >
+                            <Input disabled={disabled} />
+                          </Form.Item>
+                          <Form.Item
+                            name="driver"
+                            label={formatMessage({
+                              id: 'core.customs_warehouse.driver',
+                              defaultMessage: 'Driver',
+                            })}
+                            rules={[{ required: true, message: 'Driver required.' }]}
+                          >
+                            <Input disabled={disabled} />
+                          </Form.Item>
+                          <Form.Item
+                            name="pd_processing_confirm"
+                            valuePropName="checked"
+                            rules={[
+                              {
+                                validator: async (_, checked) => {
+                                  if (!checked) {
+                                    return Promise.reject(
+                                      new Error(
+                                        formatMessage({
+                                          id: 'core.customs_warehouse.pd_processing_confirm_error',
+                                          defaultMessage:
+                                            'You must agree to the processing of the personal data.',
+                                        }),
+                                      ),
+                                    );
+                                  }
+                                },
+                              },
+                            ]}
+                          >
+                            <Checkbox disabled={disabled}>
+                              {formatMessage({
+                                id: 'core.customs_warehouse.pd_processing_confirm',
+                                defaultMessage: 'Consent to the processing of the personal data.',
+                              })}
+                            </Checkbox>
+                          </Form.Item>
+                        </Form.Item>
+                      ) : (
+                        <></>
+                      )}
+                      {zavZtu === 'ztu' ? (
+                        <Form.Item
+                          name="aav_data"
+                          label={formatMessage({
+                            id: 'core.customs_warehouse.aav_data',
+                            defaultMessage: 'Data for AAV',
+                          })}
+                          rules={[{ required: true, message: 'Data for AAV required.' }]}
+                        >
+                          <Input disabled={disabled} />
+                        </Form.Item>
+                      ) : (
+                        <></>
+                      )}
+                    </Form.Item>
+
+
                   <Form.Item name="comment">
                     <Flex vertical gap="small">
                       {formatMessage({
@@ -407,8 +809,9 @@ const CWRemovalDrawer = ({
                           <Button
                             type="primary"
                             htmlType="submit"
-                            disabled={ true ||
-                              !form.isFieldsTouched(true) ||
+                            disabled={
+                              //!form.isFieldsTouched(true) ||
+                              userSelectedLotsCount === 0 ||
                               form.getFieldsError().filter(({ errors }) => errors.length).length
                             }
                           >
@@ -419,8 +822,9 @@ const CWRemovalDrawer = ({
                           <Button
                             type="primary"
                             htmlType="submit"
-                            disabled={ true || 
+                            disabled={ 
                               //  !form.isFieldsTouched(true) ||
+                              userSelectedLotsCount === 0 ||
                               form.getFieldsError().filter(({ errors }) => errors.length).length
                             }
                           >

@@ -10,7 +10,7 @@ import { Fragment, useEffect, useState } from 'react';
 import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
 import { connect, history, useIntl } from 'umi';
-import { ztsCustomsWarehouseApplications } from '../../services/zbrt';
+import { ztsCustomsWarehouseApplications } from '../../services/zts';
 import PageContainerExtra from '../components/PageContainerExtra';
 import PageContainerSubTitle from '../components/PageContainerSubTitle';
 import styles from '../style.less';

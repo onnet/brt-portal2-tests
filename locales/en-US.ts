@@ -1094,6 +1094,7 @@ export default {
   'zts.Zone': 'Zone',
   'zts.Cell': 'Cell',
   'zts.Pallet': 'Pallet',
+  'zts.PalletId': 'Палет ID',
   'zts.Box': 'Box',
   'zts.Count': 'Count',
   'zts.Lot': 'Lot',
