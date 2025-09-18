@@ -94,8 +94,10 @@ const CWRemovalDrawer = ({
   const [selectedDeclaration, setSelectedDeclaration] = useState('');
   const [lotSelectedData, setLotSelectedData] = useState([]);
   const [lotSelectedDataCount, setLotSelectedDataCount] = useState(0);
-  const [userSelectedLots, setUserSelectedLots] = useState([]);
+  const [userSelectedLots, setUserSelectedLots] = useState({});
   const [userSelectedLotsCount, setUserSelectedLotsCount] = useState(0);
+  const [userSelectedGoodsKeys, setUserSelectedGoodsKeys] = useState({});
+  const [userSelectedGoodsKeysCount, setUserSelectedGoodsKeysCount] = useState(0);
   const [lotOptionsData, setLotoptionsData] = useState([]);
   const [disabled, setDisabled] = useState(false);
   const [selectedApplication, setSelectedApplication] = useState([]);
@@ -114,8 +116,26 @@ const CWRemovalDrawer = ({
   const { formatMessage } = useIntl();
 
   useEffect(() => {
-    console.log('useEffect: ', userSelectedLots, userSelectedLotsCount)
+    console.log('useEffect userSelectedLots: ', userSelectedLots, userSelectedLotsCount)
   }, [userSelectedLots, userSelectedLotsCount])
+  
+  useEffect(() => {
+    console.log('useEffect userSelectedGoodsKeys: ', userSelectedGoodsKeys, userSelectedGoodsKeysCount)
+    console.log('useEffect userSelectedLots: ', userSelectedLots, userSelectedLotsCount)
+    let localLots = userSelectedLots;
+    Object.keys(localLots).map((lot_key) => {
+      console.log("lot_key: ", lot_key);
+      console.log("userSelectedLots.lot_key: ", localLots[lot_key]);
+      if(Object.keys(localLots[lot_key]).length === 0 ){
+        console.log("userSelectedLots.lot_key: ", localLots[lot_key]);
+      //  let localLots = userSelectedLots;
+        delete localLots[lot_key];
+      }
+    })
+    setUserSelectedLots(localLots);
+    setUserSelectedLotsCount(userSelectedLotsCount + 1);
+    console.log('useEffect userSelectedLots: ', userSelectedLots, userSelectedLotsCount)
+  }, [userSelectedGoodsKeys, userSelectedGoodsKeysCount])
 
   useEffect(() => {
     console.log('useEffext selectedApplication: ', selectedApplication);
@@ -181,7 +201,8 @@ const CWRemovalDrawer = ({
           const newData = resp.data.map((lot) => {
             lot.key = lot.LotID;
             lot.Goods = lot.Goods.map((good) => {
-              good.key = good.Tovar;
+              const Rand = Math.random()
+              good.key = good.Tovar + Rand;
               return good;
             });
             return lot;
@@ -348,7 +369,6 @@ const CWRemovalDrawer = ({
       key: 'Quantity',
       align: 'center',
       render: (text, record) => {
-        console.log(record.GoodsSum);
         let qnt = 0
         record.GoodsSum.map((good) => {
           if(good.Count) {
@@ -361,7 +381,6 @@ const CWRemovalDrawer = ({
             qnt = qnt + parseFloat(good.Count);
           }
         })}
-        console.log(qnt);
         return qnt;
       },
     },
@@ -370,7 +389,6 @@ const CWRemovalDrawer = ({
       key: 'GrossWeight',
       align: 'center',
       render: (text, record) => {
-        console.log(record.GoodsSum);
         let brutto = 0.0;
         record.GoodsSum.map((good) => {
           if(good.BruttoSum) {
@@ -383,7 +401,6 @@ const CWRemovalDrawer = ({
             brutto = brutto + parseFloat(good.Brutto);
           }
         })}
-        console.log(brutto);
         return brutto;
       },
     },
@@ -501,7 +518,11 @@ const CWRemovalDrawer = ({
     console.log(advancedFiltered);
     setSelectedDeclaration(value);
     setLotSelectedData(advancedFiltered);
-    setLotSelectedDataCount(advancedFiltered.length)
+    setLotSelectedDataCount(advancedFiltered.length);
+    setUserSelectedLots({});
+    setUserSelectedLotsCount(0);
+    setUserSelectedGoodsKeys({});
+    setUserSelectedGoodsKeysCount(0)
   }
 
   return (
@@ -618,20 +639,70 @@ const CWRemovalDrawer = ({
                       <Table
                         rowSelection={{
                           type: 'checkbox',
-                          onSelect: (record, selected, selectedRows, nativeEvent) => {
-                            console.log('onSelect record: ', selected, selectedRows);
-                            setUserSelectedLots(selectedRows);
-                            setUserSelectedLotsCount(selectedRows.length);
+                          onSelect: (record, selected) => {
+                            console.log('onSelect record: ', record, selected);
+                            let localUserSelectedLots = userSelectedLots;
+                            let localUserSelectedGoodsKeys = userSelectedGoodsKeys;
+                            if(selected === true) {
+                              let goodsObj = {};
+                              record.Goods.map((good) => {
+                                localUserSelectedGoodsKeys[good.key] = good;
+                                goodsObj[good.key] = good;
+                              })
+                              localUserSelectedLots[record.LotID] = goodsObj;
+                              setUserSelectedLots(localUserSelectedLots);
+                              setUserSelectedLotsCount(userSelectedLotsCount + 1);
+                              setUserSelectedGoodsKeys(localUserSelectedGoodsKeys);
+                              setUserSelectedGoodsKeysCount(userSelectedGoodsKeysCount + 1)
+                            } else {
+                              delete localUserSelectedLots[record.LotID];
+                              console.log('localUserSelectedGoodsKeys Before: ', localUserSelectedGoodsKeys);
+                              record.Goods.map((good) => {
+                                delete localUserSelectedGoodsKeys[good.key];
+                              })
+                              console.log('localUserSelectedGoodsKeys After: ', localUserSelectedGoodsKeys);
+                              setUserSelectedLots(localUserSelectedLots);
+                              setUserSelectedLotsCount(userSelectedLotsCount + 1);
+                              setUserSelectedGoodsKeys(localUserSelectedGoodsKeys);
+                              setUserSelectedGoodsKeysCount(userSelectedGoodsKeysCount + 1)
+                            }
+                          //    setUserSelectedLots(selectedRows);
                             console.log('userSelectedLots: ', userSelectedLots);
                           },
-                          onSelectAll: (record, selected, selectedRows, nativeEvent) => {
-                            console.log('onSelect record: ', selected, selectedRows);
-                            setUserSelectedLots(selected);
-                            setUserSelectedLotsCount(selected.length);
+                          onSelectAll: (selected, selectedRows, changeRows) => {
+                            console.log('onSelect record: ', selected, changeRows);
+                            let localUserSelectedLots = userSelectedLots;
+                            let localUserSelectedGoodsKeys = userSelectedGoodsKeys;
+                            changeRows.map((record) => {
+                              if(selected === true) {
+                                let goodsObj = {};
+                                record.Goods.map((good) => {
+                                  localUserSelectedGoodsKeys[good.key] = good;
+                                  goodsObj[good.key] = good;
+                                })
+                                console.log("record: ", record);
+                                console.log("localUserSelectedLots: ", localUserSelectedLots);
+                                localUserSelectedLots[record.LotID] = goodsObj;
+                              } else {
+                                delete localUserSelectedLots[record.LotID];
+                                console.log('localUserSelectedGoodsKeys Before: ', localUserSelectedGoodsKeys);
+                                record.Goods.map((good) => {
+                                  delete localUserSelectedGoodsKeys[good.key];
+                                })
+                                console.log('localUserSelectedGoodsKeys After: ', localUserSelectedGoodsKeys);
+                              }
+                              //    setUserSelectedLots(selectedRows);
+                              console.log('userSelectedLots: ', userSelectedLots);
+                            });
+                            console.log("localUserSelectedLots: ", localUserSelectedLots);
+                            setUserSelectedLots(localUserSelectedLots);
+                            setUserSelectedLotsCount(userSelectedLotsCount + 1);
+                            setUserSelectedGoodsKeys(localUserSelectedGoodsKeys);
+                            setUserSelectedGoodsKeysCount(userSelectedGoodsKeysCount + 1)
                             console.log('userSelectedLots: ', userSelectedLots);
-                          }
+                          },
+                          selectedRowKeys: Object.keys(userSelectedLots)
                         }}
-                        selectedRowKeys={Object.keys(userSelectedLots)}
                         dataSource={lotSelectedData}
                         columns={columns_lots}
                         pagination={false}
@@ -641,14 +712,57 @@ const CWRemovalDrawer = ({
                             <Table
                               rowSelection={{
                                 type: 'checkbox',
-                                onSelect: (record, selected, selectedRows, nativeEvent) => {
-                                  console.log('onSelect record: ', record, selected, selectedRows, nativeEvent);
-//                                  setSelectedLots(selectedRows)
+                                onSelect: (record, selected) => {
+                                  console.log('onSelect record: ', record, selected);
+                                  let localUserSelectedLots = userSelectedLots;
+                                  let localUserSelectedGoodsKeys = userSelectedGoodsKeys;
+                                  console.log('userSelectedLots Before: ', userSelectedLots);
+                                  if(selected === true) {
+                                    if(localUserSelectedLots[record.LotID] === undefined) {
+                                      localUserSelectedLots[record.LotID] = {};
+                                    }
+                                    localUserSelectedLots[record.LotID][record.key] = record;
+                                    localUserSelectedGoodsKeys[record.key] = record;
+                                    setUserSelectedLots(localUserSelectedLots);
+                                    setUserSelectedLotsCount(userSelectedLotsCount + 1);
+                                    setUserSelectedGoodsKeys(localUserSelectedGoodsKeys);
+                                    setUserSelectedGoodsKeysCount(userSelectedGoodsKeysCount + 1)
+                                  } else {
+                                    delete localUserSelectedLots[record.LotID][record.key];
+                                    delete localUserSelectedGoodsKeys[record.key];
+                                    setUserSelectedLots(localUserSelectedLots);
+                                    setUserSelectedLotsCount(userSelectedLotsCount + 1);
+                                    setUserSelectedGoodsKeys(localUserSelectedGoodsKeys);
+                                    setUserSelectedGoodsKeysCount(userSelectedGoodsKeysCount + 1)
+                                  }
+                                  console.log('userSelectedLots After: ', userSelectedLots);
                                 },
-                                onSelectAll: (record, selected, selectedRows, nativeEvent) => {
-                                  console.log('onSelect record: ', record, selected, selectedRows, nativeEvent);
-//                                  setSelectedLots(selectedRows)
-                                }
+                                onSelectAll: (selected, selectedRows, changeRows) => {
+                                  console.log('onSelect record: ', selected, changeRows);
+                                  let localUserSelectedLots = userSelectedLots;
+                                  let localUserSelectedGoodsKeys = userSelectedGoodsKeys;
+                                  changeRows.map((record) => {
+                                    if(selected === true) {
+                                      if(localUserSelectedLots[record.LotID] === undefined) {
+                                        localUserSelectedLots[record.LotID] = {};
+                                      }
+                                      localUserSelectedLots[record.LotID][record.key] = record;
+                                      localUserSelectedGoodsKeys[record.key] = record;
+                                      setUserSelectedLots(localUserSelectedLots);
+                                      setUserSelectedLotsCount(userSelectedLotsCount + 1);
+                                      setUserSelectedGoodsKeys(localUserSelectedGoodsKeys);
+                                      setUserSelectedGoodsKeysCount(userSelectedGoodsKeysCount + 1)
+                                    } else {
+                                      delete localUserSelectedLots[record.LotID][record.key];
+                                      delete localUserSelectedGoodsKeys[record.key];
+                                      setUserSelectedLots(localUserSelectedLots);
+                                      setUserSelectedLotsCount(userSelectedLotsCount + 1);
+                                      setUserSelectedGoodsKeys(localUserSelectedGoodsKeys);
+                                      setUserSelectedGoodsKeysCount(userSelectedGoodsKeysCount + 1)
+                                    }
+                                  })
+                                },
+                                selectedRowKeys: Object.keys(userSelectedGoodsKeys)
                               }}
                               dataSource={record.Goods || []}
                               columns={columns_goods}
