@@ -25,8 +25,20 @@ import RsDemaskBtn from '@/pages/brt-portal/reseller/components/RsDemaskBtn';
 import styles from '@/pages/brt-portal/style.less';
 import Authorized from '@/pages/brt-portal/utils/Authorized';
 
+import { APP_BUILD_TS } from '@/zportal_build_ts';
+
 export async function getInitialState() {
   console.log('Inside app.tsx getInitialState');
+  console.log('App build ts:', APP_BUILD_TS);
+
+  const localZPortalBuildTS = localStorage.getItem('zportal_build_ts');
+  console.log('App stored ts:', localZPortalBuildTS);
+
+  if (APP_BUILD_TS > localZPortalBuildTS) {
+	  localStorage.setItem('zportal_build_ts', APP_BUILD_TS);
+	  return window.location.reload();
+  }
+
   let defaultSettings_add = {};
   if (REACT_APP_ENV === '') {
     defaultSettings_add = { REACT_APP_ENV: REACT_APP_ENV, ...defaultSettings, ...urlsSettings };
