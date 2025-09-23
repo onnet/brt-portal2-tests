@@ -37,7 +37,7 @@ export async function getInitialState() {
   if (APP_BUILD_TS > localZPortalBuildTS) {
 	  localStorage.setItem('zportal_build_ts', APP_BUILD_TS);
           console.log('Inside app.tsx getInitialState - about to reload window because of zportal_build_ts');
-	  return window.location.reload();
+	  return window.location.reload(true);
   }
 
   let defaultSettings_add = {};
