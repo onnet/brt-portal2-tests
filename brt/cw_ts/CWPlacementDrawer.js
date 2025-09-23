@@ -33,7 +33,7 @@ import { ztsIM70Check } from '../../services/zts';
 import styles from '../style.less';
 import BRTCargoesDrawerDelivery from './BRTCargoesDrawerDelivery';
 import BRTContainersDrawerDelivery from './BRTContainersDrawerDelivery';
-import SingAndFilesBlock from './sing_and_files_block';
+import SingAndFilesUploadBtn from './sing_and_files_upload_btn';
 
 const CWPlacementDrawer = ({
   requestData,
@@ -79,7 +79,7 @@ const CWPlacementDrawer = ({
   const [disabled, setDisabled] = useState(false);
   const [isSigned, setIsSigned] = useState(false);
   const [certCheckResult, setCertCheckResult] = useState(false);
-  const [selectedApplication, setSelectedApplication] = useState([]);
+  const [selectedApplication, setSelectedApplication] = useState({});
   const [isApplicationRecordSelected, setIsApplicationRecordSelected] = useState(false);
   const [cwDrawerLoading, setCwDrawerLoading] = useState(false);
   const [signing_on, setSigning_on] = useState(false);
@@ -734,7 +734,7 @@ const CWPlacementDrawer = ({
               layout1="inline"
               onFinish={selectedApplication?.id ? onFinishUpdate : onFinish}
             >
-              <SingAndFilesBlock
+              <SingAndFilesUploadBtn
                 setIsSigned={setIsSigned}
                 certCheckResult={certCheckResult}
                 setCertCheckResult={setCertCheckResult}
@@ -752,7 +752,7 @@ const CWPlacementDrawer = ({
                 selectedApplication={selectedApplication}
                 signing_on={signing_on}
                 checkDocument={checkIM70}
-                xmlName={'IM70'}
+                btnName={'IM70'}
               />
               {im70CheckLoader ? (
                 <Spin size="large" />

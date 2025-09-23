@@ -33,7 +33,7 @@ import {
 import { ztsLots } from '../../services/zts';
 import styles from '../style.less';
 import BRTLotListDrawerRemoval from './BRTLotListDrawerRemoval';
-import SingAndFilesBlock from './sing_and_files_block';
+import PdfUploadBtn from './pdf_upload_btn';
 
 const EditableCell = ({
   editing,
@@ -87,6 +87,8 @@ const CWRemovalDrawer = ({
 
   const [form] = Form.useForm();
   const [incomeType, setIncomeType] = useState(false);
+  const [uplPDFFile, setUplPDFFile] = useState(false);
+  const [base64PDF, setBase64PDF] = useState();
   const [zavZtu, setZavZtu] = useState('zav');
   const [comment, setComment] = useState('');
   const [allLotsData, setAllLotsData] = useState([]);
@@ -100,7 +102,7 @@ const CWRemovalDrawer = ({
   const [userSelectedGoodsKeysCount, setUserSelectedGoodsKeysCount] = useState(0);
   const [lotOptionsData, setLotoptionsData] = useState([]);
   const [disabled, setDisabled] = useState(false);
-  const [selectedApplication, setSelectedApplication] = useState([]);
+  const [selectedApplication, setSelectedApplication] = useState({});
   const [cwDrawerLoading, setCwDrawerLoading] = useState(false);
   const [lotsLoading, setLotsLoading] = useState(false);
   const [isApplicationRecordSelected, setIsApplicationRecordSelected] = useState(false);
@@ -169,6 +171,8 @@ const CWRemovalDrawer = ({
               setLotSelectedDataCount(resp.data.length);
             }
             setIm70Containers(resp.data[0].DeclarationCntsString);
+            setSelectedApplication(resp.data[0]);
+            setDisabled(true);
             setCwDrawerLoading(false);
             setIsApplicationRecordSelected(true);
           } else {
@@ -215,7 +219,6 @@ const CWRemovalDrawer = ({
             return self.findIndex(o => o.value === lot.value) === index
               && lot.label !== undefined && lot.label !== ''
         });
-          console.log(options);
           setLotoptionsData(options);
           setLotsLoading(false);
         })
@@ -276,6 +279,9 @@ const CWRemovalDrawer = ({
       values: values,
       lots: userSelectedLots,
       declaration: selectedDeclaration,
+      declaration_pdf_file_name: uplPDFFile?.name,
+      declaration_pdf_file_type: uplPDFFile?.type,
+      declaration_pdf_file_base64: base64PDF,
       type: 'removal',
     };
     console.log('DataBag: ', DataBag);
@@ -340,6 +346,36 @@ const CWRemovalDrawer = ({
         setZavZtu(false);
         setLotSelectedDataCount(0);
         setLotTableDisplay('none');
+        setComment('');
+        onisCWDrawerVisible();
+        SetAppListState();
+      })
+      .catch((error) => {
+        console.log('Oops zbrtCustomsWarehouseApplication errors: ', error);
+        message.error(`Unknown error`);
+      });
+  };
+
+  const onDelete = () => {
+    console.log('Delete: ', selectedApplication.id);
+    setCwDrawerLoading(true);
+    ztsCustomsWarehouseApplication({
+      method: 'DELETE',
+      account_id: requestData.account_id,
+      owner_id: kz_account?.data?.id,
+      application_id: selectedApplication.id,
+      //  data: DataBag,
+    })
+      .then(() => {
+        setCwDrawerLoading(false);
+        message.info(`Application delete successfully sent.`);
+        form.resetFields();
+        setIsCWDrawerVisible(false);
+        setUplPDFFile(false);
+        setBase64PDF();
+        setLotSelectedDataCount(0);
+        //      setFileSelected('none');
+        setZavZtu(false);
         setComment('');
         onisCWDrawerVisible();
         SetAppListState();
@@ -617,10 +653,18 @@ const CWRemovalDrawer = ({
               onFinish={selectedApplication?.id ? onFinishUpdate : onFinish}
             >
               <>
+                <PdfUploadBtn
+                  uplPDFFile={uplPDFFile}
+                  setUplPDFFile={setUplPDFFile}
+                  setBase64PDF={setBase64PDF}
+                  selectedApplication={selectedApplication}
+                  btnName={'IM40'}
+                />
                 <Form.Item>
                   <Select
                     showSearch
                     loading={lotsLoading}
+                    disabled={disabled}
                     placeholder="Select a Declaration"
                     optionFilterProp="label"
                   //  onChange={onChange}
@@ -767,6 +811,7 @@ const CWRemovalDrawer = ({
                               dataSource={record.Goods || []}
                               columns={columns_goods}
                               pagination={false}
+                              style={{marginLeft: 40}}
                               size="small"
 //                              expandable={{
 //                                expandedRowRender: record_ex =>
@@ -924,7 +969,7 @@ const CWRemovalDrawer = ({
                             type="primary"
                             htmlType="submit"
                             disabled={
-                              //!form.isFieldsTouched(true) ||
+                              !form.isFieldsTouched(true) ||
                               userSelectedLotsCount === 0 ||
                               form.getFieldsError().filter(({ errors }) => errors.length).length
                             }
@@ -937,8 +982,9 @@ const CWRemovalDrawer = ({
                             type="primary"
                             htmlType="submit"
                             disabled={ 
-                              //  !form.isFieldsTouched(true) ||
+                            //  !form.isFieldsTouched(true) ||
                               userSelectedLotsCount === 0 ||
+                              !(uplPDFFile || selectedApplication) ||
                               form.getFieldsError().filter(({ errors }) => errors.length).length
                             }
                           >

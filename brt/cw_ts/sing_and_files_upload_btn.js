@@ -6,7 +6,7 @@ import { zbrtCustomsWarehouseCrypto } from '../../services/zbrt';
 import FileSignatureCryptoPro from './cryptopro_sign';
 import DownloadMsgAtt from './DownloadMsgAtt';
 
-const SingAndFilesBlock = ({
+const SingAndFilesUploadBtn = ({
   setIsSigned,
   certCheckResult,
   setCertCheckResult,
@@ -26,7 +26,7 @@ const SingAndFilesBlock = ({
   child_account,
   signing_on,
   checkDocument,
-  xmlName,
+  btnName,
 }) => {
   const [browserPluginOn, setBrowserPluginOn] = useState(false);
   const [fileSelected, setFileSelected] = useState('none');
@@ -116,8 +116,8 @@ const SingAndFilesBlock = ({
               {
                 required: true,
                 message: formatMessage({
-                  id: `core.customs_warehouse.declaration_xml_${xmlName}`,
-                  defaultMessage: `Please enter XML declaration ${xmlName} file`,
+                  id: `core.customs_warehouse.declaration_xml_${btnName}`,
+                  defaultMessage: `Please enter XML declaration ${btnName} file`,
                 }),
               },
             ]}
@@ -160,8 +160,8 @@ const SingAndFilesBlock = ({
             >
               <Button icon={<UploadOutlined />}>
                 {formatMessage({
-                  id: `core.customs_warehouse.declaration_xml_${xmlName}`,
-                  defaultMessage: `Upload XML declaration ${xmlName}`,
+                  id: `core.customs_warehouse.declaration_xml_${btnName}`,
+                  defaultMessage: `Upload XML declaration ${btnName}`,
                 })}
               </Button>
             </Upload>
@@ -285,8 +285,8 @@ const SingAndFilesBlock = ({
               {
                 required: true,
                 message: formatMessage({
-                  id: `core.customs_warehouse.declaration_pdf_${xmlName}`,
-                  defaultMessage: `Please enter PDF declaration ${xmlName} file`,
+                  id: `core.customs_warehouse.declaration_pdf_${btnName}`,
+                  defaultMessage: `Please enter PDF declaration ${btnName} file`,
                 }),
               },
             ]}
@@ -320,8 +320,8 @@ const SingAndFilesBlock = ({
             >
               <Button icon={<UploadOutlined />}>
                 {formatMessage({
-                  id: `core.customs_warehouse.declaration_pdf_${xmlName}`,
-                  defaultMessage: `Upload PDF declaration ${xmlName}`,
+                  id: `core.customs_warehouse.declaration_pdf_${btnName}`,
+                  defaultMessage: `Upload PDF declaration ${btnName}`,
                 })}
               </Button>
             </Upload>
@@ -398,4 +398,4 @@ const SingAndFilesBlock = ({
 export default connect(({ kz_account, child_account }) => ({
   kz_account,
   child_account,
-}))(SingAndFilesBlock);
+}))(SingAndFilesUploadBtn);
