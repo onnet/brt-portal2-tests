@@ -36,6 +36,7 @@ export async function getInitialState() {
 
   if (APP_BUILD_TS > localZPortalBuildTS) {
 	  localStorage.setItem('zportal_build_ts', APP_BUILD_TS);
+          console.log('Inside app.tsx getInitialState - about to reload window because of zportal_build_ts');
 	  return window.location.reload();
   }
 
@@ -332,3 +333,16 @@ export const layout = ({ initialState, refresh, setInitialState }) => {
 export const request = {
   ...errorConfig,
 };
+
+window.addEventListener('error', e => {
+  console.log('outside EventListener error catch:', e.message);
+  console.log('outside EventListener error test:', /Loading chunk [\d]+ failed/.test(e.message));
+  if (/Loading chunk [\d]+ failed/.test(e.message)) {
+    if (!sessionStorage.getItem('chunkErrorPageReloaded')) {
+        sessionStorage.setItem('chunkErrorPageReloaded', true)
+        console.log('Inside app.tsx outside EventListener - about to reload window');
+        window.location.reload(true);
+      }
+  }
+});
+
