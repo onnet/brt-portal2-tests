@@ -33,7 +33,7 @@ import {
 import { ztsLots } from '../../services/zts';
 import styles from '../style.less';
 import BRTLotListDrawerRemoval from './BRTLotListDrawerRemoval';
-import PdfFileBlock from './pdf_file_block';
+import PdfUploadBtn from './pdf_upload_btn';
 
 const EditableCell = ({
   editing,
@@ -102,7 +102,7 @@ const CWRemovalDrawer = ({
   const [userSelectedGoodsKeysCount, setUserSelectedGoodsKeysCount] = useState(0);
   const [lotOptionsData, setLotoptionsData] = useState([]);
   const [disabled, setDisabled] = useState(false);
-  const [selectedApplication, setSelectedApplication] = useState([]);
+  const [selectedApplication, setSelectedApplication] = useState({});
   const [cwDrawerLoading, setCwDrawerLoading] = useState(false);
   const [lotsLoading, setLotsLoading] = useState(false);
   const [isApplicationRecordSelected, setIsApplicationRecordSelected] = useState(false);
@@ -172,6 +172,7 @@ const CWRemovalDrawer = ({
             }
             setIm70Containers(resp.data[0].DeclarationCntsString);
             setSelectedApplication(resp.data[0]);
+            setDisabled(true);
             setCwDrawerLoading(false);
             setIsApplicationRecordSelected(true);
           } else {
@@ -218,7 +219,6 @@ const CWRemovalDrawer = ({
             return self.findIndex(o => o.value === lot.value) === index
               && lot.label !== undefined && lot.label !== ''
         });
-          console.log(options);
           setLotoptionsData(options);
           setLotsLoading(false);
         })
@@ -653,17 +653,18 @@ const CWRemovalDrawer = ({
               onFinish={selectedApplication?.id ? onFinishUpdate : onFinish}
             >
               <>
-                <PdfFileBlock
+                <PdfUploadBtn
                   uplPDFFile={uplPDFFile}
                   setUplPDFFile={setUplPDFFile}
                   setBase64PDF={setBase64PDF}
                   selectedApplication={selectedApplication}
-                  xmlName={'IM40'}
+                  btnName={'IM40'}
                 />
                 <Form.Item>
                   <Select
                     showSearch
                     loading={lotsLoading}
+                    disabled={disabled}
                     placeholder="Select a Declaration"
                     optionFilterProp="label"
                   //  onChange={onChange}
@@ -968,7 +969,7 @@ const CWRemovalDrawer = ({
                             type="primary"
                             htmlType="submit"
                             disabled={
-                              //!form.isFieldsTouched(true) ||
+                              !form.isFieldsTouched(true) ||
                               userSelectedLotsCount === 0 ||
                               form.getFieldsError().filter(({ errors }) => errors.length).length
                             }
@@ -981,7 +982,7 @@ const CWRemovalDrawer = ({
                             type="primary"
                             htmlType="submit"
                             disabled={ 
-                              !form.isFieldsTouched(true) ||
+                            //  !form.isFieldsTouched(true) ||
                               userSelectedLotsCount === 0 ||
                               !(uplPDFFile || selectedApplication) ||
                               form.getFieldsError().filter(({ errors }) => errors.length).length

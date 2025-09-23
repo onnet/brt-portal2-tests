@@ -6,14 +6,14 @@ import { connect, useIntl } from 'umi';
 //import FileSignatureCryptoPro from './cryptopro_sign';
 import DownloadMsgAtt from './DownloadMsgAtt';
 
-const PdfFileBlock = ({
+const PdfUploadBtn = ({
   uplPDFFile,
   setUplPDFFile,
   setBase64PDF,
   selectedApplication,
   kz_account,
   child_account,
-  xmlName,
+  btnName,
 }) => {
   const [browserPluginOn, setBrowserPluginOn] = useState(false);
   const [fileSelected, setFileSelected] = useState('none');
@@ -28,7 +28,7 @@ const PdfFileBlock = ({
 
   return (
     <Flex wrap justify="space-between" align="center" gap="small">
-      {!(selectedApplication) ? (
+      {!(selectedApplication && selectedApplication.id) ? (
         <Flex vertical>
           <Form.Item
             name="declaration_pdf"
@@ -36,8 +36,8 @@ const PdfFileBlock = ({
               {
                 required: true,
                 message: formatMessage({
-                  id: `core.customs_warehouse.declaration_pdf_${xmlName}`,
-                  defaultMessage: `Please enter PDF declaration ${xmlName} file`,
+                  id: `core.customs_warehouse.declaration_pdf_${btnName}`,
+                  defaultMessage: `Please enter PDF declaration ${btnName} file`,
                 }),
               },
             ]}
@@ -71,8 +71,8 @@ const PdfFileBlock = ({
             >
               <Button icon={<UploadOutlined />}>
                 {formatMessage({
-                  id: `core.customs_warehouse.declaration_pdf_${xmlName}`,
-                  defaultMessage: `Upload PDF declaration ${xmlName}`,
+                  id: `core.customs_warehouse.declaration_pdf_${btnName}`,
+                  defaultMessage: `Upload PDF declaration ${btnName}`,
                 })}
               </Button>
             </Upload>
@@ -128,4 +128,4 @@ const PdfFileBlock = ({
 export default connect(({ kz_account, child_account }) => ({
   kz_account,
   child_account,
-}))(PdfFileBlock);
+}))(PdfUploadBtn);
