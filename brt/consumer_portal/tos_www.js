@@ -1,10 +1,11 @@
 import { zbrtUserTOS } from '@/pages/brt-portal/services/zbrt';
 import { useNavigate } from 'react-router-dom';
-import { connect } from 'umi';
+import { connect, getLocale} from 'umi';
 
-const BRTPaymentsRefunds = (props) => {
+const TOS_WWW = (props) => {
   const { kz_user, kz_account } = props;
   const navigate = useNavigate();
+  const selectedLang = getLocale();
 
   if (!kz_user) return null;
 
@@ -14,11 +15,9 @@ const BRTPaymentsRefunds = (props) => {
   };
 
   zbrtUserTOS(reqPayload).then((resp) => {
-    console.log(
-      'zbrtUserTOS resp: ',
-      `https://tosweb.brterminal.ru:8443/webbrt/sso?token=${resp?.data?.data?.token}`,
-    );
-    window.open(`https://tosweb.brterminal.ru:8443/webbrt/sso?token=${resp?.data?.data?.token}`);
+    const Url = `https://tosweb.brterminal.ru:8443/webbrt/sso?token=${resp?.data?.data?.token}&language=${selectedLang}`;
+    console.log( 'zbrtUserTOS resp: ', Url);
+    window.open(Url);
     navigate(-1);
   });
 
@@ -28,4 +27,4 @@ const BRTPaymentsRefunds = (props) => {
 export default connect(({ kz_user, kz_account }) => ({
   kz_user,
   kz_account,
-}))(BRTPaymentsRefunds);
+}))(TOS_WWW);
