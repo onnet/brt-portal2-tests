@@ -106,6 +106,7 @@ const AccountContracts = (props) => {
       key: 'contract_status',
       align: 'center',
       responsive: ['lg'],
+      hidden: true,
     },
     {
       title: formatMessage({ id: 'core.Balance', defaultMessage: 'Balance' }),

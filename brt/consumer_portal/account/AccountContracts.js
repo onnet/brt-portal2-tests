@@ -66,6 +66,18 @@ const AccountContracts = (props) => {
       align: 'center',
     },
     {
+      title: formatMessage({ id: 'core.Type', defaultMessage: 'Type' }),
+      dataIndex: 'type',
+      key: 'contract_type',
+      align: 'center',
+    },
+    {
+      title: formatMessage({ id: 'core.num_tp', defaultMessage: '#TP' }),
+      dataIndex: 'num_tp',
+      key: 'num_tp',
+      align: 'center',
+    },
+    {
       title: formatMessage({ id: 'core.Balance', defaultMessage: 'Balance' }),
       dataIndex: 'balance',
       key: 'contract_balance',

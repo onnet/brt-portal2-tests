@@ -884,7 +884,7 @@ export default {
   'core.Container_services_cost_predictions': 'Предварительный расчет услуг',
   'core.Estimated_removal_date': 'Предполагаемая дата вывоза',
   'core.no_billing_calc': 'Биллинг отключен',
-  'core.num_tp': '#ТП',
+  'core.num_tp': '№ТП',
   'core.Contact_applications_requests': 'Запросы на создание/изменение КЛ',
   'core.RequestExists': 'Запрос уже есть',
   'core.Filter': 'Фильтр',
