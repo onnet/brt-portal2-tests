@@ -5,6 +5,24 @@ export default (api: IApi) => {
     return $;
   });
 
+  api.addHTMLHeadScripts(() => [
+    `
+    console.error('hello1 world from head');
+    window.addEventListener('error', e => {
+      console.error('api.addHTMLHeadScripts error catch:', e.message);
+      console.error('api.addHTMLHeadScripts error test:', /Loading chunk [\d]+ failed/.test(e.message));
+      if (/Loading chunk [\d]+ failed/.test(e.message)) {
+        if (!sessionStorage.getItem('chunkErrorPageReloaded')) {
+            sessionStorage.setItem('chunkErrorPageReloaded', true)
+            console.error('api.addHTMLHeadScripts EventListener - about to reload window');
+            window.location.reload(true);
+          }
+      }
+     });
+     console.error('hello2 world from head');
+     `
+  ]);
+
   api.addHTMLMetas(() => [
     {
       name: 'viewport',
