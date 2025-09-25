@@ -1,10 +1,11 @@
 import { DownOutlined, UserOutlined } from '@ant-design/icons';
-import { Button, Dropdown, message } from 'antd';
+import { Button, Dropdown, App } from 'antd';
 import { connect, history, useIntl } from 'umi';
 
 const BRTMaskDropDown = (props) => {
   const { dispatch, child_account, child_brief_users, kz_account } = props;
   const { formatMessage } = useIntl();
+  const { message } = App.useApp();
 
   if (!child_account.data) {
     return null;

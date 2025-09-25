@@ -3,7 +3,7 @@ import EditUserDrawer from '@/pages/brt-portal/components/UsersList/EditUserDraw
 import { errorConfig } from '@/requestErrorConfig';
 import { LinkOutlined, LogoutOutlined, UserOutlined } from '@ant-design/icons';
 import { history, useIntl } from '@umijs/max';
-import { Popconfirm } from 'antd';
+import { Popconfirm, App } from 'antd';
 import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useMediaQuery } from 'react-responsive';
@@ -36,7 +36,7 @@ export async function getInitialState() {
 
   if (APP_BUILD_TS > localZPortalBuildTS) {
 	  localStorage.setItem('zportal_build_ts', APP_BUILD_TS);
-          console.log('Inside app.tsx getInitialState - about to reload window because of zportal_build_ts');
+          console.error('Inside app.tsx getInitialState - about to reload window because of zportal_build_ts');
 	  return window.location.reload(true);
   }
 
@@ -315,14 +315,14 @@ export const layout = ({ initialState, refresh, setInitialState }) => {
 
     childrenRender: (children) => {
       return (
-        <>
+        <App>
           {children}
           <EditUserDrawer
             selectedUser={kz_user.data?.id}
             onDrawerClose={onEditUserDrawerClose}
             isDrawerVisible={isEditUserDrawerVisible}
           />
-        </>
+        </App>
       );
     },
     ...initialState?.settings,
@@ -340,7 +340,7 @@ window.addEventListener('error', e => {
   if (/Loading chunk [\d]+ failed/.test(e.message)) {
     if (!sessionStorage.getItem('chunkErrorPageReloaded')) {
         sessionStorage.setItem('chunkErrorPageReloaded', true)
-        console.log('Inside app.tsx outside EventListener - about to reload window');
+        console.error('Inside app.tsx outside EventListener - about to reload window');
         window.location.reload(true);
       }
   }

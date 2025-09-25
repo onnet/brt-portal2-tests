@@ -1,5 +1,5 @@
 import { DownOutlined, UserOutlined } from '@ant-design/icons';
-import { Button, Dropdown, List, Modal, message } from 'antd';
+import { Button, Dropdown, List, Modal, App } from 'antd';
 import { Fragment, useEffect } from 'react';
 import { connect, history, useIntl } from 'umi';
 
@@ -14,6 +14,7 @@ import BRTChildFlush from '../../brt/components/BRTChildFlush';
 import AccountDetails from './AccountDetails';
 import UsersList from './components/UsersList';
 
+const { message } = App.useApp();
 const { confirm } = Modal;
 
 const ResellerPortal = (props) => {
