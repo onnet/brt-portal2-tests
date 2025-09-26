@@ -15,7 +15,7 @@ const TOS_WWW = (props) => {
   };
 
   zbrtUserTOS(reqPayload).then((resp) => {
-    const Url = `https://tosweb.brterminal.ru:8443/webbrt/sso?token=${resp?.data?.data?.token}&language=${selectedLang}`;
+    const Url = `https://tosweb.brterminal.ru:8443/webbrt/sso?token=${resp?.data?.data?.token}&language=${selectedLang.split('-')[0]}`;
     console.log( 'zbrtUserTOS resp: ', Url);
     window.open(Url);
     navigate(-1);
