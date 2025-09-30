@@ -14,11 +14,11 @@ import BRTChildFlush from '../../brt/components/BRTChildFlush';
 import AccountDetails from './AccountDetails';
 import UsersList from './components/UsersList';
 
-const { message } = App.useApp();
 const { confirm } = Modal;
 
 const ResellerPortal = (props) => {
   const { dispatch, kz_account, child_account, child_brief_users } = props;
+  const { message } = App.useApp();
 
   const transform_style = { transform: `translateY(-50%)` };
 

@@ -62,6 +62,7 @@ export default {
   'core.Create_contact_application': 'Create application',
   'core.ContactExists': 'Contact Application Exists',
   'core.selectReasonForChange': 'Select the reason for the change',
+  'core.select_agrm_type': 'Select agreement type',
   'core.optionsForSwitchCheck.ReductionTerminalFault':
     "Reduction of storage days due to the terminal's fault",
   'core.optionsForSwitchCheck.ReductionSVHFault':
@@ -183,6 +184,7 @@ export default {
   'core.Invoices': 'Invoices',
   'core.InvoiceNumber': 'Invoice #',
   'core.AdvanceInvoices': 'Advance invoices',
+  'core.Prepayment_invoice': 'Prepayment invoice',
   'core.InputAmount': 'Input amount',
   'core.do_you_want_to_create_invoice': 'Do you want to create an advance invoice?',
   'core.OneTimeFees': 'One-time fees',
