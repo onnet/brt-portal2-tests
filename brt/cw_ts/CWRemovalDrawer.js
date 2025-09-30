@@ -103,11 +103,10 @@ const CWRemovalDrawer = ({
   const [lotOptionsData, setLotoptionsData] = useState([]);
   const [disabled, setDisabled] = useState(false);
   const [selectedApplication, setSelectedApplication] = useState({});
+  const [selectedApplicationCount, setSelectedApplicationCount] = useState(0);
   const [cwDrawerLoading, setCwDrawerLoading] = useState(false);
   const [lotsLoading, setLotsLoading] = useState(false);
   const [isApplicationRecordSelected, setIsApplicationRecordSelected] = useState(false);
-
-  const [im70Containers, setIm70Containers] = useState(false);
 
   const [isBRTLotListDrawerRemovalVisible, setIsBRTLotListDrawerRemovalVisible] = useState(false);
 
@@ -118,25 +117,28 @@ const CWRemovalDrawer = ({
   const { formatMessage } = useIntl();
 
   useEffect(() => {
-    console.log('useEffect userSelectedLots: ', userSelectedLots, userSelectedLotsCount)
+  //  console.log('useEffect userSelectedLots: ', userSelectedLots, userSelectedLotsCount)
   }, [userSelectedLots, userSelectedLotsCount])
-  
+
   useEffect(() => {
-    console.log('useEffect userSelectedGoodsKeys: ', userSelectedGoodsKeys, userSelectedGoodsKeysCount)
-    console.log('useEffect userSelectedLots: ', userSelectedLots, userSelectedLotsCount)
+    console.log('useEffect selectedApplication: ', selectedApplication, selectedApplicationCount)
+    setLotsState(selectedApplication.declaration);
+  }, [setSelectedApplication, selectedApplicationCount])
+
+  useEffect(() => {
+  //  console.log('useEffect lotSelectedData: ', lotSelectedData, lotSelectedDataCount);
+}, [lotSelectedData, lotSelectedDataCount])
+
+useEffect(() => {
+    //  console.log('useEffect userSelectedGoodsKeys: ', userSelectedGoodsKeys, userSelectedGoodsKeysCount);
     let localLots = userSelectedLots;
     Object.keys(localLots).map((lot_key) => {
-      console.log("lot_key: ", lot_key);
-      console.log("userSelectedLots.lot_key: ", localLots[lot_key]);
       if(Object.keys(localLots[lot_key]).length === 0 ){
-        console.log("userSelectedLots.lot_key: ", localLots[lot_key]);
-      //  let localLots = userSelectedLots;
         delete localLots[lot_key];
       }
     })
     setUserSelectedLots(localLots);
     setUserSelectedLotsCount(userSelectedLotsCount + 1);
-    console.log('useEffect userSelectedLots: ', userSelectedLots, userSelectedLotsCount)
   }, [userSelectedGoodsKeys, userSelectedGoodsKeysCount])
 
   useEffect(() => {
@@ -156,45 +158,79 @@ const CWRemovalDrawer = ({
         .then((resp) => {
           console.log('ztsCustomsWarehouseApplication resp: ', resp);
           if (resp.data.length > 0) {
+            setComment(resp.data[0]?.values?.comment);
+            setIncomeType(resp.data[0]?.values?.income_type);
+            setZavZtu(resp.data[0]?.values?.zav_ztu || 'zav');
+            setSelectedApplication(resp.data[0]);
+            setIsApplicationRecordSelected(true);
+            setUserSelectedLots(resp.data[0].lots);
+            setUserSelectedLotsCount(userSelectedLots + 1);
+            let Good = new Object();
+            Object.keys(resp.data[0].lots).map((lot) => {
+              Object.assign(Good, resp.data[0].lots[lot])
+            })
+            setUserSelectedGoodsKeys(Good);
+            setUserSelectedGoodsKeysCount(Object.keys(Good).length);
+            setDisabled(true);
             form.setFieldsValue({
               comment: resp.data[0]?.values?.comment,
               income_type: resp.data[0]?.values?.income_type,
+              driver: resp.data[0]?.values?.driver,
+              vehicle: resp.data[0]?.values?.vehicle,
+              pd_processing_confirm: resp.data[0]?.values?.pd_processing_confirm,
               date: resp.data[0]?.values?.date
-                ? dayjs(resp.data[0]?.values?.date.replace('T', ' '))
-                : null,
+              ? dayjs(resp.data[0]?.values?.date.replace('T', ' '))
+              : null,
             });
-            setComment(resp.data[0]?.values?.comment);
-            setIncomeType(resp.data[0]?.values?.income_type);
-            setZavZtu(resp.data[0]?.values?.zav_ztu);
-            if (resp.data.lots) {
-              setLotSelectedData(resp.data);
-              setLotSelectedDataCount(resp.data.length);
-            }
-            setIm70Containers(resp.data[0].DeclarationCntsString);
-            setSelectedApplication(resp.data[0]);
-            setDisabled(true);
+            setSelectedApplicationCount(selectedApplicationCount + 1);
             setCwDrawerLoading(false);
-            setIsApplicationRecordSelected(true);
           } else {
             console.log('Oops ztsCustomsWarehouseApplication no data!');
           }
         })
-        .catch(() => console.log('Oops ztsCustomsWarehouseApplication errors!'));
+        .catch((e) => console.log('Oops ztsCustomsWarehouseApplication errors!', e));
       // setContainersState();
+    } else if (isApplicationRecordSelected) {
+      console.log('selectedApplication: ', selectedApplication);
+      if (selectedApplication.id) {
+        setComment(selectedApplication?.values?.comment);
+        setIncomeType(selectedApplication?.values?.income_type);
+        setZavZtu(selectedApplication?.values?.zav_ztu || 'zav');
+        setIsApplicationRecordSelected(true);
+        setUserSelectedLots(selectedApplication.lots);
+        setUserSelectedLotsCount(userSelectedLots + 1);
+        let Good = new Object();
+        Object.keys(selectedApplication.lots).map((lot) => {
+          Object.assign(Good, selectedApplication.lots[lot])
+        })
+        setUserSelectedGoodsKeys(Good);
+        setUserSelectedGoodsKeysCount(Object.keys(Good).length);
+        setDisabled(true);
+        form.setFieldsValue({
+          comment: selectedApplication?.values?.comment,
+          income_type: selectedApplication?.values?.income_type,
+          driver: selectedApplication?.values?.driver,
+          vehicle: selectedApplication?.values?.vehicle,
+          date: selectedApplication?.values?.date
+            ? dayjs(selectedApplication?.values?.date.replace('T', ' '))
+            : null,
+        });
+        setSelectedApplicationCount(selectedApplicationCount + 1);
+      }
+      setCwDrawerLoading(false);
     } else {
-      console.log('No selectedApplication: ', selectedApplication);
       console.log('setDrawerLoading');
-      setLotsState();
+      setLotsState(0);
       setCwDrawerLoading(false);
     }
   }, [requestData, requestDataCount]);
 
-  function setLotsState() {
+  function setLotsState(declaration) {
       setLotSelectedData([]);
       setLotSelectedDataCount(0);
       setLotsLoading(true);
       ztsLots({
-        account_id: child_account.data.id,
+        account_id: child_account?.data?.id || requestData.account_id,
         cnt_lookup_key: 'at_cw',
         method: 'GET',
         created_from: dateToGregorian(dayjs().year(2015).month(1).date(1).toDate()),
@@ -205,8 +241,12 @@ const CWRemovalDrawer = ({
           const newData = resp.data.map((lot) => {
             lot.key = lot.LotID;
             lot.Goods = lot.Goods.map((good) => {
-              const Rand = Math.random()
-              good.key = good.Tovar + Rand;
+              if(selectedApplication.id && selectedApplication.lots[lot.LotID]) {
+                good.key = Object.keys(selectedApplication.lots[lot.LotID])[0];
+              } else {
+                const Rand = Math.random()
+                good.key = good.Tovar + Rand;
+              }
               return good;
             });
             return lot;
@@ -218,9 +258,12 @@ const CWRemovalDrawer = ({
           }).filter((lot, index, self) => {
             return self.findIndex(o => o.value === lot.value) === index
               && lot.label !== undefined && lot.label !== ''
-        });
+          });
           setLotoptionsData(options);
           setLotsLoading(false);
+          if (selectedApplication.id) {
+            selectLots(declaration, newData);
+          }
         })
         .catch((e) => console.log('Oops errors! ', e));
     }
@@ -271,7 +314,7 @@ const CWRemovalDrawer = ({
   const onFinish = (values) => {
     console.log('values: ', values);
     values.date = dayjs(values.date).format('YYYY-MM-DDTHH:mm:00');
-//    values.zav_ztu = zavZtu;
+    values.zav_ztu = zavZtu;
     values.comment = comment;
 //    let check = false;
 //    if (certCheckResult || isSigned) check = true;
@@ -345,7 +388,6 @@ const CWRemovalDrawer = ({
         setIncomeType(false);
         setZavZtu(false);
         setLotSelectedDataCount(0);
-        setLotTableDisplay('none');
         setComment('');
         onisCWDrawerVisible();
         SetAppListState();
@@ -536,8 +578,8 @@ const CWRemovalDrawer = ({
     },
   ];
 
-  const selectLots = (value) => {
-    const filtered = allLotsData.filter((lot) => lot.Declaration === value);
+  const selectLots = (value, allLotsDataLocal) => {
+    const filtered = allLotsDataLocal.filter((lot) => lot.Declaration === value);
     const advancedFiltered = filtered.map((lot) => {
       if(!lot.advanced) {
         lot.advanced = [{
@@ -551,14 +593,15 @@ const CWRemovalDrawer = ({
       }
       return lot;
     })
-    console.log(advancedFiltered);
     setSelectedDeclaration(value);
     setLotSelectedData(advancedFiltered);
     setLotSelectedDataCount(advancedFiltered.length);
-    setUserSelectedLots({});
-    setUserSelectedLotsCount(0);
-    setUserSelectedGoodsKeys({});
-    setUserSelectedGoodsKeysCount(0)
+    if (!requestData.id) {
+      setUserSelectedLots({});
+      setUserSelectedLotsCount(0);
+      setUserSelectedGoodsKeys({});
+      setUserSelectedGoodsKeysCount(0)
+    }
   }
 
   return (
@@ -651,6 +694,16 @@ const CWRemovalDrawer = ({
               name="horizontal_login"
               layout1="inline"
               onFinish={selectedApplication?.id ? onFinishUpdate : onFinish}
+              initialValues={{
+                comment: selectedApplication.values?.comment,
+                income_type: selectedApplication.values?.income_type,
+                driver: selectedApplication.values?.driver,
+                vehicle: selectedApplication.values?.vehicle,
+                pd_processing_confirm: selectedApplication?.values?.pd_processing_confirm,
+                date: selectedApplication.values?.date
+                  ? dayjs(selectedApplication.values?.date.replace('T', ' '))
+                  : null,
+              }}
             >
               <>
                 <PdfUploadBtn
@@ -660,19 +713,31 @@ const CWRemovalDrawer = ({
                   selectedApplication={selectedApplication}
                   btnName={'IM40'}
                 />
-                <Form.Item>
-                  <Select
-                    showSearch
-                    loading={lotsLoading}
-                    disabled={disabled}
-                    placeholder="Select a Declaration"
-                    optionFilterProp="label"
-                  //  onChange={onChange}
-                  //  onSearch={onSearch}
-                    options={lotOptionsData}
-                  //  mode="tags"
-                    onSelect={(e) => selectLots(e)}
-                  />
+                <Form.Item
+                  label={formatMessage({
+                    id: 'zts.Declaration',
+                    defaultMessage: 'Declaration',
+                  })}
+                >
+                  {selectedApplication?.id ? 
+                    <Input
+                      value={selectedApplication?.declaration}
+                      disabled={true}
+                    />      
+                    :
+                    <Select
+                      showSearch
+                      loading={lotsLoading}
+                      disabled={disabled}
+                      placeholder="Select a Declaration"
+                      optionFilterProp="label"
+                    //  onChange={onChange}
+                    //  onSearch={onSearch}
+                      options={lotOptionsData}
+                    //  mode="tags"
+                      onSelect={(e) => selectLots(e, allLotsData)}
+                    />
+                  }
                 </Form.Item>
                   {lotSelectedDataCount > 0 ?
                     <Card
@@ -682,6 +747,9 @@ const CWRemovalDrawer = ({
                     >
                       <Table
                         rowSelection={{
+                          getCheckboxProps: () => ({
+                            disabled: selectedApplication.id ? true : false,
+                          }),
                           type: 'checkbox',
                           onSelect: (record, selected) => {
                             console.log('onSelect record: ', record, selected);
@@ -752,9 +820,13 @@ const CWRemovalDrawer = ({
                         pagination={false}
                         size="small"
                         expandable={{
+                          defaultExpandAllRows: selectedApplication.id ? true : false,
                           expandedRowRender: record =>
                             <Table
                               rowSelection={{
+                                getCheckboxProps: () => ({
+                                  disabled: selectedApplication.id ? true : false,
+                                }),
                                 type: 'checkbox',
                                 onSelect: (record, selected) => {
                                   console.log('onSelect record: ', record, selected);
