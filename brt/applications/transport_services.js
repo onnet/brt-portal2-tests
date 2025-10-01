@@ -169,6 +169,7 @@ const TransportServices = (props) => {
   ]);
 
   /*"ACCEPTED" - "ГП принята водителем"
+  "ASSIGNED" - "Подписана" // Непонятный статус в тестах
 "ARRIVED_LADING" - "Прибыл для получения контейнера"
 "DEPARTED_LADING" - "Получил контейнер и убыл"
 "ARRIVED_UNLADING" - "Прибыл для разгрузки"
@@ -181,10 +182,17 @@ const TransportServices = (props) => {
 */
   const chomboStatusList = new Map([
     [
+      'SENT_TO_CHOMBO',
+      formatMessage({
+        id: 'core.transport_services.SENT_TO_CHOMBO',
+        defaultMessage: 'SENT TO CHOMBO',
+      }),
+    ],
+    [
       'SENDED_TO_CHOMBO',
       formatMessage({
-        id: 'core.transport_services.SENDED_TO_CHOMBO',
-        defaultMessage: 'SENDED TO CHOMBO',
+        id: 'core.transport_services.SENT_TO_CHOMBO',
+        defaultMessage: 'SENT TO CHOMBO',
       }),
     ],
     [
@@ -192,6 +200,13 @@ const TransportServices = (props) => {
       formatMessage({
         id: 'core.transport_services.ACCEPTED',
         defaultMessage: 'ACCEPTED',
+      }),
+    ],
+    [
+      'ASSIGNED',
+      formatMessage({
+        id: 'core.transport_services.ASSIGNED',
+        defaultMessage: 'ASSIGNED',
       }),
     ],
     [
