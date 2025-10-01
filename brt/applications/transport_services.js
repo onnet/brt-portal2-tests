@@ -32,6 +32,7 @@ import ContainerDrawerDelivery from './ContainerDrawerDelivery';
 import PaymentServicesDrawer from './PaymentServicesDrawer';
 import TransportServicesDrawer from './TransportServicesDrawer';
 //import { columns } from './containers/columns_lookup';
+import ApplicationHistoryDrawer from '@/pages/brt-portal/components/DetailsDrawer';
 
 const { RangePicker } = DatePicker;
 
@@ -65,6 +66,10 @@ const TransportServices = (props) => {
   const [orderBy, setOrderBy] = useState('created');
   const [chomboStatus, setChomboStatus] = useState('');
   const [showAll, setShowAll] = useState(false);
+
+  const [selectedRecordApplicationHistory, setSelectedRecordApplicationHistory] = useState(false);
+  const [isApplicationHistoryDrawerVisible, setIsApplicationHistoryDrawerVisible] =
+    useState(false);
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
 
@@ -344,6 +349,11 @@ const TransportServices = (props) => {
     setSelectedApplicationContainer(false);
   };
 
+  const onApplicationHistoryDrawerClose = () => {
+    setIsApplicationHistoryDrawerVisible(false);
+    setSelectedRecordApplicationHistory(false);
+  };
+
   function SetAppListState() {
     setDataSourceLoading(true);
     console.log('orderBy: ', orderBy);
@@ -605,6 +615,14 @@ const TransportServices = (props) => {
       //      );
       //    },
       align: 'center',
+      onCell: (record) => {
+        return {
+          onClick: () => {
+                setSelectedRecordApplicationHistory(record);
+		  setIsApplicationHistoryDrawerVisible(true);
+          },
+        };
+      },
     },
     {
       title: formatMessage({
@@ -1271,6 +1289,12 @@ const TransportServices = (props) => {
           setUpdateContainerData={setUpdateContainerData}
           SetAppListState={SetAppListState}
         />
+        <ApplicationHistoryDrawer
+          isDetailsDrawerVisible={isApplicationHistoryDrawerVisible}
+          onDetailsDrawerClose={onApplicationHistoryDrawerClose}
+          details={selectedRecordApplicationHistory}
+        />
+
       </Card>
     </PageContainer>
   );
