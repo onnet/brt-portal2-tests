@@ -1203,7 +1203,7 @@ export function zbrtLastMileDeliveryApplicationDeliveryGet(params) {
   );
 }
 
-export function zbrtLastMileDeliveryApplicationDeliveryCurrent(params) {
+export function zbrtLastMileDeliveryApplicationChomboApplicationsList(params) {
   return kzRequest(
     `${accountsUrl(
       params,
