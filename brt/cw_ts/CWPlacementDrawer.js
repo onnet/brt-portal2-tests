@@ -204,7 +204,7 @@ const CWPlacementDrawer = ({
   function setContainersState(Cnts) {
     setIm70CheckLoader(true);
     zbrtContainersFiltered({
-      account_id: child_account.data.id,
+	    account_id: child_account?.data?.id ? child_account.data.id : selectedApplication?.account_id,
       cnt_lookup_key: 'at_terminal_filtered',
       method: 'GET',
       created_from: dateToGregorian(dayjs().year(2015).month(1).date(1).toDate()),

@@ -167,6 +167,6 @@ export default defineConfig({
       },
     ],
   //  ['transform-remove-console', { exclude: ['error', 'info', ], }],
-    ['transform-remove-console', false],
+  //  ['transform-remove-console', false],
   ],
 });

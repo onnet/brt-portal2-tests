@@ -21,7 +21,7 @@ import { useMediaQuery } from 'react-responsive';
 import { getDvaApp } from 'umi';
 import {
   zbrtLastMileDeliveryApplication,
-  zbrtLastMileDeliveryApplicationDeliveryCurrent,
+  zbrtLastMileDeliveryApplicationChomboApplicationsList,
   zbrtLastMileDeliveryApplications,
 } from '../../services/zbrt'; // Поменять на другой запрос
 import DownloadDeliveryXLSX from '../components/DownloadDeliveryXLSX';
@@ -379,7 +379,7 @@ const TransportServices = (props) => {
   function SetDeliveryCurrent() {
     //    setDataSourceLoading(true);
     //    console.log('orderBy: ', orderBy);
-    zbrtLastMileDeliveryApplicationDeliveryCurrent({
+    zbrtLastMileDeliveryApplicationChomboApplicationsList({
       account_id: child_account?.data?.id || kz_account?.data?.id,
       method: 'GET',
       //      created_to: createdTo,
@@ -387,7 +387,7 @@ const TransportServices = (props) => {
       //      order_by: orderBy,
     })
       .then((resp) => {
-        console.log('zbrtLastMileDeliveryApplicationDeliveryCurrent resp: ', resp);
+        console.log('zbrtLastMileDeliveryApplicationChomboApplicationsList resp: ', resp);
         if (resp.status === 'success') {
           //          setSelectedApplicationContainer(false);
           //          setSelectedApplication(false);
@@ -404,7 +404,7 @@ const TransportServices = (props) => {
         }
       })
       .catch(() => {
-        console.log('Oops zbrtLastMileDeliveryApplicationDeliveryCurrent errors!');
+        console.log('Oops zbrtLastMileDeliveryApplicationChomboApplicationsList errors!');
       });
   }
 

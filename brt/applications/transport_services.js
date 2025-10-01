@@ -21,7 +21,7 @@ import { useMediaQuery } from 'react-responsive';
 import { getDvaApp } from 'umi';
 import {
   zbrtLastMileDeliveryApplication,
-  zbrtLastMileDeliveryApplicationDeliveryCurrent,
+  zbrtLastMileDeliveryApplicationChomboApplicationsList,
   zbrtLastMileDeliveryApplications,
 } from '../../services/zbrt'; // Поменять на другой запрос
 import DownloadDeliveryXLSX from '../components/DownloadDeliveryXLSX';
@@ -32,6 +32,7 @@ import ContainerDrawerDelivery from './ContainerDrawerDelivery';
 import PaymentServicesDrawer from './PaymentServicesDrawer';
 import TransportServicesDrawer from './TransportServicesDrawer';
 //import { columns } from './containers/columns_lookup';
+import ApplicationHistoryDrawer from '@/pages/brt-portal/components/DetailsDrawer';
 
 const { RangePicker } = DatePicker;
 
@@ -65,6 +66,10 @@ const TransportServices = (props) => {
   const [orderBy, setOrderBy] = useState('created');
   const [chomboStatus, setChomboStatus] = useState('');
   const [showAll, setShowAll] = useState(false);
+
+  const [selectedRecordApplicationHistory, setSelectedRecordApplicationHistory] = useState(false);
+  const [isApplicationHistoryDrawerVisible, setIsApplicationHistoryDrawerVisible] =
+    useState(false);
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
 
@@ -359,6 +364,11 @@ const TransportServices = (props) => {
     setSelectedApplicationContainer(false);
   };
 
+  const onApplicationHistoryDrawerClose = () => {
+    setIsApplicationHistoryDrawerVisible(false);
+    setSelectedRecordApplicationHistory(false);
+  };
+
   function SetAppListState() {
     setDataSourceLoading(true);
     console.log('orderBy: ', orderBy);
@@ -394,7 +404,7 @@ const TransportServices = (props) => {
   function SetDeliveryCurrent() {
     //    setDataSourceLoading(true);
     //    console.log('orderBy: ', orderBy);
-    zbrtLastMileDeliveryApplicationDeliveryCurrent({
+    zbrtLastMileDeliveryApplicationChomboApplicationsList({
       account_id: child_account?.data?.id || kz_account?.data?.id,
       method: 'GET',
       //      created_to: createdTo,
@@ -402,7 +412,7 @@ const TransportServices = (props) => {
       //      order_by: orderBy,
     })
       .then((resp) => {
-        console.log('zbrtLastMileDeliveryApplicationDeliveryCurrent resp: ', resp);
+        console.log('zbrtLastMileDeliveryApplicationChomboApplicationsList resp: ', resp);
         if (resp.status === 'success') {
           //          setSelectedApplicationContainer(false);
           //          setSelectedApplication(false);
@@ -419,7 +429,7 @@ const TransportServices = (props) => {
         }
       })
       .catch(() => {
-        console.log('Oops zbrtLastMileDeliveryApplicationDeliveryCurrent errors!');
+        console.log('Oops zbrtLastMileDeliveryApplicationChomboApplicationsList errors!');
       });
   }
 
@@ -620,6 +630,14 @@ const TransportServices = (props) => {
       //      );
       //    },
       align: 'center',
+      onCell: (record) => {
+        return {
+          onClick: () => {
+                setSelectedRecordApplicationHistory(record);
+		  setIsApplicationHistoryDrawerVisible(true);
+          },
+        };
+      },
     },
     {
       title: formatMessage({
@@ -1286,6 +1304,12 @@ const TransportServices = (props) => {
           setUpdateContainerData={setUpdateContainerData}
           SetAppListState={SetAppListState}
         />
+        <ApplicationHistoryDrawer
+          isDetailsDrawerVisible={isApplicationHistoryDrawerVisible}
+          onDetailsDrawerClose={onApplicationHistoryDrawerClose}
+          details={selectedRecordApplicationHistory}
+        />
+
       </Card>
     </PageContainer>
   );

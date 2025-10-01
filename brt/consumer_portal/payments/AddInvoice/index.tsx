@@ -5,31 +5,28 @@ import {
   LoadingOutlined,
   PlusCircleOutlined,
 } from '@ant-design/icons';
-import { AutoComplete, Input, Modal, message } from 'antd';
+import { Form, Select, Button, AutoComplete, InputNumber, Input, Modal, message } from 'antd';
 import download from 'downloadjs';
 import numeral from 'numeral';
 import { useRef, useState } from 'react';
 import { connect, useIntl } from 'umi';
-import useMergeValue from 'use-merge-value';
 
 import classNames from 'classnames';
 import styles from './index.less';
 
 const AddInvoice = (props) => {
   const [appiCreating, setAPPICreating] = useState(false);
+  const [buttonDisabled, setButtonDisabled] = useState(true);
+  const [form] = Form.useForm();
 
   const { kz_account, loadInvoices } = props;
 
   const inputRef = useRef(null);
   const { formatMessage } = useIntl();
 
-  const [value, setValue] = useMergeValue('', {
-    value: props.value,
-  });
-
-  const [searchMode, setSearchMode] = useMergeValue('', {
-    value: props.open,
-  });
+  const [amount, setAmount] = useState(false);
+  const [agrmType, setAgrmType] = useState(false);
+  const [searchMode, setSearchMode] = useState(false);
 
   const inputClass = classNames(styles.input, {
     [styles.show]: searchMode,
@@ -39,30 +36,42 @@ const AddInvoice = (props) => {
 
   const onInputChange = (val) => {
     const reg = /^-?\d*(\.\d*)?$/;
+    console.log("onInputChange2 val: ", val);
     if ((!Number.isNaN(val) && reg.test(val)) || val === '' || val === '-') {
-      setValue(val);
+      setAmount(val);
     } else {
       message.error(`${val} is not a number`);
     }
   };
 
-  const MaybeInvoice = () => {
-    confirm({
-      title: formatMessage({
-        id: 'core.do_you_want_to_create_invoice',
-        defaultMessage: 'Do you want to create an invoice?',
-      }),
-      icon: <ExclamationCircleOutlined />,
-      content: `${formatMessage({ id: 'core.Amount', defaultMessage: 'Amount' })}: ${numeral(value)
-        .format('0,0.00')
-        .replace(/,/g, ' ')}`,
-      onOk() {
+    const [open, setOpen] = useState(false);
+  const showModal = () => {
+    setOpen(true);
+    form.resetFields();
+    setButtonDisabled(true);
+  };
+  const hideModal = () => {
+    setOpen(false);
+    setAgrmType(false);
+    setAmount(false);
+  };
+
+    const handleChange = (val) => {
+    console.log("handleChange val: ", val);
+    setAgrmType(val);
+    console.log("handleChange props: ",  props);
+  };
+
+  const createInvoice = () => {
+    setOpen(false);
         console.log('OK');
         setAPPICreating(true);
         zbrtsAPPI({
           account_id: kz_account.data.id,
           method: 'PUT',
-          data: { appi_amount: value },
+          data: { appi_amount: amount,
+		  agrm_type: agrmType,
+	        },
         })
           .then((resp) => {
             console.log('zbrtsAPPI PUT resp: ', resp);
@@ -73,19 +82,21 @@ const AddInvoice = (props) => {
               console.log('zbrtsAPPIDoc PUT resp2: ', resp2);
               download(resp2, `${resp.data.id}.pdf`, 'application/pdf');
               setAPPICreating(false);
-              setValue('');
+              setAgrmType(false);
+              setAmount(false);
               loadInvoices();
             });
           })
           .catch(() => console.log('Oops zbrtsAPPI PUT errors!'));
-      },
-      onCancel() {
-        console.log('Cancel');
-      },
-    });
+  };
+
+  const onFormFieldsChange = () => {
+    const hasErrors = !amount || !agrmType || form.getFieldsError().some(field => field.errors.length > 0);
+    setButtonDisabled(hasErrors);
   };
 
   return (
+	  <>
     <div
       className={styles.headerSearch}
       style={props.style}
@@ -96,56 +107,65 @@ const AddInvoice = (props) => {
         }
       }}
     >
-      {!value ? (
         <PlusCircleOutlined
           key="Icon"
           style={{
             cursor: 'pointer',
           }}
+          onClick={showModal}
         />
-      ) : appiCreating ? (
-        <LoadingOutlined
-          key="Icon"
-          style={{
-            cursor: 'pointer',
-          }}
-        />
-      ) : (
-        <DownloadOutlined
-          key="Icon"
-          style={{
-            cursor: 'pointer',
-          }}
-          onClick={MaybeInvoice}
-        />
-      )}
-      <AutoComplete
-        key="AutoComplete"
-        className={inputClass}
-        value={value}
-        style={{
-          height: 26,
-          marginTop: -6,
-        }}
-        onChange={onInputChange}
-      >
-        <Input
-          ref={inputRef}
-          placeholder={formatMessage({ id: 'core.InputAmount', defaultMessage: 'Input amount' })}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter') {
-              console.log('onKeyDown Enter', value);
-              MaybeInvoice();
-            }
-          }}
-          onBlur={() => {
-            console.log('onBlur', value);
-            if (value) console.log('onBlur value.length', value.length);
-            if (!value || value.length === 0) setSearchMode(false);
-          }}
-        />
-      </AutoComplete>
     </div>
+      <Modal
+        title={formatMessage({ id: 'core.Prepayment_invoice', defaultMessage: 'Prepayment invoice', })}
+        width={405}
+        open={open}
+        onOk={createInvoice}
+        onCancel={hideModal}
+        okText={formatMessage({ id: 'core.Create', defaultMessage: 'Create', })}
+	okButtonProps={{ disabled: buttonDisabled }}
+        cancelText={formatMessage({ id: 'core.Cancel', defaultMessage: 'Cancel', })}
+      >
+
+    <Form
+      form={form}
+      onFieldsChange={onFormFieldsChange}
+    >
+      <Form.Item
+          label={formatMessage({ id: 'core.Amount', defaultMessage: 'Amount' })}
+	  rules={[{ required: true, message: 'Please input amount!' }]}
+	  name="amount"
+      >
+        <InputNumber
+        //  ref={inputRef}
+	  onChange={onInputChange}
+          placeholder={formatMessage({ id: 'core.InputAmount', defaultMessage: 'Input amount' })}
+          style={{ marginLeft: '8.2em', width: '170px' }}
+	  min={1}
+        />
+      </Form.Item>
+      <Form.Item
+         label={formatMessage({ id: 'core.select_agrm_type', defaultMessage: 'Select agreement type', })}
+        //  style={{ width: '170px' }}
+	  rules={[{ required: true, message: 'Please select agreement type!' }]}
+	  name="agrm_type"
+      >
+	<Select
+          key="agrmSelectTYpeKey"
+          value={agrmType}
+          placeholder={formatMessage({ id: 'core.select_agrm_type', defaultMessage: 'Select agreement type', })}
+          style={{ marginLeft: '1em', width: '170px' }}
+          defaultActiveFirstOption={false}
+          filterOption={false}
+          onChange={handleChange}
+          onSelect={handleChange}
+        >
+            <Select.Option key="teo">Услуги ТЛЦ ТЭО</Select.Option>
+            <Select.Option key="ts">Услуги ТЛЦ ТС</Select.Option>
+        </Select>
+      </Form.Item>
+    </Form>
+      </Modal>
+    </>
   );
 };
 
@@ -153,3 +173,4 @@ export default connect(({ kz_account, brt_account }) => ({
   kz_account,
   brt_account,
 }))(AddInvoice);
+
