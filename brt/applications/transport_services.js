@@ -33,6 +33,7 @@ import PaymentServicesDrawer from './PaymentServicesDrawer';
 import TransportServicesDrawer from './TransportServicesDrawer';
 //import { columns } from './containers/columns_lookup';
 import ApplicationHistoryDrawer from '@/pages/brt-portal/components/DetailsDrawer';
+import ChomboApplicationsListDrawer from '@/pages/brt-portal/components/DetailsDrawer';
 
 const { RangePicker } = DatePicker;
 
@@ -68,8 +69,10 @@ const TransportServices = (props) => {
   const [showAll, setShowAll] = useState(false);
 
   const [selectedRecordApplicationHistory, setSelectedRecordApplicationHistory] = useState(false);
-  const [isApplicationHistoryDrawerVisible, setIsApplicationHistoryDrawerVisible] =
-    useState(false);
+  const [isApplicationHistoryDrawerVisible, setIsApplicationHistoryDrawerVisible] = useState(false);
+
+  const [chomboApplicationsList, setChomboApplicationsList] = useState(false);
+  const [isDrawerVisibleChomboApplicationsList, setIsDrawerVisibleChomboApplicationsList] = useState(false);
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
 
@@ -369,6 +372,11 @@ const TransportServices = (props) => {
     setSelectedRecordApplicationHistory(false);
   };
 
+  const onDrawerCloseChomboApplicationsList = () => {
+    setIsDrawerVisibleChomboApplicationsList(false);
+    setChomboApplicationsList(false);
+  };
+
   function SetAppListState() {
     setDataSourceLoading(true);
     console.log('orderBy: ', orderBy);
@@ -401,31 +409,18 @@ const TransportServices = (props) => {
       });
   }
 
-  function SetDeliveryCurrent() {
-    //    setDataSourceLoading(true);
-    //    console.log('orderBy: ', orderBy);
+  function UpdateChomboApplicationsList() {
     zbrtLastMileDeliveryApplicationChomboApplicationsList({
       account_id: child_account?.data?.id || kz_account?.data?.id,
       method: 'GET',
-      //      created_to: createdTo,
-      //      created_from: createdFrom,
-      //      order_by: orderBy,
     })
       .then((resp) => {
         console.log('zbrtLastMileDeliveryApplicationChomboApplicationsList resp: ', resp);
         if (resp.status === 'success') {
-          //          setSelectedApplicationContainer(false);
-          //          setSelectedApplication(false);
-          //          setDataSourceAppAll(resp.data);
-          //          setDataSourceApp(
-          //            resp.data.filter(
-          //              (x) => !['deleted', 'canceled', 'error', 'closed'].includes(x.application_state),
-          //            ),
-          //          );
-          //          setDataSourceLoading(false);
+                    console.log('zbrtLastMileDeliveryApplicationChomboApplicationsList resp.data: ', resp.data);
+                    setChomboApplicationsList(resp?.data);
         } else {
           //          setDataSourceApp([]);
-          //          setDataSourceAppAll([]);
         }
       })
       .catch(() => {
@@ -620,20 +615,14 @@ const TransportServices = (props) => {
         defaultMessage: 'State',
       }),
       key: 'application_state',
-      //    render: (text, record) => <span>{record.application_state}</span>,
       render: (text, record) => <span>{stateList.get(record.application_state) || 'request'}</span>,
       filteredValue: filteredInfo.application_state || null,
-      //    onFilter: (value, record) => {
-      //      return !(
-      //        record.application_state.includes('success') ||
-      //        record.application_state.includes('reject')
-      //      );
-      //    },
       align: 'center',
       onCell: (record) => {
         return {
           onClick: () => {
-                setSelectedRecordApplicationHistory(record);
+		  console.log("IAM onCell onClick record: ", record);
+                  setSelectedRecordApplicationHistory(record);
 		  setIsApplicationHistoryDrawerVisible(true);
           },
         };
@@ -1223,7 +1212,8 @@ const TransportServices = (props) => {
               <InfoCircleOutlined
                 style={{ color: settings.primaryColor, marginLeft: '1em' }}
                 onClick={() => {
-                  SetDeliveryCurrent();
+                  UpdateChomboApplicationsList();
+                  setIsDrawerVisibleChomboApplicationsList(true);
                 }}
               />
             )}
@@ -1304,12 +1294,16 @@ const TransportServices = (props) => {
           setUpdateContainerData={setUpdateContainerData}
           SetAppListState={SetAppListState}
         />
+        <ChomboApplicationsListDrawer
+          isDetailsDrawerVisible={isDrawerVisibleChomboApplicationsList}
+          onDetailsDrawerClose={onDrawerCloseChomboApplicationsList}
+          details={chomboApplicationsList}
+        />
         <ApplicationHistoryDrawer
           isDetailsDrawerVisible={isApplicationHistoryDrawerVisible}
           onDetailsDrawerClose={onApplicationHistoryDrawerClose}
           details={selectedRecordApplicationHistory}
         />
-
       </Card>
     </PageContainer>
   );
