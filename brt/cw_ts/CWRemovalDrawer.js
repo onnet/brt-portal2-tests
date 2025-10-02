@@ -1,7 +1,7 @@
 import { zbrtContainersFiltered } from '@/pages/brt-portal/services/zbrt';
 import { cardProps, reactJsonProps } from '@/pages/brt-portal/utils/props';
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
-import { CloseOutlined, DeleteOutlined, EditOutlined, } from '@ant-design/icons';
+import { CloseOutlined, DeleteOutlined, EditOutlined, SaveOutlined, } from '@ant-design/icons';
 import {
   Button,
   Card,
@@ -92,7 +92,9 @@ const CWRemovalDrawer = ({
   const [zavZtu, setZavZtu] = useState('zav');
   const [comment, setComment] = useState('');
   const [allLotsData, setAllLotsData] = useState([]);
-  const [allLotsDataCount, setAllLotsDataCount] = useState(0);
+  const [allLotsDataCount, setAllLotsDataCount] = useState([]);
+  const [allLotsDataOriginal, setAllLotsDataOriginal] = useState([]);
+  const [allLotsDataOriginalCount, setAllLotsDataOriginalCount] = useState(0);
   const [selectedDeclaration, setSelectedDeclaration] = useState('');
   const [lotSelectedData, setLotSelectedData] = useState([]);
   const [lotSelectedDataCount, setLotSelectedDataCount] = useState(0);
@@ -253,6 +255,8 @@ useEffect(() => {
           })
           setAllLotsData(newData);
           setAllLotsDataCount(newData.length);
+          setAllLotsDataOriginal(newData);
+          setAllLotsDataOriginalCount(newData.length);
           const options = resp.data.map((lot, index) => {
             return { key: index, value: lot.Declaration, label: lot.Declaration }
           }).filter((lot, index, self) => {
@@ -514,7 +518,64 @@ useEffect(() => {
       title: formatMessage({ id: 'core.Quantity', defaultMessage: 'Quantity' }),
       key: 'Quantity',
       align: 'center',
-      render: (text, record) => <div>{record.Unit ? record.Count + ' ' + record.Unit : record.Count}</div>,
+      render: (text, record) => 
+        <Flex gap='middle'>
+          <Input defaultValue={record.Count} id={record.key} disabled />
+          {record.Unit ? record.Count + ' ' + record.Unit : record.Count}
+          <EditOutlined
+            onClick={() => {
+              let Class = document.getElementById(record.key).className;
+              document.getElementById(record.key).disabled = false;
+              document.getElementById(record.key).className = Class.replace('ant-input-disabled', '');
+            }}
+            />
+          <SaveOutlined
+            onClick={() => {
+              const elementById = document.getElementById(record.key);
+              let Class = elementById.className;
+              elementById.disabled = true;
+              elementById.className = Class + ' ant-input-disabled';
+              const currentLot = allLotsData.filter((lot) => lot.LotID === record.LotID);
+              console.log('currentLot: ', currentLot);
+              const currentGoods = currentLot[0].Goods.filter((good) => good.key === record.key)
+              console.log('currentGoods: ', currentGoods);
+              const currentCount = currentGoods[0].Count;
+              console.log('currentCount: ', currentCount);
+              const currentBrutto = allLotsData.filter((lot) => lot.LotID === record.LotID)[0].Goods.filter((good) => good.key === record.key)[0].Brutto;
+              let weight = 0.0;
+              if (parseFloat(currentBrutto) > 0 && parseFloat(currentCount) > 0) {
+                weight = parseFloat(currentBrutto) / parseFloat(currentCount);
+                console.log('Save weight: ', weight);
+              }
+              const editedCount = elementById.value;
+              console.log('editedCount: ', editedCount);
+              console.log('Count: ', parseInt(currentCount) > parseInt(editedCount));
+              if (parseInt(currentCount) > parseInt(editedCount)) {
+                let allLotsDataLocal = allLotsData;
+                allLotsDataLocal.map((lot) => {
+                  let goodsLocal = new Array();
+                  if (lot.LotID === record.LotID)
+                    goodsLocal = lot.Goods;
+                    goodsLocal.map((good) => {
+                      if (good.key === record.key) {
+                        console.log()
+                        good.Count = editedCount;
+                        if (!Number.isNaN(weight) && weight > 0) {
+                          good.Brutto = (parseInt(editedCount) * weight).toString();
+                        }
+                      }
+                    });
+                })
+                console.log('allLotsDataLocal after: ', allLotsDataLocal);
+                setAllLotsData(allLotsDataLocal);
+                setAllLotsDataCount(allLotsDataCount + 1);
+              }
+              console.log('Save userSelectedLots: ', userSelectedLots[record.LotID]);
+              if (userSelectedLots[record.LotID]) 
+                console.log('Save userSelectedLots: ', userSelectedLots[record.LotID][record.key]);
+            }}
+          />
+        </Flex>,
     },
     {
       title: formatMessage({ id: 'core.GrossWeight', defaultMessage: 'GrossWeight' }),
