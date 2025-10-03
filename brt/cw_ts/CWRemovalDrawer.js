@@ -586,18 +586,15 @@ useEffect(() => {
                 let allLotsDataLocal = allLotsData;
                 allLotsDataLocal.map((lot) => {
                   let goodsLocal = new Array();
-                //  let GoodsSum = 0.0;
-                //  let GoodsBrutto = 0.0;
                   if (lot.LotID === record.LotID)
                     goodsLocal = lot.Goods;
                     goodsLocal.map((good) => {
                       if (good.key === record.key) {
-                        console.log()
                         good.Count = editedCount;
-                //        GoodsSum += editedCount;
+                        good.CountOriginal = currentCount;
                         if (!Number.isNaN(weight) && weight > 0) {
                           good.Brutto = (parseInt(editedCount) * weight).toString();
-                //          GoodsBrutto += good.Brutto;
+                          good.BruttoOriginal = currentBrutto;
                         }
                       }
                     });
