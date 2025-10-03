@@ -33,7 +33,7 @@ import PaymentServicesDrawer from './PaymentServicesDrawer';
 import TransportServicesDrawer from './TransportServicesDrawer';
 //import { columns } from './containers/columns_lookup';
 import ApplicationHistoryDrawer from '@/pages/brt-portal/components/DetailsDrawer';
-import ChomboApplicationsListDrawer from '@/pages/brt-portal/components/DetailsDrawer';
+import ChomboApplicationsListDrawer from './ChomboApplicationsListDrawer';
 
 const { RangePicker } = DatePicker;
 

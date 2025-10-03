@@ -988,6 +988,7 @@ export default {
   'core.SendRequestToDeliveryService': 'Send request to delivery service',
   'core.DeliveryService': 'Delivery service',
   'core.Chombo': 'Chombo',
+  'core.ChomoRegisteredApplications': 'Chombo registered applications',
   'core.FillIn': 'Fill In',
   'core.ManagerComfirmPrice': 'Confirm',
   'core.UserComfirmPrice': 'Comfirm Request',
