@@ -918,6 +918,7 @@ export default {
   'core.SendRequestToDeliveryService': 'Отправить запрос в сервис доставки',
   'core.DeliveryService': 'Cервис доставки',
   'core.Chombo': 'Чомбо',
+  'core.ChomoRegisteredApplications': 'Заявки в системе Чомбо',
   'core.FillIn': 'Заполнить',
   'core.ManagerComfirmPrice': 'Подтвердить стоимость',
   'core.UserComfirmPrice': 'Подтвердить заявку',
