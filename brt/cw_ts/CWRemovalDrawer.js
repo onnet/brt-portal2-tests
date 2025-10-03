@@ -124,12 +124,17 @@ const CWRemovalDrawer = ({
 
   useEffect(() => {
     console.log('useEffect selectedApplication: ', selectedApplication, selectedApplicationCount)
-    setLotsState(selectedApplication.declaration);
+    if(selectedApplication.declaration)
+      setLotsStateApplication(selectedApplication.declaration);
   }, [setSelectedApplication, selectedApplicationCount])
 
   useEffect(() => {
   //  console.log('useEffect lotSelectedData: ', lotSelectedData, lotSelectedDataCount);
 }, [lotSelectedData, lotSelectedDataCount])
+
+  useEffect(() => {
+    console.log('useEffect allLotsData: ', allLotsData, allLotsDataCount);
+}, [allLotsData, allLotsDataCount])
 
 useEffect(() => {
     //  console.log('useEffect userSelectedGoodsKeys: ', userSelectedGoodsKeys, userSelectedGoodsKeysCount);
@@ -222,12 +227,42 @@ useEffect(() => {
       setCwDrawerLoading(false);
     } else {
       console.log('setDrawerLoading');
-      setLotsState(0);
+      setLotsState();
       setCwDrawerLoading(false);
     }
   }, [requestData, requestDataCount]);
 
-  function setLotsState(declaration) {
+    function setLotsStateApplication(declaration) {
+      setLotSelectedData([]);
+      setLotSelectedDataCount(0);
+      setLotsLoading(true);
+          console.log('zbrtContainers resp: ', selectedApplication.lots);
+        //  let lots = new Array();
+          const newData = Object.keys(selectedApplication.lots).map((lotKey) => {
+            const lot = selectedApplication.lots[lotKey];
+            lot.key = lotKey;
+            lot.LotID = lotKey;
+            lot.GoodsSum = lot.lotInfo.GoodsSum;
+            lot.ReceiptType = lot.lotInfo.ReceiptType;
+            lot.Declaration = declaration;
+            let goods = new Array();
+            Object.keys(lot).map((good) => {
+              console.log(lot[good]);
+              if (lot[good] && lot[good].key)
+                goods.push(lot[good]);
+            })
+            lot.Goods = goods
+            return lot;
+          })
+          setAllLotsData(newData);
+          setAllLotsDataCount(allLotsDataCount + 1);
+          const options = [{ key: 0, value: declaration, label: declaration }];
+          setLotoptionsData(options);
+          setLotsLoading(false);
+          selectLots(declaration, newData);
+    }
+
+  function setLotsState() {
       setLotSelectedData([]);
       setLotSelectedDataCount(0);
       setLotsLoading(true);
@@ -265,9 +300,6 @@ useEffect(() => {
           });
           setLotoptionsData(options);
           setLotsLoading(false);
-          if (selectedApplication.id) {
-            selectLots(declaration, newData);
-          }
         })
         .catch((e) => console.log('Oops errors! ', e));
     }
@@ -452,13 +484,13 @@ useEffect(() => {
       align: 'center',
       render: (text, record) => {
         let qnt = 0
-        record.GoodsSum.map((good) => {
+        record.Goods.map((good) => {
           if(good.Count) {
             qnt = qnt + parseInt(good.Count);
           }
         })
-        if (qnt === 0.0) {
-          record.Goods.map((good) => {
+        if (qnt === 0 && record.GoodsSum) {
+          record.GoodsSum.map((good) => {
           if(good.Count) {
             qnt = qnt + parseFloat(good.Count);
           }
@@ -472,15 +504,15 @@ useEffect(() => {
       align: 'center',
       render: (text, record) => {
         let brutto = 0.0;
-        record.GoodsSum.map((good) => {
-          if(good.BruttoSum) {
-            brutto = brutto + parseFloat(good.BruttoSum);
-          }
-        })
-        if (brutto === 0.0) {
-          record.Goods.map((good) => {
+        record.Goods.map((good) => {
           if(good.Brutto) {
             brutto = brutto + parseFloat(good.Brutto);
+          }
+        })
+        if (brutto === 0.0 && record.GoodsSum) {
+          record.GoodsSum.map((good) => {
+          if(good.BruttoSum) {
+            brutto = brutto + parseFloat(good.BruttoSum);
           }
         })}
         return brutto;
@@ -554,21 +586,26 @@ useEffect(() => {
                 let allLotsDataLocal = allLotsData;
                 allLotsDataLocal.map((lot) => {
                   let goodsLocal = new Array();
+                //  let GoodsSum = 0.0;
+                //  let GoodsBrutto = 0.0;
                   if (lot.LotID === record.LotID)
                     goodsLocal = lot.Goods;
                     goodsLocal.map((good) => {
                       if (good.key === record.key) {
                         console.log()
                         good.Count = editedCount;
+                //        GoodsSum += editedCount;
                         if (!Number.isNaN(weight) && weight > 0) {
                           good.Brutto = (parseInt(editedCount) * weight).toString();
+                //          GoodsBrutto += good.Brutto;
                         }
                       }
                     });
                 })
                 console.log('allLotsDataLocal after: ', allLotsDataLocal);
                 setAllLotsData(allLotsDataLocal);
-                setAllLotsDataCount(allLotsDataCount + 1);
+                setAllLotsDataCount(allLotsDataCount + 1);  
+                
               }
               console.log('Save userSelectedLots: ', userSelectedLots[record.LotID]);
               if (userSelectedLots[record.LotID]) 
@@ -822,6 +859,10 @@ useEffect(() => {
                                 localUserSelectedGoodsKeys[good.key] = good;
                                 goodsObj[good.key] = good;
                               })
+                              goodsObj.lotInfo = {
+                                "ReceiptType": record.ReceiptType,
+                                "GoodsSum": record.GoodsSum
+                              }
                               localUserSelectedLots[record.LotID] = goodsObj;
                               setUserSelectedLots(localUserSelectedLots);
                               setUserSelectedLotsCount(userSelectedLotsCount + 1);
@@ -853,6 +894,10 @@ useEffect(() => {
                                   localUserSelectedGoodsKeys[good.key] = good;
                                   goodsObj[good.key] = good;
                                 })
+                                goodsObj.lotInfo = {
+                                  "ReceiptType": record.ReceiptType,
+                                  "GoodsSum": record.GoodsSum
+                                }
                                 console.log("record: ", record);
                                 console.log("localUserSelectedLots: ", localUserSelectedLots);
                                 localUserSelectedLots[record.LotID] = goodsObj;
@@ -899,6 +944,13 @@ useEffect(() => {
                                       localUserSelectedLots[record.LotID] = {};
                                     }
                                     localUserSelectedLots[record.LotID][record.key] = record;
+                                    const lotInfo = allLotsData.filter((lot) => lot.lotID = record.LotID);
+                                    if (lotInfo.length > 0) {
+                                      localUserSelectedLots[record.LotID].lotInfo = {
+                                        "ReceiptType": lotInfo[0].ReceiptType,
+                                        "GoodsSum": lotInfo[0].GoodsSum
+                                      }
+                                    }
                                     localUserSelectedGoodsKeys[record.key] = record;
                                     setUserSelectedLots(localUserSelectedLots);
                                     setUserSelectedLotsCount(userSelectedLotsCount + 1);
@@ -918,26 +970,33 @@ useEffect(() => {
                                   console.log('onSelect record: ', selected, changeRows);
                                   let localUserSelectedLots = userSelectedLots;
                                   let localUserSelectedGoodsKeys = userSelectedGoodsKeys;
-                                  changeRows.map((record) => {
-                                    if(selected === true) {
-                                      if(localUserSelectedLots[record.LotID] === undefined) {
-                                        localUserSelectedLots[record.LotID] = {};
+                                  if(selected === true) {
+                                    if(localUserSelectedLots[record.LotID] === undefined) {
+                                      localUserSelectedLots[record.LotID] = {};
+                                    }
+                                    const lotInfo = allLotsData.filter((lot) => lot.LotID === record.LotID);
+                                    if (lotInfo.length > 0) {
+                                      console.log('lotInfo', lotInfo);
+                                      localUserSelectedLots[record.LotID].lotInfo = {
+                                        "ReceiptType": lotInfo[0].ReceiptType,
+                                        "GoodsSum": lotInfo[0].GoodsSum
                                       }
+                                    }
+                                    console.log('localUserSelectedLots', localUserSelectedLots);
+                                    changeRows.map((record) => {
                                       localUserSelectedLots[record.LotID][record.key] = record;
                                       localUserSelectedGoodsKeys[record.key] = record;
-                                      setUserSelectedLots(localUserSelectedLots);
-                                      setUserSelectedLotsCount(userSelectedLotsCount + 1);
-                                      setUserSelectedGoodsKeys(localUserSelectedGoodsKeys);
-                                      setUserSelectedGoodsKeysCount(userSelectedGoodsKeysCount + 1)
-                                    } else {
+                                    })
+                                  } else {
+                                    changeRows.map((record) => {
                                       delete localUserSelectedLots[record.LotID][record.key];
                                       delete localUserSelectedGoodsKeys[record.key];
-                                      setUserSelectedLots(localUserSelectedLots);
-                                      setUserSelectedLotsCount(userSelectedLotsCount + 1);
-                                      setUserSelectedGoodsKeys(localUserSelectedGoodsKeys);
-                                      setUserSelectedGoodsKeysCount(userSelectedGoodsKeysCount + 1)
-                                    }
-                                  })
+                                    })
+                                  }
+                                  setUserSelectedLots(localUserSelectedLots);
+                                  setUserSelectedLotsCount(userSelectedLotsCount + 1);
+                                  setUserSelectedGoodsKeys(localUserSelectedGoodsKeys);
+                                  setUserSelectedGoodsKeysCount(userSelectedGoodsKeysCount + 1)
                                 },
                                 selectedRowKeys: Object.keys(userSelectedGoodsKeys)
                               }}
