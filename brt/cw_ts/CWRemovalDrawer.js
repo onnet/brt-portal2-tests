@@ -243,7 +243,7 @@ useEffect(() => {
             lot.key = lotKey;
             lot.LotID = lotKey;
             if (lot.lotInfo) {
-              lot.ReceiptType = lot.lotInfo.ReceiptType;
+              lot.ReceiptType = lot.lotInfo?.ReceiptType;
             } else {
               lot.ReceiptType = '';
             }
