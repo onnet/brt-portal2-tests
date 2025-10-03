@@ -483,19 +483,21 @@ useEffect(() => {
       key: 'Quantity',
       align: 'center',
       render: (text, record) => {
-        let qnt = 0
+        let Count = 0
+        let CountOriginal = 0
         record.Goods.map((good) => {
           if(good.Count) {
-            qnt = qnt + parseInt(good.Count);
+            Count = Count + parseInt(good.Count);
+            CountOriginal = CountOriginal + parseInt(good.CountOriginal);
           }
         })
-        if (qnt === 0 && record.GoodsSum) {
+        if (Count === 0 && record.GoodsSum) {
           record.GoodsSum.map((good) => {
           if(good.Count) {
-            qnt = qnt + parseFloat(good.Count);
+            Count = Count + parseFloat(good.Count);
           }
         })}
-        return qnt;
+        return CountOriginal > Count ? `${brutto} из ${CountOriginal}` : Count;;
       },
     },
     {
@@ -504,9 +506,11 @@ useEffect(() => {
       align: 'center',
       render: (text, record) => {
         let brutto = 0.0;
+        let bruttoOriginal = 0.0;
         record.Goods.map((good) => {
           if(good.Brutto) {
             brutto = brutto + parseFloat(good.Brutto);
+            bruttoOriginal = bruttoOriginal + parseFloat(good.Original);
           }
         })
         if (brutto === 0.0 && record.GoodsSum) {
@@ -515,7 +519,7 @@ useEffect(() => {
             brutto = brutto + parseFloat(good.BruttoSum);
           }
         })}
-        return brutto;
+        return bruttoOriginal > brutto ? `${brutto} из ${bruttoOriginal}` : brutto;
       },
     },
   ];
@@ -553,7 +557,8 @@ useEffect(() => {
       render: (text, record) => 
         <Flex gap='middle'>
           <Input defaultValue={record.Count} id={record.key} disabled />
-          {record.Unit ? record.Count + ' ' + record.Unit : record.Count}
+          {record.CountOriginal ? ` из ${record.CountOriginal}` : ''}
+          {record.Unit ? record.Unit : ''}
           <EditOutlined
             onClick={() => {
               let Class = document.getElementById(record.key).className;
@@ -615,7 +620,10 @@ useEffect(() => {
       title: formatMessage({ id: 'core.GrossWeight', defaultMessage: 'GrossWeight' }),
       key: 'GrossWeight',
       align: 'center',
-      render: (text, record) => <div>{record.Brutto}</div>,
+      render: (text, record) =>
+        <div>
+          {record.BruttoOriginal ? `${record.Brutto} из ${record.CountOriginal}` : record.Brutto}
+        </div>,
     },
   ];
 
@@ -720,7 +728,7 @@ useEffect(() => {
         extra={
           selectedApplication.id ? (
             <Flex gap="middle">
-              {disabled ? (
+              {/*disabled ? (
                 <Tooltip
                   title={formatMessage({
                     id: 'core.Edit',
@@ -752,7 +760,7 @@ useEffect(() => {
                     }}
                   />
                 </Tooltip>
-              )}
+              )*/}
               <Popconfirm
                 title={formatMessage({
                   id: 'core.customs_warehouse.deleteTitle',
