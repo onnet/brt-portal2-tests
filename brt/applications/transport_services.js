@@ -197,7 +197,7 @@ const TransportServices = (props) => {
       }),
     ],
     [
-      'SENDED_TO_CHOMBO',
+      'SENT_TO_CHOMBO',
       formatMessage({
         id: 'core.transport_services.SENT_TO_CHOMBO',
         defaultMessage: 'SENT TO CHOMBO',

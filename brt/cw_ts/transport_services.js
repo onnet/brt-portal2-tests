@@ -181,10 +181,10 @@ const TransportServices = (props) => {
 */
   const chomboStatusList = new Map([
     [
-      'SENDED_TO_CHOMBO',
+      'SENT_TO_CHOMBO',
       formatMessage({
-        id: 'core.transport_services.SENDED_TO_CHOMBO',
-        defaultMessage: 'SENDED TO CHOMBO',
+        id: 'core.transport_services.SENT_TO_CHOMBO',
+        defaultMessage: 'SENT TO CHOMBO',
       }),
     ],
     [
