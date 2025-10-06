@@ -382,7 +382,11 @@ const СustomsWarehouse = (props) => {
             dayjs(record?.values.date).format('YYYY-MM-DD HH:mm')
           : //    : dayjs(record?.values.date).tz('Europe/Moscow').format('YYYY-MM-DD HH:mm'),
             dayjs(record?.values.date).format('YYYY-MM-DD HH:mm'),
-      sorter: (a, b) => a.values.date - b.values.date,
+      sorter: (a, b) => {
+        if (new Date(a.values.date) < new Date(b.values.date)) return -1;
+        if (new Date(a.values.date) > new Date(b.values.date)) return 1;
+        return 0;
+      },
     },
     {
       title: formatMessage({ id: 'core.CreatedDate', defaultMessage: 'Created' }),
