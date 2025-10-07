@@ -47,6 +47,10 @@ export function ztsCustomsWarehouseApplication(params) {
   );
 }
 
+export function ztsApplicationLog(params) {
+  return kzRequest(`${accountsUrl(params)}/zts_customs_warehouse_applications/log/${params.application_id}`, params);
+}
+
 export function ztsCustomsWarehouseApplicationAttachment(params) {
   return kzRequest(
     `${accountsUrl(params)}/zts_customs_warehouse_applications/${params.application_id}?filename=${

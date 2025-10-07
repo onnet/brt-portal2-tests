@@ -1,6 +1,6 @@
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
-import { InfoCircleOutlined, PlusCircleOutlined } from '@ant-design/icons';
+import { InfoCircleOutlined, PlusCircleOutlined, ZoomInOutlined } from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
 import { App, Button, Card, DatePicker, Radio, Table, Tooltip } from 'antd';
 import dayjs from 'dayjs';
@@ -13,6 +13,7 @@ import { connect, history, useIntl } from 'umi';
 import { ztsCustomsWarehouseApplications } from '../../services/zts';
 import PageContainerExtra from '../components/PageContainerExtra';
 import PageContainerSubTitle from '../components/PageContainerSubTitle';
+import CWLogDrawer from './CWLogDrawer';
 import styles from '../style.less';
 
 import CWRemovalDrawer from './CWRemovalDrawer';
@@ -34,6 +35,8 @@ const cw_removal = (props) => {
   const [showAll, setShowAll] = useState(false);
   const [requestData, setRequestData] = useState(false);
   const [requestDataCount, setRequestDataCount] = useState(0);
+  const [isCWLogDrawerVisible, setIsCWLogDrawerVisible] = useState(false);
+  
 
   const [isCWDrawerVisible, setIsCWDrawerVisible] = useState(false);
   //  const [isRequestDetailsDrawerVisible, setIsRequestDetailsDrawerVisible] = useState(false);
@@ -62,6 +65,13 @@ const cw_removal = (props) => {
   const onisCWDrawerVisible = () => {
     //  setIsRequestDetailsDrawerVisible(false);
     setIsCWDrawerVisible(false);
+    setRequestData(false);
+    setRequestDataCount(0);
+  };
+
+  const onisCWLogDrawerVisible = () => {
+    //  setIsRequestDetailsDrawerVisible(false);
+    setIsCWLogDrawerVisible(false);
     setRequestData(false);
     setRequestDataCount(0);
   };
@@ -417,7 +427,7 @@ const cw_removal = (props) => {
       title: '',
       key: 'info',
       render: (text, record) => (
-        <InfoCircleOutlined
+        <ZoomInOutlined
           style={{ color: settings.primaryColor, marginLeft: '1em' }}
           onClick={() => {
             setRequestData(record);
@@ -425,6 +435,27 @@ const cw_removal = (props) => {
             setIsCWDrawerVisible(true);
           }}
         />
+      ),
+    },
+    {
+      title: '',
+      key: 'info',
+      render: (text, record) => (
+        <Tooltip
+          title={formatMessage({
+                  id: 'core.Details',
+                  defaultMessage: 'Details',
+                })}
+        >
+          <InfoCircleOutlined
+            style={{ color: settings.primaryColor, marginLeft: '1em' }}
+            onClick={() => {
+              setRequestData(record);
+              setRequestDataCount(1);
+              setIsCWLogDrawerVisible(true);
+            }}
+          />
+        </Tooltip>
       ),
     },
   ];
@@ -543,7 +574,21 @@ const cw_removal = (props) => {
               ATW_Target_Options={ATW_Target_Options}
               ATW_Income_Options={ATW_Income_Options}
               SetAppListState={SetAppListState}
+              isCWLogDrawerVisible={isCWLogDrawerVisible}
+              setIsCWLogDrawerVisible={setIsCWLogDrawerVisible}
+              onisCWLogDrawerVisible={onisCWLogDrawerVisible}
               //              setIsRequestDetailsDrawerVisible={setIsRequestDetailsDrawerVisible}
+            />
+          ) : (
+            <></>
+          )}
+          {isCWLogDrawerVisible ? (
+            <CWLogDrawer
+              requestData={requestData}
+              requestDataCount={requestDataCount}
+              isCWLogDrawerVisible={isCWLogDrawerVisible}
+              setIsCWLogDrawerVisible={setIsCWLogDrawerVisible}
+              onisCWLogDrawerVisible={onisCWLogDrawerVisible}
             />
           ) : (
             <></>

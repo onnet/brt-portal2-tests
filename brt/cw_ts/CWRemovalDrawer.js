@@ -1,7 +1,7 @@
 import { zbrtContainersFiltered } from '@/pages/brt-portal/services/zbrt';
 import { cardProps, reactJsonProps } from '@/pages/brt-portal/utils/props';
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
-import { CloseOutlined, DeleteOutlined, EditOutlined, SaveOutlined, } from '@ant-design/icons';
+import { CloseOutlined, DeleteOutlined, EditOutlined, SaveOutlined, InfoCircleOutlined} from '@ant-design/icons';
 import {
   Button,
   Card,
@@ -34,6 +34,7 @@ import { ztsLots } from '../../services/zts';
 import styles from '../style.less';
 import BRTLotListDrawerRemoval from './BRTLotListDrawerRemoval';
 import PdfUploadBtn from './pdf_upload_btn';
+import CWLogDrawer from './CWLogDrawer';
 
 const EditableCell = ({
   editing,
@@ -78,6 +79,9 @@ const CWRemovalDrawer = ({
   //  setIsRequestDetailsDrawerVisible,
   onisCWDrawerVisible,
   SetAppListState,
+  isCWLogDrawerVisible,
+  setIsCWLogDrawerVisible,
+  onisCWLogDrawerVisible,
   kz_account,
   child_account,
   settings,
@@ -124,8 +128,8 @@ const CWRemovalDrawer = ({
 
   useEffect(() => {
     console.log('useEffect selectedApplication: ', selectedApplication, selectedApplicationCount)
-    if(selectedApplication.declaration)
-      setLotsStateApplication(selectedApplication.declaration);
+    if(selectedApplication?.declaration)
+      setLotsStateApplication(selectedApplication?.declaration);
   }, [setSelectedApplication, selectedApplicationCount])
 
   useEffect(() => {
@@ -199,16 +203,16 @@ useEffect(() => {
       // setContainersState();
     } else if (isApplicationRecordSelected) {
       console.log('selectedApplication: ', selectedApplication);
-      if (selectedApplication.id) {
+      if (selectedApplication?.id) {
         setComment(selectedApplication?.values?.comment);
         setIncomeType(selectedApplication?.values?.income_type);
         setZavZtu(selectedApplication?.values?.zav_ztu || 'zav');
         setIsApplicationRecordSelected(true);
-        setUserSelectedLots(selectedApplication.lots);
+        setUserSelectedLots(selectedApplication?.lots);
         setUserSelectedLotsCount(userSelectedLots + 1);
         let Good = new Object();
-        Object.keys(selectedApplication.lots).map((lot) => {
-          Object.assign(Good, selectedApplication.lots[lot])
+        Object.keys(selectedApplication?.lots).map((lot) => {
+          Object.assign(Good, selectedApplication?.lots[lot])
         })
         setUserSelectedGoodsKeys(Good);
         setUserSelectedGoodsKeysCount(Object.keys(Good).length);
@@ -236,10 +240,10 @@ useEffect(() => {
       setLotSelectedData([]);
       setLotSelectedDataCount(0);
       setLotsLoading(true);
-          console.log('zbrtContainers resp: ', selectedApplication.lots);
+          console.log('zbrtContainers resp: ', selectedApplication?.lots);
         //  let lots = new Array();
-          const newData = Object.keys(selectedApplication.lots).map((lotKey) => {
-            const lot = selectedApplication.lots[lotKey];
+          const newData = Object.keys(selectedApplication?.lots).map((lotKey) => {
+            const lot = selectedApplication?.lots[lotKey];
             lot.key = lotKey;
             lot.LotID = lotKey;
             if (lot.lotInfo) {
@@ -281,8 +285,8 @@ useEffect(() => {
           const newData = resp.data.map((lot) => {
             lot.key = lot.LotID;
             lot.Goods = lot.Goods.map((good) => {
-              if(selectedApplication.id && selectedApplication.lots[lot.LotID]) {
-                good.key = Object.keys(selectedApplication.lots[lot.LotID])[0];
+              if(selectedApplication?.id && selectedApplication?.lots[lot.LotID]) {
+                good.key = Object.keys(selectedApplication?.lots[lot.LotID])[0];
               } else {
                 const Rand = Math.random()
                 good.key = good.Tovar + Rand;
@@ -401,14 +405,14 @@ useEffect(() => {
 
   const onFinishUpdate = (values) => {
     console.log('values: ', values);
-    console.log('selectedApplication values: ', selectedApplication.values);
-    const new_values = { ...selectedApplication.values, ...values };
+    console.log('selectedApplication values: ', selectedApplication?.values);
+    const new_values = { ...selectedApplication?.values, ...values };
     console.log('new_values: ', new_values);
 
     //  values.date = dayjs(values.date).format('YYYY-MM-DDTHH:mm:00');
     let DataBag = {
       values: new_values,
-      account_id: selectedApplication.account_id,
+      account_id: selectedApplication?.account_id,
     };
     console.log('DataBag', DataBag);
     setCwDrawerLoading(true);
@@ -416,7 +420,7 @@ useEffect(() => {
       method: 'POST',
       account_id: requestData.account_id,
       owner_id: kz_account?.data?.id,
-      application_id: selectedApplication.id,
+      application_id: selectedApplication?.id,
       data: DataBag,
     })
       .then(() => {
@@ -438,13 +442,13 @@ useEffect(() => {
   };
 
   const onDelete = () => {
-    console.log('Delete: ', selectedApplication.id);
+    console.log('Delete: ', selectedApplication?.id);
     setCwDrawerLoading(true);
     ztsCustomsWarehouseApplication({
       method: 'DELETE',
       account_id: requestData.account_id,
       owner_id: kz_account?.data?.id,
-      application_id: selectedApplication.id,
+      application_id: selectedApplication?.id,
       //  data: DataBag,
     })
       .then(() => {
@@ -733,7 +737,7 @@ useEffect(() => {
         open={isCWDrawerVisible}
         loading={cwDrawerLoading}
         extra={
-          selectedApplication.id ? (
+          selectedApplication?.id ? (
             <Flex gap="middle">
               {/*disabled ? (
                 <Tooltip
@@ -791,6 +795,22 @@ useEffect(() => {
                   <Button type="link" icon={<DeleteOutlined />} />
                 </Tooltip>
               </Popconfirm>
+              {selectedApplication?.id ?
+                <Tooltip
+                  title={formatMessage({
+                    id: 'core.Details',
+                    defaultMessage: 'Details',
+                  })}
+                >
+                  <InfoCircleOutlined
+                    style={{ color: settings.primaryColor, marginLeft: '1em' }}
+                    onClick={() => {
+                      setIsCWLogDrawerVisible(true);
+                    }}
+                  />
+                </Tooltip>
+                : <></>
+              }
             </Flex>
           ) : (
             <></>
@@ -805,13 +825,13 @@ useEffect(() => {
               layout1="inline"
               onFinish={selectedApplication?.id ? onFinishUpdate : onFinish}
               initialValues={{
-                comment: selectedApplication.values?.comment,
-                income_type: selectedApplication.values?.income_type,
-                driver: selectedApplication.values?.driver,
-                vehicle: selectedApplication.values?.vehicle,
+                comment: selectedApplication?.values?.comment,
+                income_type: selectedApplication?.values?.income_type,
+                driver: selectedApplication?.values?.driver,
+                vehicle: selectedApplication?.values?.vehicle,
                 pd_processing_confirm: selectedApplication?.values?.pd_processing_confirm,
-                date: selectedApplication.values?.date
-                  ? dayjs(selectedApplication.values?.date.replace('T', ' '))
+                date: selectedApplication?.values?.date
+                  ? dayjs(selectedApplication?.values?.date.replace('T', ' '))
                   : null,
               }}
             >
@@ -858,7 +878,7 @@ useEffect(() => {
                       <Table
                         rowSelection={{
                           getCheckboxProps: () => ({
-                            disabled: selectedApplication.id ? true : false,
+                            disabled: selectedApplication?.id ? true : false,
                           }),
                           type: 'checkbox',
                           onSelect: (record, selected) => {
@@ -938,12 +958,12 @@ useEffect(() => {
                         pagination={false}
                         size="small"
                         expandable={{
-                          defaultExpandAllRows: selectedApplication.id ? true : false,
+                          defaultExpandAllRows: selectedApplication?.id ? true : false,
                           expandedRowRender: record =>
                             <Table
                               rowSelection={{
                                 getCheckboxProps: () => ({
-                                  disabled: selectedApplication.id ? true : false,
+                                  disabled: selectedApplication?.id ? true : false,
                                 }),
                                 type: 'checkbox',
                                 onSelect: (record, selected) => {
@@ -1257,6 +1277,16 @@ useEffect(() => {
       ) : (
         <></>
       )}
+      {isCWLogDrawerVisible ? (
+        <CWLogDrawer
+          requestData={selectedApplication}
+          requestDataCount={selectedApplicationCount}
+          isCWLogDrawerVisible={isCWLogDrawerVisible}
+          onisCWLogDrawerVisible={onisCWLogDrawerVisible}
+        />
+      ) : (
+          <></>
+        )}
     </Fragment>
   );
 };
