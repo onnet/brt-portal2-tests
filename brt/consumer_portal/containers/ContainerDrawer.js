@@ -1,14 +1,16 @@
-import { zbrtLedgersByCnt } from '@/pages/brt-portal/services/zbrt';
+import dayjs from 'dayjs';
+import { zbrtLedgersByCnt, zbrtLedgersPredictionsByCnt, } from '@/pages/brt-portal/services/zbrt';
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';
-import { gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
-import { Card, Collapse, Drawer, Table, Timeline } from 'antd';
+import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
+import { Card, Collapse, Drawer, Table, Timeline, DatePicker } from 'antd';
 import * as _ from 'lodash';
 import { Fragment, useEffect, useState } from 'react';
 import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
 import ContainerActionDrawer from './ContainerActionDrawer';
+import ContainerServicesCostPredictions from './ContainerServicesCostPredictions';
 
 const { Panel } = Collapse;
 
@@ -16,6 +18,8 @@ const ContainerDrawer = (props) => {
   const [isActionDrawerVisible, setIsActionDrawerVisible] = useState(false);
   const [selectedAction, setSelectedAction] = useState(false);
   const [cntLedgers, setCntLedgers] = useState([]);
+  const [predictionDate, setPredictionDate] = useState(dayjs().startOf('day'));
+  const [expDataSourceLoading, setExpDataSourceLoading] = useState(false);
 
   const {
     settings,
@@ -155,6 +159,68 @@ const ContainerDrawer = (props) => {
     ),
   };
 
+  const item4 = selectedContainer?.id?.startsWith('cnt-')
+    ? {
+        key: '4',
+        label: formatMessage({
+          id: 'core.Container_services_cost_predictions',
+          defaultMessage: 'Container services cost predictions',
+        }),
+        children: (
+          <Card hoverable className={styles.card} {...cardProps} key="cntservicespredictions">
+            <Card.Meta
+              description={
+                <ContainerServicesCostPredictions
+                  getLedgersFun={zbrtLedgersPredictionsByCnt}
+                  predictionDate={predictionDate}
+                  selectedContainer={selectedContainer}
+                />
+              }
+            />
+          </Card>
+        ),
+        extra: (
+          <span
+            onClick={(e) => e.stopPropagation()}
+            style={{ float: 'right', display: 'inline-flex' }}
+          >
+            <span style={{ marginLeft: '0.5em', display: 'inline-flex' }}>
+              {formatMessage({
+                id: 'core.Estimated_removal_date',
+                defaultMessage: 'Estimated removal date',
+              })}
+            </span>{' '}
+            <DatePicker
+              format="DD.MM.YYYY"
+              style={{ marginLeft: '1em', display: 'inline-flex' }}
+              onChange={onPredictionDateChange}
+              defaultValue={predictionDate}
+            />
+          </span>
+        ),
+      }
+    : {
+        key: '4',
+        label: formatMessage({
+          id: 'core.Container_services',
+          defaultMessage: 'Container services',
+        }),
+        children: (
+          <Card hoverable className={styles.card} {...cardProps} key="cntservices">
+            <Card.Meta
+              description={
+                <ContainerServicesCostPredictions
+                  selectedContainer={selectedContainer}
+                  getLedgersFun={zbrtLedgersByCnt}
+                  expDataSourceLoading={expDataSourceLoading}
+                />
+              }
+            />
+          </Card>
+        ),
+      };
+
+
   const collapseItem2 = {
     key: '2',
     label: formatMessage({
@@ -180,6 +246,17 @@ const ContainerDrawer = (props) => {
   };
 
   const collapseItems = [collapseItem1, collapseItem2];
+
+  function onPredictionDateChange(value) {
+    if (value) {
+      console.log('onPredictionDateChange value: ', value);
+      setPredictionDate(value.clone().set({ h: 9, m: 0 }));
+      console.log(
+        'onPredictionDateChange dateToGregorian(value.clone().set({ h: 9, m: 0 })): ',
+        dateToGregorian(value.clone().set({ h: 9, m: 0 }).toDate()),
+      );
+    }
+  }
 
   return (
     <>
