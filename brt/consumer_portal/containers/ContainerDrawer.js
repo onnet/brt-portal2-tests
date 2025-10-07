@@ -159,22 +159,28 @@ const ContainerDrawer = (props) => {
     ),
   };
 
-  const item4 = selectedContainer?.id?.startsWith('cnt-')
+  const collapseItem2 = selectedContainer?.id?.startsWith('cnt-')
     ? {
         key: '4',
-        label: formatMessage({
+        label:  `${formatMessage({
           id: 'core.Container_services_cost_predictions',
           defaultMessage: 'Container services cost predictions',
-        }),
+        })} *`,
         children: (
           <Card hoverable className={styles.card} {...cardProps} key="cntservicespredictions">
             <Card.Meta
               description={
+		      <>
                 <ContainerServicesCostPredictions
                   getLedgersFun={zbrtLedgersPredictionsByCnt}
                   predictionDate={predictionDate}
                   selectedContainer={selectedContainer}
                 />
+		      <span>
+		      (*) Указанная стоимость услуг является ориентировочной и подлежит корректировке на дату завершения оказания услуги,
+		      с учетом оказанных услуг, не отображенных в Личном кабинете. За уточнением расчетов обращайтесь в Клиентский отдел.
+		      </span>
+		      </>
               }
             />
           </Card>
@@ -221,29 +227,29 @@ const ContainerDrawer = (props) => {
       };
 
 
-  const collapseItem2 = {
-    key: '2',
-    label: formatMessage({
-      id: 'core.Container_services',
-      defaultMessage: 'Container services',
-    }),
-    children: (
-      <Card hoverable className={styles.card} {...cardProps} key="cntservices">
-        <Card.Meta
-          description={
-            <Table
-              dataSource={cntLedgers}
-              columns={columns}
-              pagination={false}
-              rowKey={(record) => record.source?.id + record.metadata?.rate_jobj?.nomenclature_key}
-              showHeader
-              size="small"
-            />
-          }
-        />
-      </Card>
-    ),
-  };
+//  const collapseItem2 = {
+//    key: '2',
+//    label: formatMessage({
+//      id: 'core.Container_services',
+//      defaultMessage: 'Container services',
+//    }),
+//    children: (
+//      <Card hoverable className={styles.card} {...cardProps} key="cntservices">
+//        <Card.Meta
+//          description={
+//            <Table
+//              dataSource={cntLedgers}
+//              columns={columns}
+//              pagination={false}
+//              rowKey={(record) => record.source?.id + record.metadata?.rate_jobj?.nomenclature_key}
+//              showHeader
+//              size="small"
+//            />
+//          }
+//        />
+//      </Card>
+//    ),
+//  };
 
   const collapseItems = [collapseItem1, collapseItem2];
 
