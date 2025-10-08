@@ -71,7 +71,6 @@ const EditableCell = ({
 
 const CWRemovalDrawer = ({
   requestData,
-  requestDataCount,
   isCWDrawerVisible,
   setIsCWDrawerVisible,
   ATW_Target_Options,
@@ -234,7 +233,7 @@ useEffect(() => {
       setLotsState();
       setCwDrawerLoading(false);
     }
-  }, [requestData, requestDataCount]);
+  }, [requestData]);
 
     function setLotsStateApplication(declaration) {
       setLotSelectedData([]);
@@ -1280,7 +1279,6 @@ useEffect(() => {
       {isCWLogDrawerVisible ? (
         <CWLogDrawer
           requestData={selectedApplication}
-          requestDataCount={selectedApplicationCount}
           isCWLogDrawerVisible={isCWLogDrawerVisible}
           onisCWLogDrawerVisible={onisCWLogDrawerVisible}
         />

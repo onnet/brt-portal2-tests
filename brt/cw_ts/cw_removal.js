@@ -1,6 +1,6 @@
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
-import { InfoCircleOutlined, PlusCircleOutlined, ZoomInOutlined } from '@ant-design/icons';
+import { InfoCircleOutlined, PlusCircleOutlined, ZoomInOutlined, } from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
 import { App, Button, Card, DatePicker, Radio, Table, Tooltip } from 'antd';
 import dayjs from 'dayjs';
@@ -34,7 +34,6 @@ const cw_removal = (props) => {
   const [clientShow, setClientShow] = useState(false);
   const [showAll, setShowAll] = useState(false);
   const [requestData, setRequestData] = useState(false);
-  const [requestDataCount, setRequestDataCount] = useState(0);
   const [isCWLogDrawerVisible, setIsCWLogDrawerVisible] = useState(false);
   
 
@@ -66,14 +65,12 @@ const cw_removal = (props) => {
     //  setIsRequestDetailsDrawerVisible(false);
     setIsCWDrawerVisible(false);
     setRequestData(false);
-    setRequestDataCount(0);
   };
 
   const onisCWLogDrawerVisible = () => {
     //  setIsRequestDetailsDrawerVisible(false);
     setIsCWLogDrawerVisible(false);
     setRequestData(false);
-    setRequestDataCount(0);
   };
 
   function SetAppListState() {
@@ -88,7 +85,6 @@ const cw_removal = (props) => {
       .then((resp) => {
         console.log('zbrtCustomsWarehouseApplications resp: ', resp);
         setRequestData(false);
-        setRequestDataCount(0);
         setDataSourceAppAll(resp.data);
         setDataSourceApp(
           resp.data.filter(
@@ -431,7 +427,6 @@ const cw_removal = (props) => {
           style={{ color: settings.primaryColor, marginLeft: '1em' }}
           onClick={() => {
             setRequestData(record);
-            setRequestDataCount(1);
             setIsCWDrawerVisible(true);
           }}
         />
@@ -451,7 +446,6 @@ const cw_removal = (props) => {
             style={{ color: settings.primaryColor, marginLeft: '1em' }}
             onClick={() => {
               setRequestData(record);
-              setRequestDataCount(1);
               setIsCWLogDrawerVisible(true);
             }}
           />
@@ -567,7 +561,6 @@ const cw_removal = (props) => {
           {isCWDrawerVisible ? (
             <CWRemovalDrawer
               requestData={requestData}
-              requestDataCount={requestDataCount}
               isCWDrawerVisible={isCWDrawerVisible}
               setIsCWDrawerVisible={setIsCWDrawerVisible}
               onisCWDrawerVisible={onisCWDrawerVisible}
@@ -585,7 +578,6 @@ const cw_removal = (props) => {
           {isCWLogDrawerVisible ? (
             <CWLogDrawer
               requestData={requestData}
-              requestDataCount={requestDataCount}
               isCWLogDrawerVisible={isCWLogDrawerVisible}
               setIsCWLogDrawerVisible={setIsCWLogDrawerVisible}
               onisCWLogDrawerVisible={onisCWLogDrawerVisible}
