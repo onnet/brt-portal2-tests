@@ -31,7 +31,6 @@ import styles from '../style.less';
 
 const CWLogDrawer = ({
   requestData,
-  requestDataCount,
   isCWLogDrawerVisible,
   onisCWLogDrawerVisible,
   kz_account,
@@ -75,7 +74,7 @@ const CWLogDrawer = ({
         })
         .catch((e) => console.log('Oops ztsCustomsWarehouseApplication errors!', e));
     } 
-  }, [requestData, requestDataCount]);
+  }, [requestData]);
  
   return (
     <Fragment>

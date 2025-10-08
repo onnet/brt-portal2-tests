@@ -1,7 +1,7 @@
 import { zbrtContainersFiltered } from '@/pages/brt-portal/services/zbrt';
 import { cardProps, reactJsonProps } from '@/pages/brt-portal/utils/props';
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
-import { CloseOutlined, DeleteOutlined, EditOutlined } from '@ant-design/icons';
+import { CloseOutlined, DeleteOutlined, EditOutlined, InfoCircleOutlined } from '@ant-design/icons';
 import {
   Button,
   Card,
@@ -34,10 +34,10 @@ import styles from '../style.less';
 import BRTCargoesDrawerDelivery from './BRTCargoesDrawerDelivery';
 import BRTContainersDrawerDelivery from './BRTContainersDrawerDelivery';
 import SingAndFilesUploadBtn from './sing_and_files_upload_btn';
+import CWLogDrawer from './CWLogDrawer'
 
 const CWPlacementDrawer = ({
   requestData,
-  requestDataCount,
   isCWDrawerVisible,
   setIsCWDrawerVisible,
   ATW_Target_Options,
@@ -45,6 +45,9 @@ const CWPlacementDrawer = ({
   //  setIsRequestDetailsDrawerVisible,
   onisCWDrawerVisible,
   SetAppListState,
+  isCWLogDrawerVisible,
+  setIsCWLogDrawerVisible,
+  onisCWLogDrawerVisible,
   kz_account,
   child_account,
   settings,
@@ -171,7 +174,7 @@ const CWPlacementDrawer = ({
       setIsSigned(true);
       setCertCheckResult(true);
     }
-  }, [requestData, requestDataCount]);
+  }, [requestData]);
 
   const checkIM70 = async (val) => {
     // console.log('checkIM70 val: ', val);
@@ -720,6 +723,22 @@ const CWPlacementDrawer = ({
                   <Button type="link" icon={<DeleteOutlined />} />
                 </Tooltip>
               </Popconfirm>
+              {selectedApplication?.id ?
+                <Tooltip
+                  title={formatMessage({
+                    id: 'core.Details',
+                    defaultMessage: 'Details',
+                  })}
+                >
+                  <InfoCircleOutlined
+                    style={{ color: settings.primaryColor, marginLeft: '1em' }}
+                    onClick={() => {
+                      setIsCWLogDrawerVisible(true);
+                    }}
+                  />
+                </Tooltip>
+                : <></>
+              }
             </Flex>
           ) : (
             <></>
@@ -1185,6 +1204,15 @@ const CWPlacementDrawer = ({
             onCrgUnSelect={onCrgUnSelect}
           />
         </Drawer>
+      ) : (
+        <></>
+      )}
+      {isCWLogDrawerVisible ? (
+        <CWLogDrawer
+          requestData={selectedApplication}
+          isCWLogDrawerVisible={isCWLogDrawerVisible}
+          onisCWLogDrawerVisible={onisCWLogDrawerVisible}
+        />
       ) : (
         <></>
       )}
