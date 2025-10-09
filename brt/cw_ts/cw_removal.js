@@ -258,6 +258,15 @@ const cw_removal = (props) => {
 
   const columns_applications = [
     {
+      title: formatMessage({ id: 'core.Number', defaultMessage: 'Number' }),
+      dataIndex: 'application_number',
+      key: 'application_number',
+      render: (text, record) => {
+        return record.application_number;
+      },
+      align: 'center',
+    },
+    {
       title: formatMessage({
         id: 'core.customs_warehouse.Delivery_date',
         defaultMessage: 'Arrival Time',
