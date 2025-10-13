@@ -74,6 +74,7 @@
     "fetch-suspense": "^1.2.2",
     "is-ip": "^5.0.1",
     "is-xml": "^0.1.0",
+    "keycloak-js": "^26.2.1",
     "leaflet": "^1.9.4",
     "libphonenumber-js": "^1.12.15",
     "md5": "^2.3.0",

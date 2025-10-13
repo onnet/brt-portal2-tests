@@ -6,6 +6,14 @@ export default [
     component: '../pages/ext/layouts/BRTRULayout',
     routes: [
       {
+        path: '/ext/login_key',
+        component: './ext/login_key',
+      },
+      {
+        path: '/ext/login_key_callback',
+        component: './ext/login_key/login_key_callback',
+      },
+      {
         path: '/ext/login',
         component: './ext/login',
       },

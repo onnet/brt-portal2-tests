@@ -88,6 +88,15 @@ export function kzRequest(url, params) {
   return request(url, dataBag);
 }
 
+export async function zkeycloak_auth_link() {
+  const redux_state = getDvaApp()._store.getState();
+  const API_URL_V2 = redux_state.settings.crossbarUrlV2;
+  const result = request(`${API_URL_V2}/zkeycloak_ext/auth_link`, {
+    method: 'GET',
+  });
+  return result;
+}
+
 export async function kz_user_auth(params) {
   const redux_state = getDvaApp()._store.getState();
   const API_URL_V2 = redux_state.settings.crossbarUrlV2;
