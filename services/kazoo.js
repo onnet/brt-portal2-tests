@@ -97,6 +97,15 @@ export async function zkeycloak_auth_link() {
   return result;
 }
 
+export async function zkeycloak_auth_callback(params) {
+  const redux_state = getDvaApp()._store.getState();
+  const API_URL_V2 = redux_state.settings.crossbarUrlV2;
+  const result = request(`${API_URL_V2}/zkeycloak_ext/auth_callback?${params.query_string}`, {
+    method: 'GET',
+  });
+  return result;
+}
+
 export async function kz_user_auth(params) {
   const redux_state = getDvaApp()._store.getState();
   const API_URL_V2 = redux_state.settings.crossbarUrlV2;

@@ -71,21 +71,23 @@ const AccountDetailsDrawer = (props) => {
   };
   items.push(item1);
 
-  const item2 = {
-    key: '2',
-    label: formatMessage({
-      id: 'core.Roles',
-      defaultMessage: 'Roles',
-    }),
-    children: (
-      <Card hoverable className={styles.card} {...cardProps} key="rolescardkey">
-        <Card.Meta
-          description={<ResellerAccountIdRoles selectedAccountId={child_account?.data?.id} />}
-        />
-      </Card>
-    ),
-  };
-  items.push(item2);
+  if (authority?.currentAuthority?.includes('show_tech_details')) {
+    const item2 = {
+      key: '2',
+      label: formatMessage({
+        id: 'core.Roles',
+        defaultMessage: 'Roles',
+      }),
+      children: (
+        <Card hoverable className={styles.card} {...cardProps} key="rolescardkey">
+          <Card.Meta
+            description={<ResellerAccountIdRoles selectedAccountId={child_account?.data?.id} />}
+          />
+        </Card>
+      ),
+    };
+    items.push(item2);
+  }
 
   const item3 = {
     key: '3',

@@ -1,7 +1,7 @@
 import { history } from '@umijs/max';
 
 import { getDvaApp } from 'umi';
-import { authTokenRelogin, checkCurrentAuthToken, kz_user_auth } from '../services/kazoo';
+import { authTokenRelogin, checkCurrentAuthToken, kz_user_auth, zkeycloak_auth_callback } from '../services/kazoo';
 
 export function setUserLogin(payload) {
   return localStorage.setItem('userLogin', JSON.stringify(payload));
@@ -31,6 +31,26 @@ const KazooLoginModel = {
           type: 'kz_account/refresh',
           payload: { account_id: response.data.account_id },
         });
+      }
+    },
+    *keycloak_callback({ payload }, { call, put }) {
+      console.log('kz_login model keycloak_callback payload: ', payload);
+      const response = yield call(zkeycloak_auth_callback, payload);
+      console.log('kz_login model keycloak_callback response: ', response);
+      if (response?.status === 'success') {
+        yield put({
+          type: 'changeLoginStatus',
+          payload: response,
+        });
+        getDvaApp()._store.dispatch({
+          type: 'kz_user/refresh',
+          payload: { account_id: response.data.account_id, owner_id: response.data.owner_id },
+        });
+        getDvaApp()._store.dispatch({
+          type: 'kz_account/refresh',
+          payload: { account_id: response.data.account_id },
+        });
+      //  history.push('/ext/login_key1');
       }
     },
     *auth_token_relogin({ payload }, { call, put }) {
