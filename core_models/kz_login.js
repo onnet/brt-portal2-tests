@@ -50,7 +50,7 @@ const KazooLoginModel = {
           type: 'kz_account/refresh',
           payload: { account_id: response.data.account_id },
         });
-      //  history.push('/ext/login_key1');
+        window.location.replace('/ext/login');
       }
     },
     *auth_token_relogin({ payload }, { call, put }) {
