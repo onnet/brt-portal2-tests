@@ -43,13 +43,16 @@ export function branchEndObjects(obj, acc) {
   for (const k in obj) {
     if (depthOf(obj[k]) > 1) {
       branchEndObjects(obj[k], acc);
-    } else if (obj[k].nomenclature_key) acc.push(obj[k]);
+    } 
+     //else if (obj[k]?.nomenclature_key) acc.push(obj[k]);
+    if (obj[k]?.nomenclature_key) acc.push(obj[k]);
   }
   return acc;
 }
 
 function depthOf(object) {
   let level = 1;
+  if (object === null) return level;
   for (const key in object) {
     if (!object.hasOwnProperty(key)) continue;
 
@@ -57,6 +60,7 @@ function depthOf(object) {
     if (key === 'unit') continue;
     if (key === 'rates') continue;
     if (key === 'rates_ranges') continue;
+    if (key === 'rates_range') continue;
 
     if (typeof object[key] === 'object') {
       const depth = depthOf(object[key]) + 1;
