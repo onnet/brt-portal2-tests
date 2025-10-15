@@ -24,7 +24,7 @@ import { connect, useIntl } from 'umi';
 import {
   zbrtLastMileDeliveryApplication,
   zbrtLastMileDeliveryApplicationDelivery,
-  zbrtLastMileDeliveryApplicationDeliveryGet,
+  chomboApiApplication,
 } from '../../services/zbrt';
 import styles from '../style.less';
 
@@ -187,7 +187,7 @@ const TransportServicesDrawerData = (props) => {
     const containers = selectedContainer.containers;
     let container = containers.find((x) => x.id === selectedApplicationContainer.id);
     if (container) {
-      zbrtLastMileDeliveryApplicationDeliveryGet({
+      chomboApiApplication({
         method: 'GET',
         //  account_id: selectedContainer.account_id,
         account_id: child_account?.data?.id || kz_account?.data?.id,
@@ -195,10 +195,10 @@ const TransportServicesDrawerData = (props) => {
         application_id: selectedContainer.id,
       })
         .then((resp) => {
-          console.log('zbrtLastMileDeliveryApplicationDeliveryGet resp: ', resp);
+          console.log('chomboApiApplication resp: ', resp);
         })
         .catch((error) => {
-          console.log('Oops zbrtLastMileDeliveryApplicationDeliveryGet errors: ', error);
+          console.log('Oops chomboApiApplication errors: ', error);
         });
     } else {
       message.error("Unknown error. Container don't found");

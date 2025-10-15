@@ -1194,22 +1194,14 @@ export function zbrtLastMileDeliveryApplicationDelivery(params) {
   );
 }
 
-export function zbrtLastMileDeliveryApplicationDeliveryGet(params) {
-  return kzRequest(
-    `${accountsUrl(params)}/zbrt_last_mile_delivery_applications/${
-      params.application_id
-    }/send_request_to_chombo_get`,
-    params,
-  );
-}
-
 export function chomboApiApplicationsList(params) {
   return kzRequest(
-    `${accountsUrl(
-      params,
-    )}/chombo/transportations`,
-    params,
-  );
+    `${accountsUrl( params,)}/chombo/transportations`, params);
+}
+
+export function chomboApiApplication(params) {
+  return kzRequest(
+    `${accountsUrl( params,)}/chombo/transportation/${params.application_id}`, params);
 }
 
 export function zbrtTgbot(params) {
