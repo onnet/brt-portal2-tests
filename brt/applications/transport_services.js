@@ -21,7 +21,7 @@ import { useMediaQuery } from 'react-responsive';
 import { getDvaApp } from 'umi';
 import {
   zbrtLastMileDeliveryApplication,
-  zbrtLastMileDeliveryApplicationChomboApplicationsList,
+  chomboApiApplicationsList,
   zbrtLastMileDeliveryApplications,
 } from '../../services/zbrt'; // Поменять на другой запрос
 import DownloadDeliveryXLSX from '../components/DownloadDeliveryXLSX';
@@ -410,21 +410,21 @@ const TransportServices = (props) => {
   }
 
   function UpdateChomboApplicationsList() {
-    zbrtLastMileDeliveryApplicationChomboApplicationsList({
+    chomboApiApplicationsList({
       account_id: child_account?.data?.id || kz_account?.data?.id,
       method: 'GET',
     })
       .then((resp) => {
-        console.log('zbrtLastMileDeliveryApplicationChomboApplicationsList resp: ', resp);
+        console.log('chomboApiApplicationsList resp: ', resp);
         if (resp.status === 'success') {
-                    console.log('zbrtLastMileDeliveryApplicationChomboApplicationsList resp.data: ', resp.data);
+                    console.log('chomboApiApplicationsList resp.data: ', resp.data);
                     setChomboApplicationsList(resp?.data);
         } else {
           //          setDataSourceApp([]);
         }
       })
       .catch(() => {
-        console.log('Oops zbrtLastMileDeliveryApplicationChomboApplicationsList errors!');
+        console.log('Oops chomboApiApplicationsList errors!');
       });
   }
 

@@ -1203,11 +1203,11 @@ export function zbrtLastMileDeliveryApplicationDeliveryGet(params) {
   );
 }
 
-export function zbrtLastMileDeliveryApplicationChomboApplicationsList(params) {
+export function chomboApiApplicationsList(params) {
   return kzRequest(
     `${accountsUrl(
       params,
-    )}/zbrt_last_mile_delivery_applications/send_request_to_chombo_get_current`,
+    )}/chombo/transportations`,
     params,
   );
 }
