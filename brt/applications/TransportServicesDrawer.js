@@ -23,7 +23,6 @@ import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
 import {
   zbrtLastMileDeliveryApplication,
-  zbrtLastMileDeliveryApplicationDelivery,
   chomboApiApplicationsList,
   chomboApiApplication,
 } from '../../services/zbrt';
@@ -159,7 +158,7 @@ const TransportServicesDrawerData = (props) => {
         //  delivery_data: deliveryData,
       };
       setDrawerLoading(true);
-      zbrtLastMileDeliveryApplicationDelivery({
+      chomboApiApplication({
         method: 'PUT',
         account_id: selectedContainer.account_id,
         owner_id: kz_account?.data?.id,
