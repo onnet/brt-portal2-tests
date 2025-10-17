@@ -29,7 +29,7 @@ const cw_removal = (props) => {
   const [dataSourceApp, setDataSourceApp] = useState([]);
   const [dataSourceAppAll, setDataSourceAppAll] = useState([]);
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
-  const [createdFrom, setCreatedFrom] = useState(dayjs().subtract(1, 'weeks').startOf('day'));
+  const [createdFrom, setCreatedFrom] = useState(dayjs().subtract(3, 'month').startOf('day'));
   const [createdTo, setCreatedTo] = useState(dayjs().endOf('day'));
   const [clientShow, setClientShow] = useState(false);
   const [showAll, setShowAll] = useState(false);
