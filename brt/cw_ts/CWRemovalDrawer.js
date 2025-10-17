@@ -1,7 +1,13 @@
 import { zbrtContainersFiltered } from '@/pages/brt-portal/services/zbrt';
 import { cardProps, reactJsonProps } from '@/pages/brt-portal/utils/props';
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
-import { CloseOutlined, DeleteOutlined, EditOutlined, SaveOutlined, InfoCircleOutlined} from '@ant-design/icons';
+import {
+  CloseOutlined,
+  DeleteOutlined,
+  EditOutlined,
+  SaveOutlined,
+  InfoCircleOutlined,
+} from '@ant-design/icons';
 import {
   Button,
   Card,
@@ -89,6 +95,7 @@ const CWRemovalDrawer = ({
   const { TextArea } = Input;
 
   const [form] = Form.useForm();
+  const [form_ex] = Form.useForm();
   const [incomeType, setIncomeType] = useState(false);
   const [uplPDFFile, setUplPDFFile] = useState(false);
   const [base64PDF, setBase64PDF] = useState();
@@ -239,33 +246,32 @@ useEffect(() => {
       setLotSelectedData([]);
       setLotSelectedDataCount(0);
       setLotsLoading(true);
-          console.log('zbrtContainers resp: ', selectedApplication?.lots);
+      console.log('zbrtContainers resp: ', selectedApplication?.lots);
         //  let lots = new Array();
-          const newData = Object.keys(selectedApplication?.lots).map((lotKey) => {
-            const lot = selectedApplication?.lots[lotKey];
-            lot.key = lotKey;
-            lot.LotID = lotKey;
-            if (lot.lotInfo) {
-              lot.ReceiptType = lot.lotInfo?.ReceiptType;
-            } else {
-              lot.ReceiptType = '';
-            }
-            lot.Declaration = declaration;
-            let goods = new Array();
-            Object.keys(lot).map((good) => {
-              console.log(lot[good]);
-              if (lot[good] && lot[good].key)
-                goods.push(lot[good]);
-            })
-            lot.Goods = goods
-            return lot;
-          })
-          setAllLotsData(newData);
-          setAllLotsDataCount(allLotsDataCount + 1);
-          const options = [{ key: 0, value: declaration, label: declaration }];
-          setLotoptionsData(options);
-          setLotsLoading(false);
-          selectLots(declaration, newData);
+      const newData = Object.keys(selectedApplication?.lots).map((lotKey) => {
+        const lot = selectedApplication?.lots[lotKey];
+        lot.key = lotKey;
+        lot.LotID = lotKey;
+        if (lot.lotInfo) {
+          lot.ReceiptType = lot.lotInfo?.ReceiptType;
+        } else {
+          lot.ReceiptType = '';
+        }
+        lot.Declaration = declaration;
+        let goods = new Array();
+        Object.keys(lot).map((good) => {
+          if (lot[good] && lot[good].key)
+            goods.push(lot[good]);
+        })
+        lot.Goods = goods
+        return lot;
+      })
+      setAllLotsData(newData);
+      setAllLotsDataCount(allLotsDataCount + 1);
+      const options = [{ key: 0, value: declaration, label: declaration }];
+      setLotoptionsData(options);
+      setLotsLoading(false);
+      selectLots(declaration, newData);
     }
 
   function setLotsState() {
@@ -316,7 +322,7 @@ useEffect(() => {
 
   const edit = record => {
     console.log("Edit record: ", record);
-    form.setFieldsValue({
+    form_ex.setFieldsValue({
       tnved: record.tnved,
       gtin: record.gtin,
       articul: record.articul,
@@ -331,21 +337,24 @@ useEffect(() => {
   };
   const save = async record => {
     const key = record.key;
-    const editedLot = lotSelectedData.filter(lot => lot.LotID === key);
+  //  const editedLot = lotSelectedData.filter(lot => lot.LotID === key);
     try {
-      const row = await form.validateFields();
+      const row = await form_ex.validateFields();
       const newData = [...lotSelectedData];
+
       const index = newData.findIndex(item => key === item.LotID);
       if (index > -1) {
         const item = newData[index];
         row.key = key;
         delete row.comment;
-        newData[index].advanced = [row];
-        console.log("Save newData: ", newData)
-        setData(newData);
+        newData[index].lotInfo.Advanced = [row];
+    //    setData(newData);
         setEditingKey('');
       } else {
         console.log("Save Error: ", newData)
+      }
+      if (userSelectedLots[key]) {
+        userSelectedLots[key].lotInfo.Advanced = [row]
       }
     } catch (errInfo) {
       console.log('Validate Failed:', errInfo);
@@ -502,7 +511,7 @@ useEffect(() => {
             Count = Count + parseFloat(good.Count);
           }
         })}
-        return CountOriginal > Count ? `${brutto} из ${CountOriginal}` : Count;;
+        return CountOriginal > Count ? `${Count} из ${CountOriginal}` : Count;
       },
     },
     {
@@ -567,6 +576,7 @@ useEffect(() => {
           {!disabled ?
             <Flex>
               <EditOutlined
+                style={{ color: settings.primaryColor, marginLeft: '1em' }}
                 onClick={() => {
                   let Class = document.getElementById(record.key).className;
                   document.getElementById(record.key).disabled = false;
@@ -574,26 +584,21 @@ useEffect(() => {
                 }}
               />  
               <SaveOutlined
+                style={{ color: settings.primaryColor, marginLeft: '1em' }}
                 onClick={() => {
                   const elementById = document.getElementById(record.key);
                   let Class = elementById.className;
                   elementById.disabled = true;
                   elementById.className = Class + ' ant-input-disabled';
                   const currentLot = allLotsData.filter((lot) => lot.LotID === record.LotID);
-                  console.log('currentLot: ', currentLot);
                   const currentGoods = currentLot[0].Goods.filter((good) => good.key === record.key)
-                  console.log('currentGoods: ', currentGoods);
                   const currentCount = currentGoods[0].Count;
-                  console.log('currentCount: ', currentCount);
                   const currentBrutto = allLotsData.filter((lot) => lot.LotID === record.LotID)[0].Goods.filter((good) => good.key === record.key)[0].Brutto;
                   let weight = 0.0;
                   if (parseFloat(currentBrutto) > 0 && parseFloat(currentCount) > 0) {
                     weight = parseFloat(currentBrutto) / parseFloat(currentCount);
-                    console.log('Save weight: ', weight);
                   }
                   const editedCount = elementById.value;
-                  console.log('editedCount: ', editedCount);
-                  console.log('Count: ', parseInt(currentCount) > parseInt(editedCount));
                   if (parseInt(currentCount) > parseInt(editedCount)) {
                     let allLotsDataLocal = allLotsData;
                     allLotsDataLocal.map((lot) => {
@@ -611,12 +616,10 @@ useEffect(() => {
                           }
                         });
                     })
-                    console.log('allLotsDataLocal after: ', allLotsDataLocal);
                     setAllLotsData(allLotsDataLocal);
                     setAllLotsDataCount(allLotsDataCount + 1);  
 
                   }
-                  console.log('Save userSelectedLots: ', userSelectedLots[record.LotID]);
                   if (userSelectedLots[record.LotID]) 
                     console.log('Save userSelectedLots: ', userSelectedLots[record.LotID][record.key]);
                 }}
@@ -632,7 +635,7 @@ useEffect(() => {
       align: 'center',
       render: (text, record) =>
         <div>
-          {record.BruttoOriginal ? `${record.Brutto} из ${record.CountOriginal}` : record.Brutto}
+          {record.BruttoOriginal ? `${record.Brutto} из ${record.BruttoOriginal}` : record.Brutto}
         </div>,
     },
   ];
@@ -671,31 +674,54 @@ useEffect(() => {
     {
       title: 'operation',
       dataIndex: 'operation',
+      hidden: selectedApplication?.id,
       render: (_, record) => {
         const editable = isEditing(record);
         return editable ? (
           <span>
-            <Typography.Link onClick={() => save(record)} style={{ marginInlineEnd: 8 }}>
-              Save
-            </Typography.Link>
+            <SaveOutlined
+              style={{ color: settings.primaryColor, marginLeft: '1em' }}
+              onClick={() => save(record)} />
             <Popconfirm title="Sure to cancel?" onConfirm={cancel}>
-              <a>Cancel</a>
+              <CloseOutlined
+                style={{ color: settings.primaryColor, marginLeft: '1em' }}
+              />
             </Popconfirm>
           </span>
         ) : (
-          <Typography.Link disabled={editingKey !== ''} onClick={() => edit(record)}>
-            Edit
-          </Typography.Link>
+          <EditOutlined
+            style={{ color: settings.primaryColor, marginLeft: '1em' }}
+            disabled={editingKey !== ''} onClick={() => edit(record)}
+          />
         );
       },
     },
   ];
 
+  const mergedColumns = expand_row.map(col => {
+    if (!col.editable) {
+      return col;
+    }
+    return {
+      ...col,
+      onCell: record => ({
+        record,
+        inputType: col.dataIndex === 'age' ? 'number' : 'text', // Изменить в зависимости от типа значения
+        dataIndex: col.dataIndex,
+        title: col.title,
+        editing: isEditing(record),
+      }),
+    };
+  });
+
   const selectLots = (value, allLotsDataLocal) => {
     const filtered = allLotsDataLocal.filter((lot) => lot.Declaration === value);
     const advancedFiltered = filtered.map((lot) => {
-      if(!lot.advanced) {
-        lot.advanced = [{
+      if(!lot.lotInfo) {
+        lot.lotInfo = new Object();
+      }
+      if(!lot.lotInfo.Advanced) {
+        lot.lotInfo.Advanced = [{
           "key": lot.LotID,
           "tnved": "",
           "gtin": "",
@@ -881,7 +907,6 @@ useEffect(() => {
                           }),
                           type: 'checkbox',
                           onSelect: (record, selected) => {
-                            console.log('onSelect record: ', record, selected);
                             let localUserSelectedLots = userSelectedLots;
                             let localUserSelectedGoodsKeys = userSelectedGoodsKeys;
                             if(selected === true) {
@@ -892,7 +917,8 @@ useEffect(() => {
                               })
                               goodsObj.lotInfo = {
                                 "ReceiptType": record.ReceiptType,
-                                "GoodsSum": record.GoodsSum
+                                "GoodsSum": record.GoodsSum,
+                                "Advanced": record.lotInfo?.Advanced
                               }
                               localUserSelectedLots[record.LotID] = goodsObj;
                               setUserSelectedLots(localUserSelectedLots);
@@ -901,11 +927,9 @@ useEffect(() => {
                               setUserSelectedGoodsKeysCount(userSelectedGoodsKeysCount + 1)
                             } else {
                               delete localUserSelectedLots[record.LotID];
-                              console.log('localUserSelectedGoodsKeys Before: ', localUserSelectedGoodsKeys);
                               record.Goods.map((good) => {
                                 delete localUserSelectedGoodsKeys[good.key];
                               })
-                              console.log('localUserSelectedGoodsKeys After: ', localUserSelectedGoodsKeys);
                               setUserSelectedLots(localUserSelectedLots);
                               setUserSelectedLotsCount(userSelectedLotsCount + 1);
                               setUserSelectedGoodsKeys(localUserSelectedGoodsKeys);
@@ -915,7 +939,6 @@ useEffect(() => {
                             console.log('userSelectedLots: ', userSelectedLots);
                           },
                           onSelectAll: (selected, selectedRows, changeRows) => {
-                            console.log('onSelect record: ', selected, changeRows);
                             let localUserSelectedLots = userSelectedLots;
                             let localUserSelectedGoodsKeys = userSelectedGoodsKeys;
                             changeRows.map((record) => {
@@ -927,23 +950,18 @@ useEffect(() => {
                                 })
                                 goodsObj.lotInfo = {
                                   "ReceiptType": record.ReceiptType,
-                                  "GoodsSum": record.GoodsSum
+                                  "GoodsSum": record.GoodsSum,
+                                  "Advanced": record.lotInfo.Advanced
                                 }
-                                console.log("record: ", record);
-                                console.log("localUserSelectedLots: ", localUserSelectedLots);
                                 localUserSelectedLots[record.LotID] = goodsObj;
                               } else {
                                 delete localUserSelectedLots[record.LotID];
-                                console.log('localUserSelectedGoodsKeys Before: ', localUserSelectedGoodsKeys);
                                 record.Goods.map((good) => {
                                   delete localUserSelectedGoodsKeys[good.key];
                                 })
-                                console.log('localUserSelectedGoodsKeys After: ', localUserSelectedGoodsKeys);
                               }
                               //    setUserSelectedLots(selectedRows);
-                              console.log('userSelectedLots: ', userSelectedLots);
                             });
-                            console.log("localUserSelectedLots: ", localUserSelectedLots);
                             setUserSelectedLots(localUserSelectedLots);
                             setUserSelectedLotsCount(userSelectedLotsCount + 1);
                             setUserSelectedGoodsKeys(localUserSelectedGoodsKeys);
@@ -959,101 +977,119 @@ useEffect(() => {
                         expandable={{
                           defaultExpandAllRows: selectedApplication?.id ? true : false,
                           expandedRowRender: record =>
-                            <Table
-                              rowSelection={{
-                                getCheckboxProps: () => ({
-                                  disabled: selectedApplication?.id ? true : false,
-                                }),
-                                type: 'checkbox',
-                                onSelect: (record, selected) => {
-                                  console.log('onSelect record: ', record, selected);
-                                  let localUserSelectedLots = userSelectedLots;
-                                  let localUserSelectedGoodsKeys = userSelectedGoodsKeys;
-                                  console.log('userSelectedLots Before: ', userSelectedLots);
-                                  if(selected === true) {
-                                    if(localUserSelectedLots[record.LotID] === undefined) {
-                                      localUserSelectedLots[record.LotID] = {};
-                                    }
-                                    localUserSelectedLots[record.LotID][record.key] = record;
-                                    const lotInfo = allLotsData.filter((lot) => lot.lotID = record.LotID);
-                                    if (lotInfo.length > 0) {
-                                      localUserSelectedLots[record.LotID].lotInfo = {
-                                        "ReceiptType": lotInfo[0].ReceiptType,
-                                        "GoodsSum": lotInfo[0].GoodsSum
+                            <Flex vertical>
+                              <Form form={form_ex} component={false}>
+                                <Table
+                                  components={{
+                                    body: { cell: EditableCell },
+                                  }}
+                                  bordered
+                                  dataSource={record.lotInfo.Advanced}
+                                  columns={mergedColumns}
+                                  pagination={false}
+                                  size="small"
+                                  rowClassName="editable-row"
+                                  style={{marginLeft: 40}}
+                                />,
+                              </Form>
+                              <Table
+                                rowSelection={{
+                                  getCheckboxProps: () => ({
+                                    disabled: selectedApplication?.id ? true : false,
+                                  }),
+                                  type: 'checkbox',
+                                  onSelect: (record, selected) => {
+                                    let localUserSelectedLots = userSelectedLots;
+                                    let localUserSelectedGoodsKeys = userSelectedGoodsKeys;
+                                    if(selected === true) {
+                                      if(localUserSelectedLots[record.LotID] === undefined) {
+                                        localUserSelectedLots[record.LotID] = {};
                                       }
-                                    }
-                                    localUserSelectedGoodsKeys[record.key] = record;
-                                    setUserSelectedLots(localUserSelectedLots);
-                                    setUserSelectedLotsCount(userSelectedLotsCount + 1);
-                                    setUserSelectedGoodsKeys(localUserSelectedGoodsKeys);
-                                    setUserSelectedGoodsKeysCount(userSelectedGoodsKeysCount + 1)
-                                  } else {
-                                    delete localUserSelectedLots[record.LotID][record.key];
-                                    delete localUserSelectedGoodsKeys[record.key];
-                                    setUserSelectedLots(localUserSelectedLots);
-                                    setUserSelectedLotsCount(userSelectedLotsCount + 1);
-                                    setUserSelectedGoodsKeys(localUserSelectedGoodsKeys);
-                                    setUserSelectedGoodsKeysCount(userSelectedGoodsKeysCount + 1)
-                                  }
-                                  console.log('userSelectedLots After: ', userSelectedLots);
-                                },
-                                onSelectAll: (selected, selectedRows, changeRows) => {
-                                  console.log('onSelect record: ', selected, changeRows);
-                                  let localUserSelectedLots = userSelectedLots;
-                                  let localUserSelectedGoodsKeys = userSelectedGoodsKeys;
-                                  if(selected === true) {
-                                    if(localUserSelectedLots[record.LotID] === undefined) {
-                                      localUserSelectedLots[record.LotID] = {};
-                                    }
-                                    const lotInfo = allLotsData.filter((lot) => lot.LotID === record.LotID);
-                                    if (lotInfo.length > 0) {
-                                      console.log('lotInfo', lotInfo);
-                                      localUserSelectedLots[record.LotID].lotInfo = {
-                                        "ReceiptType": lotInfo[0].ReceiptType,
-                                        "GoodsSum": lotInfo[0].GoodsSum
-                                      }
-                                    }
-                                    console.log('localUserSelectedLots', localUserSelectedLots);
-                                    changeRows.map((record) => {
                                       localUserSelectedLots[record.LotID][record.key] = record;
+                                      const lotInfo = allLotsData.filter((lot) => lot.lotID = record.LotID);
+                                      if (lotInfo.length > 0) {
+                                        localUserSelectedLots[record.LotID].lotInfo = {
+                                          "ReceiptType": lotInfo[0].ReceiptType,
+                                          "GoodsSum": lotInfo[0].GoodsSum,
+                                        }
+                                        const lotFiltered = lotSelectedData.filter(lot => lot.LotID === record.LotID);
+                                        if (lotFiltered.length > 0) {
+                                          localUserSelectedLots[record.LotID].lotInfo.Advanced = lotFiltered[0].lotInfo.Advanced
+                                        } 
+                                      }
                                       localUserSelectedGoodsKeys[record.key] = record;
-                                    })
-                                  } else {
-                                    changeRows.map((record) => {
+                                      setUserSelectedLots(localUserSelectedLots);
+                                      setUserSelectedLotsCount(userSelectedLotsCount + 1);
+                                      setUserSelectedGoodsKeys(localUserSelectedGoodsKeys);
+                                      setUserSelectedGoodsKeysCount(userSelectedGoodsKeysCount + 1)
+                                    } else {
                                       delete localUserSelectedLots[record.LotID][record.key];
                                       delete localUserSelectedGoodsKeys[record.key];
-                                    })
-                                  }
-                                  setUserSelectedLots(localUserSelectedLots);
-                                  setUserSelectedLotsCount(userSelectedLotsCount + 1);
-                                  setUserSelectedGoodsKeys(localUserSelectedGoodsKeys);
-                                  setUserSelectedGoodsKeysCount(userSelectedGoodsKeysCount + 1)
-                                },
-                                selectedRowKeys: Object.keys(userSelectedGoodsKeys)
-                              }}
-                              dataSource={record.Goods || []}
-                              columns={columns_goods}
-                              pagination={false}
-                              style={{marginLeft: 40}}
-                              size="small"
-//                              expandable={{
-//                                expandedRowRender: record_ex =>
-//                                  <Form form={form} component={false}>
-//                                    <Table
-//                                      components={{
-//                                        body: { cell: EditableCell },
-//                                      }}
-//                                      bordered
-//                                      dataSource={record.advanced}
-//                                      columns={mergedColumns}
-//                                      pagination={false}
-//                                      size="small"
-//                                      rowClassName="editable-row"
-//                                    />,
-//                                  </Form>
-//                        //  rowExpandable: record => record.name !== 'Not Expandable',
-//                              }}
-                            />
+                                      setUserSelectedLots(localUserSelectedLots);
+                                      setUserSelectedLotsCount(userSelectedLotsCount + 1);
+                                      setUserSelectedGoodsKeys(localUserSelectedGoodsKeys);
+                                      setUserSelectedGoodsKeysCount(userSelectedGoodsKeysCount + 1)
+                                    }
+                                  },
+                                  onSelectAll: (selected, selectedRows, changeRows) => {
+                                    let localUserSelectedLots = userSelectedLots;
+                                    let localUserSelectedGoodsKeys = userSelectedGoodsKeys;
+                                    if(selected === true) {
+                                      if(localUserSelectedLots[record.LotID] === undefined) {
+                                        localUserSelectedLots[record.LotID] = {};
+                                      }
+                                      const lotInfo = allLotsData.filter((lot) => lot.LotID === record.LotID);
+                                      if (lotInfo.length > 0) {
+                                        localUserSelectedLots[record.LotID].lotInfo = {
+                                          "ReceiptType": lotInfo[0].ReceiptType,
+                                          "GoodsSum": lotInfo[0].GoodsSum,
+                                        }
+                                        const lotFiltered = lotSelectedData.filter(lot => lot.LotID === record.LotID);
+                                        if (lotFiltered.length > 0) {
+                                          localUserSelectedLots[record.LotID].lotInfo.Advanced = lotFiltered[0].lotInfo.Advanced
+                                        } 
+                                      }
+                                      changeRows.map((record) => {
+                                        localUserSelectedLots[record.LotID][record.key] = record;
+                                        localUserSelectedGoodsKeys[record.key] = record;
+                                      })
+                                    } else {
+                                      changeRows.map((record) => {
+                                        delete localUserSelectedLots[record.LotID][record.key];
+                                        delete localUserSelectedGoodsKeys[record.key];
+                                      })
+                                    }
+                                    setUserSelectedLots(localUserSelectedLots);
+                                    setUserSelectedLotsCount(userSelectedLotsCount + 1);
+                                    setUserSelectedGoodsKeys(localUserSelectedGoodsKeys);
+                                    setUserSelectedGoodsKeysCount(userSelectedGoodsKeysCount + 1)
+                                  },
+                                  selectedRowKeys: Object.keys(userSelectedGoodsKeys)
+                                }}
+                                dataSource={record.Goods || []}
+                                columns={columns_goods}
+                                pagination={false}
+                                style={{marginLeft: 40}}
+                                size="small"
+//                                expandable={{
+//                                  expandedRowRender: record_ex =>
+//                                    <Form form={form_ex} component={false}>
+//                                      <Table
+//                                        components={{
+//                                          body: { cell: EditableCell },
+//                                        }}
+//                                        bordered
+//                                        dataSource={record.advanced}
+//                                        columns={mergedColumns}
+//                                        pagination={false}
+//                                        size="small"
+//                                        rowClassName="editable-row"
+//                                      />,
+//                                    </Form>
+//                          //  rowExpandable: record => record.name !== 'Not Expandable',
+//                                }}
+                              />
+                            </Flex>
                         //  rowExpandable: record => record.name !== 'Not Expandable',
                         }}
                       />
