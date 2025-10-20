@@ -16,7 +16,7 @@ import PageContainerSubTitle from '../components/PageContainerSubTitle';
 import CWLogDrawer from './CWLogDrawer';
 import styles from '../style.less';
 
-import CWRemovalDrawer from './CWIssueDrawer';
+import CWIssueDrawer from './CWIssueDrawer';
 
 const { RangePicker } = DatePicker;
 
@@ -107,84 +107,6 @@ const CWIssue = (props) => {
 
   dayjs.extend(utc);
   dayjs.extend(timezone);
-
-  const ATW_Target_Options = [
-    {
-      value: 'long_storage',
-      label: formatMessage({
-        id: 'core.customs_warehouse.long_storage',
-        defaultMessage: 'Long-term storage',
-      }),
-      key: 'long_storage',
-    },
-    {
-      value: 'operations',
-      label: formatMessage({
-        id: 'core.customs_warehouse.operations',
-        defaultMessage: 'Conducting warehouse operations',
-      }),
-      key: 'operations',
-    },
-    {
-      value: 'preparing_goods',
-      label: formatMessage({
-        id: 'core.customs_warehouse.preparing_goods',
-        defaultMessage: 'Preparing goods for further procedure',
-      }),
-      key: 'preparing_goods',
-    },
-    {
-      value: 'change_of_owner',
-      label: formatMessage({
-        id: 'core.customs_warehouse.Change_of_owner',
-        defaultMessage: 'Change of ownership',
-      }),
-      key: 'change_of_owner',
-    },
-  ];
-
-  const ATW_Income_Options = [
-    {
-      value: 'moving_from_covw_tsw',
-      label: formatMessage({
-        id: 'core.customs_warehouse.moving_from_covw_tsw',
-        defaultMessage: 'Moving from a covered warehouse TSW',
-      }),
-      key: 'moving_from_covw_tsw',
-    },
-    {
-      value: 'unloading',
-      label: formatMessage({
-        id: 'core.customs_warehouse.unloading',
-        defaultMessage: 'Unloading from a container TSW',
-      }),
-      key: 'unloading',
-    },
-    {
-      value: 'moving_container_from_tsw',
-      label: formatMessage({
-        id: 'core.customs_warehouse.moving_container_from_tsw',
-        defaultMessage: 'Moving a container from a TSW',
-      }),
-      key: 'moving_container_from_tsw',
-    },
-    {
-      value: 'by_container_ship',
-      label: formatMessage({
-        id: 'core.customs_warehouse.by_container_ship',
-        defaultMessage: 'Arrival by container ship (auto visit)',
-      }),
-      key: 'by_container_ship',
-    },
-    {
-      value: 'by_truck',
-      label: formatMessage({
-        id: 'core.customs_warehouse.by_truck',
-        defaultMessage: 'Arrival by truck (auto visit)',
-      }),
-      key: 'by_truck',
-    },
-  ];
 
   const statuses = [
     {
@@ -349,37 +271,6 @@ const CWIssue = (props) => {
         ),
       sorter: (a, b) => a.modified - b.modified,
       align: 'center',
-    },
-    {
-      title: formatMessage({
-        id: 'core.customs_warehouse.income_type',
-        defaultMessage: 'Type of cargo arrival',
-      }),
-      key: 'income_type',
-      align: 'center',
-      render: (text, record) => {
-        const localATW_Income_Options = ATW_Income_Options.filter(
-          (val) => val.key === record.values.income_type,
-        );
-        if (localATW_Income_Options.length > 0) return localATW_Income_Options[0].label;
-        else return record.values.income_type;
-      },
-    },
-    {
-      title: formatMessage({
-        id: 'core.customs_warehouse.purpose',
-        defaultMessage: 'Purpose of placing goods on a CW',
-      }),
-      key: 'purpose',
-      align: 'center',
-      render: (text, record) => {
-        ATW_Target_Options;
-        const localATW_Target_Options = ATW_Target_Options.filter(
-          (val) => val.key === record.values.purpose,
-        );
-        if (localATW_Target_Options.length > 0) return localATW_Target_Options[0].label;
-        else return record.values.purpose;
-      },
     },
     {
       title: formatMessage({ id: 'core.Containers', defaultMessage: 'Containers' }),
@@ -570,13 +461,11 @@ const CWIssue = (props) => {
             />
           </Card>
           {isCWDrawerVisible ? (
-            <CWRemovalDrawer
+            <CWIssueDrawer
               requestData={requestData}
               isCWDrawerVisible={isCWDrawerVisible}
               setIsCWDrawerVisible={setIsCWDrawerVisible}
               onisCWDrawerVisible={onisCWDrawerVisible}
-              ATW_Target_Options={ATW_Target_Options}
-              ATW_Income_Options={ATW_Income_Options}
               SetAppListState={SetAppListState}
               isCWLogDrawerVisible={isCWLogDrawerVisible}
               setIsCWLogDrawerVisible={setIsCWLogDrawerVisible}

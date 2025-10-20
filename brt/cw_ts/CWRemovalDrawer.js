@@ -79,9 +79,6 @@ const CWRemovalDrawer = ({
   requestData,
   isCWDrawerVisible,
   setIsCWDrawerVisible,
-  ATW_Target_Options,
-  ATW_Income_Options,
-  //  setIsRequestDetailsDrawerVisible,
   onisCWDrawerVisible,
   SetAppListState,
   isCWLogDrawerVisible,
@@ -96,13 +93,12 @@ const CWRemovalDrawer = ({
 
   const [form] = Form.useForm();
   const [form_ex] = Form.useForm();
-  const [incomeType, setIncomeType] = useState(false);
   const [uplPDFFile, setUplPDFFile] = useState(false);
   const [base64PDF, setBase64PDF] = useState();
   const [zavZtu, setZavZtu] = useState('zav');
   const [comment, setComment] = useState('');
   const [allLotsData, setAllLotsData] = useState([]);
-  const [allLotsDataCount, setAllLotsDataCount] = useState([]);
+  const [allLotsDataCount, setAllLotsDataCount] = useState(0);
   const [allLotsDataOriginal, setAllLotsDataOriginal] = useState([]);
   const [allLotsDataOriginalCount, setAllLotsDataOriginalCount] = useState(0);
   const [selectedDeclaration, setSelectedDeclaration] = useState('');
@@ -176,7 +172,6 @@ useEffect(() => {
           console.log('ztsCustomsWarehouseApplication resp: ', resp);
           if (resp.data.length > 0) {
             setComment(resp.data[0]?.values?.comment);
-            setIncomeType(resp.data[0]?.values?.income_type);
             setZavZtu(resp.data[0]?.values?.zav_ztu || 'zav');
             setSelectedApplication(resp.data[0]);
             setIsApplicationRecordSelected(true);
@@ -193,7 +188,6 @@ useEffect(() => {
             setDisabled(true);
             form.setFieldsValue({
               comment: resp.data[0]?.values?.comment,
-              income_type: resp.data[0]?.values?.income_type,
               driver: resp.data[0]?.values?.driver,
               vehicle: resp.data[0]?.values?.vehicle,
               pd_processing_confirm: resp.data[0]?.values?.pd_processing_confirm,
@@ -213,7 +207,6 @@ useEffect(() => {
       console.log('selectedApplication: ', selectedApplication);
       if (selectedApplication?.id) {
         setComment(selectedApplication?.values?.comment);
-        setIncomeType(selectedApplication?.values?.income_type);
         setZavZtu(selectedApplication?.values?.zav_ztu || 'zav');
         setIsApplicationRecordSelected(true);
         setUserSelectedLots(selectedApplication?.lots);
@@ -227,7 +220,6 @@ useEffect(() => {
         setDisabled(true);
         form.setFieldsValue({
           comment: selectedApplication?.values?.comment,
-          income_type: selectedApplication?.values?.income_type,
           driver: selectedApplication?.values?.driver,
           vehicle: selectedApplication?.values?.vehicle,
           date: selectedApplication?.values?.date
@@ -853,7 +845,6 @@ useEffect(() => {
               onFinish={selectedApplication?.id ? onFinishUpdate : onFinish}
               initialValues={{
                 comment: selectedApplication?.values?.comment,
-                income_type: selectedApplication?.values?.income_type,
                 driver: selectedApplication?.values?.driver,
                 vehicle: selectedApplication?.values?.vehicle,
                 pd_processing_confirm: selectedApplication?.values?.pd_processing_confirm,
