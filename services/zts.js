@@ -16,6 +16,8 @@ export function ztsCustomsWarehouseApplications(params) {
   if (params.method === 'PUT' || params.method === 'POST') {
     if (params.application_type === 'removal') {
       return kzRequest(`${accountsUrl(params)}/zts_customs_warehouse_applications/removal`, params);
+    } else if (params.application_type === 'issue') { 
+      return kzRequest(`${accountsUrl(params)}/zts_customs_warehouse_applications/issue`, params);
     } else {
       return kzRequest(`${accountsUrl(params)}/zts_customs_warehouse_applications`, params);
     }

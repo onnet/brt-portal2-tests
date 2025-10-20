@@ -327,7 +327,7 @@ useEffect(() => {
     form_ex.setFieldsValue({
       tnved: record.tnved,
       gtin: record.gtin,
-      articul: record.articul,
+      article: record.article,
       kiz: record.kiz,
       ean13: record.ean13,
       ...record });
@@ -656,8 +656,8 @@ useEffect(() => {
       editable: true,
     },
     {
-      title: 'articul',
-      dataIndex: 'articul',
+      title: 'article',
+      dataIndex: 'article',
       width: '40%',
       editable: true,
     },
@@ -727,7 +727,7 @@ useEffect(() => {
           "key": lot.LotID,
           "tnved": "",
           "gtin": "",
-          "articul": "",
+          "article": "",
           "kiz": "",
           "ean13": ""
         }]
@@ -980,7 +980,7 @@ useEffect(() => {
                           defaultExpandAllRows: selectedApplication?.id ? true : false,
                           expandedRowRender: record =>
                             <Flex vertical>
-                              <Form form={form_ex} component={false}>
+                            {/*  <Form form={form_ex} component={false}>
                                 <Table
                                   components={{
                                     body: { cell: EditableCell },
@@ -993,7 +993,7 @@ useEffect(() => {
                                   rowClassName="editable-row"
                                   style={{marginLeft: 40}}
                                 />,
-                              </Form>
+                              </Form> */}
                               <Table
                                 rowSelection={{
                                   getCheckboxProps: () => ({
