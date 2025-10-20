@@ -80,14 +80,16 @@ const cw_removal = (props) => {
       method: 'GET',
       created_to: dateToGregorian(createdTo.toDate()),
       created_from: dateToGregorian(createdFrom.toDate()),
-      type: 'removal',
+      application_type: 'removal',
     })
       .then((resp) => {
         console.log('zbrtCustomsWarehouseApplications resp: ', resp);
         setRequestData(false);
         setDataSourceAppAll(resp.data);
+        const dataFiltered = resp.data.filter(app =>
+          app.application_type === 'removal' || app.type === 'removal')
         setDataSourceApp(
-          resp.data.filter(
+          dataFiltered.filter(
             (x) => !['deleted', 'canceled', 'error', 'closed'].includes(x.application_state),
           ),
         );

@@ -258,7 +258,7 @@ const CWPlacementDrawer = ({
       values: values,
       containers: cntSelectedData,
       cargoes: crgSelectedData,
-      type: 'placement',
+      application_type: 'placement',
       im70Containers: im70Containers,
     };
     var account_id_check = kz_account?.data?.id;
