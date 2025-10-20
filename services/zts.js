@@ -21,7 +21,6 @@ export function ztsCustomsWarehouseApplications(params) {
     }
   }
   if (params.created_to && params.created_from && params.type /* && params.order_by */) {
-    //  return kzRequest(`${accountsUrl(params)}/zbrt_customs_warehouse_applications?created_to=${params.created_to}&created_from=${params.created_from}&order_by=${params.order_by}`, params);
     return kzRequest(
       `${accountsUrl(params)}/zts_customs_warehouse_applications?created_to=${
         params.created_to

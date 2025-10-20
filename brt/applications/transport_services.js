@@ -61,7 +61,7 @@ const TransportServices = (props) => {
   const [updateContainerData, setUpdateContainerData] = useState(false);
   const redux_state = getDvaApp()._store.getState();
   const [createdFrom, setCreatedFrom] = useState(
-    dateToGregorian(dayjs().subtract(2, 'week').startOf('day').toDate()),
+    dateToGregorian(dayjs().subtract(5, 'week').startOf('day').toDate()),
   );
   const [createdTo, setCreatedTo] = useState(dateToGregorian(dayjs().endOf('day').toDate()));
   const [orderBy, setOrderBy] = useState('created');
@@ -1169,7 +1169,7 @@ const TransportServices = (props) => {
                   format="DD.MM.YYYY"
                   style={{ marginLeft: '1em', display: 'inline-flex' }}
                   onChange={onRangeChange}
-                  defaultValue={[dayjs().subtract(2, 'week'), dayjs()]}
+                  defaultValue={[dayjs().subtract(5, 'week'), dayjs()]}
                 />
               </>
             ) : null}

@@ -5,6 +5,8 @@ import {
   ydxSuggestMaps,
   zbrtLastMileDeliveryApplication,
   zbrtLastMileDeliveryApplications,
+  zbrtLastMileDeliveryApplicationRoute,
+  zbrtLastMileDeliveryApplicationRoutes,
 } from '@/pages/brt-portal/services/zbrt';
 import { gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import { DeleteOutlined } from '@ant-design/icons';
@@ -253,8 +255,6 @@ const ContainerDrawerDeliveryData = (props) => {
           setContactNamePoint4(resp.data?.all_data?.point4?.contactName);
           setContactPhonePoint4(resp.data?.all_data?.point4?.contactPhone);
           setDowntimePoint4(resp.data?.all_data?.point4?.downtime);
-          setRoute(resp.data?.route);
-          setRoutes(resp.data?.routes);
           setMatrix(resp.data?.matrix);
           setAllData(resp.data?.all_data);
           setDelivery(resp.data?.delivery);
@@ -270,6 +270,26 @@ const ContainerDrawerDeliveryData = (props) => {
           else if (resp.data?.cargoes.length > 0) setIncome(resp.data?.cargoes[0].income);
           else setIncome(0);
           console.log(formItems);
+        })
+        .then((resp) => {
+              zbrtLastMileDeliveryApplicationRoute({
+                account_id: selectedApplication.account_id,
+                method: 'GET',
+                application_id: selectedApplication.id,
+              })
+            .then((resp) => {
+		    console.log("zbrtLastMileDeliveryApplicationRoute resp: ", resp);
+                    setRoute(resp.data?.route);
+             });
+              zbrtLastMileDeliveryApplicationRoutes({
+                account_id: selectedApplication.account_id,
+                method: 'GET',
+                application_id: selectedApplication.id,
+              })
+            .then((resp) => {
+		    console.log("zbrtLastMileDeliveryApplicationRoutes resp: ", resp);
+                    setRoutes(resp.data?.routes);
+             });
         })
         .catch(() => console.log('Oops zbrtLastMileDeliveryApplications errors!'));
       // setContainersState();
