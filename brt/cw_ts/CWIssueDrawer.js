@@ -83,8 +83,6 @@ const CWIssueDrawer = ({
   requestData,
   isCWDrawerVisible,
   setIsCWDrawerVisible,
-  ATW_Target_Options,
-  ATW_Income_Options,
   //  setIsRequestDetailsDrawerVisible,
   onisCWDrawerVisible,
   SetAppListState,

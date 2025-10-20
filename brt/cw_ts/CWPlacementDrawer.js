@@ -40,8 +40,8 @@ const CWPlacementDrawer = ({
   requestData,
   isCWDrawerVisible,
   setIsCWDrawerVisible,
-  ATW_Target_Options,
-  ATW_Income_Options,
+  ATWTargetOptions,
+  ATWIncomeOptions,
   //  setIsRequestDetailsDrawerVisible,
   onisCWDrawerVisible,
   SetAppListState,
@@ -790,7 +790,7 @@ const CWPlacementDrawer = ({
                     <Select
                       //          ref={refDatePicker}
                       disabled={disabled}
-                      options={ATW_Income_Options}
+                      options={ATWIncomeOptions}
                       onChange={(e) => {
                         setIncomeType(e);
                         console.log('cntSelectedDataIm70: ', cntSelectedDataIm70);
@@ -1054,7 +1054,7 @@ const CWPlacementDrawer = ({
                     <Select
                       disabled={disabled}
                       //          ref={refDatePicker}
-                      options={ATW_Target_Options}
+                      options={ATWTargetOptions}
                     />
                   </Form.Item>
                   <Form.Item name="comment">

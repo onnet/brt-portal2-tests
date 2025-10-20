@@ -107,7 +107,7 @@ const CWPlacement = (props) => {
   dayjs.extend(utc);
   dayjs.extend(timezone);
 
-  const ATW_Target_Options = [
+  const ATWTargetOptions = [
     {
       value: 'long_storage',
       label: formatMessage({
@@ -142,7 +142,7 @@ const CWPlacement = (props) => {
     },
   ];
 
-  const ATW_Income_Options = [
+  const ATWIncomeOptions = [
     {
       value: 'moving_from_covw_tsw',
       label: formatMessage({
@@ -357,10 +357,10 @@ const CWPlacement = (props) => {
       key: 'income_type',
       align: 'center',
       render: (text, record) => {
-        const localATW_Income_Options = ATW_Income_Options.filter(
+        const localATWIncomeOptions = ATWIncomeOptions.filter(
           (val) => val.key === record.values.income_type,
         );
-        if (localATW_Income_Options.length > 0) return localATW_Income_Options[0].label;
+        if (localATWIncomeOptions.length > 0) return localATWIncomeOptions[0].label;
         else return record.values.income_type;
       },
     },
@@ -372,11 +372,10 @@ const CWPlacement = (props) => {
       key: 'purpose',
       align: 'center',
       render: (text, record) => {
-        ATW_Target_Options;
-        const localATW_Target_Options = ATW_Target_Options.filter(
+        const localATWTargetOptions = ATWTargetOptions.filter(
           (val) => val.key === record.values.purpose,
         );
-        if (localATW_Target_Options.length > 0) return localATW_Target_Options[0].label;
+        if (localATWTargetOptions.length > 0) return localATWTargetOptions[0].label;
         else return record.values.purpose;
       },
     },
@@ -574,8 +573,8 @@ const CWPlacement = (props) => {
               isCWDrawerVisible={isCWDrawerVisible}
               setIsCWDrawerVisible={setIsCWDrawerVisible}
               onisCWDrawerVisible={onisCWDrawerVisible}
-              ATW_Target_Options={ATW_Target_Options}
-              ATW_Income_Options={ATW_Income_Options}
+              ATWTargetOptions={ATWTargetOptions}
+              ATWIncomeOptions={ATWIncomeOptions}
               SetAppListState={SetAppListState}
               isCWLogDrawerVisible={isCWLogDrawerVisible}
               setIsCWLogDrawerVisible={setIsCWLogDrawerVisible}
