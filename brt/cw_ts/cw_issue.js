@@ -20,7 +20,7 @@ import CWRemovalDrawer from './CWIssueDrawer';
 
 const { RangePicker } = DatePicker;
 
-const cw_issue = (props) => {
+const CWIssue = (props) => {
   const { dispatch, settings, kz_account, child_account, brt_child_account } = props;
   const { formatMessage } = useIntl();
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
@@ -611,4 +611,4 @@ export default connect(
     brt_child_account,
     settings,
   }),
-)(cw_issue);
+)(CWIssue);
