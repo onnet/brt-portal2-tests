@@ -226,6 +226,7 @@ export default {
   'brt.unstuff_demand': '确认集装箱拆箱申请',
   'brt.unstuff_prepared': '准备集装箱进行拆箱',
   'brt.unstuff_done': '完成集装箱拆箱申请',
+  'brt.partial_unstuff_done': '完成集装箱拆箱申请',
   'brt.unstuff_receive': '接收拆箱后的空集装箱',
   'brt.stuff_demand': '确认集装箱装箱申请',
   'brt.stuff_prepared': '准备集装箱进行装箱',
