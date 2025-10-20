@@ -20,7 +20,7 @@ import CWPlacementDrawer from './CWPlacementDrawer';
 
 const { RangePicker } = DatePicker;
 
-const cw_placement = (props) => {
+const CWPlacement = (props) => {
   const { dispatch, settings, kz_account, child_account, brt_child_account } = props;
   const { formatMessage } = useIntl();
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
@@ -610,4 +610,4 @@ export default connect(
     brt_child_account,
     settings,
   }),
-)(cw_placement);
+)(CWPlacement);
