@@ -79,14 +79,16 @@ const cw_placement = (props) => {
       method: 'GET',
       created_to: dateToGregorian(createdTo.toDate()),
       created_from: dateToGregorian(createdFrom.toDate()),
-      type: 'placement',
+      application_type: 'placement',
     })
       .then((resp) => {
         console.log('zbrtCustomsWarehouseApplications resp: ', resp);
         setRequestData(false);
-        setDataSourceAppAll(resp.data);
+        const dataFiltered = resp.data.filter(app =>
+          app.application_type === 'placement' || app.type === 'placement')
+        setDataSourceAppAll(dataFiltered);
         setDataSourceApp(
-          resp.data.filter(
+          dataFiltered.filter(
             (x) => !['deleted', 'canceled', 'error', 'closed'].includes(x.application_state),
           ),
         );

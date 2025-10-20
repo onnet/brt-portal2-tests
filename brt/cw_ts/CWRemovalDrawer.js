@@ -183,9 +183,11 @@ useEffect(() => {
             setUserSelectedLots(resp.data[0].lots);
             setUserSelectedLotsCount(userSelectedLots + 1);
             let Good = new Object();
-            Object.keys(resp.data[0].lots).map((lot) => {
-              Object.assign(Good, resp.data[0].lots[lot])
-            })
+            if(resp.data[0].lots) {
+              Object.keys(resp.data[0].lots).map((lot) => {
+                Object.assign(Good, resp.data[0].lots[lot])
+              })
+            }
             setUserSelectedGoodsKeys(Good);
             setUserSelectedGoodsKeysCount(Object.keys(Good).length);
             setDisabled(true);
@@ -376,7 +378,7 @@ useEffect(() => {
       declaration_pdf_file_name: uplPDFFile?.name,
       declaration_pdf_file_type: uplPDFFile?.type,
       declaration_pdf_file_base64: base64PDF,
-      type: 'removal',
+      application_type: 'removal',
     };
     console.log('DataBag: ', DataBag);
     var account_id_check = kz_account?.data?.id;
@@ -388,7 +390,7 @@ useEffect(() => {
       method: 'PUT',
       account_id: account_id_check,
       owner_id: kz_account?.data?.id,
-      type: 'removal',
+      application_type: 'removal',
       data: DataBag,
     })
       .then(() => {
