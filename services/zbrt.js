@@ -1164,6 +1164,25 @@ export function ydxAPIMaps(params) {
   return kzRequest(`${accountsUrl(params)}/ydx/apimaps?${params.query_string}`, params);
 }
 
+export function zbrtLastMileDeliveryApplication(params) {
+  if (params.application_id) {
+    return kzRequest(
+      `${accountsUrl(params)}/zbrt_last_mile_delivery_applications/${params.application_id}`,
+      params,
+    );
+  }
+  else if (params.created_to && params.created_from && params.order_by) {
+    return kzRequest(
+      `${accountsUrl(params)}/zbrt_last_mile_delivery_applications?created_to=${
+        params.created_to
+      }&created_from=${params.created_from}&order_by=${params.order_by}`,
+      params,
+    );
+  } else {
+    return kzRequest(`${accountsUrl(params)}/zbrt_last_mile_delivery_applications`, params);
+  }
+}
+
 export function zbrtLastMileDeliveryApplications(params) {
   if (params.method === 'PUT' || params.method === 'POST') {
     return kzRequest(`${accountsUrl(params)}/zbrt_last_mile_delivery_applications`, params);
@@ -1178,9 +1197,16 @@ export function zbrtLastMileDeliveryApplications(params) {
   }
 }
 
-export function zbrtLastMileDeliveryApplication(params) {
+export function zbrtLastMileDeliveryApplicationRoute(params) {
   return kzRequest(
-    `${accountsUrl(params)}/zbrt_last_mile_delivery_applications/${params.application_id}`,
+    `${accountsUrl(params)}/zbrt_last_mile_delivery_applications/${params.application_id}/route`,
+    params,
+  );
+}
+
+export function zbrtLastMileDeliveryApplicationRoutes(params) {
+  return kzRequest(
+    `${accountsUrl(params)}/zbrt_last_mile_delivery_applications/${params.application_id}/routes`,
     params,
   );
 }
