@@ -509,7 +509,7 @@ export default {
   'core.transport_services.Client': 'Клиент',
   'core.transport_services.ProductionAddress': 'Адрес постановки',
   'core.transport_services.UnloadingAddress': 'Адрес разгрузки (загрузки) или Перевозка КТК',
-  'core.transport_services.SubmissionTime': 'Время подачи a/м под погрузку/выгрузку',
+  'core.transport_services.SubmissionTime': 'Время подачи',
   'core.transport_services.ContainerDeliveryAddress': 'Адрес сдачи контейнера',
   'core.transport_services.ContainerDeliveryStok': 'Сток сдачи контейнера',
   'core.transport_services.AdvancedDeliveryAddress': 'Дополнительный адрес выгрузки',

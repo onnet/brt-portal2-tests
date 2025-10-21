@@ -622,7 +622,7 @@ export default {
   'core.transport_services.Client': 'Client',
   'core.transport_services.ProductionAddress': 'Production Address',
   'core.transport_services.UnloadingAddress': 'Unloading (uploading) Address or Container Transfer',
-  'core.transport_services.SubmissionTime': 'Track Submission Time for load/unload',
+  'core.transport_services.SubmissionTime': 'Truck submission time',
   'core.transport_services.ContainerDeliveryAddress': 'Container Delivery Address',
   'core.transport_services.ContainerDeliveryStok': 'Container Delivery Stok',
   'core.transport_services.AdvancedDeliveryAddress': 'Advanced Unloading Address',
