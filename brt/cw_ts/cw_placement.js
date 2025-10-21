@@ -1,6 +1,6 @@
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
-import { InfoCircleOutlined, PlusCircleOutlined, ZoomInOutlined, } from '@ant-design/icons';
+import { InfoCircleOutlined, PlusCircleOutlined, ZoomInOutlined } from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
 import { App, Button, Card, DatePicker, Radio, Table, Tooltip } from 'antd';
 import dayjs from 'dayjs';
@@ -13,8 +13,8 @@ import { connect, history, useIntl } from 'umi';
 import { ztsCustomsWarehouseApplications } from '../../services/zts';
 import PageContainerExtra from '../components/PageContainerExtra';
 import PageContainerSubTitle from '../components/PageContainerSubTitle';
-import CWLogDrawer from './CWLogDrawer';
 import styles from '../style.less';
+import CWLogDrawer from './CWLogDrawer';
 
 import CWPlacementDrawer from './CWPlacementDrawer';
 
@@ -84,8 +84,9 @@ const CWPlacement = (props) => {
       .then((resp) => {
         console.log('zbrtCustomsWarehouseApplications resp: ', resp);
         setRequestData(false);
-        const dataFiltered = resp.data.filter(app =>
-          app.application_type === 'placement' || app.type === 'placement')
+        const dataFiltered = resp.data.filter(
+          (app) => app.application_type === 'placement' || app.type === 'placement',
+        );
         setDataSourceAppAll(dataFiltered);
         setDataSourceApp(
           dataFiltered.filter(
@@ -447,9 +448,9 @@ const CWPlacement = (props) => {
       render: (text, record) => (
         <Tooltip
           title={formatMessage({
-                  id: 'core.Details',
-                  defaultMessage: 'Details',
-                })}
+            id: 'core.Details',
+            defaultMessage: 'Details',
+          })}
         >
           <InfoCircleOutlined
             style={{ color: settings.primaryColor, marginLeft: '1em' }}

@@ -1,14 +1,14 @@
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import {
   CloseCircleOutlined,
+  DeleteOutlined,
   EditOutlined,
   InfoCircleOutlined,
   PercentageOutlined,
   PlusCircleOutlined,
-  TruckOutlined,
-  DeleteOutlined,
   ShoppingCartOutlined,
   TableOutlined,
+  TruckOutlined,
 } from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
 import { Button, Card, DatePicker, Flex, Popconfirm, Radio, Table, Tooltip, message } from 'antd';
@@ -24,7 +24,6 @@ import { useMediaQuery } from 'react-responsive';
 import { getDvaApp } from 'umi';
 import {
   zbrtLastMileDeliveryApplication,
-  chomboApiApplicationsList,
   zbrtLastMileDeliveryApplications,
 } from '../../services/zbrt'; // Поменять на другой запрос
 import DownloadDeliveryXLSX from '../components/DownloadDeliveryXLSX';
@@ -75,7 +74,8 @@ const TransportServices = (props) => {
   const [isApplicationHistoryDrawerVisible, setIsApplicationHistoryDrawerVisible] = useState(false);
 
   const [chomboApplicationsList, setChomboApplicationsList] = useState(false);
-  const [isDrawerVisibleChomboApplicationsList, setIsDrawerVisibleChomboApplicationsList] = useState(false);
+  const [isDrawerVisibleChomboApplicationsList, setIsDrawerVisibleChomboApplicationsList] =
+    useState(false);
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
 
@@ -397,7 +397,7 @@ const TransportServices = (props) => {
 
   const onDrawerCloseChomboApplicationsList = () => {
     setIsDrawerVisibleChomboApplicationsList(false);
-//    setChomboApplicationsList(false);
+    //    setChomboApplicationsList(false);
   };
 
   function SetAppListState() {
@@ -565,32 +565,34 @@ const TransportServices = (props) => {
       render: (text, record) => {
         if (record.application_state !== 'request' && record.application_state !== 'in_work') {
           return (
-	  <Flex>
-            <Tooltip
-              title={formatMessage({
-                id: 'core.transport_services.TTEditPayment',
-                defaultMessage: 'Edit payment',
-              })}
-            >
-              <span style={{ color: redux_state.settings.primaryColor, cursor: 'pointer' }}>
-                {record.all_data?.container
-                  ? <span>
-			{record.all_data?.container}
-              <span style={{ color: settings.primaryColor, marginLeft: '0.3em' }}>
-		  (<TableOutlined style={{ color: settings.primaryColor }} />)
-	  </span>
-		    </span>
-                  : record.all_data?.cargo
-                  ? <span>
-			{record.all_data?.cargo}
-              <span style={{ color: settings.primaryColor, marginLeft: '0.3em' }}>
-		  (<ShoppingCartOutlined style={{ color: settings.primaryColor }} />)
-	       </span>
-		   </span>
-                  : ''}
-              </span>
-            </Tooltip>
-		  </Flex>
+            <Flex>
+              <Tooltip
+                title={formatMessage({
+                  id: 'core.transport_services.TTEditPayment',
+                  defaultMessage: 'Edit payment',
+                })}
+              >
+                <span style={{ color: redux_state.settings.primaryColor, cursor: 'pointer' }}>
+                  {record.all_data?.container ? (
+                    <span>
+                      {record.all_data?.container}
+                      <span style={{ color: settings.primaryColor, marginLeft: '0.3em' }}>
+                        (<TableOutlined style={{ color: settings.primaryColor }} />)
+                      </span>
+                    </span>
+                  ) : record.all_data?.cargo ? (
+                    <span>
+                      {record.all_data?.cargo}
+                      <span style={{ color: settings.primaryColor, marginLeft: '0.3em' }}>
+                        (<ShoppingCartOutlined style={{ color: settings.primaryColor }} />)
+                      </span>
+                    </span>
+                  ) : (
+                    ''
+                  )}
+                </span>
+              </Tooltip>
+            </Flex>
           );
         } else {
           return record.all_data?.container
@@ -641,9 +643,9 @@ const TransportServices = (props) => {
       onCell: (record) => {
         return {
           onClick: () => {
-		  console.log("IAM onCell onClick record: ", record);
-                  setSelectedRecordApplicationHistory(record);
-		  setIsApplicationHistoryDrawerVisible(true);
+            console.log('IAM onCell onClick record: ', record);
+            setSelectedRecordApplicationHistory(record);
+            setIsApplicationHistoryDrawerVisible(true);
           },
         };
       },
@@ -853,37 +855,35 @@ const TransportServices = (props) => {
     {
       //title: formatMessage({ id: 'core.Delete', defaultMessage: 'Delete' }),
       key: 'delete',
-      render: (text, record) => ( 
-          <Tooltip
+      render: (text, record) => (
+        <Tooltip
+          title={formatMessage({
+            id: 'core.transport_services.DeleteApp',
+            defaultMessage: 'Delete Application',
+          })}
+        >
+          <Popconfirm
             title={formatMessage({
               id: 'core.transport_services.DeleteApp',
               defaultMessage: 'Delete Application',
             })}
+            description={formatMessage({
+              id: 'core.transport_services.DeleteAppConfirm',
+              defaultMessage: 'Are you ',
+            })}
+            onConfirm={() => deleteApplication(record)}
+            okText={formatMessage({
+              id: 'core.transport_services.Delete',
+              defaultMessage: 'Yes, Delete!',
+            })}
+            cancelText={formatMessage({
+              id: 'core.No',
+              defaultMessage: 'No',
+            })}
           >
-            <Popconfirm
-              title={formatMessage({
-                id: 'core.transport_services.DeleteApp',
-                defaultMessage: 'Delete Application',
-              })}
-              description={formatMessage({
-                id: 'core.transport_services.DeleteAppConfirm',
-                defaultMessage: 'Are you ',
-              })}
-              onConfirm={() => deleteApplication(record)}
-              okText={formatMessage({
-                id: 'core.transport_services.Delete',
-                defaultMessage: 'Yes, Delete!',
-              })}
-              cancelText={formatMessage({
-                id: 'core.No',
-                defaultMessage: 'No',
-              })}
-            >
-              <DeleteOutlined
-                style={{ color: settings.primaryColor, marginLeft: '1em' }}
-              />
-            </Popconfirm>
-          </Tooltip>
+            <DeleteOutlined style={{ color: settings.primaryColor, marginLeft: '1em' }} />
+          </Popconfirm>
+        </Tooltip>
       ),
       hidden: false,
     },

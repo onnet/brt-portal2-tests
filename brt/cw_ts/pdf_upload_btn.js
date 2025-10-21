@@ -1,6 +1,6 @@
-import { CheckCircleOutlined, CloseCircleOutlined, UploadOutlined } from '@ant-design/icons';
-import { Button, Checkbox, Flex, Form, message, Radio, Spin, Upload } from 'antd';
-import { useEffect, useState } from 'react';
+import { UploadOutlined } from '@ant-design/icons';
+import { Button, Checkbox, Flex, Form, message, Upload } from 'antd';
+import { useState } from 'react';
 import { connect, useIntl } from 'umi';
 //import { zbrtCustomsWarehouseCrypto } from '../../services/zbrt';
 //import FileSignatureCryptoPro from './cryptopro_sign';
@@ -120,7 +120,6 @@ const PdfUploadBtn = ({
           />
         </Flex>
       )}
-
     </Flex>
   );
 };

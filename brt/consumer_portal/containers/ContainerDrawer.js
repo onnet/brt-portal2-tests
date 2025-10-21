@@ -1,9 +1,9 @@
-import dayjs from 'dayjs';
-import { zbrtLedgersByCnt, zbrtLedgersPredictionsByCnt, } from '@/pages/brt-portal/services/zbrt';
+import { zbrtLedgersByCnt, zbrtLedgersPredictionsByCnt } from '@/pages/brt-portal/services/zbrt';
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
-import { Card, Collapse, Drawer, Table, Timeline, DatePicker } from 'antd';
+import { Card, Collapse, DatePicker, Drawer, Timeline } from 'antd';
+import dayjs from 'dayjs';
 import * as _ from 'lodash';
 import { Fragment, useEffect, useState } from 'react';
 import Moment from 'react-moment';
@@ -162,7 +162,7 @@ const ContainerDrawer = (props) => {
   const collapseItem2 = selectedContainer?.id?.startsWith('cnt-')
     ? {
         key: '4',
-        label:  `${formatMessage({
+        label: `${formatMessage({
           id: 'core.Container_services_cost_predictions',
           defaultMessage: 'Container services cost predictions',
         })} *`,
@@ -170,17 +170,18 @@ const ContainerDrawer = (props) => {
           <Card hoverable className={styles.card} {...cardProps} key="cntservicespredictions">
             <Card.Meta
               description={
-		      <>
-                <ContainerServicesCostPredictions
-                  getLedgersFun={zbrtLedgersPredictionsByCnt}
-                  predictionDate={predictionDate}
-                  selectedContainer={selectedContainer}
-                />
-		      <span>
-		      (*) Указанная стоимость услуг является ориентировочной и подлежит корректировке на дату завершения оказания услуги,
-		      с учетом оказанных услуг, не отображенных в Личном кабинете. За уточнением расчетов обращайтесь в Клиентский отдел.
-		      </span>
-		      </>
+                <>
+                  <ContainerServicesCostPredictions
+                    getLedgersFun={zbrtLedgersPredictionsByCnt}
+                    predictionDate={predictionDate}
+                    selectedContainer={selectedContainer}
+                  />
+                  <span>
+                    (*) Указанная стоимость услуг является ориентировочной и подлежит корректировке
+                    на дату завершения оказания услуги, с учетом оказанных услуг, не отображенных в
+                    Личном кабинете. За уточнением расчетов обращайтесь в Клиентский отдел.
+                  </span>
+                </>
               }
             />
           </Card>
@@ -226,30 +227,29 @@ const ContainerDrawer = (props) => {
         ),
       };
 
-
-//  const collapseItem2 = {
-//    key: '2',
-//    label: formatMessage({
-//      id: 'core.Container_services',
-//      defaultMessage: 'Container services',
-//    }),
-//    children: (
-//      <Card hoverable className={styles.card} {...cardProps} key="cntservices">
-//        <Card.Meta
-//          description={
-//            <Table
-//              dataSource={cntLedgers}
-//              columns={columns}
-//              pagination={false}
-//              rowKey={(record) => record.source?.id + record.metadata?.rate_jobj?.nomenclature_key}
-//              showHeader
-//              size="small"
-//            />
-//          }
-//        />
-//      </Card>
-//    ),
-//  };
+  //  const collapseItem2 = {
+  //    key: '2',
+  //    label: formatMessage({
+  //      id: 'core.Container_services',
+  //      defaultMessage: 'Container services',
+  //    }),
+  //    children: (
+  //      <Card hoverable className={styles.card} {...cardProps} key="cntservices">
+  //        <Card.Meta
+  //          description={
+  //            <Table
+  //              dataSource={cntLedgers}
+  //              columns={columns}
+  //              pagination={false}
+  //              rowKey={(record) => record.source?.id + record.metadata?.rate_jobj?.nomenclature_key}
+  //              showHeader
+  //              size="small"
+  //            />
+  //          }
+  //        />
+  //      </Card>
+  //    ),
+  //  };
 
   const collapseItems = [collapseItem1, collapseItem2];
 

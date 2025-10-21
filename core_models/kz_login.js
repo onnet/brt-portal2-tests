@@ -1,7 +1,12 @@
 import { history } from '@umijs/max';
 
 import { getDvaApp } from 'umi';
-import { authTokenRelogin, checkCurrentAuthToken, kz_user_auth, zkeycloak_auth_callback } from '../services/kazoo';
+import {
+  authTokenRelogin,
+  checkCurrentAuthToken,
+  kz_user_auth,
+  zkeycloak_auth_callback,
+} from '../services/kazoo';
 
 export function setUserLogin(payload) {
   return localStorage.setItem('userLogin', JSON.stringify(payload));

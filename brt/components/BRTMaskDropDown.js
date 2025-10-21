@@ -1,5 +1,5 @@
 import { DownOutlined, UserOutlined } from '@ant-design/icons';
-import { Button, Dropdown, App } from 'antd';
+import { App, Button, Dropdown } from 'antd';
 import { connect, history, useIntl } from 'umi';
 
 const BRTMaskDropDown = (props) => {
@@ -114,4 +114,3 @@ export default connect(({ brt_child_account, child_account, child_brief_users, k
   child_brief_users,
   kz_account,
 }))(BRTMaskDropDown);
-

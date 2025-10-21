@@ -4,9 +4,9 @@ import {
   ydxRouteMaps,
   ydxSuggestMaps,
   zbrtLastMileDeliveryApplication,
-  zbrtLastMileDeliveryApplications,
   zbrtLastMileDeliveryApplicationRoute,
   zbrtLastMileDeliveryApplicationRoutes,
+  zbrtLastMileDeliveryApplications,
 } from '@/pages/brt-portal/services/zbrt';
 import { gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import { DeleteOutlined } from '@ant-design/icons';
@@ -272,24 +272,22 @@ const ContainerDrawerDeliveryData = (props) => {
           console.log(formItems);
         })
         .then((resp) => {
-              zbrtLastMileDeliveryApplicationRoute({
-                account_id: selectedApplication.account_id,
-                method: 'GET',
-                application_id: selectedApplication.id,
-              })
-            .then((resp) => {
-		    console.log("zbrtLastMileDeliveryApplicationRoute resp: ", resp);
-                    setRoute(resp.data?.route);
-             });
-              zbrtLastMileDeliveryApplicationRoutes({
-                account_id: selectedApplication.account_id,
-                method: 'GET',
-                application_id: selectedApplication.id,
-              })
-            .then((resp) => {
-		    console.log("zbrtLastMileDeliveryApplicationRoutes resp: ", resp);
-                    setRoutes(resp.data?.routes);
-             });
+          zbrtLastMileDeliveryApplicationRoute({
+            account_id: selectedApplication.account_id,
+            method: 'GET',
+            application_id: selectedApplication.id,
+          }).then((resp) => {
+            console.log('zbrtLastMileDeliveryApplicationRoute resp: ', resp);
+            setRoute(resp.data?.route);
+          });
+          zbrtLastMileDeliveryApplicationRoutes({
+            account_id: selectedApplication.account_id,
+            method: 'GET',
+            application_id: selectedApplication.id,
+          }).then((resp) => {
+            console.log('zbrtLastMileDeliveryApplicationRoutes resp: ', resp);
+            setRoutes(resp.data?.routes);
+          });
         })
         .catch(() => console.log('Oops zbrtLastMileDeliveryApplications errors!'));
       // setContainersState();

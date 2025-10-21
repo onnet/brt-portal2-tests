@@ -3,7 +3,7 @@ import EditUserDrawer from '@/pages/brt-portal/components/UsersList/EditUserDraw
 import { errorConfig } from '@/requestErrorConfig';
 import { LinkOutlined, LogoutOutlined, UserOutlined } from '@ant-design/icons';
 import { history, useIntl } from '@umijs/max';
-import { Popconfirm, App } from 'antd';
+import { App, Popconfirm } from 'antd';
 import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useMediaQuery } from 'react-responsive';
@@ -35,9 +35,11 @@ export async function getInitialState() {
   console.log('App stored ts:', localZPortalBuildTS);
 
   if (APP_BUILD_TS > localZPortalBuildTS) {
-	  localStorage.setItem('zportal_build_ts', APP_BUILD_TS);
-          console.error('Inside app.tsx getInitialState - about to reload window because of zportal_build_ts');
-	  return window.location.reload(true);
+    localStorage.setItem('zportal_build_ts', APP_BUILD_TS);
+    console.error(
+      'Inside app.tsx getInitialState - about to reload window because of zportal_build_ts',
+    );
+    return window.location.reload(true);
   }
 
   let defaultSettings_add = {};
@@ -334,15 +336,14 @@ export const request = {
   ...errorConfig,
 };
 
-window.addEventListener('error', e => {
+window.addEventListener('error', (e) => {
   console.log('outside EventListener error catch:', e.message);
   console.log('outside EventListener error test:', /Loading chunk [\d]+ failed/.test(e.message));
   if (/Loading chunk [\d]+ failed/.test(e.message)) {
     if (!sessionStorage.getItem('chunkErrorPageReloaded')) {
-        sessionStorage.setItem('chunkErrorPageReloaded', true)
-        console.error('Inside app.tsx outside EventListener - about to reload window');
-        window.location.reload(true);
-      }
+      sessionStorage.setItem('chunkErrorPageReloaded', true);
+      console.error('Inside app.tsx outside EventListener - about to reload window');
+      window.location.reload(true);
+    }
   }
 });
-

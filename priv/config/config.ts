@@ -156,7 +156,8 @@ export default defineConfig({
   requestRecord: {},
   exportStatic: {},
   extraBabelPlugins: [
-    ['module-resolver',
+    [
+      'module-resolver',
       {
         root: ['.'],
         alias: {
@@ -166,8 +167,8 @@ export default defineConfig({
         },
       },
     ],
-  //  ['transform-remove-console', { exclude: ['error', ], }],
-  //  ['transform-remove-console', { exclude: ['error', 'info', ], }],
-  //  ['transform-remove-console', false],
+    //  ['transform-remove-console', { exclude: ['error', ], }],
+    //  ['transform-remove-console', { exclude: ['error', 'info', ], }],
+    //  ['transform-remove-console', false],
   ],
 });

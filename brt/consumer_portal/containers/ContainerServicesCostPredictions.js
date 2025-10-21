@@ -22,34 +22,34 @@ const ContainerServicesCostPredictions = (props) => {
 
   useEffect(() => {
     if (kz_account.data) {
-        setFees(false);
-        setServicesLoading(true);
-        getLedgersFun({
-          account_id: kz_account.data.id,
-          cnt_id: selectedContainer.id,
-          out_ts: predictionDate ? dateToGregorian(predictionDate.toDate()) : null,
-          method: 'GET',
+      setFees(false);
+      setServicesLoading(true);
+      getLedgersFun({
+        account_id: kz_account.data.id,
+        cnt_id: selectedContainer.id,
+        out_ts: predictionDate ? dateToGregorian(predictionDate.toDate()) : null,
+        method: 'GET',
+      })
+        .then((resp) => {
+          console.log('getLedgersFun resp: ', resp);
+          setFees(
+            resp.data.sort(function (a, b) {
+              return (
+                (a.metadata?.rate_jobj?.date_start_ts
+                  ? a.metadata?.rate_jobj?.date_start_ts
+                  : a.period?.start) -
+                (b.metadata?.rate_jobj?.date_start_ts
+                  ? b.metadata?.rate_jobj?.date_start_ts
+                  : b.period?.start)
+              );
+            }),
+          );
+          setServicesLoading(false);
         })
-          .then((resp) => {
-            console.log('getLedgersFun resp: ', resp);
-            setFees(
-              resp.data.sort(function (a, b) {
-                return (
-                  (a.metadata?.rate_jobj?.date_start_ts
-                    ? a.metadata?.rate_jobj?.date_start_ts
-                    : a.period?.start) -
-                  (b.metadata?.rate_jobj?.date_start_ts
-                    ? b.metadata?.rate_jobj?.date_start_ts
-                    : b.period?.start)
-                );
-              }),
-            );
-            setServicesLoading(false);
-          })
-          .catch(() => {
-            console.log('Oops errors!');
-            setServicesLoading(false);
-          });
+        .catch(() => {
+          console.log('Oops errors!');
+          setServicesLoading(false);
+        });
     }
   }, [kz_account, selectedContainer, predictionDate]);
 

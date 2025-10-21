@@ -43,8 +43,8 @@ export function branchEndObjects(obj, acc) {
   for (const k in obj) {
     if (depthOf(obj[k]) > 1) {
       branchEndObjects(obj[k], acc);
-    } 
-     //else if (obj[k]?.nomenclature_key) acc.push(obj[k]);
+    }
+    //else if (obj[k]?.nomenclature_key) acc.push(obj[k]);
     if (obj[k]?.nomenclature_key) acc.push(obj[k]);
   }
   return acc;

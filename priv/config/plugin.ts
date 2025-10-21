@@ -20,7 +20,7 @@ export default (api: IApi) => {
       }
      });
      console.log('hello2 world from head');
-     `
+     `,
   ]);
 
   api.addHTMLMetas(() => [

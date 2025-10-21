@@ -587,7 +587,8 @@ export default {
   'core.customs_warehouse.Custom': 'Custom CSW',
   'core.customs_warehouse.requests': 'Customs Warehouse Requests',
   'core.customs_warehouse.add_new_request': 'Add new Customs Warehouse Application',
-  'core.customs_warehouse.add_new_request_placement': 'Add new Customs Warehouse Application Placement',
+  'core.customs_warehouse.add_new_request_placement':
+    'Add new Customs Warehouse Application Placement',
   'core.customs_warehouse.add_new_request_removal': 'Add new Customs Warehouse Application Removal',
   'core.customs_warehouse.OR': 'OR',
   'core.customs_warehouse.data_confirm': 'I confirm the accuracy of the data provided',
