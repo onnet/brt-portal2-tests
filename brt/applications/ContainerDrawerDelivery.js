@@ -468,6 +468,7 @@ const ContainerDrawerDeliveryData = (props) => {
       length: e.container.cnt_length,
       created: e.created,
       discharge_event_timestamp: e.container.discharge_event_timestamp,
+      cargo_type: 'cnt',
     };
     let container = cntSelectedData;
     container.push(data);
@@ -493,13 +494,14 @@ const ContainerDrawerDeliveryData = (props) => {
   const onCrgSelect = (e) => {
     console.log(e);
     const data = {
-      name: e.load.cnt_name,
+      name: e.load.load_name,
       id: e.id,
       key: e.id,
       weight: e.load.gross_weight,
       qty: e.load.qty,
       created: e.created,
       discharge_event_timestamp: e.discharge_event_timestamp,
+      cargo_type: 'cargo',
     };
     let cargo = crgSelectedData;
     cargo.push(data);

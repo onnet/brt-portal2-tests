@@ -1213,12 +1213,12 @@ export function zbrtLastMileDeliveryApplicationRoutes(params) {
 
 export function chomboApiApplicationsList(params) {
   return kzRequest(
-    `${accountsUrl( params,)}/chombo/transportations`, params);
+    `${accountsUrl(params)}/chombo/transportations`, params);
 }
 
 export function chomboApiApplication(params) {
   return kzRequest(
-    `${accountsUrl( params,)}/chombo/transportation/${params.application_id}`, params);
+    `${accountsUrl(params)}/chombo/transportation/${params.application_id}`, params);
 }
 
 export function zbrtTgbot(params) {
