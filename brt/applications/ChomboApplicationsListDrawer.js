@@ -16,6 +16,7 @@ const ChomboApplicationsListDrawer = (props) => {
     settings,
     kz_account,
     child_account,
+    authority,
     title,
     onDetailsDrawerClose,
     isDetailsDrawerVisible,
@@ -127,7 +128,7 @@ const ChomboApplicationsListDrawer = (props) => {
           </Popconfirm>
         </Tooltip>
       ),
-      hidden: false,
+      hidden: !authority?.currentAuthority?.includes('show_tech_details'),
     },
   ];
 
@@ -234,8 +235,9 @@ const ChomboApplicationsListDrawer = (props) => {
   );
 };
 
-export default connect(({ settings, kz_account, child_account }) => ({
+export default connect(({ settings, kz_account, child_account, authority }) => ({
   settings,
   kz_account,
   child_account,
+  authority,
 }))(ChomboApplicationsListDrawer);

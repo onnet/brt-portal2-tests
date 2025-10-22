@@ -897,7 +897,7 @@ const TransportServices = (props) => {
           </Popconfirm>
         </Tooltip>
       ),
-      hidden: false,
+      hidden: !authority?.currentAuthority?.includes('show_tech_details'),
     },
   ];
 
