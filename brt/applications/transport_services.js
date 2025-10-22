@@ -668,6 +668,7 @@ const TransportServices = (props) => {
           },
         };
       },
+      ellipsis: true,
     },
     {
       title: formatMessage({
@@ -687,6 +688,7 @@ const TransportServices = (props) => {
           },
         };
       },
+      ellipsis: true,
     },
     {
       title: formatMessage({
@@ -715,6 +717,7 @@ const TransportServices = (props) => {
         }
       },
       align: 'center',
+      ellipsis: true,
     },
     {
       title: formatMessage({
@@ -737,6 +740,7 @@ const TransportServices = (props) => {
         record.delete_mark ? 'textRed' : 'textBlack';
       },
       align: 'center',
+      ellipsis: true,
     },
     {
       title: formatMessage({ id: 'core.transport_services.Client', defaultMessage: 'Client' }),
@@ -766,12 +770,14 @@ const TransportServices = (props) => {
         </Button>
       ),
       hidden: clientShow,
+      ellipsis: true,
     },
     {
       title: formatMessage({
         id: 'core.transport_services.SubmissionTime',
         defaultMessage: 'Submission Time',
       }),
+      ellipsis: true,
       key: 'timeStart',
       render: (text, record) => (
         <>
@@ -790,6 +796,7 @@ const TransportServices = (props) => {
         record.delete_mark ? 'textRed' : 'textBlack';
       },
       align: 'center',
+      ellipsis: true,
     },
     {
       title: formatMessage({
@@ -807,6 +814,7 @@ const TransportServices = (props) => {
           return record.all_data?.point1?.name;
         }
       },
+      ellipsis: true,
     },
     {
       title: formatMessage({
@@ -824,6 +832,7 @@ const TransportServices = (props) => {
           return record.all_data?.point2?.name;
         }
       },
+      ellipsis: true,
     },
     {
       title: formatMessage({
@@ -834,6 +843,7 @@ const TransportServices = (props) => {
       render: (text, record) => {
         return record.all_data?.point3?.name;
       },
+      ellipsis: true,
     },
     {
       title: formatMessage({
@@ -851,6 +861,7 @@ const TransportServices = (props) => {
           return record.all_data?.point4?.name;
         }
       },
+      ellipsis: true,
     },
     /*    {
       title: formatMessage({ id: 'core.Weight', defaultMessage: 'Weight' }),
@@ -866,6 +877,7 @@ const TransportServices = (props) => {
       title: formatMessage({ id: 'core.Comment', defaultMessage: 'Comment' }),
       key: 'comment',
       render: (text, record) => record.all_data?.comment || '',
+      ellipsis: true,
     },
     {
       title: formatMessage({
@@ -883,6 +895,7 @@ const TransportServices = (props) => {
             null,
       sorter: (a, b) => a.modified - b.modified,
       align: 'center',
+      ellipsis: true,
     },
     {
       title: formatMessage({ id: 'core.Id', defaultMessage: 'Id' }),
@@ -1318,7 +1331,7 @@ const TransportServices = (props) => {
           pagination={false}
           showHeader
           size="small"
-          scroll={{ x: true }}
+          // scroll={{ x: true }}
           key="transport_services_table"
           rowKey={(record) => `request_${record.id}`}
           columns={columns_applications}
