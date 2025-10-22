@@ -1348,7 +1348,7 @@ const TransportServices = (props) => {
                   pagination={false}
                   //    showHeader
                   size="small"
-               //   scroll={{ x: true }}
+                  //   scroll={{ x: true }}
                   key={`container_${record.id}`}
                   rowKey={(record) => `request_${record.id}`}
                   dataSource={record.containers?.length > 0 ? record.containers.slice(0, 1) : []}
