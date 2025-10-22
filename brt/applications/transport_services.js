@@ -607,11 +607,37 @@ const TransportServices = (props) => {
             </Flex>
           );
         } else {
-          return record.all_data?.container
-            ? record.all_data?.container
-            : record.all_data?.cargo
-            ? record.all_data?.cargo
-            : '';
+          return (
+            <Flex>
+              {record.all_data?.container ? (
+                <span>
+                  <span
+                    style={{
+                      fontSize: 'smaller',
+                      marginRight: '0.3em',
+                    }}
+                  >
+                    <ShoppingCartOutlined style={{ color: settings.primaryColor }} />
+                  </span>
+                  {record.all_data?.container}
+                </span>
+              ) : record.all_data?.cargo ? (
+                <span>
+                  <span
+                    style={{
+                      fontSize: 'smaller',
+                      marginRight: '0.3em',
+                    }}
+                  >
+                    <ShoppingCartOutlined style={{ color: settings.primaryColor }} />
+                  </span>
+                  {record.all_data?.cargo}
+                </span>
+              ) : (
+                ''
+              )}
+            </Flex>
+          );
         }
       },
       align: 'center',
@@ -801,6 +827,16 @@ const TransportServices = (props) => {
     },
     {
       title: formatMessage({
+        id: 'core.transport_services.AdvancedDeliveryAddress',
+        defaultMessage: 'Advanced unloading address',
+      }),
+      key: 'adv_container_delivery_address',
+      render: (text, record) => {
+        return record.all_data?.point3?.name;
+      },
+    },
+    {
+      title: formatMessage({
         id: 'core.transport_services.ContainerDeliveryAddress',
         defaultMessage: 'Container delivery address',
       }),
@@ -826,16 +862,6 @@ const TransportServices = (props) => {
       key: 'cnt_length',
       render: (text, record) => record.all_data?.truckLength,
     }, */
-    {
-      title: formatMessage({
-        id: 'core.transport_services.AdvancedDeliveryAddress',
-        defaultMessage: 'Advanced unloading address',
-      }),
-      key: 'adv_container_delivery_address',
-      render: (text, record) => {
-        return record.all_data?.point3?.name;
-      },
-    },
     {
       title: formatMessage({ id: 'core.Comment', defaultMessage: 'Comment' }),
       key: 'comment',

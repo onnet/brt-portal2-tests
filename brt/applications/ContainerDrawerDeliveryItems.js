@@ -20,7 +20,9 @@ import {
   Row,
   Select,
   Space,
+  Steps,
   Table,
+  theme,
 } from 'antd';
 import dayjs from 'dayjs';
 import duration from 'dayjs/plugin/duration';
@@ -148,6 +150,120 @@ const Items = (props) => {
 
   const { formatMessage } = useIntl();
   const [disabled, setDisabled] = useState(false);
+
+  const [current, setCurrent] = useState(0);
+
+  const defineCurrentStep = () => {
+    console.log('defineCurrentStep current: ', current);
+    console.log('defineCurrentStep applicationState: ', applicationState);
+    switch (applicationState) {
+      case 'request':
+        setCurrent(0);
+        break;
+      case 'in_work':
+        setCurrent(1);
+        break;
+      case 'export__':
+        setCurrent(2);
+        break;
+      case 'processing':
+        setCurrent(3);
+        break;
+      default:
+        setCurrent(3);
+    }
+    console.log('defineCurrentStep current: ', current);
+  };
+
+  const { token } = theme.useToken();
+
+  const steps = [
+    {
+      title: formatMessage({ id: 'core.ManagerComfirmPrice', defaultMessage: 'Confirm price' }),
+      content: (
+        <>
+          <Space direction="vertical">
+            <div>
+              {formatMessage({
+                id: 'core.Rate',
+                defaultMessage: 'Rate',
+              })}
+            </div>
+            <Form.Item name="income">
+              <Input
+                value={income}
+                onChange={(e) => {
+                  setIncome(e.target.value);
+                }}
+                disabled={!(applicationState === 'request')}
+              />
+            </Form.Item>
+          </Space>
+          <Space>
+            {formatMessage({
+              id: 'core.ManagerComfirmPrice',
+              defaultMessage: 'Confirm Price',
+            })}
+            <Checkbox
+              onChange={(e) => {
+                console.log('avoid_tolls: ', e.target.checked);
+                setManagerConfirmedPrice(e.target.checked);
+              }}
+              checked={managerConfirmedPrice}
+              disabled={!(applicationState === 'request')}
+            />
+          </Space>
+        </>
+      ),
+    },
+    {
+      title: formatMessage({ id: 'core.UserComfirmPrice', defaultMessage: 'Confirm order' }),
+      content: (
+        <>
+          <Space hidden={!(applicationState === 'in_work')}>
+            {formatMessage({
+              id: 'core.UserComfirmPrice',
+              defaultMessage: 'Confirm Request',
+            })}
+            <Checkbox
+              onChange={(e) => {
+                console.log('avoid_tolls: ', e.target.checked);
+                setUserConfirmedPrice(e.target.checked);
+              }}
+              checked={userConfirmedPrice}
+              disabled={!(applicationState === 'in_work')}
+            />
+          </Space>
+        </>
+      ),
+    },
+    {
+      title: formatMessage({
+        id: 'core.transport_services.TTDeliveryRequest',
+        defaultMessage: 'Send order',
+      }),
+      content: 'Last-content',
+    },
+    {
+      title: formatMessage({
+        id: 'core.transport_services.Request_in_propgress',
+        defaultMessage: 'Request in propgress',
+      }),
+      content: 'Order sent to delivery Service',
+    },
+  ];
+
+  const items = steps.map((item) => ({ key: item.title, title: item.title }));
+  const contentStyle = {
+    lineHeight: '260px',
+    textAlign: 'center',
+    color: token.colorTextTertiary,
+    backgroundColor: token.colorFillAlter,
+    borderRadius: token.borderRadiusLG,
+    border: `1px dashed ${token.colorBorder}`,
+    marginTop: 16,
+  };
+
   dayjs.extend(utc);
   dayjs.extend(timezone);
   dayjs.extend(duration);
@@ -173,6 +289,7 @@ const Items = (props) => {
     if (stateList.includes(applicationState)) {
       setDisabled(true);
     }
+    defineCurrentStep();
   }, [applicationState]);
 
   const downtimeOptions = [
@@ -262,13 +379,7 @@ const Items = (props) => {
 
   console.log('timeStart: ', timeStart);
   const date_now = dayjs();
-  //  const item1 = {
-  //    key: '1',
-  //    label: formatMessage({
-  //      id: 'core.Edit',
-  //      defaultMessage: 'Edit',
-  //    }),
-  //    children: (
+
   return (
     <Form
       form={formItems}
@@ -1047,6 +1158,16 @@ const Items = (props) => {
                   />
                 </Form.Item>
               </Space>
+            </Card>
+          </Col>
+          <Col span={24} hidden={applicationState === ''}>
+            <Card hoverable className={styles.card} {...cardProps}>
+              <>
+                <Steps current={current} items={items} />
+                <Flex wrap gap="middle" justify="center" align="center">
+                  {steps[current].content}
+                </Flex>
+              </>
             </Card>
           </Col>
           <Col span={24} hidden={applicationState === ''}>

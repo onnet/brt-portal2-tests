@@ -1,7 +1,7 @@
 import { chomboApiApplication, chomboApiApplicationsList } from '@/pages/brt-portal/services/zbrt';
 import { reactJsonProps } from '@/pages/brt-portal/utils/props';
 import { DeleteOutlined } from '@ant-design/icons';
-import { Card, Drawer, Popconfirm, Spin, Switch, Table, Tooltip, message } from 'antd';
+import { Card, Drawer, Popconfirm, Switch, Table, Tooltip, message } from 'antd';
 import { Fragment, useState } from 'react';
 import ReactJson from 'react-json-view';
 import Moment from 'react-moment';
@@ -30,6 +30,7 @@ const ChomboApplicationsListDrawer = (props) => {
 
   function UpdateChomboApplicationsList() {
     console.log('UpdateChomboApplicationsList run !!!!!!!!!!!!!!!!');
+    setDataSourceLoading(true);
     chomboApiApplicationsList({
       account_id: child_account?.data?.id || kz_account?.data?.id,
       method: 'GET',
@@ -225,10 +226,8 @@ const ChomboApplicationsListDrawer = (props) => {
         </Card>
         <Card hoverable className={styles.card} {...cardProps}>
           {chomboApplicationsList ? (
-            <ReactJson src={chomboApplicationsList} {...reactJsonProps} />
-          ) : (
-            <Spin size="large" />
-          )}
+            <ReactJson src={chomboApplicationsList} {...reactJsonProps} collapsed />
+          ) : null}
         </Card>
       </>
     </Drawer>

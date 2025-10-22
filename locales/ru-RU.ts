@@ -533,6 +533,7 @@ export default {
   'core.transport_services.error': 'Ошибка',
   'core.transport_services.canceled': 'Отменена',
   'core.transport_services.deleted': 'Удалена',
+  'core.transport_services.Request_in_propgress': 'Заявка выполняется',
   'core.delivery.start_point': 'Адрес постановки контейнера',
   'core.delivery.middle_point_1': 'Адрес выгрузки/погрузки груза',
   'core.delivery.middle_point_2': 'Адрес выгрузки/погрузки груза',
