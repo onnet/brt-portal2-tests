@@ -163,7 +163,7 @@ const Items = (props) => {
       case 'in_work':
         setCurrent(1);
         break;
-      case 'export__':
+      case 'commited':
         setCurrent(2);
         break;
       case 'processing':
