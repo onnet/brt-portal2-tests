@@ -40,7 +40,7 @@ import ChomboApplicationsListDrawer from './ChomboApplicationsListDrawer';
 const { RangePicker } = DatePicker;
 
 const TransportServices = (props) => {
-  const { dispatch, settings, child_account, kz_account, brt_child_account } = props;
+  const { dispatch, settings, child_account, kz_account, brt_child_account, authority } = props;
   const { formatMessage } = useIntl();
   const [isCntDrawerDeliveryVisible, setIsCntDrawerDeliveryVisible] = useState(false);
   const [updateData, setUpdateData] = useState(false);
@@ -575,17 +575,29 @@ const TransportServices = (props) => {
                 <span style={{ color: redux_state.settings.primaryColor, cursor: 'pointer' }}>
                   {record.all_data?.container ? (
                     <span>
-                      {record.all_data?.container}
-                      <span style={{ color: settings.primaryColor, marginLeft: '0.3em' }}>
-                        (<TableOutlined style={{ color: settings.primaryColor }} />)
+                      <span
+                        style={{
+                          fontSize: 'smaller',
+                          color: settings.primaryColor,
+                          marginRight: '0.3em',
+                        }}
+                      >
+                        <TableOutlined style={{ color: settings.primaryColor }} />
                       </span>
+                      {record.all_data?.container}
                     </span>
                   ) : record.all_data?.cargo ? (
                     <span>
-                      {record.all_data?.cargo}
-                      <span style={{ color: settings.primaryColor, marginLeft: '0.3em' }}>
-                        (<ShoppingCartOutlined style={{ color: settings.primaryColor }} />)
+                      <span
+                        style={{
+                          fontSize: 'smaller',
+                          color: settings.primaryColor,
+                          marginRight: '0.3em',
+                        }}
+                      >
+                        <ShoppingCartOutlined style={{ color: settings.primaryColor }} />
                       </span>
+                      {record.all_data?.cargo}
                     </span>
                   ) : (
                     ''
@@ -1264,14 +1276,14 @@ const TransportServices = (props) => {
                   setDrawerLoading(false);
                 }}
               />
-            ) : (
+            ) : authority?.currentAuthority?.includes('show_tech_details') ? (
               <InfoCircleOutlined
                 style={{ color: settings.primaryColor, marginLeft: '1em' }}
                 onClick={() => {
                   setIsDrawerVisibleChomboApplicationsList(true);
                 }}
               />
-            )}
+            ) : null}
           </Flex>
         }
       >
@@ -1364,12 +1376,21 @@ const TransportServices = (props) => {
 };
 
 export default connect(
-  ({ kz_login, kz_account, kz_children, child_account, brt_child_account, settings }) => ({
+  ({
     kz_login,
     kz_account,
     kz_children,
     child_account,
     brt_child_account,
     settings,
+    authority,
+  }) => ({
+    kz_login,
+    kz_account,
+    kz_children,
+    child_account,
+    brt_child_account,
+    settings,
+    authority,
   }),
 )(TransportServices);
