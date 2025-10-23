@@ -1315,7 +1315,7 @@ const Items = (props) => {
                       onClick={deliveryCalc}
                       type="primary"
                       //     style={{ marginTop: 15 }}
-                      disabled={route.id !== undefined}
+                      disabled={route?.id !== undefined}
                       //  disabled={ true }
                     >
                       {formatMessage({
@@ -1338,7 +1338,7 @@ const Items = (props) => {
                       type="primary"
                       //  htmlType="submit"
                       disabled={
-                        route.id === undefined ||
+                        route?.id === undefined ||
                         (!managerConfirmedPrice && applicationState === 'request') ||
                         (!userConfirmedPrice && applicationState === 'in_work') ||
                         (applicationState !== 'in_work' &&
@@ -1375,7 +1375,7 @@ const Items = (props) => {
             routeShow={routeShow}
             setRouteShow={setRouteShow}
             route={route}
-            center={routes.center}
+            center={routes?.center}
           />
         ) : (
           <></>
