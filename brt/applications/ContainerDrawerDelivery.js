@@ -6,6 +6,8 @@ import {
 } from '@/pages/brt-portal/services/zbrt';
 import { gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import {
+  ydx_build_matrix_qs,
+  ydx_build_route_qs,
   ydx_distance_matrix_maps,
   ydx_geocode_maps,
   ydx_route_maps,
@@ -668,40 +670,23 @@ const ContainerDrawerDeliveryData = (props) => {
           console.log(allData);
           setAllData(allData);
 
-          let matrix_qs =
-            'origins=' +
-            origin +
-            '&destinations=' +
-            destinations + // "25.225335,55.254270|25.230278,55.261586"
-            '&mode=' +
-            deliveryMode;
-          let route_qs = 'waypoints=' + waypoints + '&mode=' + deliveryMode;
-          if (timeStart !== '' && Date.parse(timeStart) > Date.now() + 3600) {
-            console.log('timeStart: ', timeStart);
-            console.log(Date.parse(timeStart));
-            const departureTimeUnix = Math.floor(Date.parse(timeStart) / 1000);
-            console.log('departure_time_unix: ', departureTimeUnix);
-            matrix_qs += '&departure_time=' + departureTimeUnix;
-            route_qs += '&departure_time=' + departureTimeUnix;
-          }
-          if (avoidTolls) {
-            matrix_qs += '&avoid_tolls=true';
-            route_qs += '&avoid_tolls=true';
-          }
-          if (deliveryMode === 'truck' && truckWeight !== '' && truckWeight < 20) {
-            //      matrix_qs += '&weight=' + truckWeight;
-            //      route_qs += '&weight=' + truckWeight;
-            matrix_qs += '&weight=20';
-            route_qs += '&weight=20';
-          }
-          if (deliveryMode === 'truck' && truckWeight !== '' && truckWeight >= 20) {
-            matrix_qs += '&weight=' + truckWeight;
-            route_qs += '&weight=' + truckWeight;
-          }
-          if (deliveryMode === 'truck' && truckLength !== '' && truckLength > 0) {
-            matrix_qs += '&length=' + truckLength;
-            route_qs += '&length=' + truckLength;
-          }
+          const matrix_qs = ydx_build_matrix_qs({
+            origin,
+            destinations,
+            deliveryMode,
+            timeStart,
+            avoidTolls,
+            truckWeight,
+            truckLength,
+          });
+          const route_qs = ydx_build_route_qs({
+            waypoints,
+            deliveryMode,
+            timeStart,
+            avoidTolls,
+            truckWeight,
+            truckLength,
+          });
 
           ydx_distance_matrix_maps({ matrix_qs, setMatrix, setRouteShow });
 

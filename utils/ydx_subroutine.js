@@ -6,6 +6,58 @@ import {
 } from '@/pages/brt-portal/services/zbrt';
 import { getDvaApp } from 'umi';
 
+export function ydx_build_matrix_qs(props) {
+  const { origin, destinations, deliveryMode, timeStart, avoidTolls, truckWeight, truckLength } =
+    props;
+  let matrix_qs =
+    'origins=' +
+    origin +
+    '&destinations=' +
+    destinations + // "25.225335,55.254270|25.230278,55.261586"
+    '&mode=' +
+    deliveryMode;
+
+  if (timeStart !== '' && Date.parse(timeStart) > Date.now() + 3600) {
+    const departureTimeUnix = Math.floor(Date.parse(timeStart) / 1000);
+    matrix_qs += '&departure_time=' + departureTimeUnix;
+  }
+  if (avoidTolls) {
+    matrix_qs += '&avoid_tolls=true';
+  }
+  if (deliveryMode === 'truck' && truckWeight !== '' && truckWeight < 20) {
+    matrix_qs += '&weight=20';
+  }
+  if (deliveryMode === 'truck' && truckWeight !== '' && truckWeight >= 20) {
+    matrix_qs += '&weight=' + truckWeight;
+  }
+  if (deliveryMode === 'truck' && truckLength !== '' && truckLength > 0) {
+    matrix_qs += '&length=' + truckLength;
+  }
+  return matrix_qs;
+}
+
+export function ydx_build_route_qs(props) {
+  const { waypoints, deliveryMode, timeStart, avoidTolls, truckWeight, truckLength } = props;
+  let route_qs = 'waypoints=' + waypoints + '&mode=' + deliveryMode;
+  if (timeStart !== '' && Date.parse(timeStart) > Date.now() + 3600) {
+    const departureTimeUnix = Math.floor(Date.parse(timeStart) / 1000);
+    route_qs += '&departure_time=' + departureTimeUnix;
+  }
+  if (avoidTolls) {
+    route_qs += '&avoid_tolls=true';
+  }
+  if (deliveryMode === 'truck' && truckWeight !== '' && truckWeight < 20) {
+    route_qs += '&weight=20';
+  }
+  if (deliveryMode === 'truck' && truckWeight !== '' && truckWeight >= 20) {
+    route_qs += '&weight=' + truckWeight;
+  }
+  if (deliveryMode === 'truck' && truckLength !== '' && truckLength > 0) {
+    route_qs += '&length=' + truckLength;
+  }
+  return route_qs;
+}
+
 export function ydx_distance_matrix_maps(props) {
   const { matrix_qs, setMatrix, setRouteShow } = props;
   const redux_state = getDvaApp()._store.getState();
