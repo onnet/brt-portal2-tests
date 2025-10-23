@@ -1,4 +1,9 @@
-import { ydxDistanceMatrixMaps, ydxRouteMaps } from '@/pages/brt-portal/services/zbrt';
+import {
+  ydxDistanceMatrixMaps,
+  ydxGeocodeMaps,
+  ydxRouteMaps,
+  ydxSuggestMaps,
+} from '@/pages/brt-portal/services/zbrt';
 import { getDvaApp } from 'umi';
 
 export function ydx_distance_matrix_maps(props) {
@@ -126,5 +131,150 @@ export function ydx_route_maps(props) {
     })
     .catch((a) => {
       console.log(a);
+    });
+}
+
+export function ydx_suggest_maps(props) {
+  const {
+    setAutoCompleteOptions1,
+    setAutoCompleteOptions2,
+    setAutoCompleteOptions3,
+    setAutoCompleteOptions4,
+    query_string,
+    num,
+    options,
+  } = props;
+  const redux_state = getDvaApp()._store.getState();
+
+  ydxSuggestMaps({
+    account_id: redux_state.kz_account.data?.id,
+    method: 'GET',
+    query_string,
+  })
+    .then((json) => {
+      console.log('Response: ', json);
+      if (json.data.results && json.data.results?.length > 0) {
+        if (json.data.results?.length < 30) {
+          for (let i = 0; i < json.data.results?.length; i++) {
+            const value = json.data.results[i].subtitle?.text
+              ? json.data.results[i].subtitle.text + ', ' + json.data.results[i].title?.text
+              : json.data.results[i].title.text;
+            if (json.data.results[i].distance.value < 3000000) {
+              options.push({
+                key: json.data.results[i].uri,
+                value,
+              });
+            }
+          }
+          console.log('Options', options);
+          if (num === 1) {
+            setAutoCompleteOptions1(options);
+          }
+          if (num === 2) {
+            setAutoCompleteOptions2(options);
+          }
+          if (num === 3) {
+            setAutoCompleteOptions3(options);
+          }
+          if (num === 4) {
+            setAutoCompleteOptions4(options);
+          }
+        } else {
+          if (num === 1) {
+            setAutoCompleteOptions1([]);
+          }
+          if (num === 2) {
+            setAutoCompleteOptions2([]);
+          }
+          if (num === 3) {
+            setAutoCompleteOptions3([]);
+          }
+          if (num === 4) {
+            setAutoCompleteOptions4([]);
+          }
+        }
+      }
+    })
+    .catch((error) => {
+      console.error(error);
+      if (num === 1) {
+        setAutoCompleteOptions1([]);
+      }
+      if (num === 2) {
+        setAutoCompleteOptions2([]);
+      }
+      if (num === 3) {
+        setAutoCompleteOptions3([]);
+      }
+      if (num === 4) {
+        setAutoCompleteOptions4([]);
+      }
+    });
+}
+
+export function ydx_geocode_maps(props) {
+  const { query_string, num, option, setPoint1, setPoint2, setPoint3, setPoint4 } = props;
+  const redux_state = getDvaApp()._store.getState();
+
+  ydxGeocodeMaps({
+    account_id: redux_state.kz_account.data?.id,
+    method: 'GET',
+    query_string,
+  })
+    .then((json) => {
+      console.log('Response: ', json?.data);
+      //  json.response.GeoObjectCollection?.featureMember[0]?.GeoObject?.metaDataProperty?.Point
+      if (
+        json?.data?.response &&
+        json?.data?.response?.GeoObjectCollection?.featureMember.length > 0
+      ) {
+        let point = json?.data?.response.GeoObjectCollection?.featureMember[0]?.GeoObject?.Point
+          ? json?.data?.response.GeoObjectCollection?.featureMember[0]?.GeoObject?.Point?.pos
+          : '';
+        console.log(point);
+        if (num === 1) {
+          setPoint1({
+            value: option?.key,
+            ll: point.replace(' ', ','),
+            llm: point.split(' ').reverse().toString(),
+          });
+        }
+        if (num === 2) {
+          setPoint2({
+            value: option?.key,
+            ll: point.replace(' ', ','),
+            llm: point.split(' ').reverse().toString(),
+          });
+        }
+        if (num === 3) {
+          setPoint3({
+            value: option?.key,
+            ll: point.replace(' ', ','),
+            llm: point.split(' ').reverse().toString(),
+          });
+        }
+        if (num === 4) {
+          setPoint4({
+            value: option?.key,
+            ll: point.replace(' ', ','),
+            llm: point.split(' ').reverse().toString(),
+          });
+        }
+      }
+    })
+    .catch((error) => {
+      console.error(error);
+      if (num === 1) {
+        setPoint1({ value: '', ll: '', llm: '' });
+      }
+      if (num === 2) {
+        setPoint2({ value: '', ll: '', llm: '' });
+      }
+      if (num === 3) {
+        setPoint3({ value: '', ll: '', llm: '' });
+      }
+      if (num === 4) {
+        setPoint4({ value: '', ll: '', llm: '' });
+      }
     });
 }

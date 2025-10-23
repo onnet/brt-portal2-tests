@@ -1,13 +1,16 @@
 import {
-  ydxGeocodeMaps,
-  ydxSuggestMaps,
   zbrtLastMileDeliveryApplication,
   zbrtLastMileDeliveryApplicationRoute,
   zbrtLastMileDeliveryApplicationRoutes,
   zbrtLastMileDeliveryApplications,
 } from '@/pages/brt-portal/services/zbrt';
 import { gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
-import { ydx_distance_matrix_maps, ydx_route_maps } from '@/pages/brt-portal/utils/ydx_subroutine';
+import {
+  ydx_distance_matrix_maps,
+  ydx_geocode_maps,
+  ydx_route_maps,
+  ydx_suggest_maps,
+} from '@/pages/brt-portal/utils/ydx_subroutine';
 import { DeleteOutlined } from '@ant-design/icons';
 import { App, Button, Drawer, Form, Tooltip } from 'antd';
 import { useEffect, useState } from 'react';
@@ -57,10 +60,8 @@ const ContainerDrawerDeliveryData = (props) => {
   const [autoCompleteOptions3, setAutoCompleteOptions3] = useState([]);
   const [autoCompleteDisabled3, setAutoCompleteDisabled3] = useState(false);
   const [autoCompleteValue4, setAutoCompleteValue4] = useState(terminalBRFull);
-  //  const [autoCompleteValue4, setAutoCompleteValue4] = useState('');
   const [autoCompleteOptions4, setAutoCompleteOptions4] = useState([]);
   const [autoCompleteDisabled4, setAutoCompleteDisabled4] = useState(true);
-  //  const [autoCompleteDisabled4, setAutoCompleteDisabled4] = useState(false);
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
   const [deliveryMode, setDeliveryMode] = useState('truck');
   const [avoidTolls, setAvoidTolls] = useState(true);
@@ -94,8 +95,6 @@ const ContainerDrawerDeliveryData = (props) => {
     llm: terminalPointM,
   });
   const [isPoint4TlcBR, setIsPoint4TlcBR] = useState(true);
-  //  const [point4, setPoint4] = useState({ value: '', ll: '', llm: '' });
-  //  const [isPoint4TlcBR, setIsPoint4TlcBR] = useState(false);
   const [contactNamePoint4, setContactNamePoint4] = useState('');
   const [contactPhonePoint4, setContactPhonePoint4] = useState('');
   const [downtimePoint4, setDowntimePoint4] = useState(0);
@@ -132,7 +131,6 @@ const ContainerDrawerDeliveryData = (props) => {
 
   useEffect(() => {
     console.log('useEffect cntSelectedCount: ', cntSelectedCount);
-    // setContainersState();
     console.log(cntSelectedData);
     console.log(crgSelectedData);
     console.log(cntSelectedData?.length, parseInt(cntSelectedData[0]?.weight));
@@ -188,7 +186,6 @@ const ContainerDrawerDeliveryData = (props) => {
   useEffect(() => {
     console.log('useEffext selectedApplication: ', selectedApplication);
     console.log('useEffext isApplicationRecordSelected: ', isApplicationRecordSelected);
-    //  setDataSourceLoading(true);
     if (
       selectedApplication?.account_id !== undefined &&
       selectedApplication?.id !== undefined &&
@@ -260,8 +257,6 @@ const ContainerDrawerDeliveryData = (props) => {
           setApplicationState(resp.data?.application_state);
           setRouteShow(true);
           console.log(formItems);
-          //    formItems.setFieldValue("truckWeight", "25");
-          //    formItems.resetFields();
           setIsApplicationRecordSelected(true);
           console.log('setDrawerLoading');
           setDrawerLoading(false);
@@ -289,7 +284,6 @@ const ContainerDrawerDeliveryData = (props) => {
           });
         })
         .catch(() => console.log('Oops zbrtLastMileDeliveryApplications errors!'));
-      // setContainersState();
     } else if (selectedApplication === false) {
       console.log('No selectedApplication: ', selectedApplication);
       console.log('setDrawerLoading');
@@ -310,7 +304,6 @@ const ContainerDrawerDeliveryData = (props) => {
   }, [selectedContainer]);
 
   useEffect(() => {
-    //    console.log('Points changed: ', terminalPoint, point1, point2, point3, point4);
     console.log('Matrix: ', matrix);
     let result = {};
     if (matrix?.rows?.length > 0) {
@@ -351,7 +344,6 @@ const ContainerDrawerDeliveryData = (props) => {
             newJson['from'] = allData.point3;
             newJson['to'] = allData.point4;
           }
-          //  j = i+1;
           result['route' + (i + 1)] = newJson;
         }
       }
@@ -375,7 +367,6 @@ const ContainerDrawerDeliveryData = (props) => {
       setAllData(matAllData);
     }
     console.log('Matrix Result: ', result);
-    //  }, [terminalPoint, point1, point2, point3, point4, matrix]);
   }, [matrix]);
 
   const onBRTContainersDrawerDeliveryClose = () => {
@@ -536,73 +527,15 @@ const ContainerDrawerDeliveryData = (props) => {
         'll=37.620941%2C55.753575&spn=0.1,0.1&attrs=uri' +
         '&results=100&text=' +
         encodeURIComponent(searchText);
-      ydxSuggestMaps({
-        account_id: kz_account.data?.id,
-        method: 'GET',
+      ydx_suggest_maps({
+        setAutoCompleteOptions1,
+        setAutoCompleteOptions2,
+        setAutoCompleteOptions3,
+        setAutoCompleteOptions4,
         query_string,
-      })
-        .then((json) => {
-          console.log('Response: ', json);
-          if (json.data.results && json.data.results?.length > 0) {
-            if (json.data.results?.length < 30) {
-              for (let i = 0; i < json.data.results?.length; i++) {
-                const value = json.data.results[i].subtitle?.text
-                  ? json.data.results[i].subtitle.text + ', ' + json.data.results[i].title?.text
-                  : json.data.results[i].title.text;
-                if (json.data.results[i].distance.value < 3000000) {
-                  options.push({
-                    key: json.data.results[i].uri,
-                    //    url: json.results[i].uri,
-                    value,
-                  });
-                }
-                //    console.log();
-                //     options.push(value);
-              }
-              console.log('Options', options);
-              if (num === 1) {
-                setAutoCompleteOptions1(options);
-              }
-              if (num === 2) {
-                setAutoCompleteOptions2(options);
-              }
-              if (num === 3) {
-                setAutoCompleteOptions3(options);
-              }
-              if (num === 4) {
-                setAutoCompleteOptions4(options);
-              }
-            } else {
-              if (num === 1) {
-                setAutoCompleteOptions1([]);
-              }
-              if (num === 2) {
-                setAutoCompleteOptions2([]);
-              }
-              if (num === 3) {
-                setAutoCompleteOptions3([]);
-              }
-              if (num === 4) {
-                setAutoCompleteOptions4([]);
-              }
-            }
-          }
-        })
-        .catch((error) => {
-          console.error(error);
-          if (num === 1) {
-            setAutoCompleteOptions1([]);
-          }
-          if (num === 2) {
-            setAutoCompleteOptions2([]);
-          }
-          if (num === 3) {
-            setAutoCompleteOptions3([]);
-          }
-          if (num === 4) {
-            setAutoCompleteOptions4([]);
-          }
-        });
+        num,
+        options,
+      });
     } else {
       if (num === 1) {
         setAutoCompleteOptions1([]);
@@ -617,79 +550,15 @@ const ContainerDrawerDeliveryData = (props) => {
         setAutoCompleteOptions4([]);
       }
     }
-    //return !searchText ? [] : [{value: "test"}, mockVal(searchText, 2), mockVal(searchText, 3)];
-    //  setOptions(options);
   };
 
   const onAutoCompleteSelect = (data, option, num) => {
     setRouteShow(false);
     console.log('onSelect', data, option.key);
-    //  const query_string = 'sco=latlong' + '&format=json' + '&uri=' + option.key;
     const query_string = 'format=json&uri=' + option.key;
     !option?.key || typeof option?.key === 'undefined'
       ? console.log("don't have uri")
-      : ydxGeocodeMaps({
-          account_id: kz_account.data?.id,
-          method: 'GET',
-          query_string,
-        })
-          .then((json) => {
-            console.log('Response: ', json?.data);
-            //  json.response.GeoObjectCollection?.featureMember[0]?.GeoObject?.metaDataProperty?.Point
-            if (
-              json?.data?.response &&
-              json?.data?.response?.GeoObjectCollection?.featureMember.length > 0
-            ) {
-              let point = json?.data?.response.GeoObjectCollection?.featureMember[0]?.GeoObject
-                ?.Point
-                ? json?.data?.response.GeoObjectCollection?.featureMember[0]?.GeoObject?.Point?.pos
-                : '';
-              console.log(point);
-              if (num === 1) {
-                setPoint1({
-                  value: option?.key,
-                  ll: point.replace(' ', ','),
-                  llm: point.split(' ').reverse().toString(),
-                });
-              }
-              if (num === 2) {
-                setPoint2({
-                  value: option?.key,
-                  ll: point.replace(' ', ','),
-                  llm: point.split(' ').reverse().toString(),
-                });
-              }
-              if (num === 3) {
-                setPoint3({
-                  value: option?.key,
-                  ll: point.replace(' ', ','),
-                  llm: point.split(' ').reverse().toString(),
-                });
-              }
-              if (num === 4) {
-                setPoint4({
-                  value: option?.key,
-                  ll: point.replace(' ', ','),
-                  llm: point.split(' ').reverse().toString(),
-                });
-              }
-            }
-          })
-          .catch((error) => {
-            console.error(error);
-            if (num === 1) {
-              setPoint1({ value: '', ll: '', llm: '' });
-            }
-            if (num === 2) {
-              setPoint2({ value: '', ll: '', llm: '' });
-            }
-            if (num === 3) {
-              setPoint3({ value: '', ll: '', llm: '' });
-            }
-            if (num === 4) {
-              setPoint4({ value: '', ll: '', llm: '' });
-            }
-          });
+      : ydx_geocode_maps({ query_string, num, option, setPoint1, setPoint2, setPoint3, setPoint4 });
   };
 
   const deliveryCalc = () => {
@@ -860,7 +729,6 @@ const ContainerDrawerDeliveryData = (props) => {
     setDrawerLoading(true);
     formItems.validateFields().then((a) => {
       console.log(applicationState);
-      //  if(applicationState === undefined || applicationState === 'request') deliveryCalc();
       setDrawerLoading(true);
       let allDataCheck = allData;
       if (allData.point1 === undefined) {
@@ -902,7 +770,6 @@ const ContainerDrawerDeliveryData = (props) => {
           },
         };
       }
-      //  const dateDelivery = new Date(timeStart);
       const applicationDataBag = {
         //   data: {
         all_data: allDataCheck,
@@ -913,8 +780,6 @@ const ContainerDrawerDeliveryData = (props) => {
         containers: cntSelectedData,
         cargoes: crgSelectedData,
         delivery_date: timeStart,
-        //  delivery_date: dateToGregorian(dateDelivery),
-        //        },
       };
       console.log('selectedApplication: ', selectedApplication);
       if (!selectedApplication) {
@@ -924,7 +789,6 @@ const ContainerDrawerDeliveryData = (props) => {
         console.log('Update: ', applicationDataBag);
         updateApplication(applicationDataBag);
       }
-      //    formRef.current.submit();
     });
   };
 
@@ -984,7 +848,6 @@ const ContainerDrawerDeliveryData = (props) => {
   };
 
   const inputStyle = { maxWidth: '100%' };
-  //  const [phoneValue, setphoneValue] = useState('');
 
   const selectedCnt = [
     {
@@ -1004,7 +867,6 @@ const ContainerDrawerDeliveryData = (props) => {
           'no_date'
         );
       },
-      //  record?.customer_notification_date
     },
     {
       title: formatMessage({ id: 'core.Name', defaultMessage: 'Name' }),
@@ -1063,7 +925,6 @@ const ContainerDrawerDeliveryData = (props) => {
           'no_date'
         );
       },
-      //  record?.customer_notification_date
     },
     {
       title: formatMessage({ id: 'core.Name', defaultMessage: 'Name' }),
@@ -1205,7 +1066,6 @@ const ContainerDrawerDeliveryData = (props) => {
           setContactPhonePoint2={setContactPhonePoint2}
           setContactPhonePoint3={setContactPhonePoint3}
           setContactPhonePoint4={setContactPhonePoint4}
-          //  setDeliveryMode={setDeliveryMode}
           setDowntimePoint1={setDowntimePoint1}
           setDowntimePoint2={setDowntimePoint2}
           setDowntimePoint3={setDowntimePoint3}
