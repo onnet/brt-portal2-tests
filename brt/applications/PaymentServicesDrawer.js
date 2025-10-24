@@ -649,9 +649,7 @@ const PaymentServicesDrawerData = (props) => {
                 </Button>
               )}
             </Form.Item>
-          ) : (
-            <></>
-          )}
+          ) : null}
         </Form>
       </Card>
     </Drawer>

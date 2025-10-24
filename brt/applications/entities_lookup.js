@@ -1,4 +1,4 @@
-import { DatePicker, Space } from 'antd';
+import { Space } from 'antd';
 import { connect, useIntl } from 'umi';
 
 import { PageContainer } from '@ant-design/pro-components';
@@ -7,8 +7,6 @@ import BRTCargoes from '../cargoes/cargoes_lookup';
 import PageContainerExtra from '../components/PageContainerExtra';
 import BRTContainers from '../containers/containers_lookup';
 //import { columns } from './containers/columns_lookup';
-
-const { RangePicker } = DatePicker;
 
 const EntitiesLookup = (props) => {
   const { formatMessage } = useIntl();

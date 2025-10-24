@@ -299,25 +299,19 @@ const TransportServicesDrawerData = (props) => {
                             id: 'core.Delivery_contact_name',
                             defaultMessage: 'Contact Name',
                           })}: ${item.contactName}`
-                        ) : (
-                          <></>
-                        )}
+                        ) : null}
                         {item.contactPhone !== '' ? (
                           `${formatMessage({
                             id: 'core.Delivery_contact_phone',
                             defaultMessage: 'Contact phone',
                           })}: ${item.contactPhone}`
-                        ) : (
-                          <></>
-                        )}
+                        ) : null}
                         {item.downtime > 0 ? (
                           `${formatMessage({
                             id: 'core.Delivery_downtime',
                             defaultMessage: 'Downtime',
                           })}: ${item.downtime}`
-                        ) : (
-                          <></>
-                        )}
+                        ) : null}
                         <Divider />
                       </Space>
                     </Flex>
@@ -582,9 +576,7 @@ const TransportServicesDrawer = (props) => {
                 sentRequestGetFromChombo();
               }}
             />
-          ) : (
-            <></>
-          )
+          ) : null
         }
         width={isSmallDevice ? '75%' : '50%'}
         placement="right"
