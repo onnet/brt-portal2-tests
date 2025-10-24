@@ -28,7 +28,10 @@ const buildQueryString = (params) => {
 
 export function ydx_build_matrix_qs(props) {
   const { origin, destinations, deliveryMode } = props;
-  return `origins=${origin}&destinations=${destinations}&${buildQueryString({ mode: deliveryMode, ...props })}`;
+  return `origins=${origin}&destinations=${destinations}&${buildQueryString({
+    mode: deliveryMode,
+    ...props,
+  })}`;
 }
 
 export function ydx_build_route_qs(props) {
@@ -97,7 +100,7 @@ export function ydx_route_maps(props) {
             const length = parseFloat(step.length);
             routes_req.routeall_dur += duration;
             routes_req.routeall_dest += length;
-            routes_req.coordinates.push(...step.polyline.points.map(p => p.reverse()));
+            routes_req.coordinates.push(...step.polyline.points.map((p) => p.reverse()));
 
             if (i === 0) {
               routes_req.route1_dur += duration;
@@ -151,7 +154,7 @@ const handleSuggestResponse = (json, setAutoCompleteOptions, num) => {
   console.log('Response: ', json);
   const options = [];
   if (json.data.results && json.data.results.length > 0) {
-    json.data.results.forEach(result => {
+    json.data.results.forEach((result) => {
       const value = result.subtitle?.text
         ? `${result.subtitle.text}, ${result.title?.text}`
         : result.title.text;
@@ -166,7 +169,14 @@ const handleSuggestResponse = (json, setAutoCompleteOptions, num) => {
 };
 
 export function ydx_suggest_maps(props) {
-  const { query_string, num, setAutoCompleteOptions1, setAutoCompleteOptions2, setAutoCompleteOptions3, setAutoCompleteOptions4 } = props;
+  const {
+    query_string,
+    num,
+    setAutoCompleteOptions1,
+    setAutoCompleteOptions2,
+    setAutoCompleteOptions3,
+    setAutoCompleteOptions4,
+  } = props;
   const redux_state = getDvaApp()._store.getState();
 
   ydxSuggestMaps({
@@ -175,12 +185,22 @@ export function ydx_suggest_maps(props) {
     query_string,
   })
     .then((json) => {
-      const setAutoCompleteOptions = [setAutoCompleteOptions1, setAutoCompleteOptions2, setAutoCompleteOptions3, setAutoCompleteOptions4][num - 1];
+      const setAutoCompleteOptions = [
+        setAutoCompleteOptions1,
+        setAutoCompleteOptions2,
+        setAutoCompleteOptions3,
+        setAutoCompleteOptions4,
+      ][num - 1];
       handleSuggestResponse(json, setAutoCompleteOptions, num);
     })
     .catch((error) => {
       console.error(error);
-      const setAutoCompleteOptions = [setAutoCompleteOptions1, setAutoCompleteOptions2, setAutoCompleteOptions3, setAutoCompleteOptions4][num - 1];
+      const setAutoCompleteOptions = [
+        setAutoCompleteOptions1,
+        setAutoCompleteOptions2,
+        setAutoCompleteOptions3,
+        setAutoCompleteOptions4,
+      ][num - 1];
       setAutoCompleteOptions([]);
     });
 }
@@ -196,7 +216,8 @@ export function ydx_geocode_maps(props) {
   })
     .then((json) => {
       console.log('Response: ', json?.data);
-      const point = json?.data?.response?.GeoObjectCollection?.featureMember[0]?.GeoObject?.Point?.pos || '';
+      const point =
+        json?.data?.response?.GeoObjectCollection?.featureMember[0]?.GeoObject?.Point?.pos || '';
       const setPoint = [setPoint1, setPoint2, setPoint3, setPoint4][num - 1];
       if (point) {
         setPoint({
@@ -212,4 +233,3 @@ export function ydx_geocode_maps(props) {
       setPoint({ value: '', ll: '', llm: '' });
     });
 }
-

@@ -835,6 +835,6 @@ export default {
   'core.DeliveryService': '交付服务',
   'core.Chombo': 'Chombo',
   'core.FillIn': '填写',
-  'core.ManagerComfirmPrice': '经理确认价格',
-  'core.UserComfirmPrice': '用户确认申请',
+  'core.ManagerConfirmPrice': '经理确认价格',
+  'core.UserConfirmPrice': '用户确认申请',
 };

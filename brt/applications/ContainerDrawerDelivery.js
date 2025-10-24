@@ -12,6 +12,7 @@
 
 import {
   zbrtLastMileDeliveryApplication,
+  zbrtLastMileDeliveryApplicationConfirm,
   zbrtLastMileDeliveryApplicationRoute,
   zbrtLastMileDeliveryApplicationRoutes,
   zbrtLastMileDeliveryApplications,
@@ -27,7 +28,7 @@ import {
 } from '@/pages/brt-portal/utils/ydx_subroutine';
 import { DeleteOutlined } from '@ant-design/icons';
 import { App, Button, Drawer, Form, Tooltip } from 'antd';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
@@ -35,7 +36,8 @@ import BRTCargoesDrawerDelivery from '../cargoes/BRTCargoesDrawerDelivery';
 import BRTContainersDrawerDelivery from '../containers/BRTContainersDrawerDelivery';
 import Items from './ContainerDrawerDeliveryItems';
 
-const TERMINAL_FULL = 'Контейнерный терминал · Белый Раст, Белый Раст, 112№9, Терминальный-логистический центр Белый Раст';
+const TERMINAL_FULL =
+  'Контейнерный терминал · Белый Раст, Белый Раст, 112№9, Терминальный-логистический центр Белый Раст';
 const TERMINAL_POINT = '37.437244,56.134545';
 const TERMINAL_POINT_M = '56.134545,37.437244';
 const STATE_LIST = ['in_work', 'commited', 'processing', 'success', 'closed', 'canceled'];
@@ -137,7 +139,8 @@ const ContainerDrawerDeliveryData = (props) => {
   const [calculateResultShow, setCalculateResultShow] = useState(false);
 
   // Drawer & modals
-  const [isBRTContainersDrawerDeliveryVisible, setIsBRTContainersDrawerDeliveryVisible] = useState(false);
+  const [isBRTContainersDrawerDeliveryVisible, setIsBRTContainersDrawerDeliveryVisible] =
+    useState(false);
   const [isBRTCargoesDrawerDeliveryVisible, setIsBRTCargoesDrawerDeliveryVisible] = useState(false);
 
   // Application state
@@ -252,7 +255,8 @@ const ContainerDrawerDeliveryData = (props) => {
   // When a selected application is provided - load it
   useEffect(() => {
     if (!selectedApplication || isApplicationRecordSelected) {
-      if (selectedApplication === false || selectedApplication === undefined) setDrawerLoading(false);
+      if (selectedApplication === false || selectedApplication === undefined)
+        setDrawerLoading(false);
       return;
     }
 
@@ -338,9 +342,7 @@ const ContainerDrawerDeliveryData = (props) => {
         setRouteShow(true);
         setIsApplicationRecordSelected(true);
 
-        setIncome(
-          (resp.data.containers?.[0]?.income ?? resp.data.cargoes?.[0]?.income) ?? 0,
-        );
+        setIncome(resp.data.containers?.[0]?.income ?? resp.data.cargoes?.[0]?.income ?? 0);
       })
       .catch(() => {
         // load error
@@ -374,7 +376,7 @@ const ContainerDrawerDeliveryData = (props) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedContainer]);
 
-  const drawerOnClose = useCallback(() => {
+  const drawerOnClose = () => {
     formItems.resetFields();
     onDrawerDeliveryClose();
 
@@ -445,10 +447,10 @@ const ContainerDrawerDeliveryData = (props) => {
     setApplicationState('');
     setCalculateResultShow(false);
     setIncome(0);
-  }, [formItems, onDrawerDeliveryClose, setDrawerLoading]);
+  };
 
   // Selection handlers
-  const onCntSelect = useCallback((e) => {
+  const onCntSelect = (e) => {
     const data = {
       name: e.container.cnt_name,
       id: e.id,
@@ -468,9 +470,9 @@ const ContainerDrawerDeliveryData = (props) => {
       return next;
     });
     setCntSelectedCount((c) => c + 1);
-  }, []);
+  };
 
-  const onCntUnSelect = useCallback((e) => {
+  const onCntUnSelect = (e) => {
     setCntSelectedData((prev) => {
       const filtered = prev.filter((item) => item.id !== e.id);
       if (!filtered.length) {
@@ -481,9 +483,9 @@ const ContainerDrawerDeliveryData = (props) => {
       return filtered;
     });
     setCntSelectedCount((c) => c + 1);
-  }, []);
+  };
 
-  const onCrgSelect = useCallback((e) => {
+  const onCrgSelect = (e) => {
     const data = {
       name: e.load.load_name,
       id: e.id,
@@ -503,9 +505,9 @@ const ContainerDrawerDeliveryData = (props) => {
       return next;
     });
     setCrgSelectedCount((c) => c + 1);
-  }, []);
+  };
 
-  const onCrgUnSelect = useCallback((e) => {
+  const onCrgUnSelect = (e) => {
     setCrgSelectedData((prev) => {
       const filtered = prev.filter((item) => item.id !== e.id);
       if (!filtered.length) {
@@ -516,52 +518,50 @@ const ContainerDrawerDeliveryData = (props) => {
       return filtered;
     });
     setCrgSelectedCount((c) => c + 1);
-  }, []);
+  };
 
   // Address autocomplete
-  const addressChange = useCallback(
-    (searchText, num) => {
-      const options = [];
-      const shouldSuggest =
-        searchText.length >= 5 &&
-        ((num === 1 && !isPoint1TlcBR) ||
-          (num === 2 && !isPoint2TlcBR) ||
-          (num === 3 && !isPoint3TlcBR) ||
-          (num === 4 && !isPoint4TlcBR));
+  const addressChange = (searchText, num) => {
+    const options = [];
+    const shouldSuggest =
+      searchText.length >= 5 &&
+      ((num === 1 && !isPoint1TlcBR) ||
+        (num === 2 && !isPoint2TlcBR) ||
+        (num === 3 && !isPoint3TlcBR) ||
+        (num === 4 && !isPoint4TlcBR));
 
-      if (!shouldSuggest) {
-        if (num === 1) setAutoCompleteOptions1([]);
-        if (num === 2) setAutoCompleteOptions2([]);
-        if (num === 3) setAutoCompleteOptions3([]);
-        if (num === 4) setAutoCompleteOptions4([]);
-        return;
-      }
+    if (!shouldSuggest) {
+      if (num === 1) setAutoCompleteOptions1([]);
+      if (num === 2) setAutoCompleteOptions2([]);
+      if (num === 3) setAutoCompleteOptions3([]);
+      if (num === 4) setAutoCompleteOptions4([]);
+      return;
+    }
 
-      const query_string =
-        'll=37.620941%2C55.753575&spn=0.1,0.1&attrs=uri&results=100&text=' + encodeURIComponent(searchText);
+    const query_string =
+      'll=37.620941%2C55.753575&spn=0.1,0.1&attrs=uri&results=100&text=' +
+      encodeURIComponent(searchText);
 
-      ydx_suggest_maps({
-        setAutoCompleteOptions1,
-        setAutoCompleteOptions2,
-        setAutoCompleteOptions3,
-        setAutoCompleteOptions4,
-        query_string,
-        num,
-        options,
-      });
-    },
-    [isPoint1TlcBR, isPoint2TlcBR, isPoint3TlcBR, isPoint4TlcBR],
-  );
+    ydx_suggest_maps({
+      setAutoCompleteOptions1,
+      setAutoCompleteOptions2,
+      setAutoCompleteOptions3,
+      setAutoCompleteOptions4,
+      query_string,
+      num,
+      options,
+    });
+  };
 
-  const onAutoCompleteSelect = useCallback((value, option, num) => {
+  const onAutoCompleteSelect = (value, option, num) => {
     setRouteShow(false);
     if (!option?.key) return;
     const query_string = 'format=json&uri=' + option.key;
     ydx_geocode_maps({ query_string, num, option, setPoint1, setPoint2, setPoint3, setPoint4 });
-  }, []);
+  };
 
   // Calculate delivery: build matrix and routes
-  const deliveryCalc = useCallback(() => {
+  const deliveryCalc = () => {
     formItems
       .validateFields()
       .then(() => {
@@ -595,9 +595,9 @@ const ContainerDrawerDeliveryData = (props) => {
           waypoints = `${point1.llm}|${point2.llm}|${point3.llm}|${point4.llm}`;
           if (point4.llm === point1.llm) {
             // small offset to avoid degenerate waypoint
-            const p4 = `${(parseFloat(point4.llm.split(',')[0]) + 0.01).toString()},${(parseFloat(
-              point4.llm.split(',')[1],
-            ) + 0.01).toString()}`;
+            const p4 = `${(parseFloat(point4.llm.split(',')[0]) + 0.01).toString()},${(
+              parseFloat(point4.llm.split(',')[1]) + 0.01
+            ).toString()}`;
             waypoints = `${point1.llm}|${point2.llm}|${point3.llm}|${p4}`;
           }
         }
@@ -668,41 +668,17 @@ const ContainerDrawerDeliveryData = (props) => {
       .catch((error) => {
         console.error(error);
       });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [
-    formItems,
-    point1,
-    point2,
-    point3,
-    point4,
-    autoCompleteValue1,
-    autoCompleteValue2,
-    autoCompleteValue3,
-    autoCompleteValue4,
-    comment,
-    deliveryMode,
-    timeStart,
-    truckWeight,
-    truckLength,
-    avoidTolls,
-    contactNamePoint1,
-    contactPhonePoint1,
-    downtimePoint1,
-    contactNamePoint2,
-    contactPhonePoint2,
-    downtimePoint2,
-    contactNamePoint3,
-    contactPhonePoint3,
-    downtimePoint3,
-    contactNamePoint4,
-    contactPhonePoint4,
-    downtimePoint4,
-  ]);
+  };
 
   // Save / create application
-  const onApplicationSave = useCallback(() => {
+  const onApplicationSave = () => {
     if (!timeStart || !truckWeight || !truckLength) {
-      message.error(`${formatMessage({ id: 'core.DeliveryFormNotEnter', defaultMessage: 'All fields have to be enter!' })}!`);
+      message.error(
+        `${formatMessage({
+          id: 'core.DeliveryFormNotEnter',
+          defaultMessage: 'All fields have to be enter!',
+        })}!`,
+      );
       return;
     }
 
@@ -753,9 +729,9 @@ const ContainerDrawerDeliveryData = (props) => {
       const applicationDataBag = {
         all_data: payloadAllData,
         delivery,
-        routes,
-        route,
-        matrix,
+        //  routes,
+        //  route,
+        //  matrix,
         containers: cntSelectedData,
         cargoes: crgSelectedData,
         delivery_date: timeStart,
@@ -764,237 +740,247 @@ const ContainerDrawerDeliveryData = (props) => {
       if (!selectedApplication) createApplication(applicationDataBag);
       else updateApplication(applicationDataBag);
     });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [
-    formItems,
-    timeStart,
-    truckWeight,
-    truckLength,
-    allData,
-    comment,
-    deliveryMode,
-    avoidTolls,
-    point1,
-    point2,
-    point3,
-    point4,
-    autoCompleteValue1,
-    autoCompleteValue2,
-    autoCompleteValue3,
-    autoCompleteValue4,
-    contactNamePoint1,
-    contactPhonePoint1,
-    downtimePoint1,
-    contactNamePoint2,
-    contactPhonePoint2,
-    downtimePoint2,
-    contactNamePoint3,
-    contactPhonePoint3,
-    downtimePoint3,
-    contactNamePoint4,
-    contactPhonePoint4,
-    downtimePoint4,
-    delivery,
-    routes,
-    route,
-    matrix,
-    cntSelectedData,
-    crgSelectedData,
-    selectedApplication,
-  ]);
+  };
 
-  const updateApplication = useCallback(
-    (applicationDataBag) => {
-      applicationDataBag.account_id = selectedApplication.account_id;
+  const updateApplication = (applicationDataBag) => {
+    applicationDataBag.account_id = selectedApplication.account_id;
 
-      if (applicationState === 'request' && managerConfirmedPrice) applicationDataBag.application_state = 'in_work';
-      else if (applicationState === 'in_work' && userConfirmedPrice) applicationDataBag.application_state = 'commited';
-      else if (applicationState === 'canceled' && userConfirmedPrice) applicationDataBag.application_state = 'request';
-      else applicationDataBag.application_state = applicationState;
-
-      applicationDataBag.all_data.container = selectedApplication.all_data?.container;
-
-      if (applicationDataBag.containers?.length) applicationDataBag.containers[0].income = income;
-      if (applicationDataBag.cargoes?.length) applicationDataBag.cargoes[0].income = income;
-
-      zbrtLastMileDeliveryApplication({
-        account_id: selectedApplication.account_id,
-        application_id: selectedApplication.id,
-        method: 'POST',
-        data: applicationDataBag,
-      }).then(() => {
-        formItems.resetFields();
-        drawerOnClose();
-        message.success(`${formatMessage({ id: 'core.RequestSent', defaultMessage: 'Request Sent' })}!`);
-        setUpdateData(true);
-        setDrawerLoading(false);
-      });
-    },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [
-      selectedApplication,
-      applicationState,
-      managerConfirmedPrice,
-      userConfirmedPrice,
-      income,
-      formItems,
-      drawerOnClose,
-      setUpdateData,
-      setDrawerLoading,
-    ],
-  );
-
-  const createApplication = useCallback(
-    (applicationDataBag) => {
+    if (applicationState === 'request' && managerConfirmedPrice)
+      applicationDataBag.application_state = 'in_work';
+    else if (applicationState === 'in_work' && userConfirmedPrice)
+      applicationDataBag.application_state = 'commited';
+    else if (applicationState === 'canceled' && userConfirmedPrice)
       applicationDataBag.application_state = 'request';
-      const accountId = child_account?.data?.id ?? kz_account?.data?.id;
-      zbrtLastMileDeliveryApplications({
-        account_id: accountId,
-        method: 'PUT',
-        data: applicationDataBag,
-      }).then(() => {
-        formItems.resetFields();
-        drawerOnClose();
-        message.success(`${formatMessage({ id: 'core.RequestSent', defaultMessage: 'Request Sent' })}!`);
-        setUpdateData(true);
-        setDrawerLoading(false);
-      });
+    else applicationDataBag.application_state = applicationState;
+
+    applicationDataBag.all_data.container = selectedApplication.all_data?.container;
+
+    if (applicationDataBag.containers?.length) applicationDataBag.containers[0].income = income;
+    if (applicationDataBag.cargoes?.length) applicationDataBag.cargoes[0].income = income;
+
+    zbrtLastMileDeliveryApplication({
+      account_id: selectedApplication.account_id,
+      application_id: selectedApplication.id,
+      method: 'POST',
+      data: applicationDataBag,
+    }).then(() => {
+      formItems.resetFields();
+      drawerOnClose();
+      message.success(
+        `${formatMessage({ id: 'core.RequestSent', defaultMessage: 'Request Sent' })}!`,
+      );
+      setUpdateData(true);
+      setDrawerLoading(false);
+    });
+  };
+
+  const createApplication = (applicationDataBag) => {
+    applicationDataBag.application_state = 'weight_to_confirm';
+    const accountId = child_account?.data?.id ?? kz_account?.data?.id;
+    zbrtLastMileDeliveryApplications({
+      account_id: accountId,
+      method: 'PUT',
+      data: applicationDataBag,
+    }).then(() => {
+      formItems.resetFields();
+      drawerOnClose();
+      message.success(
+        `${formatMessage({ id: 'core.RequestSent', defaultMessage: 'Request Sent' })}!`,
+      );
+      setUpdateData(true);
+      setDrawerLoading(false);
+    });
+  };
+
+  const routeConfirm = () => {
+    const dataBag = {
+      routes,
+      route,
+      matrix,
+    };
+
+    zbrtLastMileDeliveryApplicationConfirm({
+      account_id: selectedApplication.account_id,
+      application_id: selectedApplication.id,
+      request_token: 'confirm_route',
+      method: 'POST',
+      data: dataBag,
+    }).then(() => {
+      message.success(
+        `${formatMessage({ id: 'core.RequestSent', defaultMessage: 'Request Sent' })}!`,
+      );
+    });
+  };
+
+  const weightConfirm = () => {
+    const dataBag = {
+      weight: truckWeight,
+      length: truckLength,
+    };
+
+    zbrtLastMileDeliveryApplicationConfirm({
+      account_id: selectedApplication.account_id,
+      application_id: selectedApplication.id,
+      request_token: 'confirm_weight',
+      method: 'POST',
+      data: dataBag,
+    }).then(() => {
+      message.success(
+        `${formatMessage({ id: 'core.RequestSent', defaultMessage: 'Request Sent' })}!`,
+      );
+    });
+  };
+
+  const priceConfirm = () => {
+    const dataBag = {
+      income: income,
+    };
+
+    zbrtLastMileDeliveryApplicationConfirm({
+      account_id: selectedApplication.account_id,
+      application_id: selectedApplication.id,
+      request_token: 'confirm_price',
+      method: 'POST',
+      data: dataBag,
+    }).then(() => {
+      message.success(
+        `${formatMessage({ id: 'core.RequestSent', defaultMessage: 'Request Sent' })}!`,
+      );
+    });
+  };
+
+  const orderConfirm = () => {
+    const dataBag = {};
+
+    zbrtLastMileDeliveryApplicationConfirm({
+      account_id: selectedApplication.account_id,
+      application_id: selectedApplication.id,
+      request_token: 'confirm_order',
+      method: 'POST',
+      data: dataBag,
+    }).then(() => {
+      message.success(
+        `${formatMessage({ id: 'core.RequestSent', defaultMessage: 'Request Sent' })}!`,
+      );
+    });
+  };
+
+  const selectedCnt = [
+    {
+      title: formatMessage({
+        id: 'core.ContainerAdmissionDate',
+        defaultMessage: 'Container Admission Date',
+      }),
+      key: 'date',
+      render: (text, record) =>
+        record.discharge_event_timestamp ? (
+          <Moment format="DD.MM.YYYY HH:mm">
+            {gregorianToDate(record.discharge_event_timestamp)}
+          </Moment>
+        ) : record.created ? (
+          <Moment format="DD.MM.YYYY HH:mm">{gregorianToDate(record.created)}</Moment>
+        ) : (
+          'no_date'
+        ),
     },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [child_account, kz_account, formItems, drawerOnClose, setUpdateData, setDrawerLoading],
-  );
+    {
+      title: formatMessage({ id: 'core.Name', defaultMessage: 'Name' }),
+      key: 'name',
+      render: (text, record) => <Tooltip title={record.id}>{record.name}</Tooltip>,
+    },
+    {
+      title: formatMessage({ id: 'core.Weight', defaultMessage: 'Weight' }),
+      key: 'weight',
+      render: (text, record) => record.weight,
+    },
+    {
+      title: formatMessage({ id: 'core.Length', defaultMessage: 'Length' }),
+      key: 'length',
+      render: (text, record) => record.length,
+    },
+    {
+      title: '',
+      key: 'delete',
+      hidden: child_account.data === undefined || selectedApplication?.id ? true : false,
+      render: (text, record) => (
+        <Button
+          icon={
+            <DeleteOutlined
+              onClick={() => {
+                setCntSelectedData((prev) => {
+                  const filtered = prev.filter((item) => item.id !== record.id);
+                  setCntSelectedCount(filtered.length);
+                  if (filtered.length === 0) {
+                    setCntTableDisplay('none');
+                    setCrgTableDisplay('none');
+                    setCrgCardDisplay('block');
+                  }
+                  return filtered;
+                });
+              }}
+            />
+          }
+        />
+      ),
+    },
+  ];
 
-  const selectedCnt = useMemo(
-    () => [
-      {
-        title: formatMessage({ id: 'core.ContainerAdmissionDate', defaultMessage: 'Container Admission Date' }),
-        key: 'date',
-        render: (text, record) =>
-          record.discharge_event_timestamp ? (
-            <Moment format="DD.MM.YYYY HH:mm">{gregorianToDate(record.discharge_event_timestamp)}</Moment>
-          ) : record.created ? (
-            <Moment format="DD.MM.YYYY HH:mm">{gregorianToDate(record.created)}</Moment>
-          ) : (
-            'no_date'
-          ),
-      },
-      {
-        title: formatMessage({ id: 'core.Name', defaultMessage: 'Name' }),
-        key: 'name',
-        render: (text, record) => <Tooltip title={record.id}>{record.name}</Tooltip>,
-      },
-      {
-        title: formatMessage({ id: 'core.Weight', defaultMessage: 'Weight' }),
-        key: 'weight',
-        render: (text, record) => record.weight,
-      },
-      {
-        title: formatMessage({ id: 'core.Length', defaultMessage: 'Length' }),
-        key: 'length',
-        render: (text, record) => record.length,
-      },
-      {
-        title: '',
-        key: 'delete',
-        hidden: child_account.data === undefined || selectedApplication?.id ? true : false,
-        render: (text, record) => (
-          <Button
-            icon={
-              <DeleteOutlined
-                onClick={() => {
-                  setCntSelectedData((prev) => {
-                    const filtered = prev.filter((item) => item.id !== record.id);
-                    setCntSelectedCount(filtered.length);
-                    if (filtered.length === 0) {
-                      setCntTableDisplay('none');
-                      setCrgTableDisplay('none');
-                      setCrgCardDisplay('block');
-                    }
-                    return filtered;
-                  });
-                }}
-              />
-            }
-          />
+  const selectedCrg = [
+    {
+      title: formatMessage({ id: 'core.date', defaultMessage: 'Date' }),
+      key: 'date',
+      render: (text, record) =>
+        record.discharge_event_timestamp ? (
+          <Moment format="DD.MM.YYYY HH:mm">
+            {gregorianToDate(record.discharge_event_timestamp)}
+          </Moment>
+        ) : record.created ? (
+          <Moment format="DD.MM.YYYY HH:mm">{gregorianToDate(record.created)}</Moment>
+        ) : (
+          'no_date'
         ),
-      },
-    ],
-    [
-      formatMessage,
-      child_account?.data,
-      selectedApplication?.id,
-      setCntSelectedCount,
-      setCntTableDisplay,
-      setCrgTableDisplay,
-      setCrgCardDisplay,
-    ],
-  );
-
-  const selectedCrg = useMemo(
-    () => [
-      {
-        title: formatMessage({ id: 'core.date', defaultMessage: 'Date' }),
-        key: 'date',
-        render: (text, record) =>
-          record.discharge_event_timestamp ? (
-            <Moment format="DD.MM.YYYY HH:mm">{gregorianToDate(record.discharge_event_timestamp)}</Moment>
-          ) : record.created ? (
-            <Moment format="DD.MM.YYYY HH:mm">{gregorianToDate(record.created)}</Moment>
-          ) : (
-            'no_date'
-          ),
-      },
-      {
-        title: formatMessage({ id: 'core.Name', defaultMessage: 'Name' }),
-        key: 'name',
-        render: (text, record) => <Tooltip title={record.id}>{record.name}</Tooltip>,
-      },
-      {
-        title: formatMessage({ id: 'core.Weight', defaultMessage: 'Weight' }),
-        key: 'weight',
-        render: (text, record) => record.weight,
-      },
-      {
-        title: formatMessage({ id: 'core.Quantity', defaultMessage: 'Quantity' }),
-        key: 'qty',
-        render: (text, record) => record.qty,
-      },
-      {
-        title: '',
-        key: 'delete',
-        hidden: child_account.data === undefined || selectedApplication?.id ? true : false,
-        render: (text, record) => (
-          <Button
-            icon={
-              <DeleteOutlined
-                onClick={() => {
-                  setCrgSelectedData((prev) => {
-                    const filtered = prev.filter((item) => item.id !== record.id);
-                    setCrgSelectedCount(filtered.length);
-                    if (filtered.length === 0) {
-                      setCrgTableDisplay('none');
-                      setCntTableDisplay('none');
-                      setCntCardDisplay('block');
-                    }
-                    return filtered;
-                  });
-                }}
-              />
-            }
-          />
-        ),
-      },
-    ],
-    [
-      formatMessage,
-      child_account?.data,
-      selectedApplication?.id,
-      setCrgSelectedCount,
-      setCrgTableDisplay,
-      setCntTableDisplay,
-      setCntCardDisplay,
-    ],
-  );
+    },
+    {
+      title: formatMessage({ id: 'core.Name', defaultMessage: 'Name' }),
+      key: 'name',
+      render: (text, record) => <Tooltip title={record.id}>{record.name}</Tooltip>,
+    },
+    {
+      title: formatMessage({ id: 'core.Weight', defaultMessage: 'Weight' }),
+      key: 'weight',
+      render: (text, record) => record.weight,
+    },
+    {
+      title: formatMessage({ id: 'core.Quantity', defaultMessage: 'Quantity' }),
+      key: 'qty',
+      render: (text, record) => record.qty,
+    },
+    {
+      title: '',
+      key: 'delete',
+      hidden: child_account.data === undefined || selectedApplication?.id ? true : false,
+      render: (text, record) => (
+        <Button
+          icon={
+            <DeleteOutlined
+              onClick={() => {
+                setCrgSelectedData((prev) => {
+                  const filtered = prev.filter((item) => item.id !== record.id);
+                  setCrgSelectedCount(filtered.length);
+                  if (filtered.length === 0) {
+                    setCrgTableDisplay('none');
+                    setCntTableDisplay('none');
+                    setCntCardDisplay('block');
+                  }
+                  return filtered;
+                });
+              }}
+            />
+          }
+        />
+      ),
+    },
+  ];
 
   const onBRTContainersDrawerDeliveryClose = () => setIsBRTContainersDrawerDeliveryVisible(false);
   const onBRTCargoesDrawerDeliveryClose = () => setIsBRTCargoesDrawerDeliveryVisible(false);
@@ -1004,7 +990,10 @@ const ContainerDrawerDeliveryData = (props) => {
       <Drawer
         title={
           <b style={{ color: settings.primaryColor }}>
-            {formatMessage({ id: 'core.LastMileDeliveryApplication', defaultMessage: 'Last mile delivery application' })}{' '}
+            {formatMessage({
+              id: 'core.LastMileDeliveryApplication',
+              defaultMessage: 'Last mile delivery application',
+            })}{' '}
           </b>
         }
         width={isSmallDevice ? '100%' : '75%'}
@@ -1122,13 +1111,19 @@ const ContainerDrawerDeliveryData = (props) => {
           userConfirmedPrice={userConfirmedPrice}
           setUserConfirmedPrice={setUserConfirmedPrice}
           stateList={STATE_LIST}
+          weightConfirm={weightConfirm}
+          priceConfirm={priceConfirm}
+          orderConfirm={orderConfirm}
         />
       </Drawer>
 
       <Drawer
         title={
           <b style={{ color: settings.primaryColor }}>
-            {formatMessage({ id: 'core.BRTContainersDrawerDelivery', defaultMessage: 'Containers for Delivery' })}{' '}
+            {formatMessage({
+              id: 'core.BRTContainersDrawerDelivery',
+              defaultMessage: 'Containers for Delivery',
+            })}{' '}
           </b>
         }
         width={isSmallDevice ? '75%' : '50%'}
@@ -1152,7 +1147,10 @@ const ContainerDrawerDeliveryData = (props) => {
       <Drawer
         title={
           <b style={{ color: settings.primaryColor }}>
-            {formatMessage({ id: 'core.BRTCargoesDrawerDelivery', defaultMessage: 'Cargoes for Delivery' })}{' '}
+            {formatMessage({
+              id: 'core.BRTCargoesDrawerDelivery',
+              defaultMessage: 'Cargoes for Delivery',
+            })}{' '}
           </b>
         }
         width={isSmallDevice ? '75%' : '50%'}

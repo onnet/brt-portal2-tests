@@ -1210,6 +1210,15 @@ export function zbrtLastMileDeliveryApplicationRoutes(params) {
   );
 }
 
+export function zbrtLastMileDeliveryApplicationConfirm(params) {
+  return kzRequest(
+    `${accountsUrl(params)}/zbrt_last_mile_delivery_applications/${params.application_id}/${
+      params.request_token
+    }`,
+    params,
+  );
+}
+
 export function chomboApiApplicationsList(params) {
   return kzRequest(`${accountsUrl(params)}/chombo/transportations`, params);
 }
