@@ -45,11 +45,9 @@ const DownloadDeliveryXLSX = (props) => {
                 },
               }
             : {
-                children: record?.created ? (
-                  dayjs(gregorianToDate(record?.created)).format('YYYY-MM-DD')
-                ) : (
-                  <></>
-                ),
+                children: record?.created
+                  ? dayjs(gregorianToDate(record?.created)).format('YYYY-MM-DD')
+                  : null,
                 props: { rowSpan: row_span },
                 __style__: {
                   h: 'center',
@@ -663,13 +661,11 @@ const DownloadDeliveryXLSX = (props) => {
         key: 'modified',
         dataIndex: 'modified',
         render: (text, record) => ({
-          children: record?.modified ? (
-            dayjs(gregorianToDate(record?.modified)).format('YYYY-MM-DD HH:mm')
-          ) : record?.created ? (
-            dayjs(gregorianToDate(record?.created)).format('YYYY-MM-DD HH:mm')
-          ) : (
-            <></>
-          ),
+          children: record?.modified
+            ? dayjs(gregorianToDate(record?.modified)).format('YYYY-MM-DD HH:mm')
+            : record?.created
+            ? dayjs(gregorianToDate(record?.created)).format('YYYY-MM-DD HH:mm')
+            : null,
           props: {},
           __style__: {
             h: 'center',

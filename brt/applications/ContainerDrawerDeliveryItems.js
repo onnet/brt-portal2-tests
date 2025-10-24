@@ -417,9 +417,7 @@ const Items = (props) => {
                       })}
                     </Button>
                   </Space.Compact>
-                ) : (
-                  <></>
-                )}
+                ) : null}
                 <Table
                   style={{ display: cntTableDisplay }}
                   dataSource={cntSelectedData}
@@ -526,7 +524,7 @@ const Items = (props) => {
                     Terminal BR
                   </Checkbox>
                   {point2Visible !== 'none' ? (
-                    <></>
+                    null
                   ) : (
                     <Button
                       onClick={() => {
@@ -682,7 +680,7 @@ const Items = (props) => {
           </Col>
           <Col span={24}>
             {point2Visible === 'none' ? (
-              <></>
+              null
             ) : (
               <Card hoverable className={styles.card} {...cardProps}>
                 <Space direction="vertical" style={{ width: '100%', marginTop: 15 }}>
@@ -747,7 +745,7 @@ const Items = (props) => {
                       disabled={disabled}
                     />
                     {point3Visible !== 'none' ? (
-                      <></>
+                      null
                     ) : (
                       <Button
                         onClick={() => {
@@ -833,16 +831,14 @@ const Items = (props) => {
                         </Form.Item>
                       </Space>
                     </Flex>
-                  ) : (
-                    <></>
-                  )}
+                  ) : null}
                 </Space>
               </Card>
             )}
           </Col>
           <Col span={24}>
             {point3Visible === 'none' ? (
-              <></>
+              null
             ) : (
               <Card hoverable className={styles.card} {...cardProps}>
                 <Space direction="vertical" style={{ width: '100%', marginTop: 15 }}>
@@ -1145,7 +1141,7 @@ const Items = (props) => {
                     <Steps direction="vertical" current={current} items={items} />
                   </span>
                   <span width="70%">
-                    <Flex wrap gap="large" justify="center" align="center" justify="space-around">
+                    <Flex wrap gap="large" align="center" justify="space-around">
                       {steps[current].content}
                     </Flex>
                   </span>
@@ -1166,9 +1162,7 @@ const Items = (props) => {
                     </Button>
                     {route?.id !== undefined ? (
                       <CheckCircleOutlined style={{ fontSize: 32, color: 'green' }} />
-                    ) : !calculateResultShow ? (
-                      <></>
-                    ) : (
+                    ) : !calculateResultShow ? null : (
                       <CloseCircleOutlined style={{ fontSize: 32, color: 'red' }} />
                     )}
                   </Flex>
