@@ -455,9 +455,7 @@ const Items = (props) => {
                       })}
                     </Button>
                   </Space.Compact>
-                ) : (
-                  <></>
-                )}
+                ) : null}
                 <Table
                   style={{ display: crgTableDisplay }}
                   dataSource={crgSelectedData}
@@ -607,9 +605,7 @@ const Items = (props) => {
                       </Form.Item>
                     </Space>
                   </Flex>
-                ) : (
-                  <></>
-                )}
+                ) : null}
                 <Form.Item
                   name="timeStart"
                   label={formatMessage({ id: 'core.Delivery_date', defaultMessage: 'Date/Time' })}
@@ -975,9 +971,7 @@ const Items = (props) => {
                         </Form.Item>
                       </Space>
                     </Flex>
-                  ) : (
-                    <></>
-                  )}
+                  ) : null}
                 </Space>
               </Card>
             )}
@@ -1210,9 +1204,7 @@ const Items = (props) => {
             route={route}
             center={routes?.center}
           />
-        ) : (
-          <></>
-        )}
+        ) : null}
       </Space>
     </Form>
   );
