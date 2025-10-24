@@ -17,7 +17,7 @@ const LMDeliveryStepConfirmWeight = ({
 
   const handleWeightChange = (e) => {
     // Allow only up to 2 decimal places via input but keep as string to maintain cursor
-    const value = e.target.value;
+    const { value } = e.target;
     // Prevent input longer than 5 chars (keeps legacy behavior)
     if (value.length > 5) return;
     setTruckWeight(value);
