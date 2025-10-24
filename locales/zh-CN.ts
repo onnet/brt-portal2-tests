@@ -458,6 +458,7 @@ export default {
   'core.transport_services.TTEditAddresses': '地址',
   'core.transport_services.TTEditPayment': '支付/参数',
   'core.transport_services.TTDeliveryRequest': '交付服务',
+  'core.transport_services.SaveRoute': '保存路线',
   'core.delivery.start_point': '集装箱起点地址',
   'core.delivery.middle_point_1': '货物卸货/装货地址',
   'core.delivery.middle_point_2': '货物卸货/装货地址',
