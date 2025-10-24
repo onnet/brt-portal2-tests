@@ -1062,6 +1062,7 @@ export default {
   'core.Autovizit.DeleteDescr': 'Are you sure to delete this Application?',
   'core.Autovizit.Active': 'Active',
   'core.Autovizit.All': 'All',
+  'core.transport_services.SaveRoute': 'Save route',
   'core.transport_services.RouteCalc': 'Route calculation',
   'core.transport_services.ChomboStatus': 'Chombo delivery status',
   'core.transport_services.SENT_TO_CHOMBO': 'Request sent',

@@ -793,6 +793,7 @@ const ContainerDrawerDeliveryData = (props) => {
   };
 
   const routeConfirm = () => {
+    console.log('inside routeConfirm');
     const dataBag = {
       routes,
       route,
@@ -1114,6 +1115,7 @@ const ContainerDrawerDeliveryData = (props) => {
           weightConfirm={weightConfirm}
           priceConfirm={priceConfirm}
           orderConfirm={orderConfirm}
+          routeConfirm={routeConfirm}
         />
       </Drawer>
 

@@ -8,22 +8,27 @@ import { getDvaApp } from 'umi';
 
 const buildQueryString = (params) => {
   const { mode, timeStart, avoidTolls, truckWeight, truckLength } = params;
-  let queryString = `mode=${mode}`;
+  const qs = new URLSearchParams();
+  if (mode) qs.set('mode', mode);
 
   if (timeStart && Date.parse(timeStart) > Date.now() + 3600) {
     const departureTimeUnix = Math.floor(Date.parse(timeStart) / 1000);
-    queryString += `&departure_time=${departureTimeUnix}`;
+    qs.set('departure_time', String(departureTimeUnix));
   }
+
   if (avoidTolls) {
-    queryString += '&avoid_tolls=true';
+    qs.set('avoid_tolls', 'true');
   }
+
   if (mode === 'truck') {
-    queryString += `&weight=${truckWeight && truckWeight < 20 ? 20 : truckWeight}`;
-    if (truckLength > 0) {
-      queryString += `&length=${truckLength}`;
+    if (typeof truckWeight === 'number') {
+      qs.set('weight', String(truckWeight < 20 ? 20 : truckWeight));
+    }
+    if (typeof truckLength === 'number' && truckLength > 0) {
+      qs.set('length', String(truckLength));
     }
   }
-  return queryString;
+  return qs.toString();
 };
 
 export function ydx_build_matrix_qs(props) {
@@ -41,7 +46,7 @@ export function ydx_build_route_qs(props) {
 
 const handleResponse = (json, setMatrix, setRouteShow) => {
   console.log('Response: ', json);
-  setMatrix(json.data);
+  setMatrix(json?.data);
   setRouteShow(true);
 };
 
@@ -73,7 +78,7 @@ export function ydx_route_maps(props) {
   })
     .then((json) => {
       console.log('Response: ', json);
-      const legs = json.data.route?.legs || [];
+      const legs = json?.data?.route?.legs || [];
       const routes_req = {
         route1_dur: 0.0,
         route1_dest: 0.0,
@@ -94,7 +99,7 @@ export function ydx_route_maps(props) {
       };
 
       legs.forEach((leg, i) => {
-        if (leg.status === 'OK') {
+        if (leg?.status === 'OK') {
           leg.steps.forEach((step) => {
             const duration = parseFloat(step.duration);
             const length = parseFloat(step.length);
@@ -152,16 +157,16 @@ export function ydx_route_maps(props) {
 
 const handleSuggestResponse = (json, setAutoCompleteOptions, num) => {
   console.log('Response: ', json);
-  const options = [];
-  if (json.data.results && json.data.results.length > 0) {
-    json.data.results.forEach((result) => {
-      const value = result.subtitle?.text
-        ? `${result.subtitle.text}, ${result.title?.text}`
-        : result.title.text;
-      if (result.distance.value < 3000000) {
-        options.push({ key: result.uri, value });
-      }
-    });
+  const results = json?.data?.results || [];
+  if (results.length > 0) {
+    const options = results
+      .filter((r) => (r?.distance?.value ?? Infinity) < 3000000)
+      .map((result) => {
+        const value = result?.subtitle?.text
+          ? `${result.subtitle.text}, ${result?.title?.text}`
+          : result?.title?.text;
+        return { key: result?.uri, value };
+      });
     setAutoCompleteOptions(options);
   } else {
     setAutoCompleteOptions([]);
@@ -179,28 +184,23 @@ export function ydx_suggest_maps(props) {
   } = props;
   const redux_state = getDvaApp()._store.getState();
 
+  const setAutoCompleteOptions = [
+    setAutoCompleteOptions1,
+    setAutoCompleteOptions2,
+    setAutoCompleteOptions3,
+    setAutoCompleteOptions4,
+  ][num - 1];
+
   ydxSuggestMaps({
     account_id: redux_state.kz_account.data?.id,
     method: 'GET',
     query_string,
   })
     .then((json) => {
-      const setAutoCompleteOptions = [
-        setAutoCompleteOptions1,
-        setAutoCompleteOptions2,
-        setAutoCompleteOptions3,
-        setAutoCompleteOptions4,
-      ][num - 1];
       handleSuggestResponse(json, setAutoCompleteOptions, num);
     })
     .catch((error) => {
       console.error(error);
-      const setAutoCompleteOptions = [
-        setAutoCompleteOptions1,
-        setAutoCompleteOptions2,
-        setAutoCompleteOptions3,
-        setAutoCompleteOptions4,
-      ][num - 1];
       setAutoCompleteOptions([]);
     });
 }
@@ -217,7 +217,7 @@ export function ydx_geocode_maps(props) {
     .then((json) => {
       console.log('Response: ', json?.data);
       const point =
-        json?.data?.response?.GeoObjectCollection?.featureMember[0]?.GeoObject?.Point?.pos || '';
+        json?.data?.response?.GeoObjectCollection?.featureMember?.[0]?.GeoObject?.Point?.pos || '';
       const setPoint = [setPoint1, setPoint2, setPoint3, setPoint4][num - 1];
       if (point) {
         setPoint({

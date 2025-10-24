@@ -989,6 +989,7 @@ export default {
   'core.Autovizit.DeleteDescr': 'Вы уверены, что хотите удалить заявку?',
   'core.Autovizit.Active': 'Активные',
   'core.Autovizit.All': 'Все',
+  'core.transport_services.SaveRoute': 'Сохранить маршрут',
   'core.transport_services.RouteCalc': 'Расчет маршрута',
   'core.transport_services.ChomboStatus': 'Статус доставки Чомбо',
   'core.transport_services.SENT_TO_CHOMBO': 'Запрос отправлен',

@@ -31,6 +31,12 @@ import utc from 'dayjs/plugin/utc';
 import { useEffect, useState } from 'react';
 import { connect, useIntl } from 'umi';
 import Map from '../../utils/map1';
+import {
+  LMDeliveryStepConfirmOrder,
+  LMDeliveryStepConfirmPrice,
+} from './LMDeliveryStepConfirmPrice';
+import LMDeliveryStepConfirmRoute from './LMDeliveryStepConfirmRoute';
+import LMDeliveryStepConfirmWeight from './LMDeliveryStepConfirmWeight';
 
 //import { useEffect, useRef, useState } from 'react';
 
@@ -165,16 +171,16 @@ const Items = (props) => {
       case 'weight_to_confirm':
         setCurrent(0);
         break;
-      case 'request':
+      case 'weight_confirmed':
         setCurrent(1);
         break;
-      case 'in_work':
+      case 'route_confirmed':
         setCurrent(2);
         break;
-      case 'commited':
+      case 'price_confirmed':
         setCurrent(3);
         break;
-      case 'processing':
+      case 'order_confirmed':
         setCurrent(4);
         break;
       default:
@@ -191,171 +197,22 @@ const Items = (props) => {
         id: 'core.ManagerConfirmWeightLength',
         defaultMessage: 'Confirm Weight / Length',
       }),
-      content: (
-        <Space direction="vertical">
-          <Flex wrap justify="center" align="center" gap="large" hidden={false}>
-            <Space direction="vertical" style={{ width: '20%' }}>
-              {formatMessage({
-                id: 'core.Delivery_truck_weight',
-                defaultMessage: 'Truck Weight (tonn)',
-              })}
-              <Form.Item
-                name="truckWeight"
-                rules={[
-                  { required: true, message: 'Please input truck weight!' },
-                  () => ({
-                    validator(rule, value, callBack) {
-                      if (!value) {
-                        return Promise.reject('Enter truck Weight');
-                      }
-                      if (!/^([1-9]([0-9]*)?(\.\d{1,2})?|0)$/.test(value)) {
-                        return Promise.reject('Enter Digit only');
-                      }
-                      return Promise.resolve();
-                    },
-                  }),
-                ]}
-              >
-                <Input
-                  value={truckWeight}
-                  onChange={(e) => {
-                    setTruckWeight(e.target.value);
-                  }}
-                  maxLength={5}
-                />
-              </Form.Item>
-            </Space>
-            <Space direction="vertical" style={{ width: '20%' }}>
-              {formatMessage({
-                id: 'core.Delivery_truck_length',
-                defaultMessage: 'Truck length (m.)',
-              })}
-              <Form.Item name="truckLength">
-                <Select
-                  options={carLengthOptions}
-                  value={truckLength}
-                  onChange={(e) => {
-                    setTruckLength(e);
-                  }}
-                />
-              </Form.Item>
-            </Space>
-            <Space hidden={true}>
-              {formatMessage({
-                id: 'core.Delivery_avoid_tolls',
-                defaultMessage: "Don't use Toll roads?",
-              })}
-              <Checkbox
-                onChange={(e) => {
-                  console.log('avoid_tolls: ', e.target.checked);
-                  setAvoidTolls(e.target.checked);
-                }}
-                checked={avoidTolls}
-              />
-            </Space>
-            <Space direction="vertical" style={{ width: '20%' }}>
-              <Button type="primary" onClick={weightConfirm}>
-                {formatMessage({
-                  id: 'core.Save',
-                  defaultMessage: 'Save',
-                })}
-              </Button>
-            </Space>
-          </Flex>
-        </Space>
-      ),
+      content: <LMDeliveryStepConfirmWeight {...props} />,
     },
     {
       title: formatMessage({
         id: 'core.transport_services.RouteCalc',
         defaultMessage: 'Route calculation',
       }),
-      content: (
-        <Flex vertical gap="large" align="left" justify="space-between">
-          <Flex gap="large" align="center" justify="flex-start">
-            <Button onClick={deliveryCalc} type="primary">
-              {formatMessage({
-                id: 'core.Delivery_calc',
-                defaultMessage: 'Check',
-              })}
-            </Button>
-            {route?.id !== undefined ? (
-              <CheckCircleOutlined style={{ fontSize: 32, color: 'green' }} />
-            ) : !calculateResultShow ? (
-              <></>
-            ) : (
-              <CloseCircleOutlined style={{ fontSize: 32, color: 'red' }} />
-            )}
-          </Flex>
-          <Flex gap="large" align="center" justify="center">
-            <Button
-              type="primary"
-              disabled={
-                //                 route?.id === undefined ||
-                (!managerConfirmedPrice && applicationState === 'request') ||
-                (!userConfirmedPrice && applicationState === 'in_work') ||
-                (applicationState !== 'in_work' &&
-                  applicationState !== 'request' &&
-                  applicationState !== '')
-              }
-              onClick={routeConfirm}
-            >
-              {formatMessage({
-                id: 'core.Save',
-                defaultMessage: 'Save',
-              })}
-            </Button>
-          </Flex>
-        </Flex>
-      ),
+      content: <LMDeliveryStepConfirmRoute {...props} />,
     },
     {
       title: formatMessage({ id: 'core.ManagerConfirmPrice', defaultMessage: 'Confirm price' }),
-      content: (
-        <Space direction="vertical">
-          <Flex wrap justify="center" align="center" gap="large" hidden={false}>
-            <Space direction="vertical">
-              <div>
-                {formatMessage({
-                  id: 'core.Rate',
-                  defaultMessage: 'Rate',
-                })}
-              </div>
-              <Form.Item name="income">
-                <Input
-                  value={income}
-                  onChange={(e) => {
-                    setIncome(e.target.value);
-                  }}
-                />
-              </Form.Item>
-            </Space>
-            <Space direction="vertical" style={{ width: '20%' }}>
-              <Button type="primary" onClick={priceConfirm}>
-                {formatMessage({
-                  id: 'core.ManagerConfirmPrice',
-                  defaultMessage: 'Confirm Price',
-                })}
-              </Button>
-            </Space>
-          </Flex>
-        </Space>
-      ),
+      content: <LMDeliveryStepConfirmPrice {...props} />,
     },
     {
       title: formatMessage({ id: 'core.UserConfirmPrice', defaultMessage: 'Confirm order' }),
-      content: (
-        <Flex wrap justify="center" align="center" gap="large" hidden={false}>
-          <Space direction="vertical" style={{ width: '20%' }}>
-            <Button type="primary" onClick={orderConfirm}>
-              {formatMessage({
-                id: 'core.UserConfirmPrice',
-                defaultMessage: 'Confirm order',
-              })}
-            </Button>
-          </Space>
-        </Flex>
-      ),
+      content: <LMDeliveryStepConfirmOrder {...props} />,
     },
     {
       title: formatMessage({
