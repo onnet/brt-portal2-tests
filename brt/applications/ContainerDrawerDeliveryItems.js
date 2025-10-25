@@ -37,8 +37,6 @@ import {
 import LMDeliveryStepConfirmRoute from './LMDeliveryStepConfirmRoute';
 import LMDeliveryStepConfirmWeight from './LMDeliveryStepConfirmWeight';
 
-//import { useEffect, useRef, useState } from 'react';
-
 const Items = (props) => {
   console.log(props);
   const {
@@ -192,10 +190,10 @@ const Items = (props) => {
 
   const steps = [
     {
-      title: formatMessage({
+      title: `${formatMessage({
         id: 'core.ManagerConfirmWeightLength',
         defaultMessage: 'Confirm Weight / Length',
-      }),
+      })} (${truckWeight} tons / ${truckLength} ft)`,
       content: <LMDeliveryStepConfirmWeight {...props} />,
     },
     {
@@ -265,7 +263,9 @@ const Items = (props) => {
     if (stateList.includes(applicationState)) {
       setDisabled(true);
     }
+
     defineCurrentStep();
+
   }, [applicationState]);
 
   const downtimeOptions = [
@@ -298,32 +298,6 @@ const Items = (props) => {
       value: 5,
       label: '5',
       key: '5',
-    },
-  ];
-
-  const carOptions = [
-    {
-      value: 'truck',
-      label: 'Truck',
-      key: 'truck',
-    },
-    {
-      value: 'driving',
-      label: 'Car',
-      key: 'driving',
-    },
-  ];
-
-  const carLengthOptions = [
-    {
-      value: '40',
-      label: '40',
-      key: '40',
-    },
-    {
-      value: '20',
-      label: '20',
-      key: '20',
     },
   ];
 

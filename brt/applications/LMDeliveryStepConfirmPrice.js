@@ -34,27 +34,17 @@ const RateLabel = ({ formatMessage }) => (
  */
 export function LMDeliveryStepConfirmPrice(props) {
   const {
-    income = '',
+    income,
     setIncome,
     priceConfirm,
     Container = DefaultContainer,
     inputWidth = 200,
     formItemName = 'income',
     InputComponent = Input,
-    // allow injecting additional props for the Input if desired
-    inputProps = {},
-    containerStyle = {},
   } = props;
 
   // formatMessage must come from useIntl per request
   const { formatMessage } = useIntl();
-
-  const [value, setValue] = useState(income);
-
-  // sync local state when incoming prop changes
-  useEffect(() => {
-    setValue(income);
-  }, [income]);
 
   // handle input change
   function handleChange(e) {
@@ -65,14 +55,11 @@ export function LMDeliveryStepConfirmPrice(props) {
         : typeof e === 'string' || typeof e === 'number'
         ? e
         : '';
-    setValue(next);
-    if (typeof setIncome === 'function') {
       setIncome(next);
-    }
   }
 
   // handle confirm click
-  function handleConfirm() {
+  function handleConfirm(value) {
     if (typeof priceConfirm === 'function') {
       priceConfirm(value);
     }
@@ -80,12 +67,11 @@ export function LMDeliveryStepConfirmPrice(props) {
 
   return (
     <Space direction="vertical" style={{ width: '100%' }}>
-      <Container style={containerStyle}>
         <Space direction="vertical" size="small">
           <RateLabel formatMessage={formatMessage} />
 
           <Form.Item name={formItemName} style={{ margin: 0 }}>
-            <InputComponent value={value} onChange={handleChange} {...inputProps} />
+            <InputComponent value={income} onChange={handleChange} />
           </Form.Item>
         </Space>
 
@@ -97,7 +83,6 @@ export function LMDeliveryStepConfirmPrice(props) {
             })}
           </Button>
         </div>
-      </Container>
     </Space>
   );
 }

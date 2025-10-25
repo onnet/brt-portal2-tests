@@ -6,7 +6,6 @@ const weightRegex = /^([1-9]\d*(\.\d{1,2})?|0(\.\d{1,2})?)$/;
 const LMDeliveryStepConfirmWeight = ({
   avoidTolls,
   setAvoidTolls,
-  carLengthOptions = [],
   truckWeight,
   setTruckWeight,
   truckLength,
@@ -14,6 +13,19 @@ const LMDeliveryStepConfirmWeight = ({
   weightConfirm,
 }) => {
   const { formatMessage } = useIntl();
+
+  const carLengthOptions = [
+    {
+      value: '40',
+      label: '40',
+      key: '40',
+    },
+    {
+      value: '20',
+      label: '20',
+      key: '20',
+    },
+  ];
 
   const handleWeightChange = (e) => {
     // Allow only up to 2 decimal places via input but keep as string to maintain cursor

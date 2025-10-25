@@ -25,6 +25,10 @@ import {
   ydx_geocode_maps,
   ydx_route_maps,
   ydx_suggest_maps,
+  summarizeYandexDistanceMatrix,
+  matrix_test2,
+  parseCoordsToPoints,
+  recompute_matrix,
 } from '@/pages/brt-portal/utils/ydx_subroutine';
 import { DeleteOutlined } from '@ant-design/icons';
 import { App, Button, Drawer, Form, Tooltip } from 'antd';
@@ -191,66 +195,10 @@ const ContainerDrawerDeliveryData = (props) => {
     // recompute matrix-derived summary when matrix changes
     if (!matrix?.rows?.length) return;
 
-    let distSum = 0;
-    let durSum = 0;
-    const result = {};
-
-    const rows = matrix.rows;
-    const len = rows.length;
-
-    rows.forEach((row, i) => {
-      const element = row.elements?.[i];
-      if (element?.status === 'OK') {
-        const segment = {
-          dest: element.distance?.value || 0,
-          dur: element.duration?.value || 0,
-        };
-        distSum += Number(element.distance?.value || 0);
-        durSum += Number(element.duration?.value || 0);
-
-        if (len === 1) {
-          segment.from = allData.point1;
-          segment.to = allData.point4;
-        } else if (len === 2) {
-          if (i === 0) {
-            segment.from = allData.point1;
-            segment.to = allData.point2;
-          } else {
-            segment.from = allData.point2;
-            segment.to = allData.point4;
-          }
-        } else if (len === 3) {
-          if (i === 0) {
-            segment.from = allData.point1;
-            segment.to = allData.point2;
-          } else if (i === 1) {
-            segment.from = allData.point2;
-            segment.to = allData.point3;
-          } else {
-            segment.from = allData.point3;
-            segment.to = allData.point4;
-          }
-        }
-
-        result[`route${i + 1}`] = segment;
-      }
-    });
-
-    const downtimeSum =
-      (allData?.point1?.downtime || 0) +
-      (allData?.point2?.downtime || 0) +
-      (allData?.point3?.downtime || 0) +
-      (allData?.point4?.downtime || 0);
-
-    result.sum = {
-      dest: distSum,
-      dur: durSum,
-      from: allData.point1,
-      to: allData.point4,
-      downtime: downtimeSum,
-    };
+    const result = recompute_matrix({allData, setAllData, matrix});
 
     setAllData((prev) => ({ ...prev, result }));
+
   }, [matrix, allData.point1, allData.point2, allData.point3, allData.point4]);
 
   // When a selected application is provided - load it
@@ -282,6 +230,7 @@ const ContainerDrawerDeliveryData = (props) => {
   }, [selectedContainer]);
 
   const updateSelectedApplicationIdState = () => {
+
     const { account_id, id } = selectedApplication;
 
     setDrawerLoading(true);
@@ -357,13 +306,13 @@ const ContainerDrawerDeliveryData = (props) => {
         setAllData(ad || {});
         setDelivery(resp.data.delivery || {});
         setApplicationState(resp.data.application_state || '');
-        setRouteShow(resp.data.matrix?.rows ? rtue : false);
+        setRouteShow(resp.data.matrix?.rows ? true : false);
         setIsApplicationRecordSelected(true);
 
         setIncome(resp.data.containers?.[0]?.income ?? resp.data.cargoes?.[0]?.income ?? 0);
       })
-      .catch(() => {
-        // load error
+      .catch((err) => {
+	      console.error(err);
       })
       .finally(() => {
         // fetch route and routes in parallel
@@ -384,6 +333,7 @@ const ContainerDrawerDeliveryData = (props) => {
   };
 
   const drawerOnClose = () => {
+
     formItems.resetFields();
     onDrawerDeliveryClose();
 
@@ -648,6 +598,17 @@ const ContainerDrawerDeliveryData = (props) => {
 
         setAllData(allDataPayload);
 
+   console.log("MATRXI point1: ", point1);
+   console.log("MATRXI point2: ", point2);
+   console.log("MATRXI point3: ", point3);
+   console.log("MATRXI point4: ", point4);
+   console.log("MATRXI origin: ", origin);
+   console.log("MATRXI destinations: ", destinations);
+   console.log("MATRXI waypoints: ", waypoints);
+   console.log("MATRXI matrix_test2: ", matrix_test2());
+	      const new_waypoints = parseCoordsToPoints(waypoints);
+   console.log("MATRXI new_waypoints: ", new_waypoints);
+
         const matrix_qs = ydx_build_matrix_qs({
           origin,
           destinations,
@@ -668,7 +629,9 @@ const ContainerDrawerDeliveryData = (props) => {
         });
 
         ydx_distance_matrix_maps({ matrix_qs, setMatrix, setRouteShow });
+
         ydx_route_maps({ route_qs, setRoutes, setRoute, setCalculateResultShow, avoidTolls });
+
 
         setDrawerLoading(false);
       })
@@ -831,6 +794,7 @@ const ContainerDrawerDeliveryData = (props) => {
       routes,
       route,
       matrix,
+      allData,
     };
 
     zbrtLastMileDeliveryApplicationConfirm({
