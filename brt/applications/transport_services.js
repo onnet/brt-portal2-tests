@@ -1,3 +1,5 @@
+import ApplicationHistoryDrawer from '@/pages/brt-portal/components/DetailsDrawer';
+import { cardProps } from '@/pages/brt-portal/utils/props';
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import {
   CloseCircleOutlined,
@@ -12,30 +14,24 @@ import {
 } from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
 import { Button, Card, DatePicker, Flex, Popconfirm, Radio, Table, Tooltip, message } from 'antd';
-import { useEffect, useState } from 'react';
-import { connect, history, useIntl } from 'umi';
-//import ContainerDrawer from './components/ContainerDrawer';
-//import BRTCargoes from './cargoes/cargoes_lookup';
-import { cardProps } from '@/pages/brt-portal/utils/props';
 import dayjs from 'dayjs';
 import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
+import { useEffect, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
-import { getDvaApp } from 'umi';
+import { connect, getDvaApp, history, useIntl } from 'umi';
 import {
   zbrtLastMileDeliveryApplication,
   zbrtLastMileDeliveryApplications,
-} from '../../services/zbrt'; // Поменять на другой запрос
+} from '../../services/zbrt';
 import DownloadDeliveryXLSX from '../components/DownloadDeliveryXLSX';
 import PageContainerExtra from '../components/PageContainerExtra';
 import PageContainerSubTitle from '../components/PageContainerSubTitle';
 import styles from '../style.less';
+import ChomboApplicationsListDrawer from './ChomboApplicationsListDrawer';
 import ContainerDrawerDelivery from './ContainerDrawerDelivery';
 import PaymentServicesDrawer from './PaymentServicesDrawer';
 import TransportServicesDrawer from './TransportServicesDrawer';
-//import { columns } from './containers/columns_lookup';
-import ApplicationHistoryDrawer from '@/pages/brt-portal/components/DetailsDrawer';
-import ChomboApplicationsListDrawer from './ChomboApplicationsListDrawer';
 
 const { RangePicker } = DatePicker;
 

@@ -521,9 +521,7 @@ const Items = (props) => {
                   >
                     Terminal BR
                   </Checkbox>
-                  {point2Visible !== 'none' ? (
-                    null
-                  ) : (
+                  {point2Visible !== 'none' ? null : (
                     <Button
                       onClick={() => {
                         setPoint2Visible('block');
@@ -675,9 +673,7 @@ const Items = (props) => {
             </Card>
           </Col>
           <Col span={24}>
-            {point2Visible === 'none' ? (
-              null
-            ) : (
+            {point2Visible === 'none' ? null : (
               <Card hoverable className={styles.card} {...cardProps}>
                 <Space direction="vertical" style={{ width: '100%', marginTop: 15 }}>
                   <div>
@@ -740,9 +736,7 @@ const Items = (props) => {
                       icon={<MinusCircleOutlined />}
                       disabled={disabled}
                     />
-                    {point3Visible !== 'none' ? (
-                      null
-                    ) : (
+                    {point3Visible !== 'none' ? null : (
                       <Button
                         onClick={() => {
                           setPoint3Visible('block');
@@ -833,9 +827,7 @@ const Items = (props) => {
             )}
           </Col>
           <Col span={24}>
-            {point3Visible === 'none' ? (
-              null
-            ) : (
+            {point3Visible === 'none' ? null : (
               <Card hoverable className={styles.card} {...cardProps}>
                 <Space direction="vertical" style={{ width: '100%', marginTop: 15 }}>
                   <div>

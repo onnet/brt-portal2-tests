@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { Input, Form, Space, Button, Row, Col } from 'antd';
+import { Button, Col, Form, Input, Row, Space } from 'antd';
+import { useEffect, useState } from 'react';
 import { useIntl } from 'umi';
 
 /**
@@ -8,12 +8,7 @@ import { useIntl } from 'umi';
  * Accepts custom style via the `style` prop.
  */
 const DefaultContainer = ({ children, style }) => (
-  <Row
-    align="middle"
-    justify="center"
-    gutter={24}
-    style={{ width: '100%', margin: 0, ...style }}
-  >
+  <Row align="middle" justify="center" gutter={24} style={{ width: '100%', margin: 0, ...style }}>
     <Col>{children}</Col>
   </Row>
 );
@@ -65,7 +60,7 @@ export function LMDeliveryStepConfirmPrice(props) {
   function handleChange(e) {
     // support both controlled components that pass event and custom inputs that pass value directly
     const next =
-      (e && e.target && typeof e.target.value !== 'undefined')
+      e && e.target && typeof e.target.value !== 'undefined'
         ? e.target.value
         : typeof e === 'string' || typeof e === 'number'
         ? e

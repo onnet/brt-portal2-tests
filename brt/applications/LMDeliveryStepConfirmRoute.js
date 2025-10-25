@@ -1,6 +1,6 @@
+import { CheckCircleOutlined, CloseCircleOutlined } from '@ant-design/icons';
 import { Button, Flex } from 'antd';
 import { useIntl } from 'umi';
-import { CheckCircleOutlined, CloseCircleOutlined } from '@ant-design/icons';
 
 const LMDeliveryStepConfirmRoute = ({ route, deliveryCalc, routeConfirm, calculateResultShow }) => {
   const { formatMessage } = useIntl();
@@ -14,9 +14,11 @@ const LMDeliveryStepConfirmRoute = ({ route, deliveryCalc, routeConfirm, calcula
             defaultMessage: 'Check',
           })}
         </Button>
-        {route?.id !== undefined
-          ? <CheckCircleOutlined style={{ fontSize: 32, color: 'green' }} />
-          : calculateResultShow && <CloseCircleOutlined style={{ fontSize: 32, color: 'red' }} />}
+        {route?.id !== undefined ? (
+          <CheckCircleOutlined style={{ fontSize: 32, color: 'green' }} />
+        ) : (
+          calculateResultShow && <CloseCircleOutlined style={{ fontSize: 32, color: 'red' }} />
+        )}
       </Flex>
       <Flex gap="large" align="center" justify="center">
         <Button type="primary" disabled={!calculateResultShow} onClick={routeConfirm}>

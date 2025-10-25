@@ -294,24 +294,24 @@ const TransportServicesDrawerData = (props) => {
                           id: 'core.delivery.ll',
                           defaultMessage: 'Coordinate',
                         })}: ${item.ll}`}
-                        {item.contactName !== '' ? (
-                          `${formatMessage({
-                            id: 'core.Delivery_contact_name',
-                            defaultMessage: 'Contact Name',
-                          })}: ${item.contactName}`
-                        ) : null}
-                        {item.contactPhone !== '' ? (
-                          `${formatMessage({
-                            id: 'core.Delivery_contact_phone',
-                            defaultMessage: 'Contact phone',
-                          })}: ${item.contactPhone}`
-                        ) : null}
-                        {item.downtime > 0 ? (
-                          `${formatMessage({
-                            id: 'core.Delivery_downtime',
-                            defaultMessage: 'Downtime',
-                          })}: ${item.downtime}`
-                        ) : null}
+                        {item.contactName !== ''
+                          ? `${formatMessage({
+                              id: 'core.Delivery_contact_name',
+                              defaultMessage: 'Contact Name',
+                            })}: ${item.contactName}`
+                          : null}
+                        {item.contactPhone !== ''
+                          ? `${formatMessage({
+                              id: 'core.Delivery_contact_phone',
+                              defaultMessage: 'Contact phone',
+                            })}: ${item.contactPhone}`
+                          : null}
+                        {item.downtime > 0
+                          ? `${formatMessage({
+                              id: 'core.Delivery_downtime',
+                              defaultMessage: 'Downtime',
+                            })}: ${item.downtime}`
+                          : null}
                         <Divider />
                       </Space>
                     </Flex>
