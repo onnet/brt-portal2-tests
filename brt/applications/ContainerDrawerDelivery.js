@@ -357,7 +357,7 @@ const ContainerDrawerDeliveryData = (props) => {
         setAllData(ad || {});
         setDelivery(resp.data.delivery || {});
         setApplicationState(resp.data.application_state || '');
-        setRouteShow(true);
+        setRouteShow(resp.data.matrix?.rows ? rtue : false);
         setIsApplicationRecordSelected(true);
 
         setIncome(resp.data.containers?.[0]?.income ?? resp.data.cargoes?.[0]?.income ?? 0);
