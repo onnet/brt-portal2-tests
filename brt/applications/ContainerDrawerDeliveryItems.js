@@ -36,6 +36,7 @@ import {
 } from './LMDeliveryStepConfirmPrice';
 import LMDeliveryStepConfirmRoute from './LMDeliveryStepConfirmRoute';
 import LMDeliveryStepConfirmWeight from './LMDeliveryStepConfirmWeight';
+import LMDeliveryStepDeliveryOrder from './LMDeliveryStepDeliveryOrder';
 
 const Items = (props) => {
   console.log(props);
@@ -216,7 +217,7 @@ const Items = (props) => {
         id: 'core.transport_services.TTDeliveryRequest',
         defaultMessage: 'Send order',
       }),
-      content: 'Last-content',
+      content: <LMDeliveryStepDeliveryOrder {...props} />,
     },
     {
       title: formatMessage({
@@ -265,7 +266,6 @@ const Items = (props) => {
     }
 
     defineCurrentStep();
-
   }, [applicationState]);
 
   const downtimeOptions = [

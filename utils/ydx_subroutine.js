@@ -48,7 +48,7 @@ const handleResponse = (json, setMatrix, setRouteShow) => {
   console.log('ydx_distance_matrix_maps handleResponse Response: ', json);
   setMatrix(json?.data);
   setRouteShow(true);
-	return json?.data;
+  return json?.data;
 };
 
 const handleError = (error) => {
@@ -237,74 +237,71 @@ export function ydx_geocode_maps(props) {
     });
 }
 
-
 export function recompute_matrix(props) {
+  const { allData, setAllData, matrix } = props;
 
-    const { allData, setAllData, matrix } = props;
+  let distSum = 0;
+  let durSum = 0;
+  const result = {};
 
-    let distSum = 0;
-    let durSum = 0;
-    const result = {};
+  const rows = matrix.rows;
+  const len = rows.length;
 
-    const rows = matrix.rows;
-    const len = rows.length;
+  rows.forEach((row, i) => {
+    const element = row.elements?.[i];
+    if (element?.status === 'OK') {
+      const segment = {
+        dest: element.distance?.value || 0,
+        dur: element.duration?.value || 0,
+      };
+      distSum += Number(element.distance?.value || 0);
+      durSum += Number(element.duration?.value || 0);
 
-    rows.forEach((row, i) => {
-      const element = row.elements?.[i];
-      if (element?.status === 'OK') {
-        const segment = {
-          dest: element.distance?.value || 0,
-          dur: element.duration?.value || 0,
-        };
-        distSum += Number(element.distance?.value || 0);
-        durSum += Number(element.duration?.value || 0);
-
-        if (len === 1) {
+      if (len === 1) {
+        segment.from = allData.point1;
+        segment.to = allData.point4;
+      } else if (len === 2) {
+        if (i === 0) {
           segment.from = allData.point1;
+          segment.to = allData.point2;
+        } else {
+          segment.from = allData.point2;
           segment.to = allData.point4;
-        } else if (len === 2) {
-          if (i === 0) {
-            segment.from = allData.point1;
-            segment.to = allData.point2;
-          } else {
-            segment.from = allData.point2;
-            segment.to = allData.point4;
-          }
-        } else if (len === 3) {
-          if (i === 0) {
-            segment.from = allData.point1;
-            segment.to = allData.point2;
-          } else if (i === 1) {
-            segment.from = allData.point2;
-            segment.to = allData.point3;
-          } else {
-            segment.from = allData.point3;
-            segment.to = allData.point4;
-          }
         }
-
-        result[`route${i + 1}`] = segment;
+      } else if (len === 3) {
+        if (i === 0) {
+          segment.from = allData.point1;
+          segment.to = allData.point2;
+        } else if (i === 1) {
+          segment.from = allData.point2;
+          segment.to = allData.point3;
+        } else {
+          segment.from = allData.point3;
+          segment.to = allData.point4;
+        }
       }
-    });
 
-    const downtimeSum =
-      (allData?.point1?.downtime || 0) +
-      (allData?.point2?.downtime || 0) +
-      (allData?.point3?.downtime || 0) +
-      (allData?.point4?.downtime || 0);
+      result[`route${i + 1}`] = segment;
+    }
+  });
 
-    result.sum = {
-      dest: distSum,
-      dur: durSum,
-      from: allData.point1,
-      to: allData.point4,
-      downtime: downtimeSum,
-    };
+  const downtimeSum =
+    (allData?.point1?.downtime || 0) +
+    (allData?.point2?.downtime || 0) +
+    (allData?.point3?.downtime || 0) +
+    (allData?.point4?.downtime || 0);
 
-    return result;
+  result.sum = {
+    dest: distSum,
+    dur: durSum,
+    from: allData.point1,
+    to: allData.point4,
+    downtime: downtimeSum,
+  };
 
-//    setAllData((prev) => ({ ...prev, result }));
+  return result;
 
+  //    setAllData((prev) => ({ ...prev, result }));
 }
 
 //using es6+ calculate distance and duration of 3 points yandex distance matrix object
@@ -403,82 +400,86 @@ import { summarizeYandexDistanceMatrix } from './distanceUtils';
 */
 
 export function matrix_test1() {
-const matrixResponse = {
-  rows: [
-    { elements: [{ status: 'OK', distance: { value: 1200 }, duration: { value: 300 } }, { status: 'OK' }] },
-    { elements: [{}, { status: 'OK', distance: { value: 5000 }, duration: { value: 900 } }] },
-    { elements: [{}, {}, { status: 'OK', distance: { value: 2000 }, duration: { value: 600 } }] },
-  ]
-};
+  const matrixResponse = {
+    rows: [
+      {
+        elements: [
+          { status: 'OK', distance: { value: 1200 }, duration: { value: 300 } },
+          { status: 'OK' },
+        ],
+      },
+      { elements: [{}, { status: 'OK', distance: { value: 5000 }, duration: { value: 900 } }] },
+      { elements: [{}, {}, { status: 'OK', distance: { value: 2000 }, duration: { value: 600 } }] },
+    ],
+  };
 
-const points = {
-  point1: { name: 'A' },
-  point2: { name: 'B' },
-  point3: { name: 'C' },
-  point4: { name: 'D' },
-};
+  const points = {
+    point1: { name: 'A' },
+    point2: { name: 'B' },
+    point3: { name: 'C' },
+    point4: { name: 'D' },
+  };
 
-const summary = summarizeYandexDistanceMatrix(matrixResponse, points);
-console.log(summary);
-
+  const summary = summarizeYandexDistanceMatrix(matrixResponse, points);
+  console.log(summary);
 }
 
 /**/
 
 export function matrix_test2() {
-	const points = {
-  point1: { name: 'A', coords: '56.134545,37.437244' },
-  point2: { name: 'B', coords: '56.140000,37.450000' },
-  point3: { name: 'C', coords: '56.150000,37.460000' },
-  point4: { name: 'D', coords: '56.160000,37.470000' },
-};
+  const points = {
+    point1: { name: 'A', coords: '56.134545,37.437244' },
+    point2: { name: 'B', coords: '56.140000,37.450000' },
+    point3: { name: 'C', coords: '56.150000,37.460000' },
+    point4: { name: 'D', coords: '56.160000,37.470000' },
+  };
 
-const matrixResponse = {
-  rows: [
-    {
-      // row 0: element[0] => segment point1 -> point2
-      elements: [
-        {
-          status: 'OK',
-          distance: { value: 1200 }, // meters
-          duration: { value: 300 },  // seconds
-        },
-        // other elements may exist but we use diagonal element
-      ],
-    },
-    {
-      // row 1: element[1] => segment point2 -> point3
-      elements: [
-        {}, // element[0]
-        {
-          status: 'OK',
-          distance: { value: 5000 },
-          duration: { value: 900 },
-        },
-      ],
-    },
-    {
-      // row 2: element[2] => segment point3 -> point4
-      elements: [
-        {},
-        {},
-        {
-          status: 'OK',
-          distance: { value: 2000 },
-          duration: { value: 600 },
-        },
-      ],
-    },
-  ],
-};
+  const matrixResponse = {
+    rows: [
+      {
+        // row 0: element[0] => segment point1 -> point2
+        elements: [
+          {
+            status: 'OK',
+            distance: { value: 1200 }, // meters
+            duration: { value: 300 }, // seconds
+          },
+          // other elements may exist but we use diagonal element
+        ],
+      },
+      {
+        // row 1: element[1] => segment point2 -> point3
+        elements: [
+          {}, // element[0]
+          {
+            status: 'OK',
+            distance: { value: 5000 },
+            duration: { value: 900 },
+          },
+        ],
+      },
+      {
+        // row 2: element[2] => segment point3 -> point4
+        elements: [
+          {},
+          {},
+          {
+            status: 'OK',
+            distance: { value: 2000 },
+            duration: { value: 600 },
+          },
+        ],
+      },
+    ],
+  };
 
-console.log("points: ", points);
-console.log("matrixResponse: ", matrixResponse);
-const summary = summarizeYandexDistanceMatrix(matrixResponse, points);
-console.log("summary: ", summary);
-console.log("summary.totals: ", summary.totals);
-console.log("summary.totals.distanceMeters: ", summary.totals.distanceMeters);
-return summary;
+  console.log('points: ', points);
+  console.log('matrixResponse: ', matrixResponse);
+  const summary = summarizeYandexDistanceMatrix(matrixResponse, points);
+  console.log('summary: ', summary);
+  console.log('summary.totals: ', summary.totals);
+  console.log('summary.totals.distanceMeters: ', summary.totals.distanceMeters);
+  return summary;
 }
 
 /**
@@ -497,12 +498,12 @@ export function parseCoordsToPoints(coordString = '') {
 
   const parts = coordString
     .split('|')
-    .map(p => p.trim())
+    .map((p) => p.trim())
     .filter(Boolean);
 
   const points = parts.reduce((acc, part, idx) => {
     // accept "lat,lng" where both lat & lng can be parsed as numbers
-    const [latStr, lngStr] = part.split(',').map(s => (s || '').trim());
+    const [latStr, lngStr] = part.split(',').map((s) => (s || '').trim());
     const lat = Number(latStr);
     const lng = Number(lngStr);
 

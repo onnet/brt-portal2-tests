@@ -1,5 +1,4 @@
 import { Button, Col, Form, Input, Row, Space } from 'antd';
-import { useEffect, useState } from 'react';
 import { useIntl } from 'umi';
 
 /**
@@ -55,7 +54,7 @@ export function LMDeliveryStepConfirmPrice(props) {
         : typeof e === 'string' || typeof e === 'number'
         ? e
         : '';
-      setIncome(next);
+    setIncome(next);
   }
 
   // handle confirm click
@@ -67,22 +66,22 @@ export function LMDeliveryStepConfirmPrice(props) {
 
   return (
     <Space direction="vertical" style={{ width: '100%' }}>
-        <Space direction="vertical" size="small">
-          <RateLabel formatMessage={formatMessage} />
+      <Space direction="vertical" size="small">
+        <RateLabel formatMessage={formatMessage} />
 
-          <Form.Item name={formItemName} style={{ margin: 0 }}>
-            <InputComponent value={income} onChange={handleChange} />
-          </Form.Item>
-        </Space>
+        <Form.Item name={formItemName} style={{ margin: 0 }}>
+          <InputComponent value={income} onChange={handleChange} />
+        </Form.Item>
+      </Space>
 
-        <div style={{ width: inputWidth }}>
-          <Button type="primary" onClick={handleConfirm} block>
-            {formatMessage({
-              id: 'core.ManagerConfirmPrice',
-              defaultMessage: 'Confirm Price',
-            })}
-          </Button>
-        </div>
+      <div style={{ width: inputWidth }}>
+        <Button type="primary" onClick={handleConfirm} block>
+          {formatMessage({
+            id: 'core.ManagerConfirmPrice',
+            defaultMessage: 'Confirm Price',
+          })}
+        </Button>
+      </div>
     </Space>
   );
 }
