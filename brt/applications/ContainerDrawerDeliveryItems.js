@@ -1,12 +1,11 @@
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';
-import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import {
-  CheckCircleOutlined,
-  CloseCircleOutlined,
-  MinusCircleOutlined,
-  PlusCircleOutlined,
-} from '@ant-design/icons';
+  dateToGregorian,
+  gregorianToDate,
+  validatePhoneNumberField,
+} from '@/pages/brt-portal/utils/subroutine';
+import { MinusCircleOutlined, PlusCircleOutlined } from '@ant-design/icons';
 import {
   AutoComplete,
   Button,
@@ -358,30 +357,7 @@ const Items = (props) => {
   const date_now = dayjs();
 
   return (
-    <Form
-      form={formItems}
-      /*    initialValues={{
-        deliveryMode: 'truck',
-        truckWeight: truckWeight,
-        truckLength: truckLength,
-        timeStart: timeStart !== '' ? dayjs(timeStart) : null,
-        downtimePoint1: downtimePoint1,
-        downtimePoint2: downtimePoint2,
-        downtimePoint3: downtimePoint3,
-        downtimePoint4: downtimePoint4,
-        contactNamePoint1: contactNamePoint1,
-        contactNamePoint2: contactNamePoint2,
-        contactNamePoint3: contactNamePoint3,
-        contactNamePoint4: contactNamePoint4,
-        contactPhonePoint1: contactPhonePoint1,
-        contactPhonePoint2: contactPhonePoint2,
-        contactPhonePoint3: contactPhonePoint3,
-        contactPhonePoint4: contactPhonePoint4,
-        income: income,
-        comment: comment,
-      }} */
-      //  onFinish={onApplicationSave}
-    >
+    <Form form={formItems}>
       <Space
         direction="vertical"
         style={{
@@ -567,11 +543,7 @@ const Items = (props) => {
                             required: true,
                             message: 'Please, enter the phone of the contact person!',
                           },
-                          {
-                            //  pattern: '^([-]?[1-9][0-9]*|0)$',
-                            pattern: '^([78][0-9]*)$',
-                            message: 'Digits only! Starts at 7.',
-                          },
+                          { validator: validatePhoneNumberField },
                         ]}
                       >
                         <Input
@@ -783,11 +755,7 @@ const Items = (props) => {
                               required: true,
                               message: 'Please, enter the phone of the contact person!',
                             },
-                            {
-                              //  pattern: '^([-]?[1-9][0-9]*|0)$',
-                              pattern: '^([78][0-9]*)$',
-                              message: 'Digits only! Starts at 7.',
-                            },
+                            { validator: validatePhoneNumberField },
                           ]}
                         >
                           <Input
@@ -925,11 +893,7 @@ const Items = (props) => {
                               required: true,
                               message: 'Please, enter the phone of the contact person!',
                             },
-                            {
-                              //  pattern: '^([-]?[1-9][0-9]*|0)$',
-                              pattern: '^([78][0-9]*)$',
-                              message: 'Digits only! Starts at 7.',
-                            },
+                            { validator: validatePhoneNumberField },
                           ]}
                         >
                           <Input
@@ -1057,11 +1021,7 @@ const Items = (props) => {
                             required: true,
                             message: 'Please, enter the phone of the contact person!',
                           },
-                          {
-                            //  pattern: '^([-]?[1-9][0-9]*|0)$',
-                            pattern: '^([78][0-9]*)$',
-                            message: 'Digits only! Starts at 7.',
-                          },
+                          { validator: validatePhoneNumberField },
                         ]}
                       >
                         <Input
@@ -1119,9 +1079,9 @@ const Items = (props) => {
               </Space>
             </Card>
           </Col>
-          <Col span={24} hidden={applicationState === ''}>
-            <Card hoverable className={styles.card} {...cardProps}>
-              <>
+          {selectedApplication?.id ? (
+            <Col span={24}>
+              <Card hoverable className={styles.card} {...cardProps}>
                 <Flex justify="space-around">
                   <span width="30%">
                     <Steps direction="vertical" current={current} items={items} />
@@ -1132,70 +1092,54 @@ const Items = (props) => {
                     </Flex>
                   </span>
                 </Flex>
-              </>
-            </Card>
-          </Col>
-          <Col span={24}>
-            <Card hoverable className={styles.card} {...cardProps}>
-              <Row gutter={24}>
-                <Col span={12}>
-                  <Flex gap="large" align="center" justify="center">
-                    <Button onClick={deliveryCalc} type="primary">
-                      {formatMessage({
-                        id: 'core.Delivery_calc',
-                        defaultMessage: 'Check',
-                      })}
-                    </Button>
-                    {route?.id !== undefined ? (
-                      <CheckCircleOutlined style={{ fontSize: 32, color: 'green' }} />
-                    ) : !calculateResultShow ? null : (
-                      <CloseCircleOutlined style={{ fontSize: 32, color: 'red' }} />
-                    )}
-                  </Flex>
-                </Col>
-                <Col span={12}>
-                  <Flex gap="large" align="center" justify="center">
-                    <Button
-                      type="primary"
-                      //  htmlType="submit"
-                      disabled={
-                        //                 route?.id === undefined ||
-                        (!managerConfirmedPrice && applicationState === 'request') ||
-                        (!userConfirmedPrice && applicationState === 'in_work') ||
-                        (applicationState !== 'in_work' &&
-                          applicationState !== 'request' &&
-                          applicationState !== '')
-                      }
-                      onClick={onApplicationSave}
-                    >
-                      {formatMessage({
-                        id: 'core.Save',
-                        defaultMessage: 'Save',
-                      })}
-                    </Button>
-                  </Flex>
-                </Col>
-              </Row>
-            </Card>
-          </Col>
+              </Card>
+            </Col>
+          ) : (
+            <Col span={24}>
+              <Card hoverable className={styles.card} {...cardProps}>
+                <Row gutter={24}>
+                  <Col span={24}>
+                    <Flex gap="large" align="center" justify="center">
+                      <Button
+                        type="primary"
+                        width="30%"
+                        //  htmlType="submit"
+                        disabled={
+                          formItems.getFieldsError().filter(({ errors }) => errors.length).length >
+                            0 ||
+                          formItems.getFieldValue(['timeStart']) == 0 ||
+                          formItems.getFieldValue(['contactNamePoint2']) == 0 ||
+                          formItems.getFieldValue(['contactPhonePoint2']) == 0
+                        }
+                        // onClick={() => console.log(!!formItems.getFieldsError().filter(({ errors }) => errors.length).length)}
+                        onClick={onApplicationSave}
+                      >
+                        {formatMessage({
+                          id: 'core.Send_application',
+                          defaultMessage: 'Send application',
+                        })}
+                      </Button>
+                    </Flex>
+                  </Col>
+                </Row>
+              </Card>
+            </Col>
+          )}
         </Row>
-        <div
-          style={{
-            textAlign: 'right',
-          }}
-        ></div>
-        {point1?.ll ? (
-          <Map
-            terminalPoint={terminalPoint}
-            point1={point1}
-            point2={point2}
-            point3={point3}
-            point4={point4}
-            routeShow={routeShow}
-            setRouteShow={setRouteShow}
-            route={route}
-            center={routes?.center}
-          />
+        {routeShow ? (
+          <Card hoverable className={styles.card} {...cardProps}>
+            <Map
+              terminalPoint={terminalPoint}
+              point1={point1}
+              point2={point2}
+              point3={point3}
+              point4={point4}
+              routeShow={routeShow}
+              setRouteShow={setRouteShow}
+              route={route}
+              center={routes?.center}
+            />
+          </Card>
         ) : null}
       </Space>
     </Form>

@@ -28,6 +28,7 @@ import {
 } from '@/pages/brt-portal/utils/ydx_subroutine';
 import { DeleteOutlined } from '@ant-design/icons';
 import { App, Button, Drawer, Form, Tooltip } from 'antd';
+import parsePhoneNumber from 'libphonenumber-js';
 import { useEffect, useState } from 'react';
 import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
@@ -266,6 +267,23 @@ const ContainerDrawerDeliveryData = (props) => {
       return;
     }
 
+    updateSelectedApplicationIdState();
+
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedApplication]);
+
+  useEffect(() => {
+    if (selectedContainer?.container) {
+      onCntSelect(selectedContainer);
+      setTruckWeight(selectedContainer.container.weight / 1000);
+      setTruckLength((selectedContainer.container.length * 30) / 100);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedContainer]);
+
+  const updateSelectedApplicationIdState = () => {
+    const { account_id, id } = selectedApplication;
+
     setDrawerLoading(true);
 
     zbrtLastMileDeliveryApplication({
@@ -294,8 +312,8 @@ const ContainerDrawerDeliveryData = (props) => {
         setCrgSelectedData(resp.data.cargoes || []);
         setCntTableDisplay((resp.data.containers || []).length ? 'block' : 'none');
         setCrgTableDisplay((resp.data.cargoes || []).length ? 'block' : 'none');
-        setCrgCardDisplay((resp.data.cargoes || []).length ? 'none' : 'block');
-        setCntCardDisplay((resp.data.containers || []).length ? 'none' : 'block');
+        setCrgCardDisplay((resp.data.cargoes || []).length ? 'block' : 'none');
+        setCntCardDisplay((resp.data.containers || []).length ? 'block' : 'none');
 
         setTruckWeight(ad.truckWeight || 20);
         formItems.setFieldsValue({ truckWeight: ad.truckWeight || 20 });
@@ -363,18 +381,7 @@ const ContainerDrawerDeliveryData = (props) => {
 
         setDrawerLoading(false);
       });
-
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedApplication]);
-
-  useEffect(() => {
-    if (selectedContainer?.container) {
-      onCntSelect(selectedContainer);
-      setTruckWeight(selectedContainer.container.weight / 1000);
-      setTruckLength((selectedContainer.container.length * 30) / 100);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedContainer]);
+  };
 
   const drawerOnClose = () => {
     formItems.resetFields();
@@ -682,6 +689,32 @@ const ContainerDrawerDeliveryData = (props) => {
       return;
     }
 
+    if (!!formItems.getFieldsError().filter(({ errors }) => errors.length).length) {
+      console.log(
+        'iformItems.getFieldsError: ',
+        formItems.getFieldsError().filter(({ errors }) => errors.length),
+      );
+      message.error(
+        `${formatMessage({
+          id: 'core.CheckFormFieldsErrors',
+          defaultMessage: 'Check form fields errors!',
+        })}!`,
+      );
+      return;
+    }
+
+    const contactPhonePoint2Obj = parsePhoneNumber(contactPhonePoint2, 'RU');
+
+    if (!contactPhonePoint2Obj?.isValid()) {
+      message.error(
+        `${formatMessage({
+          id: 'core.CheckFormFieldsErrors',
+          defaultMessage: 'Check form contactPhonePoint2Obj errors!',
+        })}!`,
+      );
+      return;
+    }
+
     setDrawerLoading(true);
 
     formItems.validateFields().then(() => {
@@ -706,7 +739,7 @@ const ContainerDrawerDeliveryData = (props) => {
             point: point2,
             name: autoCompleteValue2,
             contactName: contactNamePoint2,
-            contactPhone: contactPhonePoint2,
+            contactPhone: contactPhonePoint2Obj.number,
             downtime: downtimePoint2,
           },
           point3: {
@@ -810,6 +843,7 @@ const ContainerDrawerDeliveryData = (props) => {
       message.success(
         `${formatMessage({ id: 'core.RequestSent', defaultMessage: 'Request Sent' })}!`,
       );
+      updateSelectedApplicationIdState();
     });
   };
 
@@ -829,6 +863,7 @@ const ContainerDrawerDeliveryData = (props) => {
       message.success(
         `${formatMessage({ id: 'core.RequestSent', defaultMessage: 'Request Sent' })}!`,
       );
+      updateSelectedApplicationIdState();
     });
   };
 
@@ -847,6 +882,7 @@ const ContainerDrawerDeliveryData = (props) => {
       message.success(
         `${formatMessage({ id: 'core.RequestSent', defaultMessage: 'Request Sent' })}!`,
       );
+      updateSelectedApplicationIdState();
     });
   };
 
@@ -863,6 +899,7 @@ const ContainerDrawerDeliveryData = (props) => {
       message.success(
         `${formatMessage({ id: 'core.RequestSent', defaultMessage: 'Request Sent' })}!`,
       );
+      updateSelectedApplicationIdState();
     });
   };
 
