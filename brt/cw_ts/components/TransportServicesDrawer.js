@@ -24,8 +24,8 @@ import { connect, useIntl } from 'umi';
 import {
   zbrtLastMileDeliveryApplication,
   chomboApiApplication,
-} from '../../services/zbrt';
-import styles from '../style.less';
+} from '@/pages/brt-portal/services/zbrt';
+import styles from '@/pages/brt-portal/brt/style.less';
 
 const TransportServicesDrawerData = (props) => {
   console.log(props);

@@ -10,13 +10,13 @@ import { Fragment, useEffect, useState } from 'react';
 import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
 import { connect, history, useIntl } from 'umi';
-import { ztsCustomsWarehouseApplications } from '../../services/zts';
-import PageContainerExtra from '../components/PageContainerExtra';
-import PageContainerSubTitle from '../components/PageContainerSubTitle';
-import CWLogDrawer from './CWLogDrawer';
-import styles from '../style.less';
+import { ztsCustomsWarehouseApplications } from '@/pages/brt-portal/services/zts';
+import PageContainerExtra from '@/pages/brt-portal/brt/components/PageContainerExtra';
+import PageContainerSubTitle from '@/pages/brt-portal/brt/components/PageContainerSubTitle';
+import CWLogDrawer from './components/CWLogDrawer';
+import styles from '@/pages/brt-portal/brt/style.less';
 
-import CWRemovalDrawer from './CWRemovalDrawer';
+import CWRemovalDrawer from './components/CWRemovalDrawer';
 
 const { RangePicker } = DatePicker;
 

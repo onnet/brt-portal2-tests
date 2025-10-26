@@ -2,7 +2,7 @@ import { DownloadOutlined, EyeOutlined } from '@ant-design/icons';
 import { Button, Flex, Tooltip } from 'antd';
 import download from 'downloadjs';
 import { useState } from 'react';
-import { ztsCustomsWarehouseApplicationAttachment } from '../../services/zts';
+import { ztsCustomsWarehouseApplicationAttachment } from '@/pages/brt-portal/services/zts';
 
 const DownloadMsgAtt = (props) => {
   const [isLoading, setIsLoading] = useState(false);

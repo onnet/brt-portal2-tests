@@ -4,7 +4,7 @@ import numeral from 'numeral';
 import { useEffect } from 'react';
 import Moment from 'react-moment';
 import { getDvaApp } from 'umi';
-import { mk_seals } from '../utils/subroutines';
+import { mk_seals } from '@/pages/brt-portal/brt/utils/subroutines';
 
 const redux_state = getDvaApp()._store.getState();
 

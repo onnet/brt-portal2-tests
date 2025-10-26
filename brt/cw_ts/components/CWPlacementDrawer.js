@@ -28,9 +28,9 @@ import { connect, useIntl } from 'umi';
 import {
   ztsCustomsWarehouseApplication,
   ztsCustomsWarehouseApplications,
-} from '../../services/zts';
-import { ztsIM70Check } from '../../services/zts';
-import styles from '../style.less';
+  ztsIM70Check,
+} from '@/pages/brt-portal/services/zts';
+import styles from '@/pages/brt-portal/brt/style.less';
 import BRTCargoesDrawerDelivery from './BRTCargoesDrawerDelivery';
 import BRTContainersDrawerDelivery from './BRTContainersDrawerDelivery';
 import SingAndFilesUploadBtn from './sing_and_files_upload_btn';

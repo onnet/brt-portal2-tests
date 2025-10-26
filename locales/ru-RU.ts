@@ -477,6 +477,7 @@ export default {
   'core.customs_warehouse.add_new_request': 'Добавить новую заявку',
   'core.customs_warehouse.add_new_request_placement': 'Добавить новую заявку на размещение',
   'core.customs_warehouse.add_new_request_removal': 'Добавить новую заявку на вывоз',
+  'core.customs_warehouse.add_new_request_issue': 'Добавить новую заявку на временную выдачу',
   'core.customs_warehouse.OR': 'ИЛИ',
   'core.customs_warehouse.data_confirm': 'Подтверждаю достоверность предоставленных данных',
   'core.customs_warehouse.data_processing_confirm': 'Согласие на обработку предоставленных данных',

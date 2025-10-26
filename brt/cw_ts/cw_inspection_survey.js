@@ -29,8 +29,8 @@ import Moment from 'react-moment';
 import { connect, useIntl } from 'umi';
 //import ContainerDrawer from './components/ContainerDrawer';
 //import BRTCargoes from './cargoes/cargoes_lookup';
-import PageContainerExtra from '../components/PageContainerExtra';
-import PageContainerSubTitle from '../components/PageContainerSubTitle';
+import PageContainerExtra from '@/pages/brt-portal/brt/components/PageContainerExtra';
+import PageContainerSubTitle from '@/pages/brt-portal/brt/components/PageContainerSubTitle';
 //import { columns } from './containers/columns_lookup';
 import { useMediaQuery } from 'react-responsive';
 //import SelectCert from './cryptopro_sign';
@@ -41,9 +41,9 @@ import {
   zbrtCustomsWarehouseApplication,
   zbrtCustomsWarehouseApplications,
   zbrtCustomsWarehouseCrypto,
-} from '../../services/zbrt';
-import styles from '../style.less';
-import FileSignatureCryptoPro from './cryptopro_sign';
+} from '@/pages/brt-portal/services/zbrt';
+import styles from '@/pages/brt-portal/brt/style.less';
+import FileSignatureCryptoPro from './components/cryptopro_sign';
 
 const { RangePicker } = DatePicker;
 

@@ -24,10 +24,10 @@ import {
   chomboApiApplicationsList,
   zbrtLastMileDeliveryApplications,
 } from '../../services/zbrt'; // Поменять на другой запрос
-import DownloadDeliveryXLSX from '../components/DownloadDeliveryXLSX';
-import PageContainerExtra from '../components/PageContainerExtra';
-import PageContainerSubTitle from '../components/PageContainerSubTitle';
-import styles from '../style.less';
+import DownloadDeliveryXLSX from '@/pages/brt-portal/brt/components/DownloadDeliveryXLSX';
+import PageContainerExtra from '@/pages/brt-portal/brt/components/PageContainerExtra';
+import PageContainerSubTitle from '@/pages/brt-portal/brt/components/PageContainerSubTitle';
+import styles from '@/pages/brt-portal/brt/style.less';
 import ContainerDrawerDelivery from './ContainerDrawerDelivery';
 import PaymentServicesDrawer from './PaymentServicesDrawer';
 import TransportServicesDrawer from './TransportServicesDrawer';

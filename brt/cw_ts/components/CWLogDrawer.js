@@ -26,8 +26,8 @@ import { Fragment, useEffect, useState } from 'react';
 import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
-import { ztsApplicationLog } from '../../services/zts';
-import styles from '../style.less';
+import { ztsApplicationLog } from '@/pages/brt-portal/services/zts';
+import styles from '@/pages/brt-portal/brt/style.less';
 
 const CWLogDrawer = ({
   requestData,
