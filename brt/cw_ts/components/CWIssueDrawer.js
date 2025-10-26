@@ -270,7 +270,6 @@ const CWIssueDrawer = ({
   }
 
   function setLotsState() {
-<<<<<<< HEAD:brt/cw_ts/components/CWIssueDrawer.js
       setLotSelectedData([]);
       setLotSelectedDataCount(0);
       setLotsLoading(true);
@@ -314,47 +313,6 @@ const CWIssueDrawer = ({
           }).filter((lot, index, self) => {
             return self.findIndex(o => o.value === lot.value) === index
               && lot.label !== undefined && lot.label !== ''
-=======
-    setLotSelectedData([]);
-    setLotSelectedDataCount(0);
-    setLotsLoading(true);
-    ztsLots({
-      account_id: child_account?.data?.id || requestData.account_id,
-      cnt_lookup_key: 'at_cw',
-      method: 'GET',
-      created_from: dateToGregorian(dayjs().year(2015).month(1).date(1).toDate()),
-      created_to: dateToGregorian(dayjs().toDate()),
-    })
-      .then((resp) => {
-        console.log('zbrtContainers resp: ', resp);
-        const newData = resp.data.map((lot) => {
-          lot.key = lot.LotID;
-          lot.Goods = lot.Goods.map((good) => {
-            if (selectedApplication?.id && selectedApplication?.lots[lot.LotID]) {
-              good.key = Object.keys(selectedApplication?.lots[lot.LotID])[0];
-            } else {
-              const Rand = Math.random();
-              good.key = good.Tovar + Rand;
-            }
-            return good;
->>>>>>> 0a6d9cfe2e135f6cca328dffa5a050f80f7c4e0b:brt/cw_ts/CWIssueDrawer.js
-          });
-          return lot;
-        });
-        setAllLotsData(newData);
-        setAllLotsDataCount(newData.length);
-        setAllLotsDataOriginal(newData);
-        setAllLotsDataOriginalCount(newData.length);
-        const options = resp.data
-          .map((lot, index) => {
-            return { key: index, value: lot.Declaration, label: lot.Declaration };
-          })
-          .filter((lot, index, self) => {
-            return (
-              self.findIndex((o) => o.value === lot.value) === index &&
-              lot.label !== undefined &&
-              lot.label !== ''
-            );
           });
         setLotoptionsData(options);
         setLotsLoading(false);
@@ -423,13 +381,8 @@ const CWIssueDrawer = ({
         row.key = key;
         row.LotID = record.LotID;
         delete row.comment;
-<<<<<<< HEAD:brt/cw_ts/components/CWIssueDrawer.js
         const indexAdv = newData[index].lotInfo.Advanced.findIndex(item => key === item.key);
         newData[index].lotInfo.Advanced[indexAdv] = row;
-=======
-        const index_adv = newData[index].lotInfo.Advanced.findIndex((item) => key === item.key);
-        newData[index].lotInfo.Advanced[index_adv] = row;
->>>>>>> 0a6d9cfe2e135f6cca328dffa5a050f80f7c4e0b:brt/cw_ts/CWIssueDrawer.js
         setLotSelectedData(newData);
         setLotSelectedDataCount(lotSelectedDataCount + 1);
         setEditingKey('');
@@ -570,7 +523,6 @@ const CWIssueDrawer = ({
   };
 
   const add_advanced_row = (record) => {
-<<<<<<< HEAD:brt/cw_ts/components/CWIssueDrawer.js
     console.log("add_advanced_row lot: ", record);
     console.log("add_advanced_row lotSelectedData: ", lotSelectedData);
     let localLotSelected = lotSelectedData.filter(lot => lot.LotID === record.LotID);
@@ -620,25 +572,6 @@ const CWIssueDrawer = ({
           localLotSelected[0].lotInfo.Advanced.map((lot, index) => {
             lot.key = `${record.LotID}-${index}` 
           })
-=======
-    console.log('add_advanced_row lot: ', record);
-    console.log('add_advanced_row lotSelectedData: ', lotSelectedData);
-    let localLotSelected = lotSelectedData.filter((lot) => lot.LotID === record.LotID);
-    if (
-      localLotSelected.length > 0 &&
-      localLotSelected[0].lotInfo &&
-      localLotSelected[0].lotInfo.Advanced
-    ) {
-      localLotSelected[0].lotInfo.Advanced.push({
-        key: `${record.LotID}-${localLotSelected[0].lotInfo.Advanced.length}`,
-        LotID: record.LotID,
-        tnved: '',
-        gtin: '',
-        article: '',
-        kiz: '',
-        ean13: '',
-      });
->>>>>>> 0a6d9cfe2e135f6cca328dffa5a050f80f7c4e0b:brt/cw_ts/CWIssueDrawer.js
     }
     const index = lotSelectedData.findIndex((item) => record.LotID === item.LotID);
     console.log(localLotSelected);
@@ -646,12 +579,8 @@ const CWIssueDrawer = ({
     newLotSelectedData[index] = localLotSelected[0];
     setLotSelectedData(newLotSelectedData);
     setLotSelectedDataCount(lotSelectedDataCount + 1);
-<<<<<<< HEAD:brt/cw_ts/components/CWIssueDrawer.js
   }
 
-=======
-  };
->>>>>>> 0a6d9cfe2e135f6cca328dffa5a050f80f7c4e0b:brt/cw_ts/CWIssueDrawer.js
   const columns_lots = [
     {
       title: formatMessage({ id: 'zts.LotId', defaultMessage: 'LotID' }),
@@ -1004,7 +933,6 @@ const CWIssueDrawer = ({
       dataIndex: 'add',
       hidden: selectedApplication?.id,
       render: (_, record) => (
-<<<<<<< HEAD:brt/cw_ts/components/CWIssueDrawer.js
         record.key.split("-")[record.key.split("-").length-1] === "0" ?
           (<PlusCircleOutlined
             style={{ color: settings.primaryColor, marginLeft: '1em' }}
@@ -1016,13 +944,6 @@ const CWIssueDrawer = ({
             onClick={() => delete_advanced_row(record)}
           />)
       )
-=======
-        <PlusCircleOutlined
-          style={{ color: settings.primaryColor, marginLeft: '1em' }}
-          onClick={() => add_advanced_row(record)}
-        />
-      ),
->>>>>>> 0a6d9cfe2e135f6cca328dffa5a050f80f7c4e0b:brt/cw_ts/CWIssueDrawer.js
     },
   ];
 
@@ -1186,15 +1107,10 @@ const CWIssueDrawer = ({
                       //  onChange={onChange}
                       //  onSearch={onSearch}
                       options={lotOptionsData}
-<<<<<<< HEAD:brt/cw_ts/components/CWIssueDrawer.js
-=======
-                      //  mode="tags"
->>>>>>> 0a6d9cfe2e135f6cca328dffa5a050f80f7c4e0b:brt/cw_ts/CWIssueDrawer.js
                       onSelect={(e) => selectLots(e, allLotsData)}
                     />
                   )}
                 </Form.Item>
-<<<<<<< HEAD:brt/cw_ts/components/CWIssueDrawer.js
                   {lotSelectedDataCount > 0 ?
                     <Card
                       hoverable
@@ -1259,103 +1175,37 @@ const CWIssueDrawer = ({
                                   delete localUserSelectedGoodsKeys[good.key];
                                 })
                               }
-=======
-                {lotSelectedDataCount > 0 ? (
-                  <Card hoverable className={styles.card} {...cardProps}>
-                    <Table
-                      rowSelection={{
-                        getCheckboxProps: () => ({
-                          disabled: selectedApplication?.id ? true : false,
-                        }),
-                        type: 'checkbox',
-                        onSelect: (record, selected) => {
-                          let localUserSelectedLots = userSelectedLots;
-                          let localUserSelectedGoodsKeys = userSelectedGoodsKeys;
-                          if (selected === true) {
-                            let goodsObj = {};
-                            record.Goods.map((good) => {
-                              localUserSelectedGoodsKeys[good.key] = good;
-                              goodsObj[good.key] = good;
-                            });
-                            goodsObj.lotInfo = {
-                              ReceiptType: record.ReceiptType,
-                              GoodsSum: record.GoodsSum,
-                              Advanced: record.lotInfo?.Advanced,
-                            };
-                            localUserSelectedLots[record.LotID] = goodsObj;
-                            setUserSelectedLots(localUserSelectedLots);
-                            setUserSelectedLotsCount(userSelectedLotsCount + 1);
-                            setUserSelectedGoodsKeys(localUserSelectedGoodsKeys);
-                            setUserSelectedGoodsKeysCount(userSelectedGoodsKeysCount + 1);
-                          } else {
-                            delete localUserSelectedLots[record.LotID];
-                            record.Goods.map((good) => {
-                              delete localUserSelectedGoodsKeys[good.key];
->>>>>>> 0a6d9cfe2e135f6cca328dffa5a050f80f7c4e0b:brt/cw_ts/CWIssueDrawer.js
                             });
                             setUserSelectedLots(localUserSelectedLots);
                             setUserSelectedLotsCount(userSelectedLotsCount + 1);
                             setUserSelectedGoodsKeys(localUserSelectedGoodsKeys);
-                            setUserSelectedGoodsKeysCount(userSelectedGoodsKeysCount + 1);
-                          }
-                          //    setUserSelectedLots(selectedRows);
-                          console.log('userSelectedLots: ', userSelectedLots);
-                        },
-                        onSelectAll: (selected, selectedRows, changeRows) => {
-                          let localUserSelectedLots = userSelectedLots;
-                          let localUserSelectedGoodsKeys = userSelectedGoodsKeys;
-                          changeRows.map((record) => {
-                            if (selected === true) {
-                              let goodsObj = {};
-                              record.Goods.map((good) => {
-                                localUserSelectedGoodsKeys[good.key] = good;
-                                goodsObj[good.key] = good;
-                              });
-                              goodsObj.lotInfo = {
-                                ReceiptType: record.ReceiptType,
-                                GoodsSum: record.GoodsSum,
-                                Advanced: record.lotInfo.Advanced,
-                              };
-                              localUserSelectedLots[record.LotID] = goodsObj;
-                            } else {
-                              delete localUserSelectedLots[record.LotID];
-                              record.Goods.map((good) => {
-                                delete localUserSelectedGoodsKeys[good.key];
-                              });
-                            }
-                            //    setUserSelectedLots(selectedRows);
-                          });
-                          setUserSelectedLots(localUserSelectedLots);
-                          setUserSelectedLotsCount(userSelectedLotsCount + 1);
-                          setUserSelectedGoodsKeys(localUserSelectedGoodsKeys);
-                          setUserSelectedGoodsKeysCount(userSelectedGoodsKeysCount + 1);
-                          console.log('userSelectedLots: ', userSelectedLots);
-                        },
-                        selectedRowKeys: Object.keys(userSelectedLots),
-                      }}
-                      dataSource={lotSelectedData}
-                      columns={columns_lots}
-                      pagination={false}
-                      size="small"
-                      expandable={{
-                        defaultExpandAllRows: selectedApplication?.id ? true : false,
-                        expandedRowRender: (record) => (
-                          <Flex vertical>
-                            <Form form={form_ex} component={false}>
-                              <Table
-                                components={{
-                                  body: { cell: EditableCell },
-                                }}
-                                bordered
-                                dataSource={record.lotInfo.Advanced}
-                                columns={mergedColumns}
-                                pagination={false}
-                                size="small"
-                                rowClassName="editable-row"
-                                style={{ marginLeft: 40 }}
-                              />
-                              ,
-                            </Form>
+                            setUserSelectedGoodsKeysCount(userSelectedGoodsKeysCount + 1)
+                            console.log('userSelectedLots: ', userSelectedLots);
+                          },
+                          selectedRowKeys: Object.keys(userSelectedLots)
+                        }}
+                        dataSource={lotSelectedData}
+                        columns={columns_lots}
+                        pagination={false}
+                        size="small"
+                        expandable={{
+                          defaultExpandAllRows: selectedApplication?.id ? true : false,
+                          expandedRowRender: record => (
+                            <Flex vertical>
+                              <Form form={form_ex} component={false}>
+                                <Table
+                                  components={{
+                                    body: { cell: EditableCell },
+                                  }}
+                                  bordered
+                                  dataSource={record.lotInfo.Advanced}
+                                  columns={mergedColumns}
+                                  pagination={false}
+                                  size="small"
+                                  rowClassName="editable-row"
+                                  style={{marginLeft: 40}}
+                                />,
+                              </Form>
                             {/*  <Table
                                 rowSelection={{
                                   getCheckboxProps: () => ({
@@ -1459,11 +1309,9 @@ const CWIssueDrawer = ({
                       }}
                     />
                   </Card>
-                ) : (
+                  :
                   <></>
-                )}
-
-<<<<<<< HEAD:brt/cw_ts/components/CWIssueDrawer.js
+                }
                   <Form.Item>
                     <Form.Item
                             name="date"
@@ -1481,82 +1329,42 @@ const CWIssueDrawer = ({
                               //    showTime={{ use12Hours: false }}
                       />
                     </Form.Item>
-=======
-                <Form.Item>
-                  {/*  <Flex justify="center" gap="middle">
-                        <Button
-                          disabled={disabled}
-                          type="primary"
-                          //    style={{ marginBottom: 20 }}
-                          onClick={() => setZavZtu('zav')}
-                          hidden={selectedApplication?.id && zavZtu === 'ztu'}
-                        >
-                          ЗАВ
-                        </Button>
-                       <Button
-                          disabled={disabled}
-                          type="primary"
-                          //    style={{ marginBottom: 20 }}
-                          onClick={() => setZavZtu('ztu')}
-                          hidden={selectedApplication?.id && zavZtu === 'zav'}
-                        >
-                          ЗТУ
-                        </Button> 
-                      </Flex>*/}
-
-                  <Form.Item
-                    name="date"
-                    label={formatMessage({
-                      id: 'core.customs_warehouse.Delivery_date',
-                      defaultMessage: 'Arrival time',
-                    })}
-                    rules={[{ required: true, message: 'Arrival time required.' }]}
-                  >
-                    <DatePicker
-                      disabled={disabled}
-                      //          ref={refDatePicker}
-                      format="YYYY-MM-DD HH:mm"
-                      showTime
-                      //    showTime={{ use12Hours: false }}
-                    />
->>>>>>> 0a6d9cfe2e135f6cca328dffa5a050f80f7c4e0b:brt/cw_ts/CWIssueDrawer.js
                   </Form.Item>
-                </Form.Item>
-                <Form.Item name="comment">
-                  <Flex vertical gap="small">
-                    {formatMessage({
-                      id: 'core.customs_warehouse.comment',
-                      defaultMessage: 'Comment',
-                    })}
-                    <TextArea
-                      disabled={disabled}
-                      value={comment}
-                      onChange={(e) => {
-                        setComment(e.target.value);
-                      }}
-                    />
-                  </Flex>
-                </Form.Item>
-                <Form.Item shouldUpdate>
-                  {disabled
-                    ? () => (
-                        <Button
-                          type="primary"
-                          htmlType="submit"
-                          disabled={
-                            !form.isFieldsTouched(true) ||
-                            userSelectedLotsCount === 0 ||
-                            form.getFieldsError().filter(({ errors }) => errors.length).length
-                          }
-                        >
-                          {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
-                        </Button>
-                      )
-                    : () => (
-                        <Button
-                          type="primary"
-                          htmlType="submit"
-                          disabled={
+                  <Form.Item name="comment">
+                    <Flex vertical gap="small">
+                      {formatMessage({
+                        id: 'core.customs_warehouse.comment',
+                        defaultMessage: 'Comment',
+                      })}
+                      <TextArea
+                        disabled={disabled}
+                        value={comment}
+                        onChange={(e) => {
+                          setComment(e.target.value);
+                        }}
+                      />
+                    </Flex>
+                  </Form.Item>
+                  <Form.Item shouldUpdate>
+                    {disabled
+                      ? () => (
+                          <Button
+                            type="primary"
+                            htmlType="submit"
+                            disabled={
+                              !form.isFieldsTouched(true) ||
+                              userSelectedLotsCount === 0 ||
+                              form.getFieldsError().filter(({ errors }) => errors.length).length
+                            }
+                          >
+                            {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
+                          </Button>
+                        )
+                      : () => (
+                          <Button
+                            type="primary"
+                            htmlType="submit"
+                            disabled={ 
                             //  !form.isFieldsTouched(true) ||
                             userSelectedLotsCount === 0 ||
                             !(uplPDFFile || selectedApplication) ||
