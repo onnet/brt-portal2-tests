@@ -1,44 +1,42 @@
+import ApplicationHistoryDrawer from '@/pages/brt-portal/components/DetailsDrawer';
+import { cardProps } from '@/pages/brt-portal/utils/props';
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import {
   CloseCircleOutlined,
+  DeleteOutlined,
   EditOutlined,
   InfoCircleOutlined,
   PercentageOutlined,
   PlusCircleOutlined,
+  ShoppingCartOutlined,
+  TableOutlined,
   TruckOutlined,
 } from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
 import { Button, Card, DatePicker, Flex, Popconfirm, Radio, Table, Tooltip, message } from 'antd';
-import { useEffect, useState } from 'react';
-import { connect, history, useIntl } from 'umi';
-//import ContainerDrawer from './components/ContainerDrawer';
-//import BRTCargoes from './cargoes/cargoes_lookup';
-import { cardProps } from '@/pages/brt-portal/utils/props';
 import dayjs from 'dayjs';
 import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
+import { useEffect, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
-import { getDvaApp } from 'umi';
+import { connect, getDvaApp, history, useIntl } from 'umi';
 import {
   zbrtLastMileDeliveryApplication,
-  chomboApiApplicationsList,
   zbrtLastMileDeliveryApplications,
-} from '../../services/zbrt'; // Поменять на другой запрос
+} from '../../services/zbrt';
 import DownloadDeliveryXLSX from '../components/DownloadDeliveryXLSX';
 import PageContainerExtra from '../components/PageContainerExtra';
 import PageContainerSubTitle from '../components/PageContainerSubTitle';
 import styles from '../style.less';
+import ChomboApplicationsListDrawer from './ChomboApplicationsListDrawer';
 import ContainerDrawerDelivery from './ContainerDrawerDelivery';
 import PaymentServicesDrawer from './PaymentServicesDrawer';
 import TransportServicesDrawer from './TransportServicesDrawer';
-//import { columns } from './containers/columns_lookup';
-import ApplicationHistoryDrawer from '@/pages/brt-portal/components/DetailsDrawer';
-import ChomboApplicationsListDrawer from './ChomboApplicationsListDrawer';
 
 const { RangePicker } = DatePicker;
 
 const TransportServices = (props) => {
-  const { dispatch, settings, child_account, kz_account, brt_child_account } = props;
+  const { dispatch, settings, child_account, kz_account, brt_child_account, authority } = props;
   const { formatMessage } = useIntl();
   const [isCntDrawerDeliveryVisible, setIsCntDrawerDeliveryVisible] = useState(false);
   const [updateData, setUpdateData] = useState(false);
@@ -72,7 +70,8 @@ const TransportServices = (props) => {
   const [isApplicationHistoryDrawerVisible, setIsApplicationHistoryDrawerVisible] = useState(false);
 
   const [chomboApplicationsList, setChomboApplicationsList] = useState(false);
-  const [isDrawerVisibleChomboApplicationsList, setIsDrawerVisibleChomboApplicationsList] = useState(false);
+  const [isDrawerVisibleChomboApplicationsList, setIsDrawerVisibleChomboApplicationsList] =
+    useState(false);
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
 
@@ -307,6 +306,26 @@ const TransportServices = (props) => {
     });
   };
 
+  const deleteApplication = (application) => {
+    console.log('Delete applicationDataBag: ', application);
+    setDataSourceLoading(true);
+    zbrtLastMileDeliveryApplication({
+      account_id: application.account_id,
+      application_id: application.id,
+      method: 'DELETE',
+      data: { id: application.id, account_id: application.account_id },
+    }).then((result) => {
+      console.log('zbrtLastMileDeliveryApplication result: ', result);
+      message.success(
+        formatMessage({
+          id: 'core.RequestSent',
+          defaultMessage: 'Request Sent',
+        }) + '!',
+      );
+      SetAppListState();
+    });
+  };
+
   function onRangeChange(value, dateString) {
     if (value) {
       const dSS = dateString[0].split('.');
@@ -374,7 +393,7 @@ const TransportServices = (props) => {
 
   const onDrawerCloseChomboApplicationsList = () => {
     setIsDrawerVisibleChomboApplicationsList(false);
-    setChomboApplicationsList(false);
+    //    setChomboApplicationsList(false);
   };
 
   function SetAppListState() {
@@ -406,25 +425,6 @@ const TransportServices = (props) => {
       })
       .catch(() => {
         console.log('Oops zbrtLastMileDeliveryApplications errors!');
-      });
-  }
-
-  function UpdateChomboApplicationsList() {
-    chomboApiApplicationsList({
-      account_id: child_account?.data?.id || kz_account?.data?.id,
-      method: 'GET',
-    })
-      .then((resp) => {
-        console.log('chomboApiApplicationsList resp: ', resp);
-        if (resp.status === 'success') {
-                    console.log('chomboApiApplicationsList resp.data: ', resp.data);
-                    setChomboApplicationsList(resp?.data);
-        } else {
-          //          setDataSourceApp([]);
-        }
-      })
-      .catch(() => {
-        console.log('Oops chomboApiApplicationsList errors!');
       });
   }
 
@@ -472,10 +472,12 @@ const TransportServices = (props) => {
                   }
                 } else if (record.all_data?.cargo) {
                   console.log('Cargo selected', record);
+                  message.success('Cargoes not functional yet!');
                   //  setSelectedContainerForApp(dataSourceApp.find((x) => x.id === record.app_id));
                   //  onDrawerCargoOpen(record.cargoes);
                 } else {
                   console.log("Haven't containers and cargoes", record);
+                  message.success('Neither cargo nor container selected yet!');
                 }
               }}
               hidden={
@@ -559,27 +561,79 @@ const TransportServices = (props) => {
       render: (text, record) => {
         if (record.application_state !== 'request' && record.application_state !== 'in_work') {
           return (
-            <Tooltip
-              title={formatMessage({
-                id: 'core.transport_services.TTEditPayment',
-                defaultMessage: 'Edit payment',
-              })}
-            >
-              <div style={{ color: redux_state.settings.primaryColor, cursor: 'pointer' }}>
-                {record.all_data?.container
-                  ? record.all_data?.container
-                  : record.all_data?.cargo
-                  ? record.all_data?.cargo
-                  : ''}
-              </div>
-            </Tooltip>
+            <Flex>
+              <Tooltip
+                title={formatMessage({
+                  id: 'core.transport_services.TTEditPayment',
+                  defaultMessage: 'Edit payment',
+                })}
+              >
+                <span style={{ color: redux_state.settings.primaryColor, cursor: 'pointer' }}>
+                  {record.all_data?.container ? (
+                    <span>
+                      <span
+                        style={{
+                          fontSize: 'smaller',
+                          color: settings.primaryColor,
+                          marginRight: '0.3em',
+                        }}
+                      >
+                        <TableOutlined style={{ color: settings.primaryColor }} />
+                      </span>
+                      {record.all_data?.container}
+                    </span>
+                  ) : record.all_data?.cargo ? (
+                    <span>
+                      <span
+                        style={{
+                          fontSize: 'smaller',
+                          color: settings.primaryColor,
+                          marginRight: '0.3em',
+                        }}
+                      >
+                        <ShoppingCartOutlined style={{ color: settings.primaryColor }} />
+                      </span>
+                      {record.all_data?.cargo}
+                    </span>
+                  ) : (
+                    ''
+                  )}
+                </span>
+              </Tooltip>
+            </Flex>
           );
         } else {
-          return record.all_data?.container
-            ? record.all_data?.container
-            : record.all_data?.cargo
-            ? record.all_data?.cargo
-            : '';
+          return (
+            <Flex>
+              {record.all_data?.container ? (
+                <span>
+                  <span
+                    style={{
+                      fontSize: 'smaller',
+                      marginRight: '0.3em',
+                    }}
+                  >
+                    <ShoppingCartOutlined style={{ color: settings.primaryColor }} />
+                  </span>
+                  {record.all_data?.container}
+                </span>
+              ) : record.all_data?.cargo ? (
+                <span>
+                  <span
+                    style={{
+                      fontSize: 'smaller',
+                      marginRight: '0.3em',
+                    }}
+                  >
+                    <ShoppingCartOutlined style={{ color: settings.primaryColor }} />
+                  </span>
+                  {record.all_data?.cargo}
+                </span>
+              ) : (
+                ''
+              )}
+            </Flex>
+          );
         }
       },
       align: 'center',
@@ -600,14 +654,17 @@ const TransportServices = (props) => {
               }
             } else if (record.all_data?.cargo) {
               console.log('Cargo selected', record);
+              message.success('Cargoes not functional yet!');
               //  setSelectedContainerForApp(dataSourceApp.find((x) => x.id === record.app_id));
               //  onDrawerCargoOpen(record.cargoes);
             } else {
               console.log("Haven't containers and cargoes", record);
+              message.success('Neither cargo nor container selected yet!');
             }
           },
         };
       },
+      ellipsis: true,
     },
     {
       title: formatMessage({
@@ -621,12 +678,13 @@ const TransportServices = (props) => {
       onCell: (record) => {
         return {
           onClick: () => {
-		  console.log("IAM onCell onClick record: ", record);
-                  setSelectedRecordApplicationHistory(record);
-		  setIsApplicationHistoryDrawerVisible(true);
+            console.log('IAM onCell onClick record: ', record);
+            setSelectedRecordApplicationHistory(record);
+            setIsApplicationHistoryDrawerVisible(true);
           },
         };
       },
+      ellipsis: true,
     },
     {
       title: formatMessage({
@@ -655,6 +713,7 @@ const TransportServices = (props) => {
         }
       },
       align: 'center',
+      ellipsis: true,
     },
     {
       title: formatMessage({
@@ -677,6 +736,7 @@ const TransportServices = (props) => {
         record.delete_mark ? 'textRed' : 'textBlack';
       },
       align: 'center',
+      ellipsis: true,
     },
     {
       title: formatMessage({ id: 'core.transport_services.Client', defaultMessage: 'Client' }),
@@ -706,12 +766,14 @@ const TransportServices = (props) => {
         </Button>
       ),
       hidden: clientShow,
+      ellipsis: true,
     },
     {
       title: formatMessage({
         id: 'core.transport_services.SubmissionTime',
         defaultMessage: 'Submission Time',
       }),
+      ellipsis: true,
       key: 'timeStart',
       render: (text, record) => (
         <>
@@ -730,6 +792,7 @@ const TransportServices = (props) => {
         record.delete_mark ? 'textRed' : 'textBlack';
       },
       align: 'center',
+      ellipsis: true,
     },
     {
       title: formatMessage({
@@ -747,6 +810,7 @@ const TransportServices = (props) => {
           return record.all_data?.point1?.name;
         }
       },
+      ellipsis: true,
     },
     {
       title: formatMessage({
@@ -764,6 +828,18 @@ const TransportServices = (props) => {
           return record.all_data?.point2?.name;
         }
       },
+      ellipsis: true,
+    },
+    {
+      title: formatMessage({
+        id: 'core.transport_services.AdvancedDeliveryAddress',
+        defaultMessage: 'Advanced unloading address',
+      }),
+      key: 'adv_container_delivery_address',
+      render: (text, record) => {
+        return record.all_data?.point3?.name;
+      },
+      ellipsis: true,
     },
     {
       title: formatMessage({
@@ -781,6 +857,7 @@ const TransportServices = (props) => {
           return record.all_data?.point4?.name;
         }
       },
+      ellipsis: true,
     },
     /*    {
       title: formatMessage({ id: 'core.Weight', defaultMessage: 'Weight' }),
@@ -793,19 +870,10 @@ const TransportServices = (props) => {
       render: (text, record) => record.all_data?.truckLength,
     }, */
     {
-      title: formatMessage({
-        id: 'core.transport_services.AdvancedDeliveryAddress',
-        defaultMessage: 'Advanced unloading address',
-      }),
-      key: 'adv_container_delivery_address',
-      render: (text, record) => {
-        return record.all_data?.point3?.name;
-      },
-    },
-    {
       title: formatMessage({ id: 'core.Comment', defaultMessage: 'Comment' }),
       key: 'comment',
       render: (text, record) => record.all_data?.comment || '',
+      ellipsis: true,
     },
     {
       title: formatMessage({
@@ -823,13 +891,48 @@ const TransportServices = (props) => {
             null,
       sorter: (a, b) => a.modified - b.modified,
       align: 'center',
+      ellipsis: true,
     },
     {
       title: formatMessage({ id: 'core.Id', defaultMessage: 'Id' }),
       key: 'id',
       render: (text, record) => record.id,
       hidden: true,
-      //  record?.customer_notification_date
+    },
+    {
+      //title: formatMessage({ id: 'core.Delete', defaultMessage: 'Delete' }),
+      key: 'delete',
+      render: (text, record) => (
+        <Tooltip
+          title={formatMessage({
+            id: 'core.transport_services.DeleteApp',
+            defaultMessage: 'Delete Application',
+          })}
+        >
+          <Popconfirm
+            title={formatMessage({
+              id: 'core.transport_services.DeleteApp',
+              defaultMessage: 'Delete Application',
+            })}
+            description={formatMessage({
+              id: 'core.transport_services.DeleteAppConfirm',
+              defaultMessage: 'Are you ',
+            })}
+            onConfirm={() => deleteApplication(record)}
+            okText={formatMessage({
+              id: 'core.transport_services.Delete',
+              defaultMessage: 'Yes, Delete!',
+            })}
+            cancelText={formatMessage({
+              id: 'core.No',
+              defaultMessage: 'No',
+            })}
+          >
+            <DeleteOutlined style={{ color: settings.primaryColor, marginLeft: '1em' }} />
+          </Popconfirm>
+        </Tooltip>
+      ),
+      hidden: !authority?.currentAuthority?.includes('show_tech_details'),
     },
   ];
 
@@ -1208,15 +1311,14 @@ const TransportServices = (props) => {
                   setDrawerLoading(false);
                 }}
               />
-            ) : (
+            ) : authority?.currentAuthority?.includes('show_tech_details') ? (
               <InfoCircleOutlined
                 style={{ color: settings.primaryColor, marginLeft: '1em' }}
                 onClick={() => {
-                  UpdateChomboApplicationsList();
                   setIsDrawerVisibleChomboApplicationsList(true);
                 }}
               />
-            )}
+            ) : null}
           </Flex>
         }
       >
@@ -1225,7 +1327,7 @@ const TransportServices = (props) => {
           pagination={false}
           showHeader
           size="small"
-          scroll={{ x: true }}
+          // scroll={{ x: true }}
           key="transport_services_table"
           rowKey={(record) => `request_${record.id}`}
           columns={columns_applications}
@@ -1242,7 +1344,7 @@ const TransportServices = (props) => {
                   pagination={false}
                   //    showHeader
                   size="small"
-                  scroll={{ x: true }}
+                  //   scroll={{ x: true }}
                   key={`container_${record.id}`}
                   rowKey={(record) => `request_${record.id}`}
                   dataSource={record.containers?.length > 0 ? record.containers.slice(0, 1) : []}
@@ -1297,7 +1399,6 @@ const TransportServices = (props) => {
         <ChomboApplicationsListDrawer
           isDetailsDrawerVisible={isDrawerVisibleChomboApplicationsList}
           onDetailsDrawerClose={onDrawerCloseChomboApplicationsList}
-          details={chomboApplicationsList}
         />
         <ApplicationHistoryDrawer
           isDetailsDrawerVisible={isApplicationHistoryDrawerVisible}
@@ -1310,12 +1411,21 @@ const TransportServices = (props) => {
 };
 
 export default connect(
-  ({ kz_login, kz_account, kz_children, child_account, brt_child_account, settings }) => ({
+  ({
     kz_login,
     kz_account,
     kz_children,
     child_account,
     brt_child_account,
     settings,
+    authority,
+  }) => ({
+    kz_login,
+    kz_account,
+    kz_children,
+    child_account,
+    brt_child_account,
+    settings,
+    authority,
   }),
 )(TransportServices);

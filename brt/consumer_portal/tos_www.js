@@ -1,6 +1,6 @@
 import { zbrtUserTOS } from '@/pages/brt-portal/services/zbrt';
 import { useNavigate } from 'react-router-dom';
-import { connect, getLocale} from 'umi';
+import { connect, getLocale } from 'umi';
 
 const TOS_WWW = (props) => {
   const { kz_user, kz_account } = props;
@@ -15,8 +15,10 @@ const TOS_WWW = (props) => {
   };
 
   zbrtUserTOS(reqPayload).then((resp) => {
-    const Url = `https://tosweb.brterminal.ru:8443/webbrt/sso?token=${resp?.data?.data?.token}&language=${selectedLang.split('-')[0]}`;
-    console.log( 'zbrtUserTOS resp: ', Url);
+    const Url = `https://tosweb.brterminal.ru:8443/webbrt/sso?token=${
+      resp?.data?.data?.token
+    }&language=${selectedLang.split('-')[0]}`;
+    console.log('zbrtUserTOS resp: ', Url);
     window.open(Url);
     navigate(-1);
   });

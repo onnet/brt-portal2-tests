@@ -58,7 +58,7 @@ const DownloadMsgAtt = (props) => {
         //  console.log('ztsCustomsWarehouseApplicationAttachment resp: ', resp);
         //  console.log('ztsCustomsWarehouseApplicationAttachment resp: ', resp.data?.filebase64);
         setBase64(resp.data?.filebase64);
-        if(checkDocument) checkDocument(resp.data?.filebase64);
+        if (checkDocument) checkDocument(resp.data?.filebase64);
         setIsLoading(false);
       })
       .catch((error) => {

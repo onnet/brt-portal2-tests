@@ -16,13 +16,17 @@ export function ztsCustomsWarehouseApplications(params) {
   if (params.method === 'PUT' || params.method === 'POST') {
     if (params.application_type === 'removal') {
       return kzRequest(`${accountsUrl(params)}/zts_customs_warehouse_applications/removal`, params);
-    } else if (params.application_type === 'issue') { 
+    } else if (params.application_type === 'issue') {
       return kzRequest(`${accountsUrl(params)}/zts_customs_warehouse_applications/issue`, params);
     } else {
       return kzRequest(`${accountsUrl(params)}/zts_customs_warehouse_applications`, params);
     }
   }
-  if (params.created_to && params.created_from && params.application_type /* && params.order_by */) {
+  if (
+    params.created_to &&
+    params.created_from &&
+    params.application_type /* && params.order_by */
+  ) {
     return kzRequest(
       `${accountsUrl(params)}/zts_customs_warehouse_applications?created_to=${
         params.created_to
@@ -49,7 +53,10 @@ export function ztsCustomsWarehouseApplication(params) {
 }
 
 export function ztsApplicationLog(params) {
-  return kzRequest(`${accountsUrl(params)}/zts_customs_warehouse_applications/log/${params.application_id}`, params);
+  return kzRequest(
+    `${accountsUrl(params)}/zts_customs_warehouse_applications/log/${params.application_id}`,
+    params,
+  );
 }
 
 export function ztsCustomsWarehouseApplicationAttachment(params) {

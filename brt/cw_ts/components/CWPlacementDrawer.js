@@ -33,8 +33,8 @@ import {
 import styles from '@/pages/brt-portal/brt/style.less';
 import BRTCargoesDrawerDelivery from './BRTCargoesDrawerDelivery';
 import BRTContainersDrawerDelivery from './BRTContainersDrawerDelivery';
+import CWLogDrawer from './CWLogDrawer';
 import SingAndFilesUploadBtn from './sing_and_files_upload_btn';
-import CWLogDrawer from './CWLogDrawer'
 
 const CWPlacementDrawer = ({
   requestData,
@@ -207,7 +207,7 @@ const CWPlacementDrawer = ({
   function setContainersState(Cnts) {
     setIm70CheckLoader(true);
     zbrtContainersFiltered({
-	    account_id: child_account?.data?.id ? child_account.data.id : selectedApplication?.account_id,
+      account_id: child_account?.data?.id ? child_account.data.id : selectedApplication?.account_id,
       cnt_lookup_key: 'at_terminal_filtered',
       method: 'GET',
       created_from: dateToGregorian(dayjs().year(2015).month(1).date(1).toDate()),
@@ -723,7 +723,7 @@ const CWPlacementDrawer = ({
                   <Button type="link" icon={<DeleteOutlined />} />
                 </Tooltip>
               </Popconfirm>
-              {selectedApplication?.id ?
+              {selectedApplication?.id ? (
                 <Tooltip
                   title={formatMessage({
                     id: 'core.Details',
@@ -737,8 +737,9 @@ const CWPlacementDrawer = ({
                     }}
                   />
                 </Tooltip>
-                : <></>
-              }
+              ) : (
+                <></>
+              )}
             </Flex>
           ) : (
             <></>

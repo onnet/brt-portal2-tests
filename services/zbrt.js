@@ -1170,8 +1170,7 @@ export function zbrtLastMileDeliveryApplication(params) {
       `${accountsUrl(params)}/zbrt_last_mile_delivery_applications/${params.application_id}`,
       params,
     );
-  }
-  else if (params.created_to && params.created_from && params.order_by) {
+  } else if (params.created_to && params.created_from && params.order_by) {
     return kzRequest(
       `${accountsUrl(params)}/zbrt_last_mile_delivery_applications?created_to=${
         params.created_to
@@ -1211,14 +1210,21 @@ export function zbrtLastMileDeliveryApplicationRoutes(params) {
   );
 }
 
-export function chomboApiApplicationsList(params) {
+export function zbrtLastMileDeliveryApplicationConfirm(params) {
   return kzRequest(
-    `${accountsUrl( params,)}/chombo/transportations`, params);
+    `${accountsUrl(params)}/zbrt_last_mile_delivery_applications/${params.application_id}/${
+      params.request_token
+    }`,
+    params,
+  );
+}
+
+export function chomboApiApplicationsList(params) {
+  return kzRequest(`${accountsUrl(params)}/chombo/transportations`, params);
 }
 
 export function chomboApiApplication(params) {
-  return kzRequest(
-    `${accountsUrl( params,)}/chombo/transportation/${params.application_id}`, params);
+  return kzRequest(`${accountsUrl(params)}/chombo/transportation/${params.application_id}`, params);
 }
 
 export function zbrtTgbot(params) {

@@ -1,12 +1,11 @@
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';
-import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import {
-  CheckCircleOutlined,
-  CloseCircleOutlined,
-  MinusCircleOutlined,
-  PlusCircleOutlined,
-} from '@ant-design/icons';
+  dateToGregorian,
+  gregorianToDate,
+  validatePhoneNumberField,
+} from '@/pages/brt-portal/utils/subroutine';
+import { MinusCircleOutlined, PlusCircleOutlined } from '@ant-design/icons';
 import {
   AutoComplete,
   Button,
@@ -20,7 +19,9 @@ import {
   Row,
   Select,
   Space,
+  Steps,
   Table,
+  theme,
 } from 'antd';
 import dayjs from 'dayjs';
 import duration from 'dayjs/plugin/duration';
@@ -29,7 +30,13 @@ import utc from 'dayjs/plugin/utc';
 import { useEffect, useState } from 'react';
 import { connect, useIntl } from 'umi';
 import Map from '../../utils/map1';
-//import { useEffect, useRef, useState } from 'react';
+import {
+  LMDeliveryStepConfirmOrder,
+  LMDeliveryStepConfirmPrice,
+} from './LMDeliveryStepConfirmPrice';
+import LMDeliveryStepConfirmRoute from './LMDeliveryStepConfirmRoute';
+import LMDeliveryStepConfirmWeight from './LMDeliveryStepConfirmWeight';
+import LMDeliveryStepDeliveryOrder from './LMDeliveryStepDeliveryOrder';
 
 const Items = (props) => {
   console.log(props);
@@ -144,10 +151,94 @@ const Items = (props) => {
     userConfirmedPrice,
     setUserConfirmedPrice,
     stateList,
+    weightConfirm,
+    priceConfirm,
+    orderConfirm,
+    routeConfirm,
   } = props;
 
   const { formatMessage } = useIntl();
   const [disabled, setDisabled] = useState(false);
+
+  const [current, setCurrent] = useState(0);
+
+  const defineCurrentStep = () => {
+    console.log('defineCurrentStep current: ', current);
+    console.log('defineCurrentStep applicationState: ', applicationState);
+    switch (applicationState) {
+      case 'weight_to_confirm':
+        setCurrent(0);
+        break;
+      case 'weight_confirmed':
+        setCurrent(1);
+        break;
+      case 'route_confirmed':
+        setCurrent(2);
+        break;
+      case 'price_confirmed':
+        setCurrent(3);
+        break;
+      case 'order_confirmed':
+        setCurrent(4);
+        break;
+      default:
+        setCurrent(0);
+    }
+    console.log('defineCurrentStep current: ', current);
+  };
+
+  const { token } = theme.useToken();
+
+  const steps = [
+    {
+      title: `${formatMessage({
+        id: 'core.ManagerConfirmWeightLength',
+        defaultMessage: 'Confirm Weight / Length',
+      })} (${truckWeight} tons / ${truckLength} ft)`,
+      content: <LMDeliveryStepConfirmWeight {...props} />,
+    },
+    {
+      title: formatMessage({
+        id: 'core.transport_services.RouteCalc',
+        defaultMessage: 'Route calculation',
+      }),
+      content: <LMDeliveryStepConfirmRoute {...props} />,
+    },
+    {
+      title: formatMessage({ id: 'core.ManagerConfirmPrice', defaultMessage: 'Confirm price' }),
+      content: <LMDeliveryStepConfirmPrice {...props} />,
+    },
+    {
+      title: formatMessage({ id: 'core.UserConfirmPrice', defaultMessage: 'Confirm order' }),
+      content: <LMDeliveryStepConfirmOrder {...props} />,
+    },
+    {
+      title: formatMessage({
+        id: 'core.transport_services.TTDeliveryRequest',
+        defaultMessage: 'Send order',
+      }),
+      content: <LMDeliveryStepDeliveryOrder {...props} />,
+    },
+    {
+      title: formatMessage({
+        id: 'core.transport_services.Request_in_propgress',
+        defaultMessage: 'Request in propgress',
+      }),
+      content: 'Order sent to delivery Service',
+    },
+  ];
+
+  const items = steps.map((item) => ({ key: item.title, title: item.title }));
+  const contentStyle = {
+    lineHeight: '260px',
+    textAlign: 'center',
+    color: token.colorTextTertiary,
+    backgroundColor: token.colorFillAlter,
+    borderRadius: token.borderRadiusLG,
+    border: `1px dashed ${token.colorBorder}`,
+    marginTop: 16,
+  };
+
   dayjs.extend(utc);
   dayjs.extend(timezone);
   dayjs.extend(duration);
@@ -173,6 +264,8 @@ const Items = (props) => {
     if (stateList.includes(applicationState)) {
       setDisabled(true);
     }
+
+    defineCurrentStep();
   }, [applicationState]);
 
   const downtimeOptions = [
@@ -208,32 +301,6 @@ const Items = (props) => {
     },
   ];
 
-  const carOptions = [
-    {
-      value: 'truck',
-      label: 'Truck',
-      key: 'truck',
-    },
-    {
-      value: 'driving',
-      label: 'Car',
-      key: 'driving',
-    },
-  ];
-
-  const carLengthOptions = [
-    {
-      value: '40',
-      label: '40',
-      key: '40',
-    },
-    {
-      value: '20',
-      label: '20',
-      key: '20',
-    },
-  ];
-
   formItems.setFieldsValue({
     deliveryMode: 'truck',
     truckWeight: truckWeight,
@@ -262,38 +329,9 @@ const Items = (props) => {
 
   console.log('timeStart: ', timeStart);
   const date_now = dayjs();
-  //  const item1 = {
-  //    key: '1',
-  //    label: formatMessage({
-  //      id: 'core.Edit',
-  //      defaultMessage: 'Edit',
-  //    }),
-  //    children: (
+
   return (
-    <Form
-      form={formItems}
-      /*    initialValues={{
-        deliveryMode: 'truck',
-        truckWeight: truckWeight,
-        truckLength: truckLength,
-        timeStart: timeStart !== '' ? dayjs(timeStart) : null,
-        downtimePoint1: downtimePoint1,
-        downtimePoint2: downtimePoint2,
-        downtimePoint3: downtimePoint3,
-        downtimePoint4: downtimePoint4,
-        contactNamePoint1: contactNamePoint1,
-        contactNamePoint2: contactNamePoint2,
-        contactNamePoint3: contactNamePoint3,
-        contactNamePoint4: contactNamePoint4,
-        contactPhonePoint1: contactPhonePoint1,
-        contactPhonePoint2: contactPhonePoint2,
-        contactPhonePoint3: contactPhonePoint3,
-        contactPhonePoint4: contactPhonePoint4,
-        income: income,
-        comment: comment,
-      }} */
-      //  onFinish={onApplicationSave}
-    >
+    <Form form={formItems}>
       <Space
         direction="vertical"
         style={{
@@ -329,9 +367,7 @@ const Items = (props) => {
                       })}
                     </Button>
                   </Space.Compact>
-                ) : (
-                  <></>
-                )}
+                ) : null}
                 <Table
                   style={{ display: cntTableDisplay }}
                   dataSource={cntSelectedData}
@@ -369,9 +405,7 @@ const Items = (props) => {
                       })}
                     </Button>
                   </Space.Compact>
-                ) : (
-                  <></>
-                )}
+                ) : null}
                 <Table
                   style={{ display: crgTableDisplay }}
                   dataSource={crgSelectedData}
@@ -437,9 +471,7 @@ const Items = (props) => {
                   >
                     Terminal BR
                   </Checkbox>
-                  {point2Visible !== 'none' ? (
-                    <></>
-                  ) : (
+                  {point2Visible !== 'none' ? null : (
                     <Button
                       onClick={() => {
                         setPoint2Visible('block');
@@ -485,11 +517,7 @@ const Items = (props) => {
                             required: true,
                             message: 'Please, enter the phone of the contact person!',
                           },
-                          {
-                            //  pattern: '^([-]?[1-9][0-9]*|0)$',
-                            pattern: '^([78][0-9]*)$',
-                            message: 'Digits only! Starts at 7.',
-                          },
+                          { validator: validatePhoneNumberField },
                         ]}
                       >
                         <Input
@@ -521,9 +549,7 @@ const Items = (props) => {
                       </Form.Item>
                     </Space>
                   </Flex>
-                ) : (
-                  <></>
-                )}
+                ) : null}
                 <Form.Item
                   name="timeStart"
                   label={formatMessage({ id: 'core.Delivery_date', defaultMessage: 'Date/Time' })}
@@ -593,9 +619,7 @@ const Items = (props) => {
             </Card>
           </Col>
           <Col span={24}>
-            {point2Visible === 'none' ? (
-              <></>
-            ) : (
+            {point2Visible === 'none' ? null : (
               <Card hoverable className={styles.card} {...cardProps}>
                 <Space direction="vertical" style={{ width: '100%', marginTop: 15 }}>
                   <div>
@@ -658,9 +682,7 @@ const Items = (props) => {
                       icon={<MinusCircleOutlined />}
                       disabled={disabled}
                     />
-                    {point3Visible !== 'none' ? (
-                      <></>
-                    ) : (
+                    {point3Visible !== 'none' ? null : (
                       <Button
                         onClick={() => {
                           setPoint3Visible('block');
@@ -707,11 +729,7 @@ const Items = (props) => {
                               required: true,
                               message: 'Please, enter the phone of the contact person!',
                             },
-                            {
-                              //  pattern: '^([-]?[1-9][0-9]*|0)$',
-                              pattern: '^([78][0-9]*)$',
-                              message: 'Digits only! Starts at 7.',
-                            },
+                            { validator: validatePhoneNumberField },
                           ]}
                         >
                           <Input
@@ -745,17 +763,13 @@ const Items = (props) => {
                         </Form.Item>
                       </Space>
                     </Flex>
-                  ) : (
-                    <></>
-                  )}
+                  ) : null}
                 </Space>
               </Card>
             )}
           </Col>
           <Col span={24}>
-            {point3Visible === 'none' ? (
-              <></>
-            ) : (
+            {point3Visible === 'none' ? null : (
               <Card hoverable className={styles.card} {...cardProps}>
                 <Space direction="vertical" style={{ width: '100%', marginTop: 15 }}>
                   <div>
@@ -853,11 +867,7 @@ const Items = (props) => {
                               required: true,
                               message: 'Please, enter the phone of the contact person!',
                             },
-                            {
-                              //  pattern: '^([-]?[1-9][0-9]*|0)$',
-                              pattern: '^([78][0-9]*)$',
-                              message: 'Digits only! Starts at 7.',
-                            },
+                            { validator: validatePhoneNumberField },
                           ]}
                         >
                           <Input
@@ -891,9 +901,7 @@ const Items = (props) => {
                         </Form.Item>
                       </Space>
                     </Flex>
-                  ) : (
-                    <></>
-                  )}
+                  ) : null}
                 </Space>
               </Card>
             )}
@@ -987,11 +995,7 @@ const Items = (props) => {
                             required: true,
                             message: 'Please, enter the phone of the contact person!',
                           },
-                          {
-                            //  pattern: '^([-]?[1-9][0-9]*|0)$',
-                            pattern: '^([78][0-9]*)$',
-                            message: 'Digits only! Starts at 7.',
-                          },
+                          { validator: validatePhoneNumberField },
                         ]}
                       >
                         <Input
@@ -1049,225 +1053,70 @@ const Items = (props) => {
               </Space>
             </Card>
           </Col>
-          <Col span={24} hidden={applicationState === ''}>
-            <Card hoverable className={styles.card} {...cardProps}>
-              <Flex wrap gap="middle" justify="center" align="center">
-                <Space direction="vertical">
-                  <div>
-                    {formatMessage({
-                      id: 'core.Rate',
-                      defaultMessage: 'Rate',
-                    })}
-                  </div>
-                  <Form.Item name="income">
-                    <Input
-                      value={income}
-                      onChange={(e) => {
-                        setIncome(e.target.value);
-                      }}
-                      disabled={!(applicationState === 'request')}
-                    />
-                  </Form.Item>
-                </Space>
-                <Space hidden={!(applicationState === 'request')}>
-                  {formatMessage({
-                    id: 'core.ManagerComfirmPrice',
-                    defaultMessage: 'Confirm Price',
-                  })}
-                  <Checkbox
-                    onChange={(e) => {
-                      console.log('avoid_tolls: ', e.target.checked);
-                      setManagerConfirmedPrice(e.target.checked);
-                    }}
-                    checked={managerConfirmedPrice}
-                    disabled={!(applicationState === 'request')}
-                  />
-                </Space>
-                <Space hidden={!(applicationState === 'in_work')}>
-                  {formatMessage({
-                    id: 'core.UserComfirmPrice',
-                    defaultMessage: 'Confirm Request',
-                  })}
-                  <Checkbox
-                    onChange={(e) => {
-                      console.log('avoid_tolls: ', e.target.checked);
-                      setUserConfirmedPrice(e.target.checked);
-                    }}
-                    checked={userConfirmedPrice}
-                    disabled={!(applicationState === 'in_work')}
-                  />
-                </Space>
-              </Flex>
-            </Card>
-          </Col>
-          <Col span={24}>
-            <Card hoverable className={styles.card} {...cardProps}>
-              <Flex wrap justify="center" align="center" gap="large" hidden={false}>
-                <Space direction="vertical" style={{ width: '20%' }}>
-                  {formatMessage({
-                    id: 'core.Delivery_truck_weight',
-                    defaultMessage: 'Truck Weight (tonn)',
-                  })}
-                  <Form.Item
-                    name="truckWeight"
-                    rules={[
-                      { required: true, message: 'Please input truck weight!' },
-                      () => ({
-                        validator(rule, value, callBack) {
-                          if (!value) {
-                            return Promise.reject('Enter truck Weight');
-                          }
-                          if (!/^([1-9]([0-9]*)?(\.\d{1,2})?|0)$/.test(value)) {
-                            return Promise.reject('Enter Digit only');
-                          }
-                          return Promise.resolve();
-                        },
-                      }),
-                    ]}
-                  >
-                    <Input
-                      value={truckWeight}
-                      onChange={(e) => {
-                        setTruckWeight(e.target.value);
-                      }}
-                      maxLength={5}
-                      disabled={disabled}
-                    />
-                  </Form.Item>
-                </Space>
-                <Space direction="vertical" style={{ width: '20%' }}>
-                  {formatMessage({
-                    id: 'core.Delivery_truck_length',
-                    defaultMessage: 'Truck length (m.)',
-                  })}
-                  <Form.Item
-                    name="truckLength"
-                    /*  rules={[
-                      { required: true, message: 'Please input truck Length!' },
-                      () => ({
-                        validator(rule, value, callBack) {
-                          if (!value) {
-                            return Promise.reject('Enter truck Length');
-                          }
-                          if (!/^([1-9][0-9]*|0)$/.test(value)) {
-                            return Promise.reject('Enter Digit only');
-                          }
-                          return Promise.resolve();
-                        },
-                      }),
-                    ]} */
-                  >
-                    <Select
-                      options={carLengthOptions}
-                      value={truckLength}
-                      onChange={(e) => {
-                        setTruckLength(e);
-                      }}
-                      disabled={disabled}
-                      //  maxLength={5}
-                    />
-                  </Form.Item>
-                </Space>
-                <Space hidden={true}>
-                  {formatMessage({
-                    id: 'core.Delivery_avoid_tolls',
-                    defaultMessage: "Don't use Toll roads?",
-                  })}
-                  <Checkbox
-                    onChange={(e) => {
-                      console.log('avoid_tolls: ', e.target.checked);
-                      setAvoidTolls(e.target.checked);
-                    }}
-                    checked={avoidTolls}
-                    disabled={disabled}
-                  />
-                </Space>
-              </Flex>
-            </Card>
-          </Col>
-          <Col span={24}>
-            <Card hoverable className={styles.card} {...cardProps}>
-              <Row gutter={24}>
-                <Col span={12}>
-                  <Flex gap="large" align="center" justify="center">
-                    <Button
-                      onClick={deliveryCalc}
-                      type="primary"
-                      //     style={{ marginTop: 15 }}
-                      disabled={route.id !== undefined}
-                      //  disabled={ true }
-                    >
-                      {formatMessage({
-                        id: 'core.Delivery_calc',
-                        defaultMessage: 'Check',
-                      })}
-                    </Button>
-                    {route?.id !== undefined ? (
-                      <CheckCircleOutlined style={{ fontSize: 32, color: 'green' }} />
-                    ) : !calculateResultShow ? (
-                      <></>
-                    ) : (
-                      <CloseCircleOutlined style={{ fontSize: 32, color: 'red' }} />
-                    )}
-                  </Flex>
-                </Col>
-                <Col span={12}>
-                  <Flex gap="large" align="center" justify="center">
-                    <Button
-                      type="primary"
-                      //  htmlType="submit"
-                      disabled={
-                        route.id === undefined ||
-                        (!managerConfirmedPrice && applicationState === 'request') ||
-                        (!userConfirmedPrice && applicationState === 'in_work') ||
-                        (applicationState !== 'in_work' &&
-                          applicationState !== 'request' &&
-                          applicationState !== '')
-                      }
-                      onClick={onApplicationSave}
-                    >
-                      {formatMessage({
-                        id: 'core.Save',
-                        defaultMessage: 'Save',
-                      })}
-                    </Button>
-                  </Flex>
-                </Col>
-              </Row>
-            </Card>
-          </Col>
+          {selectedApplication?.id ? (
+            <Col span={24}>
+              <Card hoverable className={styles.card} {...cardProps}>
+                <Flex justify="space-around">
+                  <span width="30%">
+                    <Steps direction="vertical" current={current} items={items} />
+                  </span>
+                  <span width="70%">
+                    <Flex wrap gap="large" align="center" justify="space-around">
+                      {steps[current].content}
+                    </Flex>
+                  </span>
+                </Flex>
+              </Card>
+            </Col>
+          ) : (
+            <Col span={24}>
+              <Card hoverable className={styles.card} {...cardProps}>
+                <Row gutter={24}>
+                  <Col span={24}>
+                    <Flex gap="large" align="center" justify="center">
+                      <Button
+                        type="primary"
+                        width="30%"
+                        //  htmlType="submit"
+                        disabled={
+                          formItems.getFieldsError().filter(({ errors }) => errors.length).length >
+                            0 ||
+                          formItems.getFieldValue(['timeStart']) == 0 ||
+                          formItems.getFieldValue(['contactNamePoint2']) == 0 ||
+                          formItems.getFieldValue(['contactPhonePoint2']) == 0
+                        }
+                        // onClick={() => console.log(!!formItems.getFieldsError().filter(({ errors }) => errors.length).length)}
+                        onClick={onApplicationSave}
+                      >
+                        {formatMessage({
+                          id: 'core.Send_application',
+                          defaultMessage: 'Send application',
+                        })}
+                      </Button>
+                    </Flex>
+                  </Col>
+                </Row>
+              </Card>
+            </Col>
+          )}
         </Row>
-        <div
-          style={{
-            textAlign: 'right',
-          }}
-        >
-          {/*    <Button onClick={onApplicationSave} type="primary" htmlType="submit"> */}
-        </div>
-        {point1?.ll ? (
-          <Map
-            terminalPoint={terminalPoint}
-            point1={point1}
-            point2={point2}
-            point3={point3}
-            point4={point4}
-            routeShow={routeShow}
-            setRouteShow={setRouteShow}
-            route={route}
-            center={routes.center}
-          />
-        ) : (
-          <></>
-        )}
+        {routeShow ? (
+          <Card hoverable className={styles.card} {...cardProps}>
+            <Map
+              terminalPoint={terminalPoint}
+              point1={point1}
+              point2={point2}
+              point3={point3}
+              point4={point4}
+              routeShow={routeShow}
+              setRouteShow={setRouteShow}
+              route={route}
+              center={routes?.center}
+            />
+          </Card>
+        ) : null}
       </Space>
     </Form>
-    //    ),
-    //  };
-
-    //  const items = [item1];
-
-    //  return (
-    //    <Tabs type="card" items={items} />
   );
 };
 

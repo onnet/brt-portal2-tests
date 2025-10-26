@@ -1,3 +1,4 @@
+import parsePhoneNumber from 'libphonenumber-js';
 import * as _ from 'lodash';
 import { getDvaApp } from 'umi';
 
@@ -43,8 +44,8 @@ export function branchEndObjects(obj, acc) {
   for (const k in obj) {
     if (depthOf(obj[k]) > 1) {
       branchEndObjects(obj[k], acc);
-    } 
-     //else if (obj[k]?.nomenclature_key) acc.push(obj[k]);
+    }
+    //else if (obj[k]?.nomenclature_key) acc.push(obj[k]);
     if (obj[k]?.nomenclature_key) acc.push(obj[k]);
   }
   return acc;
@@ -85,3 +86,20 @@ export function removeEmpty(obj) {
       .map(([k, v]) => [k, v === Object(v) ? removeEmpty(v) : v]),
   );
 }
+
+export function phoneNumberValidator(value) {
+  console.log('phoneNumberValidator value: ', value);
+  const phoneNumberObj = parsePhoneNumber(value, 'RU');
+  if (phoneNumberObj?.isValid()) return true;
+  return false;
+}
+
+export const validatePhoneNumberField = (_, value) => {
+  if (!value) {
+    return Promise.reject(new Error('This field is required!'));
+  }
+  if (!phoneNumberValidator(value)) {
+    return Promise.reject(new Error('Wrong phonenumber!'));
+  }
+  return Promise.resolve();
+};

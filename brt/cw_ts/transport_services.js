@@ -20,8 +20,8 @@ import utc from 'dayjs/plugin/utc';
 import { useMediaQuery } from 'react-responsive';
 import { getDvaApp } from 'umi';
 import {
-  zbrtLastMileDeliveryApplication,
   chomboApiApplicationsList,
+  zbrtLastMileDeliveryApplication,
   zbrtLastMileDeliveryApplications,
 } from '../../services/zbrt'; // Поменять на другой запрос
 import DownloadDeliveryXLSX from '@/pages/brt-portal/brt/components/DownloadDeliveryXLSX';

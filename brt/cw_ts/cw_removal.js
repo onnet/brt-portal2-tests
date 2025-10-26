@@ -1,6 +1,6 @@
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
-import { InfoCircleOutlined, PlusCircleOutlined, ZoomInOutlined, } from '@ant-design/icons';
+import { InfoCircleOutlined, PlusCircleOutlined, ZoomInOutlined } from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
 import { App, Button, Card, DatePicker, Radio, Table, Tooltip } from 'antd';
 import dayjs from 'dayjs';
@@ -35,7 +35,6 @@ const CWRemoval = (props) => {
   const [showAll, setShowAll] = useState(false);
   const [requestData, setRequestData] = useState(false);
   const [isCWLogDrawerVisible, setIsCWLogDrawerVisible] = useState(false);
-  
 
   const [isCWDrawerVisible, setIsCWDrawerVisible] = useState(false);
   //  const [isRequestDetailsDrawerVisible, setIsRequestDetailsDrawerVisible] = useState(false);
@@ -86,8 +85,9 @@ const CWRemoval = (props) => {
         console.log('zbrtCustomsWarehouseApplications resp: ', resp);
         setRequestData(false);
         setDataSourceAppAll(resp.data);
-        const dataFiltered = resp.data.filter(app =>
-          app.application_type === 'removal' || app.type === 'removal')
+        const dataFiltered = resp.data.filter(
+          (app) => app.application_type === 'removal' || app.type === 'removal',
+        );
         setDataSourceApp(
           dataFiltered.filter(
             (x) => !['deleted', 'canceled', 'error', 'closed'].includes(x.application_state),
@@ -340,9 +340,9 @@ const CWRemoval = (props) => {
       render: (text, record) => (
         <Tooltip
           title={formatMessage({
-                  id: 'core.Details',
-                  defaultMessage: 'Details',
-                })}
+            id: 'core.Details',
+            defaultMessage: 'Details',
+          })}
         >
           <InfoCircleOutlined
             style={{ color: settings.primaryColor, marginLeft: '1em' }}

@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import { reactJsonProps } from '@/pages/brt-portal/utils/props';
 import { Drawer, Spin } from 'antd';
 import ReactJson from 'react-json-view';
@@ -24,7 +23,7 @@ const DetailsDrawer = (props) => {
       onClose={onDetailsDrawerClose}
       open={isDetailsDrawerVisible}
     >
-	  {details ? <ReactJson src={details} {...reactJsonProps} /> : <Spin size="large" />}
+      {details ? <ReactJson src={details} {...reactJsonProps} /> : <Spin size="large" />}
     </Drawer>
   );
 };
