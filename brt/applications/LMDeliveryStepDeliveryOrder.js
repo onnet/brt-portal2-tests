@@ -14,12 +14,9 @@ const LMDeliveryStepDeliveryOrder = (props) => {
   const {
     settings,
     kz_account,
-    selectedContainer,
     child_account,
-    selectedApplicationContainer,
-    drawerContainerLoading,
     SetAppListState,
-    setDrawerLoading,
+    selectedApplication,
   } = props;
   const [form_delivery_service] = Form.useForm();
 
@@ -27,18 +24,21 @@ const LMDeliveryStepDeliveryOrder = (props) => {
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
   const [formDisabled, setFormDisabled] = useState(true);
 
+  const all_data = selectedApplication?.all_data;
+  const selectedContainer = selectedApplication;
+
   dayjs.extend(utc);
   dayjs.extend(timezone);
 
   useEffect(() => {
+    console.log("selectedApplication: ", selectedApplication);
     console.log(selectedContainer);
-    console.log(selectedApplicationContainer);
     if (selectedContainer) {
       form_delivery_service.setFieldsValue({
         delivery: selectedContainer.delivery?.name || 'chombo',
       });
     }
-  }, [selectedApplicationContainer]);
+  }, [selectedApplication]);
 
   const Container_Length_Options = [
     {
@@ -67,31 +67,31 @@ const LMDeliveryStepDeliveryOrder = (props) => {
   ];
 
   const sentRequest = (values) => {
-    console.log('Values:', values);
+    console.log('sentRequest Values:', values);
     console.log('selectedContainer: ', selectedContainer);
-    console.log('selectedApplicationContainer: ', selectedApplicationContainer);
-    const containers = selectedContainer.containers;
-    let container = containers.find((x) => x.id === selectedApplicationContainer.id);
+    console.log('selectedApplication: ', selectedApplication);
+    const containers = selectedApplication.containers;
+    console.log('containers: ', containers);
+  //  let container = containers.find((x) => x.id === selectedApplication.id);
+    let container = containers[0];
     if (container) {
       let DataBag = {
         containers: containers,
-        account_id: selectedContainer.account_id,
+        account_id: selectedApplication.account_id,
         application_state: 'processing',
         delivery: {
           name: values.delivery,
         },
         //  delivery_data: deliveryData,
       };
-      setDrawerLoading(true);
       chomboApiApplication({
         method: 'PUT',
-        account_id: selectedContainer.account_id,
+        account_id: selectedApplication.account_id,
         owner_id: kz_account?.data?.id,
-        application_id: selectedContainer.id,
+        application_id: selectedApplication.id,
         data: DataBag,
       })
         .then(() => {
-          setDrawerLoading(false);
           message.info('Application update successfully sent.');
           SetAppListState();
         })
@@ -100,7 +100,7 @@ const LMDeliveryStepDeliveryOrder = (props) => {
           message.error('Unknown error');
         });
     } else {
-      message.error("Unknown error. Container don't found");
+      message.error("Unknown error. Container not found");
     }
   };
 
@@ -111,11 +111,11 @@ const LMDeliveryStepDeliveryOrder = (props) => {
         id: 'core.delivery.start_point',
         defaultMessage: 'Container start point',
       }),
-      name: selectedContainer.all_data?.point1?.name,
-      ll: selectedContainer.all_data?.point1?.point?.llm,
-      contactName: selectedContainer.all_data?.point1?.contactName,
-      contactPhone: selectedContainer.all_data?.point1?.contactPhone,
-      downtime: selectedContainer.all_data?.point1?.downtime,
+      name: all_data?.point1?.name,
+      ll: all_data?.point1?.point?.llm,
+      contactName: all_data?.point1?.contactName,
+      contactPhone: all_data?.point1?.contactPhone,
+      downtime: all_data?.point1?.downtime,
     },
     {
       type: 'point2',
@@ -123,11 +123,11 @@ const LMDeliveryStepDeliveryOrder = (props) => {
         id: 'core.delivery.middle_point_1',
         defaultMessage: 'Unloading/loading address of cargo',
       }),
-      name: selectedContainer.all_data?.point2?.name,
-      ll: selectedContainer.all_data?.point2?.point?.llm,
-      contactName: selectedContainer.all_data?.point2?.contactName,
-      contactPhone: selectedContainer.all_data?.point2?.contactPhone,
-      downtime: selectedContainer.all_data?.point2?.downtime,
+      name: all_data?.point2?.name,
+      ll: all_data?.point2?.point?.llm,
+      contactName: all_data?.point2?.contactName,
+      contactPhone: all_data?.point2?.contactPhone,
+      downtime: all_data?.point2?.downtime,
     },
     {
       type: 'point3',
@@ -135,11 +135,11 @@ const LMDeliveryStepDeliveryOrder = (props) => {
         id: 'core.delivery.middle_point_2',
         defaultMessage: 'Unloading/loading address of cargo',
       }),
-      name: selectedContainer.all_data?.point3?.name,
-      ll: selectedContainer.all_data?.point3?.point?.llm,
-      contactName: selectedContainer.all_data?.point3?.contactName,
-      contactPhone: selectedContainer.all_data?.point3?.contactPhone,
-      downtime: selectedContainer.all_data?.point3?.downtime,
+      name: all_data?.point3?.name,
+      ll: all_data?.point3?.point?.llm,
+      contactName: all_data?.point3?.contactName,
+      contactPhone: all_data?.point3?.contactPhone,
+      downtime: all_data?.point3?.downtime,
     },
     {
       type: 'point4',
@@ -147,15 +147,15 @@ const LMDeliveryStepDeliveryOrder = (props) => {
         id: 'core.delivery.finish_point',
         defaultMessage: 'Container delivery address',
       }),
-      name: selectedContainer.all_data?.point4?.name,
-      ll: selectedContainer.all_data?.point4?.point?.llm,
-      contactName: selectedContainer.all_data?.point4?.contactName,
-      contactPhone: selectedContainer.all_data?.point4?.contactPhone,
-      downtime: selectedContainer.all_data?.point4?.downtime,
+      name: all_data?.point4?.name,
+      ll: all_data?.point4?.point?.llm,
+      contactName: all_data?.point4?.contactName,
+      contactPhone: all_data?.point4?.contactPhone,
+      downtime: all_data?.point4?.downtime,
     },
   ];
 
-  console.log(selectedContainer.all_data);
+  console.log(all_data);
 
   return (
     <Card hoverable className={styles.card} {...cardProps}>
@@ -221,7 +221,10 @@ const LMDeliveryStepDeliveryOrder = (props) => {
 
           <Form.Item shouldUpdate>
             {() => (
-              <Button type="primary" htmlType="submit">
+              <Button type="primary"
+		 //   htmlType="submit"
+		    onClick={sentRequest}
+		 >
                 {formatMessage({
                   id: 'core.SendRequestToDeliveryService',
                   defaultMessage: 'Send Request To Delivery Service',

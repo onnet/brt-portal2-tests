@@ -181,6 +181,9 @@ const Items = (props) => {
       case 'order_confirmed':
         setCurrent(4);
         break;
+      case 'request_sent_to_delivery_service':
+        setCurrent(5);
+        break;
       default:
         setCurrent(0);
     }
@@ -217,7 +220,7 @@ const Items = (props) => {
         id: 'core.transport_services.TTDeliveryRequest',
         defaultMessage: 'Send order',
       }),
-      content: <LMDeliveryStepDeliveryOrder {...props} />,
+      content: <LMDeliveryStepDeliveryOrder sesctedApplicationId={selectedApplication?.id} {...props} />,
     },
     {
       title: formatMessage({
