@@ -11,7 +11,7 @@ import styles from '../style.less';
 
 const LMDeliveryStepDeliveryOrder = (props) => {
   console.log(props);
-  const { settings, kz_account, child_account, SetAppListState, selectedApplication } = props;
+  const { settings, kz_account, selectedApplication, updateSelectedApplicationIdState } = props;
   const [form_delivery_service] = Form.useForm();
 
   const { formatMessage } = useIntl();
@@ -89,7 +89,7 @@ const LMDeliveryStepDeliveryOrder = (props) => {
       })
         .then(() => {
           message.info('Application update successfully sent.');
-          SetAppListState();
+          updateSelectedApplicationIdState();
         })
         .catch((error) => {
           console.log('Oops zbrtLastMileDeliveryApplication errors: ', error);

@@ -54,7 +54,6 @@ const Items = (props) => {
     autoCompleteValue2,
     autoCompleteValue3,
     autoCompleteValue4,
-    avoidTolls,
     cntCardDisplay,
     cntSelectedData,
     cntTableDisplay,
@@ -150,10 +149,6 @@ const Items = (props) => {
     userConfirmedPrice,
     setUserConfirmedPrice,
     stateList,
-    weightConfirm,
-    priceConfirm,
-    orderConfirm,
-    routeConfirm,
   } = props;
 
   const { formatMessage } = useIntl();

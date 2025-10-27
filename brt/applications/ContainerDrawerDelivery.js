@@ -1112,6 +1112,7 @@ const ContainerDrawerDeliveryData = (props) => {
           priceConfirm={priceConfirm}
           orderConfirm={orderConfirm}
           routeConfirm={routeConfirm}
+          updateSelectedApplicationIdState={updateSelectedApplicationIdState}
         />
       </Drawer>
 

@@ -45,7 +45,6 @@ const LMDeliveryStepDeliveryOrderInProgress = (props) => {
         console.log('chomboApiApplication GET resp: ', resp);
         setDeliveryAgentApplication(resp?.data);
         message.info('Application update successfully sent.');
-        //   SetAppListState();
       })
       .catch((error) => {
         console.log('Oops zbrtLastMileDeliveryApplication errors: ', error);
