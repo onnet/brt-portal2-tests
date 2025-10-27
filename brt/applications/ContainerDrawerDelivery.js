@@ -719,7 +719,7 @@ const ContainerDrawerDeliveryData = (props) => {
 
       const applicationDataBag = {
         all_data: payloadAllData,
-        delivery,
+        //  delivery,
         //  routes,
         //  route,
         //  matrix,

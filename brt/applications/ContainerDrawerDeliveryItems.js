@@ -30,10 +30,8 @@ import utc from 'dayjs/plugin/utc';
 import { useEffect, useState } from 'react';
 import { connect, useIntl } from 'umi';
 import Map from '../../utils/map1';
-import {
-  LMDeliveryStepConfirmOrder,
-  LMDeliveryStepConfirmPrice,
-} from './LMDeliveryStepConfirmPrice';
+import LMDeliveryStepConfirmOrder from './LMDeliveryStepConfirmOrder';
+import LMDeliveryStepConfirmPrice from './LMDeliveryStepConfirmPrice';
 import LMDeliveryStepConfirmRoute from './LMDeliveryStepConfirmRoute';
 import LMDeliveryStepConfirmWeight from './LMDeliveryStepConfirmWeight';
 import LMDeliveryStepDeliveryOrder from './LMDeliveryStepDeliveryOrder';
@@ -181,6 +179,9 @@ const Items = (props) => {
       case 'order_confirmed':
         setCurrent(4);
         break;
+      case 'request_sent_to_delivery_service':
+        setCurrent(5);
+        break;
       default:
         setCurrent(0);
     }
@@ -217,7 +218,9 @@ const Items = (props) => {
         id: 'core.transport_services.TTDeliveryRequest',
         defaultMessage: 'Send order',
       }),
-      content: <LMDeliveryStepDeliveryOrder {...props} />,
+      content: (
+        <LMDeliveryStepDeliveryOrder sesctedApplicationId={selectedApplication?.id} {...props} />
+      ),
     },
     {
       title: formatMessage({

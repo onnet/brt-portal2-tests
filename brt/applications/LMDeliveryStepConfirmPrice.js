@@ -31,7 +31,7 @@ const RateLabel = ({ formatMessage }) => (
  * - formItemName: Form.Item name
  * - InputComponent: optional custom input component (falls back to Antd Input)
  */
-export function LMDeliveryStepConfirmPrice(props) {
+export default function LMDeliveryStepConfirmPrice(props) {
   const {
     income,
     setIncome,
@@ -83,47 +83,5 @@ export function LMDeliveryStepConfirmPrice(props) {
         </Button>
       </div>
     </Space>
-  );
-}
-
-/**
- * LMDeliveryStepConfirmOrder
- *
- * Props:
- * - orderConfirm: function called when the button is pressed
- * - Container: optional layout wrapper (defaults to DefaultContainer)
- * - buttonWidth: width for the button container
- * - ButtonComponent: optional custom button component (falls back to Antd Button)
- * - containerStyle: optional style for the Container
- */
-export function LMDeliveryStepConfirmOrder(props) {
-  const {
-    orderConfirm,
-    Container = DefaultContainer,
-    buttonWidth = 200,
-    ButtonComponent = Button,
-    containerStyle = {},
-  } = props;
-
-  // formatMessage must come from useIntl per request
-  const { formatMessage } = useIntl();
-
-  function handleOrderConfirm() {
-    if (typeof orderConfirm === 'function') {
-      orderConfirm();
-    }
-  }
-
-  return (
-    <Container style={containerStyle}>
-      <div style={{ width: buttonWidth }}>
-        <ButtonComponent type="primary" onClick={handleOrderConfirm} block>
-          {formatMessage({
-            id: 'core.UserConfirmPrice',
-            defaultMessage: 'Confirm order',
-          })}
-        </ButtonComponent>
-      </div>
-    </Container>
   );
 }
