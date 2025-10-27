@@ -1127,4 +1127,6 @@ export default {
   'zts.Description': 'Description',
   'zts.TNVED': 'TNVED',
   'zts.notFoundContainers': 'Containers not found in the CW:',
+  'zts.CountIncorrect': 'The quantity is incorrectly specified',
+  'zts.NotFilledAnyFields': 'You have not filled in any fields',
 };

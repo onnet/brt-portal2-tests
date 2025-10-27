@@ -1054,4 +1054,6 @@ export default {
   'zts.Description': 'Описание',
   'zts.TNVED': 'ТН ВЭД',
   'zts.notFoundContainers': 'Контейнеры, не найденные на ТС:',
+  'zts.CountIncorrect': 'Количество указано неправильно',
+  'zts.NotFilledAnyFields': 'Вы не заполнили ни одного поля',
 };

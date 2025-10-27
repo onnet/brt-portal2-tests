@@ -359,7 +359,6 @@ const CWIssueDrawer = ({
   };
 
   const edit = (record) => {
-    console.log('Edit record: ', record);
     form_ex.setFieldsValue({
       tnved: record.tnved,
       gtin: record.gtin,
@@ -380,7 +379,6 @@ const CWIssueDrawer = ({
     //  const editedLot = lotSelectedData.filter(lot => lot.LotID === key);
     try {
       const row = await form_ex.validateFields();
-      console.log('row: ', row);
       if(row.tnved != '' ||
         row.gtin != '' ||
         row.article != '' ||
@@ -403,7 +401,6 @@ const CWIssueDrawer = ({
           console.log('Save Error: ', newData);
         }
         if (userSelectedLots[record.LotID]) {
-          console.log(userSelectedLots[record.LotID]);
           let localUserSelectedLots = userSelectedLots;
           let index_adv = userSelectedLots[record.LotID].lotInfo.Addons.findIndex(
             (item) => key === item.key
@@ -412,20 +409,20 @@ const CWIssueDrawer = ({
              userSelectedLots[record.LotID].lotInfo.Addons.length === 0)
              index_adv = 0;
           localUserSelectedLots[record.LotID].lotInfo.Addons[index_adv] = row;
-          console.log(index_adv);
-          console.log(localUserSelectedLots[record.LotID].lotInfo.Addons[index_adv]);
-
           setUserSelectedLots(localUserSelectedLots);
           setUserSelectedLotsCount(userSelectedLotsCount + 1);
         }
         add_addons_row(record);
       } else {
-        message('Вы не заполнили ни одного поля');
+        message.warning(formatMessage(
+          {
+            id: 'zts.NotFilledAnyFields',
+            defaultMessage: 'You have not filled in any fields'
+          }));
       }
     } catch (errInfo) {
       console.log('Validate Failed:', errInfo);
     }
-    console.log('Save lotSelectedData: ', lotSelectedData);
   };
 
   const onFinish = (values) => {
@@ -451,7 +448,6 @@ const CWIssueDrawer = ({
         checkedUserSelectedLots[lot].lotInfo.Addons = checkedAddons;
       })
     };
-    console.log('checkedAddons: ', checkedUserSelectedLots);
     let DataBag = {
       values: values,
       lots: checkedUserSelectedLots,
@@ -563,8 +559,6 @@ const CWIssueDrawer = ({
   };
 
   const add_addons_row = (record) => {
-    console.log("add_addons_row lot: ", record);
-    console.log("add_addons_row lotSelectedData: ", lotSelectedData);
     let localLotSelected = lotSelectedData.filter(lot => lot.LotID === record.LotID);
     if(localLotSelected.length > 0
         && localLotSelected[0].lotInfo
@@ -593,7 +587,6 @@ const CWIssueDrawer = ({
           edit(newRecord);
     }
     const index = lotSelectedData.findIndex(item => record.LotID === item.LotID);
-    console.log(localLotSelected);
     let newLotSelectedData = lotSelectedData;
     newLotSelectedData[index] = localLotSelected[0];
     setLotSelectedData(newLotSelectedData);
@@ -713,7 +706,9 @@ const CWIssueDrawer = ({
                           setUserSelectedLotsCount(userSelectedLotsCount + 1);
                         }
                       } else {
-                        message.warning("Неправильно указано количество");
+                        message.warning(formatMessage(
+                          { id: 'zts.CountIncorrect', defaultMessage: 'The quantity is incorrectly specified' }
+                        ));
                         elementById.value = good.Count;
                       }
                     }}
@@ -1287,7 +1282,6 @@ const CWIssueDrawer = ({
                             Object.keys(checkedUserSelectedLots).map(lot => {
                               let checkedAddons = [];
                               checkedUserSelectedLots[lot].lotInfo.Addons.map(addons => {
-                                console.log('addons: ', addons);
                                 if(addons.tnved != '' ||
                                    addons.gtin != '' ||
                                    addons.article != '' ||
@@ -1297,7 +1291,6 @@ const CWIssueDrawer = ({
                                   checkedAddons.push(addons);
                               })
                               checkedUserSelectedLots[lot].lotInfo.Addons = checkedAddons;
-                              console.log(checkedUserSelectedLots[lot].lotInfo.Addons);
                             })
                           };
                           let checkAddonsData = false;
@@ -1316,7 +1309,6 @@ const CWIssueDrawer = ({
                               }
                             })
                           }
-                          console.log(checkAddonsData);
                           return (
                             <Button
                               type="primary"
