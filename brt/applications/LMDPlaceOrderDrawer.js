@@ -121,25 +121,13 @@ const LMDPlaceOrderData = (props) => {
 
   // Calculation & route
   const [comment, setComment] = useState('');
-  const [route, setRoute] = useState({});
-  const [routes, setRoutes] = useState({});
-  const [matrix, setMatrix] = useState({ rows: [] });
   const [allData, setAllData] = useState({});
-  const [delivery, setDelivery] = useState({});
-  const [routeShow, setRouteShow] = useState(false);
   const [calculateResultShow, setCalculateResultShow] = useState(false);
 
   // Drawer & modals
   const [isBRTContainersDrawerDeliveryVisible, setIsBRTContainersDrawerDeliveryVisible] =
     useState(false);
   const [isBRTCargoesDrawerDeliveryVisible, setIsBRTCargoesDrawerDeliveryVisible] = useState(false);
-
-  // Application state
-  const [isApplicationRecordSelected, setIsApplicationRecordSelected] = useState(false);
-  const [applicationState, setApplicationState] = useState('');
-  const [income, setIncome] = useState(0);
-  const [managerConfirmedPrice, setManagerConfirmedPrice] = useState(false);
-  const [userConfirmedPrice, setUserConfirmedPrice] = useState(false);
 
   // Keep truck params in sync when selection changes
   useEffect(() => {
@@ -246,16 +234,9 @@ const LMDPlaceOrderData = (props) => {
     setContactPhonePoint4('');
     setDowntimePoint4(0);
 
-    setRoute({});
-    setRoutes({});
-    setMatrix({ rows: [] });
     setAllData({});
-    setRouteShow(false);
     setIsApplicationRecordSelected(false);
     setDrawerLoading(true);
-    setApplicationState('');
-    setCalculateResultShow(false);
-    setIncome(0);
   };
 
   // Selection handlers
@@ -657,7 +638,6 @@ const LMDPlaceOrderData = (props) => {
           isPoint2TlcBR={isPoint2TlcBR}
           isPoint3TlcBR={isPoint3TlcBR}
           isPoint4TlcBR={isPoint4TlcBR}
-          income={income}
           onAutoCompleteSelect={onAutoCompleteSelect}
           onApplicationSave={onApplicationSave}
           point1={point1}
@@ -666,9 +646,6 @@ const LMDPlaceOrderData = (props) => {
           point2Visible={point2Visible}
           point3Visible={point3Visible}
           point4={point4}
-          route={route}
-          routes={routes}
-          routeShow={routeShow}
           selectedApplication={selectedApplication}
           selectedCnt={selectedCnt}
           selectedCrg={selectedCrg}
@@ -717,7 +694,6 @@ const LMDPlaceOrderData = (props) => {
           timeStart={timeStart}
           truckLength={truckLength}
           truckWeight={truckWeight}
-          applicationState={applicationState}
           calculateResultShow={calculateResultShow}
           setCalculateResultShow={setCalculateResultShow}
           managerConfirmedPrice={managerConfirmedPrice}
