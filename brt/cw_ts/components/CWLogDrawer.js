@@ -1,10 +1,10 @@
+import { ztsApplicationLog } from '@/pages/brt-portal/services/zts';
 import { reactJsonProps } from '@/pages/brt-portal/utils/props';
 import { Drawer } from 'antd';
 import { Fragment, useEffect, useState } from 'react';
 import ReactJson from 'react-json-view';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
-import { ztsApplicationLog } from '@/pages/brt-portal/services/zts';
 
 const CWLogDrawer = ({
   requestData,

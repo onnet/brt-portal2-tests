@@ -1,3 +1,9 @@
+import styles from '@/pages/brt-portal/brt/style.less';
+import {
+  ztsCustomsWarehouseApplication,
+  ztsCustomsWarehouseApplications,
+  ztsLots,
+} from '@/pages/brt-portal/services/zts';
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import { dateToGregorian } from '@/pages/brt-portal/utils/subroutine';
 import {
@@ -26,13 +32,6 @@ import dayjs from 'dayjs';
 import { Fragment, useEffect, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
-import {
-  ztsCustomsWarehouseApplication,
-  ztsCustomsWarehouseApplications,
-  ztsLots,
-} from '@/pages/brt-portal/services/zts';
-import styles from '@/pages/brt-portal/brt/style.less';
-import BRTLotListDrawerRemoval from './BRTLotListDrawerRemoval';
 import CWLogDrawer from './CWLogDrawer';
 import PdfUploadBtn from './pdf_upload_btn';
 
@@ -304,8 +303,8 @@ const CWRemovalDrawer = ({
       .catch((e) => console.log('Oops errors! ', e));
   }
 
-  const edit = record => {
-    console.log("Edit record: ", record);
+  const edit = (record) => {
+    console.log('Edit record: ', record);
     form_ex.setFieldsValue({
       tnved: record.tnved,
       gtin: record.gtin,

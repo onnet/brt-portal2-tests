@@ -1,3 +1,9 @@
+import styles from '@/pages/brt-portal/brt/style.less';
+import {
+  ztsCustomsWarehouseApplication,
+  ztsCustomsWarehouseApplications,
+  ztsLots,
+} from '@/pages/brt-portal/services/zts';
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import { dateToGregorian } from '@/pages/brt-portal/utils/subroutine';
 import {
@@ -26,13 +32,6 @@ import dayjs from 'dayjs';
 import { Fragment, useEffect, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
-import {
-  ztsCustomsWarehouseApplication,
-  ztsCustomsWarehouseApplications,
-  ztsLots,
-} from '@/pages/brt-portal/services/zts';
-import styles from '@/pages/brt-portal/brt/style.less';
-import BRTLotListDrawerRemoval from './BRTLotListDrawerRemoval';
 import CWLogDrawer from './CWLogDrawer';
 
 const EditableCell = ({
@@ -276,49 +275,54 @@ const CWIssueDrawer = ({
   }
 
   function setLotsState() {
-      setLotSelectedData([]);
-      setLotSelectedDataCount(0);
-      setLotsLoading(true);
-      ztsLots({
-        account_id: child_account?.data?.id || requestData.account_id,
-        cnt_lookup_key: 'at_cw',
-        method: 'GET',
-        created_from: dateToGregorian(dayjs().year(2015).month(1).date(1).toDate()),
-        created_to: dateToGregorian(dayjs().toDate()),
-      })
-        .then((resp) => {
-          console.log('zbrtContainers resp: ', resp);
-          const newData = resp.data.map((lot) => {
-            lot.key = lot.LotID;
-            lot.Goods = lot.Goods.map((good) => {
-              if(selectedApplication?.id && selectedApplication?.lots[lot.LotID]) {
-                good.key = Object.keys(selectedApplication?.lots[lot.LotID])[0];
-              } else {
-                const Rand = Math.random()
-                good.key = good.Tovar + Rand;
-              }
-              return good;
-            });
-            lot.GoodsSum = lot.GoodsSum.map((goodsum, index) => {
-              if(selectedApplication?.id && selectedApplication?.lots[lot.LotID]) {
-                goodsum.key = Object.keys(selectedApplication?.lots[lot.LotID])[0];
-              } else {
-                const Rand = Math.random()
-                goodsum.key = goodsum.Tovar + Rand;
-              }
-              return goodsum;
-            });
-            return lot;
+    setLotSelectedData([]);
+    setLotSelectedDataCount(0);
+    setLotsLoading(true);
+    ztsLots({
+      account_id: child_account?.data?.id || requestData.account_id,
+      cnt_lookup_key: 'at_cw',
+      method: 'GET',
+      created_from: dateToGregorian(dayjs().year(2015).month(1).date(1).toDate()),
+      created_to: dateToGregorian(dayjs().toDate()),
+    })
+      .then((resp) => {
+        console.log('zbrtContainers resp: ', resp);
+        const newData = resp.data.map((lot) => {
+          lot.key = lot.LotID;
+          lot.Goods = lot.Goods.map((good) => {
+            if (selectedApplication?.id && selectedApplication?.lots[lot.LotID]) {
+              good.key = Object.keys(selectedApplication?.lots[lot.LotID])[0];
+            } else {
+              const Rand = Math.random();
+              good.key = good.Tovar + Rand;
+            }
+            return good;
+          });
+          lot.GoodsSum = lot.GoodsSum.map((goodsum, index) => {
+            if (selectedApplication?.id && selectedApplication?.lots[lot.LotID]) {
+              goodsum.key = Object.keys(selectedApplication?.lots[lot.LotID])[0];
+            } else {
+              const Rand = Math.random();
+              goodsum.key = goodsum.Tovar + Rand;
+            }
+            return goodsum;
+          });
+          return lot;
+        });
+        setAllLotsData(newData);
+        setAllLotsDataCount(newData.length);
+        setAllLotsDataOriginal(newData);
+        setAllLotsDataOriginalCount(newData.length);
+        const options = resp.data
+          .map((lot, index) => {
+            return { key: index, value: lot.Declaration, label: lot.Declaration };
           })
-          setAllLotsData(newData);
-          setAllLotsDataCount(newData.length);
-          setAllLotsDataOriginal(newData);
-          setAllLotsDataOriginalCount(newData.length);
-          const options = resp.data.map((lot, index) => {
-            return { key: index, value: lot.Declaration, label: lot.Declaration }
-          }).filter((lot, index, self) => {
-            return self.findIndex(o => o.value === lot.value) === index
-              && lot.label !== undefined && lot.label !== ''
+          .filter((lot, index, self) => {
+            return (
+              self.findIndex((o) => o.value === lot.value) === index &&
+              lot.label !== undefined &&
+              lot.label !== ''
+            );
           });
         setLotoptionsData(options);
         setLotsLoading(false);
@@ -379,20 +383,21 @@ const CWIssueDrawer = ({
     //  const editedLot = lotSelectedData.filter(lot => lot.LotID === key);
     try {
       const row = await form_ex.validateFields();
-      if(row.tnved != '' ||
+      if (
+        row.tnved != '' ||
         row.gtin != '' ||
         row.article != '' ||
         row.kiz != '' ||
-        row.ean13 != '') {
-
+        row.ean13 != ''
+      ) {
         const newData = [...lotSelectedData];
         const index = newData.findIndex((item) => record.LotID === item.LotID);
         if (index > -1) {
-        //  const item = newData[index];
+          //  const item = newData[index];
           row.key = key;
           row.LotID = record.LotID;
           delete row.comment;
-          const indexAdv = newData[index].lotInfo.Addons.findIndex(item => key === item.key);
+          const indexAdv = newData[index].lotInfo.Addons.findIndex((item) => key === item.key);
           newData[index].lotInfo.Addons[indexAdv] = row;
           setLotSelectedData(newData);
           setLotSelectedDataCount(lotSelectedDataCount + 1);
@@ -403,22 +408,22 @@ const CWIssueDrawer = ({
         if (userSelectedLots[record.LotID]) {
           let localUserSelectedLots = userSelectedLots;
           let index_adv = userSelectedLots[record.LotID].lotInfo.Addons.findIndex(
-            (item) => key === item.key
+            (item) => key === item.key,
           );
-          if(index_adv < 0 &&
-             userSelectedLots[record.LotID].lotInfo.Addons.length === 0)
-             index_adv = 0;
+          if (index_adv < 0 && userSelectedLots[record.LotID].lotInfo.Addons.length === 0)
+            index_adv = 0;
           localUserSelectedLots[record.LotID].lotInfo.Addons[index_adv] = row;
           setUserSelectedLots(localUserSelectedLots);
           setUserSelectedLotsCount(userSelectedLotsCount + 1);
         }
         add_addons_row(record);
       } else {
-        message.warning(formatMessage(
-          {
+        message.warning(
+          formatMessage({
             id: 'zts.NotFilledAnyFields',
-            defaultMessage: 'You have not filled in any fields'
-          }));
+            defaultMessage: 'You have not filled in any fields',
+          }),
+        );
       }
     } catch (errInfo) {
       console.log('Validate Failed:', errInfo);
@@ -433,21 +438,22 @@ const CWIssueDrawer = ({
     //    let check = false;
     //    if (certCheckResult || isSigned) check = true;
     let checkedUserSelectedLots = userSelectedLots;
-    if(Object.keys(checkedUserSelectedLots).length > 0){
-      Object.keys(checkedUserSelectedLots).map(lot => {
+    if (Object.keys(checkedUserSelectedLots).length > 0) {
+      Object.keys(checkedUserSelectedLots).map((lot) => {
         let checkedAddons = [];
-        checkedUserSelectedLots[lot].lotInfo.Addons.map(addons => {
-          if(addons.tnved != '' ||
-             addons.gtin != '' ||
-             addons.article != '' ||
-             addons.kiz != '' ||
-             addons.ean13 != ''
+        checkedUserSelectedLots[lot].lotInfo.Addons.map((addons) => {
+          if (
+            addons.tnved != '' ||
+            addons.gtin != '' ||
+            addons.article != '' ||
+            addons.kiz != '' ||
+            addons.ean13 != ''
           )
             checkedAddons.push(addons);
-        })
+        });
         checkedUserSelectedLots[lot].lotInfo.Addons = checkedAddons;
-      })
-    };
+      });
+    }
     let DataBag = {
       values: values,
       lots: checkedUserSelectedLots,
@@ -559,52 +565,59 @@ const CWIssueDrawer = ({
   };
 
   const add_addons_row = (record) => {
-    let localLotSelected = lotSelectedData.filter(lot => lot.LotID === record.LotID);
-    if(localLotSelected.length > 0
-        && localLotSelected[0].lotInfo
-        && localLotSelected[0].lotInfo.Addons) {
-          const filteredAdv = localLotSelected[0].lotInfo.Addons.filter(item => 
-            item.tnved === '' &&
-            item.gtin === '' &&
-            item.article === '' &&
-            item.kiz === '' &&
-            item.ean13 === ''
-          );
-          filteredAdv.map(item =>{
-            const indexAdv = localLotSelected[0].lotInfo.Addons.findIndex(lotItem => lotItem.key === item.key);
-            localLotSelected[0].lotInfo.Addons.splice(indexAdv,1);
-          })
-          const newRecord = new Object({
-            "key": `${record.LotID}-${localLotSelected[0].lotInfo.Addons.length}`,
-            "LotID": record.LotID,
-            "tnved": '',
-            "gtin": '',
-            "article": '',
-            "kiz": '',
-            "ean13": ''
-          });
-          localLotSelected[0].lotInfo.Addons.push(newRecord);
-          edit(newRecord);
+    let localLotSelected = lotSelectedData.filter((lot) => lot.LotID === record.LotID);
+    if (
+      localLotSelected.length > 0 &&
+      localLotSelected[0].lotInfo &&
+      localLotSelected[0].lotInfo.Addons
+    ) {
+      const filteredAdv = localLotSelected[0].lotInfo.Addons.filter(
+        (item) =>
+          item.tnved === '' &&
+          item.gtin === '' &&
+          item.article === '' &&
+          item.kiz === '' &&
+          item.ean13 === '',
+      );
+      filteredAdv.map((item) => {
+        const indexAdv = localLotSelected[0].lotInfo.Addons.findIndex(
+          (lotItem) => lotItem.key === item.key,
+        );
+        localLotSelected[0].lotInfo.Addons.splice(indexAdv, 1);
+      });
+      const newRecord = new Object({
+        key: `${record.LotID}-${localLotSelected[0].lotInfo.Addons.length}`,
+        LotID: record.LotID,
+        tnved: '',
+        gtin: '',
+        article: '',
+        kiz: '',
+        ean13: '',
+      });
+      localLotSelected[0].lotInfo.Addons.push(newRecord);
+      edit(newRecord);
     }
-    const index = lotSelectedData.findIndex(item => record.LotID === item.LotID);
+    const index = lotSelectedData.findIndex((item) => record.LotID === item.LotID);
     let newLotSelectedData = lotSelectedData;
     newLotSelectedData[index] = localLotSelected[0];
     setLotSelectedData(newLotSelectedData);
     setLotSelectedDataCount(lotSelectedDataCount + 1);
-  }
+  };
 
   const delete_addons_row = (record) => {
-    console.log("delete_addons_row lot: ", record);
-    console.log("delete_addons_row lotSelectedData: ", lotSelectedData);
-    let localLotSelected = lotSelectedData.filter(lot => lot.LotID === record.LotID);
-    if(localLotSelected.length > 0
-        && localLotSelected[0].lotInfo
-        && localLotSelected[0].lotInfo.Addons) {
-          const index = localLotSelected[0].lotInfo.Addons.findIndex(item => record.key === item.key);
-          localLotSelected[0].lotInfo.Addons.splice(index, 1);
-          localLotSelected[0].lotInfo.Addons.map((lot, index) => {
-            lot.key = `${record.LotID}-${index}` 
-          })
+    console.log('delete_addons_row lot: ', record);
+    console.log('delete_addons_row lotSelectedData: ', lotSelectedData);
+    let localLotSelected = lotSelectedData.filter((lot) => lot.LotID === record.LotID);
+    if (
+      localLotSelected.length > 0 &&
+      localLotSelected[0].lotInfo &&
+      localLotSelected[0].lotInfo.Addons
+    ) {
+      const index = localLotSelected[0].lotInfo.Addons.findIndex((item) => record.key === item.key);
+      localLotSelected[0].lotInfo.Addons.splice(index, 1);
+      localLotSelected[0].lotInfo.Addons.map((lot, index) => {
+        lot.key = `${record.LotID}-${index}`;
+      });
     }
     const index = lotSelectedData.findIndex((item) => record.LotID === item.LotID);
     console.log(localLotSelected);
@@ -612,7 +625,7 @@ const CWIssueDrawer = ({
     newLotSelectedData[index] = localLotSelected[0];
     setLotSelectedData(newLotSelectedData);
     setLotSelectedDataCount(lotSelectedDataCount + 1);
-  }
+  };
 
   const columns_lots = [
     {
@@ -636,89 +649,108 @@ const CWIssueDrawer = ({
         if (selectedApplication.id) {
           return (
             <Flex vertical>
-              {record.GoodsSum.map(good => {
-                CountOrig ?
-                (<div>`${good.Count} из ${good.CountOrig}`</div>)
-                : (<div>good.Count</div>)
+              {record.GoodsSum.map((good) => {
+                CountOrig ? (
+                  <div>
+                    `${good.Count} из ${good.CountOrig}`
+                  </div>
+                ) : (
+                  <div>good.Count</div>
+                );
               })}
             </Flex>
-          )  
+          );
         } else {
-          let Count = 0
-          let CountOriginal = 0
+          let Count = 0;
+          let CountOriginal = 0;
           if (record.GoodsSum) {
-            return <Flex vertical>
-              {record.GoodsSum.map((good, index) =>
-                <Flex>
-                {/*  <Input defaultValue={good.Count} id={`${record.key}-${index}`} disabled /> */}
-                  <Input
-                    defaultValue={good.Count}
-                    id={good.key}
-                    disabled
-                    style={{width: good.Count.length + 4 + 'ch', minWidth: '7ch'}}
-                  />
-                  <EditOutlined
-                    id={`${good.key}_${index}_edit`}
-                    style={{ color: settings.primaryColor, marginLeft: '1em' }}
-                    onClick={() => {
-                      let Class = document.getElementById(good.key).className;
-                      document.getElementById(good.key).disabled = false;
-                      document.getElementById(good.key).className = Class.replace('ant-input-disabled', '');
-                      document.getElementById(`${good.key}_${index}_save`).style.display = 'inline-flex';
-                      document.getElementById(`${good.key}_${index}_edit`).style.display = 'none';
-                    }}
-                  />
-                  <SaveOutlined
-                    id={`${good.key}_${index}_save`}
-                    style={{ color: settings.primaryColor, marginLeft: '1em', display: 'none'}}
-                    onClick={() => {
-                      document.getElementById(`${good.key}_${index}_save`).style.display = 'none';
-                      document.getElementById(`${good.key}_${index}_edit`).style.display = 'inline-flex';
-                      const elementById = document.getElementById(good.key);
-                      let Class = elementById.className;
-                      elementById.disabled = true;
-                      elementById.className = Class + ' ant-input-disabled';
-                      const editedCount = elementById.value;
-                      let editData = allLotsData.filter(lot => lot.key === record.key)[0]
-                        .GoodsSum.filter(goodFilter => goodFilter.key === good.key)[0];
-                      const count = editData.Count;
-                      if(parseFloat(count) > parseFloat(editedCount)) {
-                        const brutto = editData.BruttoSum;
-                        const weightEd = parseFloat(brutto) / parseFloat(count);
-                        const bruttoNew = parseFloat(editedCount) * weightEd;
-                        editData.CountOrig=count;
-                        editData.BruttoSumOrig=brutto;
-                        editData.WeightEd=weightEd;
-                        editData.Count=editedCount;
-                        editData.BruttoSum=Math.round(bruttoNew).toString();
-                        const GoodsSum = lotSelectedData.filter(lot => lot.key === record.key)[0].GoodsSum;
-                        const indexGoods = GoodsSum.findIndex(goodFilter => goodFilter.key === good.key);
-                        GoodsSum[indexGoods] = editData;
-                        let localLotSelectedData = lotSelectedData;
-                        const index = lotSelectedData.findIndex(lot => lot.key === record.key);
-                        localLotSelectedData[index].GoodsSum = GoodsSum;
-                        setLotSelectedData(localLotSelectedData);
-                        setLotSelectedDataCount(lotSelectedDataCount + 1);
-                        if(userSelectedLots[record.key]) {
-                          let localUserSelectedLots = userSelectedLots;
-                          localUserSelectedLots[record.key].lotInfo.GoodsSum = GoodsSum;
-                          setUserSelectedLots(localUserSelectedLots);
-                          setUserSelectedLotsCount(userSelectedLotsCount + 1);
+            return (
+              <Flex vertical>
+                {record.GoodsSum.map((good, index) => (
+                  <Flex>
+                    {/*  <Input defaultValue={good.Count} id={`${record.key}-${index}`} disabled /> */}
+                    <Input
+                      defaultValue={good.Count}
+                      id={good.key}
+                      disabled
+                      style={{ width: good.Count.length + 4 + 'ch', minWidth: '7ch' }}
+                    />
+                    <EditOutlined
+                      id={`${good.key}_${index}_edit`}
+                      style={{ color: settings.primaryColor, marginLeft: '1em' }}
+                      onClick={() => {
+                        let Class = document.getElementById(good.key).className;
+                        document.getElementById(good.key).disabled = false;
+                        document.getElementById(good.key).className = Class.replace(
+                          'ant-input-disabled',
+                          '',
+                        );
+                        document.getElementById(`${good.key}_${index}_save`).style.display =
+                          'inline-flex';
+                        document.getElementById(`${good.key}_${index}_edit`).style.display = 'none';
+                      }}
+                    />
+                    <SaveOutlined
+                      id={`${good.key}_${index}_save`}
+                      style={{ color: settings.primaryColor, marginLeft: '1em', display: 'none' }}
+                      onClick={() => {
+                        document.getElementById(`${good.key}_${index}_save`).style.display = 'none';
+                        document.getElementById(`${good.key}_${index}_edit`).style.display =
+                          'inline-flex';
+                        const elementById = document.getElementById(good.key);
+                        let Class = elementById.className;
+                        elementById.disabled = true;
+                        elementById.className = Class + ' ant-input-disabled';
+                        const editedCount = elementById.value;
+                        let editData = allLotsData
+                          .filter((lot) => lot.key === record.key)[0]
+                          .GoodsSum.filter((goodFilter) => goodFilter.key === good.key)[0];
+                        const count = editData.Count;
+                        if (parseFloat(count) > parseFloat(editedCount)) {
+                          const brutto = editData.BruttoSum;
+                          const weightEd = parseFloat(brutto) / parseFloat(count);
+                          const bruttoNew = parseFloat(editedCount) * weightEd;
+                          editData.CountOrig = count;
+                          editData.BruttoSumOrig = brutto;
+                          editData.WeightEd = weightEd;
+                          editData.Count = editedCount;
+                          editData.BruttoSum = Math.round(bruttoNew).toString();
+                          const GoodsSum = lotSelectedData.filter(
+                            (lot) => lot.key === record.key,
+                          )[0].GoodsSum;
+                          const indexGoods = GoodsSum.findIndex(
+                            (goodFilter) => goodFilter.key === good.key,
+                          );
+                          GoodsSum[indexGoods] = editData;
+                          let localLotSelectedData = lotSelectedData;
+                          const index = lotSelectedData.findIndex((lot) => lot.key === record.key);
+                          localLotSelectedData[index].GoodsSum = GoodsSum;
+                          setLotSelectedData(localLotSelectedData);
+                          setLotSelectedDataCount(lotSelectedDataCount + 1);
+                          if (userSelectedLots[record.key]) {
+                            let localUserSelectedLots = userSelectedLots;
+                            localUserSelectedLots[record.key].lotInfo.GoodsSum = GoodsSum;
+                            setUserSelectedLots(localUserSelectedLots);
+                            setUserSelectedLotsCount(userSelectedLotsCount + 1);
+                          }
+                        } else {
+                          message.warning(
+                            formatMessage({
+                              id: 'zts.CountIncorrect',
+                              defaultMessage: 'The quantity is incorrectly specified',
+                            }),
+                          );
+                          elementById.value = good.Count;
                         }
-                      } else {
-                        message.warning(formatMessage(
-                          { id: 'zts.CountIncorrect', defaultMessage: 'The quantity is incorrectly specified' }
-                        ));
-                        elementById.value = good.Count;
-                      }
-                    }}
-                  />
-                </Flex> 
-                  )}
-            </Flex>
+                      }}
+                    />
+                  </Flex>
+                ))}
+              </Flex>
+            );
           }
         }
-      }
+      },
     },
     {
       title: formatMessage({ id: 'core.Quantity', defaultMessage: 'Quantity' }),
@@ -727,12 +759,12 @@ const CWIssueDrawer = ({
       render: (text, record) => {
         let Count = 0;
         let CountOrig = 0;
-    //    record.Goods.map((good) => {
-    //      if (good.Count) {
-    //        Count = Count + parseInt(good.Count);
-    //        CountOriginal = CountOriginal + parseInt(good.CountOriginal);
-    //      }
-    //    });
+        //    record.Goods.map((good) => {
+        //      if (good.Count) {
+        //        Count = Count + parseInt(good.Count);
+        //        CountOriginal = CountOriginal + parseInt(good.CountOriginal);
+        //      }
+        //    });
         if (Count === 0 && record.GoodsSum) {
           record.GoodsSum.map((good) => {
             if (good.Count) {
@@ -746,7 +778,11 @@ const CWIssueDrawer = ({
           });
         }
         return `${CountOrig > Count ? `${Count} из ${CountOrig}` : Count}
-          ${record.GoodsSum.length > 0 && record.GoodsSum[0].Unit ? ' ' + record.GoodsSum[0].Unit : ''}`;
+          ${
+            record.GoodsSum.length > 0 && record.GoodsSum[0].Unit
+              ? ' ' + record.GoodsSum[0].Unit
+              : ''
+          }`;
       },
     },
     {
@@ -946,18 +982,18 @@ const CWIssueDrawer = ({
       title: '',
       dataIndex: 'add',
       hidden: selectedApplication?.id,
-      render: (_, record) => (
-        record.key.split("-")[record.key.split("-").length-1] === "0" ?
-          (<PlusCircleOutlined
+      render: (_, record) =>
+        record.key.split('-')[record.key.split('-').length - 1] === '0' ? (
+          <PlusCircleOutlined
             style={{ color: settings.primaryColor, marginLeft: '1em' }}
             onClick={() => add_addons_row(record)}
-          />)
-          :
-          (<DeleteOutlined
+          />
+        ) : (
+          <DeleteOutlined
             style={{ color: settings.primaryColor, marginLeft: '1em' }}
             onClick={() => delete_addons_row(record)}
-          />)
-      )
+          />
+        ),
     },
   ];
 
@@ -1125,207 +1161,204 @@ const CWIssueDrawer = ({
                     />
                   )}
                 </Form.Item>
-                  {lotSelectedDataCount > 0 ?
-                    <Card
-                      hoverable
-                      className={styles.card}
-                      {...cardProps}
-                    >
-                      <Table
-                        rowSelection={{
-                          getCheckboxProps: () => ({
-                            disabled: selectedApplication?.id ? true : false,
-                          }),
-                          type: 'checkbox',
-                          onSelect: (record, selected) => {
-                            let localUserSelectedLots = userSelectedLots;
-                            let localUserSelectedGoodsKeys = userSelectedGoodsKeys;
-                            if(selected === true) {
-                              let goodsObj = {};
-                              record.Goods.map((good) => {
-                                localUserSelectedGoodsKeys[good.key] = good;
-                                goodsObj[good.key] = good;
-                              })
-                              goodsObj.lotInfo = {
-                                "ReceiptType": record.ReceiptType,
-                                "GoodsSum": record.GoodsSum,
-                                "Addons": record.lotInfo?.Addons
-                              }
-                              localUserSelectedLots[record.LotID] = goodsObj;
-                              setUserSelectedLots(localUserSelectedLots);
-                              setUserSelectedLotsCount(userSelectedLotsCount + 1);
-                              setUserSelectedGoodsKeys(localUserSelectedGoodsKeys);
-                              setUserSelectedGoodsKeysCount(userSelectedGoodsKeysCount + 1)
-                            } else {
-                              delete localUserSelectedLots[record.LotID];
-                              record.Goods.map((good) => {
-                                delete localUserSelectedGoodsKeys[good.key];
-                              })
-                              setUserSelectedLots(localUserSelectedLots);
-                              setUserSelectedLotsCount(userSelectedLotsCount + 1);
-                              setUserSelectedGoodsKeys(localUserSelectedGoodsKeys);
-                              setUserSelectedGoodsKeysCount(userSelectedGoodsKeysCount + 1)
-                            }
-                          },
-                          onSelectAll: (selected, selectedRows, changeRows) => {
-                            let localUserSelectedLots = userSelectedLots;
-                            let localUserSelectedGoodsKeys = userSelectedGoodsKeys;
-                            changeRows.map((record) => {
-                              if(selected === true) {
-                                let goodsObj = {};
-                                record.Goods.map((good) => {
-                                  localUserSelectedGoodsKeys[good.key] = good;
-                                  goodsObj[good.key] = good;
-                                })
-                                goodsObj.lotInfo = {
-                                  "ReceiptType": record.ReceiptType,
-                                  "GoodsSum": record.GoodsSum,
-                                  "Addons": record.lotInfo.Addons
-                                }
-                                localUserSelectedLots[record.LotID] = goodsObj;
-                              } else {
-                                delete localUserSelectedLots[record.LotID];
-                                record.Goods.map((good) => {
-                                  delete localUserSelectedGoodsKeys[good.key];
-                                })
-                              }
+                {lotSelectedDataCount > 0 ? (
+                  <Card hoverable className={styles.card} {...cardProps}>
+                    <Table
+                      rowSelection={{
+                        getCheckboxProps: () => ({
+                          disabled: selectedApplication?.id ? true : false,
+                        }),
+                        type: 'checkbox',
+                        onSelect: (record, selected) => {
+                          let localUserSelectedLots = userSelectedLots;
+                          let localUserSelectedGoodsKeys = userSelectedGoodsKeys;
+                          if (selected === true) {
+                            let goodsObj = {};
+                            record.Goods.map((good) => {
+                              localUserSelectedGoodsKeys[good.key] = good;
+                              goodsObj[good.key] = good;
+                            });
+                            goodsObj.lotInfo = {
+                              ReceiptType: record.ReceiptType,
+                              GoodsSum: record.GoodsSum,
+                              Addons: record.lotInfo?.Addons,
+                            };
+                            localUserSelectedLots[record.LotID] = goodsObj;
+                            setUserSelectedLots(localUserSelectedLots);
+                            setUserSelectedLotsCount(userSelectedLotsCount + 1);
+                            setUserSelectedGoodsKeys(localUserSelectedGoodsKeys);
+                            setUserSelectedGoodsKeysCount(userSelectedGoodsKeysCount + 1);
+                          } else {
+                            delete localUserSelectedLots[record.LotID];
+                            record.Goods.map((good) => {
+                              delete localUserSelectedGoodsKeys[good.key];
                             });
                             setUserSelectedLots(localUserSelectedLots);
                             setUserSelectedLotsCount(userSelectedLotsCount + 1);
                             setUserSelectedGoodsKeys(localUserSelectedGoodsKeys);
-                            setUserSelectedGoodsKeysCount(userSelectedGoodsKeysCount + 1)
-                            console.log('userSelectedLots: ', userSelectedLots);
-                          },
-                          selectedRowKeys: Object.keys(userSelectedLots)
-                        }}
-                        dataSource={lotSelectedData}
-                        columns={columns_lots}
-                        pagination={false}
-                        size="small"
-                        expandable={{
-                          defaultExpandAllRows: selectedApplication?.id ? true : false,
-                          expandedRowRender: record => (
-                            <Flex vertical>
-                              <Form form={form_ex} component={false}>
-                                <Table
-                                  components={{
-                                    body: { cell: EditableCell },
-                                  }}
-                                  bordered
-                                  dataSource={record.lotInfo.Addons}
-                                  columns={mergedColumns}
-                                  pagination={false}
-                                  size="small"
-                                  rowClassName="editable-row"
-                                  style={{marginLeft: 40}}
-                                />,
-                              </Form>
-                            </Flex>
-                          ),
-                        }}
-                      />
-                    </Card>
-                    :
-                    <></>
-                  }
-                  <Form.Item>
-                    <Form.Item
-                            name="date"
-                            label={formatMessage({
-                              id: 'core.customs_warehouse.Delivery_date',
-                              defaultMessage: 'Arrival time',
-                            })}
-                            rules={[{ required: true, message: 'Arrival time required.' }]}
-                    >
-                      <DatePicker
-                              disabled={disabled}
-                              //          ref={refDatePicker}
-                              format="YYYY-MM-DD HH:mm"
-                              showTime
-                              //    showTime={{ use12Hours: false }}
-                      />
-                    </Form.Item>
+                            setUserSelectedGoodsKeysCount(userSelectedGoodsKeysCount + 1);
+                          }
+                        },
+                        onSelectAll: (selected, selectedRows, changeRows) => {
+                          let localUserSelectedLots = userSelectedLots;
+                          let localUserSelectedGoodsKeys = userSelectedGoodsKeys;
+                          changeRows.map((record) => {
+                            if (selected === true) {
+                              let goodsObj = {};
+                              record.Goods.map((good) => {
+                                localUserSelectedGoodsKeys[good.key] = good;
+                                goodsObj[good.key] = good;
+                              });
+                              goodsObj.lotInfo = {
+                                ReceiptType: record.ReceiptType,
+                                GoodsSum: record.GoodsSum,
+                                Addons: record.lotInfo.Addons,
+                              };
+                              localUserSelectedLots[record.LotID] = goodsObj;
+                            } else {
+                              delete localUserSelectedLots[record.LotID];
+                              record.Goods.map((good) => {
+                                delete localUserSelectedGoodsKeys[good.key];
+                              });
+                            }
+                          });
+                          setUserSelectedLots(localUserSelectedLots);
+                          setUserSelectedLotsCount(userSelectedLotsCount + 1);
+                          setUserSelectedGoodsKeys(localUserSelectedGoodsKeys);
+                          setUserSelectedGoodsKeysCount(userSelectedGoodsKeysCount + 1);
+                          console.log('userSelectedLots: ', userSelectedLots);
+                        },
+                        selectedRowKeys: Object.keys(userSelectedLots),
+                      }}
+                      dataSource={lotSelectedData}
+                      columns={columns_lots}
+                      pagination={false}
+                      size="small"
+                      expandable={{
+                        defaultExpandAllRows: selectedApplication?.id ? true : false,
+                        expandedRowRender: (record) => (
+                          <Flex vertical>
+                            <Form form={form_ex} component={false}>
+                              <Table
+                                components={{
+                                  body: { cell: EditableCell }
+                                }}
+                                bordered
+                                dataSource={record.lotInfo.Addons}
+                                columns={mergedColumns}
+                                pagination={false}
+                                size="small"
+                                rowClassName="editable-row"
+                                style={{ marginLeft: 40 }}
+                              />
+                            </Form>
+                          </Flex>
+                        )
+                      }}
+                    />
+                  </Card>
+                ) : (
+                  <></>
+                )}
+                <Form.Item>
+                  <Form.Item
+                    name="date"
+                    label={formatMessage({
+                      id: 'core.customs_warehouse.Delivery_date',
+                      defaultMessage: 'Arrival time',
+                    })}
+                    rules={[{ required: true, message: 'Arrival time required.' }]}
+                  >
+                    <DatePicker
+                      disabled={disabled}
+                      //          ref={refDatePicker}
+                      format="YYYY-MM-DD HH:mm"
+                      showTime
+                      //    showTime={{ use12Hours: false }}
+                    />
                   </Form.Item>
-                  <Form.Item name="comment">
-                    <Flex vertical gap="small">
-                      {formatMessage({
-                        id: 'core.customs_warehouse.comment',
-                        defaultMessage: 'Comment',
-                      })}
-                      <TextArea
-                        disabled={disabled}
-                        value={comment}
-                        onChange={(e) => {
-                          setComment(e.target.value);
-                        }}
-                      />
-                    </Flex>
-                  </Form.Item>
-                  <Form.Item shouldUpdate>
-                    {disabled
-                      ? () => (
+                </Form.Item>
+                <Form.Item name="comment">
+                  <Flex vertical gap="small">
+                    {formatMessage({
+                      id: 'core.customs_warehouse.comment',
+                      defaultMessage: 'Comment',
+                    })}
+                    <TextArea
+                      disabled={disabled}
+                      value={comment}
+                      onChange={(e) => {
+                        setComment(e.target.value);
+                      }}
+                    />
+                  </Flex>
+                </Form.Item>
+                <Form.Item shouldUpdate>
+                  {disabled
+                    ? () => (
+                        <Button
+                          type="primary"
+                          htmlType="submit"
+                          disabled={
+                            !form.isFieldsTouched(true) ||
+                            Object.keys(userSelectedLots).length === 0 ||
+                            form.getFieldsError().filter(({ errors }) => errors.length).length
+                          }
+                        >
+                          {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
+                        </Button>
+                      )
+                    : () => {
+                        let checkedUserSelectedLots = userSelectedLots;
+                        if (Object.keys(checkedUserSelectedLots).length > 0) {
+                          Object.keys(checkedUserSelectedLots).map((lot) => {
+                            let checkedAddons = [];
+                            checkedUserSelectedLots[lot].lotInfo.Addons.map((addons) => {
+                              if (
+                                addons.tnved != '' ||
+                                addons.gtin != '' ||
+                                addons.article != '' ||
+                                addons.kiz != '' ||
+                                addons.ean13 != ''
+                              )
+                                checkedAddons.push(addons);
+                            });
+                            checkedUserSelectedLots[lot].lotInfo.Addons = checkedAddons;
+                          });
+                        }
+                        let checkAddonsData = false;
+                        if (Object.keys(checkedUserSelectedLots).length > 0) {
+                          Object.keys(checkedUserSelectedLots).map((lot) => {
+                            if (
+                              !checkedUserSelectedLots[lot].lotInfo ||
+                              !checkedUserSelectedLots[lot].lotInfo.Addons ||
+                              checkedUserSelectedLots[lot].lotInfo.Addons.length === 0 ||
+                              (checkedUserSelectedLots[lot].lotInfo.Addons[0].tnved === '' &&
+                                checkedUserSelectedLots[lot].lotInfo.Addons[0].gtin === '' &&
+                                checkedUserSelectedLots[lot].lotInfo.Addons[0].article === '' &&
+                                checkedUserSelectedLots[lot].lotInfo.Addons[0].kiz === '' &&
+                                checkedUserSelectedLots[lot].lotInfo.Addons[0].ean13 === '')
+                            ) {
+                              checkAddonsData = true;
+                            }
+                          });
+                        }
+                        return (
                           <Button
                             type="primary"
                             htmlType="submit"
                             disabled={
                               !form.isFieldsTouched(true) ||
-                              Object.keys(userSelectedLots).length === 0 ||
+                              Object.keys(checkedUserSelectedLots).length === 0 ||
+                              !(uplPDFFile || selectedApplication) ||
+                              checkAddonsData ||
                               form.getFieldsError().filter(({ errors }) => errors.length).length
                             }
                           >
                             {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
                           </Button>
-                        )
-                      : () => {
-                          let checkedUserSelectedLots = userSelectedLots;
-                          if(Object.keys(checkedUserSelectedLots).length > 0){
-                            Object.keys(checkedUserSelectedLots).map(lot => {
-                              let checkedAddons = [];
-                              checkedUserSelectedLots[lot].lotInfo.Addons.map(addons => {
-                                if(addons.tnved != '' ||
-                                   addons.gtin != '' ||
-                                   addons.article != '' ||
-                                   addons.kiz != '' ||
-                                   addons.ean13 != ''
-                                )
-                                  checkedAddons.push(addons);
-                              })
-                              checkedUserSelectedLots[lot].lotInfo.Addons = checkedAddons;
-                            })
-                          };
-                          let checkAddonsData = false;
-                          if(Object.keys(checkedUserSelectedLots).length > 0){
-                            Object.keys(checkedUserSelectedLots).map(lot => {
-                              if(!checkedUserSelectedLots[lot].lotInfo ||
-                                  !checkedUserSelectedLots[lot].lotInfo.Addons ||
-                                  checkedUserSelectedLots[lot].lotInfo.Addons.length === 0 ||
-                                  (checkedUserSelectedLots[lot].lotInfo.Addons[0].tnved === '' &&
-                                   checkedUserSelectedLots[lot].lotInfo.Addons[0].gtin === '' &&
-                                   checkedUserSelectedLots[lot].lotInfo.Addons[0].article === '' &&
-                                   checkedUserSelectedLots[lot].lotInfo.Addons[0].kiz === '' &&
-                                   checkedUserSelectedLots[lot].lotInfo.Addons[0].ean13 === '')
-                                  ) {
-                                checkAddonsData = true;
-                              }
-                            })
-                          }
-                          return (
-                            <Button
-                              type="primary"
-                              htmlType="submit"
-                              disabled={ 
-                                !form.isFieldsTouched(true) ||
-                                Object.keys(checkedUserSelectedLots).length === 0 ||
-                                !(uplPDFFile || selectedApplication) ||
-                                checkAddonsData ||
-                                form.getFieldsError().filter(({ errors }) => errors.length).length
-                              }
-                            >
-                              {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
-                            </Button>
-                          )
-                        }
-                    }
+                        );
+                      }}
                 </Form.Item>
               </>
             </Form>

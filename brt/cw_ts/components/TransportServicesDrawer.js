@@ -1,3 +1,8 @@
+import styles from '@/pages/brt-portal/brt/style.less';
+import {
+  chomboApiApplication,
+  zbrtLastMileDeliveryApplication,
+} from '@/pages/brt-portal/services/zbrt';
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import { InfoCircleOutlined } from '@ant-design/icons';
 import {
@@ -21,11 +26,6 @@ import utc from 'dayjs/plugin/utc';
 import { useEffect, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
-import {
-  zbrtLastMileDeliveryApplication,
-  chomboApiApplication,
-} from '@/pages/brt-portal/services/zbrt';
-import styles from '@/pages/brt-portal/brt/style.less';
 
 const TransportServicesDrawerData = (props) => {
   console.log(props);

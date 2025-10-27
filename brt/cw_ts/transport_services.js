@@ -13,6 +13,10 @@ import { useEffect, useState } from 'react';
 import { connect, useIntl } from 'umi';
 //import ContainerDrawer from './components/ContainerDrawer';
 //import BRTCargoes from './cargoes/cargoes_lookup';
+import DownloadDeliveryXLSX from '@/pages/brt-portal/brt/components/DownloadDeliveryXLSX';
+import PageContainerExtra from '@/pages/brt-portal/brt/components/PageContainerExtra';
+import PageContainerSubTitle from '@/pages/brt-portal/brt/components/PageContainerSubTitle';
+import styles from '@/pages/brt-portal/brt/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import dayjs from 'dayjs';
 import timezone from 'dayjs/plugin/timezone';
@@ -24,10 +28,6 @@ import {
   zbrtLastMileDeliveryApplication,
   zbrtLastMileDeliveryApplications,
 } from '../../services/zbrt'; // Поменять на другой запрос
-import DownloadDeliveryXLSX from '@/pages/brt-portal/brt/components/DownloadDeliveryXLSX';
-import PageContainerExtra from '@/pages/brt-portal/brt/components/PageContainerExtra';
-import PageContainerSubTitle from '@/pages/brt-portal/brt/components/PageContainerSubTitle';
-import styles from '@/pages/brt-portal/brt/style.less';
 import ContainerDrawerDelivery from './ContainerDrawerDelivery';
 import PaymentServicesDrawer from './PaymentServicesDrawer';
 import TransportServicesDrawer from './TransportServicesDrawer';
