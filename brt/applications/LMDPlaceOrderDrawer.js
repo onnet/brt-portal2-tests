@@ -12,11 +12,7 @@
 
 import { zbrtLastMileDeliveryApplications } from '@/pages/brt-portal/services/zbrt';
 import { gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
-import {
-  recompute_matrix,
-  ydx_geocode_maps,
-  ydx_suggest_maps,
-} from '@/pages/brt-portal/utils/ydx_subroutine';
+import { ydx_geocode_maps, ydx_suggest_maps } from '@/pages/brt-portal/utils/ydx_subroutine';
 import { DeleteOutlined } from '@ant-design/icons';
 import { App, Button, Drawer, Form, Tooltip } from 'antd';
 import parsePhoneNumber from 'libphonenumber-js';
@@ -165,15 +161,6 @@ const LMDPlaceOrderData = (props) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cntSelectedCount, crgSelectedCount]);
 
-  useEffect(() => {
-    // recompute matrix-derived summary when matrix changes
-    if (!matrix?.rows?.length) return;
-
-    const result = recompute_matrix({ allData, setAllData, matrix });
-
-    setAllData((prev) => ({ ...prev, result }));
-  }, [allData.point1, allData.point2, allData.point3, allData.point4]);
-
   const drawerOnClose = () => {
     formItems.resetFields();
     onDrawerLMDPlaceOrderClose();
@@ -235,7 +222,6 @@ const LMDPlaceOrderData = (props) => {
     setDowntimePoint4(0);
 
     setAllData({});
-    setIsApplicationRecordSelected(false);
     setDrawerLoading(true);
   };
 
@@ -344,7 +330,6 @@ const LMDPlaceOrderData = (props) => {
   };
 
   const onAutoCompleteSelect = (value, option, num) => {
-    setRouteShow(false);
     if (!option?.key) return;
     const query_string = 'format=json&uri=' + option.key;
     ydx_geocode_maps({ query_string, num, option, setPoint1, setPoint2, setPoint3, setPoint4 });
@@ -671,7 +656,6 @@ const LMDPlaceOrderData = (props) => {
           setDowntimePoint2={setDowntimePoint2}
           setDowntimePoint3={setDowntimePoint3}
           setDowntimePoint4={setDowntimePoint4}
-          setIncome={setIncome}
           setIsBRTCargoesDrawerDeliveryVisible={setIsBRTCargoesDrawerDeliveryVisible}
           setIsBRTContainersDrawerDeliveryVisible={setIsBRTContainersDrawerDeliveryVisible}
           setIsPoint1TlcBR={setIsPoint1TlcBR}
@@ -684,7 +668,6 @@ const LMDPlaceOrderData = (props) => {
           setPoint3={setPoint3}
           setPoint3Visible={setPoint3Visible}
           setPoint4={setPoint4}
-          setRouteShow={setRouteShow}
           setTimeStart={setTimeStart}
           setTruckLength={setTruckLength}
           setTruckWeight={setTruckWeight}
@@ -694,12 +677,6 @@ const LMDPlaceOrderData = (props) => {
           timeStart={timeStart}
           truckLength={truckLength}
           truckWeight={truckWeight}
-          calculateResultShow={calculateResultShow}
-          setCalculateResultShow={setCalculateResultShow}
-          managerConfirmedPrice={managerConfirmedPrice}
-          setManagerConfirmedPrice={setManagerConfirmedPrice}
-          userConfirmedPrice={userConfirmedPrice}
-          setUserConfirmedPrice={setUserConfirmedPrice}
           stateList={STATE_LIST}
         />
       </Drawer>

@@ -20,7 +20,6 @@ import {
   Select,
   Space,
   Table,
-  theme,
 } from 'antd';
 import dayjs from 'dayjs';
 import duration from 'dayjs/plugin/duration';
@@ -61,7 +60,6 @@ const Items = (props) => {
     crgCardDisplay,
     crgSelectedData,
     crgTableDisplay,
-    deliveryCalc,
     deliveryMode,
     downtimePoint1,
     downtimePoint2,
@@ -80,9 +78,6 @@ const Items = (props) => {
     point2Visible,
     point3Visible,
     point4,
-    route,
-    routes,
-    routeShow,
     selectedApplication,
     selectedCnt,
     selectedCrg,
@@ -108,7 +103,6 @@ const Items = (props) => {
     setDowntimePoint2,
     setDowntimePoint3,
     setDowntimePoint4,
-    setIncome,
     setIsBRTCargoesDrawerDeliveryVisible,
     setIsBRTContainersDrawerDeliveryVisible,
     setIsPoint1TlcBR,
@@ -121,7 +115,6 @@ const Items = (props) => {
     setPoint3,
     setPoint3Visible,
     setPoint4,
-    setRouteShow,
     setTimeStart,
     setTruckLength,
     setTruckWeight,
@@ -133,32 +126,11 @@ const Items = (props) => {
     truckWeight,
     child_account,
     applicationState,
-    calculateResultShow,
-    setCalculateResultShow,
-    managerConfirmedPrice,
-    setManagerConfirmedPrice,
-    userConfirmedPrice,
-    setUserConfirmedPrice,
     stateList,
   } = props;
 
   const { formatMessage } = useIntl();
   const [disabled, setDisabled] = useState(false);
-
-  const [current, setCurrent] = useState(0);
-
-  const { token } = theme.useToken();
-
-  const items = steps.map((item) => ({ key: item.title, title: item.title }));
-  const contentStyle = {
-    lineHeight: '260px',
-    textAlign: 'center',
-    color: token.colorTextTertiary,
-    backgroundColor: token.colorFillAlter,
-    borderRadius: token.borderRadiusLG,
-    border: `1px dashed ${token.colorBorder}`,
-    marginTop: 16,
-  };
 
   dayjs.extend(utc);
   dayjs.extend(timezone);
