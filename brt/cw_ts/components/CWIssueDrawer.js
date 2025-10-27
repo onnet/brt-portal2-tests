@@ -53,7 +53,7 @@ const EditableCell = ({
           name={dataIndex}
           style={{ margin: 0 }}
           rules={
-            title === 'Article'
+            title === 'Article_tmp'
               ? [
                   {
                     required: true,
@@ -328,12 +328,12 @@ const CWIssueDrawer = ({
 
   const selectLots = (value, allLotsDataLocal) => {
     const filtered = allLotsDataLocal.filter((lot) => lot.Declaration === value);
-    const advancedFiltered = filtered.map((lot) => {
+    const addonsFiltered = filtered.map((lot) => {
       if (!lot.lotInfo) {
         lot.lotInfo = new Object();
       }
-      if (!lot.lotInfo.Advanced) {
-        lot.lotInfo.Advanced = [
+      if (!lot.lotInfo.Addons) {
+        lot.lotInfo.Addons = [
           {
             key: `${lot.LotID}-0`,
             LotID: lot.LotID,
@@ -348,8 +348,8 @@ const CWIssueDrawer = ({
       return lot;
     });
     setSelectedDeclaration(value);
-    setLotSelectedData(advancedFiltered);
-    setLotSelectedDataCount(advancedFiltered.length);
+    setLotSelectedData(addonsFiltered);
+    setLotSelectedDataCount(addonsFiltered.length);
     if (!requestData.id) {
       setUserSelectedLots({});
       setUserSelectedLotsCount(0);
@@ -374,37 +374,54 @@ const CWIssueDrawer = ({
   const cancel = () => {
     setEditingKey('');
   };
+
   const save = async (record) => {
     const key = record.key;
     //  const editedLot = lotSelectedData.filter(lot => lot.LotID === key);
     try {
       const row = await form_ex.validateFields();
-      const newData = [...lotSelectedData];
+      console.log('row: ', row);
+      if(row.tnved != '' ||
+        row.gtin != '' ||
+        row.article != '' ||
+        row.kiz != '' ||
+        row.ean13 != '') {
 
-      const index = newData.findIndex((item) => record.LotID === item.LotID);
-      if (index > -1) {
-      //  const item = newData[index];
-        row.key = key;
-        row.LotID = record.LotID;
-        delete row.comment;
-        const indexAdv = newData[index].lotInfo.Advanced.findIndex(item => key === item.key);
-        newData[index].lotInfo.Advanced[indexAdv] = row;
-        setLotSelectedData(newData);
-        setLotSelectedDataCount(lotSelectedDataCount + 1);
-        setEditingKey('');
+        const newData = [...lotSelectedData];
+        const index = newData.findIndex((item) => record.LotID === item.LotID);
+        if (index > -1) {
+        //  const item = newData[index];
+          row.key = key;
+          row.LotID = record.LotID;
+          delete row.comment;
+          const indexAdv = newData[index].lotInfo.Addons.findIndex(item => key === item.key);
+          newData[index].lotInfo.Addons[indexAdv] = row;
+          setLotSelectedData(newData);
+          setLotSelectedDataCount(lotSelectedDataCount + 1);
+          setEditingKey('');
+        } else {
+          console.log('Save Error: ', newData);
+        }
+        if (userSelectedLots[record.LotID]) {
+          console.log(userSelectedLots[record.LotID]);
+          let localUserSelectedLots = userSelectedLots;
+          let index_adv = userSelectedLots[record.LotID].lotInfo.Addons.findIndex(
+            (item) => key === item.key
+          );
+          if(index_adv < 0 &&
+             userSelectedLots[record.LotID].lotInfo.Addons.length === 0)
+             index_adv = 0;
+          localUserSelectedLots[record.LotID].lotInfo.Addons[index_adv] = row;
+          console.log(index_adv);
+          console.log(localUserSelectedLots[record.LotID].lotInfo.Addons[index_adv]);
+
+          setUserSelectedLots(localUserSelectedLots);
+          setUserSelectedLotsCount(userSelectedLotsCount + 1);
+        }
+        add_addons_row(record);
       } else {
-        console.log('Save Error: ', newData);
+        message('Вы не заполнили ни одного поля');
       }
-      if (userSelectedLots[record.LotID]) {
-        let localUserSelectedLots = userSelectedLots;
-        const index_adv = userSelectedLots[record.LotID].lotInfo.Advanced.findIndex(
-          (item) => key === item.key,
-        );
-        localUserSelectedLots[record.LotID].lotInfo.Advanced[index_adv] = row;
-        setUserSelectedLots(localUserSelectedLots);
-        setUserSelectedLotsCount(userSelectedLotsCount + 1);
-      }
-      add_advanced_row(record);
     } catch (errInfo) {
       console.log('Validate Failed:', errInfo);
     }
@@ -421,15 +438,20 @@ const CWIssueDrawer = ({
     let checkedUserSelectedLots = userSelectedLots;
     if(Object.keys(checkedUserSelectedLots).length > 0){
       Object.keys(checkedUserSelectedLots).map(lot => {
-        let checkedAdvanced = [];
-        checkedUserSelectedLots[lot].lotInfo.Advanced.map(advanced => {
-          if(advanced.article != '')
-            checkedAdvanced.push(advanced);
+        let checkedAddons = [];
+        checkedUserSelectedLots[lot].lotInfo.Addons.map(addons => {
+          if(addons.tnved != '' ||
+             addons.gtin != '' ||
+             addons.article != '' ||
+             addons.kiz != '' ||
+             addons.ean13 != ''
+          )
+            checkedAddons.push(addons);
         })
-        checkedUserSelectedLots[lot].lotInfo.Advanced = checkedAdvanced;
+        checkedUserSelectedLots[lot].lotInfo.Addons = checkedAddons;
       })
     };
-    console.log('checkedAdvanced: ', checkedUserSelectedLots);
+    console.log('checkedAddons: ', checkedUserSelectedLots);
     let DataBag = {
       values: values,
       lots: checkedUserSelectedLots,
@@ -540,14 +562,14 @@ const CWIssueDrawer = ({
       });
   };
 
-  const add_advanced_row = (record) => {
-    console.log("add_advanced_row lot: ", record);
-    console.log("add_advanced_row lotSelectedData: ", lotSelectedData);
+  const add_addons_row = (record) => {
+    console.log("add_addons_row lot: ", record);
+    console.log("add_addons_row lotSelectedData: ", lotSelectedData);
     let localLotSelected = lotSelectedData.filter(lot => lot.LotID === record.LotID);
     if(localLotSelected.length > 0
         && localLotSelected[0].lotInfo
-        && localLotSelected[0].lotInfo.Advanced) {
-          const filteredAdv = localLotSelected[0].lotInfo.Advanced.filter(item => 
+        && localLotSelected[0].lotInfo.Addons) {
+          const filteredAdv = localLotSelected[0].lotInfo.Addons.filter(item => 
             item.tnved === '' &&
             item.gtin === '' &&
             item.article === '' &&
@@ -555,11 +577,11 @@ const CWIssueDrawer = ({
             item.ean13 === ''
           );
           filteredAdv.map(item =>{
-            const indexAdv = localLotSelected[0].lotInfo.Advanced.findIndex(lotItem => lotItem.key === item.key);
-            localLotSelected[0].lotInfo.Advanced.splice(indexAdv,1);
+            const indexAdv = localLotSelected[0].lotInfo.Addons.findIndex(lotItem => lotItem.key === item.key);
+            localLotSelected[0].lotInfo.Addons.splice(indexAdv,1);
           })
           const newRecord = new Object({
-            "key": `${record.LotID}-${localLotSelected[0].lotInfo.Advanced.length}`,
+            "key": `${record.LotID}-${localLotSelected[0].lotInfo.Addons.length}`,
             "LotID": record.LotID,
             "tnved": '',
             "gtin": '',
@@ -567,7 +589,7 @@ const CWIssueDrawer = ({
             "kiz": '',
             "ean13": ''
           });
-          localLotSelected[0].lotInfo.Advanced.push(newRecord);
+          localLotSelected[0].lotInfo.Addons.push(newRecord);
           edit(newRecord);
     }
     const index = lotSelectedData.findIndex(item => record.LotID === item.LotID);
@@ -578,16 +600,16 @@ const CWIssueDrawer = ({
     setLotSelectedDataCount(lotSelectedDataCount + 1);
   }
 
-  const delete_advanced_row = (record) => {
-    console.log("delete_advanced_row lot: ", record);
-    console.log("delete_advanced_row lotSelectedData: ", lotSelectedData);
+  const delete_addons_row = (record) => {
+    console.log("delete_addons_row lot: ", record);
+    console.log("delete_addons_row lotSelectedData: ", lotSelectedData);
     let localLotSelected = lotSelectedData.filter(lot => lot.LotID === record.LotID);
     if(localLotSelected.length > 0
         && localLotSelected[0].lotInfo
-        && localLotSelected[0].lotInfo.Advanced) {
-          const index = localLotSelected[0].lotInfo.Advanced.findIndex(item => record.key === item.key);
-          localLotSelected[0].lotInfo.Advanced.splice(index, 1);
-          localLotSelected[0].lotInfo.Advanced.map((lot, index) => {
+        && localLotSelected[0].lotInfo.Addons) {
+          const index = localLotSelected[0].lotInfo.Addons.findIndex(item => record.key === item.key);
+          localLotSelected[0].lotInfo.Addons.splice(index, 1);
+          localLotSelected[0].lotInfo.Addons.map((lot, index) => {
             lot.key = `${record.LotID}-${index}` 
           })
     }
@@ -751,7 +773,6 @@ const CWIssueDrawer = ({
             }
           });
         }
-        console.log(brutto, bruttoSumOrig);
         return bruttoSumOrig > brutto ? `${brutto} из ${bruttoSumOrig}` : brutto;
       },
     },
@@ -934,12 +955,12 @@ const CWIssueDrawer = ({
         record.key.split("-")[record.key.split("-").length-1] === "0" ?
           (<PlusCircleOutlined
             style={{ color: settings.primaryColor, marginLeft: '1em' }}
-            onClick={() => add_advanced_row(record)}
+            onClick={() => add_addons_row(record)}
           />)
           :
           (<DeleteOutlined
             style={{ color: settings.primaryColor, marginLeft: '1em' }}
-            onClick={() => delete_advanced_row(record)}
+            onClick={() => delete_addons_row(record)}
           />)
       )
     },
@@ -1133,7 +1154,7 @@ const CWIssueDrawer = ({
                               goodsObj.lotInfo = {
                                 "ReceiptType": record.ReceiptType,
                                 "GoodsSum": record.GoodsSum,
-                                "Advanced": record.lotInfo?.Advanced
+                                "Addons": record.lotInfo?.Addons
                               }
                               localUserSelectedLots[record.LotID] = goodsObj;
                               setUserSelectedLots(localUserSelectedLots);
@@ -1164,7 +1185,7 @@ const CWIssueDrawer = ({
                                 goodsObj.lotInfo = {
                                   "ReceiptType": record.ReceiptType,
                                   "GoodsSum": record.GoodsSum,
-                                  "Advanced": record.lotInfo.Advanced
+                                  "Addons": record.lotInfo.Addons
                                 }
                                 localUserSelectedLots[record.LotID] = goodsObj;
                               } else {
@@ -1196,7 +1217,7 @@ const CWIssueDrawer = ({
                                     body: { cell: EditableCell },
                                   }}
                                   bordered
-                                  dataSource={record.lotInfo.Advanced}
+                                  dataSource={record.lotInfo.Addons}
                                   columns={mergedColumns}
                                   pagination={false}
                                   size="small"
@@ -1261,26 +1282,50 @@ const CWIssueDrawer = ({
                           </Button>
                         )
                       : () => {
-                          let checkAdvancedData = false;
-                          if(Object.keys(userSelectedLots).length > 0){
-                            Object.keys(userSelectedLots).map(lot => {
-                              if(!userSelectedLots[lot].lotInfo ||
-                                  !userSelectedLots[lot].lotInfo.Advanced ||
-                                  userSelectedLots[lot].lotInfo.Advanced.length === 0 ||
-                                  userSelectedLots[lot].lotInfo.Advanced[0].article === '') {
-                                checkAdvancedData = true;
+                          let checkedUserSelectedLots = userSelectedLots;
+                          if(Object.keys(checkedUserSelectedLots).length > 0){
+                            Object.keys(checkedUserSelectedLots).map(lot => {
+                              let checkedAddons = [];
+                              checkedUserSelectedLots[lot].lotInfo.Addons.map(addons => {
+                                console.log('addons: ', addons);
+                                if(addons.tnved != '' ||
+                                   addons.gtin != '' ||
+                                   addons.article != '' ||
+                                   addons.kiz != '' ||
+                                   addons.ean13 != ''
+                                )
+                                  checkedAddons.push(addons);
+                              })
+                              checkedUserSelectedLots[lot].lotInfo.Addons = checkedAddons;
+                              console.log(checkedUserSelectedLots[lot].lotInfo.Addons);
+                            })
+                          };
+                          let checkAddonsData = false;
+                          if(Object.keys(checkedUserSelectedLots).length > 0){
+                            Object.keys(checkedUserSelectedLots).map(lot => {
+                              if(!checkedUserSelectedLots[lot].lotInfo ||
+                                  !checkedUserSelectedLots[lot].lotInfo.Addons ||
+                                  checkedUserSelectedLots[lot].lotInfo.Addons.length === 0 ||
+                                  (checkedUserSelectedLots[lot].lotInfo.Addons[0].tnved === '' &&
+                                   checkedUserSelectedLots[lot].lotInfo.Addons[0].gtin === '' &&
+                                   checkedUserSelectedLots[lot].lotInfo.Addons[0].article === '' &&
+                                   checkedUserSelectedLots[lot].lotInfo.Addons[0].kiz === '' &&
+                                   checkedUserSelectedLots[lot].lotInfo.Addons[0].ean13 === '')
+                                  ) {
+                                checkAddonsData = true;
                               }
                             })
                           }
+                          console.log(checkAddonsData);
                           return (
                             <Button
                               type="primary"
                               htmlType="submit"
                               disabled={ 
                                 !form.isFieldsTouched(true) ||
-                                Object.keys(userSelectedLots).length === 0 ||
+                                Object.keys(checkedUserSelectedLots).length === 0 ||
                                 !(uplPDFFile || selectedApplication) ||
-                                checkAdvancedData ||
+                                checkAddonsData ||
                                 form.getFieldsError().filter(({ errors }) => errors.length).length
                               }
                             >
