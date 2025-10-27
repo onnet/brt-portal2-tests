@@ -359,7 +359,6 @@ const CWIssueDrawer = ({
   };
 
   const edit = (record) => {
-    console.log('Edit record: ', record);
     form_ex.setFieldsValue({
       tnved: record.tnved,
       gtin: record.gtin,
@@ -1310,7 +1309,6 @@ const CWIssueDrawer = ({
                               }
                             })
                           }
-                          console.log(checkAddonsData);
                           return (
                             <Button
                               type="primary"
