@@ -1065,7 +1065,7 @@ const Items = (props) => {
           {selectedApplication?.id ? (
             <Col span={24}>
               <Card hoverable className={styles.card} {...cardProps}>
-                <Flex justify="space-around">
+                <Flex justify="space-around" align="center">
                   <span width="30%">
                     <Steps direction="vertical" current={current} items={items} />
                   </span>

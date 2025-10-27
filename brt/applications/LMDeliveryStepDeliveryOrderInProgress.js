@@ -1,6 +1,6 @@
 import { App, Button, Col, Row } from 'antd';
 import { useEffect, useState } from 'react';
-import { useIntl } from 'umi';
+import { connect, useIntl } from 'umi';
 import { chomboApiApplication } from '../../services/zbrt';
 
 /**
@@ -21,7 +21,7 @@ const RateLabel = ({ formatMessage }) => (
   <div>{formatMessage({ id: 'core.Rate', defaultMessage: 'Rate' })}</div>
 );
 
-export default function LMDeliveryStepDeliveryOrderInProgress(props) {
+const LMDeliveryStepDeliveryOrderInProgress = (props) => {
   const {
     Container = DefaultContainer,
     buttonWidth = 200,
@@ -29,6 +29,7 @@ export default function LMDeliveryStepDeliveryOrderInProgress(props) {
     containerStyle = {},
     sesctedApplicationId,
     selectedApplication,
+    settings,
   } = props;
   const { message } = App.useApp();
 
@@ -62,8 +63,12 @@ export default function LMDeliveryStepDeliveryOrderInProgress(props) {
   }
 
   return (
-    <Container style={containerStyle}>
-      <div style={{ width: buttonWidth }}>{deliveryAgentApplication?.id}</div>
-    </Container>
+    <div style={{ width: buttonWidth, color: settings.primaryColor }}>
+      Status: {deliveryAgentApplication?.status}
+    </div>
   );
-}
+};
+
+export default connect(({ settings }) => ({
+  settings,
+}))(LMDeliveryStepDeliveryOrderInProgress);
