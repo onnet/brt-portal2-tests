@@ -28,7 +28,7 @@ export default function LMDeliveryStepDeliveryOrderInProgress(props) {
     ButtonComponent = Button,
     containerStyle = {},
     sesctedApplicationId,
-	  selectedApplication,
+    selectedApplication,
   } = props;
   const { message } = App.useApp();
 
@@ -41,7 +41,7 @@ export default function LMDeliveryStepDeliveryOrderInProgress(props) {
       application_id: sesctedApplicationId,
     })
       .then((resp) => {
-	      console.log("chomboApiApplication GET resp: ", resp);
+        console.log('chomboApiApplication GET resp: ', resp);
         setDeliveryAgentApplication(resp?.data);
         message.info('Application update successfully sent.');
         //   SetAppListState();

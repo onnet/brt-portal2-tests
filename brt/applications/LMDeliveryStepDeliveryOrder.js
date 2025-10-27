@@ -1,5 +1,5 @@
 import { cardProps } from '@/pages/brt-portal/utils/props';
-import { App, Button, Card, Divider, Flex, Form, List, Select, Space, Typography, message } from 'antd';
+import { App, Button, Card, Divider, Flex, Form, List, Select, Space, Typography } from 'antd';
 import dayjs from 'dayjs';
 import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
