@@ -441,7 +441,8 @@ const CWIssueDrawer = ({
     if (Object.keys(checkedUserSelectedLots).length > 0) {
       Object.keys(checkedUserSelectedLots).map((lot) => {
         let checkedAddons = [];
-        checkedUserSelectedLots[lot].lotInfo.Addons.map((addons) => {
+        let checkLot = checkedUserSelectedLots[lot];
+        checkLot.lotInfo.Addons.map((addons) => {
           if (
             addons.tnved != '' ||
             addons.gtin != '' ||
@@ -451,9 +452,30 @@ const CWIssueDrawer = ({
           )
             checkedAddons.push(addons);
         });
-        checkedUserSelectedLots[lot].lotInfo.Addons = checkedAddons;
+        checkLot.lotInfo.Addons = checkedAddons;
+        const goodsKeys = Object.keys(checkLot);
+        goodsKeys.map((good, index) => {
+          let newGood = new Object();
+          if (index === 0) {
+            let Count = 0;
+            checkLot.lotInfo.GoodsSum.map((goodSum) => {
+              Count += parseInt(goodSum.Count);
+            });
+            newGood.Addons = checkedAddons;
+            newGood.Tovar = checkLot[good].Tovar;
+            newGood.Code = checkLot[good].Code;
+            newGood.LotID = checkLot[good].LotID;
+            newGood.LotNumber = checkLot[good].LotNumber;
+            newGood.Unit = checkLot[good].Unit;
+            newGood.Count = Count.toString();
+            userSelectedLots[lot][good] = newGood;
+          } else if (good !== 'lotInfo') {
+            delete userSelectedLots[lot][good];
+          }
+        });
       });
     }
+    console.log('userSelectedLots: ', userSelectedLots);
     let DataBag = {
       values: values,
       lots: checkedUserSelectedLots,
@@ -707,7 +729,7 @@ const CWIssueDrawer = ({
                           .GoodsSum.filter((goodFilter) => goodFilter.key === good.key)[0];
                         const count = editData.Count;
                         if (parseFloat(count) > parseFloat(editedCount)) {
-                          const brutto = editData.BruttoSum;
+                          const brutto = editData.BruttoSum || '0';
                           const weightEd = parseFloat(brutto) / parseFloat(count);
                           const bruttoNew = parseFloat(editedCount) * weightEd;
                           editData.CountOrig = count;
@@ -779,7 +801,7 @@ const CWIssueDrawer = ({
         }
         return `${CountOrig > Count ? `${Count} из ${CountOrig}` : Count}
           ${
-            record.GoodsSum.length > 0 && record.GoodsSum[0].Unit
+            record.GoodsSum.length > 0 && record.GoodsSum[0].Unit && record.GoodsSum[0].Unit != ''
               ? ' ' + record.GoodsSum[0].Unit
               : ''
           }`;
@@ -888,6 +910,9 @@ const CWIssueDrawer = ({
                           good.CountOriginal = currentCount;
                           if (!Number.isNaN(weight) && weight > 0) {
                             good.Brutto = (parseInt(editedCount) * weight).toString();
+                            good.BruttoOriginal = currentBrutto;
+                          } else {
+                            good.Brutto = '0';
                             good.BruttoOriginal = currentBrutto;
                           }
                         }
@@ -1241,7 +1266,7 @@ const CWIssueDrawer = ({
                             <Form form={form_ex} component={false}>
                               <Table
                                 components={{
-                                  body: { cell: EditableCell }
+                                  body: { cell: EditableCell },
                                 }}
                                 bordered
                                 dataSource={record.lotInfo.Addons}
@@ -1253,7 +1278,7 @@ const CWIssueDrawer = ({
                               />
                             </Form>
                           </Flex>
-                        )
+                        ),
                       }}
                     />
                   </Card>
