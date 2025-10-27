@@ -1,5 +1,5 @@
 import { cardProps } from '@/pages/brt-portal/utils/props';
-import { Button, Card, Divider, Flex, Form, List, Select, Space, Typography, message } from 'antd';
+import { App, Button, Card, Divider, Flex, Form, List, Select, Space, Typography, message } from 'antd';
 import dayjs from 'dayjs';
 import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
@@ -20,6 +20,8 @@ const LMDeliveryStepDeliveryOrder = (props) => {
 
   const all_data = selectedApplication?.all_data;
   const selectedContainer = selectedApplication;
+
+  const { message } = App.useApp();
 
   dayjs.extend(utc);
   dayjs.extend(timezone);

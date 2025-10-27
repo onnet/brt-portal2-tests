@@ -1241,7 +1241,7 @@ const CWIssueDrawer = ({
                             <Form form={form_ex} component={false}>
                               <Table
                                 components={{
-                                  body: { cell: EditableCell }
+                                  body: { cell: EditableCell },
                                 }}
                                 bordered
                                 dataSource={record.lotInfo.Addons}
@@ -1253,7 +1253,7 @@ const CWIssueDrawer = ({
                               />
                             </Form>
                           </Flex>
-                        )
+                        ),
                       }}
                     />
                   </Card>

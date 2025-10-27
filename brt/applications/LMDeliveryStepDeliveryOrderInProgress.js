@@ -1,4 +1,4 @@
-import { Button, Col, Row } from 'antd';
+import { App, Button, Col, Row } from 'antd';
 import { useEffect, useState } from 'react';
 import { useIntl } from 'umi';
 import { chomboApiApplication } from '../../services/zbrt';
@@ -28,7 +28,9 @@ export default function LMDeliveryStepDeliveryOrderInProgress(props) {
     ButtonComponent = Button,
     containerStyle = {},
     sesctedApplicationId,
+	  selectedApplication,
   } = props;
+  const { message } = App.useApp();
 
   const [deliveryAgentApplication, setDeliveryAgentApplication] = useState(false);
 
@@ -39,6 +41,7 @@ export default function LMDeliveryStepDeliveryOrderInProgress(props) {
       application_id: sesctedApplicationId,
     })
       .then((resp) => {
+	      console.log("chomboApiApplication GET resp: ", resp);
         setDeliveryAgentApplication(resp?.data);
         message.info('Application update successfully sent.');
         //   SetAppListState();
