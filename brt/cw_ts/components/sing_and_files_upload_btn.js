@@ -2,7 +2,7 @@ import { CheckCircleOutlined, CloseCircleOutlined, UploadOutlined } from '@ant-d
 import { Button, Checkbox, Flex, Form, message, Radio, Spin, Upload } from 'antd';
 import { useEffect, useState } from 'react';
 import { connect, useIntl } from 'umi';
-import { zbrtCustomsWarehouseCrypto } from '../../services/zbrt';
+import { zbrtCustomsWarehouseCrypto } from '@/pages/brt-portal/services/zbrt';
 import FileSignatureCryptoPro from './cryptopro_sign';
 import DownloadMsgAtt from './DownloadMsgAtt';
 

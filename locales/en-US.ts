@@ -591,6 +591,7 @@ export default {
   'core.customs_warehouse.add_new_request_placement':
     'Add new Customs Warehouse Application Placement',
   'core.customs_warehouse.add_new_request_removal': 'Add new Customs Warehouse Application Removal',
+  'core.customs_warehouse.add_new_request_issue': 'Add new Customs Warehouse Application Issue',
   'core.customs_warehouse.OR': 'OR',
   'core.customs_warehouse.data_confirm': 'I confirm the accuracy of the data provided',
   'core.customs_warehouse.data_processing_confirm':

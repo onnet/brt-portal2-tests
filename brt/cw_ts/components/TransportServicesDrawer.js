@@ -21,8 +21,11 @@ import utc from 'dayjs/plugin/utc';
 import { useEffect, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
-import { chomboApiApplication, zbrtLastMileDeliveryApplication } from '../../services/zbrt';
-import styles from '../style.less';
+import {
+  zbrtLastMileDeliveryApplication,
+  chomboApiApplication,
+} from '@/pages/brt-portal/services/zbrt';
+import styles from '@/pages/brt-portal/brt/style.less';
 
 const TransportServicesDrawerData = (props) => {
   console.log(props);

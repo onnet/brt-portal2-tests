@@ -10,13 +10,13 @@ import { Fragment, useEffect, useState } from 'react';
 import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
 import { connect, history, useIntl } from 'umi';
-import { ztsCustomsWarehouseApplications } from '../../services/zts';
-import PageContainerExtra from '../components/PageContainerExtra';
-import PageContainerSubTitle from '../components/PageContainerSubTitle';
-import styles from '../style.less';
-import CWLogDrawer from './CWLogDrawer';
+import { ztsCustomsWarehouseApplications } from '@/pages/brt-portal/services/zts';
+import PageContainerExtra from '@/pages/brt-portal/brt/components/PageContainerExtra';
+import PageContainerSubTitle from '@/pages/brt-portal/brt/components/PageContainerSubTitle';
+import CWLogDrawer from './components/CWLogDrawer';
+import styles from '@/pages/brt-portal/brt/style.less';
 
-import CWIssueDrawer from './CWIssueDrawer';
+import CWIssueDrawer from './components/CWIssueDrawer';
 
 const { RangePicker } = DatePicker;
 
@@ -228,7 +228,7 @@ const CWIssue = (props) => {
               type: 'brt_child_account/refresh',
               payload: { account_id: record.account_id },
             });
-            history.push('/int/brt/cw_ts/cw_removal');
+            history.push('/int/brt/cw_ts/cw_issue');
             window.scrollTo({
               top: 0,
               left: 0,

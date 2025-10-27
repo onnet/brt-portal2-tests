@@ -30,8 +30,8 @@ import {
   ztsCustomsWarehouseApplication,
   ztsCustomsWarehouseApplications,
   ztsLots,
-} from '../../services/zts';
-import styles from '../style.less';
+} from '@/pages/brt-portal/services/zts';
+import styles from '@/pages/brt-portal/brt/style.less';
 import BRTLotListDrawerRemoval from './BRTLotListDrawerRemoval';
 import CWLogDrawer from './CWLogDrawer';
 import PdfUploadBtn from './pdf_upload_btn';
@@ -109,9 +109,6 @@ const CWRemovalDrawer = ({
   const [cwDrawerLoading, setCwDrawerLoading] = useState(false);
   const [lotsLoading, setLotsLoading] = useState(false);
   const [isApplicationRecordSelected, setIsApplicationRecordSelected] = useState(false);
-
-  const [isBRTLotListDrawerRemovalVisible, setIsBRTLotListDrawerRemovalVisible] = useState(false);
-
   const [editingKey, setEditingKey] = useState('');
   const isEditing = (record) => record.key === editingKey;
   const [data, setData] = useState([]);
@@ -307,12 +304,8 @@ const CWRemovalDrawer = ({
       .catch((e) => console.log('Oops errors! ', e));
   }
 
-  const onBRTLotListDrawerRemovalClose = () => {
-    setIsBRTLotListDrawerRemovalVisible(false);
-  };
-
-  const edit = (record) => {
-    console.log('Edit record: ', record);
+  const edit = record => {
+    console.log("Edit record: ", record);
     form_ex.setFieldsValue({
       tnved: record.tnved,
       gtin: record.gtin,
@@ -1266,62 +1259,6 @@ const CWRemovalDrawer = ({
           </Card>
         </Flex>
       </Drawer>
-      {isBRTLotListDrawerRemovalVisible ? (
-        <Drawer
-          title={
-            <>
-              <b style={{ color: settings.primaryColor }}>
-                {`${formatMessage({
-                  id: 'core.BRTLotsDrawerDelivery',
-                  defaultMessage: 'Lots for Delivery',
-                })} `}
-              </b>
-            </>
-          }
-          width={isSmallDevice ? '75%' : '50%'}
-          placement="right"
-          onClose={onBRTLotListDrawerRemovalClose}
-          open={isBRTLotListDrawerRemovalVisible}
-        >
-          <BRTLotListDrawerRemoval
-            onBRTLotListDrawerRemovalClose={onBRTLotListDrawerRemovalClose}
-            isLotDrawerDeliveryVisible={isBRTLotListDrawerRemovalVisible}
-            lotSelectedData={lotSelectedData}
-            onLotSelect={onLotSelect}
-            onLotUnSelect={onLotUnSelect}
-          />
-        </Drawer>
-      ) : (
-        <></>
-      )}
-      {isBRTLotListDrawerRemovalVisible ? (
-        <Drawer
-          title={
-            <>
-              <b style={{ color: settings.primaryColor }}>
-                {`${formatMessage({
-                  id: 'core.BRTCargoesDrawerDelivery',
-                  defaultMessage: 'Cargoes for Delivery',
-                })} `}
-              </b>
-            </>
-          }
-          width={isSmallDevice ? '75%' : '50%'}
-          placement="right"
-          onClose={onBRTLotListDrawerRemovalClose}
-          open={isBRTLotListDrawerRemovalVisible}
-        >
-          <BRTLotListDrawerRemoval
-            onBRTLotListDrawerRemovalClose={onBRTLotListDrawerRemovalClose}
-            isLotDrawerDeliveryVisible={isBRTLotListDrawerRemovalVisible}
-            lotSelectedData={lotSelectedData}
-            onLotSelect={onLotSelect}
-            onLotUnSelect={onLotUnSelect}
-          />
-        </Drawer>
-      ) : (
-        <></>
-      )}
       {isCWLogDrawerVisible ? (
         <CWLogDrawer
           requestData={selectedApplication}

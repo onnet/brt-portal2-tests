@@ -5,7 +5,7 @@ import ReactJson from 'react-json-view';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
 
-import { ztsLot } from '../../services/zts';
+import { ztsLot } from '@/pages/brt-portal/services/zts';
 
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps, reactJsonProps } from '@/pages/brt-portal/utils/props';

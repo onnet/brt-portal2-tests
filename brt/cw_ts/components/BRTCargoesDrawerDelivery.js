@@ -5,24 +5,21 @@ import { Fragment, useEffect, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
 
-import { ztsLots } from '../../services/zts';
+import { zbrtCargoes } from '@/pages/brt-portal/services/zbrt';
 
 import HeaderSearch from '@/pages/brt-portal/components/HeaderSearch';
 import gh_styles from '@/pages/brt-portal/components/HeaderSearch/globhead.less';
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import { dateToGregorian } from '@/pages/brt-portal/utils/subroutine';
-import { columns } from './columns_at_cw_for_removal';
-import LotDrawer from './LotDrawer';
+import BRTChildrenTable from '@/pages/brt-portal/brt/components/BRTChildrenTable';
+import { columns } from './columns_cargo_at_terminal_for_delivery';
 
-const BRTLotListDrawerRemoval = (props) => {
+const BRTCargoesDrawerDelivery = (props) => {
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });
   const [dataSource, setDataSource] = useState([]);
-  const [dataLots, setDataLots] = useState([]);
-  const [dataLotsQty, setDataLotsQty] = useState(0);
-  const [isLotInfoDrawerVisible, setIsLotInfoDrawerVisible] = useState(false);
-  const [selectedLot, setSelectedLot] = useState(false);
-  const [updateData, setUpdateData] = useState(false);
+  const [dataCrgs, setDataCrgs] = useState([]);
+  const [dataCrgsQty, setDataCrgsQty] = useState(0);
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
 
   const {
@@ -30,57 +27,53 @@ const BRTLotListDrawerRemoval = (props) => {
     kz_account,
     child_account,
     brt_child_account,
-    lotSelectedData,
-    onLotSelect,
-    onLotUnSelect,
+    crgSelectedData,
+    setCrgSelectedData,
+    crgSelectedCount,
+    setCrgSelectedCount,
+    onCrgSelect,
+    onCrgUnSelect,
   } = props;
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
-
   const { formatMessage } = useIntl();
 
   useEffect(() => {
     if (kz_account.data) {
-      if (child_account.data && brt_child_account.data) setLotsState();
+      if (child_account.data && brt_child_account.data) setContainersState();
     }
   }, []);
 
-  function setLotsState() {
+  function setContainersState() {
     setDataSourceLoading(true);
-    setDataLots([]);
-    setDataLotsQty(0);
+    setDataCrgs([]);
+    setDataCrgsQty(0);
     setDataSource([]);
-    ztsLots({
+    zbrtCargoes({
       account_id: child_account.data.id,
-      cnt_lookup_key: 'at_cw',
+      crg_lookup_key: 'at_terminal',
       method: 'GET',
       created_from: dateToGregorian(dayjs().year(2015).month(1).date(1).toDate()),
       created_to: dateToGregorian(dayjs().toDate()),
     })
       .then((resp) => {
-        console.log('zbrtContainers resp: ', resp);
-        resp.data.map((data) => {
-          if (!data.key) data.key = data._id;
-          data.Goods.map((good, index) => {
-            if (!good.key) good.key = index;
-          });
-        });
-        setDataLots(resp.data);
-        setDataLotsQty(resp.data.length);
+        console.log('zbrtCargoes resp: ', resp);
+        setDataCrgs(resp.data);
+        setDataCrgsQty(resp.data.length);
         setDataSource(resp.data);
         setDataSourceLoading(false);
       })
-      .catch((e) => console.log('Oops errors: ', e));
+      .catch(() => console.log('Oops errors!'));
   }
 
   const onSearchChange = (value) => {
     if (value.length > 1) {
-      const searchRes = _.filter(dataLots, (o) =>
-        _.includes(_.toString(Object.values(o.LotID)).toLowerCase(), value.toLowerCase()),
+      const searchRes = _.filter(dataCrgs, (o) =>
+        _.includes(_.toString(Object.values(o.container)).toLowerCase(), value.toLowerCase()),
       );
       setDataSource(searchRes);
     } else {
-      setDataSource(dataLots);
+      setDataSource(dataCrgs);
     }
   };
 
@@ -92,69 +85,12 @@ const BRTLotListDrawerRemoval = (props) => {
     }
   };
 
-  const onLotInfoDrawerOpen = (record) => {
-    setSelectedLot(record);
-    setIsLotInfoDrawerVisible(true);
-  };
-
-  const onLotInfoDrawerClose = () => {
-    setIsLotInfoDrawerVisible(false);
-    setSelectedLot(false);
-  };
-
   const myOnChange = (pagination, filters, sorter, currentDataSource) => {
     console.log('pagination :', pagination);
     console.log('currentDataSource :', currentDataSource);
   };
 
   if (!brt_child_account) return null;
-
-  const expandedRowRender = (eRecord) => {
-    const cols = [
-      {
-        title: formatMessage({ id: 'zts.Zone', defaultMessage: 'Zone' }),
-        dataIndex: 'Zone',
-        key: 'Zone',
-        align: 'left',
-      },
-      {
-        title: formatMessage({ id: 'zts.Cell', defaultMessage: 'Cell' }),
-        dataIndex: 'Cell',
-        key: 'Cell',
-        align: 'center',
-      },
-      {
-        title: formatMessage({ id: 'zts.Pallet', defaultMessage: 'Pallet' }),
-        dataIndex: 'Pallet',
-        key: 'Pallet',
-        align: 'center',
-      },
-      {
-        title: formatMessage({ id: 'zts.Box', defaultMessage: 'Box' }),
-        dataIndex: 'Box',
-        key: 'Box',
-        align: 'center',
-        render: (text, rec) => rec.Box,
-      },
-      {
-        title: formatMessage({ id: 'zts.Count', defaultMessage: 'Count' }),
-        dataIndex: 'Count',
-        key: 'Count',
-        align: 'center',
-      },
-    ];
-    return (
-      <Table
-        columns={cols}
-        dataSource={eRecord.Goods}
-        pagination={false}
-        footer={() => <p />}
-        bordered
-        style={{ margin: '2em' }}
-        scroll={{ x: true }}
-      />
-    );
-  };
 
   return (
     <>
@@ -190,34 +126,30 @@ const BRTLotListDrawerRemoval = (props) => {
               }
               description={
                 <Table
-                  expandable={{ expandedRowRender }}
                   dataSource={dataSource}
                   pagination={isPaginated}
                   loading={dataSourceLoading}
                   size="small"
                   columns={columns(
-                    onLotInfoDrawerOpen,
-                    lotSelectedData,
-                    onLotSelect,
-                    onLotUnSelect,
+                    crgSelectedData,
+                    setCrgSelectedData,
+                    crgSelectedCount,
+                    setCrgSelectedCount,
+                    onCrgSelect,
+                    onCrgUnSelect,
                     formatMessage,
                   )}
                   bordered
                   onChange={myOnChange}
-                  rowKey={(record) => record._id}
+                  rowKey={(record) => record.id}
                   scroll={{ x: true }}
                 />
               }
             />
           </Card>
-          <LotDrawer
-            selectedLotId={selectedLot.LotID}
-            onLotInfoDrawerClose={onLotInfoDrawerClose}
-            isLotInfoDrawerVisible={isLotInfoDrawerVisible}
-          />
         </Fragment>
       ) : (
-        <></>
+        <BRTChildrenTable />
       )}
     </>
   );
@@ -231,4 +163,4 @@ export default connect(
     child_account,
     brt_child_account,
   }),
-)(BRTLotListDrawerRemoval);
+)(BRTCargoesDrawerDelivery);

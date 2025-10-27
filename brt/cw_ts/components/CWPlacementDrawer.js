@@ -29,8 +29,8 @@ import {
   ztsCustomsWarehouseApplication,
   ztsCustomsWarehouseApplications,
   ztsIM70Check,
-} from '../../services/zts';
-import styles from '../style.less';
+} from '@/pages/brt-portal/services/zts';
+import styles from '@/pages/brt-portal/brt/style.less';
 import BRTCargoesDrawerDelivery from './BRTCargoesDrawerDelivery';
 import BRTContainersDrawerDelivery from './BRTContainersDrawerDelivery';
 import CWLogDrawer from './CWLogDrawer';
