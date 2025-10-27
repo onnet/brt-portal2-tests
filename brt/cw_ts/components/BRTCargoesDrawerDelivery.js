@@ -7,12 +7,12 @@ import { connect, useIntl } from 'umi';
 
 import { zbrtCargoes } from '@/pages/brt-portal/services/zbrt';
 
+import BRTChildrenTable from '@/pages/brt-portal/brt/components/BRTChildrenTable';
 import HeaderSearch from '@/pages/brt-portal/components/HeaderSearch';
 import gh_styles from '@/pages/brt-portal/components/HeaderSearch/globhead.less';
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import { dateToGregorian } from '@/pages/brt-portal/utils/subroutine';
-import BRTChildrenTable from '@/pages/brt-portal/brt/components/BRTChildrenTable';
 import { columns } from './columns_cargo_at_terminal_for_delivery';
 
 const BRTCargoesDrawerDelivery = (props) => {

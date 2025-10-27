@@ -1,4 +1,10 @@
+import styles from '@/pages/brt-portal/brt/style.less';
 import { zbrtContainersFiltered } from '@/pages/brt-portal/services/zbrt';
+import {
+  ztsCustomsWarehouseApplication,
+  ztsCustomsWarehouseApplications,
+  ztsIM70Check,
+} from '@/pages/brt-portal/services/zts';
 import { cardProps, reactJsonProps } from '@/pages/brt-portal/utils/props';
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import { CloseOutlined, DeleteOutlined, EditOutlined, InfoCircleOutlined } from '@ant-design/icons';
@@ -25,12 +31,6 @@ import ReactJson from 'react-json-view';
 import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
-import {
-  ztsCustomsWarehouseApplication,
-  ztsCustomsWarehouseApplications,
-  ztsIM70Check,
-} from '@/pages/brt-portal/services/zts';
-import styles from '@/pages/brt-portal/brt/style.less';
 import BRTCargoesDrawerDelivery from './BRTCargoesDrawerDelivery';
 import BRTContainersDrawerDelivery from './BRTContainersDrawerDelivery';
 import CWLogDrawer from './CWLogDrawer';
