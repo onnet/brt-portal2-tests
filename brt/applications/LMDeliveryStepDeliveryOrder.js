@@ -11,13 +11,7 @@ import styles from '../style.less';
 
 const LMDeliveryStepDeliveryOrder = (props) => {
   console.log(props);
-  const {
-    settings,
-    kz_account,
-    child_account,
-    SetAppListState,
-    selectedApplication,
-  } = props;
+  const { settings, kz_account, child_account, SetAppListState, selectedApplication } = props;
   const [form_delivery_service] = Form.useForm();
 
   const { formatMessage } = useIntl();
@@ -31,7 +25,7 @@ const LMDeliveryStepDeliveryOrder = (props) => {
   dayjs.extend(timezone);
 
   useEffect(() => {
-    console.log("selectedApplication: ", selectedApplication);
+    console.log('selectedApplication: ', selectedApplication);
     console.log(selectedContainer);
     if (selectedContainer) {
       form_delivery_service.setFieldsValue({
@@ -72,7 +66,7 @@ const LMDeliveryStepDeliveryOrder = (props) => {
     console.log('selectedApplication: ', selectedApplication);
     const containers = selectedApplication.containers;
     console.log('containers: ', containers);
-  //  let container = containers.find((x) => x.id === selectedApplication.id);
+    //  let container = containers.find((x) => x.id === selectedApplication.id);
     let container = containers[0];
     if (container) {
       let DataBag = {
@@ -100,7 +94,7 @@ const LMDeliveryStepDeliveryOrder = (props) => {
           message.error('Unknown error');
         });
     } else {
-      message.error("Unknown error. Container not found");
+      message.error('Unknown error. Container not found');
     }
   };
 
@@ -221,10 +215,11 @@ const LMDeliveryStepDeliveryOrder = (props) => {
 
           <Form.Item shouldUpdate>
             {() => (
-              <Button type="primary"
-		 //   htmlType="submit"
-		    onClick={sentRequest}
-		 >
+              <Button
+                type="primary"
+                //   htmlType="submit"
+                onClick={sentRequest}
+              >
                 {formatMessage({
                   id: 'core.SendRequestToDeliveryService',
                   defaultMessage: 'Send Request To Delivery Service',
