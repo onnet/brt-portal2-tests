@@ -420,7 +420,11 @@ const CWIssueDrawer = ({
         }
         add_addons_row(record);
       } else {
-        message(formatMessage({ id: 'zts.NotFilledAnyFields', defaultMessage: 'You have not filled in any fields' }));
+        message.warning(formatMessage(
+          {
+            id: 'zts.NotFilledAnyFields',
+            defaultMessage: 'You have not filled in any fields'
+          }));
       }
     } catch (errInfo) {
       console.log('Validate Failed:', errInfo);
