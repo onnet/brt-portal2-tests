@@ -35,6 +35,7 @@ import LMDeliveryStepConfirmPrice from './LMDeliveryStepConfirmPrice';
 import LMDeliveryStepConfirmRoute from './LMDeliveryStepConfirmRoute';
 import LMDeliveryStepConfirmWeight from './LMDeliveryStepConfirmWeight';
 import LMDeliveryStepDeliveryOrder from './LMDeliveryStepDeliveryOrder';
+import LMDeliveryStepDeliveryOrderInProgress from './LMDeliveryStepDeliveryOrderInProgress';
 
 const Items = (props) => {
   console.log(props);
@@ -227,7 +228,12 @@ const Items = (props) => {
         id: 'core.transport_services.Request_in_propgress',
         defaultMessage: 'Request in propgress',
       }),
-      content: 'Order sent to delivery Service',
+      content: (
+        <LMDeliveryStepDeliveryOrderInProgress
+          sesctedApplicationId={selectedApplication?.id}
+          {...props}
+        />
+      ),
     },
   ];
 
