@@ -420,7 +420,7 @@ const CWIssueDrawer = ({
         }
         add_addons_row(record);
       } else {
-        message('Вы не заполнили ни одного поля');
+        message(formatMessage({ id: 'zts.NotFilledAnyFields', defaultMessage: 'You have not filled in any fields' }));
       }
     } catch (errInfo) {
       console.log('Validate Failed:', errInfo);
@@ -713,7 +713,9 @@ const CWIssueDrawer = ({
                           setUserSelectedLotsCount(userSelectedLotsCount + 1);
                         }
                       } else {
-                        message.warning("Неправильно указано количество");
+                        message.warning(formatMessage(
+                          { id: 'zts.CountIncorrect', defaultMessage: 'The quantity is incorrectly specified' }
+                        ));
                         elementById.value = good.Count;
                       }
                     }}
