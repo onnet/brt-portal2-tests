@@ -151,6 +151,8 @@ const Items = (props) => {
     stateList,
   } = props;
 
+  const { Step } = Steps;
+
   const { formatMessage } = useIntl();
   const [disabled, setDisabled] = useState(false);
 
@@ -182,6 +184,13 @@ const Items = (props) => {
         setCurrent(0);
     }
     console.log('defineCurrentStep current: ', current);
+  };
+
+  const onStepClick = (index) => {
+    // allow navigation only to previous steps (index < current) or to the same
+    if (index <= current) {
+      setCurrent(index);
+    }
   };
 
   const { token } = theme.useToken();
@@ -232,7 +241,6 @@ const Items = (props) => {
     },
   ];
 
-  const items = steps.map((item) => ({ key: item.title, title: item.title }));
   const contentStyle = {
     lineHeight: '260px',
     textAlign: 'center',
@@ -1062,7 +1070,16 @@ const Items = (props) => {
               <Card hoverable className={styles.card} {...cardProps}>
                 <Flex justify="space-around" align="center">
                   <span width="30%">
-                    <Steps direction="vertical" current={current} items={items} />
+                    <Steps direction="vertical" current={current}>
+                      {steps.map((s, i) => (
+                        <Step
+                          key={s.title}
+                          title={s.title}
+                          onClick={() => onStepClick(i)}
+                          style={{ cursor: i <= current ? 'pointer' : 'default' }}
+                        />
+                      ))}
+                    </Steps>
                   </span>
                   <span width="70%">
                     <Flex wrap gap="large" align="center" justify="space-around">
