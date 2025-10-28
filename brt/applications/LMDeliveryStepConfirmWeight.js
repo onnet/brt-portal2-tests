@@ -1,4 +1,4 @@
-import { Button, Checkbox, Flex, Form, Input, Select, Space } from 'antd';
+import { App, Button, Checkbox, Flex, Form, Input, Select, Space } from 'antd';
 import { useIntl } from 'umi';
 
 const weightRegex = /^([1-9]\d*(\.\d{1,2})?|0(\.\d{1,2})?)$/;
@@ -13,6 +13,7 @@ const LMDeliveryStepConfirmWeight = ({
   weightConfirm,
 }) => {
   const { formatMessage } = useIntl();
+  const { message } = App.useApp();
 
   const carLengthOptions = [
     {

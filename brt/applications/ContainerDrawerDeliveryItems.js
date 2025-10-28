@@ -35,6 +35,7 @@ import LMDeliveryStepConfirmPrice from './LMDeliveryStepConfirmPrice';
 import LMDeliveryStepConfirmRoute from './LMDeliveryStepConfirmRoute';
 import LMDeliveryStepConfirmWeight from './LMDeliveryStepConfirmWeight';
 import LMDeliveryStepDeliveryOrder from './LMDeliveryStepDeliveryOrder';
+import LMDeliveryStepDeliveryOrderInProgress from './LMDeliveryStepDeliveryOrderInProgress';
 
 const Items = (props) => {
   console.log(props);
@@ -53,7 +54,6 @@ const Items = (props) => {
     autoCompleteValue2,
     autoCompleteValue3,
     autoCompleteValue4,
-    avoidTolls,
     cntCardDisplay,
     cntSelectedData,
     cntTableDisplay,
@@ -149,11 +149,9 @@ const Items = (props) => {
     userConfirmedPrice,
     setUserConfirmedPrice,
     stateList,
-    weightConfirm,
-    priceConfirm,
-    orderConfirm,
-    routeConfirm,
   } = props;
+
+  const { Step } = Steps;
 
   const { formatMessage } = useIntl();
   const [disabled, setDisabled] = useState(false);
@@ -186,6 +184,13 @@ const Items = (props) => {
         setCurrent(0);
     }
     console.log('defineCurrentStep current: ', current);
+  };
+
+  const onStepClick = (index) => {
+    // allow navigation only to previous steps (index < current) or to the same
+    if (index <= current) {
+      setCurrent(index);
+    }
   };
 
   const { token } = theme.useToken();
@@ -227,11 +232,15 @@ const Items = (props) => {
         id: 'core.transport_services.Request_in_propgress',
         defaultMessage: 'Request in propgress',
       }),
-      content: 'Order sent to delivery Service',
+      content: (
+        <LMDeliveryStepDeliveryOrderInProgress
+          sesctedApplicationId={selectedApplication?.id}
+          {...props}
+        />
+      ),
     },
   ];
 
-  const items = steps.map((item) => ({ key: item.title, title: item.title }));
   const contentStyle = {
     lineHeight: '260px',
     textAlign: 'center',
@@ -1059,9 +1068,18 @@ const Items = (props) => {
           {selectedApplication?.id ? (
             <Col span={24}>
               <Card hoverable className={styles.card} {...cardProps}>
-                <Flex justify="space-around">
+                <Flex justify="space-around" align="center">
                   <span width="30%">
-                    <Steps direction="vertical" current={current} items={items} />
+                    <Steps direction="vertical" current={current}>
+                      {steps.map((s, i) => (
+                        <Step
+                          key={s.title}
+                          title={s.title}
+                          onClick={() => onStepClick(i)}
+                          style={{ cursor: i <= current ? 'pointer' : 'default' }}
+                        />
+                      ))}
+                    </Steps>
                   </span>
                   <span width="70%">
                     <Flex wrap gap="large" align="center" justify="space-around">

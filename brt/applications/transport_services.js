@@ -30,6 +30,7 @@ import PageContainerSubTitle from '../components/PageContainerSubTitle';
 import styles from '../style.less';
 import ChomboApplicationsListDrawer from './ChomboApplicationsListDrawer';
 import ContainerDrawerDelivery from './ContainerDrawerDelivery';
+import LMDPlaceOrderDrawer from './LMDPlaceOrderDrawer';
 import PaymentServicesDrawer from './PaymentServicesDrawer';
 import TransportServicesDrawer from './TransportServicesDrawer';
 
@@ -38,6 +39,7 @@ const { RangePicker } = DatePicker;
 const TransportServices = (props) => {
   const { dispatch, settings, child_account, kz_account, brt_child_account, authority } = props;
   const { formatMessage } = useIntl();
+  const [isLMDPlaceOrderDrawerVisible, setIsLMDPlaceOrderDrawerVisible] = useState(false);
   const [isCntDrawerDeliveryVisible, setIsCntDrawerDeliveryVisible] = useState(false);
   const [updateData, setUpdateData] = useState(false);
   const [dataSourceApp, setDataSourceApp] = useState([]);
@@ -353,7 +355,6 @@ const TransportServices = (props) => {
   }
 
   const onDrawerDeliveryOpen = (record) => {
-    //    setSelectedContainer(record);
     setSelectedApplication(record);
     setTimeout(setIsCntDrawerDeliveryVisible(true), 1000);
   };
@@ -368,6 +369,11 @@ const TransportServices = (props) => {
     //  setSelectedApplication(record);
     setSelectedApplicationContainer(record);
     setIsCntPaymentDrawerDeliveryContainerVisible(true);
+  };
+
+  const onDrawerLMDPlaceOrderClose = () => {
+    setIsLMDPlaceOrderDrawerVisible(false);
+    setSelectedApplication(false);
   };
 
   const onDrawerDeliveryClose = () => {
@@ -1307,7 +1313,7 @@ const TransportServices = (props) => {
               <PlusCircleOutlined
                 style={{ color: settings.primaryColor, marginLeft: '1em' }}
                 onClick={() => {
-                  setIsCntDrawerDeliveryVisible(true);
+                  setIsLMDPlaceOrderDrawerVisible(true);
                   setDrawerLoading(false);
                 }}
               />
@@ -1362,6 +1368,13 @@ const TransportServices = (props) => {
           dataSource={dataSourceApp}
         />
 
+        <LMDPlaceOrderDrawer
+          onDrawerLMDPlaceOrderClose={onDrawerLMDPlaceOrderClose}
+          isLMDPlaceOrderDrawerVisible={isLMDPlaceOrderDrawerVisible}
+          drawerLoading={drawerLoading}
+          setDrawerLoading={setDrawerLoading}
+          setUpdateData={setUpdateData}
+        />
         <ContainerDrawerDelivery
           selectedApplication={selectedApplication}
           onDrawerDeliveryClose={onDrawerDeliveryClose}

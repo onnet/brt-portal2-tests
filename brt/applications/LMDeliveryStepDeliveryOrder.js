@@ -1,5 +1,5 @@
 import { cardProps } from '@/pages/brt-portal/utils/props';
-import { Button, Card, Divider, Flex, Form, List, Select, Space, Typography, message } from 'antd';
+import { App, Button, Card, Divider, Flex, Form, List, Select, Space, Typography } from 'antd';
 import dayjs from 'dayjs';
 import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
@@ -11,7 +11,7 @@ import styles from '../style.less';
 
 const LMDeliveryStepDeliveryOrder = (props) => {
   console.log(props);
-  const { settings, kz_account, child_account, SetAppListState, selectedApplication } = props;
+  const { settings, kz_account, selectedApplication, updateSelectedApplicationIdState } = props;
   const [form_delivery_service] = Form.useForm();
 
   const { formatMessage } = useIntl();
@@ -20,6 +20,8 @@ const LMDeliveryStepDeliveryOrder = (props) => {
 
   const all_data = selectedApplication?.all_data;
   const selectedContainer = selectedApplication;
+
+  const { message } = App.useApp();
 
   dayjs.extend(utc);
   dayjs.extend(timezone);
@@ -87,7 +89,7 @@ const LMDeliveryStepDeliveryOrder = (props) => {
       })
         .then(() => {
           message.info('Application update successfully sent.');
-          SetAppListState();
+          updateSelectedApplicationIdState();
         })
         .catch((error) => {
           console.log('Oops zbrtLastMileDeliveryApplication errors: ', error);
