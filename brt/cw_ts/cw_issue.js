@@ -273,17 +273,6 @@ const CWIssue = (props) => {
       align: 'center',
     },
     {
-      title: formatMessage({ id: 'core.Containers', defaultMessage: 'Containers' }),
-      key: 'containers',
-      render: (text, record) => (
-        <Tooltip title={record.declaration_data?.DeclarationCntsString || record.im70Containers}>
-          {record.declaration_data?.DeclarationCntsString || record.im70Containers}
-        </Tooltip>
-      ),
-      align: 'center',
-      ellipsis: true,
-    },
-    {
       title: formatMessage({ id: 'core.Comment', defaultMessage: 'Comment' }),
       key: 'comment',
       render: (text, record) => {

@@ -6,7 +6,7 @@ import { cardProps } from '@/pages/brt-portal/utils/props';
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import { InfoCircleOutlined, PlusCircleOutlined, ZoomInOutlined } from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
-import { App, Button, Card, DatePicker, Radio, Table, Tooltip } from 'antd';
+import { App, Button, Card, DatePicker, Radio, Table, Tooltip, Flex } from 'antd';
 import dayjs from 'dayjs';
 import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
@@ -112,65 +112,110 @@ const CWRemoval = (props) => {
     {
       value: 'created',
       label: formatMessage({
-        id: 'core.customs_warehouse.created',
+        id: 'zts.created',
         defaultMessage: 'Created',
       }),
       key: 'created',
       color: 'lightyellow',
     },
     {
-      value: 'sended',
+      value: 'New',
       label: formatMessage({
-        id: 'core.customs_warehouse.sended',
-        defaultMessage: 'Sended',
+        id: 'zts.New',
+        defaultMessage: 'New',
       }),
-      key: 'sended',
-      color: 'lightping',
+      key: 'New',
+      color: 'lightyellow',
     },
     {
-      value: 'confirmed',
+      value: 'For_execution',
       label: formatMessage({
-        id: 'core.customs_warehouse.confirmed',
-        defaultMessage: 'Confirmed',
+        id: 'zts.For_execution',
+        defaultMessage: 'For_execution',
       }),
-      key: 'confirmed',
-      color: 'lightgray',
+      key: 'For_execution',
+      color: 'lightyellow',
     },
     {
-      value: 'waiting',
+      value: 'Planned_in_part',
       label: formatMessage({
-        id: 'core.customs_warehouse.waiting',
-        defaultMessage: 'Waiting',
+        id: 'zts.Planned_in_part',
+        defaultMessage: 'Planned in part',
       }),
-      key: 'waiting',
-      color: 'lightgreen',
+      key: 'Planned_in_part',
+      color: 'lightyellow',
     },
     {
-      value: 'ready',
+      value: 'Planned',
       label: formatMessage({
-        id: 'core.customs_warehouse.ready',
-        defaultMessage: 'Ready',
+        id: 'zts.Planned',
+        defaultMessage: 'Planned',
       }),
-      key: 'ready',
-      color: 'green',
+      key: 'Planned',
+      color: 'lightyellow',
     },
     {
-      value: 'finished',
+      value: 'Ready_for_picking',
       label: formatMessage({
-        id: 'core.customs_warehouse.finished',
-        defaultMessage: 'Finished',
+        id: 'zts.Ready_for_picking',
+        defaultMessage: 'Ready for picking',
       }),
-      key: 'finished',
-      color: 'darkgreen',
+      key: 'Ready_for_picking',
+      color: 'lightyellow',
     },
     {
-      value: 'deleted',
+      value: 'Picking_available',
       label: formatMessage({
-        id: 'core.customs_warehouse.deleted',
-        defaultMessage: 'Deleted',
+        id: 'zts.Picking_available',
+        defaultMessage: 'Picking available',
       }),
-      key: 'deleted',
-      color: 'red',
+      key: 'Picking_available',
+      color: 'lightyellow',
+    },
+    {
+      value: 'Picking_in_progress',
+      label: formatMessage({
+        id: 'zts.Picking_in_progress',
+        defaultMessage: 'Picking in progress',
+      }),
+      key: 'Picking_in_progress',
+      color: 'lightyellow',
+    },
+    {
+      value: 'Ready_for_shipping',
+      label: formatMessage({
+        id: 'zts.Ready_for_shipping',
+        defaultMessage: 'Ready for shipping',
+      }),
+      key: 'Ready_for_shipping',
+      color: 'lightyellow',
+    },
+    {
+      value: 'Shipped',
+      label: formatMessage({
+        id: 'zts.Shipped',
+        defaultMessage: 'Shipped',
+      }),
+      key: 'Shipped',
+      color: 'lightyellow',
+    },
+    {
+      value: 'Locked',
+      label: formatMessage({
+        id: 'zts.Locked',
+        defaultMessage: 'Locked',
+      }),
+      key: 'Locked',
+      color: 'lightyellow',
+    },
+    {
+      value: 'Canceled',
+      label: formatMessage({
+        id: 'zts.Canceled',
+        defaultMessage: 'Canceled',
+      }),
+      key: 'Canceled',
+      color: 'lightyellow',
     },
   ];
 
@@ -275,10 +320,62 @@ const CWRemoval = (props) => {
     {
       title: formatMessage({ id: 'core.Containers', defaultMessage: 'Containers' }),
       key: 'containers',
+      render: (text, record) => {
+        if (record.lots) {
+          let pallets = new Set();
+          Object.keys(record.lots).map(
+            lot => {
+              Object.keys(record.lots[lot]).map(
+                pallet => {
+                  if (pallet !== 'lotInfo') {
+                    pallets.add(record.lots[lot][pallet].Pallet)
+                  }
+                }
+              )
+            }
+          )
+          return pallets.join(", ");
+        } else {
+          return (<></>)
+        }
+      },
+      align: 'center',
+      ellipsis: true,
+    },
+    {
+      title: formatMessage({ id: 'zts.DeclarationLots', defaultMessage: 'Declaration/Lots' }),
+      key: 'declaration',
       render: (text, record) => (
-        <Tooltip title={record.declaration_data?.DeclarationCntsString || record.im70Containers}>
-          {record.declaration_data?.DeclarationCntsString || record.im70Containers}
-        </Tooltip>
+        record.declaration && record.lots ?
+          <Flex vertical gap='small'>
+            <div>{record.declaration}</div>
+            <Flex justify='center'>
+            {Object.keys(record.lots).map(
+              (lot, index) => {
+                const lotSplit = lot.split('-');
+                if(lotSplit.length === 3) {
+                  const decl = lotSplit[1];
+                  return <>
+                    {index === 0 ?
+                      lotSplit[2]
+                      :
+                      `, ${lotSplit[2]}`
+                    }
+                  </>
+                } else {
+                  return <>
+                    {index === 0 ?
+                      lot
+                      :
+                      `, ${lot}`
+                    }
+                  </>
+                }  
+              }
+            )}
+            </Flex>
+          </Flex>
+          : <></>
       ),
       align: 'center',
       ellipsis: true,
