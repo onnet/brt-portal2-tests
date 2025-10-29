@@ -23,7 +23,7 @@ const CWLogDrawer = ({
 
   useEffect(() => {
     console.log('useEffect selectedApplication: ', selectedApplication, selectedApplicationCount);
-    if (selectedApplication?.declaration) setLotsStateApplication(selectedApplication?.declaration);
+    //  if (selectedApplication?.declaration) setLotsStateApplication(selectedApplication?.declaration);
   }, [setSelectedApplication, selectedApplicationCount]);
 
   useEffect(() => {

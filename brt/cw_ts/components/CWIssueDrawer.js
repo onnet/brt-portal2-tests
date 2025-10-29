@@ -416,6 +416,7 @@ const CWIssueDrawer = ({
           );
           if (index_adv < 0 && userSelectedLots[record.LotID].lotInfo.Addons.length === 0)
             index_adv = 0;
+          else if (index_adv < 0) index_adv = userSelectedLots[record.LotID].lotInfo.Addons.length;
           localUserSelectedLots[record.LotID].lotInfo.Addons[index_adv] = row;
           setUserSelectedLots(localUserSelectedLots);
           setUserSelectedLotsCount(userSelectedLotsCount + 1);
@@ -622,9 +623,7 @@ const CWIssueDrawer = ({
         kiz: '',
         ean13: '',
       });
-      console.log('newRecord: ', newRecord);
       localLotSelected[0].lotInfo.Addons.push(newRecord);
-      console.log('localLotSelected[0]: ', localLotSelected[0]);
       edit(newRecord);
     }
     const index = lotSelectedData.findIndex((item) => record.LotID === item.LotID);
@@ -635,8 +634,6 @@ const CWIssueDrawer = ({
   };
 
   const delete_addons_row = (record) => {
-    console.log('delete_addons_row lot: ', record);
-    console.log('delete_addons_row lotSelectedData: ', lotSelectedData);
     let localLotSelected = lotSelectedData.filter((lot) => lot.LotID === record.LotID);
     if (
       localLotSelected.length > 0 &&
@@ -650,11 +647,19 @@ const CWIssueDrawer = ({
       });
     }
     const index = lotSelectedData.findIndex((item) => record.LotID === item.LotID);
-    console.log(localLotSelected);
     let newLotSelectedData = [...lotSelectedData];
     newLotSelectedData[index] = localLotSelected[0];
     setLotSelectedData(newLotSelectedData);
     setLotSelectedDataCount(lotSelectedDataCount + 1);
+    if (userSelectedLots[record.LotID]) {
+      let localUserSelectedLots = { ...userSelectedLots };
+      let index_adv = userSelectedLots[record.LotID].lotInfo.Addons.findIndex(
+        (item) => record.key === item.key,
+      );
+      localUserSelectedLots[record.LotID].lotInfo.Addons.splice(index_adv, 1);
+      setUserSelectedLots(localUserSelectedLots);
+      setUserSelectedLotsCount(userSelectedLotsCount + 1);
+    }
   };
 
   const columns_lots = [
