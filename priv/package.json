@@ -104,6 +104,7 @@
     "update-browserslist-db": "^1.1.0",
     "use-merge-value": "^1.2.0",
     "warning": "^4.0.3",
+    "xlsx": "^0.18.5",
     "ymap3-components": "^1.1.6"
   },
   "devDependencies": {

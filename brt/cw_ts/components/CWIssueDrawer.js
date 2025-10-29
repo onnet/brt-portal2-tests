@@ -13,6 +13,7 @@ import {
   InfoCircleOutlined,
   PlusCircleOutlined,
   SaveOutlined,
+  UploadOutlined,
 } from '@ant-design/icons';
 import {
   Button,
@@ -27,12 +28,14 @@ import {
   Select,
   Table,
   Tooltip,
+  Upload,
 } from 'antd';
 import dayjs from 'dayjs';
 import { Fragment, useEffect, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
 import CWLogDrawer from './CWLogDrawer';
+import * as XLSX from 'xlsx';
 
 const EditableCell = ({
   editing,
@@ -401,7 +404,12 @@ const CWIssueDrawer = ({
           row.key = key;
           row.LotID = record.LotID;
           delete row.comment;
-          const indexAdv = newData[index].lotInfo.Addons.findIndex((item) => key === item.key);
+          let indexAdv = newData[index].lotInfo.Addons.findIndex((item) => key === item.key);
+          if (indexAdv < 0 && newData[index].lotInfo.Addons.length === 0) {
+            indexAdv = 0;
+          } else if (indexAdv < 0) {
+            indexAdv = newData[index].lotInfo.Addons.length;
+          }
           newData[index].lotInfo.Addons[indexAdv] = row;
           setLotSelectedData(newData);
           setLotSelectedDataCount(lotSelectedDataCount + 1);
@@ -430,6 +438,30 @@ const CWIssueDrawer = ({
           }),
         );
       }
+    } catch (errInfo) {
+      console.log('Validate Failed:', errInfo);
+    }
+  };
+
+  const saveFile = (LotID, data) => {
+    try {
+        const newData = [...lotSelectedData];
+        const index = newData.findIndex((item) => LotID === item.LotID);
+        if (index > -1) {
+          //  const item = newData[index];
+          newData[index].lotInfo.Addons = data;
+          setLotSelectedData(newData);
+          setLotSelectedDataCount(lotSelectedDataCount + 1);
+          setEditingKey('');
+        } else {
+          console.log('Save Error: ', newData);
+        }
+        if (userSelectedLots[LotID]) {
+          let localUserSelectedLots = { ...userSelectedLots };
+          localUserSelectedLots[LotID].lotInfo.Addons = data;
+          setUserSelectedLots(localUserSelectedLots);
+          setUserSelectedLotsCount(userSelectedLotsCount + 1);
+        }
     } catch (errInfo) {
       console.log('Validate Failed:', errInfo);
     }
@@ -962,6 +994,33 @@ const CWIssueDrawer = ({
     },
   ];
 
+  const readFile = (file, record) => {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const workbook = XLSX.read(e.target.result, { type: 'array' });
+      // Обработка данных из workbook
+      const worksheet = workbook.Sheets[workbook.SheetNames[0]];
+      const data = XLSX.utils.sheet_to_json(worksheet);
+      let dataArray = new Array();
+      data.map(
+        (part, index) => {
+        //  {TNVed: 1, GTIN: 2, Article: 3, KIZ: 4, EAN13: 5, …}
+          let newRecord = new Object();
+          part.TNVed ? newRecord.tnved = part.TNVed.toString() : newRecord.tnved = '';
+          part.GTIN ? newRecord.gtin = part.GTIN.toString() : newRecord.gtin = '';
+          part.Article ? newRecord.article = part.Article.toString() : newRecord.article = '';
+          part.KIZ ? newRecord.kiz = part.KIZ.toString() : newRecord.kiz = '';
+          part.EAN13 ? newRecord.ean13 = part.EAN13.toString() : newRecord.ean13 = '';
+          newRecord.key = `${record.LotID}-${index}`;
+          newRecord.LotID = record.LotID;
+          dataArray.push(newRecord);
+        }
+      )
+      saveFile(record.LotID, dataArray);
+    };
+    reader.readAsArrayBuffer(file);
+  };
+
   const expand_row = [
     {
       title: 'TNVed',
@@ -1024,10 +1083,41 @@ const CWIssueDrawer = ({
       hidden: selectedApplication?.id,
       render: (_, record) =>
         record.key.split('-')[record.key.split('-').length - 1] === '0' ? (
-          <PlusCircleOutlined
-            style={{ color: settings.primaryColor, marginLeft: '1em' }}
-            onClick={() => add_addons_row(record)}
-          />
+          <Flex gap='middle'>
+            <PlusCircleOutlined
+              style={{ color: settings.primaryColor }}
+              onClick={() => add_addons_row(record)}
+            />
+            <Upload
+              id="addons_add"
+              style={{ maxWidth: 400 }}
+              showUploadList={false}
+              beforeUpload={(file) => {
+                if (file.type !== 'application/pdf') {
+                  console.log('ItIS ', file.type);
+              //    setUplPDFFile(file);
+                    readFile(file, record);
+                  //  const reader = new FileReader(file);
+                  //  reader.onload = (e) => {
+                  //  const workbook = XLSX.read(e.target.result, { type: 'array' });
+                  //  // Обработка данных из workbook
+                  //  const worksheet = workbook.Sheets[workbook.SheetNames[0]];
+                  //  const data = XLSX.utils.sheet_to_json(worksheet);
+                  //  console.log(data); // Здесь data - это массив JSON объектов
+                //  };
+                //  reader.readAsArrayBuffer(file);
+                } else {
+                  console.log('ItIS not PDF', file.type);
+                  message.error(`${file.name} is not a PDF file`);
+                  return Upload.LIST_IGNORE;
+                }
+              }}
+            >
+              <UploadOutlined
+                style={{ color: settings.primaryColor }}
+              />
+            </Upload>
+          </Flex>
         ) : (
           <DeleteOutlined
             style={{ color: settings.primaryColor, marginLeft: '1em' }}
