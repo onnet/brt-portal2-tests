@@ -416,8 +416,7 @@ const CWIssueDrawer = ({
           );
           if (index_adv < 0 && userSelectedLots[record.LotID].lotInfo.Addons.length === 0)
             index_adv = 0;
-          else if (index_adv < 0)
-            index_adv = userSelectedLots[record.LotID].lotInfo.Addons.length;
+          else if (index_adv < 0) index_adv = userSelectedLots[record.LotID].lotInfo.Addons.length;
           localUserSelectedLots[record.LotID].lotInfo.Addons[index_adv] = row;
           setUserSelectedLots(localUserSelectedLots);
           setUserSelectedLotsCount(userSelectedLotsCount + 1);
@@ -657,7 +656,7 @@ const CWIssueDrawer = ({
       let index_adv = userSelectedLots[record.LotID].lotInfo.Addons.findIndex(
         (item) => record.key === item.key,
       );
-      localUserSelectedLots[record.LotID].lotInfo.Addons.splice(index_adv,1);
+      localUserSelectedLots[record.LotID].lotInfo.Addons.splice(index_adv, 1);
       setUserSelectedLots(localUserSelectedLots);
       setUserSelectedLotsCount(userSelectedLotsCount + 1);
     }

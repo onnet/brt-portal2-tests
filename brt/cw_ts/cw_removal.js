@@ -6,7 +6,7 @@ import { cardProps } from '@/pages/brt-portal/utils/props';
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import { InfoCircleOutlined, PlusCircleOutlined, ZoomInOutlined } from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
-import { App, Button, Card, DatePicker, Radio, Table, Tooltip, Flex } from 'antd';
+import { App, Button, Card, DatePicker, Flex, Radio, Table, Tooltip } from 'antd';
 import dayjs from 'dayjs';
 import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
@@ -323,20 +323,16 @@ const CWRemoval = (props) => {
       render: (text, record) => {
         if (record.lots) {
           let pallets = new Set();
-          Object.keys(record.lots).map(
-            lot => {
-              Object.keys(record.lots[lot]).map(
-                pallet => {
-                  if (pallet !== 'lotInfo') {
-                    pallets.add(record.lots[lot][pallet].Pallet)
-                  }
-                }
-              )
-            }
-          )
-          return pallets.join(", ");
+          Object.keys(record.lots).map((lot) => {
+            Object.keys(record.lots[lot]).map((pallet) => {
+              if (pallet !== 'lotInfo') {
+                pallets.add(record.lots[lot][pallet].Pallet);
+              }
+            });
+          });
+          return pallets.join(', ');
         } else {
-          return (<></>)
+          return <></>;
         }
       },
       align: 'center',
@@ -345,38 +341,25 @@ const CWRemoval = (props) => {
     {
       title: formatMessage({ id: 'zts.DeclarationLots', defaultMessage: 'Declaration/Lots' }),
       key: 'declaration',
-      render: (text, record) => (
-        record.declaration && record.lots ?
-          <Flex vertical gap='small'>
+      render: (text, record) =>
+        record.declaration && record.lots ? (
+          <Flex vertical gap="small">
             <div>{record.declaration}</div>
-            <Flex justify='center'>
-            {Object.keys(record.lots).map(
-              (lot, index) => {
+            <Flex justify="center">
+              {Object.keys(record.lots).map((lot, index) => {
                 const lotSplit = lot.split('-');
-                if(lotSplit.length === 3) {
+                if (lotSplit.length === 3) {
                   const decl = lotSplit[1];
-                  return <>
-                    {index === 0 ?
-                      lotSplit[2]
-                      :
-                      `, ${lotSplit[2]}`
-                    }
-                  </>
+                  return <>{index === 0 ? lotSplit[2] : `, ${lotSplit[2]}`}</>;
                 } else {
-                  return <>
-                    {index === 0 ?
-                      lot
-                      :
-                      `, ${lot}`
-                    }
-                  </>
-                }  
-              }
-            )}
+                  return <>{index === 0 ? lot : `, ${lot}`}</>;
+                }
+              })}
             </Flex>
           </Flex>
-          : <></>
-      ),
+        ) : (
+          <></>
+        ),
       align: 'center',
       ellipsis: true,
     },
