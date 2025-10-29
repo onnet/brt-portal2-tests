@@ -157,6 +157,7 @@ const Items = (props) => {
   const [disabled, setDisabled] = useState(false);
 
   const [current, setCurrent] = useState(0);
+  const [maxStepEditable, setMaxStepEditable] = useState(0);
 
   const defineCurrentStep = () => {
     console.log('defineCurrentStep current: ', current);
@@ -164,31 +165,39 @@ const Items = (props) => {
     switch (applicationState) {
       case 'weight_to_confirm':
         setCurrent(0);
+        setMaxStepEditable(0);
         break;
       case 'weight_confirmed':
         setCurrent(1);
+        setMaxStepEditable(1);
         break;
       case 'route_confirmed':
         setCurrent(2);
+        setMaxStepEditable(2);
         break;
       case 'price_confirmed':
         setCurrent(3);
+        setMaxStepEditable(3);
         break;
       case 'order_confirmed':
         setCurrent(4);
+        setMaxStepEditable(4);
         break;
       case 'request_sent_to_delivery_service':
         setCurrent(5);
+        setMaxStepEditable(5);
         break;
       default:
         setCurrent(0);
+        setMaxStepEditable(0);
     }
     console.log('defineCurrentStep current: ', current);
+    console.log('defineCurrentStep maxStepEditable: ', maxStepEditable);
   };
 
   const onStepClick = (index) => {
     // allow navigation only to previous steps (index < current) or to the same
-    if (index <= current) {
+    if (index <= maxStepEditable) {
       setCurrent(index);
     }
   };
@@ -1076,7 +1085,7 @@ const Items = (props) => {
                           key={s.title}
                           title={s.title}
                           onClick={() => onStepClick(i)}
-                          style={{ cursor: i <= current ? 'pointer' : 'default' }}
+                          style={{ cursor: i <= maxStepEditable ? 'pointer' : 'default' }}
                         />
                       ))}
                     </Steps>

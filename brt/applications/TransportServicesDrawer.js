@@ -255,6 +255,7 @@ const TransportServicesDrawerData = (props) => {
   ];
 
   console.log(selectedContainer.all_data);
+  console.log('selectedContainer: ', selectedContainer);
 
   return (
     <Card hoverable className={styles.card} {...cardProps}>

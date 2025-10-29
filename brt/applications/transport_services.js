@@ -487,7 +487,8 @@ const TransportServices = (props) => {
                 }
               }}
               hidden={
-                record.application_state === 'request' || record.application_state === 'in_work'
+                record.application_state !== 'request_sent_to_delivery_service'
+                // record.application_state === 'request' || record.application_state === 'in_work'
               }
             />
           </Tooltip>
