@@ -36,7 +36,6 @@ import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
 import CWLogDrawer from './CWLogDrawer';
 import * as XLSX from 'xlsx';
-import { isArray } from 'lodash';
 
 const CWIssueDrawer = ({
   requestData,
@@ -1081,7 +1080,7 @@ const CWIssueDrawer = ({
       width: '15%',
       editable: false,
       render: (_, record) => (
-        record.kiz && isArray(record.kiz) ?
+        record.kiz && Array.isArray(record.kiz) ?
           (<Flex vertical>
             {editingKey === record.key ?
               (<Upload
