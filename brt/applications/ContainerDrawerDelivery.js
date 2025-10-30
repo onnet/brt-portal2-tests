@@ -317,13 +317,13 @@ const ContainerDrawerDeliveryData = (props) => {
           account_id: selectedApplication.account_id,
           method: 'GET',
           application_id: selectedApplication.id,
-        }).then((r) => setRoute(r.data?.route || {}));
+        }).then((r) => setRoute(r?.data?.route || {}));
 
         zbrtLastMileDeliveryApplicationRoutes({
           account_id: selectedApplication.account_id,
           method: 'GET',
           application_id: selectedApplication.id,
-        }).then((r) => setRoutes(r.data?.routes || {}));
+        }).then((r) => setRoutes(r?.data?.routes || {}));
 
         setDrawerLoading(false);
       });

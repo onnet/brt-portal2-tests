@@ -34,7 +34,6 @@ import dayjs from 'dayjs';
 import { Fragment, useEffect, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
-import CWLogDrawer from './CWLogDrawer';
 import * as XLSX from 'xlsx';
 
 const CWIssueDrawer = ({
@@ -458,23 +457,23 @@ const CWIssueDrawer = ({
 
   const saveFile = (LotID, data) => {
     try {
-        const newData = [...lotSelectedData];
-        const index = newData.findIndex((item) => LotID === item.LotID);
-        if (index > -1) {
-          //  const item = newData[index];
-          newData[index].lotInfo.Addons = data;
-          setLotSelectedData(newData);
-          setLotSelectedDataCount(lotSelectedDataCount + 1);
-          setEditingKey('');
-        } else {
-          console.log('Save Error: ', newData);
-        }
-        if (userSelectedLots[LotID]) {
-          let localUserSelectedLots = { ...userSelectedLots };
-          localUserSelectedLots[LotID].lotInfo.Addons = data;
-          setUserSelectedLots(localUserSelectedLots);
-          setUserSelectedLotsCount(userSelectedLotsCount + 1);
-        }
+      const newData = [...lotSelectedData];
+      const index = newData.findIndex((item) => LotID === item.LotID);
+      if (index > -1) {
+        //  const item = newData[index];
+        newData[index].lotInfo.Addons = data;
+        setLotSelectedData(newData);
+        setLotSelectedDataCount(lotSelectedDataCount + 1);
+        setEditingKey('');
+      } else {
+        console.log('Save Error: ', newData);
+      }
+      if (userSelectedLots[LotID]) {
+        let localUserSelectedLots = { ...userSelectedLots };
+        localUserSelectedLots[LotID].lotInfo.Addons = data;
+        setUserSelectedLots(localUserSelectedLots);
+        setUserSelectedLotsCount(userSelectedLotsCount + 1);
+      }
     } catch (errInfo) {
       console.log('Validate Failed:', errInfo);
     }
@@ -1015,8 +1014,7 @@ const CWIssueDrawer = ({
       const worksheet = workbook.Sheets[workbook.SheetNames[0]];
       const data = XLSX.utils.sheet_to_json(worksheet);
       let dataArray = new Array();
-      data.map(
-        (part, index) => {
+      data.map((part, index) => {
         //  {TNVed: 1, GTIN: 2, Article: 3, KIZ: 4, EAN13: 5, …}
           let newRecord = new Object();
           part.TNVed ? newRecord.tnved = part.TNVed.toString() : newRecord.tnved = '';
@@ -1150,7 +1148,7 @@ const CWIssueDrawer = ({
       hidden: selectedApplication?.id,
       render: (_, record) =>
         record.key.split('-')[record.key.split('-').length - 1] === '0' ? (
-          <Flex gap='middle'>
+          <Flex gap="middle">
             <PlusCircleOutlined
               style={{ color: settings.primaryColor }}
               onClick={() => add_addons_row(record)}
@@ -1170,9 +1168,7 @@ const CWIssueDrawer = ({
                 }
               }}
             >
-              <UploadOutlined
-                style={{ color: settings.primaryColor }}
-              />
+              <UploadOutlined style={{ color: settings.primaryColor }} />
             </Upload>
           </Flex>
         ) : (
