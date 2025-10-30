@@ -55,6 +55,7 @@ export default {
   'core.Application_state': 'Состояние Запросов',
   'core.Contact_applications': 'Запросы на добавление контактов',
   'core.Send_application': 'Отправить заявку',
+  'core.Edit_application': 'Редактировать заявку',
   'core.Create_contact_application': 'Создать заявку',
   'core.ContactExists': 'Заявка уже создана',
   'core.Containers': 'Контейнеры',
