@@ -1087,9 +1087,9 @@ const CWIssueDrawer = ({
       editable: false,
       render: (_, record) =>
         record.kiz && Array.isArray(record.kiz) ? (
-          <Flex vertical justify='center'>
+          <Flex vertical justify="center">
             {editingKey === record.key ? (
-              <Flex gap='middle' justify='center'>
+              <Flex gap="middle" justify="center">
                 <Upload
                   id="addons_add"
                   style={{ maxWidth: 400 }}
@@ -1113,17 +1113,15 @@ const CWIssueDrawer = ({
               <></>
             )}
             {record.kiz.length > 0 ? (
-              <Tooltip
-                title={`${record.kiz.join(', ')}`}
-              >
-                {`${record.kiz.join(', ')}`}
-              </Tooltip>) : <></>
-            }
+              <Tooltip title={`${record.kiz.join(', ')}`}>{`${record.kiz.join(', ')}`}</Tooltip>
+            ) : (
+              <></>
+            )}
           </Flex>
         ) : (
           <></>
         ),
-      ellipsis: true,  
+      ellipsis: true,
     },
     {
       title: 'EAN13',
@@ -1141,28 +1139,24 @@ const CWIssueDrawer = ({
       render: (_, record) => {
         const editable = isEditing(record);
         return (
-          <Flex gap='small' justify='center'>
+          <Flex gap="small" justify="center">
             {editable ? (
-              <Flex gap='small' justify='center'>
+              <Flex gap="small" justify="center">
                 <SaveOutlined
                   style={{ color: settings.primaryColor }}
                   onClick={() => save(record)}
                 />
-                <CloseOutlined
-                  style={{ color: settings.primaryColor }}
-                  onClick={cancel}  
-                />
+                <CloseOutlined style={{ color: settings.primaryColor }} onClick={cancel} />
               </Flex>
-              ) : (
-                <EditOutlined
-                  style={{ color: settings.primaryColor }}
-                  disabled={editingKey !== ''}
-                  onClick={() => edit(record)}
-                />
-              )
-            }
+            ) : (
+              <EditOutlined
+                style={{ color: settings.primaryColor }}
+                disabled={editingKey !== ''}
+                onClick={() => edit(record)}
+              />
+            )}
             {record.key.split('-')[record.key.split('-').length - 1] === '0' ? (
-              <Flex gap="small" justify='center'>
+              <Flex gap="small" justify="center">
                 <PlusCircleOutlined
                   style={{ color: settings.primaryColor }}
                   onClick={() => add_addons_row(record)}
@@ -1182,7 +1176,9 @@ const CWIssueDrawer = ({
                     }
                   }}
                 >
-                  <UploadOutlined style={{ color: settings.primaryColor, fontSize: 24, fontWeight: 900 }} />
+                  <UploadOutlined
+                    style={{ color: settings.primaryColor, fontSize: 24, fontWeight: 900 }}
+                  />
                 </Upload>
               </Flex>
             ) : (
@@ -1190,12 +1186,11 @@ const CWIssueDrawer = ({
                 style={{ color: settings.primaryColor }}
                 onClick={() => delete_addons_row(record)}
               />
-            )
-            }
+            )}
           </Flex>
-        )
+        );
       },
-    }
+    },
   ];
 
   const mergedColumns = expand_row.map((col) => {
