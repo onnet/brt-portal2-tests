@@ -217,6 +217,15 @@ const CWRemoval = (props) => {
       key: 'Canceled',
       color: 'lightyellow',
     },
+    {
+      value: 'Deleted',
+      label: formatMessage({
+        id: 'zts.AttemptToDeleteSent',
+        defaultMessage: 'Deleted',
+      }),
+      key: 'Deleted',
+      color: 'red',
+    },
   ];
 
   const DateNow = new Date();
@@ -234,6 +243,7 @@ const CWRemoval = (props) => {
         return record.application_number;
       },
       align: 'center',
+      ellipsis: true,
     },
     {
       title: formatMessage({
@@ -253,6 +263,7 @@ const CWRemoval = (props) => {
         if (new Date(a.values.date) > new Date(b.values.date)) return 1;
         return 0;
       },
+      ellipsis: true,
     },
     {
       title: formatMessage({
@@ -286,6 +297,7 @@ const CWRemoval = (props) => {
       ),
       sorter: (a, b) => a.stakeholder_name - b.stakeholder_name,
       hidden: clientShow,
+      ellipsis: true,
     },
     {
       title: formatMessage({ id: 'core.CreatedDate', defaultMessage: 'Created' }),
@@ -304,6 +316,7 @@ const CWRemoval = (props) => {
         }
       },
       align: 'center',
+      ellipsis: true,
     },
     {
       title: formatMessage({ id: 'core.LastEditDate', defaultMessage: 'Edited Date' }),
@@ -316,6 +329,7 @@ const CWRemoval = (props) => {
         ),
       sorter: (a, b) => a.modified - b.modified,
       align: 'center',
+      ellipsis: true,
     },
     {
       title: formatMessage({ id: 'core.Containers', defaultMessage: 'Containers' }),
@@ -370,6 +384,7 @@ const CWRemoval = (props) => {
         return record.values.comment;
       },
       align: 'center',
+      ellipsis: true,
     },
     {
       title: formatMessage({ id: 'core.Application_state', defaultMessage: 'State' }),
@@ -400,6 +415,7 @@ const CWRemoval = (props) => {
         if (localStatuses.length > 0) return { backgroundColor: localStatuses[0].color };
         else return { backgroundColor: 'white' };
       },
+      ellipsis: true,
     },
     {
       title: '',
@@ -413,6 +429,7 @@ const CWRemoval = (props) => {
           }}
         />
       ),
+      ellipsis: true,
     },
     {
       title: '',
@@ -433,6 +450,7 @@ const CWRemoval = (props) => {
           />
         </Tooltip>
       ),
+      ellipsis: true,
     },
   ];
 
@@ -536,6 +554,7 @@ const CWRemoval = (props) => {
                   showHeader
                   size="small"
                   scroll={{ x: true }}
+                  tableLayout={'fixed'}
                 />
               }
             />

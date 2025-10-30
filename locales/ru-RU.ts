@@ -1069,4 +1069,5 @@ export default {
   'zts.Shipped': 'Отгружен',
   'zts.Locked': 'Заблокирован',
   'zts.Canceled': 'Отменен',
+  'zts.AttemptToDeleteSent': 'Удален',
 };

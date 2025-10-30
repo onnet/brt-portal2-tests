@@ -189,6 +189,7 @@ const CWIssue = (props) => {
         return record.application_number;
       },
       align: 'center',
+      ellipsis: true,
     },
     {
       title: formatMessage({
@@ -208,6 +209,7 @@ const CWIssue = (props) => {
         if (new Date(a.values.date) > new Date(b.values.date)) return 1;
         return 0;
       },
+      ellipsis: true,
     },
     {
       title: formatMessage({
@@ -241,6 +243,7 @@ const CWIssue = (props) => {
       ),
       sorter: (a, b) => a.stakeholder_name - b.stakeholder_name,
       hidden: clientShow,
+      ellipsis: true,
     },
     {
       title: formatMessage({ id: 'core.CreatedDate', defaultMessage: 'Created' }),
@@ -259,6 +262,7 @@ const CWIssue = (props) => {
         }
       },
       align: 'center',
+      ellipsis: true,
     },
     {
       title: formatMessage({ id: 'core.LastEditDate', defaultMessage: 'Edited Date' }),
@@ -271,6 +275,7 @@ const CWIssue = (props) => {
         ),
       sorter: (a, b) => a.modified - b.modified,
       align: 'center',
+      ellipsis: true,
     },
     {
       title: formatMessage({ id: 'core.Comment', defaultMessage: 'Comment' }),
@@ -279,6 +284,7 @@ const CWIssue = (props) => {
         return record.values.comment;
       },
       align: 'center',
+      ellipsis: true,
     },
     {
       title: formatMessage({ id: 'core.Application_state', defaultMessage: 'State' }),
@@ -309,6 +315,7 @@ const CWIssue = (props) => {
         if (localStatuses.length > 0) return { backgroundColor: localStatuses[0].color };
         else return { backgroundColor: 'white' };
       },
+      ellipsis: true,
     },
     {
       title: '',
@@ -322,6 +329,7 @@ const CWIssue = (props) => {
           }}
         />
       ),
+      ellipsis: true,
     },
     {
       title: '',
@@ -342,6 +350,7 @@ const CWIssue = (props) => {
           />
         </Tooltip>
       ),
+      ellipsis: true,
     },
   ];
 

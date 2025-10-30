@@ -37,43 +37,6 @@ import { connect, useIntl } from 'umi';
 import * as XLSX from 'xlsx';
 import CWLogDrawer from './CWLogDrawer';
 
-const EditableCell = ({
-  editing,
-  dataIndex,
-  title,
-  inputType,
-  record,
-  index,
-  children,
-  ...restProps
-}) => {
-  const inputNode = inputType === 'number' ? <InputNumber /> : <Input />;
-  return (
-    <td {...restProps}>
-      {editing ? (
-        <Form.Item
-          name={dataIndex}
-          style={{ margin: 0 }}
-          rules={
-            title === 'Article_tmp'
-              ? [
-                  {
-                    required: true,
-                    message: `Please Input ${title}!`,
-                  },
-                ]
-              : []
-          }
-        >
-          {inputNode}
-        </Form.Item>
-      ) : (
-        children
-      )}
-    </td>
-  );
-};
-
 const CWIssueDrawer = ({
   requestData,
   isCWDrawerVisible,
@@ -116,12 +79,18 @@ const CWIssueDrawer = ({
   const [cwDrawerLoading, setCwDrawerLoading] = useState(false);
   const [lotsLoading, setLotsLoading] = useState(false);
   const [isApplicationRecordSelected, setIsApplicationRecordSelected] = useState(false);
-
+  articleOptions;
+  const [articleOptions, setArticleOptions] = useState([
+    {
+      key: '1',
+      value: '1',
+    },
+  ]);
+  const [kizEditing, setKizEditing] = useState([]);
   const [isBRTLotListDrawerRemovalVisible, setIsBRTLotListDrawerRemovalVisible] = useState(false);
 
   const [editingKey, setEditingKey] = useState('');
   const isEditing = (record) => record.key === editingKey;
-  const [data, setData] = useState([]);
 
   const { formatMessage } = useIntl();
 
@@ -244,6 +213,43 @@ const CWIssueDrawer = ({
     }
   }, [requestData]);
 
+  const EditableCell = ({
+    editing,
+    dataIndex,
+    title,
+    inputType,
+    record,
+    index,
+    children,
+    ...restProps
+  }) => {
+    const inputNode = inputType === 'number' ? <InputNumber /> : <Input />;
+    return (
+      <td {...restProps}>
+        {editing ? (
+          <Form.Item
+            name={dataIndex}
+            style={{ margin: 0 }}
+            rules={
+              title === 'Article_tmp'
+                ? [
+                    {
+                      required: true,
+                      message: `Please Input ${title}!`,
+                    },
+                  ]
+                : []
+            }
+          >
+            {title === 'Article' ? <Select options={articleOptions} /> : inputNode}
+          </Form.Item>
+        ) : (
+          children
+        )}
+      </td>
+    );
+  };
+
   function setLotsStateApplication(declaration) {
     setLotSelectedData([]);
     setLotSelectedDataCount(0);
@@ -351,7 +357,7 @@ const CWIssueDrawer = ({
             tnved: '',
             gtin: '',
             article: '',
-            kiz: '',
+            kiz: [],
             ean13: '',
           },
         ];
@@ -394,7 +400,7 @@ const CWIssueDrawer = ({
         row.tnved != '' ||
         row.gtin != '' ||
         row.article != '' ||
-        row.kiz != '' ||
+        kizEditing.length > 0 ||
         row.ean13 != ''
       ) {
         const newData = [...lotSelectedData];
@@ -403,6 +409,7 @@ const CWIssueDrawer = ({
           //  const item = newData[index];
           row.key = key;
           row.LotID = record.LotID;
+          row.kiz = kizEditing;
           delete row.comment;
           let indexAdv = newData[index].lotInfo.Addons.findIndex((item) => key === item.key);
           if (indexAdv < 0 && newData[index].lotInfo.Addons.length === 0) {
@@ -425,10 +432,15 @@ const CWIssueDrawer = ({
           if (index_adv < 0 && userSelectedLots[record.LotID].lotInfo.Addons.length === 0)
             index_adv = 0;
           else if (index_adv < 0) index_adv = userSelectedLots[record.LotID].lotInfo.Addons.length;
+          row.key = key;
+          row.LotID = record.LotID;
+          row.kiz = kizEditing;
+          delete row.comment;
           localUserSelectedLots[record.LotID].lotInfo.Addons[index_adv] = row;
           setUserSelectedLots(localUserSelectedLots);
           setUserSelectedLotsCount(userSelectedLotsCount + 1);
         }
+        setKizEditing([]);
         add_addons_row(record);
       } else {
         message.warning(
@@ -636,7 +648,7 @@ const CWIssueDrawer = ({
           item.tnved === '' &&
           item.gtin === '' &&
           item.article === '' &&
-          item.kiz === '' &&
+          item.kiz.length === 0 &&
           item.ean13 === '',
       );
       filteredAdv.map((item) => {
@@ -652,7 +664,7 @@ const CWIssueDrawer = ({
         tnved: '',
         gtin: '',
         article: '',
-        kiz: '',
+        kiz: [],
         ean13: '',
       });
       localLotSelected[0].lotInfo.Addons.push(newRecord);
@@ -1007,14 +1019,33 @@ const CWIssueDrawer = ({
         let newRecord = new Object();
         part.TNVed ? (newRecord.tnved = part.TNVed.toString()) : (newRecord.tnved = '');
         part.GTIN ? (newRecord.gtin = part.GTIN.toString()) : (newRecord.gtin = '');
-        part.Article ? (newRecord.article = part.Article.toString()) : (newRecord.article = '');
-        part.KIZ ? (newRecord.kiz = part.KIZ.toString()) : (newRecord.kiz = '');
+        newRecord.article = '';
+        newRecord.kiz = [];
         part.EAN13 ? (newRecord.ean13 = part.EAN13.toString()) : (newRecord.ean13 = '');
         newRecord.key = `${record.LotID}-${index}`;
         newRecord.LotID = record.LotID;
         dataArray.push(newRecord);
       });
       saveFile(record.LotID, dataArray);
+    };
+    reader.readAsArrayBuffer(file);
+  };
+
+  const readFileKiz = (file, record) => {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const workbook = XLSX.read(e.target.result, { type: 'array' });
+      // Обработка данных из workbook
+      const worksheet = workbook.Sheets[workbook.SheetNames[0]];
+      const data = XLSX.utils.sheet_to_json(worksheet);
+      console.log('KIZ: ', data);
+      const kizs = data.map((kiz) => {
+        return kiz.KIZ;
+      });
+      console.log('KIZ: ', kizs);
+      setKizEditing(kizs);
+      message.info(`File with KIZs successfully download.`);
+      //  saveFile(record.LotID, dataArray);
     };
     reader.readAsArrayBuffer(file);
   };
@@ -1042,7 +1073,37 @@ const CWIssueDrawer = ({
       title: 'KIZ',
       dataIndex: 'kiz',
       width: '15%',
-      editable: true,
+      editable: false,
+      render: (_, record) =>
+        record.kiz && Array.isArray(record.kiz) ? (
+          <Flex vertical>
+            {editingKey === record.key ? (
+              <Upload
+                id="addons_add"
+                style={{ maxWidth: 400 }}
+                showUploadList={false}
+                beforeUpload={(file) => {
+                  if (file.type !== 'application/pdf') {
+                    console.log('ItIS ', file.type);
+                    readFileKiz(file, record);
+                  } else {
+                    console.log('ItIS not XLSX', file.type);
+                    message.error(`${file.name} is not a PDF file`);
+                    return Upload.LIST_IGNORE;
+                  }
+                }}
+              >
+                <UploadOutlined style={{ color: settings.primaryColor }} />
+              </Upload>
+            ) : (
+              <></>
+            )}
+
+            {record.kiz.length > 0 ? `${record.kiz.join(', ')}` : <></>}
+          </Flex>
+        ) : (
+          <></>
+        ),
     },
     {
       title: 'EAN13',
@@ -1093,17 +1154,7 @@ const CWIssueDrawer = ({
               beforeUpload={(file) => {
                 if (file.type !== 'application/pdf') {
                   console.log('ItIS ', file.type);
-                  //    setUplPDFFile(file);
                   readFile(file, record);
-                  //  const reader = new FileReader(file);
-                  //  reader.onload = (e) => {
-                  //  const workbook = XLSX.read(e.target.result, { type: 'array' });
-                  //  // Обработка данных из workbook
-                  //  const worksheet = workbook.Sheets[workbook.SheetNames[0]];
-                  //  const data = XLSX.utils.sheet_to_json(worksheet);
-                  //  console.log(data); // Здесь data - это массив JSON объектов
-                  //  };
-                  //  reader.readAsArrayBuffer(file);
                 } else {
                   console.log('ItIS not PDF', file.type);
                   message.error(`${file.name} is not a PDF file`);
@@ -1449,7 +1500,7 @@ const CWIssueDrawer = ({
                                 addons.tnved != '' ||
                                 addons.gtin != '' ||
                                 addons.article != '' ||
-                                addons.kiz != '' ||
+                                addons.kiz.length > 0 ||
                                 addons.ean13 != ''
                               )
                                 checkedAddons.push(addons);
@@ -1467,7 +1518,7 @@ const CWIssueDrawer = ({
                               (checkedUserSelectedLots[lot].lotInfo.Addons[0].tnved === '' &&
                                 checkedUserSelectedLots[lot].lotInfo.Addons[0].gtin === '' &&
                                 checkedUserSelectedLots[lot].lotInfo.Addons[0].article === '' &&
-                                checkedUserSelectedLots[lot].lotInfo.Addons[0].kiz === '' &&
+                                checkedUserSelectedLots[lot].lotInfo.Addons[0].kiz.length === 0 &&
                                 checkedUserSelectedLots[lot].lotInfo.Addons[0].ean13 === '')
                             ) {
                               checkAddonsData = true;
