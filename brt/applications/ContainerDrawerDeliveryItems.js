@@ -158,8 +158,16 @@ const Items = (props) => {
 
   const [current, setCurrent] = useState(0);
   const [maxStepEditable, setMaxStepEditable] = useState(0);
+  const [isStepsEditable, setIsStepsEditable] = useState(true);
 
   const defineCurrentStep = () => {
+    if (selectedApplication?.selected_delivery_service) {
+      setCurrent(5);
+      setMaxStepEditable(5);
+      setIsStepsEditable(false);
+      return;
+    }
+
     console.log('defineCurrentStep current: ', current);
     console.log('defineCurrentStep applicationState: ', applicationState);
     switch (applicationState) {
@@ -187,6 +195,11 @@ const Items = (props) => {
         setCurrent(5);
         setMaxStepEditable(5);
         break;
+      case 'processing':
+        setCurrent(5);
+        setMaxStepEditable(5);
+        setIsStepsEditable(false);
+        break;
       default:
         setCurrent(0);
         setMaxStepEditable(0);
@@ -197,9 +210,14 @@ const Items = (props) => {
 
   const onStepClick = (index) => {
     // allow navigation only to previous steps (index < current) or to the same
+    if (!isStepsEditable) return;
     if (index <= maxStepEditable) {
       setCurrent(index);
     }
+  };
+
+  const stepsEditable = () => {
+    !selectedApplication?.selected_delivery_service;
   };
 
   const { token } = theme.useToken();
@@ -220,11 +238,17 @@ const Items = (props) => {
       content: <LMDeliveryStepConfirmRoute {...props} />,
     },
     {
-      title: formatMessage({ id: 'core.ManagerConfirmPrice', defaultMessage: 'Confirm price' }),
+      title: formatMessage({
+        id: 'core.ManagerConfirmPrice',
+        defaultMessage: 'Confirm price',
+      }),
       content: <LMDeliveryStepConfirmPrice {...props} />,
     },
     {
-      title: formatMessage({ id: 'core.UserConfirmPrice', defaultMessage: 'Confirm order' }),
+      title: formatMessage({
+        id: 'core.UserConfirmPrice',
+        defaultMessage: 'Confirm order',
+      }),
       content: <LMDeliveryStepConfirmOrder {...props} />,
     },
     {
@@ -552,10 +576,18 @@ const Items = (props) => {
                       </Form.Item>
                     </Space>
                     <Space direction="vertical" style={{ width: '20%' }}>
-                      {formatMessage({ id: 'core.Delivery_downtime', defaultMessage: 'Downtime' })}
+                      {formatMessage({
+                        id: 'core.Delivery_downtime',
+                        defaultMessage: 'Downtime',
+                      })}
                       <Form.Item
                         name="downtimePoint1"
-                        rules={[{ required: true, message: 'Please, enter waiting time!' }]}
+                        rules={[
+                          {
+                            required: true,
+                            message: 'Please, enter waiting time!',
+                          },
+                        ]}
                       >
                         <Select
                           options={downtimeOptions}
@@ -573,7 +605,10 @@ const Items = (props) => {
                 ) : null}
                 <Form.Item
                   name="timeStart"
-                  label={formatMessage({ id: 'core.Delivery_date', defaultMessage: 'Date/Time' })}
+                  label={formatMessage({
+                    id: 'core.Delivery_date',
+                    defaultMessage: 'Date/Time',
+                  })}
                   rules={[{ required: true, message: 'Please, enter Date/Time!' }]}
                   value={
                     timeStart !== ''
@@ -769,7 +804,12 @@ const Items = (props) => {
                         })}
                         <Form.Item
                           name="downtimePoint2"
-                          rules={[{ required: true, message: 'Please, enter waiting time!' }]}
+                          rules={[
+                            {
+                              required: true,
+                              message: 'Please, enter waiting time!',
+                            },
+                          ]}
                         >
                           <Select
                             options={downtimeOptions}
@@ -907,7 +947,12 @@ const Items = (props) => {
                         })}
                         <Form.Item
                           name="downtimePoint3"
-                          rules={[{ required: true, message: 'Please, enter waiting time!' }]}
+                          rules={[
+                            {
+                              required: true,
+                              message: 'Please, enter waiting time!',
+                            },
+                          ]}
                         >
                           <Select
                             options={downtimeOptions}
@@ -1029,10 +1074,18 @@ const Items = (props) => {
                       </Form.Item>
                     </Space>
                     <Space direction="vertical" style={{ width: '20%' }}>
-                      {formatMessage({ id: 'core.Delivery_downtime', defaultMessage: 'Downtime' })}
+                      {formatMessage({
+                        id: 'core.Delivery_downtime',
+                        defaultMessage: 'Downtime',
+                      })}
                       <Form.Item
                         name="downtimePoint4"
-                        rules={[{ required: true, message: 'Please, enter waiting time!' }]}
+                        rules={[
+                          {
+                            required: true,
+                            message: 'Please, enter waiting time!',
+                          },
+                        ]}
                       >
                         <Select
                           options={downtimeOptions}
@@ -1085,7 +1138,13 @@ const Items = (props) => {
                           key={s.title}
                           title={s.title}
                           onClick={() => onStepClick(i)}
-                          style={{ cursor: i <= maxStepEditable ? 'pointer' : 'default' }}
+                          style={{
+                            cursor: isStepsEditable
+                              ? i <= maxStepEditable
+                                ? 'pointer'
+                                : 'default'
+                              : 'default',
+                          }}
                         />
                       ))}
                     </Steps>
