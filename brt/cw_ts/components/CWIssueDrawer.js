@@ -87,6 +87,7 @@ const CWIssueDrawer = ({
     },
   ]);
   const [kizEditing, setKizEditing] = useState([]);
+  const [kizEditingFileName, setKizEditingFileName] = useState('');
   const [isBRTLotListDrawerRemovalVisible, setIsBRTLotListDrawerRemovalVisible] = useState(false);
 
   const [editingKey, setEditingKey] = useState('');
@@ -389,6 +390,8 @@ const CWIssueDrawer = ({
 
   const cancel = () => {
     setEditingKey('');
+    setKizEditing([]);
+    setKizEditingFileName('');
   };
 
   const save = async (record) => {
@@ -441,6 +444,7 @@ const CWIssueDrawer = ({
           setUserSelectedLotsCount(userSelectedLotsCount + 1);
         }
         setKizEditing([]);
+        setKizEditingFileName('');
         add_addons_row(record);
       } else {
         message.warning(
@@ -704,6 +708,8 @@ const CWIssueDrawer = ({
       setUserSelectedLots(localUserSelectedLots);
       setUserSelectedLotsCount(userSelectedLotsCount + 1);
     }
+    setKizEditing([]);
+    setKizEditingFileName('');
   };
 
   const columns_lots = [
@@ -1043,7 +1049,9 @@ const CWIssueDrawer = ({
         return kiz.KIZ;
       });
       console.log('KIZ: ', kizs);
+      console.log('KIZ File: ', file);
       setKizEditing(kizs);
+      setKizEditingFileName(file.name);
       message.info(`File with KIZs successfully download.`);
       //  saveFile(record.LotID, dataArray);
     };
@@ -1054,124 +1062,140 @@ const CWIssueDrawer = ({
     {
       title: 'TNVed',
       dataIndex: 'tnved',
-      width: '25%',
       editable: true,
+      align: 'center',
+      ellipsis: true,
     },
     {
       title: 'GTIN',
       dataIndex: 'gtin',
-      width: '15%',
       editable: true,
+      align: 'center',
+      ellipsis: true,
     },
     {
       title: 'Article',
       dataIndex: 'article',
-      width: '40%',
       editable: true,
+      align: 'center',
+      ellipsis: true,
     },
     {
       title: 'KIZ',
       dataIndex: 'kiz',
-      width: '15%',
+      align: 'center',
       editable: false,
       render: (_, record) =>
         record.kiz && Array.isArray(record.kiz) ? (
-          <Flex vertical>
+          <Flex vertical justify='center'>
             {editingKey === record.key ? (
-              <Upload
-                id="addons_add"
-                style={{ maxWidth: 400 }}
-                showUploadList={false}
-                beforeUpload={(file) => {
-                  if (file.type !== 'application/pdf') {
-                    console.log('ItIS ', file.type);
-                    readFileKiz(file, record);
-                  } else {
-                    console.log('ItIS not XLSX', file.type);
-                    message.error(`${file.name} is not a PDF file`);
-                    return Upload.LIST_IGNORE;
-                  }
-                }}
-              >
-                <UploadOutlined style={{ color: settings.primaryColor }} />
-              </Upload>
+              <Flex gap='middle' justify='center'>
+                <Upload
+                  id="addons_add"
+                  style={{ maxWidth: 400 }}
+                  showUploadList={false}
+                  beforeUpload={(file) => {
+                    if (file.type !== 'application/pdf') {
+                      console.log('ItIS ', file.type);
+                      readFileKiz(file, record);
+                    } else {
+                      console.log('ItIS not XLSX', file.type);
+                      message.error(`${file.name} is not a PDF file`);
+                      return Upload.LIST_IGNORE;
+                    }
+                  }}
+                >
+                  <UploadOutlined style={{ color: settings.primaryColor }} />
+                </Upload>
+                {kizEditingFileName}
+              </Flex>
             ) : (
               <></>
             )}
-
-            {record.kiz.length > 0 ? `${record.kiz.join(', ')}` : <></>}
+            {record.kiz.length > 0 ? (
+              <Tooltip
+                title={`${record.kiz.join(', ')}`}
+              >
+                {`${record.kiz.join(', ')}`}
+              </Tooltip>) : <></>
+            }
           </Flex>
         ) : (
           <></>
         ),
+      ellipsis: true,  
     },
     {
       title: 'EAN13',
       dataIndex: 'ean13',
-      width: '40%',
       editable: true,
+      align: 'center',
+      ellipsis: true,
     },
     {
       title: '',
       dataIndex: 'operation',
+      align: 'center',
+      width: '120px',
       hidden: selectedApplication?.id,
       render: (_, record) => {
         const editable = isEditing(record);
-        return editable ? (
-          <span>
-            <SaveOutlined
-              style={{ color: settings.primaryColor, marginLeft: '1em' }}
-              onClick={() => save(record)}
-            />
-            <Popconfirm title="Sure to cancel?" onConfirm={cancel}>
-              <CloseOutlined style={{ color: settings.primaryColor, marginLeft: '1em' }} />
-            </Popconfirm>
-          </span>
-        ) : (
-          <EditOutlined
-            style={{ color: settings.primaryColor, marginLeft: '1em' }}
-            disabled={editingKey !== ''}
-            onClick={() => edit(record)}
-          />
-        );
-      },
-    },
-    {
-      title: '',
-      dataIndex: 'add',
-      hidden: selectedApplication?.id,
-      render: (_, record) =>
-        record.key.split('-')[record.key.split('-').length - 1] === '0' ? (
-          <Flex gap="middle">
-            <PlusCircleOutlined
-              style={{ color: settings.primaryColor }}
-              onClick={() => add_addons_row(record)}
-            />
-            <Upload
-              id="addons_add"
-              style={{ maxWidth: 400 }}
-              showUploadList={false}
-              beforeUpload={(file) => {
-                if (file.type !== 'application/pdf') {
-                  console.log('ItIS ', file.type);
-                  readFile(file, record);
-                } else {
-                  console.log('ItIS not PDF', file.type);
-                  message.error(`${file.name} is not a PDF file`);
-                  return Upload.LIST_IGNORE;
-                }
-              }}
-            >
-              <UploadOutlined style={{ color: settings.primaryColor }} />
-            </Upload>
+        return (
+          <Flex gap='small' justify='center'>
+            {editable ? (
+              <Flex gap='small' justify='center'>
+                <SaveOutlined
+                  style={{ color: settings.primaryColor }}
+                  onClick={() => save(record)}
+                />
+                <CloseOutlined
+                  style={{ color: settings.primaryColor }}
+                  onClick={cancel}  
+                />
+              </Flex>
+              ) : (
+                <EditOutlined
+                  style={{ color: settings.primaryColor }}
+                  disabled={editingKey !== ''}
+                  onClick={() => edit(record)}
+                />
+              )
+            }
+            {record.key.split('-')[record.key.split('-').length - 1] === '0' ? (
+              <Flex gap="small" justify='center'>
+                <PlusCircleOutlined
+                  style={{ color: settings.primaryColor }}
+                  onClick={() => add_addons_row(record)}
+                />
+                <Upload
+                  id="addons_add"
+                  style={{ maxWidth: 400 }}
+                  showUploadList={false}
+                  beforeUpload={(file) => {
+                    if (file.type !== 'application/pdf') {
+                      console.log('ItIS ', file.type);
+                      readFile(file, record);
+                    } else {
+                      console.log('ItIS not PDF', file.type);
+                      message.error(`${file.name} is not a PDF file`);
+                      return Upload.LIST_IGNORE;
+                    }
+                  }}
+                >
+                  <UploadOutlined style={{ color: settings.primaryColor, fontSize: 24, fontWeight: 900 }} />
+                </Upload>
+              </Flex>
+            ) : (
+              <DeleteOutlined
+                style={{ color: settings.primaryColor }}
+                onClick={() => delete_addons_row(record)}
+              />
+            )
+            }
           </Flex>
-        ) : (
-          <DeleteOutlined
-            style={{ color: settings.primaryColor, marginLeft: '1em' }}
-            onClick={() => delete_addons_row(record)}
-          />
-        ),
-    },
+        )
+      },
+    }
   ];
 
   const mergedColumns = expand_row.map((col) => {
