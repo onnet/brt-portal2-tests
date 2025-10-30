@@ -217,6 +217,15 @@ const CWRemoval = (props) => {
       key: 'Canceled',
       color: 'lightyellow',
     },
+    {
+      value: 'Deleted',
+      label: formatMessage({
+        id: 'zts.AttemptToDeleteSent',
+        defaultMessage: 'Deleted',
+      }),
+      key: 'Deleted',
+      color: 'red',
+    },
   ];
 
   const DateNow = new Date();

@@ -1142,4 +1142,5 @@ export default {
   'zts.Shipped': 'Shipped',
   'zts.Locked': 'Locked',
   'zts.Canceled': 'Canceled',
+  'zts.AttemptToDeleteSent': 'Deleted',
 };

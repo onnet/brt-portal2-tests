@@ -35,6 +35,7 @@ import { Fragment, useEffect, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
 import * as XLSX from 'xlsx';
+import CWLogDrawer from './CWLogDrawer';
 
 const CWIssueDrawer = ({
   requestData,
@@ -77,11 +78,14 @@ const CWIssueDrawer = ({
   const [selectedApplicationCount, setSelectedApplicationCount] = useState(0);
   const [cwDrawerLoading, setCwDrawerLoading] = useState(false);
   const [lotsLoading, setLotsLoading] = useState(false);
-  const [isApplicationRecordSelected, setIsApplicationRecordSelected] = useState(false);articleOptions
-  const [articleOptions, setArticleOptions] = useState([{
-    key: '1',
-    value: '1',
-  }]);
+  const [isApplicationRecordSelected, setIsApplicationRecordSelected] = useState(false);
+  articleOptions;
+  const [articleOptions, setArticleOptions] = useState([
+    {
+      key: '1',
+      value: '1',
+    },
+  ]);
   const [kizEditing, setKizEditing] = useState([]);
   const [isBRTLotListDrawerRemovalVisible, setIsBRTLotListDrawerRemovalVisible] = useState(false);
 
@@ -237,11 +241,7 @@ const CWIssueDrawer = ({
                 : []
             }
           >
-            {title === 'Article' ?
-              <Select options={articleOptions} />
-              :
-              inputNode
-            }
+            {title === 'Article' ? <Select options={articleOptions} /> : inputNode}
           </Form.Item>
         ) : (
           children
@@ -1016,17 +1016,16 @@ const CWIssueDrawer = ({
       let dataArray = new Array();
       data.map((part, index) => {
         //  {TNVed: 1, GTIN: 2, Article: 3, KIZ: 4, EAN13: 5, …}
-          let newRecord = new Object();
-          part.TNVed ? newRecord.tnved = part.TNVed.toString() : newRecord.tnved = '';
-          part.GTIN ? newRecord.gtin = part.GTIN.toString() : newRecord.gtin = '';
-          newRecord.article = '';
-          newRecord.kiz = [];
-          part.EAN13 ? newRecord.ean13 = part.EAN13.toString() : newRecord.ean13 = '';
-          newRecord.key = `${record.LotID}-${index}`;
-          newRecord.LotID = record.LotID;
-          dataArray.push(newRecord);
-        }
-      )
+        let newRecord = new Object();
+        part.TNVed ? (newRecord.tnved = part.TNVed.toString()) : (newRecord.tnved = '');
+        part.GTIN ? (newRecord.gtin = part.GTIN.toString()) : (newRecord.gtin = '');
+        newRecord.article = '';
+        newRecord.kiz = [];
+        part.EAN13 ? (newRecord.ean13 = part.EAN13.toString()) : (newRecord.ean13 = '');
+        newRecord.key = `${record.LotID}-${index}`;
+        newRecord.LotID = record.LotID;
+        dataArray.push(newRecord);
+      });
       saveFile(record.LotID, dataArray);
     };
     reader.readAsArrayBuffer(file);
@@ -1040,15 +1039,13 @@ const CWIssueDrawer = ({
       const worksheet = workbook.Sheets[workbook.SheetNames[0]];
       const data = XLSX.utils.sheet_to_json(worksheet);
       console.log('KIZ: ', data);
-      const kizs = data.map(
-        kiz => {
-          return kiz.KIZ;
-        }
-      );
+      const kizs = data.map((kiz) => {
+        return kiz.KIZ;
+      });
       console.log('KIZ: ', kizs);
       setKizEditing(kizs);
       message.info(`File with KIZs successfully download.`);
-    //  saveFile(record.LotID, dataArray);
+      //  saveFile(record.LotID, dataArray);
     };
     reader.readAsArrayBuffer(file);
   };
@@ -1077,11 +1074,11 @@ const CWIssueDrawer = ({
       dataIndex: 'kiz',
       width: '15%',
       editable: false,
-      render: (_, record) => (
-        record.kiz && Array.isArray(record.kiz) ?
-          (<Flex vertical>
-            {editingKey === record.key ?
-              (<Upload
+      render: (_, record) =>
+        record.kiz && Array.isArray(record.kiz) ? (
+          <Flex vertical>
+            {editingKey === record.key ? (
+              <Upload
                 id="addons_add"
                 style={{ maxWidth: 400 }}
                 showUploadList={false}
@@ -1096,20 +1093,17 @@ const CWIssueDrawer = ({
                   }
                 }}
               >
-                <UploadOutlined
-                  style={{ color: settings.primaryColor }}
-                />
-              </Upload>)
-              : (<></>)
-            }
-              
-        {record.kiz.length > 0 ?
-          `${record.kiz.join(', ')}`
-          : (<></>)
-        }
-        </Flex>)
-        : (<></>)
-      )
+                <UploadOutlined style={{ color: settings.primaryColor }} />
+              </Upload>
+            ) : (
+              <></>
+            )}
+
+            {record.kiz.length > 0 ? `${record.kiz.join(', ')}` : <></>}
+          </Flex>
+        ) : (
+          <></>
+        ),
     },
     {
       title: 'EAN13',
@@ -1160,7 +1154,7 @@ const CWIssueDrawer = ({
               beforeUpload={(file) => {
                 if (file.type !== 'application/pdf') {
                   console.log('ItIS ', file.type);
-                    readFile(file, record);
+                  readFile(file, record);
                 } else {
                   console.log('ItIS not PDF', file.type);
                   message.error(`${file.name} is not a PDF file`);
