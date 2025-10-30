@@ -284,13 +284,7 @@ const TransportServices = (props) => {
   ]);
 
   const closeApplication = (application) => {
-    //  applicationDataBag.account_id = application.account_id;
-    //  ['in_work', 'commited', 'processing', 'success', 'closed', 'canceled'];
-    //  applicationDataBag.application_state = 'closed';
-    //  applicationDataBag.all_data.container = selectedApplication.all_data.container;
     console.log('Close applicationDataBag: ', application);
-    //  if (applicationDataBag.containers.length > 0) applicationDataBag.containers[0].income = income;
-    //  if (applicationDataBag.cargoes.length > 0) applicationDataBag.cargoes[0].income = income;
     zbrtLastMileDeliveryApplication({
       account_id: application.account_id,
       application_id: application.id,
@@ -447,8 +441,8 @@ const TransportServices = (props) => {
         <Flex>
           <Tooltip
             title={formatMessage({
-              id: 'core.transport_services.TTEditAddresses',
-              defaultMessage: 'Edit addresses',
+              id: 'core.Edit_application',
+              defaultMessage: 'Edit application',
             })}
           >
             <EditOutlined
@@ -534,7 +528,6 @@ const TransportServices = (props) => {
                 defaultMessage: 'Are you ',
               })}
               onConfirm={() => closeApplication(record)}
-              //    onCancel={cancel}
               okText={formatMessage({
                 id: 'core.transport_services.Close',
                 defaultMessage: 'Yes, Close!',
@@ -546,9 +539,6 @@ const TransportServices = (props) => {
             >
               <CloseCircleOutlined
                 style={{ color: settings.primaryColor, marginLeft: '1em' }}
-                //  onClick={() => {
-                //    closeApplication(record)
-                //  }}
                 hidden={
                   record.chombo_last_status !== 'FINISHED' || record.application_state === 'closed'
                 }

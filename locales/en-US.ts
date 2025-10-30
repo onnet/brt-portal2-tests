@@ -59,6 +59,7 @@ export default {
   'core.Containers': 'Containers',
   'core.Application_state': 'State',
   'core.Contact_applications': 'Contact applications',
+  'core.Edit_application': 'Edit application',
   'core.Send_application': 'Send application',
   'core.Create_contact_application': 'Create application',
   'core.ContactExists': 'Contact Application Exists',
