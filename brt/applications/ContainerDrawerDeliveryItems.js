@@ -35,8 +35,8 @@ import LMDeliveryStepConfirmPrice from './LMDeliveryStepConfirmPrice';
 import LMDeliveryStepConfirmRoute from './LMDeliveryStepConfirmRoute';
 import LMDeliveryStepConfirmWeight from './LMDeliveryStepConfirmWeight';
 import LMDeliveryStepDeliveryOrder from './LMDeliveryStepDeliveryOrder';
-import LMDeliveryStepDeliveryOrderInProgress from './LMDeliveryStepDeliveryOrderInProgress';
 import LMDeliveryStepDeliveryOrderFinished from './LMDeliveryStepDeliveryOrderFinished';
+import LMDeliveryStepDeliveryOrderInProgress from './LMDeliveryStepDeliveryOrderInProgress';
 
 const Items = (props) => {
   console.log(props);
