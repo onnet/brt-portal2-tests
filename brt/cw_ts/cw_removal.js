@@ -6,7 +6,7 @@ import { cardProps } from '@/pages/brt-portal/utils/props';
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import { InfoCircleOutlined, PlusCircleOutlined, ZoomInOutlined } from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
-import { App, Button, Card, DatePicker, Flex, Radio, Table, Tooltip } from 'antd';
+import { App, Button, Card, DatePicker, Radio, Table, Tooltip } from 'antd';
 import dayjs from 'dayjs';
 import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
@@ -223,7 +223,7 @@ const CWRemoval = (props) => {
         id: 'zts.AttemptToDeleteSent',
         defaultMessage: 'Deleted',
       }),
-      key: 'Deleted',
+      key: 'attempt_to_delete_sent',
       color: 'red',
     },
   ];
@@ -355,25 +355,31 @@ const CWRemoval = (props) => {
     {
       title: formatMessage({ id: 'zts.DeclarationLots', defaultMessage: 'Declaration/Lots' }),
       key: 'declaration',
-      render: (text, record) =>
-        record.declaration && record.lots ? (
-          <Flex vertical gap="small">
-            <div>{record.declaration}</div>
-            <Flex justify="center">
-              {Object.keys(record.lots).map((lot, index) => {
-                const lotSplit = lot.split('-');
-                if (lotSplit.length === 3) {
-                  const decl = lotSplit[1];
-                  return <>{index === 0 ? lotSplit[2] : `, ${lotSplit[2]}`}</>;
-                } else {
-                  return <>{index === 0 ? lot : `, ${lot}`}</>;
-                }
-              })}
-            </Flex>
-          </Flex>
-        ) : (
-          <></>
-        ),
+      render: (text, record) => {
+        if (record.declaration && record.lots) {
+          let out = '';
+          const declar = record.declaration.split('/');
+          Object.keys(record.lots).map((lot, index) => {
+            const lotSplit = lot.split('-');
+            if (lotSplit.length === 3) {
+              const decl = lotSplit[1];
+              out += index === 0 ? lotSplit[2] : `, ${lotSplit[2]}`;
+            } else {
+              out += index === 0 ? lot : `, ${lot}`;
+            }
+          });
+          return (
+            <Tooltip
+              title={`${declar[2] ? declar[2] : record.declaration} / ${out}`}
+              placement="topLeft"
+            >
+              {declar[2] ? declar[2] : record.declaration}
+              <br />
+              {out}
+            </Tooltip>
+          );
+        }
+      },
       align: 'center',
       ellipsis: true,
     },
