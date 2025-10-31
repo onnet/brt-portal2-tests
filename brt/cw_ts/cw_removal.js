@@ -134,7 +134,7 @@ const CWRemoval = (props) => {
         defaultMessage: 'For_execution',
       }),
       key: 'For_execution',
-      color: 'lightyellow',
+      color: 'lightgray',
     },
     {
       value: 'Planned_in_part',
@@ -143,7 +143,7 @@ const CWRemoval = (props) => {
         defaultMessage: 'Planned in part',
       }),
       key: 'Planned_in_part',
-      color: 'lightyellow',
+      color: 'lightgray',
     },
     {
       value: 'Planned',
@@ -152,7 +152,7 @@ const CWRemoval = (props) => {
         defaultMessage: 'Planned',
       }),
       key: 'Planned',
-      color: 'lightyellow',
+      color: 'lightgray',
     },
     {
       value: 'Ready_for_picking',
@@ -161,7 +161,7 @@ const CWRemoval = (props) => {
         defaultMessage: 'Ready for picking',
       }),
       key: 'Ready_for_picking',
-      color: 'lightyellow',
+      color: 'lightgreen',
     },
     {
       value: 'Picking_available',
@@ -170,7 +170,7 @@ const CWRemoval = (props) => {
         defaultMessage: 'Picking available',
       }),
       key: 'Picking_available',
-      color: 'lightyellow',
+      color: 'lightgreen',
     },
     {
       value: 'Picking_in_progress',
@@ -179,7 +179,7 @@ const CWRemoval = (props) => {
         defaultMessage: 'Picking in progress',
       }),
       key: 'Picking_in_progress',
-      color: 'lightyellow',
+      color: 'lightgreen',
     },
     {
       value: 'Ready_for_shipping',
@@ -188,7 +188,7 @@ const CWRemoval = (props) => {
         defaultMessage: 'Ready for shipping',
       }),
       key: 'Ready_for_shipping',
-      color: 'lightyellow',
+      color: 'green',
     },
     {
       value: 'Shipped',
@@ -197,7 +197,7 @@ const CWRemoval = (props) => {
         defaultMessage: 'Shipped',
       }),
       key: 'Shipped',
-      color: 'lightyellow',
+      color: 'darkgreen',
     },
     {
       value: 'Locked',
@@ -206,7 +206,7 @@ const CWRemoval = (props) => {
         defaultMessage: 'Locked',
       }),
       key: 'Locked',
-      color: 'lightyellow',
+      color: 'red',
     },
     {
       value: 'Canceled',
@@ -215,7 +215,7 @@ const CWRemoval = (props) => {
         defaultMessage: 'Canceled',
       }),
       key: 'Canceled',
-      color: 'lightyellow',
+      color: 'red',
     },
     {
       value: 'Deleted',
@@ -468,8 +468,8 @@ const CWRemoval = (props) => {
           brt_child_account.data
             ? brt_child_account.data.mdm_stakeholder.name
             : formatMessage({
-                id: 'core.CustomsWarehouse',
-                defaultMessage: 'Сustoms Warehouse',
+                id: 'core.CustomsWarehouseRemoval',
+                defaultMessage: 'Сustoms Warehouse Removal',
               })
         }
         subTitle={
@@ -477,8 +477,8 @@ const CWRemoval = (props) => {
             <>
               <span style={{ paddingRight: '0.7em' }}>
                 {formatMessage({
-                  id: 'core.CustomsWarehouse',
-                  defaultMessage: 'Сustoms Warehouse',
+                  id: 'core.CustomsWarehouseRemoval',
+                  defaultMessage: 'Сustoms Warehouse Removal',
                 })}
               </span>
               <PageContainerSubTitle />

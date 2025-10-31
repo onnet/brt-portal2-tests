@@ -453,6 +453,9 @@ export default {
   'core.Upload_sign_dov_sign': 'Подписать в браузере',
   'core.Upload_sign_dov_file': 'Загрузить подпись',
   'core.CustomsWarehouse': 'Запросы на таможенный склад',
+  'core.CustomsWarehousePlacement': 'Запросы на ввоз на таможенный склад',
+  'core.CustomsWarehouseRemoval': 'Запросы на вывоз с таможенного склада',
+  'core.CustomsWarehouseIssue': 'Запросы на временную выдачу с таможенного склада',
   'core.customs_warehouse.confirm_error':
     'Вы должны подтвердить достоверность предоставленных данных.',
   'core.customs_warehouse.data_processing_confirm_error':
