@@ -36,6 +36,7 @@ import LMDeliveryStepConfirmRoute from './LMDeliveryStepConfirmRoute';
 import LMDeliveryStepConfirmWeight from './LMDeliveryStepConfirmWeight';
 import LMDeliveryStepDeliveryOrder from './LMDeliveryStepDeliveryOrder';
 import LMDeliveryStepDeliveryOrderInProgress from './LMDeliveryStepDeliveryOrderInProgress';
+import LMDeliveryStepDeliveryOrderFinished from './LMDeliveryStepDeliveryOrderFinished';
 
 const Items = (props) => {
   console.log(props);
@@ -200,6 +201,11 @@ const Items = (props) => {
         setMaxStepEditable(5);
         setIsStepsEditable(false);
         break;
+      case 'application_finished':
+        setCurrent(5);
+        setMaxStepEditable(6);
+        setIsStepsEditable(false);
+        break;
       default:
         setCurrent(0);
         setMaxStepEditable(0);
@@ -267,6 +273,18 @@ const Items = (props) => {
       }),
       content: (
         <LMDeliveryStepDeliveryOrderInProgress
+          sesctedApplicationId={selectedApplication?.id}
+          {...props}
+        />
+      ),
+    },
+    {
+      title: formatMessage({
+        id: 'core.transport_services.Request_finished',
+        defaultMessage: 'Request is completed',
+      }),
+      content: (
+        <LMDeliveryStepDeliveryOrderFinished
           sesctedApplicationId={selectedApplication?.id}
           {...props}
         />

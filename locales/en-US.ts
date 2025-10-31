@@ -651,6 +651,7 @@ export default {
   'core.transport_services.canceled': 'Canceled',
   'core.transport_services.deleted': 'Deleted',
   'core.transport_services.Request_in_propgress': 'Request in propgress',
+  'core.transport_services.Request_finished': 'Request is completed',
   'core.delivery.start_point': 'Container delivery address',
   'core.delivery.middle_point_1': 'Unloading/loading address of cargo',
   'core.delivery.middle_point_2': 'Unloading/loading address of cargo',
