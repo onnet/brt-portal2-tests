@@ -316,18 +316,20 @@ const CWIssueDrawer = ({
             return goodsum;
           });
           let articles = new Set();
-          lot.GroupDescription = lot.GroupDescription.map((gooddescr, index) => {
-            if (selectedApplication?.id && selectedApplication?.lots[lot.LotID]) {
-              gooddescr.key = Object.keys(selectedApplication?.lots[lot.LotID])[0];
-            } else {
-            //  const Rand = Math.random();
-              gooddescr.key = index;
-            }
-            const article = gooddescr.GoodsGroupInformation?.GoodsMarking;
-            if(article) articles.add(article);
-            return gooddescr;
-          });
-          lot.articles = articles;
+          if (lot.GroupDescription) {
+            lot.GroupDescription = lot.GroupDescription.map((gooddescr, index) => {
+              if (selectedApplication?.id && selectedApplication?.lots[lot.LotID]) {
+                gooddescr.key = Object.keys(selectedApplication?.lots[lot.LotID])[0];
+              } else {
+                //  const Rand = Math.random();
+                gooddescr.key = index;
+              }
+              const article = gooddescr.GoodsGroupInformation?.GoodsMarking;
+              if (article) articles.add(article);
+              return gooddescr;
+            });
+            lot.articles = articles;
+          }
           return lot;
         });
         setAllLotsData(newData);
@@ -392,15 +394,15 @@ const CWIssueDrawer = ({
       ean13: record.ean13,
       ...record,
     });
-    const lot = lotSelectedData.filter(lot => record.LotID === lot.LotID);
-    if(lot[0].articles) {
+    const lot = lotSelectedData.filter((lot) => record.LotID === lot.LotID);
+    if (lot[0].articles) {
       let articles = new Array();
-      lot[0].articles.forEach(article => {
+      lot[0].articles.forEach((article) => {
         articles.push({
           key: article,
           value: article,
-        })
-      })
+        });
+      });
       setArticleOptions(articles);
     }
     setEditingKey(record.key);
@@ -1196,9 +1198,7 @@ const CWIssueDrawer = ({
                     }
                   }}
                 >
-                  <UploadOutlined
-                    style={{ color: settings.primaryColor, fontSize: 24, fontWeight: 900 }}
-                  />
+                  <UploadOutlined style={{ color: settings.primaryColor }} />
                 </Upload>
               </Flex>
             ) : (

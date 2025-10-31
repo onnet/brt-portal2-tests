@@ -259,8 +259,7 @@ const TransportServicesDrawerData = (props) => {
 
   return (
     <Card hoverable className={styles.card} {...cardProps}>
-      {selectedContainer.delivery?.name ||
-      selectedContainer.chombo_last_status === 'SEND_ERROR' ? (
+      {selectedContainer.delivery?.name || selectedContainer.chombo_last_status === 'SEND_ERROR' ? (
         <Flex vertical>
           {/*  <ReactJson src={deliveryData} /> */}
           <Form
