@@ -6,7 +6,7 @@ import { cardProps } from '@/pages/brt-portal/utils/props';
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import { InfoCircleOutlined, PlusCircleOutlined, ZoomInOutlined } from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
-import { App, Button, Card, DatePicker, Flex, Radio, Table, Tooltip } from 'antd';
+import { App, Button, Card, DatePicker, Radio, Table, Tooltip } from 'antd';
 import dayjs from 'dayjs';
 import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
@@ -134,7 +134,7 @@ const CWRemoval = (props) => {
         defaultMessage: 'For_execution',
       }),
       key: 'For_execution',
-      color: 'lightyellow',
+      color: 'lightgray',
     },
     {
       value: 'Planned_in_part',
@@ -143,7 +143,7 @@ const CWRemoval = (props) => {
         defaultMessage: 'Planned in part',
       }),
       key: 'Planned_in_part',
-      color: 'lightyellow',
+      color: 'lightgray',
     },
     {
       value: 'Planned',
@@ -152,7 +152,7 @@ const CWRemoval = (props) => {
         defaultMessage: 'Planned',
       }),
       key: 'Planned',
-      color: 'lightyellow',
+      color: 'lightgray',
     },
     {
       value: 'Ready_for_picking',
@@ -161,7 +161,7 @@ const CWRemoval = (props) => {
         defaultMessage: 'Ready for picking',
       }),
       key: 'Ready_for_picking',
-      color: 'lightyellow',
+      color: 'lightgreen',
     },
     {
       value: 'Picking_available',
@@ -170,7 +170,7 @@ const CWRemoval = (props) => {
         defaultMessage: 'Picking available',
       }),
       key: 'Picking_available',
-      color: 'lightyellow',
+      color: 'lightgreen',
     },
     {
       value: 'Picking_in_progress',
@@ -179,7 +179,7 @@ const CWRemoval = (props) => {
         defaultMessage: 'Picking in progress',
       }),
       key: 'Picking_in_progress',
-      color: 'lightyellow',
+      color: 'lightgreen',
     },
     {
       value: 'Ready_for_shipping',
@@ -188,7 +188,7 @@ const CWRemoval = (props) => {
         defaultMessage: 'Ready for shipping',
       }),
       key: 'Ready_for_shipping',
-      color: 'lightyellow',
+      color: 'green',
     },
     {
       value: 'Shipped',
@@ -197,7 +197,7 @@ const CWRemoval = (props) => {
         defaultMessage: 'Shipped',
       }),
       key: 'Shipped',
-      color: 'lightyellow',
+      color: 'darkgreen',
     },
     {
       value: 'Locked',
@@ -206,7 +206,7 @@ const CWRemoval = (props) => {
         defaultMessage: 'Locked',
       }),
       key: 'Locked',
-      color: 'lightyellow',
+      color: 'red',
     },
     {
       value: 'Canceled',
@@ -215,7 +215,7 @@ const CWRemoval = (props) => {
         defaultMessage: 'Canceled',
       }),
       key: 'Canceled',
-      color: 'lightyellow',
+      color: 'red',
     },
     {
       value: 'Deleted',
@@ -223,7 +223,7 @@ const CWRemoval = (props) => {
         id: 'zts.AttemptToDeleteSent',
         defaultMessage: 'Deleted',
       }),
-      key: 'Deleted',
+      key: 'attempt_to_delete_sent',
       color: 'red',
     },
   ];
@@ -355,25 +355,31 @@ const CWRemoval = (props) => {
     {
       title: formatMessage({ id: 'zts.DeclarationLots', defaultMessage: 'Declaration/Lots' }),
       key: 'declaration',
-      render: (text, record) =>
-        record.declaration && record.lots ? (
-          <Flex vertical gap="small">
-            <div>{record.declaration}</div>
-            <Flex justify="center">
-              {Object.keys(record.lots).map((lot, index) => {
-                const lotSplit = lot.split('-');
-                if (lotSplit.length === 3) {
-                  const decl = lotSplit[1];
-                  return <>{index === 0 ? lotSplit[2] : `, ${lotSplit[2]}`}</>;
-                } else {
-                  return <>{index === 0 ? lot : `, ${lot}`}</>;
-                }
-              })}
-            </Flex>
-          </Flex>
-        ) : (
-          <></>
-        ),
+      render: (text, record) => {
+        if (record.declaration && record.lots) {
+          let out = '';
+          const declar = record.declaration.split('/');
+          Object.keys(record.lots).map((lot, index) => {
+            const lotSplit = lot.split('-');
+            if (lotSplit.length === 3) {
+              const decl = lotSplit[1];
+              out += index === 0 ? lotSplit[2] : `, ${lotSplit[2]}`;
+            } else {
+              out += index === 0 ? lot : `, ${lot}`;
+            }
+          });
+          return (
+            <Tooltip
+              title={`${declar[2] ? declar[2] : record.declaration} / ${out}`}
+              placement="topLeft"
+            >
+              {declar[2] ? declar[2] : record.declaration}
+              <br />
+              {out}
+            </Tooltip>
+          );
+        }
+      },
       align: 'center',
       ellipsis: true,
     },
@@ -462,8 +468,8 @@ const CWRemoval = (props) => {
           brt_child_account.data
             ? brt_child_account.data.mdm_stakeholder.name
             : formatMessage({
-                id: 'core.CustomsWarehouse',
-                defaultMessage: 'Сustoms Warehouse',
+                id: 'core.CustomsWarehouseRemoval',
+                defaultMessage: 'Сustoms Warehouse Removal',
               })
         }
         subTitle={
@@ -471,8 +477,8 @@ const CWRemoval = (props) => {
             <>
               <span style={{ paddingRight: '0.7em' }}>
                 {formatMessage({
-                  id: 'core.CustomsWarehouse',
-                  defaultMessage: 'Сustoms Warehouse',
+                  id: 'core.CustomsWarehouseRemoval',
+                  defaultMessage: 'Сustoms Warehouse Removal',
                 })}
               </span>
               <PageContainerSubTitle />

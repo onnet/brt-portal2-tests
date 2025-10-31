@@ -362,8 +362,8 @@ const CWIssue = (props) => {
           brt_child_account.data
             ? brt_child_account.data.mdm_stakeholder.name
             : formatMessage({
-                id: 'core.CustomsWarehouse',
-                defaultMessage: 'Сustoms Warehouse',
+                id: 'core.CustomsWarehouseIssue',
+                defaultMessage: 'Сustoms Warehouse Issue',
               })
         }
         subTitle={
@@ -371,8 +371,8 @@ const CWIssue = (props) => {
             <>
               <span style={{ paddingRight: '0.7em' }}>
                 {formatMessage({
-                  id: 'core.CustomsWarehouse',
-                  defaultMessage: 'Сustoms Warehouse',
+                  id: 'core.CustomsWarehouseIssue',
+                  defaultMessage: 'Сustoms Warehouse Issue',
                 })}
               </span>
               <PageContainerSubTitle />

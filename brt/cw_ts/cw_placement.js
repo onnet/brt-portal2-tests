@@ -286,6 +286,7 @@ const CWPlacement = (props) => {
         if (new Date(a.values.date) > new Date(b.values.date)) return 1;
         return 0;
       },
+      ellipsis: true,
     },
     {
       title: formatMessage({
@@ -319,6 +320,7 @@ const CWPlacement = (props) => {
       ),
       sorter: (a, b) => a.stakeholder_name - b.stakeholder_name,
       hidden: clientShow,
+      ellipsis: true,
     },
     {
       title: formatMessage({ id: 'core.CreatedDate', defaultMessage: 'Created' }),
@@ -337,6 +339,7 @@ const CWPlacement = (props) => {
         }
       },
       align: 'center',
+      ellipsis: true,
     },
     {
       title: formatMessage({ id: 'core.LastEditDate', defaultMessage: 'Edited Date' }),
@@ -349,6 +352,7 @@ const CWPlacement = (props) => {
         ),
       sorter: (a, b) => a.modified - b.modified,
       align: 'center',
+      ellipsis: true,
     },
     {
       title: formatMessage({
@@ -364,6 +368,7 @@ const CWPlacement = (props) => {
         if (localATWIncomeOptions.length > 0) return localATWIncomeOptions[0].label;
         else return record.values.income_type;
       },
+      ellipsis: true,
     },
     {
       title: formatMessage({
@@ -379,15 +384,13 @@ const CWPlacement = (props) => {
         if (localATWTargetOptions.length > 0) return localATWTargetOptions[0].label;
         else return record.values.purpose;
       },
+      ellipsis: true,
     },
     {
       title: formatMessage({ id: 'core.Containers', defaultMessage: 'Containers' }),
       key: 'containers',
-      render: (text, record) => (
-        <Tooltip title={record.declaration_data?.DeclarationCntsString || record.im70Containers}>
-          {record.declaration_data?.DeclarationCntsString || record.im70Containers}
-        </Tooltip>
-      ),
+      render: (text, record) =>
+        record.declaration_data?.DeclarationCntsString || record.im70Containers,
       align: 'center',
       ellipsis: true,
     },
@@ -398,6 +401,7 @@ const CWPlacement = (props) => {
         return record.values.comment;
       },
       align: 'center',
+      ellipsis: true,
     },
     {
       title: formatMessage({ id: 'core.Application_state', defaultMessage: 'State' }),
@@ -428,10 +432,11 @@ const CWPlacement = (props) => {
         if (localStatuses.length > 0) return { backgroundColor: localStatuses[0].color };
         else return { backgroundColor: 'white' };
       },
+      ellipsis: true,
     },
     {
       title: '',
-      key: 'info',
+      key: 'show',
       render: (text, record) => (
         <ZoomInOutlined
           style={{ color: settings.primaryColor, marginLeft: '1em' }}
@@ -472,8 +477,8 @@ const CWPlacement = (props) => {
           brt_child_account.data
             ? brt_child_account.data.mdm_stakeholder.name
             : formatMessage({
-                id: 'core.CustomsWarehouse',
-                defaultMessage: 'Сustoms Warehouse',
+                id: 'core.CustomsWarehousePlacement',
+                defaultMessage: 'Сustoms Warehouse Placement',
               })
         }
         subTitle={
@@ -481,8 +486,8 @@ const CWPlacement = (props) => {
             <>
               <span style={{ paddingRight: '0.7em' }}>
                 {formatMessage({
-                  id: 'core.CustomsWarehouse',
-                  defaultMessage: 'Сustoms Warehouse',
+                  id: 'core.CustomsWarehousePlacement',
+                  defaultMessage: 'Сustoms Warehouse Placement',
                 })}
               </span>
               <PageContainerSubTitle />
@@ -563,7 +568,7 @@ const CWPlacement = (props) => {
                   pagination={false}
                   showHeader
                   size="small"
-                  scroll={{ x: true }}
+                  scroll={{ x: false }}
                 />
               }
             />

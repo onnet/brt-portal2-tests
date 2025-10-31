@@ -566,6 +566,9 @@ export default {
   'core.customs_warehouse.pd_processing_confirm_error':
     'You must agree to the processing of personal data.',
   'core.CustomsWarehouse': 'Customs Warehouse Requests',
+  'core.CustomsWarehousePlacement': 'Customs Warehouse Placement Requests',
+  'core.CustomsWarehouseRemoval': 'Customs Warehouse Removal Requests',
+  'core.CustomsWarehouseIssue': 'Customs Warehouse Issue Requests',
   'core.customs_warehouse.operations': 'Conducting warehouse operations',
   'core.customs_warehouse.Marking': 'Marking',
   'core.customs_warehouse.Storage': 'Storage',
