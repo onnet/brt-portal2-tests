@@ -78,20 +78,20 @@ const LMDeliveryStepDeliveryOrderInProgress = (props) => {
         delivery: selectedContainer.delivery?.name || 'chombo',
       });
     }
-    if (selectedApplicationContainer) {
+    if (deliveryAgentApplication) {
       form_trans.setFieldsValue({
-        weight: selectedApplicationContainer?.weight,
-        length: selectedApplicationContainer?.length,
-        cargo_name: selectedApplicationContainer?.cargo_name,
+        weight: deliveryAgentApplication?.cargo?.weight,
+        length: deliveryAgentApplication?.cargo?.type,
+        cargo_name: deliveryAgentApplication?.cargo?.container,
         cargo_cost: selectedApplicationContainer?.cargo_cost,
-        truck_number: selectedApplicationContainer?.truck_number,
-        driver_fio: selectedApplicationContainer?.driver_fio,
-        driver_phone: selectedApplicationContainer?.driver_phone,
+        truck_number: deliveryAgentApplication?.vehicle?.number,
+        driver_fio: `${deliveryAgentApplication?.driver?.lastName} ${deliveryAgentApplication?.driver?.firstName} ${deliveryAgentApplication?.driver?.secondName}`,
+        driver_phone: `${deliveryAgentApplication?.driver?.phone?.code}${deliveryAgentApplication?.driver?.phone?.number}`,
         driver_data: selectedApplicationContainer?.driver_data,
         delivery_company: selectedApplicationContainer?.delivery_company,
       });
     }
-  }, [selectedApplicationContainer]);
+  }, [deliveryAgentApplication]);
 
   const Container_Length_Options = [
     {
