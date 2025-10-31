@@ -79,13 +79,7 @@ const CWIssueDrawer = ({
   const [cwDrawerLoading, setCwDrawerLoading] = useState(false);
   const [lotsLoading, setLotsLoading] = useState(false);
   const [isApplicationRecordSelected, setIsApplicationRecordSelected] = useState(false);
-  articleOptions;
-  const [articleOptions, setArticleOptions] = useState([
-    {
-      key: '1',
-      value: '1',
-    },
-  ]);
+  const [articleOptions, setArticleOptions] = useState([]);
   const [kizEditing, setKizEditing] = useState([]);
   const [kizEditingFileName, setKizEditingFileName] = useState('');
   const [isBRTLotListDrawerRemovalVisible, setIsBRTLotListDrawerRemovalVisible] = useState(false);
@@ -321,6 +315,19 @@ const CWIssueDrawer = ({
             }
             return goodsum;
           });
+          let articles = new Set();
+          lot.GroupDescription = lot.GroupDescription.map((gooddescr, index) => {
+            if (selectedApplication?.id && selectedApplication?.lots[lot.LotID]) {
+              gooddescr.key = Object.keys(selectedApplication?.lots[lot.LotID])[0];
+            } else {
+            //  const Rand = Math.random();
+              gooddescr.key = index;
+            }
+            const article = gooddescr.GoodsGroupInformation?.GoodsMarking;
+            if(article) articles.add(article);
+            return gooddescr;
+          });
+          lot.articles = articles;
           return lot;
         });
         setAllLotsData(newData);
@@ -385,6 +392,17 @@ const CWIssueDrawer = ({
       ean13: record.ean13,
       ...record,
     });
+    const lot = lotSelectedData.filter(lot => record.LotID === lot.LotID);
+    if(lot[0].articles) {
+      let articles = new Array();
+      lot[0].articles.forEach(article => {
+        articles.push({
+          key: article,
+          value: article,
+        })
+      })
+      setArticleOptions(articles);
+    }
     setEditingKey(record.key);
   };
 
@@ -392,6 +410,7 @@ const CWIssueDrawer = ({
     setEditingKey('');
     setKizEditing([]);
     setKizEditingFileName('');
+    setArticleOptions([]);
   };
 
   const save = async (record) => {
@@ -445,6 +464,7 @@ const CWIssueDrawer = ({
         }
         setKizEditing([]);
         setKizEditingFileName('');
+        setArticleOptions([]);
         add_addons_row(record);
       } else {
         message.warning(
