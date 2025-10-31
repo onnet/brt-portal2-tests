@@ -453,7 +453,7 @@ const CWIssue = (props) => {
                   pagination={false}
                   showHeader
                   size="small"
-                  scroll={{ x: true }}
+                  scroll={{ x: false }}
                 />
               }
             />
