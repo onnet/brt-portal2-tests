@@ -528,7 +528,7 @@ const AllMessagesTable = (props) => {
     multiple: true,
     beforeUpload: (file) => {
       console.log('file size: ', file.size);
-      if (file.size < 1000000) {
+      if (file.size < 10000000) {
         let uplFiles_local = uplFiles;
         uplFiles_local.push(file);
         setUplFiles(
