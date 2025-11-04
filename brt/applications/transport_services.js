@@ -32,7 +32,7 @@ import ChomboApplicationsListDrawer from './ChomboApplicationsListDrawer';
 import ContainerDrawerDelivery from './ContainerDrawerDelivery';
 import LMDPlaceOrderDrawer from './LMDPlaceOrderDrawer';
 import PaymentServicesDrawer from './PaymentServicesDrawer';
-import TransportServicesDrawer from './TransportServicesDrawer2';
+import ChomboDeliveryStatusDrawer from './ChomboDeliveryStatusDrawer';
 
 const { RangePicker } = DatePicker;
 
@@ -1337,7 +1337,7 @@ const TransportServices = (props) => {
           setDrawerLoading={setDrawerLoading}
           setUpdateData={setUpdateData}
         />
-        <TransportServicesDrawer
+        <ChomboDeliveryStatusDrawer
           selectedContainer={selectedContainerForApp}
           selectedApplicationContainer={selectedApplicationContainer}
           onDrawerDeliveryContainerClose={onDrawerDeliveryContainerClose}

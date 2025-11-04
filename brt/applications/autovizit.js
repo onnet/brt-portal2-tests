@@ -19,7 +19,6 @@ import PageContainerSubTitle from '../components/PageContainerSubTitle';
 import styles from '../style.less';
 import ContainerDrawerAutovizit from './ContainerDrawerAutovizit';
 //import PaymentServicesDrawer from './PaymentServicesDrawer';
-//import TransportServicesDrawer from './TransportServicesDrawer';
 //import { columns } from './containers/columns_lookup';
 
 const { RangePicker } = DatePicker;

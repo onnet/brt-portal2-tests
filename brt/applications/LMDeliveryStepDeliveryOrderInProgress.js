@@ -60,7 +60,7 @@ const LMDeliveryStepDeliveryOrderInProgress = (props) => {
     }
   }
 
-  const [form_trans] = Form.useForm();
+  const [form_lmd_in_progress] = Form.useForm();
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
   const [formDisabled, setFormDisabled] = useState(true);
@@ -72,7 +72,7 @@ const LMDeliveryStepDeliveryOrderInProgress = (props) => {
     console.log(selectedContainer);
     console.log(selectedApplicationContainer);
     if (deliveryAgentApplication) {
-      form_trans.setFieldsValue({
+      form_lmd_in_progress.setFieldsValue({
         weight: deliveryAgentApplication?.cargo?.weight,
         length: deliveryAgentApplication?.cargo?.type,
         cargo_name: deliveryAgentApplication?.cargo?.container,
@@ -135,7 +135,7 @@ const LMDeliveryStepDeliveryOrderInProgress = (props) => {
         .then(() => {
           setDrawerLoading(false);
           setIsCntDrawerDeliveryContainerVisible(false);
-          form_trans.resetFields();
+          form_lmd_in_progress.resetFields();
           message.info('Application update successfully sent.');
           SetAppListState();
         })
@@ -161,7 +161,7 @@ const LMDeliveryStepDeliveryOrderInProgress = (props) => {
         </span>
       </div>
       <Form
-        form={form_trans}
+        form={form_lmd_in_progress}
         name="container"
         onFinish={onFinish}
         initialValues={{

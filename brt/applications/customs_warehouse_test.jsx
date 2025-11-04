@@ -33,7 +33,7 @@ const СustomsWarehouse = (props) => {
   const [uplSigFile, setUplSigFile] = useState(false);
   const [base64, setBase64] = useState();
   const [sigBase64, setSigBase64] = useState();
-  const [form] = Form.useForm();
+  const [form_test] = Form.useForm();
   const [dataSourceApp, setDataSourceApp] = useState([]);
   const [requestData, setRequestData] = useState([]);
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
@@ -83,7 +83,7 @@ const СustomsWarehouse = (props) => {
     }).then(() => {
       message.info(`Application with declaration XML I70 successfully sent.`);
     });
-    form.resetFields();
+    form_test.resetFields();
     setIsCWDrawerVisible(false);
     setUplFile(false);
     setBase64();
@@ -463,11 +463,11 @@ const СustomsWarehouse = (props) => {
                       type="primary"
                       htmlType="submit"
                       disabled={
-                        !form.isFieldsTouched(true) ||
+                        !form_test.isFieldsTouched(true) ||
                         !sigBase64 === undefined ||
                         !base64 === undefined ||
                         !uplFile ||
-                        form.getFieldsError().filter(({ errors }) => errors.length).length
+                        form_test.getFieldsError().filter(({ errors }) => errors.length).length
                       }
                     >
                       {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}

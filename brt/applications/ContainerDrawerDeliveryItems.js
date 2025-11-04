@@ -34,10 +34,10 @@ import LMDeliveryStepConfirmOrder from './LMDeliveryStepConfirmOrder';
 import LMDeliveryStepConfirmPrice from './LMDeliveryStepConfirmPrice';
 import LMDeliveryStepConfirmRoute from './LMDeliveryStepConfirmRoute';
 import LMDeliveryStepConfirmWeight from './LMDeliveryStepConfirmWeight';
-import LMDeliveryStepDeliveryOrder from './LMDeliveryStepDeliveryOrder';
+import LMDChomboDeliveryOrder from './LMDChomboDeliveryOrder';
 import LMDeliveryStepDeliveryOrderInProgress from './LMDeliveryStepDeliveryOrderInProgress';
-import LMDeliveryStepDeliveryOrderFinished from './LMDeliveryStepDeliveryOrderFinished';
-import LMDeliveryStepDeliveryOrderCancelled from './LMDeliveryStepDeliveryOrderCancelled';
+import ChomboDeliveryStatusCard from './ChomboDeliveryStatusCard';
+import ChomboDeliveryStatusCard2 from './ChomboDeliveryStatusCard2';
 
 const ContainerDrawerDeliveryItems = (props) => {
   console.log(props);
@@ -269,7 +269,7 @@ const ContainerDrawerDeliveryItems = (props) => {
         defaultMessage: 'Send order',
       }),
       content: (
-        <LMDeliveryStepDeliveryOrder sesctedApplicationId={selectedApplication?.id} {...props} />
+        <LMDChomboDeliveryOrder sesctedApplicationId={selectedApplication?.id} {...props} />
       ),
     },
     {
@@ -289,17 +289,22 @@ const ContainerDrawerDeliveryItems = (props) => {
         id: 'core.transport_services.Request_finished',
         defaultMessage: 'Request is completed',
       }),
-      content: ( applicationState === 'application_cancelled' ?
-        <LMDeliveryStepDeliveryOrderCancelled
+      content: ( 
+        <ChomboDeliveryStatusCard2
           sesctedApplicationId={selectedApplication?.id}
           {...props}
-        />
-	      :
-        <LMDeliveryStepDeliveryOrderFinished
-          sesctedApplicationId={selectedApplication?.id}
-          {...props}
-        />
-      ),
+        /> ),
+  //    content: ( applicationState === 'application_cancelled' ?
+  //      <ChomboDeliveryStatusCard2
+  //        sesctedApplicationId={selectedApplication?.id}
+  //        {...props}
+  //      />
+//	      :
+//        <ChomboDeliveryStatusCard2
+//          sesctedApplicationId={selectedApplication?.id}
+//          {...props}
+//        />
+//      ),
     },
   ];
 

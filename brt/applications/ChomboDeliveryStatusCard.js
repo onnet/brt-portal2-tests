@@ -24,7 +24,7 @@ import { connect, useIntl } from 'umi';
 import { chomboApiApplication, zbrtLastMileDeliveryApplication } from '../../services/zbrt';
 import styles from '../style.less';
 
-const TransportServicesDrawerData = (props) => {
+const ChomboDeliveryStatusCard = (props) => {
   console.log(props);
   const {
     settings,
@@ -43,11 +43,10 @@ const TransportServicesDrawerData = (props) => {
     drawerLoading,
     setDrawerLoading,
   } = props;
-  const [form_trans2] = Form.useForm();
+  const [form_chombo_delivery_status] = Form.useForm();
 
   const { formatMessage } = useIntl();
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
-  //  const [drawerLoading, setDrawerLoading] = useState(false);
   const [formDisabled, setFormDisabled] = useState(true);
 
   dayjs.extend(utc);
@@ -57,7 +56,7 @@ const TransportServicesDrawerData = (props) => {
     console.log(selectedContainer);
     console.log(selectedApplicationContainer);
     if (selectedApplicationContainer) {
-      form_trans2.setFieldsValue({
+      form_chombo_delivery_status.setFieldsValue({
         weight: selectedApplicationContainer.weight,
         length: selectedApplicationContainer.length,
         cargo_name: selectedApplicationContainer.cargo_name,
@@ -109,7 +108,7 @@ const TransportServicesDrawerData = (props) => {
         account_id: selectedContainer.account_id,
         //    delivery_data: deliveryData,
       };
-      setDrawerLoading(true);
+      setDrawerLoading && setDrawerLoading(true);
       zbrtLastMileDeliveryApplication({
         method: 'POST',
         account_id: selectedContainer.account_id,
@@ -118,9 +117,9 @@ const TransportServicesDrawerData = (props) => {
         data: DataBag,
       })
         .then(() => {
-          setDrawerLoading(false);
+          setDrawerLoading && setDrawerLoading(false);
           setIsCntDrawerDeliveryContainerVisible(false);
-          form_trans2.resetFields();
+          form_chombo_delivery_status.resetFields();
           message.info('Application update successfully sent.');
           SetAppListState();
         })
@@ -149,7 +148,7 @@ const TransportServicesDrawerData = (props) => {
         },
         //  delivery_data: deliveryData,
       };
-      setDrawerLoading(true);
+      setDrawerLoading && setDrawerLoading(true);
       chomboApiApplication({
         method: 'PUT',
         account_id: selectedContainer.account_id,
@@ -158,9 +157,9 @@ const TransportServicesDrawerData = (props) => {
         data: DataBag,
       })
         .then(() => {
-          setDrawerLoading(false);
+          setDrawerLoading && setDrawerLoading(false);
           setIsCntDrawerDeliveryContainerVisible(false);
-          form_trans2.resetFields();
+          form_chombo_delivery_status.resetFields();
           message.info('Application update successfully sent.');
           SetAppListState();
         })
@@ -197,57 +196,6 @@ const TransportServicesDrawerData = (props) => {
     }
   };
 
-  const dataList = [
-    {
-      type: 'point1',
-      type_name: formatMessage({
-        id: 'core.delivery.start_point',
-        defaultMessage: 'Container start point',
-      }),
-      name: selectedContainer.all_data?.point1?.name,
-      ll: selectedContainer.all_data?.point1?.point?.llm,
-      contactName: selectedContainer.all_data?.point1?.contactName,
-      contactPhone: selectedContainer.all_data?.point1?.contactPhone,
-      downtime: selectedContainer.all_data?.point1?.downtime,
-    },
-    {
-      type: 'point2',
-      type_name: formatMessage({
-        id: 'core.delivery.middle_point_1',
-        defaultMessage: 'Unloading/loading address of cargo',
-      }),
-      name: selectedContainer.all_data?.point2?.name,
-      ll: selectedContainer.all_data?.point2?.point?.llm,
-      contactName: selectedContainer.all_data?.point2?.contactName,
-      contactPhone: selectedContainer.all_data?.point2?.contactPhone,
-      downtime: selectedContainer.all_data?.point2?.downtime,
-    },
-    {
-      type: 'point3',
-      type_name: formatMessage({
-        id: 'core.delivery.middle_point_2',
-        defaultMessage: 'Unloading/loading address of cargo',
-      }),
-      name: selectedContainer.all_data?.point3?.name,
-      ll: selectedContainer.all_data?.point3?.point?.llm,
-      contactName: selectedContainer.all_data?.point3?.contactName,
-      contactPhone: selectedContainer.all_data?.point3?.contactPhone,
-      downtime: selectedContainer.all_data?.point3?.downtime,
-    },
-    {
-      type: 'point4',
-      type_name: formatMessage({
-        id: 'core.delivery.finish_point',
-        defaultMessage: 'Container delivery address',
-      }),
-      name: selectedContainer.all_data?.point4?.name,
-      ll: selectedContainer.all_data?.point4?.point?.llm,
-      contactName: selectedContainer.all_data?.point4?.contactName,
-      contactPhone: selectedContainer.all_data?.point4?.contactPhone,
-      downtime: selectedContainer.all_data?.point4?.downtime,
-    },
-  ];
-
   console.log(selectedContainer.all_data);
   console.log('TransportServicesDrawer selectedContainer: ', selectedContainer);
 
@@ -266,7 +214,7 @@ const TransportServicesDrawerData = (props) => {
             </span>
           </div>
           <Form
-            form={form_trans2}
+            form={form_chombo_delivery_status}
             name="container"
             onFinish={onFinish}
             initialValues={{
@@ -442,59 +390,8 @@ const TransportServicesDrawerData = (props) => {
   );
 };
 
-const TransportServicesDrawer2 = (props) => {
-  const {
-    settings,
-    selectedApplicationContainer,
-    child_account,
-    onDrawerDeliveryContainerClose,
-    isCntDrawerDeliveryContainerVisible,
-  } = props;
-  const { formatMessage } = useIntl();
-  const isSmallDevice = useMediaQuery({ maxWidth: 991 });
-  const [drawerLoading, setDrawerLoading] = useState(false);
-
-  return (
-    <App>
-      <Drawer
-        title={
-          <>
-            <b style={{ color: settings.primaryColor }}>
-              {`${formatMessage({
-                id: 'core.Container',
-                defaultMessage: 'Container',
-              })} ${selectedApplicationContainer?.name} (${selectedApplicationContainer?.id})`}
-            </b>
-          </>
-        }
-        extra={
-          child_account?.data === undefined ? (
-            <InfoCircleOutlined
-              style={{ color: settings.primaryColor, marginLeft: '1em' }}
-              onClick={() => {
-                sentRequestGetFromChombo();
-              }}
-            />
-          ) : null
-        }
-        width={isSmallDevice ? '75%' : '50%'}
-        placement="right"
-        onClose={onDrawerDeliveryContainerClose}
-        open={isCntDrawerDeliveryContainerVisible}
-        loading={drawerLoading}
-      >
-        <TransportServicesDrawerData
-          {...props}
-          drawerLoading={drawerLoading}
-          setDrawerLoading={setDrawerLoading}
-        />
-      </Drawer>
-    </App>
-  );
-};
-
 export default connect(({ settings, kz_account, child_account }) => ({
   settings,
   kz_account,
   child_account,
-}))(TransportServicesDrawer2);
+}))(ChomboDeliveryStatusCard);

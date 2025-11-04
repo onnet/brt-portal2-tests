@@ -61,7 +61,7 @@ const СustomsWarehouse = (props) => {
   const [base64, setBase64] = useState();
   const [uplSigFile, setUplSigFile] = useState(false);
   const [sigBase64, setSigBase64] = useState();
-  const [form] = Form.useForm();
+  const [form_cwh] = Form.useForm();
   const [dataSourceApp, setDataSourceApp] = useState([]);
   const [dataSourceAppAll, setDataSourceAppAll] = useState([]);
   const [requestData, setRequestData] = useState([]);
@@ -97,7 +97,7 @@ const СustomsWarehouse = (props) => {
   }, [kz_account, child_account, createdTo, createdFrom]);
 
   useEffect(() => {
-    form.setFieldsValue({
+    form_cwh.setFieldsValue({
       purpose: requestData?.values?.purpose,
       vehicle: requestData?.values?.vehicle,
       driver: requestData?.values?.driver,
@@ -146,7 +146,7 @@ const СustomsWarehouse = (props) => {
     //  setSignSelected(false);
     //  setUploadSelected(false);
     setFileSelected('none');
-    form.resetFields();
+    form_cwh.resetFields();
     setRequestData([]);
     setSignTypeChoose();
     setRequestDataCount(requestDataCount + 1);
@@ -218,7 +218,7 @@ const СustomsWarehouse = (props) => {
       .then(() => {
         message.info(`Application with declaration XML I70 successfully sent.`);
         setDrawerLoading(false);
-        form.resetFields();
+        form_cwh.resetFields();
         setIsCWDrawerVisible(false);
         setUplFile(false);
         setBase64();
@@ -266,7 +266,7 @@ const СustomsWarehouse = (props) => {
       .then(() => {
         setDrawerLoading(false);
         message.info(`Application update successfully sent.`);
-        form.resetFields();
+        form_cwh.resetFields();
         setIsCWDrawerVisible(false);
         setUplFile(false);
         setBase64();
@@ -548,7 +548,7 @@ const СustomsWarehouse = (props) => {
             console.log(certCheckResult);
             setCertCheckShow('block');
             setRequestDataCount(requestDataCount + 1);
-            form.resetFields();
+            form_cwh.resetFields();
           }}
         />
       ),
@@ -979,10 +979,10 @@ const СustomsWarehouse = (props) => {
                       htmlType="submit"
                       disabled={
                         //!(certCheckResult || isSigned) ||
-                        //    !form.isFieldsTouched(true) ||
+                        //    !form_cwh.isFieldsTouched(true) ||
                         //!(uplSigFile || isSigned || requestData) ||
                         !(uplFile || requestData) ||
-                        form.getFieldsError().filter(({ errors }) => errors.length).length
+                        form_cwh.getFieldsError().filter(({ errors }) => errors.length).length
                       }
                     >
                       {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}

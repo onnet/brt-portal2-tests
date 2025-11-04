@@ -47,7 +47,7 @@ const LMDPlaceOrderData = (props) => {
   const { message } = App.useApp();
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
 
-  const [formItems] = Form.useForm();
+  const [lmdPlaceOrderFormItems] = Form.useForm();
 
   // Selected items
   const [cntSelectedData, setCntSelectedData] = useState([]);
@@ -133,14 +133,14 @@ const LMDPlaceOrderData = (props) => {
     if (firstCnt?.weight >= 0) {
       const w = parseInt(firstCnt.weight, 10) / 1000;
       setTruckWeight(w);
-      formItems.setFieldsValue({ truckWeight: w });
+      lmdPlaceOrderFormItems.setFieldsValue({ truckWeight: w });
     } else if (firstCrg?.weight >= 0) {
       const w = parseInt(firstCrg.weight, 10) / 1000;
       setTruckWeight(w);
-      formItems.setFieldsValue({ truckWeight: w });
+      lmdPlaceOrderFormItems.setFieldsValue({ truckWeight: w });
     } else {
       setTruckWeight(20);
-      formItems.setFieldsValue({ truckWeight: 20 });
+      lmdPlaceOrderFormItems.setFieldsValue({ truckWeight: 20 });
     }
 
     let length = 40;
@@ -148,22 +148,22 @@ const LMDPlaceOrderData = (props) => {
       const parsed = parseInt(firstCnt.length, 10);
       length = parsed <= 20 ? 20 : 40;
       setTruckLength(length);
-      formItems.setFieldsValue({ truckLength: length });
+      lmdPlaceOrderFormItems.setFieldsValue({ truckLength: length });
     } else if (firstCrg?.length >= 0) {
       const parsed = parseInt(firstCrg.length, 10);
       length = parsed <= 20 ? 20 : 40;
       setTruckLength(length);
-      formItems.setFieldsValue({ truckLength: length });
+      lmdPlaceOrderFormItems.setFieldsValue({ truckLength: length });
     } else {
       setTruckLength(40);
-      formItems.setFieldsValue({ truckLength: 40 });
+      lmdPlaceOrderFormItems.setFieldsValue({ truckLength: 40 });
     }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isLMDPlaceOrderDrawerVisible, cntSelectedCount, crgSelectedCount]);
 
   const drawerOnClose = () => {
-    formItems.resetFields();
+    lmdPlaceOrderFormItems.resetFields();
     onDrawerLMDPlaceOrderClose();
     // reset relevant states
     setAutoCompleteValue1(TERMINAL_FULL);
@@ -348,10 +348,10 @@ const LMDPlaceOrderData = (props) => {
       return;
     }
 
-    if (!!formItems.getFieldsError().filter(({ errors }) => errors.length).length) {
+    if (!!lmdPlaceOrderFormItems.getFieldsError().filter(({ errors }) => errors.length).length) {
       console.log(
-        'iformItems.getFieldsError: ',
-        formItems.getFieldsError().filter(({ errors }) => errors.length),
+        'ilmdPlaceOrderFormItems.getFieldsError: ',
+        lmdPlaceOrderFormItems.getFieldsError().filter(({ errors }) => errors.length),
       );
       message.error(
         `${formatMessage({
@@ -376,7 +376,7 @@ const LMDPlaceOrderData = (props) => {
 
     setDrawerLoading(true);
 
-    formItems.validateFields().then(() => {
+    lmdPlaceOrderFormItems.validateFields().then(() => {
       let payloadAllData = allData;
       if (!allData.point1) {
         payloadAllData = {
@@ -437,7 +437,7 @@ const LMDPlaceOrderData = (props) => {
       method: 'PUT',
       data: applicationDataBag,
     }).then(() => {
-      formItems.resetFields();
+      lmdPlaceOrderFormItems.resetFields();
       drawerOnClose();
       message.success(
         `${formatMessage({ id: 'core.RequestSent', defaultMessage: 'Request Sent' })}!`,
@@ -585,7 +585,7 @@ const LMDPlaceOrderData = (props) => {
         open={isLMDPlaceOrderDrawerVisible}
       >
         <ContainerDrawerDeliveryItems
-          formItems={formItems}
+          formItems={lmdPlaceOrderFormItems}
           addressChange={addressChange}
           autoCompleteDisabled1={autoCompleteDisabled1}
           autoCompleteDisabled2={autoCompleteDisabled2}

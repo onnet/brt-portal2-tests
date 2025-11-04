@@ -31,7 +31,7 @@ const PaymentServicesDrawerData = (props) => {
   useEffect(() => {
     //  console.log(selectedApplicationContainerCount);
     console.log(selectedApplicationContainer);
-    if (selectedApplicationContainer) {
+    if (isCntPaymentDrawerDeliveryContainerVisible && selectedApplicationContainer) {
       form_pay.setFieldsValue({
         brutto_weight: selectedApplicationContainer.brutto_weight,
         cnt_length: selectedApplicationContainer.cnt_length,
@@ -60,7 +60,7 @@ const PaymentServicesDrawerData = (props) => {
         //    comment: selectedApplicationContainer.comment || '',
       });
     }
-  }, [/*selectedApplicationContainerCount, */ selectedApplicationContainer]);
+  }, [isCntPaymentDrawerDeliveryContainerVisible, selectedApplicationContainer]);
 
   const Container_Empty_Options = [
     {

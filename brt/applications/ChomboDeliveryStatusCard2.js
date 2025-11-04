@@ -1,14 +1,16 @@
 import { useEffect, useState } from 'react';
 import { connect, useIntl } from 'umi';
 
-import { App, Button, Flex, Form, Input, Select } from 'antd';
+import { App, Button, Card, Flex, Form, Input, Select } from 'antd';
 import dayjs from 'dayjs';
 import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
 import { useMediaQuery } from 'react-responsive';
 import { chomboApiApplication, zbrtLastMileDeliveryApplication } from '../../services/zbrt';
+import styles from '../style.less';
+import { cardProps } from '@/pages/brt-portal/utils/props';
 
-const LMDeliveryStepDeliveryOrderCancelled = (props) => {
+const ChomboDeliveryStatusCard2 = (props) => {
   const {
     buttonWidth = 200,
     ButtonComponent = Button,
@@ -61,8 +63,7 @@ const LMDeliveryStepDeliveryOrderCancelled = (props) => {
     }
   }
 
-  const [form_trans] = Form.useForm();
-  const [form_delivery_service] = Form.useForm();
+  const [form_chombo_delivery_status_card] = Form.useForm();
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
   const [formDisabled, setFormDisabled] = useState(true);
@@ -73,13 +74,8 @@ const LMDeliveryStepDeliveryOrderCancelled = (props) => {
   useEffect(() => {
     console.log(selectedContainer);
     console.log(selectedApplicationContainer);
-    if (selectedContainer) {
-      form_delivery_service.setFieldsValue({
-        delivery: selectedContainer.delivery?.name || 'chombo',
-      });
-    }
     if (deliveryAgentApplication) {
-      form_trans.setFieldsValue({
+      form_chombo_delivery_status_card.setFieldsValue({
         weight: deliveryAgentApplication?.cargo?.weight,
         length: deliveryAgentApplication?.cargo?.type,
         cargo_name: deliveryAgentApplication?.cargo?.container,
@@ -142,7 +138,7 @@ const LMDeliveryStepDeliveryOrderCancelled = (props) => {
         .then(() => {
           setDrawerLoading(false);
           setIsCntDrawerDeliveryContainerVisible(false);
-          form_trans.resetFields();
+          form_chombo_delivery_status_card.resetFields();
           message.info('Application update successfully sent.');
           SetAppListState();
         })
@@ -156,6 +152,7 @@ const LMDeliveryStepDeliveryOrderCancelled = (props) => {
   };
 
   return (
+    <Card hoverable className={styles.card} {...cardProps}>
     <Flex vertical>
       <div style={{ textAlign: 'center', width: '100%', marginBottom: 20 }}>
         {formatMessage({
@@ -168,7 +165,7 @@ const LMDeliveryStepDeliveryOrderCancelled = (props) => {
         </span>
       </div>
       <Form
-        form={form_trans}
+        form={form_chombo_delivery_status_card}
         name="container"
         onFinish={onFinish}
         initialValues={{
@@ -340,6 +337,7 @@ const LMDeliveryStepDeliveryOrderCancelled = (props) => {
         </Form.Item>
       </Form>
     </Flex>
+    </Card>
   );
 };
 
@@ -347,4 +345,4 @@ export default connect(({ settings, kz_account, child_account }) => ({
   settings,
   kz_account,
   child_account,
-}))(LMDeliveryStepDeliveryOrderCancelled);
+}))(ChomboDeliveryStatusCard2);

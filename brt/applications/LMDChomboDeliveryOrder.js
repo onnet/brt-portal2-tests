@@ -9,10 +9,10 @@ import { connect, useIntl } from 'umi';
 import { chomboApiApplication } from '../../services/zbrt';
 import styles from '../style.less';
 
-const LMDeliveryStepDeliveryOrder = (props) => {
+const LMDChomboDeliveryOrder = (props) => {
   console.log(props);
   const { settings, kz_account, selectedApplication, updateSelectedApplicationIdState } = props;
-  const [form_delivery_service] = Form.useForm();
+  const [form_chombo_order] = Form.useForm();
 
   const { formatMessage } = useIntl();
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
@@ -30,7 +30,7 @@ const LMDeliveryStepDeliveryOrder = (props) => {
     console.log('selectedApplication: ', selectedApplication);
     console.log(selectedContainer);
     if (selectedContainer) {
-      form_delivery_service.setFieldsValue({
+      form_chombo_order.setFieldsValue({
         delivery: selectedContainer.delivery?.name || 'chombo',
       });
     }
@@ -158,7 +158,7 @@ const LMDeliveryStepDeliveryOrder = (props) => {
       <Flex vertical>
         {/*  <ReactJson src={deliveryData} /> */}
         <Form
-          form={form_delivery_service}
+          form={form_chombo_order}
           name="delivery_service"
           onFinish={sentRequest}
           initialValues={{
@@ -238,4 +238,4 @@ export default connect(({ settings, kz_account, child_account }) => ({
   settings,
   kz_account,
   child_account,
-}))(LMDeliveryStepDeliveryOrder);
+}))(LMDChomboDeliveryOrder);
