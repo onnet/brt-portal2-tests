@@ -209,7 +209,6 @@ const PaymentServicesDrawerData = (props) => {
         <Form
           form={form_pay}
           name="container_payment"
-          layout1="inline"
           onFinish={onFinish}
           initialValues={{
             brutto_weight: selectedApplicationContainer?.brutto_weight,

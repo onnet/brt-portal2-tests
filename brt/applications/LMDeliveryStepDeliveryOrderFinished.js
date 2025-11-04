@@ -170,7 +170,6 @@ const LMDeliveryStepDeliveryOrderFinished = (props) => {
       <Form
         form={form_trans}
         name="container"
-        layout1="inline"
         onFinish={onFinish}
         initialValues={{
           weight: selectedApplicationContainer?.weight,

@@ -158,6 +158,7 @@ const ContainerDrawerDeliveryData = (props) => {
   useEffect(() => {
     const firstCnt = cntSelectedData[0];
     const firstCrg = crgSelectedData[0];
+    if (isCntDrawerDeliveryVisible) {
 
     if (firstCnt?.weight >= 0) {
       const w = parseInt(firstCnt.weight, 10) / 1000;
@@ -186,6 +187,7 @@ const ContainerDrawerDeliveryData = (props) => {
     } else {
       setTruckLength(40);
       formItems.setFieldsValue({ truckLength: 40 });
+    }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cntSelectedCount, crgSelectedCount]);

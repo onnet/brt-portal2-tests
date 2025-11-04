@@ -719,7 +719,6 @@ const СustomsWarehouse = (props) => {
               <Form
                 form={form}
                 name="horizontal_login"
-                layout1="inline"
                 onFinish={requestData.id ? onFinishUpdate : onFinish}
                 initialValues={{
                   purpose: requestData?.values?.purpose,

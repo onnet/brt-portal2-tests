@@ -35,10 +35,11 @@ import LMDeliveryStepConfirmPrice from './LMDeliveryStepConfirmPrice';
 import LMDeliveryStepConfirmRoute from './LMDeliveryStepConfirmRoute';
 import LMDeliveryStepConfirmWeight from './LMDeliveryStepConfirmWeight';
 import LMDeliveryStepDeliveryOrder from './LMDeliveryStepDeliveryOrder';
-import LMDeliveryStepDeliveryOrderFinished from './LMDeliveryStepDeliveryOrderFinished';
 import LMDeliveryStepDeliveryOrderInProgress from './LMDeliveryStepDeliveryOrderInProgress';
+import LMDeliveryStepDeliveryOrderFinished from './LMDeliveryStepDeliveryOrderFinished';
+import LMDeliveryStepDeliveryOrderCancelled from './LMDeliveryStepDeliveryOrderCancelled';
 
-const Items = (props) => {
+const ContainerDrawerDeliveryItems = (props) => {
   console.log(props);
   const {
     formItems,
@@ -201,8 +202,13 @@ const Items = (props) => {
         setMaxStepEditable(5);
         setIsStepsEditable(false);
         break;
+      case 'application_cancelled':
+        setCurrent(6);
+        setMaxStepEditable(6);
+        setIsStepsEditable(false);
+        break;
       case 'application_finished':
-        setCurrent(5);
+        setCurrent(6);
         setMaxStepEditable(6);
         setIsStepsEditable(false);
         break;
@@ -283,7 +289,12 @@ const Items = (props) => {
         id: 'core.transport_services.Request_finished',
         defaultMessage: 'Request is completed',
       }),
-      content: (
+      content: ( applicationState === 'application_cancelled' ?
+        <LMDeliveryStepDeliveryOrderCancelled
+          sesctedApplicationId={selectedApplication?.id}
+          {...props}
+        />
+	      :
         <LMDeliveryStepDeliveryOrderFinished
           sesctedApplicationId={selectedApplication?.id}
           {...props}
@@ -364,6 +375,7 @@ const Items = (props) => {
     },
   ];
 
+  useEffect(() => {
   formItems.setFieldsValue({
     deliveryMode: 'truck',
     truckWeight: truckWeight,
@@ -389,12 +401,32 @@ const Items = (props) => {
     income: income,
     comment: comment,
   });
+}, [
+
+  formItems,
+  truckWeight,
+  truckLength,
+  timeStart,
+  downtimePoint1,
+  downtimePoint2,
+  downtimePoint3,
+  downtimePoint4,
+  contactNamePoint1,
+  contactNamePoint2,
+  contactNamePoint3,
+  contactNamePoint4,
+  contactPhonePoint1,
+  contactPhonePoint2,
+  contactPhonePoint3,
+  contactPhonePoint4,
+  income,
+  comment,
+]);
 
   console.log('timeStart: ', timeStart);
   const date_now = dayjs();
 
   return (
-    <Form form={formItems}>
       <Space
         direction="vertical"
         style={{
@@ -402,6 +434,40 @@ const Items = (props) => {
           minWidth: 200,
         }}
       >
+          {selectedApplication?.id && (
+        <Row gutter={24}>
+            <Col span={24}>
+              <Card hoverable className={styles.card} {...cardProps}>
+                <Flex justify="space-around" align="center">
+                  <span width="30%">
+                    <Steps direction="vertical" current={current}>
+                      {steps.map((s, i) => (
+                        <Step
+                          key={s.title}
+                          title={s.title}
+                          onClick={() => onStepClick(i)}
+                          style={{
+                            cursor: isStepsEditable
+                              ? i <= maxStepEditable
+                                ? 'pointer'
+                                : 'default'
+                              : 'default',
+                          }}
+                        />
+                      ))}
+                    </Steps>
+                  </span>
+                  <span width="70%">
+                    <Flex wrap gap="large" align="center" justify="space-around">
+                      {steps[current].content}
+                    </Flex>
+                  </span>
+                </Flex>
+              </Card>
+            </Col>
+	  </Row>
+          )}
+    <Form form={formItems}>
         <Row gutter={24}>
           <Col span={24}>
             <Card
@@ -1145,37 +1211,7 @@ const Items = (props) => {
               </Space>
             </Card>
           </Col>
-          {selectedApplication?.id ? (
-            <Col span={24}>
-              <Card hoverable className={styles.card} {...cardProps}>
-                <Flex justify="space-around" align="center">
-                  <span width="30%">
-                    <Steps direction="vertical" current={current}>
-                      {steps.map((s, i) => (
-                        <Step
-                          key={s.title}
-                          title={s.title}
-                          onClick={() => onStepClick(i)}
-                          style={{
-                            cursor: isStepsEditable
-                              ? i <= maxStepEditable
-                                ? 'pointer'
-                                : 'default'
-                              : 'default',
-                          }}
-                        />
-                      ))}
-                    </Steps>
-                  </span>
-                  <span width="70%">
-                    <Flex wrap gap="large" align="center" justify="space-around">
-                      {steps[current].content}
-                    </Flex>
-                  </span>
-                </Flex>
-              </Card>
-            </Col>
-          ) : (
+          {!selectedApplication?.id && (
             <Col span={24}>
               <Card hoverable className={styles.card} {...cardProps}>
                 <Row gutter={24}>
@@ -1222,8 +1258,8 @@ const Items = (props) => {
             />
           </Card>
         ) : null}
+	  </Form>
       </Space>
-    </Form>
   );
 };
 
@@ -1231,4 +1267,4 @@ export default connect(({ settings, kz_account, child_account }) => ({
   settings,
   kz_account,
   child_account,
-}))(Items);
+}))(ContainerDrawerDeliveryItems);

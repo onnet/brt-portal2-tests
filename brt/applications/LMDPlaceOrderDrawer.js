@@ -22,7 +22,7 @@ import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
 import BRTCargoesDrawerDelivery from '../cargoes/BRTCargoesDrawerDelivery';
 import BRTContainersDrawerDelivery from '../containers/BRTContainersDrawerDelivery';
-import Items from './ContainerDrawerDeliveryItems';
+import ContainerDrawerDeliveryItems from './ContainerDrawerDeliveryItems';
 
 const TERMINAL_FULL =
   'Контейнерный терминал · Белый Раст, Белый Раст, 112№9, Терминальный-логистический центр Белый Раст';
@@ -129,7 +129,7 @@ const LMDPlaceOrderData = (props) => {
   useEffect(() => {
     const firstCnt = cntSelectedData[0];
     const firstCrg = crgSelectedData[0];
-
+    if (isLMDPlaceOrderDrawerVisible) {
     if (firstCnt?.weight >= 0) {
       const w = parseInt(firstCnt.weight, 10) / 1000;
       setTruckWeight(w);
@@ -158,8 +158,9 @@ const LMDPlaceOrderData = (props) => {
       setTruckLength(40);
       formItems.setFieldsValue({ truckLength: 40 });
     }
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [cntSelectedCount, crgSelectedCount]);
+  }, [isLMDPlaceOrderDrawerVisible, cntSelectedCount, crgSelectedCount]);
 
   const drawerOnClose = () => {
     formItems.resetFields();
@@ -583,7 +584,7 @@ const LMDPlaceOrderData = (props) => {
         onClose={() => drawerOnClose()}
         open={isLMDPlaceOrderDrawerVisible}
       >
-        <Items
+        <ContainerDrawerDeliveryItems
           formItems={formItems}
           addressChange={addressChange}
           autoCompleteDisabled1={autoCompleteDisabled1}

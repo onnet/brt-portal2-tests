@@ -16,7 +16,6 @@ const LMDeliveryStepDeliveryOrderInProgress = (props) => {
     sesctedApplicationId,
     selectedApplication,
     settings,
-
     kz_account,
     selectedContainer,
     onDrawerDeliveryContainerClose,
@@ -62,7 +61,6 @@ const LMDeliveryStepDeliveryOrderInProgress = (props) => {
   }
 
   const [form_trans] = Form.useForm();
-  const [form_delivery_service] = Form.useForm();
 
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
   const [formDisabled, setFormDisabled] = useState(true);
@@ -73,11 +71,6 @@ const LMDeliveryStepDeliveryOrderInProgress = (props) => {
   useEffect(() => {
     console.log(selectedContainer);
     console.log(selectedApplicationContainer);
-    if (selectedContainer) {
-      form_delivery_service.setFieldsValue({
-        delivery: selectedContainer.delivery?.name || 'chombo',
-      });
-    }
     if (deliveryAgentApplication) {
       form_trans.setFieldsValue({
         weight: deliveryAgentApplication?.cargo?.weight,
@@ -170,7 +163,6 @@ const LMDeliveryStepDeliveryOrderInProgress = (props) => {
       <Form
         form={form_trans}
         name="container"
-        layout1="inline"
         onFinish={onFinish}
         initialValues={{
           weight: selectedApplicationContainer?.weight,

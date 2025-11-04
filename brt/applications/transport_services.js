@@ -32,7 +32,7 @@ import ChomboApplicationsListDrawer from './ChomboApplicationsListDrawer';
 import ContainerDrawerDelivery from './ContainerDrawerDelivery';
 import LMDPlaceOrderDrawer from './LMDPlaceOrderDrawer';
 import PaymentServicesDrawer from './PaymentServicesDrawer';
-import TransportServicesDrawer from './TransportServicesDrawer';
+import TransportServicesDrawer from './TransportServicesDrawer2';
 
 const { RangePicker } = DatePicker;
 
@@ -283,25 +283,6 @@ const TransportServices = (props) => {
     ],
   ]);
 
-  const closeApplication = (application) => {
-    console.log('Close applicationDataBag: ', application);
-    zbrtLastMileDeliveryApplication({
-      account_id: application.account_id,
-      application_id: application.id,
-      method: 'POST',
-      data: { application_state: 'closed', id: application.id, account_id: application.account_id },
-    }).then((result) => {
-      console.log('zbrtLastMileDeliveryApplication result: ', result);
-      message.success(
-        formatMessage({
-          id: 'core.RequestSent',
-          defaultMessage: 'Request Sent',
-        }) + '!',
-      );
-      SetAppListState();
-    });
-  };
-
   const deleteApplication = (application) => {
     console.log('Delete applicationDataBag: ', application);
     setDataSourceLoading(true);
@@ -434,120 +415,6 @@ const TransportServices = (props) => {
   });
 
   const columns_applications = [
-    {
-      title: '',
-      key: 'info',
-      render: (text, record) => (
-        <Flex>
-          <Tooltip
-            title={formatMessage({
-              id: 'core.Edit_application',
-              defaultMessage: 'Edit application',
-            })}
-          >
-            <EditOutlined
-              style={{ color: settings.primaryColor, marginLeft: '1em' }}
-              onClick={() => {
-                onDrawerDeliveryOpen(record);
-              }}
-            />
-          </Tooltip>
-          <Tooltip
-            title={formatMessage({
-              id: 'core.transport_services.TTDeliveryRequest',
-              defaultMessage: 'Send delivery request',
-            })}
-          >
-            <TruckOutlined
-              style={{ color: settings.primaryColor, marginLeft: '1em' }}
-              onClick={() => {
-                if (record.all_data?.container) {
-                  if (record.containers && Array.isArray(record.containers)) {
-                    console.log(record);
-                    setSelectedContainerForApp(record);
-                    setChomboStatus(record.chombo_status || '');
-                    onDrawerContainerOpen(
-                      record.containers.find((x) => x.name === record.all_data?.container),
-                    );
-                  }
-                } else if (record.all_data?.cargo) {
-                  console.log('Cargo selected', record);
-                  message.success('Cargoes not functional yet!');
-                  //  setSelectedContainerForApp(dataSourceApp.find((x) => x.id === record.app_id));
-                  //  onDrawerCargoOpen(record.cargoes);
-                } else {
-                  console.log("Haven't containers and cargoes", record);
-                  message.success('Neither cargo nor container selected yet!');
-                }
-              }}
-              hidden={
-                record.application_state !== 'request_sent_to_delivery_service'
-                // record.application_state === 'request' || record.application_state === 'in_work'
-              }
-            />
-          </Tooltip>
-          <Tooltip
-            title={formatMessage({
-              id: 'core.transport_services.Payments',
-              defaultMessage: 'Payments',
-            })}
-          >
-            <PercentageOutlined
-              style={{ color: settings.primaryColor, marginLeft: '1em' }}
-              onClick={() => {
-                if (record.all_data?.container) {
-                  if (record.containers && Array.isArray(record.containers)) {
-                    console.log(record);
-                    setSelectedContainerForApp(record);
-                    onDrawerPaymentContainerOpen(record.containers[0]);
-                  }
-                } else if (record.all_data?.cargo) {
-                  console.log('Cargo selected', record);
-                  //  setSelectedContainerForApp(dataSourceApp.find((x) => x.id === record.app_id));
-                  //  onDrawerCargoOpen(record.cargoes);
-                } else {
-                  console.log("Haven't containers and cargoes", record);
-                }
-              }}
-              hidden={record.chombo_last_status !== 'FINISHED'}
-            />
-          </Tooltip>
-          <Tooltip
-            title={formatMessage({
-              id: 'core.transport_services.CloseApp',
-              defaultMessage: 'Close Application',
-            })}
-          >
-            <Popconfirm
-              title={formatMessage({
-                id: 'core.transport_services.CloseApp',
-                defaultMessage: 'Close Application',
-              })}
-              description={formatMessage({
-                id: 'core.transport_services.CloseAppConfirm',
-                defaultMessage: 'Are you ',
-              })}
-              onConfirm={() => closeApplication(record)}
-              okText={formatMessage({
-                id: 'core.transport_services.Close',
-                defaultMessage: 'Yes, Close!',
-              })}
-              cancelText={formatMessage({
-                id: 'core.No',
-                defaultMessage: 'No',
-              })}
-            >
-              <CloseCircleOutlined
-                style={{ color: settings.primaryColor, marginLeft: '1em' }}
-                hidden={
-                  record.chombo_last_status !== 'FINISHED' || record.application_state === 'closed'
-                }
-              />
-            </Popconfirm>
-          </Tooltip>
-        </Flex>
-      ),
-    },
     {
       title: formatMessage({
         id: 'core.transport_services.ContainerCargoName',
@@ -897,6 +764,124 @@ const TransportServices = (props) => {
       hidden: true,
     },
     {
+      title: '',
+      key: 'info',
+      render: (text, record) => (
+        <Flex>
+          <Tooltip
+            title={formatMessage({
+              id: 'core.Edit_application',
+              defaultMessage: 'Edit application',
+            })}
+          >
+            <EditOutlined
+              style={{ color: settings.primaryColor, marginLeft: '1em' }}
+              onClick={() => {
+                onDrawerDeliveryOpen(record);
+              }}
+            />
+          </Tooltip>
+          <Tooltip
+            title={formatMessage({
+              id: 'core.transport_services.TTDeliveryRequest',
+              defaultMessage: 'Send delivery request',
+            })}
+          >
+            <TruckOutlined
+              style={{ color: settings.primaryColor, marginLeft: '1em' }}
+              onClick={() => {
+                if (record.all_data?.container) {
+                  if (record.containers && Array.isArray(record.containers)) {
+                    console.log(record);
+                    setSelectedContainerForApp(record);
+                    setChomboStatus(record.chombo_status || '');
+                    onDrawerContainerOpen(
+                      record.containers.find((x) => x.name === record.all_data?.container),
+                    );
+                  }
+                } else if (record.all_data?.cargo) {
+                  console.log('Cargo selected', record);
+                  message.success('Cargoes not functional yet!');
+                  //  setSelectedContainerForApp(dataSourceApp.find((x) => x.id === record.app_id));
+                  //  onDrawerCargoOpen(record.cargoes);
+                } else {
+                  console.log("Haven't containers and cargoes", record);
+                  message.success('Neither cargo nor container selected yet!');
+                }
+              }}
+              hidden={
+                record.application_state !== 'request_sent_to_delivery_service'
+                // record.application_state === 'request' || record.application_state === 'in_work'
+              }
+            />
+          </Tooltip>
+          <Tooltip
+            title={formatMessage({
+              id: 'core.transport_services.Payments',
+              defaultMessage: 'Payments',
+            })}
+          >
+            <PercentageOutlined
+              style={{ color: settings.primaryColor, marginLeft: '1em' }}
+              onClick={() => {
+                if (record.all_data?.container) {
+                  if (record.containers && Array.isArray(record.containers)) {
+                    console.log(record);
+                    setSelectedContainerForApp(record);
+                    onDrawerPaymentContainerOpen(record.containers[0]);
+                  }
+                } else if (record.all_data?.cargo) {
+                  console.log('Cargo selected', record);
+                  //  setSelectedContainerForApp(dataSourceApp.find((x) => x.id === record.app_id));
+                  //  onDrawerCargoOpen(record.cargoes);
+                } else {
+                  console.log("Haven't containers and cargoes", record);
+                }
+              }}
+              hidden={record.chombo_last_status !== 'FINISHED'}
+            />
+          </Tooltip>
+          <Tooltip
+            title={formatMessage({
+              id: 'core.transport_services.CancelApp',
+              defaultMessage: 'Cancel Application',
+            })}
+          >
+            <Popconfirm
+              title={formatMessage({
+                id: 'core.transport_services.CancelApp',
+                defaultMessage: 'Cancel Application',
+              })}
+              description={formatMessage({
+                id: 'core.transport_services.CancelAppConfirm',
+                defaultMessage: 'Are you ',
+              })}
+              onConfirm={() => deleteApplication(record)}
+              okText={formatMessage({
+                id: 'core.transport_services.Cancel',
+                defaultMessage: 'Yes, Cancel!',
+              })}
+              cancelText={formatMessage({
+                id: 'core.No',
+                defaultMessage: 'No',
+              })}
+            >
+              <CloseCircleOutlined
+                style={{ color: settings.primaryColor, marginLeft: '1em' }}
+                hidden={
+                  record.chombo_last_status !== 'FINISHED' ||
+			record.application_state === 'closed' ||
+			record.application_state === 'processing_uncancellable' ||
+			record.application_state === 'application_finished' ||
+			record.application_state === 'application_cancelled'
+                }
+              />
+            </Popconfirm>
+          </Tooltip>
+        </Flex>
+      ),
+    },
+    {
       //title: formatMessage({ id: 'core.Delete', defaultMessage: 'Delete' }),
       key: 'delete',
       render: (text, record) => (
@@ -934,28 +919,6 @@ const TransportServices = (props) => {
   ];
 
   const columns_containers = [
-    /*    {
-      title: formatMessage({
-        id: 'core.Container',
-        defaultMessage: 'Container',
-      }),
-      key: 'container_name',
-      render: (text, record) => {
-        return (
-          <div style={{ color: redux_state.settings.primaryColor, cursor: 'pointer' }}>
-            {record.name}
-          </div>
-        );
-      },
-      onCell: (record) => {
-        return {
-          onClick: () => {
-            setSelectedContainerForApp(dataSourceApp.find((x) => x.id === record.app_id));
-            onDrawerContainerOpen(record);
-          },
-        };
-      },
-    }, */
     {
       title: formatMessage({
         id: 'core.transport_services.DeliveryCompany',

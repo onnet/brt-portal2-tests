@@ -62,6 +62,7 @@ const LMDeliveryStepConfirmWeight = ({
   return (
     <Space direction="vertical" style={{ width: '100%' }}>
       <Flex wrap justify="center" align="center" gap="large">
+	  <Form>
         <Space direction="vertical" style={{ width: '20%' }}>
           <label>
             {formatMessage({
@@ -132,6 +133,7 @@ const LMDeliveryStepConfirmWeight = ({
             })}
           </Button>
         </Space>
+	  </Form>
       </Flex>
     </Space>
   );

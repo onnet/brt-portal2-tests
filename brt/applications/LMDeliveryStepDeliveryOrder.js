@@ -160,7 +160,6 @@ const LMDeliveryStepDeliveryOrder = (props) => {
         <Form
           form={form_delivery_service}
           name="delivery_service"
-          layout1="inline"
           onFinish={sentRequest}
           initialValues={{
             delivery: selectedContainer.delivery?.name || 'chombo',
