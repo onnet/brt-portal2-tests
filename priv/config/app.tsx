@@ -349,10 +349,10 @@ window.addEventListener('error', (e) => {
 });
 
 const originalError = console.error;
-   window.console.error = (...args) => {
-          // 忽略包含 "findDOMNode" 的弃用警告
-          if (args[0] && args[0].includes('findDOMNode is deprecated')) {
-                  return;
-          }
-          originalError.apply(console, args);
-     };
+window.console.error = (...args) => {
+  // 忽略包含 "findDOMNode" 的弃用警告
+  if (args[0] && args[0].includes('findDOMNode is deprecated')) {
+    return;
+  }
+  originalError.apply(console, args);
+};
