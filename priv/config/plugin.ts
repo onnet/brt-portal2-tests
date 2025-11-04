@@ -7,7 +7,6 @@ export default (api: IApi) => {
 
   api.addHTMLHeadScripts(() => [
     `
-    console.log('hello1 world from head');
     window.addEventListener('error', e => {
       console.error('api.addHTMLHeadScripts error catch:', e.message);
       console.error('api.addHTMLHeadScripts error test:', /Loading chunk [\d]+ failed/.test(e.message));
@@ -19,7 +18,6 @@ export default (api: IApi) => {
           }
       }
      });
-     console.log('hello2 world from head');
      `,
   ]);
 
