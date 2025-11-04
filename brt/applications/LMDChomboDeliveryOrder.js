@@ -159,7 +159,7 @@ const LMDChomboDeliveryOrder = (props) => {
         {/*  <ReactJson src={deliveryData} /> */}
         <Form
           form={form_chombo_order}
-          name="delivery_service"
+          name="form_chombo_order"
           onFinish={sentRequest}
           initialValues={{
             delivery: selectedContainer.delivery?.name || 'chombo',

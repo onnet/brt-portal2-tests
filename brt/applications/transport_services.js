@@ -422,52 +422,7 @@ const TransportServices = (props) => {
       }),
       key: 'container_cargo_name',
       //    render: (text, record) => <span>{record.application_state}</span>,
-      render: (text, record) => {
-        if (record.application_state !== 'request' && record.application_state !== 'in_work') {
-          return (
-            <Flex>
-              <Tooltip
-                title={formatMessage({
-                  id: 'core.transport_services.TTEditPayment',
-                  defaultMessage: 'Edit payment',
-                })}
-              >
-                <span style={{ color: redux_state.settings.primaryColor, cursor: 'pointer' }}>
-                  {record.all_data?.container ? (
-                    <span>
-                      <span
-                        style={{
-                          fontSize: 'smaller',
-                          color: settings.primaryColor,
-                          marginRight: '0.3em',
-                        }}
-                      >
-                        <TableOutlined style={{ color: settings.primaryColor }} />
-                      </span>
-                      {record.all_data?.container}
-                    </span>
-                  ) : record.all_data?.cargo ? (
-                    <span>
-                      <span
-                        style={{
-                          fontSize: 'smaller',
-                          color: settings.primaryColor,
-                          marginRight: '0.3em',
-                        }}
-                      >
-                        <ShoppingCartOutlined style={{ color: settings.primaryColor }} />
-                      </span>
-                      {record.all_data?.cargo}
-                    </span>
-                  ) : (
-                    ''
-                  )}
-                </span>
-              </Tooltip>
-            </Flex>
-          );
-        } else {
-          return (
+      render: (text, record) => (
             <Flex>
               {record.all_data?.container ? (
                 <span>
@@ -477,7 +432,7 @@ const TransportServices = (props) => {
                       marginRight: '0.3em',
                     }}
                   >
-                    <ShoppingCartOutlined style={{ color: settings.primaryColor }} />
+                    <TableOutlined style={{ color: settings.primaryColor }} />
                   </span>
                   {record.all_data?.container}
                 </span>
@@ -493,41 +448,10 @@ const TransportServices = (props) => {
                   </span>
                   {record.all_data?.cargo}
                 </span>
-              ) : (
-                ''
-              )}
+              ) : null}
             </Flex>
-          );
-        }
-      },
+      ),
       align: 'center',
-      onCell: (record) => {
-        return {
-          onClick: () => {
-            if (
-              record.all_data?.container &&
-              record.application_state !== 'request' &&
-              record.application_state !== 'in_work'
-            ) {
-              console.log(record);
-              if (record.containers && Array.isArray(record.containers)) {
-                setSelectedContainerForApp(record);
-                onDrawerPaymentContainerOpen(
-                  record.containers.find((x) => x.name === record.all_data?.container),
-                );
-              }
-            } else if (record.all_data?.cargo) {
-              console.log('Cargo selected', record);
-              message.success('Cargoes not functional yet!');
-              //  setSelectedContainerForApp(dataSourceApp.find((x) => x.id === record.app_id));
-              //  onDrawerCargoOpen(record.cargoes);
-            } else {
-              console.log("Haven't containers and cargoes", record);
-              message.success('Neither cargo nor container selected yet!');
-            }
-          },
-        };
-      },
       ellipsis: true,
     },
     {
@@ -927,25 +851,26 @@ const TransportServices = (props) => {
       key: 'delivery_company',
       dataIndex: 'delivery_company',
       render: (text, record) => (
-        <div style={{ color: redux_state.settings.primaryColor, cursor: 'pointer' }}>
-          {record.delivery_company || (
-            <Tooltip
-              title={formatMessage({
-                id: 'core.transport_services.TTDeliveryRequest',
-                defaultMessage: 'Send delivery request',
-              })}
-            >
-              <TruckOutlined
-                style={{ color: settings.primaryColor, marginLeft: '1em' }}
-                hidden={
-                  dataSourceApp.find((x) => x.id === record.app_id).application_state ===
-                    'request' ||
-                  dataSourceApp.find((x) => x.id === record.app_id).application_state === 'in_work'
-                }
-              />
-            </Tooltip>
-          )}
-        </div>
+          record?.delivery_company
+      //  <div style={{ color: redux_state.settings.primaryColor, cursor: 'pointer' }}>
+      //    {record.delivery_company || (
+      //      <Tooltip
+      //        title={formatMessage({
+      //          id: 'core.transport_services.TTDeliveryRequest',
+      //          defaultMessage: 'Send delivery request',
+      //        })}
+      //      >
+      //        <TruckOutlined
+      //          style={{ color: settings.primaryColor, marginLeft: '1em' }}
+      //          hidden={
+      //            dataSourceApp.find((x) => x.id === record.app_id).application_state ===
+      //              'request' ||
+      //            dataSourceApp.find((x) => x.id === record.app_id).application_state === 'in_work'
+      //          }
+      //        />
+      //      </Tooltip>
+      //    )}
+      //  </div>
       ),
       onCell: (record) => {
         return {
@@ -1063,25 +988,26 @@ const TransportServices = (props) => {
       title: formatMessage({ id: 'core.Bid', defaultMessage: 'Bid' }),
       key: 'bid',
       render: (text, record) => (
-        <div style={{ color: redux_state.settings.primaryColor, cursor: 'pointer' }}>
-          {record.bid || (
-            <Tooltip
-              title={formatMessage({
-                id: 'core.Bid',
-                defaultMessage: 'Bid',
-              })}
-            >
-              <EditOutlined
-                style={{ color: settings.primaryColor, marginLeft: '1em' }}
-                hidden={
-                  dataSourceApp.find((x) => x.id === record.app_id).application_state ===
-                    'request' ||
-                  dataSourceApp.find((x) => x.id === record.app_id).application_state === 'in_work'
-                }
-              />
-            </Tooltip>
-          )}
-        </div>
+	record?.bid
+     //   <div style={{ color: redux_state.settings.primaryColor, cursor: 'pointer' }}>
+     //     {record.bid || (
+     //       <Tooltip
+     //         title={formatMessage({
+     //           id: 'core.Bid',
+     //           defaultMessage: 'Bid',
+     //         })}
+     //       >
+     //         <EditOutlined
+     //           style={{ color: settings.primaryColor, marginLeft: '1em' }}
+     //           hidden={
+     //             dataSourceApp.find((x) => x.id === record.app_id).application_state ===
+     //               'request' ||
+     //             dataSourceApp.find((x) => x.id === record.app_id).application_state === 'in_work'
+     //           }
+     //         />
+     //       </Tooltip>
+     //     )}
+     //   </div>
       ),
       onCell: (record) => {
         return {

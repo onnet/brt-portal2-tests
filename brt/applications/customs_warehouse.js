@@ -717,8 +717,8 @@ const СustomsWarehouse = (props) => {
           >
             <Card hoverable className={styles.card} {...cardProps}>
               <Form
-                form={form}
-                name="horizontal_login"
+                form={form_cwh}
+                name="form_cwh"
                 onFinish={requestData.id ? onFinishUpdate : onFinish}
                 initialValues={{
                   purpose: requestData?.values?.purpose,

@@ -162,7 +162,7 @@ const LMDeliveryStepDeliveryOrderInProgress = (props) => {
       </div>
       <Form
         form={form_lmd_in_progress}
-        name="container"
+        name="form_lmd_in_progress"
         onFinish={onFinish}
         initialValues={{
           weight: selectedApplicationContainer?.weight,

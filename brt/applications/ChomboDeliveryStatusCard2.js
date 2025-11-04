@@ -166,7 +166,7 @@ const ChomboDeliveryStatusCard2 = (props) => {
       </div>
       <Form
         form={form_chombo_delivery_status_card}
-        name="container"
+        name="form_chombo_delivery_status_card"
         onFinish={onFinish}
         initialValues={{
           weight: selectedApplicationContainer?.weight,

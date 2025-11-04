@@ -379,7 +379,7 @@ const СustomsWarehouse = (props) => {
             open={isCWDrawerVisible}
           >
             <Card hoverable className={styles.card} {...cardProps}>
-              <Form form={form} name="horizontal_login" onFinish={onFinish}>
+              <Form form={form_test} name="horizontal_login" onFinish={onFinish}>
                 <FileSignatureCryptoPro
                   base64={base64}
                   sigBase64={sigBase64}

@@ -4,8 +4,6 @@ import { PageContainer } from '@ant-design/pro-components';
 import { Button, Card, DatePicker, Flex, Radio, Table, Tooltip } from 'antd';
 import { useEffect, useState } from 'react';
 import { connect, history, useIntl } from 'umi';
-//import ContainerDrawer from './components/ContainerDrawer';
-//import BRTCargoes from './cargoes/cargoes_lookup';
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import dayjs from 'dayjs';
 import timezone from 'dayjs/plugin/timezone';
@@ -18,8 +16,6 @@ import PageContainerExtra from '../components/PageContainerExtra';
 import PageContainerSubTitle from '../components/PageContainerSubTitle';
 import styles from '../style.less';
 import ContainerDrawerAutovizit from './ContainerDrawerAutovizit';
-//import PaymentServicesDrawer from './PaymentServicesDrawer';
-//import { columns } from './containers/columns_lookup';
 
 const { RangePicker } = DatePicker;
 

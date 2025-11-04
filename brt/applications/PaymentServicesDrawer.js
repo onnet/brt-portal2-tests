@@ -208,7 +208,7 @@ const PaymentServicesDrawerData = (props) => {
       <Card hoverable className={styles.card} {...cardProps}>
         <Form
           form={form_pay}
-          name="container_payment"
+          name="form_pay"
           onFinish={onFinish}
           initialValues={{
             brutto_weight: selectedApplicationContainer?.brutto_weight,

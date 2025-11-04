@@ -265,7 +265,7 @@ const TransportServicesDrawerData = (props) => {
           {/*  <ReactJson src={deliveryData} /> */}
           <Form
             form={form_delivery_service}
-            name="delivery_service"
+            name="form_delivery_service"
             onFinish={sentRequest}
             initialValues={{
               delivery: selectedContainer.delivery?.name || 'chombo',
@@ -353,7 +353,7 @@ const TransportServicesDrawerData = (props) => {
           </div>
           <Form
             form={form_trans}
-            name="container"
+            name="form_trans"
             onFinish={onFinish}
             initialValues={{
               weight: selectedApplicationContainer.weight,
