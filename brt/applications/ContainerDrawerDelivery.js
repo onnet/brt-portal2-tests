@@ -159,35 +159,34 @@ const ContainerDrawerDeliveryData = (props) => {
     const firstCnt = cntSelectedData[0];
     const firstCrg = crgSelectedData[0];
     if (isCntDrawerDeliveryVisible) {
+      if (firstCnt?.weight >= 0) {
+        const w = parseInt(firstCnt.weight, 10) / 1000;
+        setTruckWeight(w);
+        formItems.setFieldsValue({ truckWeight: w });
+      } else if (firstCrg?.weight >= 0) {
+        const w = parseInt(firstCrg.weight, 10) / 1000;
+        setTruckWeight(w);
+        formItems.setFieldsValue({ truckWeight: w });
+      } else {
+        setTruckWeight(20);
+        formItems.setFieldsValue({ truckWeight: 20 });
+      }
 
-    if (firstCnt?.weight >= 0) {
-      const w = parseInt(firstCnt.weight, 10) / 1000;
-      setTruckWeight(w);
-      formItems.setFieldsValue({ truckWeight: w });
-    } else if (firstCrg?.weight >= 0) {
-      const w = parseInt(firstCrg.weight, 10) / 1000;
-      setTruckWeight(w);
-      formItems.setFieldsValue({ truckWeight: w });
-    } else {
-      setTruckWeight(20);
-      formItems.setFieldsValue({ truckWeight: 20 });
-    }
-
-    let length = 40;
-    if (firstCnt?.length >= 0) {
-      const parsed = parseInt(firstCnt.length, 10);
-      length = parsed <= 20 ? 20 : 40;
-      setTruckLength(length);
-      formItems.setFieldsValue({ truckLength: length });
-    } else if (firstCrg?.length >= 0) {
-      const parsed = parseInt(firstCrg.length, 10);
-      length = parsed <= 20 ? 20 : 40;
-      setTruckLength(length);
-      formItems.setFieldsValue({ truckLength: length });
-    } else {
-      setTruckLength(40);
-      formItems.setFieldsValue({ truckLength: 40 });
-    }
+      let length = 40;
+      if (firstCnt?.length >= 0) {
+        const parsed = parseInt(firstCnt.length, 10);
+        length = parsed <= 20 ? 20 : 40;
+        setTruckLength(length);
+        formItems.setFieldsValue({ truckLength: length });
+      } else if (firstCrg?.length >= 0) {
+        const parsed = parseInt(firstCrg.length, 10);
+        length = parsed <= 20 ? 20 : 40;
+        setTruckLength(length);
+        formItems.setFieldsValue({ truckLength: length });
+      } else {
+        setTruckLength(40);
+        formItems.setFieldsValue({ truckLength: 40 });
+      }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cntSelectedCount, crgSelectedCount]);

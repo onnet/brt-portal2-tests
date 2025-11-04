@@ -130,34 +130,34 @@ const LMDPlaceOrderData = (props) => {
     const firstCnt = cntSelectedData[0];
     const firstCrg = crgSelectedData[0];
     if (isLMDPlaceOrderDrawerVisible) {
-    if (firstCnt?.weight >= 0) {
-      const w = parseInt(firstCnt.weight, 10) / 1000;
-      setTruckWeight(w);
-      lmdPlaceOrderFormItems.setFieldsValue({ truckWeight: w });
-    } else if (firstCrg?.weight >= 0) {
-      const w = parseInt(firstCrg.weight, 10) / 1000;
-      setTruckWeight(w);
-      lmdPlaceOrderFormItems.setFieldsValue({ truckWeight: w });
-    } else {
-      setTruckWeight(20);
-      lmdPlaceOrderFormItems.setFieldsValue({ truckWeight: 20 });
-    }
+      if (firstCnt?.weight >= 0) {
+        const w = parseInt(firstCnt.weight, 10) / 1000;
+        setTruckWeight(w);
+        lmdPlaceOrderFormItems.setFieldsValue({ truckWeight: w });
+      } else if (firstCrg?.weight >= 0) {
+        const w = parseInt(firstCrg.weight, 10) / 1000;
+        setTruckWeight(w);
+        lmdPlaceOrderFormItems.setFieldsValue({ truckWeight: w });
+      } else {
+        setTruckWeight(20);
+        lmdPlaceOrderFormItems.setFieldsValue({ truckWeight: 20 });
+      }
 
-    let length = 40;
-    if (firstCnt?.length >= 0) {
-      const parsed = parseInt(firstCnt.length, 10);
-      length = parsed <= 20 ? 20 : 40;
-      setTruckLength(length);
-      lmdPlaceOrderFormItems.setFieldsValue({ truckLength: length });
-    } else if (firstCrg?.length >= 0) {
-      const parsed = parseInt(firstCrg.length, 10);
-      length = parsed <= 20 ? 20 : 40;
-      setTruckLength(length);
-      lmdPlaceOrderFormItems.setFieldsValue({ truckLength: length });
-    } else {
-      setTruckLength(40);
-      lmdPlaceOrderFormItems.setFieldsValue({ truckLength: 40 });
-    }
+      let length = 40;
+      if (firstCnt?.length >= 0) {
+        const parsed = parseInt(firstCnt.length, 10);
+        length = parsed <= 20 ? 20 : 40;
+        setTruckLength(length);
+        lmdPlaceOrderFormItems.setFieldsValue({ truckLength: length });
+      } else if (firstCrg?.length >= 0) {
+        const parsed = parseInt(firstCrg.length, 10);
+        length = parsed <= 20 ? 20 : 40;
+        setTruckLength(length);
+        lmdPlaceOrderFormItems.setFieldsValue({ truckLength: length });
+      } else {
+        setTruckLength(40);
+        lmdPlaceOrderFormItems.setFieldsValue({ truckLength: 40 });
+      }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isLMDPlaceOrderDrawerVisible, cntSelectedCount, crgSelectedCount]);

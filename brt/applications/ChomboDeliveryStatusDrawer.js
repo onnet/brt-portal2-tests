@@ -1,28 +1,8 @@
-import { cardProps } from '@/pages/brt-portal/utils/props';
 import { InfoCircleOutlined } from '@ant-design/icons';
-import {
-  App,
-  Button,
-  Card,
-  Divider,
-  Drawer,
-  Flex,
-  Form,
-  Input,
-  List,
-  Select,
-  Space,
-  Typography,
-  message,
-} from 'antd';
-import dayjs from 'dayjs';
-import timezone from 'dayjs/plugin/timezone';
-import utc from 'dayjs/plugin/utc';
-import { useEffect, useState } from 'react';
+import { App, Drawer } from 'antd';
+import { useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
-import { chomboApiApplication, zbrtLastMileDeliveryApplication } from '../../services/zbrt';
-import styles from '../style.less';
 import ChomboDeliveryStatusCard from './ChomboDeliveryStatusCard';
 
 const ChomboDeliveryStatusDrawer = (props) => {

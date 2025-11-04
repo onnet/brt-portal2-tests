@@ -29,10 +29,10 @@ import PageContainerExtra from '../components/PageContainerExtra';
 import PageContainerSubTitle from '../components/PageContainerSubTitle';
 import styles from '../style.less';
 import ChomboApplicationsListDrawer from './ChomboApplicationsListDrawer';
+import ChomboDeliveryStatusDrawer from './ChomboDeliveryStatusDrawer';
 import ContainerDrawerDelivery from './ContainerDrawerDelivery';
 import LMDPlaceOrderDrawer from './LMDPlaceOrderDrawer';
 import PaymentServicesDrawer from './PaymentServicesDrawer';
-import ChomboDeliveryStatusDrawer from './ChomboDeliveryStatusDrawer';
 
 const { RangePicker } = DatePicker;
 
@@ -423,33 +423,33 @@ const TransportServices = (props) => {
       key: 'container_cargo_name',
       //    render: (text, record) => <span>{record.application_state}</span>,
       render: (text, record) => (
-            <Flex>
-              {record.all_data?.container ? (
-                <span>
-                  <span
-                    style={{
-                      fontSize: 'smaller',
-                      marginRight: '0.3em',
-                    }}
-                  >
-                    <TableOutlined style={{ color: settings.primaryColor }} />
-                  </span>
-                  {record.all_data?.container}
-                </span>
-              ) : record.all_data?.cargo ? (
-                <span>
-                  <span
-                    style={{
-                      fontSize: 'smaller',
-                      marginRight: '0.3em',
-                    }}
-                  >
-                    <ShoppingCartOutlined style={{ color: settings.primaryColor }} />
-                  </span>
-                  {record.all_data?.cargo}
-                </span>
-              ) : null}
-            </Flex>
+        <Flex>
+          {record.all_data?.container ? (
+            <span>
+              <span
+                style={{
+                  fontSize: 'smaller',
+                  marginRight: '0.3em',
+                }}
+              >
+                <TableOutlined style={{ color: settings.primaryColor }} />
+              </span>
+              {record.all_data?.container}
+            </span>
+          ) : record.all_data?.cargo ? (
+            <span>
+              <span
+                style={{
+                  fontSize: 'smaller',
+                  marginRight: '0.3em',
+                }}
+              >
+                <ShoppingCartOutlined style={{ color: settings.primaryColor }} />
+              </span>
+              {record.all_data?.cargo}
+            </span>
+          ) : null}
+        </Flex>
       ),
       align: 'center',
       ellipsis: true,
@@ -794,10 +794,10 @@ const TransportServices = (props) => {
                 style={{ color: settings.primaryColor, marginLeft: '1em' }}
                 hidden={
                   record.chombo_last_status !== 'FINISHED' ||
-			record.application_state === 'closed' ||
-			record.application_state === 'processing_uncancellable' ||
-			record.application_state === 'application_finished' ||
-			record.application_state === 'application_cancelled'
+                  record.application_state === 'closed' ||
+                  record.application_state === 'processing_uncancellable' ||
+                  record.application_state === 'application_finished' ||
+                  record.application_state === 'application_cancelled'
                 }
               />
             </Popconfirm>
@@ -850,28 +850,27 @@ const TransportServices = (props) => {
       }),
       key: 'delivery_company',
       dataIndex: 'delivery_company',
-      render: (text, record) => (
-          record?.delivery_company
-      //  <div style={{ color: redux_state.settings.primaryColor, cursor: 'pointer' }}>
-      //    {record.delivery_company || (
-      //      <Tooltip
-      //        title={formatMessage({
-      //          id: 'core.transport_services.TTDeliveryRequest',
-      //          defaultMessage: 'Send delivery request',
-      //        })}
-      //      >
-      //        <TruckOutlined
-      //          style={{ color: settings.primaryColor, marginLeft: '1em' }}
-      //          hidden={
-      //            dataSourceApp.find((x) => x.id === record.app_id).application_state ===
-      //              'request' ||
-      //            dataSourceApp.find((x) => x.id === record.app_id).application_state === 'in_work'
-      //          }
-      //        />
-      //      </Tooltip>
-      //    )}
-      //  </div>
-      ),
+      render: (text, record) =>
+        record?.delivery_company,
+        //  <div style={{ color: redux_state.settings.primaryColor, cursor: 'pointer' }}>
+        //    {record.delivery_company || (
+        //      <Tooltip
+        //        title={formatMessage({
+        //          id: 'core.transport_services.TTDeliveryRequest',
+        //          defaultMessage: 'Send delivery request',
+        //        })}
+        //      >
+        //        <TruckOutlined
+        //          style={{ color: settings.primaryColor, marginLeft: '1em' }}
+        //          hidden={
+        //            dataSourceApp.find((x) => x.id === record.app_id).application_state ===
+        //              'request' ||
+        //            dataSourceApp.find((x) => x.id === record.app_id).application_state === 'in_work'
+        //          }
+        //        />
+        //      </Tooltip>
+        //    )}
+        //  </div>
       onCell: (record) => {
         return {
           onClick: () => {
@@ -987,28 +986,27 @@ const TransportServices = (props) => {
     {
       title: formatMessage({ id: 'core.Bid', defaultMessage: 'Bid' }),
       key: 'bid',
-      render: (text, record) => (
-	record?.bid
-     //   <div style={{ color: redux_state.settings.primaryColor, cursor: 'pointer' }}>
-     //     {record.bid || (
-     //       <Tooltip
-     //         title={formatMessage({
-     //           id: 'core.Bid',
-     //           defaultMessage: 'Bid',
-     //         })}
-     //       >
-     //         <EditOutlined
-     //           style={{ color: settings.primaryColor, marginLeft: '1em' }}
-     //           hidden={
-     //             dataSourceApp.find((x) => x.id === record.app_id).application_state ===
-     //               'request' ||
-     //             dataSourceApp.find((x) => x.id === record.app_id).application_state === 'in_work'
-     //           }
-     //         />
-     //       </Tooltip>
-     //     )}
-     //   </div>
-      ),
+      render: (text, record) =>
+        record?.bid,
+        //   <div style={{ color: redux_state.settings.primaryColor, cursor: 'pointer' }}>
+        //     {record.bid || (
+        //       <Tooltip
+        //         title={formatMessage({
+        //           id: 'core.Bid',
+        //           defaultMessage: 'Bid',
+        //         })}
+        //       >
+        //         <EditOutlined
+        //           style={{ color: settings.primaryColor, marginLeft: '1em' }}
+        //           hidden={
+        //             dataSourceApp.find((x) => x.id === record.app_id).application_state ===
+        //               'request' ||
+        //             dataSourceApp.find((x) => x.id === record.app_id).application_state === 'in_work'
+        //           }
+        //         />
+        //       </Tooltip>
+        //     )}
+        //   </div>
       onCell: (record) => {
         return {
           onClick: () => {

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { connect, useIntl } from 'umi';
 
+import { cardProps } from '@/pages/brt-portal/utils/props';
 import { App, Button, Card, Flex, Form, Input, Select } from 'antd';
 import dayjs from 'dayjs';
 import timezone from 'dayjs/plugin/timezone';
@@ -8,7 +9,6 @@ import utc from 'dayjs/plugin/utc';
 import { useMediaQuery } from 'react-responsive';
 import { chomboApiApplication, zbrtLastMileDeliveryApplication } from '../../services/zbrt';
 import styles from '../style.less';
-import { cardProps } from '@/pages/brt-portal/utils/props';
 
 const ChomboDeliveryStatusCard2 = (props) => {
   const {
@@ -153,101 +153,101 @@ const ChomboDeliveryStatusCard2 = (props) => {
 
   return (
     <Card hoverable className={styles.card} {...cardProps}>
-    <Flex vertical>
-      <div style={{ textAlign: 'center', width: '100%', marginBottom: 20 }}>
-        {formatMessage({
-          id: 'core.transport_services.ChomboStatus',
-          defaultMessage: 'Chombo delivery status',
-        })}
-        :
-        <span style={{ fontWeight: 900, marginLeft: 10, color: settings.primaryColor }}>
-          {deliveryAgentApplication?.status}
-        </span>
-      </div>
-      <Form
-        form={form_chombo_delivery_status_card}
-        name="form_chombo_delivery_status_card"
-        onFinish={onFinish}
-        initialValues={{
-          weight: selectedApplicationContainer?.weight,
-          length: selectedApplicationContainer?.length,
-          cargo_name: selectedApplicationContainer?.cargo_name,
-          cargo_cost: selectedApplicationContainer?.cargo_cost,
-          truck_number: selectedApplicationContainer?.truck_number,
-          driver_fio: selectedApplicationContainer?.driver_fio,
-          driver_phone: selectedApplicationContainer?.driver_phone,
-          driver_data: selectedApplicationContainer?.driver_data,
-          delivery_company: selectedApplicationContainer?.delivery_company,
-        }}
-      >
-        <Form.Item
-          name="delivery_company"
-          label={formatMessage({
-            id: 'core.transport_services.DeliveryCompany',
-            defaultMessage: 'Delivery Company',
+      <Flex vertical>
+        <div style={{ textAlign: 'center', width: '100%', marginBottom: 20 }}>
+          {formatMessage({
+            id: 'core.transport_services.ChomboStatus',
+            defaultMessage: 'Chombo delivery status',
           })}
+          :
+          <span style={{ fontWeight: 900, marginLeft: 10, color: settings.primaryColor }}>
+            {deliveryAgentApplication?.status}
+          </span>
+        </div>
+        <Form
+          form={form_chombo_delivery_status_card}
+          name="form_chombo_delivery_status_card"
+          onFinish={onFinish}
+          initialValues={{
+            weight: selectedApplicationContainer?.weight,
+            length: selectedApplicationContainer?.length,
+            cargo_name: selectedApplicationContainer?.cargo_name,
+            cargo_cost: selectedApplicationContainer?.cargo_cost,
+            truck_number: selectedApplicationContainer?.truck_number,
+            driver_fio: selectedApplicationContainer?.driver_fio,
+            driver_phone: selectedApplicationContainer?.driver_phone,
+            driver_data: selectedApplicationContainer?.driver_data,
+            delivery_company: selectedApplicationContainer?.delivery_company,
+          }}
         >
-          <Select options={Delivery_Services} disabled={formDisabled} />
-        </Form.Item>
-        <Form.Item
-          name="driver_fio"
-          label={formatMessage({
-            id: 'core.transport_services.DriverFIO',
-            defaultMessage: 'Driver FIO',
-          })}
-        >
-          <Input disabled={formDisabled} />
-        </Form.Item>
-        <Form.Item
-          name="driver_phone"
-          label={formatMessage({
-            id: 'core.transport_services.DriverPhone',
-            defaultMessage: 'Driver Phone',
-          })}
-          rules={[
-            () => ({
-              validator(rule, value, callBack) {
-                if (!value) {
+          <Form.Item
+            name="delivery_company"
+            label={formatMessage({
+              id: 'core.transport_services.DeliveryCompany',
+              defaultMessage: 'Delivery Company',
+            })}
+          >
+            <Select options={Delivery_Services} disabled={formDisabled} />
+          </Form.Item>
+          <Form.Item
+            name="driver_fio"
+            label={formatMessage({
+              id: 'core.transport_services.DriverFIO',
+              defaultMessage: 'Driver FIO',
+            })}
+          >
+            <Input disabled={formDisabled} />
+          </Form.Item>
+          <Form.Item
+            name="driver_phone"
+            label={formatMessage({
+              id: 'core.transport_services.DriverPhone',
+              defaultMessage: 'Driver Phone',
+            })}
+            rules={[
+              () => ({
+                validator(rule, value, callBack) {
+                  if (!value) {
+                    return Promise.resolve();
+                  }
+                  if (!/^[7]\d{10}$/.test(value)) {
+                    return Promise.reject('Enter a valid phone. 11 digit only. First digit is 7');
+                  }
                   return Promise.resolve();
-                }
-                if (!/^[7]\d{10}$/.test(value)) {
-                  return Promise.reject('Enter a valid phone. 11 digit only. First digit is 7');
-                }
-                return Promise.resolve();
-              },
-            }),
-          ]}
-        >
-          <Input disabled={formDisabled} />
-        </Form.Item>
-        <Form.Item
-          name="driver_data"
-          label={formatMessage({
-            id: 'core.transport_services.DriverData',
-            defaultMessage: 'Driver Data',
-          })}
-        >
-          <Input disabled={formDisabled} />
-        </Form.Item>
-        <Form.Item
-          name="truck_number"
-          label={formatMessage({
-            id: 'core.TruckNumber',
-            defaultMessage: 'Truck #',
-          })}
-        >
-          <Input disabled={formDisabled} />
-        </Form.Item>
-        <Form.Item
-          name="payment_order"
-          label={formatMessage({
-            id: 'core.PaymentOrder',
-            defaultMessage: 'Payment Order #',
-          })}
-        >
-          <Input disabled={formDisabled} />
-        </Form.Item>
-        {/*          <Form.Item
+                },
+              }),
+            ]}
+          >
+            <Input disabled={formDisabled} />
+          </Form.Item>
+          <Form.Item
+            name="driver_data"
+            label={formatMessage({
+              id: 'core.transport_services.DriverData',
+              defaultMessage: 'Driver Data',
+            })}
+          >
+            <Input disabled={formDisabled} />
+          </Form.Item>
+          <Form.Item
+            name="truck_number"
+            label={formatMessage({
+              id: 'core.TruckNumber',
+              defaultMessage: 'Truck #',
+            })}
+          >
+            <Input disabled={formDisabled} />
+          </Form.Item>
+          <Form.Item
+            name="payment_order"
+            label={formatMessage({
+              id: 'core.PaymentOrder',
+              defaultMessage: 'Payment Order #',
+            })}
+          >
+            <Input disabled={formDisabled} />
+          </Form.Item>
+          {/*          <Form.Item
             name="load_unload"
             label={formatMessage({
               id: 'core.LoadUnload',
@@ -265,78 +265,78 @@ const ChomboDeliveryStatusCard2 = (props) => {
           >
             <Select options={Container_Empty_Options} />
           </Form.Item> */}
-        <Form.Item
-          name="weight"
-          label={formatMessage({
-            id: 'core.DWeight',
-            defaultMessage: 'Weight',
-          })}
-          rules={[
-            () => ({
-              validator(rule, value, callBack) {
-                if (!value) {
+          <Form.Item
+            name="weight"
+            label={formatMessage({
+              id: 'core.DWeight',
+              defaultMessage: 'Weight',
+            })}
+            rules={[
+              () => ({
+                validator(rule, value, callBack) {
+                  if (!value) {
+                    return Promise.resolve();
+                  }
+                  if (!/^[1-9][0-9]+$/.test(value)) {
+                    return Promise.reject('Enter a valid weight. Digit only.');
+                  }
                   return Promise.resolve();
-                }
-                if (!/^[1-9][0-9]+$/.test(value)) {
-                  return Promise.reject('Enter a valid weight. Digit only.');
-                }
-                return Promise.resolve();
-              },
-            }),
-          ]}
-        >
-          <Input disabled={formDisabled} />
-        </Form.Item>
-        <Form.Item
-          name="length"
-          label={formatMessage({
-            id: 'core.ContainerDLength',
-            defaultMessage: 'Container length',
-          })}
-        >
-          {/* <Input
+                },
+              }),
+            ]}
+          >
+            <Input disabled={formDisabled} />
+          </Form.Item>
+          <Form.Item
+            name="length"
+            label={formatMessage({
+              id: 'core.ContainerDLength',
+              defaultMessage: 'Container length',
+            })}
+          >
+            {/* <Input
             onChange={(e) => {
               console.log('Container length: ', e.target.value);
             }}
           /> */}
-          <Select options={Container_Length_Options} disabled={formDisabled} />
-        </Form.Item>
-        <Form.Item
-          name="cargo_name"
-          label={formatMessage({
-            id: 'core.DeliveryCargoName',
-            defaultMessage: 'Cargo Name',
-          })}
-        >
-          <Input disabled={formDisabled} />
-        </Form.Item>
-        <Form.Item
-          name="cargo_cost"
-          label={formatMessage({
-            id: 'core.DeliveryCargoCost',
-            defaultMessage: 'Cargo Cost',
-          })}
-          rules={[
-            () => ({
-              validator(rule, value, callBack) {
-                if (!value) {
+            <Select options={Container_Length_Options} disabled={formDisabled} />
+          </Form.Item>
+          <Form.Item
+            name="cargo_name"
+            label={formatMessage({
+              id: 'core.DeliveryCargoName',
+              defaultMessage: 'Cargo Name',
+            })}
+          >
+            <Input disabled={formDisabled} />
+          </Form.Item>
+          <Form.Item
+            name="cargo_cost"
+            label={formatMessage({
+              id: 'core.DeliveryCargoCost',
+              defaultMessage: 'Cargo Cost',
+            })}
+            rules={[
+              () => ({
+                validator(rule, value, callBack) {
+                  if (!value) {
+                    return Promise.resolve();
+                  }
+                  if (value === '0') {
+                    return Promise.resolve();
+                  }
+                  if (!/^[1-9][0-9]+$/.test(value)) {
+                    return Promise.reject('Enter a valid cost. Digit only.');
+                  }
                   return Promise.resolve();
-                }
-                if (value === '0') {
-                  return Promise.resolve();
-                }
-                if (!/^[1-9][0-9]+$/.test(value)) {
-                  return Promise.reject('Enter a valid cost. Digit only.');
-                }
-                return Promise.resolve();
-              },
-            }),
-          ]}
-        >
-          <Input disabled={formDisabled} />
-        </Form.Item>
-      </Form>
-    </Flex>
+                },
+              }),
+            ]}
+          >
+            <Input disabled={formDisabled} />
+          </Form.Item>
+        </Form>
+      </Flex>
     </Card>
   );
 };

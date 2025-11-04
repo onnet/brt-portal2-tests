@@ -62,78 +62,78 @@ const LMDeliveryStepConfirmWeight = ({
   return (
     <Space direction="vertical" style={{ width: '100%' }}>
       <Flex wrap justify="center" align="center" gap="large">
-	  <Form>
-        <Space direction="vertical" style={{ width: '20%' }}>
-          <label>
-            {formatMessage({
-              id: 'core.Delivery_truck_weight',
-              defaultMessage: 'Truck Weight (tonn)',
-            })}
-          </label>
-          <Form.Item
-            name="truckWeight"
-            rules={[
-              {
-                required: true,
-                message: formatMessage({
-                  id: 'core.PleaseInputTruckWeight',
-                  defaultMessage: 'Please input truck weight!',
-                }),
-              },
-              validateWeight(),
-            ]}
-          >
-            <Input
-              value={truckWeight}
-              onChange={handleWeightChange}
-              maxLength={5}
-              placeholder={formatMessage({
-                id: 'core.WeightPlaceholder',
-                defaultMessage: 'e.g. 12.50',
+        <Form>
+          <Space direction="vertical" style={{ width: '20%' }}>
+            <label>
+              {formatMessage({
+                id: 'core.Delivery_truck_weight',
+                defaultMessage: 'Truck Weight (tonn)',
               })}
-            />
-          </Form.Item>
-        </Space>
+            </label>
+            <Form.Item
+              name="truckWeight"
+              rules={[
+                {
+                  required: true,
+                  message: formatMessage({
+                    id: 'core.PleaseInputTruckWeight',
+                    defaultMessage: 'Please input truck weight!',
+                  }),
+                },
+                validateWeight(),
+              ]}
+            >
+              <Input
+                value={truckWeight}
+                onChange={handleWeightChange}
+                maxLength={5}
+                placeholder={formatMessage({
+                  id: 'core.WeightPlaceholder',
+                  defaultMessage: 'e.g. 12.50',
+                })}
+              />
+            </Form.Item>
+          </Space>
 
-        <Space direction="vertical" style={{ width: '20%' }}>
-          <label>
-            {formatMessage({
-              id: 'core.Delivery_truck_length',
-              defaultMessage: 'Truck length (m.)',
-            })}
-          </label>
-          <Form.Item name="truckLength">
-            <Select
-              options={carLengthOptions}
-              value={truckLength}
-              onChange={setTruckLength}
-              placeholder={formatMessage({
-                id: 'core.SelectLength',
-                defaultMessage: 'Select length',
+          <Space direction="vertical" style={{ width: '20%' }}>
+            <label>
+              {formatMessage({
+                id: 'core.Delivery_truck_length',
+                defaultMessage: 'Truck length (m.)',
               })}
-            />
-          </Form.Item>
-        </Space>
+            </label>
+            <Form.Item name="truckLength">
+              <Select
+                options={carLengthOptions}
+                value={truckLength}
+                onChange={setTruckLength}
+                placeholder={formatMessage({
+                  id: 'core.SelectLength',
+                  defaultMessage: 'Select length',
+                })}
+              />
+            </Form.Item>
+          </Space>
 
-        <Space style={{ display: 'none' }}>
-          <label>
-            {formatMessage({
-              id: 'core.Delivery_avoid_tolls',
-              defaultMessage: "Don't use Toll roads?",
-            })}
-          </label>
-          <Checkbox checked={avoidTolls} onChange={(e) => setAvoidTolls(e.target.checked)} />
-        </Space>
+          <Space style={{ display: 'none' }}>
+            <label>
+              {formatMessage({
+                id: 'core.Delivery_avoid_tolls',
+                defaultMessage: "Don't use Toll roads?",
+              })}
+            </label>
+            <Checkbox checked={avoidTolls} onChange={(e) => setAvoidTolls(e.target.checked)} />
+          </Space>
 
-        <Space direction="vertical" style={{ width: '20%' }}>
-          <Button type="primary" onClick={weightConfirm}>
-            {formatMessage({
-              id: 'core.Save',
-              defaultMessage: 'Save',
-            })}
-          </Button>
-        </Space>
-	  </Form>
+          <Space direction="vertical" style={{ width: '20%' }}>
+            <Button type="primary" onClick={weightConfirm}>
+              {formatMessage({
+                id: 'core.Save',
+                defaultMessage: 'Save',
+              })}
+            </Button>
+          </Space>
+        </Form>
       </Flex>
     </Space>
   );

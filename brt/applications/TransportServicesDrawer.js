@@ -326,7 +326,8 @@ const TransportServicesDrawerData = (props) => {
                   type="primary"
                   htmlType="submit"
                   disabled={
-                    form_delivery_service.getFieldsError().filter(({ errors }) => errors.length).length
+                    form_delivery_service.getFieldsError().filter(({ errors }) => errors.length)
+                      .length
                   }
                 >
                   {formatMessage({

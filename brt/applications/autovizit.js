@@ -1,16 +1,15 @@
+import { cardProps } from '@/pages/brt-portal/utils/props';
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import { EditOutlined, PlusCircleOutlined } from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
 import { Button, Card, DatePicker, Flex, Radio, Table, Tooltip } from 'antd';
-import { useEffect, useState } from 'react';
-import { connect, history, useIntl } from 'umi';
-import { cardProps } from '@/pages/brt-portal/utils/props';
 import dayjs from 'dayjs';
 import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
+import { useEffect, useState } from 'react';
 import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
-import { getDvaApp } from 'umi';
+import { connect, getDvaApp, history, useIntl } from 'umi';
 import { zbrtAutovizitApplications } from '../../services/zbrt'; // Поменять на другой запрос
 import PageContainerExtra from '../components/PageContainerExtra';
 import PageContainerSubTitle from '../components/PageContainerSubTitle';

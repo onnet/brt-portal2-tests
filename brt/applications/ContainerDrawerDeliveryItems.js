@@ -30,14 +30,13 @@ import utc from 'dayjs/plugin/utc';
 import { useEffect, useState } from 'react';
 import { connect, useIntl } from 'umi';
 import Map from '../../utils/map1';
+import ChomboDeliveryStatusCard2 from './ChomboDeliveryStatusCard2';
+import LMDChomboDeliveryOrder from './LMDChomboDeliveryOrder';
 import LMDeliveryStepConfirmOrder from './LMDeliveryStepConfirmOrder';
 import LMDeliveryStepConfirmPrice from './LMDeliveryStepConfirmPrice';
 import LMDeliveryStepConfirmRoute from './LMDeliveryStepConfirmRoute';
 import LMDeliveryStepConfirmWeight from './LMDeliveryStepConfirmWeight';
-import LMDChomboDeliveryOrder from './LMDChomboDeliveryOrder';
 import LMDeliveryStepDeliveryOrderInProgress from './LMDeliveryStepDeliveryOrderInProgress';
-import ChomboDeliveryStatusCard from './ChomboDeliveryStatusCard';
-import ChomboDeliveryStatusCard2 from './ChomboDeliveryStatusCard2';
 
 const ContainerDrawerDeliveryItems = (props) => {
   console.log(props);
@@ -268,9 +267,7 @@ const ContainerDrawerDeliveryItems = (props) => {
         id: 'core.transport_services.TTDeliveryRequest',
         defaultMessage: 'Send order',
       }),
-      content: (
-        <LMDChomboDeliveryOrder sesctedApplicationId={selectedApplication?.id} {...props} />
-      ),
+      content: <LMDChomboDeliveryOrder sesctedApplicationId={selectedApplication?.id} {...props} />,
     },
     {
       title: formatMessage({
@@ -289,22 +286,20 @@ const ContainerDrawerDeliveryItems = (props) => {
         id: 'core.transport_services.Request_finished',
         defaultMessage: 'Request is completed',
       }),
-      content: ( 
-        <ChomboDeliveryStatusCard2
-          sesctedApplicationId={selectedApplication?.id}
-          {...props}
-        /> ),
-  //    content: ( applicationState === 'application_cancelled' ?
-  //      <ChomboDeliveryStatusCard2
-  //        sesctedApplicationId={selectedApplication?.id}
-  //        {...props}
-  //      />
-//	      :
-//        <ChomboDeliveryStatusCard2
-//          sesctedApplicationId={selectedApplication?.id}
-//          {...props}
-//        />
-//      ),
+      content: (
+        <ChomboDeliveryStatusCard2 sesctedApplicationId={selectedApplication?.id} {...props} />
+      ),
+      //    content: ( applicationState === 'application_cancelled' ?
+      //      <ChomboDeliveryStatusCard2
+      //        sesctedApplicationId={selectedApplication?.id}
+      //        {...props}
+      //      />
+      //	      :
+      //        <ChomboDeliveryStatusCard2
+      //          sesctedApplicationId={selectedApplication?.id}
+      //          {...props}
+      //        />
+      //      ),
     },
   ];
 
@@ -381,98 +376,97 @@ const ContainerDrawerDeliveryItems = (props) => {
   ];
 
   useEffect(() => {
-  formItems.setFieldsValue({
-    deliveryMode: 'truck',
-    truckWeight: truckWeight,
-    truckLength: truckLength,
-    timeStart:
-      timeStart !== ''
-        ? Number.isInteger(timeStart)
-          ? dayjs(gregorianToDate(timeStart)).tz('Europe/Moscow')
-          : dayjs(timeStart)
-        : null,
-    downtimePoint1: downtimePoint1,
-    downtimePoint2: downtimePoint2,
-    downtimePoint3: downtimePoint3,
-    downtimePoint4: downtimePoint4,
-    contactNamePoint1: contactNamePoint1,
-    contactNamePoint2: contactNamePoint2,
-    contactNamePoint3: contactNamePoint3,
-    contactNamePoint4: contactNamePoint4,
-    contactPhonePoint1: contactPhonePoint1,
-    contactPhonePoint2: contactPhonePoint2,
-    contactPhonePoint3: contactPhonePoint3,
-    contactPhonePoint4: contactPhonePoint4,
-    income: income,
-    comment: comment,
-  });
-}, [
-
-  formItems,
-  truckWeight,
-  truckLength,
-  timeStart,
-  downtimePoint1,
-  downtimePoint2,
-  downtimePoint3,
-  downtimePoint4,
-  contactNamePoint1,
-  contactNamePoint2,
-  contactNamePoint3,
-  contactNamePoint4,
-  contactPhonePoint1,
-  contactPhonePoint2,
-  contactPhonePoint3,
-  contactPhonePoint4,
-  income,
-  comment,
-]);
+    formItems.setFieldsValue({
+      deliveryMode: 'truck',
+      truckWeight: truckWeight,
+      truckLength: truckLength,
+      timeStart:
+        timeStart !== ''
+          ? Number.isInteger(timeStart)
+            ? dayjs(gregorianToDate(timeStart)).tz('Europe/Moscow')
+            : dayjs(timeStart)
+          : null,
+      downtimePoint1: downtimePoint1,
+      downtimePoint2: downtimePoint2,
+      downtimePoint3: downtimePoint3,
+      downtimePoint4: downtimePoint4,
+      contactNamePoint1: contactNamePoint1,
+      contactNamePoint2: contactNamePoint2,
+      contactNamePoint3: contactNamePoint3,
+      contactNamePoint4: contactNamePoint4,
+      contactPhonePoint1: contactPhonePoint1,
+      contactPhonePoint2: contactPhonePoint2,
+      contactPhonePoint3: contactPhonePoint3,
+      contactPhonePoint4: contactPhonePoint4,
+      income: income,
+      comment: comment,
+    });
+  }, [
+    formItems,
+    truckWeight,
+    truckLength,
+    timeStart,
+    downtimePoint1,
+    downtimePoint2,
+    downtimePoint3,
+    downtimePoint4,
+    contactNamePoint1,
+    contactNamePoint2,
+    contactNamePoint3,
+    contactNamePoint4,
+    contactPhonePoint1,
+    contactPhonePoint2,
+    contactPhonePoint3,
+    contactPhonePoint4,
+    income,
+    comment,
+  ]);
 
   console.log('timeStart: ', timeStart);
   const date_now = dayjs();
 
   return (
-      <Space
-        direction="vertical"
-        style={{
-          width: '100%',
-          minWidth: 200,
-        }}
-      >
-          {selectedApplication?.id && (
+    <Space
+      direction="vertical"
+      style={{
+        width: '100%',
+        minWidth: 200,
+      }}
+    >
+      {selectedApplication?.id && (
         <Row gutter={24}>
-            <Col span={24}>
-              <Card hoverable className={styles.card} {...cardProps}>
-                <Flex justify="space-around" align="center">
-                  <span width="30%">
-                    <Steps direction="vertical" current={current}>
-                      {steps.map((s, i) => (
-                        <Step
-                          key={s.title}
-                          title={s.title}
-                          onClick={() => onStepClick(i)}
-                          style={{
-                            cursor: isStepsEditable
-                              ? i <= maxStepEditable
-                                ? 'pointer'
-                                : 'default'
-                              : 'default',
-                          }}
-                        />
-                      ))}
-                    </Steps>
-                  </span>
-                  <span width="70%">
-                    <Flex wrap gap="large" align="center" justify="space-around">
-                      {steps[current].content}
-                    </Flex>
-                  </span>
-                </Flex>
-              </Card>
-            </Col>
-	  </Row>
-          )}
-    <Form form={formItems}>
+          <Col span={24}>
+            <Card hoverable className={styles.card} {...cardProps}>
+              <Flex justify="space-around" align="center">
+                <span width="30%">
+                  <Steps direction="vertical" current={current}>
+                    {steps.map((s, i) => (
+                      <Step
+                        key={s.title}
+                        title={s.title}
+                        onClick={() => onStepClick(i)}
+                        style={{
+                          cursor: isStepsEditable
+                            ? i <= maxStepEditable
+                              ? 'pointer'
+                              : 'default'
+                            : 'default',
+                        }}
+                      />
+                    ))}
+                  </Steps>
+                </span>
+                <span width="70%">
+                  <Flex wrap gap="large" align="center" justify="space-around">
+                    {steps[current].content}
+                  </Flex>
+                </span>
+              </Flex>
+            </Card>
+          </Col>
+        </Row>
+      )}
+      <Form form={formItems}>
         <Row gutter={24}>
           <Col span={24}>
             <Card
@@ -1263,8 +1257,8 @@ const ContainerDrawerDeliveryItems = (props) => {
             />
           </Card>
         ) : null}
-	  </Form>
-      </Space>
+      </Form>
+    </Space>
   );
 };
 
