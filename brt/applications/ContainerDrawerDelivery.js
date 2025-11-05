@@ -648,7 +648,7 @@ const ContainerDrawerDeliveryData = (props) => {
       return;
     }
 
-    if (!!formItems.getFieldsError().filter(({ errors }) => errors.length).length) {
+    if (formItems.getFieldsError().filter(({ errors }) => errors.length).length) {
       console.log(
         'iformItems.getFieldsError: ',
         formItems.getFieldsError().filter(({ errors }) => errors.length),

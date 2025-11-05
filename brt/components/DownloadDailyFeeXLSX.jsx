@@ -30,8 +30,8 @@ const DownloadCntListXLSX = (props) => {
 
   const convertCSVtoXLSX = (response) => {
     const csv = response.split(/\r?\n/);
-    let columns = [];
-    let data = [];
+    const columns = [];
+    const data = [];
     if (csv.length > 1) {
       const columns_loc = csv[0].replaceAll('"', '').split(',');
       for (let i = 0; i < columns_loc.length; i++) {
@@ -43,7 +43,7 @@ const DownloadCntListXLSX = (props) => {
       }
       for (let i = 1; i < csv.length; i++) {
         const data_loc = csv[i].replaceAll('"', '').split(',');
-        let new_dataobj = { key: i };
+        const new_dataobj = { key: i };
         for (let j = 0; j < data_loc.length; j++) {
           new_dataobj[columns_loc[j]] = data_loc[j];
         }

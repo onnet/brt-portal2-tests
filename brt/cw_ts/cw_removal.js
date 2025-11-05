@@ -336,7 +336,7 @@ const CWRemoval = (props) => {
       key: 'containers',
       render: (text, record) => {
         if (record.lots) {
-          let pallets = new Set();
+          const pallets = new Set();
           Object.keys(record.lots).map((lot) => {
             Object.keys(record.lots[lot]).map((pallet) => {
               if (pallet !== 'lotInfo') {

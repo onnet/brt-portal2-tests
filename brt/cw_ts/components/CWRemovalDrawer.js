@@ -133,7 +133,7 @@ const CWRemovalDrawer = ({
 
   useEffect(() => {
     //  console.log('useEffect userSelectedGoodsKeys: ', userSelectedGoodsKeys, userSelectedGoodsKeysCount);
-    let localLots = userSelectedLots;
+    const localLots = userSelectedLots;
     Object.keys(localLots).map((lot_key) => {
       if (Object.keys(localLots[lot_key]).length === 0) {
         delete localLots[lot_key];
@@ -166,7 +166,7 @@ const CWRemovalDrawer = ({
             setIsApplicationRecordSelected(true);
             setUserSelectedLots(resp.data[0].lots);
             setUserSelectedLotsCount(userSelectedLots + 1);
-            let Good = new Object();
+            const Good = new Object();
             if (resp.data[0].lots) {
               Object.keys(resp.data[0].lots).map((lot) => {
                 Object.assign(Good, resp.data[0].lots[lot]);
@@ -200,7 +200,7 @@ const CWRemovalDrawer = ({
         setIsApplicationRecordSelected(true);
         setUserSelectedLots(selectedApplication?.lots);
         setUserSelectedLotsCount(userSelectedLots + 1);
-        let Good = new Object();
+        const Good = new Object();
         Object.keys(selectedApplication?.lots).map((lot) => {
           Object.assign(Good, selectedApplication?.lots[lot]);
         });
@@ -241,7 +241,7 @@ const CWRemovalDrawer = ({
         lot.ReceiptType = '';
       }
       lot.Declaration = declaration;
-      let goods = new Array();
+      const goods = [];
       Object.keys(lot).map((good) => {
         if (lot[good] && lot[good].key) goods.push(lot[good]);
       });
@@ -353,7 +353,7 @@ const CWRemovalDrawer = ({
     values.comment = comment;
     //    let check = false;
     //    if (certCheckResult || isSigned) check = true;
-    let DataBag = {
+    const DataBag = {
       values: values,
       lots: userSelectedLots,
       declaration: selectedDeclaration,
@@ -363,7 +363,7 @@ const CWRemovalDrawer = ({
       application_type: 'removal',
     };
     console.log('DataBag: ', DataBag);
-    var account_id_check = kz_account?.data?.id;
+    let account_id_check = kz_account?.data?.id;
     if (child_account?.data?.id !== undefined) {
       account_id_check = child_account?.data?.id;
     }
@@ -402,7 +402,7 @@ const CWRemovalDrawer = ({
     console.log('new_values: ', new_values);
 
     //  values.date = dayjs(values.date).format('YYYY-MM-DDTHH:mm:00');
-    let DataBag = {
+    const DataBag = {
       values: new_values,
       account_id: selectedApplication?.account_id,
     };
@@ -564,7 +564,7 @@ const CWRemovalDrawer = ({
               <EditOutlined
                 style={{ color: settings.primaryColor, marginLeft: '1em' }}
                 onClick={() => {
-                  let Class = document.getElementById(record.key).className;
+                  const Class = document.getElementById(record.key).className;
                   document.getElementById(record.key).disabled = false;
                   document.getElementById(record.key).className = Class.replace(
                     'ant-input-disabled',
@@ -576,7 +576,7 @@ const CWRemovalDrawer = ({
                 style={{ color: settings.primaryColor, marginLeft: '1em' }}
                 onClick={() => {
                   const elementById = document.getElementById(record.key);
-                  let Class = elementById.className;
+                  const Class = elementById.className;
                   elementById.disabled = true;
                   elementById.className = Class + ' ant-input-disabled';
                   const currentLot = allLotsData.filter((lot) => lot.LotID === record.LotID);
@@ -593,9 +593,9 @@ const CWRemovalDrawer = ({
                   }
                   const editedCount = elementById.value;
                   if (parseInt(currentCount) > parseInt(editedCount)) {
-                    let allLotsDataLocal = allLotsData;
+                    const allLotsDataLocal = allLotsData;
                     allLotsDataLocal.map((lot) => {
-                      let goodsLocal = new Array();
+                      let goodsLocal = [];
                       if (lot.LotID === record.LotID) goodsLocal = lot.Goods;
                       goodsLocal.map((good) => {
                         if (good.key === record.key) {
@@ -899,10 +899,10 @@ const CWRemovalDrawer = ({
                         }),
                         type: 'checkbox',
                         onSelect: (record, selected) => {
-                          let localUserSelectedLots = userSelectedLots;
-                          let localUserSelectedGoodsKeys = userSelectedGoodsKeys;
+                          const localUserSelectedLots = userSelectedLots;
+                          const localUserSelectedGoodsKeys = userSelectedGoodsKeys;
                           if (selected === true) {
-                            let goodsObj = {};
+                            const goodsObj = {};
                             record.Goods.map((good) => {
                               localUserSelectedGoodsKeys[good.key] = good;
                               goodsObj[good.key] = good;
@@ -931,11 +931,11 @@ const CWRemovalDrawer = ({
                           console.log('userSelectedLots: ', userSelectedLots);
                         },
                         onSelectAll: (selected, selectedRows, changeRows) => {
-                          let localUserSelectedLots = userSelectedLots;
-                          let localUserSelectedGoodsKeys = userSelectedGoodsKeys;
+                          const localUserSelectedLots = userSelectedLots;
+                          const localUserSelectedGoodsKeys = userSelectedGoodsKeys;
                           changeRows.map((record) => {
                             if (selected === true) {
-                              let goodsObj = {};
+                              const goodsObj = {};
                               record.Goods.map((good) => {
                                 localUserSelectedGoodsKeys[good.key] = good;
                                 goodsObj[good.key] = good;
@@ -991,8 +991,8 @@ const CWRemovalDrawer = ({
                                 }),
                                 type: 'checkbox',
                                 onSelect: (record, selected) => {
-                                  let localUserSelectedLots = userSelectedLots;
-                                  let localUserSelectedGoodsKeys = userSelectedGoodsKeys;
+                                  const localUserSelectedLots = userSelectedLots;
+                                  const localUserSelectedGoodsKeys = userSelectedGoodsKeys;
                                   if (selected === true) {
                                     if (localUserSelectedLots[record.LotID] === undefined) {
                                       localUserSelectedLots[record.LotID] = {};
@@ -1029,8 +1029,8 @@ const CWRemovalDrawer = ({
                                   }
                                 },
                                 onSelectAll: (selected, selectedRows, changeRows) => {
-                                  let localUserSelectedLots = userSelectedLots;
-                                  let localUserSelectedGoodsKeys = userSelectedGoodsKeys;
+                                  const localUserSelectedLots = userSelectedLots;
+                                  const localUserSelectedGoodsKeys = userSelectedGoodsKeys;
                                   if (selected === true) {
                                     if (localUserSelectedLots[record.LotID] === undefined) {
                                       localUserSelectedLots[record.LotID] = {};

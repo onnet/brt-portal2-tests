@@ -64,7 +64,7 @@ const AccountPowerOfAttorneysTable = (props) => {
   }, [kz_account, isCreateDrawerVisible]);
 
   function setDataSourceStateApp() {
-    let req_data = {
+    const req_data = {
       account_id: kz_account?.data?.id,
       owner_id: 'zuser-' + owner_id,
       method: 'GET',

@@ -112,7 +112,7 @@ const CWIssueDrawer = ({
       userSelectedGoodsKeys,
       userSelectedGoodsKeysCount,
     );
-    let localLots = { ...userSelectedLots };
+    const localLots = { ...userSelectedLots };
     Object.keys(localLots).map((lot_key) => {
       if (Object.keys(localLots[lot_key]).length === 0) {
         delete localLots[lot_key];
@@ -146,7 +146,7 @@ const CWIssueDrawer = ({
             setIsApplicationRecordSelected(true);
             setUserSelectedLots(resp.data[0].lots);
             setUserSelectedLotsCount(userSelectedLots + 1);
-            let Good = new Object();
+            const Good = new Object();
             if (resp.data[0].lots) {
               Object.keys(resp.data[0].lots).map((lot) => {
                 Object.assign(Good, resp.data[0].lots[lot]);
@@ -182,7 +182,7 @@ const CWIssueDrawer = ({
         setIsApplicationRecordSelected(true);
         setUserSelectedLots(selectedApplication?.lots);
         setUserSelectedLotsCount(userSelectedLots + 1);
-        let Good = new Object();
+        const Good = new Object();
         Object.keys(selectedApplication?.lots).map((lot) => {
           Object.assign(Good, selectedApplication?.lots[lot]);
         });
@@ -260,14 +260,14 @@ const CWIssueDrawer = ({
         if (lot.lotInfo.GoodsSum) {
           lot.GoodsSum = lot.lotInfo.GoodsSum;
         } else {
-          lot.GoodsSum = new Array();
+          lot.GoodsSum = [];
         }
       } else {
         lot.ReceiptType = '';
-        lot.GoodsSum = new Array();
+        lot.GoodsSum = [];
       }
       lot.Declaration = declaration;
-      let goods = new Array();
+      const goods = [];
       Object.keys(lot).map((good) => {
         if (lot[good] && lot[good].key) goods.push(lot[good]);
       });
@@ -315,7 +315,7 @@ const CWIssueDrawer = ({
             }
             return goodsum;
           });
-          let articles = new Set();
+          const articles = new Set();
           if (lot.GroupDescription) {
             lot.GroupDescription = lot.GroupDescription.map((gooddescr, index) => {
               if (selectedApplication?.id && selectedApplication?.lots[lot.LotID]) {
@@ -396,7 +396,7 @@ const CWIssueDrawer = ({
     });
     const lot = lotSelectedData.filter((lot) => record.LotID === lot.LotID);
     if (lot[0].articles) {
-      let articles = new Array();
+      const articles = [];
       lot[0].articles.forEach((article) => {
         articles.push({
           key: article,
@@ -449,7 +449,7 @@ const CWIssueDrawer = ({
           console.log('Save Error: ', newData);
         }
         if (userSelectedLots[record.LotID]) {
-          let localUserSelectedLots = { ...userSelectedLots };
+          const localUserSelectedLots = { ...userSelectedLots };
           let index_adv = userSelectedLots[record.LotID].lotInfo.Addons.findIndex(
             (item) => key === item.key,
           );
@@ -495,7 +495,7 @@ const CWIssueDrawer = ({
         console.log('Save Error: ', newData);
       }
       if (userSelectedLots[LotID]) {
-        let localUserSelectedLots = { ...userSelectedLots };
+        const localUserSelectedLots = { ...userSelectedLots };
         localUserSelectedLots[LotID].lotInfo.Addons = data;
         setUserSelectedLots(localUserSelectedLots);
         setUserSelectedLotsCount(userSelectedLotsCount + 1);
@@ -512,11 +512,11 @@ const CWIssueDrawer = ({
     values.comment = comment;
     //    let check = false;
     //    if (certCheckResult || isSigned) check = true;
-    let checkedUserSelectedLots = { ...userSelectedLots };
+    const checkedUserSelectedLots = { ...userSelectedLots };
     if (Object.keys(checkedUserSelectedLots).length > 0) {
       Object.keys(checkedUserSelectedLots).map((lot) => {
-        let checkedAddons = [];
-        let checkLot = checkedUserSelectedLots[lot];
+        const checkedAddons = [];
+        const checkLot = checkedUserSelectedLots[lot];
         checkLot.lotInfo.Addons.map((addons) => {
           if (
             addons.tnved != '' ||
@@ -530,7 +530,7 @@ const CWIssueDrawer = ({
         checkLot.lotInfo.Addons = checkedAddons;
         const goodsKeys = Object.keys(checkLot);
         goodsKeys.map((good, index) => {
-          let newGood = new Object();
+          const newGood = new Object();
           if (index === 0) {
             let Count = 0;
             checkLot.lotInfo.GoodsSum.map((goodSum) => {
@@ -551,7 +551,7 @@ const CWIssueDrawer = ({
       });
     }
     console.log('userSelectedLots: ', userSelectedLots);
-    let DataBag = {
+    const DataBag = {
       values: values,
       lots: checkedUserSelectedLots,
       declaration: selectedDeclaration,
@@ -561,7 +561,7 @@ const CWIssueDrawer = ({
       application_type: 'issue',
     };
     console.log('DataBag: ', DataBag);
-    var account_id_check = kz_account?.data?.id;
+    let account_id_check = kz_account?.data?.id;
     if (child_account?.data?.id !== undefined) {
       account_id_check = child_account?.data?.id;
     }
@@ -600,7 +600,7 @@ const CWIssueDrawer = ({
     console.log('new_values: ', new_values);
 
     //  values.date = dayjs(values.date).format('YYYY-MM-DDTHH:mm:00');
-    let DataBag = {
+    const DataBag = {
       values: new_values,
       account_id: selectedApplication?.account_id,
     };
@@ -662,7 +662,7 @@ const CWIssueDrawer = ({
   };
 
   const add_addons_row = (record) => {
-    let localLotSelected = lotSelectedData.filter((lot) => lot.LotID === record.LotID);
+    const localLotSelected = lotSelectedData.filter((lot) => lot.LotID === record.LotID);
     console.log('localLotSelected: ', localLotSelected);
     if (
       localLotSelected.length > 0 &&
@@ -697,14 +697,14 @@ const CWIssueDrawer = ({
       edit(newRecord);
     }
     const index = lotSelectedData.findIndex((item) => record.LotID === item.LotID);
-    let newLotSelectedData = [...lotSelectedData];
+    const newLotSelectedData = [...lotSelectedData];
     newLotSelectedData[index] = localLotSelected[0];
     setLotSelectedData(newLotSelectedData);
     setLotSelectedDataCount(lotSelectedDataCount + 1);
   };
 
   const delete_addons_row = (record) => {
-    let localLotSelected = lotSelectedData.filter((lot) => lot.LotID === record.LotID);
+    const localLotSelected = lotSelectedData.filter((lot) => lot.LotID === record.LotID);
     if (
       localLotSelected.length > 0 &&
       localLotSelected[0].lotInfo &&
@@ -717,13 +717,13 @@ const CWIssueDrawer = ({
       });
     }
     const index = lotSelectedData.findIndex((item) => record.LotID === item.LotID);
-    let newLotSelectedData = [...lotSelectedData];
+    const newLotSelectedData = [...lotSelectedData];
     newLotSelectedData[index] = localLotSelected[0];
     setLotSelectedData(newLotSelectedData);
     setLotSelectedDataCount(lotSelectedDataCount + 1);
     if (userSelectedLots[record.LotID]) {
-      let localUserSelectedLots = { ...userSelectedLots };
-      let index_adv = userSelectedLots[record.LotID].lotInfo.Addons.findIndex(
+      const localUserSelectedLots = { ...userSelectedLots };
+      const index_adv = userSelectedLots[record.LotID].lotInfo.Addons.findIndex(
         (item) => record.key === item.key,
       );
       localUserSelectedLots[record.LotID].lotInfo.Addons.splice(index_adv, 1);
@@ -768,8 +768,8 @@ const CWIssueDrawer = ({
             </Flex>
           );
         } else {
-          let Count = 0;
-          let CountOriginal = 0;
+          const Count = 0;
+          const CountOriginal = 0;
           if (record.GoodsSum) {
             return (
               <Flex vertical>
@@ -786,7 +786,7 @@ const CWIssueDrawer = ({
                       id={`${good.key}_${index}_edit`}
                       style={{ color: settings.primaryColor, marginLeft: '1em' }}
                       onClick={() => {
-                        let Class = document.getElementById(good.key).className;
+                        const Class = document.getElementById(good.key).className;
                         document.getElementById(good.key).disabled = false;
                         document.getElementById(good.key).className = Class.replace(
                           'ant-input-disabled',
@@ -805,11 +805,11 @@ const CWIssueDrawer = ({
                         document.getElementById(`${good.key}_${index}_edit`).style.display =
                           'inline-flex';
                         const elementById = document.getElementById(good.key);
-                        let Class = elementById.className;
+                        const Class = elementById.className;
                         elementById.disabled = true;
                         elementById.className = Class + ' ant-input-disabled';
                         const editedCount = elementById.value;
-                        let editData = allLotsData
+                        const editData = allLotsData
                           .filter((lot) => lot.key === record.key)[0]
                           .GoodsSum.filter((goodFilter) => goodFilter.key === good.key)[0];
                         const count = editData.Count;
@@ -829,7 +829,7 @@ const CWIssueDrawer = ({
                             (goodFilter) => goodFilter.key === good.key,
                           );
                           GoodsSum[indexGoods] = editData;
-                          let localLotSelectedData = [...lotSelectedData];
+                          const localLotSelectedData = [...lotSelectedData];
                           const index = localLotSelectedData.findIndex(
                             (lot) => lot.key === record.key,
                           );
@@ -837,7 +837,7 @@ const CWIssueDrawer = ({
                           setLotSelectedData(localLotSelectedData);
                           setLotSelectedDataCount(lotSelectedDataCount + 1);
                           if (userSelectedLots[record.key]) {
-                            let localUserSelectedLots = { ...userSelectedLots };
+                            const localUserSelectedLots = { ...userSelectedLots };
                             localUserSelectedLots[record.key].lotInfo.GoodsSum = GoodsSum;
                             setUserSelectedLots(localUserSelectedLots);
                             setUserSelectedLotsCount(userSelectedLotsCount + 1);
@@ -958,7 +958,7 @@ const CWIssueDrawer = ({
               <EditOutlined
                 style={{ color: settings.primaryColor, marginLeft: '1em' }}
                 onClick={() => {
-                  let Class = document.getElementById(record.key).className;
+                  const Class = document.getElementById(record.key).className;
                   document.getElementById(record.key).disabled = false;
                   document.getElementById(record.key).className = Class.replace(
                     'ant-input-disabled',
@@ -970,7 +970,7 @@ const CWIssueDrawer = ({
                 style={{ color: settings.primaryColor, marginLeft: '1em' }}
                 onClick={() => {
                   const elementById = document.getElementById(record.key);
-                  let Class = elementById.className;
+                  const Class = elementById.className;
                   elementById.disabled = true;
                   elementById.className = Class + ' ant-input-disabled';
                   const currentLot = allLotsData.filter((lot) => lot.LotID === record.LotID);
@@ -987,9 +987,9 @@ const CWIssueDrawer = ({
                   }
                   const editedCount = elementById.value;
                   if (parseInt(currentCount) > parseInt(editedCount)) {
-                    let allLotsDataLocal = [...allLotsData];
+                    const allLotsDataLocal = [...allLotsData];
                     allLotsDataLocal.map((lot) => {
-                      let goodsLocal = new Array();
+                      let goodsLocal = [];
                       if (lot.LotID === record.LotID) goodsLocal = lot.Goods;
                       goodsLocal.map((good) => {
                         if (good.key === record.key) {
@@ -1041,10 +1041,10 @@ const CWIssueDrawer = ({
       // Обработка данных из workbook
       const worksheet = workbook.Sheets[workbook.SheetNames[0]];
       const data = XLSX.utils.sheet_to_json(worksheet);
-      let dataArray = new Array();
+      const dataArray = [];
       data.map((part, index) => {
         //  {TNVed: 1, GTIN: 2, Article: 3, KIZ: 4, EAN13: 5, …}
-        let newRecord = new Object();
+        const newRecord = new Object();
         part.TNVed ? (newRecord.tnved = part.TNVed.toString()) : (newRecord.tnved = '');
         part.GTIN ? (newRecord.gtin = part.GTIN.toString()) : (newRecord.gtin = '');
         newRecord.article = '';
@@ -1386,10 +1386,10 @@ const CWIssueDrawer = ({
                         }),
                         type: 'checkbox',
                         onSelect: (record, selected) => {
-                          let localUserSelectedLots = { ...userSelectedLots };
-                          let localUserSelectedGoodsKeys = { ...userSelectedGoodsKeys };
+                          const localUserSelectedLots = { ...userSelectedLots };
+                          const localUserSelectedGoodsKeys = { ...userSelectedGoodsKeys };
                           if (selected === true) {
-                            let goodsObj = {};
+                            const goodsObj = {};
                             record.Goods.map((good) => {
                               localUserSelectedGoodsKeys[good.key] = good;
                               goodsObj[good.key] = good;
@@ -1419,11 +1419,11 @@ const CWIssueDrawer = ({
                           console.log('lotSelectedData', lotSelectedData);
                         },
                         onSelectAll: (selected, selectedRows, changeRows) => {
-                          let localUserSelectedLots = { ...userSelectedLots };
-                          let localUserSelectedGoodsKeys = { ...userSelectedGoodsKeys };
+                          const localUserSelectedLots = { ...userSelectedLots };
+                          const localUserSelectedGoodsKeys = { ...userSelectedGoodsKeys };
                           changeRows.map((record) => {
                             if (selected === true) {
-                              let goodsObj = {};
+                              const goodsObj = {};
                               record.Goods.map((good) => {
                                 localUserSelectedGoodsKeys[good.key] = good;
                                 goodsObj[good.key] = good;
@@ -1530,10 +1530,10 @@ const CWIssueDrawer = ({
                         </Button>
                       )
                     : () => {
-                        let checkedUserSelectedLots = { ...userSelectedLots };
+                        const checkedUserSelectedLots = { ...userSelectedLots };
                         if (Object.keys(checkedUserSelectedLots).length > 0) {
                           Object.keys(checkedUserSelectedLots).map((lot) => {
-                            let checkedAddons = [];
+                            const checkedAddons = [];
                             checkedUserSelectedLots[lot].lotInfo.Addons.map((addons) => {
                               if (
                                 addons.tnved != '' ||

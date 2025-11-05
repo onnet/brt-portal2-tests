@@ -331,7 +331,7 @@ const ContainerDrawerAutovizitData = (props) => {
               resp,
             );
             if (resp.data.length > 0) {
-              let tmpContractOptions = [];
+              const tmpContractOptions = [];
               resp.data?.forEach((element, index) => {
                 tmpContractOptions.push({
                   value: JSON.stringify({ id: element.id, name: element.name }),
@@ -404,7 +404,7 @@ const ContainerDrawerAutovizitData = (props) => {
       'Э': 'E',    'Ю': 'Yu',   'Я': 'Ya'
     }; */
 
-    for (var i = 0; i < word.length; ++i) {
+    for (let i = 0; i < word.length; ++i) {
       if (truckNumberConverter[word[i]] == undefined) {
         answer += word[i];
       } else {
@@ -478,8 +478,8 @@ const ContainerDrawerAutovizitData = (props) => {
     });
     console.log('cntLengthSum: ', cntLengthSum);
     if (cntLengthSum <= 40) {
-      let container = cntSelectedData;
-      let containerIds = cntSelectedIdsData;
+      const container = cntSelectedData;
+      const containerIds = cntSelectedIdsData;
       container.push(data);
       containerIds.push(e.id);
       setCntSelectedData(container);
@@ -528,8 +528,8 @@ const ContainerDrawerAutovizitData = (props) => {
       created: e.created,
       discharge_event_timestamp: e.container.discharge_event_timestamp,
     };
-    let cargo = crgSelectedData;
-    let cargoIds = crgSelectedIdsData;
+    const cargo = crgSelectedData;
+    const cargoIds = crgSelectedIdsData;
     cargo.push(data);
     cargoIds.push(e.id);
     setCrgSelectedData(cargo);
@@ -578,7 +578,7 @@ const ContainerDrawerAutovizitData = (props) => {
         return;
       }
       setDrawerLoading(true);
-      let dis_containers = [];
+      const dis_containers = [];
       if (values.dis_cnt_name_1 !== '' && values.dis_cnt_name_1 !== undefined) {
         let dis_gross_weight = 0.0;
         if (values.dis_gross_weight_1 === '' || values.dis_gross_weight_1 === undefined) {
@@ -614,7 +614,7 @@ const ContainerDrawerAutovizitData = (props) => {
         });
       }
 
-      let nonumbered_containers = [];
+      const nonumbered_containers = [];
       if (
         values.nonumbered_cnt_type_1 !== '' &&
         values.nonumbered_cnt_type_1 !== undefined &&
@@ -779,7 +779,7 @@ const ContainerDrawerAutovizitData = (props) => {
           icon={
             <DeleteOutlined
               onClick={() => {
-                let container = cntSelectedData;
+                const container = cntSelectedData;
                 const filtered = container.filter((item) => item.id !== record.id);
                 console.log(filtered);
                 let cntLengthSum = 0;
@@ -823,7 +823,7 @@ const ContainerDrawerAutovizitData = (props) => {
           icon={
             <DeleteOutlined
               onClick={() => {
-                let container = crgSelectedData;
+                const container = crgSelectedData;
                 const filtered = container.filter((item) => item.id !== record.id);
                 console.log(filtered);
                 setCrgSelectedData(filtered);

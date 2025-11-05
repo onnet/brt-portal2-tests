@@ -15,7 +15,7 @@ export default function access(initialState: { currentUser?: API.CurrentUser } |
       console.log('access initialState: ', initialState);
       console.log('access getAuthority: ', getAuthority());
       console.log('canInt vals: ', vals);
-      let check_result = check(vals?.authority, true, false);
+      const check_result = check(vals?.authority, true, false);
       console.log('canInt check_result: ', check_result);
       return check_result;
       //   return true;

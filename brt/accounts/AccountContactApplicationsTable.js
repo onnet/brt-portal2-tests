@@ -78,7 +78,7 @@ const AccountContactApplicationsTable = (props) => {
   }, [child_account, isCreateDrawerVisible]);
 
   function setDataSourceStateApp() {
-    let req_data = {
+    const req_data = {
       account_id: child_account?.data?.id,
       method: 'GET',
       doc_type: 'client_doc',

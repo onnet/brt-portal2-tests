@@ -4,7 +4,7 @@ import { useEffect } from 'react';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
 
-let OneTimeSvcDrawerAddFeeForm = (props) => {
+const OneTimeSvcDrawerAddFeeForm = (props) => {
   const {
     child_account,
     today,

@@ -83,7 +83,7 @@ const EditAccountContactApplicationData = (props) => {
       Array.isArray(selectedContact.contact?.phone) &&
       selectedContact.contact?.phone?.length > 0
     ) {
-      let tmpPhone = [];
+      const tmpPhone = [];
       for (let i = 0; i < selectedContact.contact?.phone.length; i++) {
         tmpPhone.push({ key: `phone_${i}`, value: selectedContact.contact?.phone[i] });
       }
@@ -93,7 +93,7 @@ const EditAccountContactApplicationData = (props) => {
       Array.isArray(selectedContact.contact?.work_phone) &&
       selectedContact.contact?.work_phone?.length > 0
     ) {
-      let tmpWorkPhone = [];
+      const tmpWorkPhone = [];
       for (let i = 0; i < selectedContact.contact?.work_phone.length; i++) {
         tmpWorkPhone.push({
           key: `work_phone_${i}`,
@@ -138,8 +138,8 @@ const EditAccountContactApplicationData = (props) => {
     if (typeof values.cargo_owner_wms === 'undefined' || values.cargo_owner_wms === null) {
       values.cargo_owner_wms = false;
     }
-    let phoneArr = [];
-    let work_phoneArr = [];
+    const phoneArr = [];
+    const work_phoneArr = [];
     for (let i = 0; i < phoneSource.length; i++) {
       if (phoneSource[i].value != '' && phoneSource[i].value.length >= 9) {
         phoneArr.push('+' + phoneSource[i].value.replace(/\D/gi, ''));

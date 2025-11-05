@@ -77,7 +77,7 @@ const SingAndFilesUploadBtn = ({
   };
 
   const cryptoRequests = async () => {
-    let DataBag = {
+    const DataBag = {
       declaration_xml_file_name: uplFile?.name,
       declaration_xml_file_type: uplFile?.type,
       declaration_xml_file_base64: base64,

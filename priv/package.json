@@ -118,6 +118,8 @@
     "@types/react": "^18.2.55",
     "@types/react-dom": "^18.2.19",
     "@types/react-helmet": "^6.1.11",
+    "@typescript-eslint/eslint-plugin": "^8.46.3",
+    "@typescript-eslint/parser": "^8.46.3",
     "@umijs/fabric": "^4.0.1",
     "@umijs/lint": "^4.1.1",
     "@umijs/max": "^4.1.1",

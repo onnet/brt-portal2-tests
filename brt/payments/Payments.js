@@ -50,7 +50,7 @@ const Payments = (props) => {
     })
       .then((resp) => {
         console.log('bp1cPayments resp: ', resp);
-        let new_data = resp.data;
+        const new_data = resp.data;
         if (resp.data && resp.data.length > 0) {
           for (let i = 0; i < resp.data.length; i++) {
             if (resp.data[i].payment_description && resp.data[i].payment_description.length > 0) {

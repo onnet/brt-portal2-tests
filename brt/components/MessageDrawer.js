@@ -203,7 +203,7 @@ const MessageDrawer = (props) => {
     console.log('handleEditorSubmit: ', e);
     console.log('handleEditorSubmit uplFiles: ', uplFiles);
 
-    let formData = new FormData();
+    const formData = new FormData();
     if (uplFiles.length > 0) {
       uplFiles.forEach((uplFile, index) => {
         formData.append('file' + (index + 1), uplFile);
@@ -246,10 +246,10 @@ const MessageDrawer = (props) => {
     setAddCommentHidden(true);
   };
 
-  let items_mess = [];
+  const items_mess = [];
   for (let i = 0; i < comments_ts.length; i++) {
-    let cmt_ts = comments_ts[i];
-    let item_mess = {
+    const cmt_ts = comments_ts[i];
+    const item_mess = {
       key: 'msg_drawer_panel_key_' + i,
       label: (
         <Fragment>
@@ -414,7 +414,7 @@ const MessageDrawer = (props) => {
     beforeUpload: (file) => {
       console.log('file size: ', file.size);
       if (file.size < 1000000) {
-        let uplFiles_local = uplFiles;
+        const uplFiles_local = uplFiles;
         uplFiles_local.push(file);
         setUplFiles(
           uplFiles_local.filter(
@@ -430,7 +430,7 @@ const MessageDrawer = (props) => {
     fileList: uplFiles,
     onRemove: (file) => {
       console.log('file: ', file);
-      let uplFiles_local = uplFiles.filter((element) => element.name !== file.name);
+      const uplFiles_local = uplFiles.filter((element) => element.name !== file.name);
       console.log('uplFiles_local: ', uplFiles_local);
       setUplFiles(uplFiles_local);
     },

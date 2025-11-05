@@ -65,7 +65,7 @@ const СustomsWarehouse = (props) => {
   const onFinish = (values) => {
     console.log('values: ', values);
 
-    let DataBag = {
+    const DataBag = {
       declaration_xml_file_name: uplFile?.name,
       declaration_xml_file_type: uplFile?.type,
       declaration_xml_file_base64: base64,
@@ -92,7 +92,7 @@ const СustomsWarehouse = (props) => {
   };
 
   const cryptoRequests = async () => {
-    let DataBag = {
+    const DataBag = {
       declaration_xml_file_name: uplFile?.name,
       declaration_xml_file_type: uplFile?.type,
       declaration_xml_file_base64: base64,

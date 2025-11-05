@@ -255,7 +255,7 @@ const ResellerChildrenTable = (props) => {
       align: 'center',
       render: (text, record) => {
         if (record.latest_fees_contract_id && record.current_balance) {
-          let balance =
+          const balance =
             record.current_balance[record.latest_fees_contract_id]?.data?.credit -
             record.current_balance[record.latest_fees_contract_id]?.data?.debit;
           return (
@@ -274,10 +274,10 @@ const ResellerChildrenTable = (props) => {
           b.latest_fees_contract_id &&
           b.current_balance
         ) {
-          let Abalance =
+          const Abalance =
             a.current_balance[a.latest_fees_contract_id]?.data?.credit -
             a.current_balance[a.latest_fees_contract_id]?.data?.debit;
-          let Bbalance =
+          const Bbalance =
             b.current_balance[b.latest_fees_contract_id]?.data?.credit -
             b.current_balance[b.latest_fees_contract_id]?.data?.debit;
           return Abalance - Bbalance;
@@ -318,7 +318,7 @@ const ResellerChildrenTable = (props) => {
           if (value === 'not_null_or_zero') {
             if (!record.current_balance[record.latest_fees_contract_id]?.data?.credit) return false;
             if (!record.current_balance[record.latest_fees_contract_id]?.data?.debit) return false;
-            let balance =
+            const balance =
               record.current_balance[record.latest_fees_contract_id]?.data?.credit -
               record.current_balance[record.latest_fees_contract_id]?.data?.debit;
             if (balance === 0) return false;
@@ -326,7 +326,7 @@ const ResellerChildrenTable = (props) => {
           } else if (value === 'negative') {
             if (!record.current_balance[record.latest_fees_contract_id]?.data?.credit) return false;
             if (!record.current_balance[record.latest_fees_contract_id]?.data?.debit) return false;
-            let balance =
+            const balance =
               record.current_balance[record.latest_fees_contract_id]?.data?.credit -
               record.current_balance[record.latest_fees_contract_id]?.data?.debit;
             if (balance >= 0) return false;

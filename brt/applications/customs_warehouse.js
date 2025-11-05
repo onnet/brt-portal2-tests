@@ -194,7 +194,7 @@ const СustomsWarehouse = (props) => {
     values.date = dayjs(values.date).format('YYYY-MM-DD HH:mm');
     let check = false;
     if (certCheckResult || isSigned) check = true;
-    let DataBag = {
+    const DataBag = {
       declaration_xml_file_name: uplFile?.name,
       declaration_xml_file_type: uplFile?.type,
       declaration_xml_file_base64: base64,
@@ -204,7 +204,7 @@ const СustomsWarehouse = (props) => {
       cert_check_result: check,
       values: values,
     };
-    var account_id_check = kz_account?.data?.id;
+    let account_id_check = kz_account?.data?.id;
     if (child_account?.data?.id !== undefined) {
       account_id_check = child_account?.data?.id;
     }
@@ -244,7 +244,7 @@ const СustomsWarehouse = (props) => {
   const onFinishUpdate = (values) => {
     console.log('values: ', values);
 
-    let DataBag = {
+    const DataBag = {
       // declaration_xml_file_name: uplFile?.name,
       // declaration_xml_file_type: uplFile?.type,
       // declaration_xml_file_base64: base64,
@@ -290,7 +290,7 @@ const СustomsWarehouse = (props) => {
 
   const checkIM70 = async (val) => {
     console.log('checkIM70 val: ', val);
-    let DataBag = {
+    const DataBag = {
       declaration_xml_file_base64: val,
     };
     ztsIM70Check({
@@ -310,7 +310,7 @@ const СustomsWarehouse = (props) => {
   };
 
   const cryptoRequests = async () => {
-    let DataBag = {
+    const DataBag = {
       declaration_xml_file_name: uplFile?.name,
       declaration_xml_file_type: uplFile?.type,
       declaration_xml_file_base64: base64,

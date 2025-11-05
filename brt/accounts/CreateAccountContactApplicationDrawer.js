@@ -84,8 +84,8 @@ const CreateAccountContactApplicationDrawerData = (props) => {
     if (typeof values.cargo_owner_wms === 'undefined') {
       values.cargo_owner_wms = false;
     }
-    let phoneArr = [];
-    let work_phoneArr = [];
+    const phoneArr = [];
+    const work_phoneArr = [];
     for (let i = 0; i < phoneSource.length; i++) {
       if (phoneSource[i].value != '' && phoneSource[i].value.length >= 9) {
         phoneArr.push('+' + phoneSource[i].value.replace(/\D/gi, ''));

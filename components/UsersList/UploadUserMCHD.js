@@ -26,7 +26,7 @@ const UploadUserMCHD = (props) => {
   const onFinish = (values) => {
     console.log('values: ', values);
 
-    let DataBag = {
+    const DataBag = {
       power_of_attorney_file_name: uplFile?.name,
       power_of_attorney_file_type: uplFile?.type,
       power_of_attorney_file_base64: base64,

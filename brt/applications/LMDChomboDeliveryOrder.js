@@ -69,9 +69,9 @@ const LMDChomboDeliveryOrder = (props) => {
     const containers = selectedApplication.containers;
     console.log('containers: ', containers);
     //  let container = containers.find((x) => x.id === selectedApplication.id);
-    let container = containers[0];
+    const container = containers[0];
     if (container) {
-      let DataBag = {
+      const DataBag = {
         containers: containers,
         account_id: selectedApplication.account_id,
         application_state: 'processing',

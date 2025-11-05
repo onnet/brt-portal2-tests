@@ -201,7 +201,7 @@ const RatesDrawerAccordion = (props) => {
     },
   ];
 
-  let items = [];
+  const items = [];
   let key = 0;
   if (servicesPack?.length > 0) {
     const item = {

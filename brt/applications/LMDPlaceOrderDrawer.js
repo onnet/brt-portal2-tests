@@ -348,7 +348,7 @@ const LMDPlaceOrderData = (props) => {
       return;
     }
 
-    if (!!lmdPlaceOrderFormItems.getFieldsError().filter(({ errors }) => errors.length).length) {
+    if (lmdPlaceOrderFormItems.getFieldsError().filter(({ errors }) => errors.length).length) {
       console.log(
         'ilmdPlaceOrderFormItems.getFieldsError: ',
         lmdPlaceOrderFormItems.getFieldsError().filter(({ errors }) => errors.length),

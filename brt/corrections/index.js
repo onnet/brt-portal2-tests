@@ -138,7 +138,7 @@ const NatalyDreams = (props) => {
 
   const calcDefaultActiveKey = (value) => {
     setGetData(getData + 1);
-    let active = [];
+    const active = [];
     if (!value) {
       //  active.push(0);
       setDefaultActiveKey([]);
@@ -158,17 +158,17 @@ const NatalyDreams = (props) => {
   const makeAllData = (RespData) => {
     if (RespData.cnts_corrections) {
       setDataSourceLoading(true);
-      let allCntsAccountsDataLocal = [];
-      let allDfAccountsDataLocal = [];
+      const allCntsAccountsDataLocal = [];
+      const allDfAccountsDataLocal = [];
       RespData.cnts_corrections.corrs_list.map((account, index) => {
-        let accountData = {
+        const accountData = {
           account_name: account.account_name,
           corrections_length: account.corrections.length,
         };
-        let correctionsData = [];
+        const correctionsData = [];
         account.corrections.map((correction, index_corrs) => {
           correction.line_corrections.map((cnt_correction, index_corr) => {
-            let container = {};
+            const container = {};
             if (index_corr === 0) {
               container.rowSpan = correction.line_corrections.length;
               container.isFirst = true;
@@ -230,14 +230,14 @@ const NatalyDreams = (props) => {
       // ---------------------------------------------------------
 
       RespData.df_corrections.corrs_list.map((account, index) => {
-        let accountData = {
+        const accountData = {
           account_name: account.account_name,
           corrections_length: account.corrections.length,
         };
-        let correctionsData = [];
+        const correctionsData = [];
         account.corrections.map((correction, index_corrs) => {
           correction.line_corrections.map((cnt_correction, index_corr) => {
-            let container = {};
+            const container = {};
             if (index_corr === 0) {
               container.rowSpan = correction.line_corrections.length;
               container.isFirst = true;

@@ -46,7 +46,7 @@ const ResellerUploadUserMCHD = (props) => {
   }, [owner_id]);
 
   const cryptoRequests = async () => {
-    let DataBag = {
+    const DataBag = {
       declaration_xml_file_name: uplFile?.name,
       declaration_xml_file_type: uplFile?.type,
       declaration_xml_file_base64: base64,
@@ -98,7 +98,7 @@ const ResellerUploadUserMCHD = (props) => {
   const { formatMessage } = useIntl();
 
   const onFinish = (values) => {
-    let DataBag = {
+    const DataBag = {
       power_of_attorney_file_name: uplFile?.name,
       power_of_attorney_file_type: uplFile?.type,
       power_of_attorney_file_base64: base64,
@@ -130,7 +130,7 @@ const ResellerUploadUserMCHD = (props) => {
   };
 
   const onFinishSigned = (values) => {
-    let DataBag = {
+    const DataBag = {
       power_of_attorney_file_name: uplFile?.name,
       power_of_attorney_file_type: uplFile?.type,
       power_of_attorney_file_base64: base64,
@@ -162,7 +162,7 @@ const ResellerUploadUserMCHD = (props) => {
   };
 
   const onFinishScan = (values) => {
-    let DataBag = {
+    const DataBag = {
       power_of_attorney_file_name: uplFile?.name,
       power_of_attorney_file_type: uplFile?.type,
       power_of_attorney_file_base64: base64,

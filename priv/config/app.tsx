@@ -292,7 +292,7 @@ export const layout = ({ initialState, refresh, setInitialState }) => {
         //console.log('wwwwww IAM25 Inside menu request defaultMenuData: ', defaultMenuData);
         //    return defaultMenuData;
 
-        let result = menuDataRender(defaultMenuData);
+        const result = menuDataRender(defaultMenuData);
 
         //console.log('wwwwww IAM25 Inside menu request result: ', result);
 

@@ -48,7 +48,7 @@ const AccountDetailsDrawer = (props) => {
     }
   }, [kz_account, brt_child_account, child_account]);
 
-  let items = [];
+  const items = [];
 
   const item1 = {
     key: '1',

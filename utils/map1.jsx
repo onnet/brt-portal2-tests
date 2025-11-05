@@ -79,12 +79,12 @@ function Map(props) {
   //console.log('center', center);
   let centerMemo = terminalPoint.split(',');
   const zoom = 10;
-  let points = [0, 0, 0];
+  const points = [0, 0, 0];
   if (center !== undefined) {
     centerMemo = center;
   }
   //console.log('centerMemo', centerMemo);
-  let location = {
+  const location = {
     //center: location.center,
     center: centerMemo,
     zoom: zoom,
@@ -120,7 +120,7 @@ function Map(props) {
     points[1] = points[1] + parseFloat(point4.ll.split(',')[1]);
     points[2] = points[2] + 1;
   }
-  let center1 = [0, 0];
+  const center1 = [0, 0];
   center1[0] = (points[0] / points[2]).toString();
   center1[1] = (points[1] / points[2]).toString();
   //console.log(center1[0], center1[1]);
@@ -254,7 +254,7 @@ function Map(props) {
     const YMapDefaultFeaturesLayer = data?.reactify?.module(data.ymaps).YMapDefaultFeaturesLayer;
     const YMapMarker = data?.reactify?.module(data.ymaps).YMapMarker;
     const YMapFeature = data?.reactify?.module(data.ymaps).YMapFeature;
-    let newLocation = location;
+    const newLocation = location;
     if (route?.properties?.bounds) {
       newLocation.bounds = route.properties?.bounds;
       //  console.log(newLocation);

@@ -178,7 +178,7 @@ const CWPlacementDrawer = ({
 
   const checkIM70 = async (val) => {
     // console.log('checkIM70 val: ', val);
-    let DataBag = {
+    const DataBag = {
       declaration_xml_file_base64: val,
     };
     setIm70CheckLoader(true);
@@ -244,7 +244,7 @@ const CWPlacementDrawer = ({
     values.zav_ztu = zavZtu;
     let check = false;
     if (certCheckResult || isSigned) check = true;
-    let DataBag = {
+    const DataBag = {
       declaration_xml_file_name: uplFile?.name,
       declaration_xml_file_type: uplFile?.type,
       declaration_xml_file_base64: base64,
@@ -261,7 +261,7 @@ const CWPlacementDrawer = ({
       application_type: 'placement',
       im70Containers: im70Containers,
     };
-    var account_id_check = kz_account?.data?.id;
+    let account_id_check = kz_account?.data?.id;
     if (child_account?.data?.id !== undefined) {
       account_id_check = child_account?.data?.id;
     }
@@ -313,7 +313,7 @@ const CWPlacementDrawer = ({
 
     //  values.date = dayjs(values.date).format('YYYY-MM-DDTHH:mm:00');
 
-    let DataBag = {
+    const DataBag = {
       // declaration_xml_file_name: uplFile?.name,
       // declaration_xml_file_type: uplFile?.type,
       // declaration_xml_file_base64: base64,
@@ -420,7 +420,7 @@ const CWPlacementDrawer = ({
       created: e.created,
       discharge_event_timestamp: e.container.discharge_event_timestamp,
     };
-    let container = cntSelectedData;
+    const container = cntSelectedData;
     const filtered = cntSelectedData.filter((item) => item.id === e.id);
     if (filtered.length === 0) {
       container.push(data);
@@ -457,7 +457,7 @@ const CWPlacementDrawer = ({
       created: e.created,
       discharge_event_timestamp: e.discharge_event_timestamp,
     };
-    let cargo = crgSelectedData;
+    const cargo = crgSelectedData;
     cargo.push(data);
     setCrgSelectedData(cargo);
     setCrgSelectedCount(crgSelectedCount + 1);
@@ -529,7 +529,7 @@ const CWPlacementDrawer = ({
           icon={
             <DeleteOutlined
               onClick={() => {
-                let container = cntSelectedData;
+                const container = cntSelectedData;
                 const filtered = container.filter((item) => item.id !== record.id);
                 console.log(filtered);
                 setCntSelectedData(filtered);
@@ -588,7 +588,7 @@ const CWPlacementDrawer = ({
           icon={
             <DeleteOutlined
               onClick={() => {
-                let container = crgSelectedData;
+                const container = crgSelectedData;
                 const filtered = container.filter((item) => item.id !== record.id);
                 console.log(filtered);
                 setCrgSelectedData(filtered);

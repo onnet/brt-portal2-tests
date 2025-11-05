@@ -97,7 +97,7 @@ const BRTChildUserDetailsDrawer = (props) => {
   };
 
   function deleteAccountUser(id) {
-    let isSubscribed = true;
+    const isSubscribed = true;
     if (typeof id !== 'undefined') {
       onBRTChildUserDetailsDrawerClose();
       zbrtContactApplications({
@@ -126,7 +126,7 @@ const BRTChildUserDetailsDrawer = (props) => {
   }
 
   function blockAccountUser(id) {
-    let isSubscribed = true;
+    const isSubscribed = true;
     if (typeof id !== 'undefined') {
       onBRTChildUserDetailsDrawerClose();
       zbrtContactApplications({
@@ -216,7 +216,7 @@ const BRTChildUserDetailsDrawer = (props) => {
       });
   };
 
-  let items = [];
+  const items = [];
   if (kz_account?.data?.is_reseller && selectedUser.contact?.brt_www === 'true') {
     const item1 = {
       key: '1',

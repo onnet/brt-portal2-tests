@@ -172,7 +172,7 @@ const MessageDrawerTree = (props) => {
   }
 
   function findValuesByKey(obj, key) {
-    let results = [];
+    const results = [];
 
     function recurse(current) {
       if (typeof current === 'object' && current !== null) {
@@ -375,7 +375,7 @@ const MessageDrawerTree = (props) => {
           return b.comment_timestamp - a.comment_timestamp;
         })
       : [];
-    let items_mess_make = [];
+    const items_mess_make = [];
     const keyMax_obj =
       comments_ts_make.length > 0
         ? comments_ts_make.reduce((a, b) => {
@@ -576,8 +576,8 @@ const MessageDrawerTree = (props) => {
     });
 
     return items_mess_make.sort((a, b) => {
-      let keyA = a.keymax;
-      let keyB = b.keymax;
+      const keyA = a.keymax;
+      const keyB = b.keymax;
 
       if (keyA > keyB) {
         return -1;
@@ -595,7 +595,7 @@ const MessageDrawerTree = (props) => {
           return b.comment_timestamp - a.comment_timestamp;
         })
       : [];
-    let keymax = new Array();
+    const keymax = [];
     comments_ts_make.map((comment) => {
       if (typeof obj[comment].children === 'object') {
         const ts = getKeyMax(obj[comment].children);
@@ -618,7 +618,7 @@ const MessageDrawerTree = (props) => {
     beforeUpload: (file) => {
       console.log('file size: ', file.size);
       if (file.size < 1000000) {
-        let uplFiles_local = uplFiles;
+        const uplFiles_local = uplFiles;
         uplFiles_local.push(file);
         setUplFiles(
           uplFiles_local.filter(
@@ -634,7 +634,7 @@ const MessageDrawerTree = (props) => {
     fileList: uplFiles,
     onRemove: (file) => {
       console.log('file: ', file);
-      let uplFiles_local = uplFiles.filter((element) => element.name !== file.name);
+      const uplFiles_local = uplFiles.filter((element) => element.name !== file.name);
       console.log('uplFiles_local: ', uplFiles_local);
       setUplFiles(uplFiles_local);
     },
@@ -648,8 +648,8 @@ const MessageDrawerTree = (props) => {
 
   let items_mess_collapse = [];
   for (let i = 0; i < comments_ts.length; i++) {
-    let cmt_ts = comments_ts[i];
-    let item_mess_collapse = {
+    const cmt_ts = comments_ts[i];
+    const item_mess_collapse = {
       key: 'msg_drawer_panel_key_' + i,
       label: (
         <Fragment>
@@ -937,7 +937,7 @@ const MessageDrawerTree = (props) => {
             onExpand={(ex, e) => {
               console.log(e);
               let expandLocal = expandAll;
-              let expandCollapseLocal = expandCollapseAll;
+              const expandCollapseLocal = expandCollapseAll;
               if (e.expanded) {
                 console.log(e.expanded);
                 expandLocal = expandLocal.filter((item, index) => {

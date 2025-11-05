@@ -428,7 +428,7 @@ const ExportPermit = (props) => {
     },
   ];
 
-  let columnsTomorrowTable = columnsTable.filter((el) => el.dataIndex !== 'train_close_date');
+  const columnsTomorrowTable = columnsTable.filter((el) => el.dataIndex !== 'train_close_date');
 
   const onClickDepartureHandler = () => {
     setButtonDepartureDisabled(!buttonDepartureDisabled);

@@ -140,8 +140,8 @@ const PaymentServicesDrawerData = (props) => {
     console.log('selectedContainer: ', selectedContainer);
     console.log('selectedApplicationContainer: ', selectedApplicationContainer);
     console.log('values: ', values);
-    let containers = selectedContainer.containers;
-    let container = containers.find((x) => x.id === selectedApplicationContainer.id);
+    const containers = selectedContainer.containers;
+    const container = containers.find((x) => x.id === selectedApplicationContainer.id);
     if (container) {
       const keys = Object.keys(values);
       for (let i = 0; i < keys.length; i++) {
@@ -159,7 +159,7 @@ const PaymentServicesDrawerData = (props) => {
         } else container[keys[i]] = values[keys[i]];
       }
       console.log('New Containers: ', containers);
-      let DataBag = {
+      const DataBag = {
         containers: containers,
         account_id: selectedContainer.account_id,
       };

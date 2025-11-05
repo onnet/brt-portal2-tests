@@ -529,7 +529,7 @@ const AllMessagesTable = (props) => {
     beforeUpload: (file) => {
       console.log('file size: ', file.size);
       if (file.size < 10000000) {
-        let uplFiles_local = uplFiles;
+        const uplFiles_local = uplFiles;
         uplFiles_local.push(file);
         setUplFiles(
           uplFiles_local.filter(
@@ -545,7 +545,7 @@ const AllMessagesTable = (props) => {
     fileList: uplFiles,
     onRemove: (file) => {
       console.log('file: ', file);
-      let uplFiles_local = uplFiles.filter((element) => element.name !== file.name);
+      const uplFiles_local = uplFiles.filter((element) => element.name !== file.name);
       console.log('uplFiles_local: ', uplFiles_local);
       setUplFiles(uplFiles_local);
     },

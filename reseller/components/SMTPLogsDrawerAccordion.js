@@ -30,10 +30,10 @@ const SMTPLogsDrawerAccordion = (props) => {
     }
   }, [kz_account, brt_child_account, child_account]);
 
-  let items_mess = [];
+  const items_mess = [];
   for (let i = 0; i < logs.length; i++) {
-    let message = logs[i];
-    let item_mess = {
+    const message = logs[i];
+    const item_mess = {
       key: `panel_${message.created}_${message.template_id}`,
       label: (
         <span>

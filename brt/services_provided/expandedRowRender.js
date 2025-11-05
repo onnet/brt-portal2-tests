@@ -766,7 +766,7 @@ const ExpandedRowRender = (props) => {
         align: 'left',
         width: '70%',
         render: (text, expanded_record) => {
-          let maybe_discount = expanded_record.discount_amount_money
+          const maybe_discount = expanded_record.discount_amount_money
             ? `С учетом согласованной скидки ${numeral(expanded_record.discount_amount_money)
                 .format('0,0.00')
                 .replace(/,/g, ' ')} руб.`

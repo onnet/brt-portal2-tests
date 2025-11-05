@@ -158,7 +158,7 @@ const EditUser = (props) => {
     },
   ];
 
-  let items = [];
+  const items = [];
   if (brt_user.contact) {
     const item_contact = {
       key: '1',

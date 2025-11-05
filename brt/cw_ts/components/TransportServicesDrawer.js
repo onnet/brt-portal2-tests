@@ -109,9 +109,9 @@ const TransportServicesDrawerData = (props) => {
     console.log('selectedApplicationContainer: ', selectedApplicationContainer);
     console.log('values: ', values);
     const containers = selectedContainer.containers;
-    let container = containers.find((x) => x.id === selectedApplicationContainer.id);
+    const container = containers.find((x) => x.id === selectedApplicationContainer.id);
     if (container) {
-      let DataBag = {
+      const DataBag = {
         containers: containers,
         account_id: selectedContainer.account_id,
         //    delivery_data: deliveryData,
@@ -145,9 +145,9 @@ const TransportServicesDrawerData = (props) => {
     console.log('selectedContainer: ', selectedContainer);
     console.log('selectedApplicationContainer: ', selectedApplicationContainer);
     const containers = selectedContainer.containers;
-    let container = containers.find((x) => x.id === selectedApplicationContainer.id);
+    const container = containers.find((x) => x.id === selectedApplicationContainer.id);
     if (container) {
-      let DataBag = {
+      const DataBag = {
         containers: containers,
         account_id: selectedContainer.account_id,
         application_state: 'processing',
@@ -184,7 +184,7 @@ const TransportServicesDrawerData = (props) => {
     console.log('selectedContainer: ', selectedContainer);
     console.log('selectedApplicationContainer: ', selectedApplicationContainer);
     const containers = selectedContainer.containers;
-    let container = containers.find((x) => x.id === selectedApplicationContainer.id);
+    const container = containers.find((x) => x.id === selectedApplicationContainer.id);
     if (container) {
       chomboApiApplication({
         method: 'GET',

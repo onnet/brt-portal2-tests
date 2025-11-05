@@ -95,11 +95,11 @@ const ServicesProvidedChangesLogDrawer = (props) => {
     if (kz_account.data) {
       if (dataSourceContact.adjustments_history) {
         const NewHistory = [];
-        for (let key in dataSourceContact.adjustments_history) {
-          let record = dataSourceContact.adjustments_history[key];
+        for (const key in dataSourceContact.adjustments_history) {
+          const record = dataSourceContact.adjustments_history[key];
           record['create_date'] = key;
           //  work_data = [create_date, username, reason, reason_value, type, comment];
-          let work_data = [];
+          const work_data = [];
           work_data['create_date'] = gregorianToDate(record.create_date);
           work_data['username'] = record.username;
           work_data['reason'] = formatMessage({

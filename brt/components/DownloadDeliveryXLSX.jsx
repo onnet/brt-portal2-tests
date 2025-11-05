@@ -737,7 +737,7 @@ const DownloadDeliveryXLSX = (props) => {
     });
     //  console.log(dataSourceApp1);
 
-    let data = [];
+    const data = [];
     for (let i = 0; i < dataSourceApp.length; i++) {
       if (
         i === 0 ||

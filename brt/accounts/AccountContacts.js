@@ -63,7 +63,7 @@ const AccountContacts = (props) => {
       title: formatMessage({ id: 'core.Full_name', defaultMessage: 'Full name' }),
       key: 'name',
       render: (text, record) => {
-        let bgBold = styles.textBold;
+        const bgBold = styles.textBold;
         return record.contact.roles?.MDM_Key === '28ba08e9-bf59-11ea-b15c-00155d063500' ? (
           <span className={bgBold}>{record.contact.name}</span>
         ) : (
@@ -123,7 +123,7 @@ const AccountContacts = (props) => {
       key: 'roles',
       align: 'center',
       render: (text, record) => {
-        let roles = [];
+        const roles = [];
         if (record.contact.brt_www === 'true' || record.contact.brt_www === true)
           roles.push(formatMessage({ id: 'account.brt', defaultMessage: 'Portal' }));
         if (record.contact.tos_www === 'true' || record.contact.tos_www === true)

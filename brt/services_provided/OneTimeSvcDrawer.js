@@ -235,10 +235,10 @@ let OneTimeSvcDrawer = (props) => {
         dataIndex: 'expfull_name',
         key: 'expfull_name',
         render: (text, rec) => {
-          let firstName = rec?.metadata?.request_log?.first_name
+          const firstName = rec?.metadata?.request_log?.first_name
             ? rec?.metadata?.request_log?.first_name + ' '
             : '';
-          let lastName = rec?.metadata?.request_log?.last_name
+          const lastName = rec?.metadata?.request_log?.last_name
             ? rec?.metadata?.request_log?.last_name
             : '';
           console.log('firstName: ', firstName);
