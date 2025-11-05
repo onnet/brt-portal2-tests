@@ -3,20 +3,17 @@ import { App, Button, Card, Divider, Flex, Form, List, Select, Space, Typography
 import dayjs from 'dayjs';
 import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
-import { useEffect, useState } from 'react';
-import { useMediaQuery } from 'react-responsive';
+import { useEffect } from 'react';
 import { connect, useIntl } from 'umi';
 import { chomboApiApplication } from '../../services/zbrt';
 import styles from '../style.less';
 
 const LMDChomboDeliveryOrder = (props) => {
   console.log(props);
-  const { settings, kz_account, selectedApplication, updateSelectedApplicationIdState } = props;
-  const [form_chombo_order] = Form.useForm();
+  const { kz_account, selectedApplication, updateSelectedApplicationIdState } = props;
+  const [formChomboOrder] = Form.useForm();
 
   const { formatMessage } = useIntl();
-  const isSmallDevice = useMediaQuery({ maxWidth: 991 });
-  const [formDisabled, setFormDisabled] = useState(true);
 
   const all_data = selectedApplication?.all_data;
   const selectedContainer = selectedApplication;
@@ -30,31 +27,15 @@ const LMDChomboDeliveryOrder = (props) => {
     console.log('selectedApplication: ', selectedApplication);
     console.log(selectedContainer);
     if (selectedContainer) {
-      form_chombo_order.setFieldsValue({
+      formChomboOrder.setFieldsValue({
         delivery: selectedContainer.delivery?.name || 'chombo',
       });
     }
   }, [selectedApplication]);
 
-  const Container_Length_Options = [
-    {
-      value: 'not_set',
-      label: '',
-      key: 'not_set',
-    },
-    {
-      value: '40',
-      label: '40',
-      key: '40',
-    },
-    {
-      value: '20',
-      label: '20',
-      key: '20',
-    },
-  ];
+  
 
-  const Delivery_Services = [
+  const deliveryServices = [
     {
       value: 'chombo',
       label: formatMessage({ id: 'core.Chombo', defaultMessage: 'Chombo' }),
@@ -158,7 +139,7 @@ const LMDChomboDeliveryOrder = (props) => {
       <Flex vertical>
         {/*  <ReactJson src={deliveryData} /> */}
         <Form
-          form={form_chombo_order}
+          form={formChomboOrder}
           name="form_chombo_order"
           onFinish={sentRequest}
           initialValues={{
@@ -172,7 +153,7 @@ const LMDChomboDeliveryOrder = (props) => {
               defaultMessage: 'Delivery Service',
             })}
           >
-            <Select options={Delivery_Services} />
+            <Select options={deliveryServices} />
           </Form.Item>
           <List
             bordered

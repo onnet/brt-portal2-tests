@@ -4,35 +4,25 @@ import dayjs from 'dayjs';
 import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
 import { useEffect, useState } from 'react';
-import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
-import { chomboApiApplication, zbrtLastMileDeliveryApplication } from '../../services/zbrt';
+import { zbrtLastMileDeliveryApplication } from '../../services/zbrt';
 import styles from '../style.less';
 
 const ChomboDeliveryStatusCard = (props) => {
   console.log(props);
   const {
-    settings,
     kz_account,
     selectedContainer,
-    onDrawerDeliveryContainerClose,
-    isCntDrawerDeliveryContainerVisible,
     setIsCntDrawerDeliveryContainerVisible,
-    child_account,
     selectedApplicationContainer,
-    drawerContainerLoading,
-    setDrawerContainerLoading,
-    setUpdateContainerData,
     SetAppListState,
     chomboStatusList,
-    drawerLoading,
     setDrawerLoading,
   } = props;
-  const [form_chombo_delivery_status] = Form.useForm();
+  const [formChomboDeliveryStatus] = Form.useForm();
 
   const { formatMessage } = useIntl();
-  const isSmallDevice = useMediaQuery({ maxWidth: 991 });
-  const [formDisabled, setFormDisabled] = useState(true);
+  const [formDisabled] = useState(true);
 
   dayjs.extend(utc);
   dayjs.extend(timezone);
@@ -41,7 +31,7 @@ const ChomboDeliveryStatusCard = (props) => {
     console.log(selectedContainer);
     console.log(selectedApplicationContainer);
     if (selectedApplicationContainer) {
-      form_chombo_delivery_status.setFieldsValue({
+      formChomboDeliveryStatus.setFieldsValue({
         weight: selectedApplicationContainer.weight,
         length: selectedApplicationContainer.length,
         cargo_name: selectedApplicationContainer.cargo_name,
@@ -55,7 +45,7 @@ const ChomboDeliveryStatusCard = (props) => {
     }
   }, [selectedApplicationContainer]);
 
-  const Container_Length_Options = [
+  const containerLengthOptions = [
     {
       value: 'not_set',
       label: '',
@@ -73,7 +63,7 @@ const ChomboDeliveryStatusCard = (props) => {
     },
   ];
 
-  const Delivery_Services = [
+  const deliveryServices = [
     {
       value: 'chombo',
       label: formatMessage({ id: 'core.Chombo', defaultMessage: 'Chombo' }),
@@ -93,7 +83,7 @@ const ChomboDeliveryStatusCard = (props) => {
         account_id: selectedContainer.account_id,
         //    delivery_data: deliveryData,
       };
-      setDrawerLoading && setDrawerLoading(true);
+      if (setDrawerLoading) setDrawerLoading(true);
       zbrtLastMileDeliveryApplication({
         method: 'POST',
         account_id: selectedContainer.account_id,
@@ -102,9 +92,9 @@ const ChomboDeliveryStatusCard = (props) => {
         data: DataBag,
       })
         .then(() => {
-          setDrawerLoading && setDrawerLoading(false);
+          if (setDrawerLoading) setDrawerLoading(false);
           setIsCntDrawerDeliveryContainerVisible(false);
-          form_chombo_delivery_status.resetFields();
+          formChomboDeliveryStatus.resetFields();
           message.info('Application update successfully sent.');
           SetAppListState();
         })
@@ -117,69 +107,7 @@ const ChomboDeliveryStatusCard = (props) => {
     }
   };
 
-  const sentRequest = (values) => {
-    console.log('Values:', values);
-    console.log('selectedContainer: ', selectedContainer);
-    console.log('selectedApplicationContainer: ', selectedApplicationContainer);
-    const containers = selectedContainer.containers;
-    const container = containers.find((x) => x.id === selectedApplicationContainer.id);
-    if (container) {
-      const DataBag = {
-        containers: containers,
-        account_id: selectedContainer.account_id,
-        application_state: 'processing',
-        delivery: {
-          name: values.delivery,
-        },
-        //  delivery_data: deliveryData,
-      };
-      setDrawerLoading && setDrawerLoading(true);
-      chomboApiApplication({
-        method: 'PUT',
-        account_id: selectedContainer.account_id,
-        owner_id: kz_account?.data?.id,
-        application_id: selectedContainer.id,
-        data: DataBag,
-      })
-        .then(() => {
-          setDrawerLoading && setDrawerLoading(false);
-          setIsCntDrawerDeliveryContainerVisible(false);
-          form_chombo_delivery_status.resetFields();
-          message.info('Application update successfully sent.');
-          SetAppListState();
-        })
-        .catch((error) => {
-          console.log('Oops zbrtLastMileDeliveryApplication errors: ', error);
-          message.error('Unknown error');
-        });
-    } else {
-      message.error("Unknown error. Container don't found");
-    }
-  };
-
-  const sentRequestGetFromChombo = () => {
-    console.log('selectedContainer: ', selectedContainer);
-    console.log('selectedApplicationContainer: ', selectedApplicationContainer);
-    const containers = selectedContainer.containers;
-    const container = containers.find((x) => x.id === selectedApplicationContainer.id);
-    if (container) {
-      chomboApiApplication({
-        method: 'GET',
-        //  account_id: selectedContainer.account_id,
-        account_id: child_account?.data?.id || kz_account?.data?.id,
-        owner_id: kz_account?.data?.id,
-        application_id: selectedContainer.id,
-      })
-        .then((resp) => {
-          console.log('chomboApiApplication resp: ', resp);
-        })
-        .catch((error) => {
-          console.log('Oops chomboApiApplication errors: ', error);
-        });
-    } else {
-      message.error("Unknown error. Container don't found");
-    }
-  };
+  
 
   console.log(selectedContainer.all_data);
   console.log('TransportServicesDrawer selectedContainer: ', selectedContainer);
@@ -199,7 +127,7 @@ const ChomboDeliveryStatusCard = (props) => {
           </span>
         </div>
         <Form
-          form={form_chombo_delivery_status}
+          form={formChomboDeliveryStatus}
           name="form_chombo_delivery_status"
           onFinish={onFinish}
           initialValues={{
@@ -221,7 +149,7 @@ const ChomboDeliveryStatusCard = (props) => {
               defaultMessage: 'Delivery Company',
             })}
           >
-            <Select options={Delivery_Services} disabled={formDisabled} />
+            <Select options={deliveryServices} disabled={formDisabled} />
           </Form.Item>
           <Form.Item
             name="driver_fio"
@@ -240,7 +168,7 @@ const ChomboDeliveryStatusCard = (props) => {
             })}
             rules={[
               () => ({
-                validator(rule, value, callBack) {
+                validator(rule, value) {
                   if (!value) {
                     return Promise.resolve();
                   }
@@ -307,7 +235,7 @@ const ChomboDeliveryStatusCard = (props) => {
             })}
             rules={[
               () => ({
-                validator(rule, value, callBack) {
+                validator(rule, value) {
                   if (!value) {
                     return Promise.resolve();
                   }
@@ -333,7 +261,7 @@ const ChomboDeliveryStatusCard = (props) => {
               console.log('Container length: ', e.target.value);
             }}
           /> */}
-            <Select options={Container_Length_Options} disabled={formDisabled} />
+            <Select options={containerLengthOptions} disabled={formDisabled} />
           </Form.Item>
           <Form.Item
             name="cargo_name"
@@ -352,7 +280,7 @@ const ChomboDeliveryStatusCard = (props) => {
             })}
             rules={[
               () => ({
-                validator(rule, value, callBack) {
+                validator(rule, value) {
                   if (!value) {
                     return Promise.resolve();
                   }

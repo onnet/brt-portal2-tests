@@ -1,34 +1,22 @@
 import { useEffect, useState } from 'react';
 import { connect, useIntl } from 'umi';
 
-import { App, Button, Flex, Form, Input, Select } from 'antd';
+import { App, Flex, Form, Input, Select } from 'antd';
 import dayjs from 'dayjs';
 import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
-import { useMediaQuery } from 'react-responsive';
 import { chomboApiApplication, zbrtLastMileDeliveryApplication } from '../../services/zbrt';
 
 const LMDeliveryStepDeliveryOrderInProgress = (props) => {
   const {
-    buttonWidth = 200,
-    ButtonComponent = Button,
-    containerStyle = {},
     sesctedApplicationId,
     selectedApplication,
     settings,
     kz_account,
     selectedContainer,
-    onDrawerDeliveryContainerClose,
-    isCntDrawerDeliveryContainerVisible,
     setIsCntDrawerDeliveryContainerVisible,
-    child_account,
     selectedApplicationContainer,
-    drawerContainerLoading,
-    setDrawerContainerLoading,
-    setUpdateContainerData,
     SetAppListState,
-    chomboStatusList,
-    drawerLoading,
     setDrawerLoading,
   } = props;
   const { message } = App.useApp();
@@ -51,19 +39,9 @@ const LMDeliveryStepDeliveryOrderInProgress = (props) => {
       });
   }, [selectedApplication]);
 
-  // formatMessage must come from useIntl per request
   const { formatMessage } = useIntl();
-
-  function handleOrderConfirm() {
-    if (typeof orderConfirm === 'function') {
-      orderConfirm();
-    }
-  }
-
-  const [form_lmd_in_progress] = Form.useForm();
-
-  const isSmallDevice = useMediaQuery({ maxWidth: 991 });
-  const [formDisabled, setFormDisabled] = useState(true);
+  const [formLmdInProgress] = Form.useForm();
+  const [formDisabled] = useState(true);
 
   dayjs.extend(utc);
   dayjs.extend(timezone);
@@ -72,7 +50,7 @@ const LMDeliveryStepDeliveryOrderInProgress = (props) => {
     console.log(selectedContainer);
     console.log(selectedApplicationContainer);
     if (deliveryAgentApplication) {
-      form_lmd_in_progress.setFieldsValue({
+      formLmdInProgress.setFieldsValue({
         weight: deliveryAgentApplication?.cargo?.weight,
         length: deliveryAgentApplication?.cargo?.type,
         cargo_name: deliveryAgentApplication?.cargo?.container,
@@ -86,7 +64,7 @@ const LMDeliveryStepDeliveryOrderInProgress = (props) => {
     }
   }, [deliveryAgentApplication]);
 
-  const Container_Length_Options = [
+  const containerLengthOptions = [
     {
       value: 'not_set',
       label: '',
@@ -104,7 +82,7 @@ const LMDeliveryStepDeliveryOrderInProgress = (props) => {
     },
   ];
 
-  const Delivery_Services = [
+  const deliveryServices = [
     {
       value: 'chombo',
       label: formatMessage({ id: 'core.Chombo', defaultMessage: 'Chombo' }),
@@ -135,7 +113,7 @@ const LMDeliveryStepDeliveryOrderInProgress = (props) => {
         .then(() => {
           setDrawerLoading(false);
           setIsCntDrawerDeliveryContainerVisible(false);
-          form_lmd_in_progress.resetFields();
+          formLmdInProgress.resetFields();
           message.info('Application update successfully sent.');
           SetAppListState();
         })
@@ -161,7 +139,7 @@ const LMDeliveryStepDeliveryOrderInProgress = (props) => {
         </span>
       </div>
       <Form
-        form={form_lmd_in_progress}
+        form={formLmdInProgress}
         name="form_lmd_in_progress"
         onFinish={onFinish}
         initialValues={{
@@ -183,7 +161,7 @@ const LMDeliveryStepDeliveryOrderInProgress = (props) => {
             defaultMessage: 'Delivery Company',
           })}
         >
-          <Select options={Delivery_Services} disabled={formDisabled} />
+          <Select options={deliveryServices} disabled={formDisabled} />
         </Form.Item>
         <Form.Item
           name="driver_fio"
@@ -202,7 +180,7 @@ const LMDeliveryStepDeliveryOrderInProgress = (props) => {
           })}
           rules={[
             () => ({
-              validator(rule, value, callBack) {
+              validator(rule, value) {
                 if (!value) {
                   return Promise.resolve();
                 }
@@ -269,7 +247,7 @@ const LMDeliveryStepDeliveryOrderInProgress = (props) => {
           })}
           rules={[
             () => ({
-              validator(rule, value, callBack) {
+              validator(rule, value) {
                 if (!value) {
                   return Promise.resolve();
                 }
@@ -295,7 +273,7 @@ const LMDeliveryStepDeliveryOrderInProgress = (props) => {
               console.log('Container length: ', e.target.value);
             }}
           /> */}
-          <Select options={Container_Length_Options} disabled={formDisabled} />
+          <Select options={containerLengthOptions} disabled={formDisabled} />
         </Form.Item>
         <Form.Item
           name="cargo_name"
@@ -314,7 +292,7 @@ const LMDeliveryStepDeliveryOrderInProgress = (props) => {
           })}
           rules={[
             () => ({
-              validator(rule, value, callBack) {
+              validator(rule, value) {
                 if (!value) {
                   return Promise.resolve();
                 }

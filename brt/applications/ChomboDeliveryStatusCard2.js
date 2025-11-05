@@ -2,36 +2,23 @@ import { useEffect, useState } from 'react';
 import { connect, useIntl } from 'umi';
 
 import { cardProps } from '@/pages/brt-portal/utils/props';
-import { App, Button, Card, Flex, Form, Input, Select } from 'antd';
+import { App, Card, Flex, Form, Input, Select } from 'antd';
 import dayjs from 'dayjs';
 import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
-import { useMediaQuery } from 'react-responsive';
 import { chomboApiApplication, zbrtLastMileDeliveryApplication } from '../../services/zbrt';
 import styles from '../style.less';
 
 const ChomboDeliveryStatusCard2 = (props) => {
   const {
-    buttonWidth = 200,
-    ButtonComponent = Button,
-    containerStyle = {},
     sesctedApplicationId,
     selectedApplication,
     settings,
-
     kz_account,
     selectedContainer,
-    onDrawerDeliveryContainerClose,
-    isCntDrawerDeliveryContainerVisible,
     setIsCntDrawerDeliveryContainerVisible,
-    child_account,
     selectedApplicationContainer,
-    drawerContainerLoading,
-    setDrawerContainerLoading,
-    setUpdateContainerData,
     SetAppListState,
-    chomboStatusList,
-    drawerLoading,
     setDrawerLoading,
   } = props;
   const { message } = App.useApp();
@@ -54,19 +41,9 @@ const ChomboDeliveryStatusCard2 = (props) => {
       });
   }, [selectedApplication]);
 
-  // formatMessage must come from useIntl per request
   const { formatMessage } = useIntl();
-
-  function handleOrderConfirm() {
-    if (typeof orderConfirm === 'function') {
-      orderConfirm();
-    }
-  }
-
-  const [form_chombo_delivery_status_card] = Form.useForm();
-
-  const isSmallDevice = useMediaQuery({ maxWidth: 991 });
-  const [formDisabled, setFormDisabled] = useState(true);
+  const [formChomboDeliveryStatusCard] = Form.useForm();
+  const [formDisabled] = useState(true);
 
   dayjs.extend(utc);
   dayjs.extend(timezone);
@@ -75,7 +52,7 @@ const ChomboDeliveryStatusCard2 = (props) => {
     console.log(selectedContainer);
     console.log(selectedApplicationContainer);
     if (deliveryAgentApplication) {
-      form_chombo_delivery_status_card.setFieldsValue({
+      formChomboDeliveryStatusCard.setFieldsValue({
         weight: deliveryAgentApplication?.cargo?.weight,
         length: deliveryAgentApplication?.cargo?.type,
         cargo_name: deliveryAgentApplication?.cargo?.container,
@@ -89,7 +66,7 @@ const ChomboDeliveryStatusCard2 = (props) => {
     }
   }, [deliveryAgentApplication]);
 
-  const Container_Length_Options = [
+  const containerLengthOptions = [
     {
       value: 'not_set',
       label: '',
@@ -107,7 +84,7 @@ const ChomboDeliveryStatusCard2 = (props) => {
     },
   ];
 
-  const Delivery_Services = [
+  const deliveryServices = [
     {
       value: 'chombo',
       label: formatMessage({ id: 'core.Chombo', defaultMessage: 'Chombo' }),
@@ -138,7 +115,7 @@ const ChomboDeliveryStatusCard2 = (props) => {
         .then(() => {
           setDrawerLoading(false);
           setIsCntDrawerDeliveryContainerVisible(false);
-          form_chombo_delivery_status_card.resetFields();
+          formChomboDeliveryStatusCard.resetFields();
           message.info('Application update successfully sent.');
           SetAppListState();
         })
@@ -165,7 +142,7 @@ const ChomboDeliveryStatusCard2 = (props) => {
           </span>
         </div>
         <Form
-          form={form_chombo_delivery_status_card}
+          form={formChomboDeliveryStatusCard}
           name="form_chombo_delivery_status_card"
           onFinish={onFinish}
           initialValues={{
@@ -187,7 +164,7 @@ const ChomboDeliveryStatusCard2 = (props) => {
               defaultMessage: 'Delivery Company',
             })}
           >
-            <Select options={Delivery_Services} disabled={formDisabled} />
+            <Select options={deliveryServices} disabled={formDisabled} />
           </Form.Item>
           <Form.Item
             name="driver_fio"
@@ -206,7 +183,7 @@ const ChomboDeliveryStatusCard2 = (props) => {
             })}
             rules={[
               () => ({
-                validator(rule, value, callBack) {
+                validator(rule, value) {
                   if (!value) {
                     return Promise.resolve();
                   }
@@ -273,7 +250,7 @@ const ChomboDeliveryStatusCard2 = (props) => {
             })}
             rules={[
               () => ({
-                validator(rule, value, callBack) {
+                validator(rule, value) {
                   if (!value) {
                     return Promise.resolve();
                   }
@@ -299,7 +276,7 @@ const ChomboDeliveryStatusCard2 = (props) => {
               console.log('Container length: ', e.target.value);
             }}
           /> */}
-            <Select options={Container_Length_Options} disabled={formDisabled} />
+            <Select options={containerLengthOptions} disabled={formDisabled} />
           </Form.Item>
           <Form.Item
             name="cargo_name"
@@ -318,7 +295,7 @@ const ChomboDeliveryStatusCard2 = (props) => {
             })}
             rules={[
               () => ({
-                validator(rule, value, callBack) {
+                validator(rule, value) {
                   if (!value) {
                     return Promise.resolve();
                   }

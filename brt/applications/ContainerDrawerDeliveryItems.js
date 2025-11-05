@@ -21,7 +21,6 @@ import {
   Space,
   Steps,
   Table,
-  theme,
 } from 'antd';
 import dayjs from 'dayjs';
 import duration from 'dayjs/plugin/duration';
@@ -70,8 +69,6 @@ const ContainerDrawerDeliveryItems = (props) => {
     crgCardDisplay,
     crgSelectedData,
     crgTableDisplay,
-    deliveryCalc,
-    deliveryMode,
     downtimePoint1,
     downtimePoint2,
     downtimePoint3,
@@ -103,7 +100,7 @@ const ContainerDrawerDeliveryItems = (props) => {
     setAutoCompleteValue2,
     setAutoCompleteValue3,
     setAutoCompleteValue4,
-    setAvoidTolls,
+    
     setComment,
     setContactNamePoint1,
     setContactNamePoint2,
@@ -118,7 +115,7 @@ const ContainerDrawerDeliveryItems = (props) => {
     setDowntimePoint2,
     setDowntimePoint3,
     setDowntimePoint4,
-    setIncome,
+    
     setIsBRTCargoesDrawerDeliveryVisible,
     setIsBRTContainersDrawerDeliveryVisible,
     setIsPoint1TlcBR,
@@ -133,8 +130,7 @@ const ContainerDrawerDeliveryItems = (props) => {
     setPoint4,
     setRouteShow,
     setTimeStart,
-    setTruckLength,
-    setTruckWeight,
+    
     terminalBRFull,
     terminalPoint,
     terminalPointM,
@@ -143,12 +139,7 @@ const ContainerDrawerDeliveryItems = (props) => {
     truckWeight,
     child_account,
     applicationState,
-    calculateResultShow,
-    setCalculateResultShow,
-    managerConfirmedPrice,
-    setManagerConfirmedPrice,
-    userConfirmedPrice,
-    setUserConfirmedPrice,
+    
     stateList,
   } = props;
 
@@ -227,11 +218,9 @@ const ContainerDrawerDeliveryItems = (props) => {
     }
   };
 
-  const stepsEditable = () => {
-    !selectedApplication?.selected_delivery_service;
-  };
+  
 
-  const { token } = theme.useToken();
+  
 
   const steps = [
     {
@@ -303,15 +292,7 @@ const ContainerDrawerDeliveryItems = (props) => {
     },
   ];
 
-  const contentStyle = {
-    lineHeight: '260px',
-    textAlign: 'center',
-    color: token.colorTextTertiary,
-    backgroundColor: token.colorFillAlter,
-    borderRadius: token.borderRadiusLG,
-    border: `1px dashed ${token.colorBorder}`,
-    marginTop: 16,
-  };
+  
 
   dayjs.extend(utc);
   dayjs.extend(timezone);
@@ -423,7 +404,7 @@ const ContainerDrawerDeliveryItems = (props) => {
   ]);
 
   console.log('timeStart: ', timeStart);
-  const date_now = dayjs();
+  const dateNow = dayjs();
 
   return (
     <Space
@@ -746,7 +727,7 @@ const ContainerDrawerDeliveryItems = (props) => {
                         console.log(this);
                       }
                     }}
-                    minDate={date_now.add(1, 'day')}
+                    minDate={dateNow.add(1, 'day')}
                     //    value={timeStart !== '' ?
                     //      Number.isInteger(timeStart) ? dayjs(gregorianToDate(timeStart)) : dayjs(timeStart) : null}
                     //    getValueProps={(value) => ({ value: value ? Number.isInteger(value) ? dayjs(gregorianToDate(value)) : value : '' })}
