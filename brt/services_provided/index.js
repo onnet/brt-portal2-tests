@@ -6,18 +6,18 @@ import * as _ from 'lodash';
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
-import PageContainerExtra from '../components/PageContainerExtra';
+import PageContainerExtra from '../components/page-container-extra';
 import PageContainerSubTitle from '../components/PageContainerSubTitle';
 import DataTableRender from './dataTableRender';
 
-import HeaderSearch from '@/pages/brt-portal/components/HeaderSearch';
-import gh_styles from '@/pages/brt-portal/components/HeaderSearch/globhead.less';
+import HeaderSearch from '@/pages/brt-portal/components/header-search';
+import gh_styles from '@/pages/brt-portal/components/header-search/globhead.less';
 import { zbrtsDailyFee } from '@/pages/brt-portal/services/zbrt';
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import { dateToGregorian } from '@/pages/brt-portal/utils/subroutine';
 import { PageContainer } from '@ant-design/pro-components';
-import BRTChildrenTable from '../components/BRTChildrenTable';
+import BRTChildrenTable from '../components/brt-children-table';
 import OneTimeSvcDrawer from './OneTimeSvcDrawer';
 
 const { RangePicker } = DatePicker;

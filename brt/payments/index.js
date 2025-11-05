@@ -2,8 +2,8 @@ import { Fragment } from 'react';
 import { connect, useIntl } from 'umi';
 
 import { PageContainer } from '@ant-design/pro-components';
-import BRTChildrenTable from '../components/BRTChildrenTable';
-import PageContainerExtra from '../components/PageContainerExtra';
+import BRTChildrenTable from '../components/brt-children-table';
+import PageContainerExtra from '../components/page-container-extra';
 import PageContainerSubTitle from '../components/PageContainerSubTitle';
 import Payments from './Payments';
 import Refunds from './Refunds';

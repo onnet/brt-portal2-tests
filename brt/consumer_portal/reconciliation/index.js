@@ -6,17 +6,17 @@ import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
 
-import HeaderSearch from '@/pages/brt-portal/components/HeaderSearch';
-import gh_styles from '@/pages/brt-portal/components/HeaderSearch/globhead.less';
+import HeaderSearch from '@/pages/brt-portal/components/header-search';
+import gh_styles from '@/pages/brt-portal/components/header-search/globhead.less';
 import { bp1cReconciliation } from '@/pages/brt-portal/services/zbrt';
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import { dateToGregorian } from '@/pages/brt-portal/utils/subroutine';
 import { CheckOutlined, CloseOutlined } from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
-import ContainerDrawer from '../../components/ContainerDrawer';
-import DownloadBP1CDoc from '../../components/DownloadBP1CDoc';
-import PageContainerExtra from '../../components/PageContainerExtra';
+import ContainerDrawer from '../../components/container-drawer';
+import DownloadBP1CDoc from '../../components/download-bp1c-doc';
+import PageContainerExtra from '../../components/page-container-extra';
 
 const BRTContainers = (props) => {
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });

@@ -6,13 +6,13 @@ import { connect, history, useIntl } from 'umi';
 //import { PageContainer } from '@ant-design/pro-components';
 import { PageContainer } from '@ant-design/pro-components';
 
-import ResellerCreateUser from '@/pages/brt-portal/reseller/components/ResellerCreateUser';
+import ResellerCreateUser from '@/pages/brt-portal/reseller/components/reseller-create-user';
 import { kzAccount } from '@/pages/brt-portal/services/kazoo';
 import ResellerChildrenTable from './components/ResellerChildrenTable';
 
-import BRTChildFlush from '../../brt/components/BRTChildFlush';
-import AccountDetails from './AccountDetails';
-import UsersList from './components/UsersList';
+import BRTChildFlush from '../../brt/components/brt-child-flush';
+import AccountDetails from './account-details';
+import UsersList from './components/users-list';
 
 const { confirm } = Modal;
 
@@ -30,7 +30,7 @@ const ResellerPortal = (props) => {
       });
     }
     if (!(kz_account.data?.is_reseller || kz_account.data?.superduper_admin))
-      history.push('/int/super_portal/accounts');
+      history.push('/int/super-portal/accounts');
   }, [kz_account]);
 
   const { formatMessage } = useIntl();
@@ -106,7 +106,7 @@ const ResellerPortal = (props) => {
     });
 */ if (child_account.data.is_reseller) {
       //history.push('/int/accounts/accounts');
-      history.push('/int/brt/general_info');
+      history.push('/int/brt/general-info');
     } else {
       //  history.push('/int/dashboard');
       history.push('/dashboard');

@@ -4,7 +4,7 @@ import { zbrtMessages } from '@/pages/brt-portal/services/zbrt';
 
 import { PageContainer } from '@ant-design/pro-components';
 import { useParams } from 'react-router';
-import PageContainerExtra from '../components/PageContainerExtra';
+import PageContainerExtra from '../components/page-container-extra';
 import PageContainerSubTitle from '../components/PageContainerSubTitle';
 
 import { history, connect, getDvaApp, useIntl } from 'umi';

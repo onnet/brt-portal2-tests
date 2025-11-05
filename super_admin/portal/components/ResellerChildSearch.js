@@ -66,7 +66,7 @@ const ResellerChildSearch = (props) => {
   const options = data.map((d) => <Option key={d.id}>{d.name}</Option>);
   return (
     <Select
-      key="ResellerChildSearchKey"
+      key="reseller-child-searchKey"
       showSearch
       loading={loading}
       value={value}
@@ -88,4 +88,4 @@ const ResellerChildSearch = (props) => {
   );
 };
 
-export default ResellerChildSearch;
+export default reseller-child-search;

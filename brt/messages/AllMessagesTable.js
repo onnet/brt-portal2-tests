@@ -1,5 +1,5 @@
-import HeaderSearch from '@/pages/brt-portal/components/HeaderSearch';
-import gh_styles from '@/pages/brt-portal/components/HeaderSearch/globhead.less';
+import HeaderSearch from '@/pages/brt-portal/components/header-search';
+import gh_styles from '@/pages/brt-portal/components/header-search/globhead.less';
 import { zbrtMessages, zbrtTgbot } from '@/pages/brt-portal/services/zbrt';
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';

@@ -1,5 +1,5 @@
-import HeaderSearch from '@/pages/brt-portal/components/HeaderSearch';
-import gh_styles from '@/pages/brt-portal/components/HeaderSearch/globhead.less';
+import HeaderSearch from '@/pages/brt-portal/components/header-search';
+import gh_styles from '@/pages/brt-portal/components/header-search/globhead.less';
 import {
   ledgers_by_source,
   zbrtDailyFeeManualService,

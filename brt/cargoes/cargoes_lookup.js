@@ -9,7 +9,7 @@ import { connect, useIntl } from 'umi';
 import { zbrtCargoLookupByName, zbrtCargoes } from '@/pages/brt-portal/services/zbrt';
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';
-import CargoDrawer from './CargoDrawer';
+import CargoDrawer from './cargo-drawer';
 import { columns } from './cargo_columns_lookup';
 
 const { RangePicker } = DatePicker;

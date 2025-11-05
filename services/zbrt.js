@@ -7,7 +7,7 @@ import {
   PDF_HEADERS,
   timeRange,
 } from '../../brt-portal/services/kazoo';
-import request from '../../brt-portal/utils/request_kazoo';
+import request from '../../brt-portal/utils/request-kazoo';
 
 export function zbrtVariables(params) {
   return kzRequest(`${accountsUrl(params)}/zbrt_variables`, params);

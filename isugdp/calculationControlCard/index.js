@@ -1,5 +1,5 @@
-import HeaderSearch from '@/pages/brt-portal/components/HeaderSearch';
-import gh_styles from '@/pages/brt-portal/components/HeaderSearch/globhead.less';
+import HeaderSearch from '@/pages/brt-portal/components/header-search';
+import gh_styles from '@/pages/brt-portal/components/header-search/globhead.less';
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import { PageContainer } from '@ant-design/pro-components';
@@ -10,7 +10,7 @@ import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
 import { isugdpCalculationControlCardList } from '../services/brt';
-import ControlCardDrawer from './ControlCardDrawer';
+import ControlCardDrawer from './control-card-drawer';
 
 const CalculationControlCardList = (props) => {
   const { kz_account } = props;

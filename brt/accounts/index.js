@@ -5,12 +5,12 @@ import { useIntl } from '@umijs/max';
 import { connect } from 'dva';
 import { useEffect } from 'react';
 import Masonry from 'react-masonry-css';
-import BRTChildrenTable from '../components/BRTChildrenTable';
-import AccountContacts from './AccountContacts';
-import AccountContracts from './AccountContracts';
-import AccountDetails from './AccountDetails';
+import BRTChildrenTable from '../components/brt-children-table';
+import AccountContacts from './account-contacts';
+import AccountContracts from './account-contracts';
+import AccountDetails from './account-details';
 
-import PageContainerExtra from '../components/PageContainerExtra';
+import PageContainerExtra from '../components/page-container-extra';
 import PageContainerSubTitle from '../components/PageContainerSubTitle';
 
 const BRTPortal = (props) => {

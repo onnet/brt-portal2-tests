@@ -9,17 +9,17 @@ import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
 
-import HeaderSearch from '@/pages/brt-portal/components/HeaderSearch';
-import gh_styles from '@/pages/brt-portal/components/HeaderSearch/globhead.less';
+import HeaderSearch from '@/pages/brt-portal/components/header-search';
+import gh_styles from '@/pages/brt-portal/components/header-search/globhead.less';
 import { zbrtsDailyFee } from '@/pages/brt-portal/services/zbrt';
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import { dateToGregorian, gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import { PageContainer } from '@ant-design/pro-components';
-import BRTChildrenTable from '../../components/BRTChildrenTable';
-import DownloadDailyFeeCSV from '../../components/DownloadDailyFeeCSV';
-import DownloadDailyFeeDoc from '../../components/DownloadDailyFeeDoc';
-import PageContainerExtra from '../../components/PageContainerExtra';
+import BRTChildrenTable from '../../components/brt-children-table';
+import DownloadDailyFeeCSV from '../../components/download-daily-fee-csv';
+import DownloadDailyFeeDoc from '../../components/download-daily-fee-doc';
+import PageContainerExtra from '../../components/page-container-extra';
 
 const { RangePicker } = DatePicker;
 dayjs.extend(quarterOfYear);

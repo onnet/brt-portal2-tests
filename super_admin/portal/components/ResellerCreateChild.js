@@ -226,7 +226,7 @@ const ResellerCreateChild = (props) => {
   return (
     <Fragment>
       <Button
-        key="ResellerCreateChildBtnKey1"
+        key="reseller-create-childBtnKey1"
         type="primary"
         style={{ marginLeft: '1em', marginRight: '1em' }}
         onClick={showModal}
@@ -237,7 +237,7 @@ const ResellerCreateChild = (props) => {
         })}
       </Button>
       <CollectionCreateForm
-        key="ResellerCreateChildFormKey2"
+        key="reseller-create-childFormKey2"
         formRef={formRef}
         open={visible}
         onCancel={handleCancel}
@@ -247,4 +247,4 @@ const ResellerCreateChild = (props) => {
   );
 };
 
-export default ResellerCreateChild;
+export default reseller-create-child;

@@ -9,7 +9,7 @@ import production from '../../assets/production.png';
 import railway from '../../assets/railway.png';
 import resources from '../../assets/resources.png';
 import warehouse_status from '../../assets/warehouse_status.png';
-import PageContainerExtra from '../../brt/components/PageContainerExtra';
+import PageContainerExtra from '../../brt/components/page-container-extra';
 import styles from '../module_styles/kpi.module.css';
 
 const KPI = (props) => {

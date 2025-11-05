@@ -1,5 +1,5 @@
-import defaultSettings from '../../../../config/defaultSettings';
-import urlsSettings from '../../../../config/urlsSettings';
+import defaultSettings from '../../../../config/default-settings';
+import urlsSettings from '../../../../config/urls-settings';
 
 const updateColorWeak = (colorWeak) => {
   const root = document.getElementById('root');
@@ -14,11 +14,19 @@ if (REACT_APP_ENV === '') {
   defaultSettings_add = { REACT_APP_ENV: REACT_APP_ENV, ...defaultSettings, ...urlsSettings };
 } else {
   try {
-    const urlsRAESettings = require('../../../../config/urls' + REACT_APP_ENV + 'Settings.js');
+    const envMap = {
+      '133': '../../../../config/urls133-settings.js',
+      '134': '../../../../config/urls134-settings.js',
+      brtdev: '../../../../config/urlsbrtdev-settings.js',
+      vlad: '../../../../config/urlsvlad-settings.js',
+      iam: '../../../../config/urlsiam-settings.js',
+    };
+    const mapped = envMap[REACT_APP_ENV];
+    const urlsRAESettings = mapped ? require(mapped) : null;
     defaultSettings_add = {
       REACT_APP_ENV: REACT_APP_ENV,
       ...defaultSettings,
-      ...urlsRAESettings.default,
+      ...(urlsRAESettings ? urlsRAESettings.default : {}),
     };
   } catch (err) {
     defaultSettings_add = { REACT_APP_ENV: REACT_APP_ENV, ...defaultSettings, ...urlsSettings };

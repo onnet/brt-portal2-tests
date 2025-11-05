@@ -12,7 +12,7 @@ import { Fragment, useEffect, useState } from 'react';
 import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
-import PageContainerExtra from '../components/PageContainerExtra';
+import PageContainerExtra from '../components/page-container-extra';
 import DownloadCorrectionsPDF from './DownloadCorrectionsPDF';
 
 const NatalyDreams = (props) => {

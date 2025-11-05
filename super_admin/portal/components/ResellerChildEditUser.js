@@ -9,7 +9,7 @@ import ReactJson from 'react-json-view';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
 
-import RsUpdateUserPassword from '@/pages/brt-portal/reseller/components/RsUpdateUserPassword';
+import UpdatePassword from '@/pages/brt-portal/reseller/components/rs-update-user-password';
 import ResellerUserIdRoles from '@/pages/brt-portal/super_admin/portal/components/ResellerUserIdRoles';
 import ResellerUserIPACL from '@/pages/brt-portal/super_admin/portal/components/ResellerUserIPACL';
 
@@ -83,7 +83,7 @@ const ResellerChildEditUser = (props) => {
       id: 'core.Change_password',
       defaultMessage: 'Change password',
     }),
-    children: <RsUpdateUserPassword owner_id={selectedUserId} />,
+    children: <UpdatePassword owner_id={selectedUserId} />,
   };
 
   const item2 = {

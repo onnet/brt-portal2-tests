@@ -27,9 +27,9 @@ import {
 import { Fragment, useEffect, useState } from 'react';
 import Moment from 'react-moment';
 import { connect, useIntl } from 'umi';
-//import ContainerDrawer from './components/ContainerDrawer';
+//import ContainerDrawer from './component./container-drawer';
 //import BRTCargoes from './cargoes/cargoes_lookup';
-import PageContainerExtra from '@/pages/brt-portal/brt/components/PageContainerExtra';
+import PageContainerExtra from '@/pages/brt-portal/brt/components/page-container-extra';
 import PageContainerSubTitle from '@/pages/brt-portal/brt/components/PageContainerSubTitle';
 //import { columns } from './containers/columns_lookup';
 import { useMediaQuery } from 'react-responsive';
@@ -43,7 +43,7 @@ import {
 import dayjs from 'dayjs';
 import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
-import FileSignatureCryptoPro from './components/cryptopro_sign';
+import FileSignatureCryptoPro from './components/cryptopro-sign';
 
 const { RangePicker } = DatePicker;
 

@@ -1,5 +1,5 @@
 import { getDvaApp } from 'umi';
-import request from '../utils/request_kazoo';
+import request from '../utils/request-kazoo';
 import { dateToGregorian } from '../utils/subroutine';
 
 export const JSON_HEADERS = () => {
@@ -144,7 +144,7 @@ export function accountsUrl(params) {
   const redux_state = getDvaApp()._store.getState();
   const API_URL_V2 = redux_state.settings.crossbarUrlV2;
   //
-  // ResellerCreateChild from superadmin fails due id account_id absense
+  // reseller-create-child from superadmin fails due id account_id absense
   // Need to lookup where account_id vanish needed
   //
   if (MAYBE_SUPER_DUPER() && params.method === 'PUT_CHANGED') {

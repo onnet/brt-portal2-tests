@@ -5,19 +5,19 @@ import { Fragment, useEffect, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
 
-import PageContainerExtra from '@/pages/brt-portal/brt/components/PageContainerExtra';
+import PageContainerExtra from '@/pages/brt-portal/brt/components/page-container-extra';
 import PageContainerSubTitle from '@/pages/brt-portal/brt/components/PageContainerSubTitle';
 import { ztsLots } from '@/pages/brt-portal/services/zts';
 import { PageContainer } from '@ant-design/pro-components';
 
-import BRTChildrenTable from '@/pages/brt-portal/brt/components/BRTChildrenTable';
-import HeaderSearch from '@/pages/brt-portal/components/HeaderSearch';
-import gh_styles from '@/pages/brt-portal/components/HeaderSearch/globhead.less';
+import BRTChildrenTable from '@/pages/brt-portal/brt/components/brt-children-table';
+import HeaderSearch from '@/pages/brt-portal/components/header-search';
+import gh_styles from '@/pages/brt-portal/components/header-search/globhead.less';
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import { dateToGregorian } from '@/pages/brt-portal/utils/subroutine';
 import { columns } from './components/columns_at_cw';
-import ContainerDrawer from './components/LotDrawer';
+import ContainerDrawer from './components/lot-drawer';
 
 const BRTContainers = (props) => {
   const [isPaginated, setIsPaginated] = useState({ position: 'bottom' });

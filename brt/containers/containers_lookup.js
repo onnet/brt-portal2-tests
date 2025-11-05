@@ -10,8 +10,8 @@ import { zbrtContainerLookupByName, zbrtContainers } from '@/pages/brt-portal/se
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';
 //import { PageContainer } from '@ant-design/pro-components';
-import ContainerDrawer from '../components/ContainerDrawer';
-//import PageContainerExtra from '../components/PageContainerExtra';
+import ContainerDrawer from '../components/container-drawer';
+//import PageContainerExtra from '../components/page-container-extra';
 import { columns } from './columns_lookup';
 
 const { RangePicker } = DatePicker;

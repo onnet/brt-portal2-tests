@@ -26,7 +26,7 @@ import ReactQuill, { Quill } from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
-import DownloadMsgAtt from './DownloadMsgAtt';
+import DownloadMsgAtt from './download-msg-att';
 
 const { Panel } = Collapse;
 

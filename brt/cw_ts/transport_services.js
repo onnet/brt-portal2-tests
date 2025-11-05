@@ -11,10 +11,10 @@ import { PageContainer } from '@ant-design/pro-components';
 import { Card, DatePicker, Flex, Popconfirm, Radio, Table, Tooltip, message } from 'antd';
 import { useEffect, useState } from 'react';
 import { connect, useIntl } from 'umi';
-//import ContainerDrawer from './components/ContainerDrawer';
+//import ContainerDrawer from './component./container-drawer';
 //import BRTCargoes from './cargoes/cargoes_lookup';
-import DownloadDeliveryXLSX from '@/pages/brt-portal/brt/components/DownloadDeliveryXLSX';
-import PageContainerExtra from '@/pages/brt-portal/brt/components/PageContainerExtra';
+import DownloadDeliveryXLSX from '@/pages/brt-portal/brt/components/download-delivery-xlsx';
+import PageContainerExtra from '@/pages/brt-portal/brt/components/page-container-extra';
 import PageContainerSubTitle from '@/pages/brt-portal/brt/components/PageContainerSubTitle';
 import styles from '@/pages/brt-portal/brt/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';
@@ -28,7 +28,7 @@ import {
   zbrtLastMileDeliveryApplication,
   zbrtLastMileDeliveryApplications,
 } from '../../services/zbrt'; // Поменять на другой запрос
-import ContainerDrawerDelivery from './ContainerDrawerDelivery';
+import ContainerDrawerDelivery from './container-drawerDelivery';
 import PaymentServicesDrawer from './PaymentServicesDrawer';
 import TransportServicesDrawer from './TransportServicesDrawer';
 //import { columns } from './containers/columns_lookup';

@@ -7,19 +7,19 @@ import { connect, useIntl } from 'umi';
 
 import { zbrtContainers } from '@/pages/brt-portal/services/zbrt';
 import { PageContainer } from '@ant-design/pro-components';
-import PageContainerExtra from '../components/PageContainerExtra';
+import PageContainerExtra from '../components/page-container-extra';
 import PageContainerSubTitle from '../components/PageContainerSubTitle';
 
-import HeaderSearch from '@/pages/brt-portal/components/HeaderSearch';
-import gh_styles from '@/pages/brt-portal/components/HeaderSearch/globhead.less';
+import HeaderSearch from '@/pages/brt-portal/components/header-search';
+import gh_styles from '@/pages/brt-portal/components/header-search/globhead.less';
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import { dateToGregorian } from '@/pages/brt-portal/utils/subroutine';
-import ContainerDrawerDelivery from '../applications/ContainerDrawerDelivery';
-import BRTChildrenTable from '../components/BRTChildrenTable';
-import ContainerDrawer from '../components/ContainerDrawer';
-import DownloadCntListCSV from '../components/DownloadCntListCSV';
-import DownloadCntListPDF from '../components/DownloadCntListPDF';
+import ContainerDrawerDelivery from '../applications/container-drawer-delivery';
+import BRTChildrenTable from '../components/brt-children-table';
+import ContainerDrawer from '../components/container-drawer';
+import DownloadCntListCSV from '../components/download-cnt-list-csv';
+import DownloadCntListPDF from '../components/download-cnt-list-pdf';
 import { columns } from './columns_at_terminal';
 
 const BRTContainers = (props) => {

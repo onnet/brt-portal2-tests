@@ -4,10 +4,10 @@ import { useIntl } from '@umijs/max';
 import { connect } from 'dva';
 import { useEffect } from 'react';
 import Masonry from 'react-masonry-css';
-import AccountContactsOperator from '../../accounts/AccountContacts';
-import PageContainerExtra from '../../components/PageContainerExtra';
-import AccountContracts from './AccountContracts';
-import AccountDetails from './AccountDetails';
+import AccountContactsOperator from '../../accounts/account-contacts';
+import PageContainerExtra from '../../components/page-container-extra';
+import AccountContracts from './account-contracts';
+import AccountDetails from './account-details';
 
 const BRTPortal = (props) => {
   const { dispatch, kz_account, brt_account, kz_user, kz_login, brt_user } = props;

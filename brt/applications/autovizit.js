@@ -11,10 +11,10 @@ import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
 import { connect, getDvaApp, history, useIntl } from 'umi';
 import { zbrtAutovizitApplications } from '../../services/zbrt'; // Поменять на другой запрос
-import PageContainerExtra from '../components/PageContainerExtra';
+import PageContainerExtra from '../components/page-container-extra';
 import PageContainerSubTitle from '../components/PageContainerSubTitle';
 import styles from '../style.less';
-import ContainerDrawerAutovizit from './ContainerDrawerAutovizit';
+import ContainerDrawerAutovizit from './container-drawer-autovizit';
 
 const { RangePicker } = DatePicker;
 

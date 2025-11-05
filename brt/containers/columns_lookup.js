@@ -101,7 +101,7 @@ export const columns = (onDrawerOpen, formatMessage) => [
             type: 'brt_child_account/refresh',
             payload: { account_id: record.account_id },
           });
-          history.push('/int/brt/general_info');
+          history.push('/int/brt/general-info');
           window.scrollTo({
             top: 0,
             left: 0,

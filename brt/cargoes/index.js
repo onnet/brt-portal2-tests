@@ -7,18 +7,18 @@ import { connect, useIntl } from 'umi';
 
 import { zbrtCargoes } from '@/pages/brt-portal/services/zbrt';
 import { PageContainer } from '@ant-design/pro-components';
-import PageContainerExtra from '../components/PageContainerExtra';
+import PageContainerExtra from '../components/page-container-extra';
 import PageContainerSubTitle from '../components/PageContainerSubTitle';
 
-import HeaderSearch from '@/pages/brt-portal/components/HeaderSearch';
-import gh_styles from '@/pages/brt-portal/components/HeaderSearch/globhead.less';
+import HeaderSearch from '@/pages/brt-portal/components/header-search';
+import gh_styles from '@/pages/brt-portal/components/header-search/globhead.less';
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import { dateToGregorian } from '@/pages/brt-portal/utils/subroutine';
-import BRTChildrenTable from '../components/BRTChildrenTable';
-import DownloadCargoListCSV from '../components/DownloadCargoListCSV';
-import DownloadCargoListPDF from '../components/DownloadCargoListPDF';
-import CargoDrawer from './CargoDrawer';
+import BRTChildrenTable from '../components/brt-children-table';
+import DownloadCargoListCSV from '../components/download-cargo-list-csv';
+import DownloadCargoListPDF from '../components/download-cargo-list-pdf';
+import CargoDrawer from './cargo-drawer';
 import { columns } from './cargo_columns_at_terminal';
 
 const BRTCargoes = (props) => {

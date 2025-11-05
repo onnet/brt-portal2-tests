@@ -2,11 +2,11 @@ import { Fragment } from 'react';
 import { connect, useIntl } from 'umi';
 
 import { PageContainer } from '@ant-design/pro-components';
-import PageContainerExtra from '../../components/PageContainerExtra';
+import PageContainerExtra from '../../components/page-container-extra';
 
-import Invoices from './Invoices';
-import Payments from './Payments';
-import Refunds from './Refunds';
+import Invoices from './invoices';
+import Payments from './payments';
+import Refunds from './refunds';
 
 const BRTPaymentsRefunds = (props) => {
   const { brt_account } = props;

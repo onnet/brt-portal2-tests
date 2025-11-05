@@ -13,9 +13,9 @@ const RsDemaskBtn = (props) => {
         console.log('dispatch brt_user/flush onClick');
         dispatch({ type: 'brt_user/flush', timeout: 1000 });
         if (mask_history?.levelup_superduper_admin) {
-          history.push('/int/super_portal/accounts');
+          history.push('/int/super-portal/accounts');
         } else {
-          history.push('/int/brt/general_info');
+          history.push('/int/brt/general-info');
         }
       }}
     >

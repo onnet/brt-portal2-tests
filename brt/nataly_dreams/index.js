@@ -1,5 +1,5 @@
-import HeaderSearch from '@/pages/brt-portal/components/HeaderSearch';
-import gh_styles from '@/pages/brt-portal/components/HeaderSearch/globhead.less';
+import HeaderSearch from '@/pages/brt-portal/components/header-search';
+import gh_styles from '@/pages/brt-portal/components/header-search/globhead.less';
 import {
   zbrtDailyFeeBatchTo1C,
   zbrtDailyFeeBatchToDv,
@@ -26,8 +26,8 @@ import { Fragment, useEffect, useState } from 'react';
 import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
 import { connect, getDvaApp, history, useIntl } from 'umi';
-import DownloadDailyFeesStatePDF from '../components/DownloadDailyFeesStatePDF';
-import PageContainerExtra from '../components/PageContainerExtra';
+import DownloadDailyFeesStatePDF from '../components/download-daily-fees-state-pdf';
+import PageContainerExtra from '../components/page-container-extra';
 
 const NatalyDreams = (props) => {
   const { settings, kz_account, brt_account, authority } = props;
@@ -239,7 +239,7 @@ const NatalyDreams = (props) => {
               type: 'brt_child_account/refresh',
               payload: { account_id: record.account_id },
             });
-            history.push('/int/brt/general_info');
+            history.push('/int/brt/general-info');
             window.scrollTo({
               top: 0,
               left: 0,
@@ -280,7 +280,7 @@ const NatalyDreams = (props) => {
               type: 'brt_child_account/refresh',
               payload: { account_id: record.account_id },
             });
-            history.push('/int/brt/services_provided');
+            history.push('/int/brt/services-provided');
             window.scrollTo({
               top: 0,
               left: 0,

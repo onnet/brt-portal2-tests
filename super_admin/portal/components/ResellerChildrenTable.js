@@ -1,6 +1,6 @@
-import HeaderSearch from '@/pages/brt-portal/components/HeaderSearch';
-import gh_styles from '@/pages/brt-portal/components/HeaderSearch/globhead.less';
-import info_details_fun from '@/pages/brt-portal/components/info_details';
+import HeaderSearch from '@/pages/brt-portal/components/header-search';
+import gh_styles from '@/pages/brt-portal/components/header-search/globhead.less';
+import info_details_fun from '@/pages/brt-portal/components/info-details';
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import { InfoCircleOutlined } from '@ant-design/icons';

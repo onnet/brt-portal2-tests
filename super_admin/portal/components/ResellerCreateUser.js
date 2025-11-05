@@ -246,12 +246,12 @@ const ResellerCreateUser = (props) => {
         placement="leftTop"
         title={formatMessage({ id: 'core.Create_new_user', defaultMessage: 'Create new user!' })}
       >
-        <Button key="ResellerCreateUserIconKey" type="link" onClick={showModal} style={btnstyle}>
+        <Button key="reseller-create-userIconKey" type="link" onClick={showModal} style={btnstyle}>
           <UserAddOutlined />
         </Button>
       </Tooltip>
       <UserCreateForm
-        key="ResellerCreateChildFormKey2"
+        key="reseller-create-childFormKey2"
         formRef={formRef}
         visible={visible}
         onCancel={handleCancel}

@@ -6,17 +6,17 @@ import { Fragment, useEffect, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
 import { connect, useIntl } from 'umi';
 
-import HeaderSearch from '@/pages/brt-portal/components/HeaderSearch';
-import gh_styles from '@/pages/brt-portal/components/HeaderSearch/globhead.less';
+import HeaderSearch from '@/pages/brt-portal/components/header-search';
+import gh_styles from '@/pages/brt-portal/components/header-search/globhead.less';
 import { zbrtContainers } from '@/pages/brt-portal/services/zbrt';
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';
 import { PageContainer } from '@ant-design/pro-components';
-import DownloadCntListCSV from '../../components/DownloadCntListCSV';
-import DownloadCntListPDF from '../../components/DownloadCntListPDF';
-import PageContainerExtra from '../../components/PageContainerExtra';
+import DownloadCntListCSV from '../../components/download-cnt-list-csv';
+import DownloadCntListPDF from '../../components/download-cnt-list-pdf';
+import PageContainerExtra from '../../components/page-container-extra';
 import { columns } from '../../containers/columns_sent';
-import ContainerDrawer from './ContainerDrawer';
+import ContainerDrawer from './container-drawer';
 
 const { RangePicker } = DatePicker;
 

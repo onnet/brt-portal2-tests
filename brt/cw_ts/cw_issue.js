@@ -1,4 +1,4 @@
-import PageContainerExtra from '@/pages/brt-portal/brt/components/PageContainerExtra';
+import PageContainerExtra from '@/pages/brt-portal/brt/components/page-container-extra';
 import PageContainerSubTitle from '@/pages/brt-portal/brt/components/PageContainerSubTitle';
 import styles from '@/pages/brt-portal/brt/style.less';
 import { ztsCustomsWarehouseApplications } from '@/pages/brt-portal/services/zts';
@@ -14,9 +14,9 @@ import { Fragment, useEffect, useState } from 'react';
 import Moment from 'react-moment';
 import { useMediaQuery } from 'react-responsive';
 import { connect, history, useIntl } from 'umi';
-import CWLogDrawer from './components/CWLogDrawer';
+import CWLogDrawer from './components/cw-log-drawer';
 
-import CWIssueDrawer from './components/CWIssueDrawer';
+import CWIssueDrawer from './components/cw-issue-drawer';
 
 const { RangePicker } = DatePicker;
 

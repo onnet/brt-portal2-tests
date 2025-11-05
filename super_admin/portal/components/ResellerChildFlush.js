@@ -23,10 +23,10 @@ const ResellerChildFlush = (props) => {
   }
 
   return (
-    <Button key="ResellerChildFlushKey" type="link" onClick={clearRsChild}>
+    <Button key="reseller-child-flushKey" type="link" onClick={clearRsChild}>
       <UserDeleteOutlined />
     </Button>
   );
 };
 
-export default ResellerChildFlush;
+export default reseller-child-flush;

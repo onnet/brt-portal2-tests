@@ -12,9 +12,9 @@ import numeral from 'numeral';
 import { Fragment } from 'react';
 import Moment from 'react-moment';
 import { connect, useIntl } from 'umi';
-import DownloadDailyFeeCSV from '../components/DownloadDailyFeeCSV';
-import DownloadDailyFeeDoc from '../components/DownloadDailyFeeDoc';
-import DownloadDailyFeeXLSX from '../components/DownloadDailyFeeXLSX';
+import DownloadDailyFeeCSV from '../components/download-daily-fee-csv';
+import DownloadDailyFeeDoc from '../components/download-daily-fee-doc';
+import DownloadDailyFeeXLSX from '../components/download-daily-fee-xlsx';
 import ExpandedRowRender from './expandedRowRender';
 
 const DataTableRender = (props) => {
