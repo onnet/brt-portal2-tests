@@ -56,18 +56,18 @@ const СustomsWarehouse = (props) => {
   const { formatMessage } = useIntl();
   const [isCWDrawerVisible, setIsCWDrawerVisible] = useState(false);
 
-  const [, forceUpdate] = useState();
+  
   const [uplFile, setUplFile] = useState(false);
   const [base64, setBase64] = useState();
   const [uplSigFile, setUplSigFile] = useState(false);
   const [sigBase64, setSigBase64] = useState();
-  const [form_cwh] = Form.useForm();
+  const [formCwh] = Form.useForm();
   const [dataSourceApp, setDataSourceApp] = useState([]);
   const [dataSourceAppAll, setDataSourceAppAll] = useState([]);
   const [requestData, setRequestData] = useState([]);
   const [requestDataCount, setRequestDataCount] = useState(0);
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
-  const [isRequestDetailsDrawerVisible, setIsRequestDetailsDrawerVisible] = useState(false);
+  
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
   const [spinShow, setSpinShow] = useState('none');
   const [clientShow, setClientShow] = useState(false);
@@ -88,7 +88,7 @@ const СustomsWarehouse = (props) => {
   const [im70Check, setIm70Check] = useState(false);
 
   useEffect(() => {
-    if (kz_account.data) SetAppListState();
+    if (kz_account.data) setAppListState();
     if (child_account.data !== undefined) {
       setClientShow(true);
     } else {
@@ -97,7 +97,7 @@ const СustomsWarehouse = (props) => {
   }, [kz_account, child_account, createdTo, createdFrom]);
 
   useEffect(() => {
-    form_cwh.setFieldsValue({
+    formCwh.setFieldsValue({
       purpose: requestData?.values?.purpose,
       vehicle: requestData?.values?.vehicle,
       driver: requestData?.values?.driver,
@@ -131,10 +131,9 @@ const СustomsWarehouse = (props) => {
       );
   }, [showAll]);
 
-  const inputStyle = { maxWidth: '11em' };
+  
 
   const onisCWDrawerVisible = () => {
-    setIsRequestDetailsDrawerVisible(false);
     setIsCWDrawerVisible(false);
     setUplFile(false);
     setBase64();
@@ -146,14 +145,14 @@ const СustomsWarehouse = (props) => {
     //  setSignSelected(false);
     //  setUploadSelected(false);
     setFileSelected('none');
-    form_cwh.resetFields();
+    formCwh.resetFields();
     setRequestData([]);
     setSignTypeChoose();
     setRequestDataCount(requestDataCount + 1);
     setIm70Check(false);
   };
 
-  function SetAppListState() {
+  function setAppListState() {
     setDataSourceLoading(true);
     zbrtCustomsWarehouseApplications({
       account_id: child_account?.data?.id || kz_account?.data?.id,
@@ -176,7 +175,7 @@ const СustomsWarehouse = (props) => {
       .catch(() => console.log('Oops zbrtCustomsWarehouseApplications errors!'));
   }
 
-  function onRangeChange(value, dateString) {
+  function onRangeChange(value, _dateString) {
     if (value) {
       setCreatedFrom(value[0]);
       setCreatedTo(value[1].endOf('day'));
@@ -204,21 +203,21 @@ const СustomsWarehouse = (props) => {
       cert_check_result: check,
       values: values,
     };
-    let account_id_check = kz_account?.data?.id;
+    let accountIdCheck = kz_account?.data?.id;
     if (child_account?.data?.id !== undefined) {
-      account_id_check = child_account?.data?.id;
+      accountIdCheck = child_account?.data?.id;
     }
     setDrawerLoading(true);
     zbrtCustomsWarehouseApplications({
       method: 'PUT',
-      account_id: account_id_check,
+      account_id: accountIdCheck,
       owner_id: kz_account?.data?.id,
       data: DataBag,
     })
       .then(() => {
         message.info(`Application with declaration XML I70 successfully sent.`);
         setDrawerLoading(false);
-        form_cwh.resetFields();
+        formCwh.resetFields();
         setIsCWDrawerVisible(false);
         setUplFile(false);
         setBase64();
@@ -232,7 +231,7 @@ const СustomsWarehouse = (props) => {
         //    setSignSelected(false);
         //    setUploadSelected(false);
         setFileSelected('none');
-        SetAppListState();
+        setAppListState();
         setIm70Check(false);
       })
       .catch((error) => {
@@ -266,7 +265,7 @@ const СustomsWarehouse = (props) => {
       .then(() => {
         setDrawerLoading(false);
         message.info(`Application update successfully sent.`);
-        form_cwh.resetFields();
+        formCwh.resetFields();
         setIsCWDrawerVisible(false);
         setUplFile(false);
         setBase64();
@@ -279,7 +278,7 @@ const СustomsWarehouse = (props) => {
         //    setSignSelected(false);
         //    setUploadSelected(false);
         setFileSelected('none');
-        SetAppListState();
+        setAppListState();
         setIm70Check(false);
       })
       .catch((error) => {
@@ -348,12 +347,12 @@ const СustomsWarehouse = (props) => {
     //  setUploadSelected(false);
   };
 
-  const upload_props = {
+  const uploadProps = {
     listType: 'picture',
     maxCount: '1',
   };
 
-  const ATW_Target_Options = [
+  const atwTargetOptions = [
     {
       value: 'marking',
       label: formatMessage({
@@ -380,7 +379,7 @@ const СustomsWarehouse = (props) => {
     },
   ];
 
-  const ATW_TLC_Options = [
+  const atwTlcOptions = [
     {
       value: 'tlc',
       label: formatMessage({
@@ -399,13 +398,13 @@ const СustomsWarehouse = (props) => {
     },
   ];
 
-  const DateNow = new Date();
-  const [filteredInfo, setFilteredInfo] = useState({
+  
+  const [filteredInfo] = useState({
     application_state: ['filter'],
     created: null,
   });
 
-  const columns_applications = [
+  const columnsApplications = [
     {
       title: formatMessage({
         id: 'core.customs_warehouse.Delivery_date',
@@ -548,13 +547,13 @@ const СustomsWarehouse = (props) => {
             console.log(certCheckResult);
             setCertCheckShow('block');
             setRequestDataCount(requestDataCount + 1);
-            form_cwh.resetFields();
+            formCwh.resetFields();
           }}
         />
       ),
     },
   ];
-  const columns_im70_lots = [
+  const columnsIm70Lots = [
     {
       title: formatMessage({ id: 'zts.LotId', defaultMessage: 'LotID' }),
       key: 'LotID',
@@ -688,7 +687,7 @@ const СustomsWarehouse = (props) => {
                   rowKey={(record) => `request_${record.id}`}
                   dataSource={dataSourceApp}
                   //  dataSource={dataSourceApp?.data?.filter(isFilter())}
-                  columns={columns_applications}
+                  columns={columnsApplications}
                   loading={dataSourceLoading}
                   pagination={false}
                   showHeader
@@ -717,7 +716,7 @@ const СustomsWarehouse = (props) => {
           >
             <Card hoverable className={styles.card} {...cardProps}>
               <Form
-                form={form_cwh}
+                form={formCwh}
                 name="form_cwh"
                 onFinish={requestData.id ? onFinishUpdate : onFinish}
                 initialValues={{
@@ -779,7 +778,7 @@ const СustomsWarehouse = (props) => {
                             return false;
                           }}
                           fileList={uplFile ? [uplFile] : []}
-                          {...upload_props}
+                          {...uploadProps}
                         >
                           <Button icon={<UploadOutlined />}>
                             {formatMessage({
@@ -823,28 +822,28 @@ const СustomsWarehouse = (props) => {
                               <Upload
                                 id="declaration_sig_file_id"
                                 className={'declaration_sig_file_class'}
-                                beforeUpload={(sig_file) => {
-                                  const type = sig_file.name.split('.');
+                                beforeUpload={(sigFile) => {
+                                  const type = sigFile.name.split('.');
                                   if (
-                                    sig_file.type === 'text/sig' ||
+                                    sigFile.type === 'text/sig' ||
                                     type[type.length - 1] === 'sig'
                                   ) {
-                                    setUplSigFile(sig_file);
-                                    const sig_reader = new FileReader();
-                                    sig_reader.onload = (e) => {
+                                    setUplSigFile(sigFile);
+                                    const sigReader = new FileReader();
+                                    sigReader.onload = (e) => {
                                       //    setMethodSelected('none');
                                       //    setSignSelected(false);
                                       //    setUploadSelected(true);
                                       setSigBase64(e.target.result.split(',')[1]);
                                     };
-                                    sig_reader.readAsDataURL(sig_file);
+                                    sigReader.readAsDataURL(sigFile);
                                     return false;
                                   } else {
-                                    message.error(`${sig_file.name} is not a Signature file`);
+                                    message.error(`${sigFile.name} is not a Signature file`);
                                     return Upload.LIST_IGNORE;
                                   }
                                 }}
-                                onRemove={(file) => {
+                                onRemove={(_file) => {
                                   setUplSigFile(false);
                                   setSigBase64();
                                   setCertCheckShow('none');
@@ -857,7 +856,7 @@ const СustomsWarehouse = (props) => {
                                   return false;
                                 }}
                                 fileList={uplSigFile ? [uplSigFile] : []}
-                                {...upload_props}
+                                {...uploadProps}
                               >
                                 <Button icon={<UploadOutlined />}>
                                   {formatMessage({
@@ -942,7 +941,7 @@ const СustomsWarehouse = (props) => {
                 >
                   <Select
                     //          ref={refDatePicker}
-                    options={ATW_Target_Options}
+                    options={atwTargetOptions}
                   />
                 </Form.Item>
                 <Form.Item
@@ -970,7 +969,7 @@ const СustomsWarehouse = (props) => {
                     defaultMessage: 'Which CWS',
                   })}
                 >
-                  <Select options={ATW_TLC_Options} />
+                  <Select options={atwTlcOptions} />
                 </Form.Item>
                 <Form.Item shouldUpdate>
                   {() => (
@@ -979,10 +978,10 @@ const СustomsWarehouse = (props) => {
                       htmlType="submit"
                       disabled={
                         //!(certCheckResult || isSigned) ||
-                        //    !form_cwh.isFieldsTouched(true) ||
+                        //    !formCwh.isFieldsTouched(true) ||
                         //!(uplSigFile || isSigned || requestData) ||
                         !(uplFile || requestData) ||
-                        form_cwh.getFieldsError().filter(({ errors }) => errors.length).length
+                        formCwh.getFieldsError().filter(({ errors }) => errors.length).length
                       }
                     >
                       {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
@@ -1018,7 +1017,7 @@ const СustomsWarehouse = (props) => {
                   key="im70_lots_table"
                   rowKey={(record) => `im70_${record.LotID}`}
                   dataSource={im70Check?.Lots}
-                  columns={columns_im70_lots}
+                  columns={columnsIm70Lots}
                   pagination={false}
                   size="small"
                   scroll={{ x: true }}

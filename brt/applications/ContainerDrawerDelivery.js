@@ -19,15 +19,15 @@ import {
 } from '@/pages/brt-portal/services/zbrt';
 import { gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
 import {
-  matrix_test2,
+  matrix_test2 as matrixTest2,
   parseCoordsToPoints,
-  recompute_matrix,
-  ydx_build_matrix_qs,
-  ydx_build_route_qs,
-  ydx_distance_matrix_maps,
-  ydx_geocode_maps,
-  ydx_route_maps,
-  ydx_suggest_maps,
+  recompute_matrix as recomputeMatrix,
+  ydx_build_matrix_qs as ydxBuildMatrixQs,
+  ydx_build_route_qs as ydxBuildRouteQs,
+  ydx_distance_matrix_maps as ydxDistanceMatrixMaps,
+  ydx_geocode_maps as ydxGeocodeMaps,
+  ydx_route_maps as ydxRouteMaps,
+  ydx_suggest_maps as ydxSuggestMaps,
 } from '@/pages/brt-portal/utils/ydx_subroutine';
 import { DeleteOutlined } from '@ant-design/icons';
 import { App, Button, Drawer, Form, Tooltip } from 'antd';
@@ -138,7 +138,7 @@ const ContainerDrawerDeliveryData = (props) => {
   const [routes, setRoutes] = useState({});
   const [matrix, setMatrix] = useState({ rows: [] });
   const [allData, setAllData] = useState({});
-  const [delivery, setDelivery] = useState({});
+  const [, setDelivery] = useState({});
   const [routeShow, setRouteShow] = useState(false);
   const [calculateResultShow, setCalculateResultShow] = useState(false);
 
@@ -188,14 +188,14 @@ const ContainerDrawerDeliveryData = (props) => {
         formItems.setFieldsValue({ truckLength: 40 });
       }
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line
   }, [cntSelectedCount, crgSelectedCount]);
 
   useEffect(() => {
     // recompute matrix-derived summary when matrix changes
     if (!matrix?.rows?.length) return;
 
-    const result = recompute_matrix({ allData, setAllData, matrix });
+    const result = recomputeMatrix({ allData, setAllData, matrix });
 
     setAllData((prev) => ({ ...prev, result }));
   }, [matrix, allData.point1, allData.point2, allData.point3, allData.point4]);
@@ -208,15 +208,15 @@ const ContainerDrawerDeliveryData = (props) => {
       return;
     }
 
-    const { account_id, id } = selectedApplication;
-    if (account_id === undefined || id === undefined) {
+    const { account_id: accountId, id } = selectedApplication;
+    if (accountId === undefined || id === undefined) {
       setDrawerLoading(false);
       return;
     }
 
     updateSelectedApplicationIdState();
 
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line
   }, [selectedApplication]);
 
   useEffect(() => {
@@ -225,16 +225,16 @@ const ContainerDrawerDeliveryData = (props) => {
       setTruckWeight(selectedContainer.container.weight / 1000);
       setTruckLength((selectedContainer.container.length * 30) / 100);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line
   }, [selectedContainer]);
 
   const updateSelectedApplicationIdState = () => {
-    const { account_id, id } = selectedApplication;
+    const { account_id: accountId, id } = selectedApplication;
 
     setDrawerLoading(true);
 
     zbrtLastMileDeliveryApplication({
-      account_id,
+      account_id: accountId,
       method: 'GET',
       application_id: id,
     })
@@ -492,16 +492,16 @@ const ContainerDrawerDeliveryData = (props) => {
       return;
     }
 
-    const query_string =
+    const queryString =
       'll=37.620941%2C55.753575&spn=0.1,0.1&attrs=uri&results=100&text=' +
       encodeURIComponent(searchText);
 
-    ydx_suggest_maps({
+    ydxSuggestMaps({
       setAutoCompleteOptions1,
       setAutoCompleteOptions2,
       setAutoCompleteOptions3,
       setAutoCompleteOptions4,
-      query_string,
+      query_string: queryString,
       num,
       options,
     });
@@ -510,8 +510,8 @@ const ContainerDrawerDeliveryData = (props) => {
   const onAutoCompleteSelect = (value, option, num) => {
     setRouteShow(false);
     if (!option?.key) return;
-    const query_string = 'format=json&uri=' + option.key;
-    ydx_geocode_maps({ query_string, num, option, setPoint1, setPoint2, setPoint3, setPoint4 });
+    const queryString = 'format=json&uri=' + option.key;
+    ydxGeocodeMaps({ query_string: queryString, num, option, setPoint1, setPoint2, setPoint3, setPoint4 });
   };
 
   // Calculate delivery: build matrix and routes
@@ -602,11 +602,11 @@ const ContainerDrawerDeliveryData = (props) => {
         console.log('MATRXI origin: ', origin);
         console.log('MATRXI destinations: ', destinations);
         console.log('MATRXI waypoints: ', waypoints);
-        console.log('MATRXI matrix_test2: ', matrix_test2());
-        const new_waypoints = parseCoordsToPoints(waypoints);
-        console.log('MATRXI new_waypoints: ', new_waypoints);
+        console.log('MATRXI matrix_test2: ', matrixTest2());
+        const newWaypoints = parseCoordsToPoints(waypoints);
+        console.log('MATRXI new_waypoints: ', newWaypoints);
 
-        const matrix_qs = ydx_build_matrix_qs({
+        const matrixQs = ydxBuildMatrixQs({
           origin,
           destinations,
           deliveryMode,
@@ -616,7 +616,7 @@ const ContainerDrawerDeliveryData = (props) => {
           truckLength,
         });
 
-        const route_qs = ydx_build_route_qs({
+        const routeQs = ydxBuildRouteQs({
           waypoints,
           deliveryMode,
           timeStart,
@@ -625,9 +625,9 @@ const ContainerDrawerDeliveryData = (props) => {
           truckLength,
         });
 
-        ydx_distance_matrix_maps({ matrix_qs, setMatrix, setRouteShow });
+        ydxDistanceMatrixMaps({ matrix_qs: matrixQs, setMatrix, setRouteShow });
 
-        ydx_route_maps({ route_qs, setRoutes, setRoute, setCalculateResultShow, avoidTolls });
+        ydxRouteMaps({ route_qs: routeQs, setRoutes, setRoute, setCalculateResultShow, avoidTolls });
 
         setDrawerLoading(false);
       })

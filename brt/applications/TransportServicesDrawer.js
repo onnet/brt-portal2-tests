@@ -27,29 +27,20 @@ import styles from '../style.less';
 const TransportServicesDrawerData = (props) => {
   console.log(props);
   const {
-    settings,
     kz_account,
     selectedContainer,
-    onDrawerDeliveryContainerClose,
-    isCntDrawerDeliveryContainerVisible,
     setIsCntDrawerDeliveryContainerVisible,
-    child_account,
     selectedApplicationContainer,
-    drawerContainerLoading,
-    setDrawerContainerLoading,
-    setUpdateContainerData,
     SetAppListState,
     chomboStatusList,
-    drawerLoading,
     setDrawerLoading,
   } = props;
-  const [form_trans] = Form.useForm();
-  const [form_delivery_service] = Form.useForm();
+  const [formTrans] = Form.useForm();
+  const [formDeliveryService] = Form.useForm();
 
   const { formatMessage } = useIntl();
-  const isSmallDevice = useMediaQuery({ maxWidth: 991 });
   //  const [drawerLoading, setDrawerLoading] = useState(false);
-  const [formDisabled, setFormDisabled] = useState(true);
+  const [formDisabled] = useState(true);
 
   dayjs.extend(utc);
   dayjs.extend(timezone);
@@ -58,12 +49,12 @@ const TransportServicesDrawerData = (props) => {
     console.log(selectedContainer);
     console.log(selectedApplicationContainer);
     if (selectedContainer) {
-      form_delivery_service.setFieldsValue({
+      formDeliveryService.setFieldsValue({
         delivery: selectedContainer.delivery?.name || 'chombo',
       });
     }
     if (selectedApplicationContainer) {
-      form_trans.setFieldsValue({
+      formTrans.setFieldsValue({
         weight: selectedApplicationContainer.weight,
         length: selectedApplicationContainer.length,
         cargo_name: selectedApplicationContainer.cargo_name,
@@ -77,7 +68,7 @@ const TransportServicesDrawerData = (props) => {
     }
   }, [/*selectedApplicationContainerCount, */ selectedApplicationContainer]);
 
-  const Container_Length_Options = [
+  const containerLengthOptions = [
     {
       value: 'not_set',
       label: '',
@@ -95,7 +86,7 @@ const TransportServicesDrawerData = (props) => {
     },
   ];
 
-  const Delivery_Services = [
+  const deliveryServices = [
     {
       value: 'chombo',
       label: formatMessage({ id: 'core.Chombo', defaultMessage: 'Chombo' }),
@@ -126,7 +117,7 @@ const TransportServicesDrawerData = (props) => {
         .then(() => {
           setDrawerLoading(false);
           setIsCntDrawerDeliveryContainerVisible(false);
-          form_trans.resetFields();
+          formTrans.resetFields();
           message.info('Application update successfully sent.');
           SetAppListState();
         })
@@ -166,7 +157,7 @@ const TransportServicesDrawerData = (props) => {
         .then(() => {
           setDrawerLoading(false);
           setIsCntDrawerDeliveryContainerVisible(false);
-          form_trans.resetFields();
+          formTrans.resetFields();
           message.info('Application update successfully sent.');
           SetAppListState();
         })
@@ -179,29 +170,7 @@ const TransportServicesDrawerData = (props) => {
     }
   };
 
-  const sentRequestGetFromChombo = () => {
-    console.log('selectedContainer: ', selectedContainer);
-    console.log('selectedApplicationContainer: ', selectedApplicationContainer);
-    const containers = selectedContainer.containers;
-    const container = containers.find((x) => x.id === selectedApplicationContainer.id);
-    if (container) {
-      chomboApiApplication({
-        method: 'GET',
-        //  account_id: selectedContainer.account_id,
-        account_id: child_account?.data?.id || kz_account?.data?.id,
-        owner_id: kz_account?.data?.id,
-        application_id: selectedContainer.id,
-      })
-        .then((resp) => {
-          console.log('chomboApiApplication resp: ', resp);
-        })
-        .catch((error) => {
-          console.log('Oops chomboApiApplication errors: ', error);
-        });
-    } else {
-      message.error("Unknown error. Container don't found");
-    }
-  };
+  
 
   const dataList = [
     {
@@ -264,7 +233,7 @@ const TransportServicesDrawerData = (props) => {
         <Flex vertical>
           {/*  <ReactJson src={deliveryData} /> */}
           <Form
-            form={form_delivery_service}
+            form={formDeliveryService}
             name="form_delivery_service"
             onFinish={sentRequest}
             initialValues={{
@@ -278,7 +247,7 @@ const TransportServicesDrawerData = (props) => {
                 defaultMessage: 'Delivery Service',
               })}
             >
-              <Select options={Delivery_Services} />
+              <Select options={deliveryServices} />
             </Form.Item>
             <List
               bordered
@@ -326,7 +295,7 @@ const TransportServicesDrawerData = (props) => {
                   type="primary"
                   htmlType="submit"
                   disabled={
-                    form_delivery_service.getFieldsError().filter(({ errors }) => errors.length)
+                    formDeliveryService.getFieldsError().filter(({ errors }) => errors.length)
                       .length
                   }
                 >
@@ -353,7 +322,7 @@ const TransportServicesDrawerData = (props) => {
             </span>
           </div>
           <Form
-            form={form_trans}
+            form={formTrans}
             name="form_trans"
             onFinish={onFinish}
             initialValues={{
@@ -375,7 +344,7 @@ const TransportServicesDrawerData = (props) => {
                 defaultMessage: 'Delivery Company',
               })}
             >
-              <Select options={Delivery_Services} disabled={formDisabled} />
+              <Select options={deliveryServices} disabled={formDisabled} />
             </Form.Item>
             <Form.Item
               name="driver_fio"
@@ -394,7 +363,7 @@ const TransportServicesDrawerData = (props) => {
               })}
               rules={[
                 () => ({
-                  validator(rule, value, callBack) {
+                  validator(rule, value) {
                     if (!value) {
                       return Promise.resolve();
                     }
@@ -461,7 +430,7 @@ const TransportServicesDrawerData = (props) => {
               })}
               rules={[
                 () => ({
-                  validator(rule, value, callBack) {
+                  validator(rule, value) {
                     if (!value) {
                       return Promise.resolve();
                     }
@@ -487,7 +456,7 @@ const TransportServicesDrawerData = (props) => {
               console.log('Container length: ', e.target.value);
             }}
           /> */}
-              <Select options={Container_Length_Options} disabled={formDisabled} />
+              <Select options={containerLengthOptions} disabled={formDisabled} />
             </Form.Item>
             <Form.Item
               name="cargo_name"
@@ -506,7 +475,7 @@ const TransportServicesDrawerData = (props) => {
               })}
               rules={[
                 () => ({
-                  validator(rule, value, callBack) {
+                  validator(rule, value) {
                     if (!value) {
                       return Promise.resolve();
                     }
@@ -529,7 +498,7 @@ const TransportServicesDrawerData = (props) => {
                   type="primary"
                   htmlType="submit"
                   disabled={
-                    form_trans.getFieldsError().filter(({ errors }) => errors.length).length
+                    formTrans.getFieldsError().filter(({ errors }) => errors.length).length
                   }
                 >
                   {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
@@ -572,9 +541,7 @@ const TransportServicesDrawer = (props) => {
           child_account?.data === undefined ? (
             <InfoCircleOutlined
               style={{ color: settings.primaryColor, marginLeft: '1em' }}
-              onClick={() => {
-                sentRequestGetFromChombo();
-              }}
+              onClick={() => {}}
             />
           ) : null
         }

@@ -15,14 +15,10 @@ const PaymentServicesDrawerData = (props) => {
     onDrawerPaymentDeliveryContainerClose,
     isCntPaymentDrawerDeliveryContainerVisible,
     setIsCntPaymentDrawerDeliveryContainerVisible,
-    child_account,
     selectedApplicationContainer,
-    drawerContainerLoading,
-    setDrawerContainerLoading,
-    setUpdateContainerData,
     SetAppListState,
   } = props;
-  const [form_pay] = Form.useForm();
+  const [formPay] = Form.useForm();
 
   const { formatMessage } = useIntl();
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
@@ -32,7 +28,7 @@ const PaymentServicesDrawerData = (props) => {
     //  console.log(selectedApplicationContainerCount);
     console.log(selectedApplicationContainer);
     if (isCntPaymentDrawerDeliveryContainerVisible && selectedApplicationContainer) {
-      form_pay.setFieldsValue({
+      formPay.setFieldsValue({
         brutto_weight: selectedApplicationContainer.brutto_weight,
         cnt_length: selectedApplicationContainer.cnt_length,
         cargo_weight: selectedApplicationContainer.cargo_weight,
@@ -62,7 +58,7 @@ const PaymentServicesDrawerData = (props) => {
     }
   }, [isCntPaymentDrawerDeliveryContainerVisible, selectedApplicationContainer]);
 
-  const Container_Empty_Options = [
+  const containerEmptyOptions = [
     {
       value: 'not_set',
       label: '',
@@ -86,7 +82,7 @@ const PaymentServicesDrawerData = (props) => {
     },
   ];
 
-  const Container_Load_Options = [
+  const containerLoadOptions = [
     {
       value: 'not_set',
       label: '',
@@ -118,23 +114,7 @@ const PaymentServicesDrawerData = (props) => {
     },
   ];
 
-  const Container_Length_Options = [
-    {
-      value: 'not_set',
-      label: '',
-      key: 'not_set',
-    },
-    {
-      value: '40',
-      label: '40',
-      key: '40',
-    },
-    {
-      value: '20',
-      label: '20',
-      key: '20',
-    },
-  ];
+  
 
   const onFinish = (values) => {
     console.log('selectedContainer: ', selectedContainer);
@@ -174,7 +154,7 @@ const PaymentServicesDrawerData = (props) => {
         .then(() => {
           setDrawerLoading(false);
           setIsCntPaymentDrawerDeliveryContainerVisible(false);
-          form_pay.resetFields();
+          formPay.resetFields();
           message.info(`Application update successfully sent.`);
           SetAppListState();
         })
@@ -207,7 +187,7 @@ const PaymentServicesDrawerData = (props) => {
     >
       <Card hoverable className={styles.card} {...cardProps}>
         <Form
-          form={form_pay}
+          form={formPay}
           name="form_pay"
           onFinish={onFinish}
           initialValues={{
@@ -265,7 +245,7 @@ const PaymentServicesDrawerData = (props) => {
             })}
             rules={[
               () => ({
-                validator(rule, value, callBack) {
+                validator(rule, value) {
                   if (!value) {
                     return Promise.resolve();
                   }
@@ -314,7 +294,7 @@ const PaymentServicesDrawerData = (props) => {
               defaultMessage: 'Load/Unload',
             })}
           >
-            <Select options={Container_Load_Options} />
+            <Select options={containerLoadOptions} disabled={false} />
           </Form.Item>
           <Form.Item
             name="empty_load"
@@ -323,7 +303,7 @@ const PaymentServicesDrawerData = (props) => {
               defaultMessage: 'Empty/Loaded',
             })}
           >
-            <Select options={Container_Empty_Options} />
+            <Select options={containerEmptyOptions} />
           </Form.Item>
           {/*          <Form.Item
             name="brutto_weight"
@@ -333,7 +313,7 @@ const PaymentServicesDrawerData = (props) => {
             })}
             rules={[
               () => ({
-                validator(rule, value, callBack) {
+                validator(rule, value) {
                   if (!value) {
                     return Promise.resolve();
                   }
@@ -358,8 +338,7 @@ const PaymentServicesDrawerData = (props) => {
             onChange={(e) => {
               console.log('Container length: ', e.target.value);
             }}
-          /> 
-            <Select options={Container_Length_Options} />
+          />              <Select options={containerLengthOptions} disabled={formDisabled} />
           </Form.Item>*/}
           <Form.Item
             name="cargo_weight"
@@ -369,7 +348,7 @@ const PaymentServicesDrawerData = (props) => {
             })}
             rules={[
               () => ({
-                validator(rule, value, callBack) {
+                validator(rule, value) {
                   if (!value) {
                     return Promise.resolve();
                   }
@@ -403,7 +382,7 @@ const PaymentServicesDrawerData = (props) => {
             })}
             rules={[
               () => ({
-                validator(rule, value, callBack) {
+                validator(rule, value) {
                   if (!value) {
                     return Promise.resolve();
                   }
@@ -438,7 +417,7 @@ const PaymentServicesDrawerData = (props) => {
               })}
               rules={[
                 () => ({
-                  validator(rule, value, callBack) {
+                  validator(rule, value) {
                     if (!value) {
                       return Promise.resolve();
                     }
@@ -460,7 +439,7 @@ const PaymentServicesDrawerData = (props) => {
               })}
               rules={[
                 () => ({
-                  validator(rule, value, callBack) {
+                  validator(rule, value) {
                     if (!value) {
                       return Promise.resolve();
                     }
@@ -484,7 +463,7 @@ const PaymentServicesDrawerData = (props) => {
               })}
               rules={[
                 () => ({
-                  validator(rule, value, callBack) {
+                  validator(rule, value) {
                     if (!value) {
                       return Promise.resolve();
                     }
@@ -506,7 +485,7 @@ const PaymentServicesDrawerData = (props) => {
               })}
               rules={[
                 () => ({
-                  validator(rule, value, callBack) {
+                  validator(rule, value) {
                     if (!value) {
                       return Promise.resolve();
                     }
@@ -529,7 +508,7 @@ const PaymentServicesDrawerData = (props) => {
             })}
             rules={[
               () => ({
-                validator(rule, value, callBack) {
+                validator(rule, value) {
                   if (!value) {
                     return Promise.resolve();
                   }
@@ -551,7 +530,7 @@ const PaymentServicesDrawerData = (props) => {
             })}
             rules={[
               () => ({
-                validator(rule, value, callBack) {
+                validator(rule, value) {
                   if (!value) {
                     return Promise.resolve();
                   }
@@ -573,7 +552,7 @@ const PaymentServicesDrawerData = (props) => {
             })}
             rules={[
               () => ({
-                validator(rule, value, callBack) {
+                validator(rule, value) {
                   if (!value) {
                     return Promise.resolve();
                   }
@@ -595,7 +574,7 @@ const PaymentServicesDrawerData = (props) => {
             })}
             rules={[
               () => ({
-                validator(rule, value, callBack) {
+                validator(rule, value) {
                   if (!value) {
                     return Promise.resolve();
                   }
@@ -642,7 +621,7 @@ const PaymentServicesDrawerData = (props) => {
                 <Button
                   type="primary"
                   htmlType="submit"
-                  disabled={form_pay.getFieldsError().filter(({ errors }) => errors.length).length}
+                  disabled={formPay.getFieldsError().filter(({ errors }) => errors.length).length}
                 >
                   {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}
                 </Button>

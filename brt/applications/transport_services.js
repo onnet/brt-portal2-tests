@@ -17,9 +17,9 @@ import { Button, Card, DatePicker, Flex, Popconfirm, Radio, Table, Tooltip, mess
 import dayjs from 'dayjs';
 import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
-import { connect, getDvaApp, history, useIntl } from 'umi';
+import { connect, history, useIntl } from 'umi';
 import {
   zbrtLastMileDeliveryApplication,
   zbrtLastMileDeliveryApplications,
@@ -46,7 +46,7 @@ const TransportServices = (props) => {
   const [dataSourceAppAll, setDataSourceAppAll] = useState([]);
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
   const [selectedApplication, setSelectedApplication] = useState(false);
-  const [selectedContainer, setSelectedContainer] = useState(false);
+  
   const [selectedContainerForApp, setSelectedContainerForApp] = useState(false);
   const [clientShow, setClientShow] = useState(false);
   const [drawerLoading, setDrawerLoading] = useState(true);
@@ -59,7 +59,7 @@ const TransportServices = (props) => {
   ] = useState(false);
   const [drawerContainerLoading, setDrawerContainerLoading] = useState(true);
   const [updateContainerData, setUpdateContainerData] = useState(false);
-  const redux_state = getDvaApp()._store.getState();
+  
   const [createdFrom, setCreatedFrom] = useState(
     dateToGregorian(dayjs().subtract(5, 'week').startOf('day').toDate()),
   );
@@ -71,7 +71,7 @@ const TransportServices = (props) => {
   const [selectedRecordApplicationHistory, setSelectedRecordApplicationHistory] = useState(false);
   const [isApplicationHistoryDrawerVisible, setIsApplicationHistoryDrawerVisible] = useState(false);
 
-  const [chomboApplicationsList, setChomboApplicationsList] = useState(false);
+  
   const [isDrawerVisibleChomboApplicationsList, setIsDrawerVisibleChomboApplicationsList] =
     useState(false);
 
@@ -81,7 +81,7 @@ const TransportServices = (props) => {
   dayjs.extend(timezone);
 
   useEffect(() => {
-    if (kz_account.data) SetAppListState();
+    if (kz_account.data) setAppListState();
     if (child_account.data !== undefined) {
       setClientShow(true);
     } else {
@@ -93,7 +93,7 @@ const TransportServices = (props) => {
     if (updateData || updateContainerData) {
       setUpdateData(false);
       setUpdateContainerData(false);
-      SetAppListState();
+      setAppListState();
     }
   }, [updateData, updateContainerData]);
 
@@ -299,7 +299,7 @@ const TransportServices = (props) => {
           defaultMessage: 'Request Sent',
         }) + '!',
       );
-      SetAppListState();
+      setAppListState();
     });
   };
 
@@ -377,7 +377,7 @@ const TransportServices = (props) => {
     //    setChomboApplicationsList(false);
   };
 
-  function SetAppListState() {
+  function setAppListState() {
     setDataSourceLoading(true);
     console.log('orderBy: ', orderBy);
     zbrtLastMileDeliveryApplications({
@@ -409,12 +409,15 @@ const TransportServices = (props) => {
       });
   }
 
-  const [filteredInfo, setFilteredInfo] = useState({
-    application_state: ['filter'],
-    created: null,
-  });
+  const filteredInfo = useMemo(
+    () => ({
+      application_state: ['filter'],
+      created: null,
+    }),
+    [],
+  );
 
-  const columns_applications = [
+  const columnsApplications = [
     {
       title: formatMessage({
         id: 'core.transport_services.ContainerCargoName',
@@ -520,9 +523,7 @@ const TransportServices = (props) => {
             : record.all_data?.timeStart}
         </>
       ),
-      className: (text, record) => {
-        record.delete_mark ? 'textRed' : 'textBlack';
-      },
+      className: (text, record) => (record.delete_mark ? 'textRed' : 'textBlack'),
       align: 'center',
       ellipsis: true,
     },
@@ -561,7 +562,6 @@ const TransportServices = (props) => {
         id: 'core.transport_services.SubmissionTime',
         defaultMessage: 'Submission Time',
       }),
-      ellipsis: true,
       key: 'timeStart',
       render: (text, record) => (
         <>
@@ -576,9 +576,7 @@ const TransportServices = (props) => {
             : record.all_data?.timeStart}
         </>
       ),
-      className: (text, record) => {
-        record.delete_mark ? 'textRed' : 'textBlack';
-      },
+      className: (text, record) => (record.delete_mark ? 'textRed' : 'textBlack'),
       align: 'center',
       ellipsis: true,
     },
@@ -842,7 +840,7 @@ const TransportServices = (props) => {
     },
   ];
 
-  const columns_containers = [
+  const columnsContainers = [
     {
       title: formatMessage({
         id: 'core.transport_services.DeliveryCompany',
@@ -1212,7 +1210,7 @@ const TransportServices = (props) => {
           // scroll={{ x: true }}
           key="transport_services_table"
           rowKey={(record) => `request_${record.id}`}
-          columns={columns_applications}
+          columns={columnsApplications}
           loading={dataSourceLoading}
           expandable={{
             expandedRowRender: (record) => {
@@ -1230,7 +1228,7 @@ const TransportServices = (props) => {
                   key={`container_${record.id}`}
                   rowKey={(record) => `request_${record.id}`}
                   dataSource={record.containers?.length > 0 ? record.containers.slice(0, 1) : []}
-                  columns={columns_containers}
+                  columns={columnsContainers}
                 />
               );
             },
@@ -1268,7 +1266,7 @@ const TransportServices = (props) => {
           drawerContainerLoading={drawerContainerLoading}
           setDrawerContainerLoading={setDrawerContainerLoading}
           setUpdateContainerData={setUpdateContainerData}
-          SetAppListState={SetAppListState}
+          SetAppListState={setAppListState}
           chomboStatusList={chomboStatusList}
           chomboStatus={chomboStatus}
         />
@@ -1283,7 +1281,7 @@ const TransportServices = (props) => {
           drawerContainerLoading={drawerContainerLoading}
           setDrawerContainerLoading={setDrawerContainerLoading}
           setUpdateContainerData={setUpdateContainerData}
-          SetAppListState={SetAppListState}
+          SetAppListState={setAppListState}
         />
         <ChomboApplicationsListDrawer
           isDetailsDrawerVisible={isDrawerVisibleChomboApplicationsList}
