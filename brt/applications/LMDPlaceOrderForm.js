@@ -60,7 +60,7 @@ const Items = (props) => {
     crgCardDisplay,
     crgSelectedData,
     crgTableDisplay,
-    
+
     downtimePoint1,
     downtimePoint2,
     downtimePoint3,
@@ -72,10 +72,10 @@ const Items = (props) => {
     income,
     onAutoCompleteSelect,
     onApplicationSave,
-    
+
     point2Visible,
     point3Visible,
-    
+
     selectedApplication,
     selectedCnt,
     selectedCrg,
@@ -87,7 +87,7 @@ const Items = (props) => {
     setAutoCompleteValue2,
     setAutoCompleteValue3,
     setAutoCompleteValue4,
-    
+
     setComment,
     setContactNamePoint1,
     setContactNamePoint2,
@@ -114,7 +114,7 @@ const Items = (props) => {
     setPoint3Visible,
     setPoint4,
     setTimeStart,
-    
+
     terminalBRFull,
     terminalPoint,
     terminalPointM,

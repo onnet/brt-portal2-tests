@@ -107,7 +107,7 @@ const ChomboDeliveryStatusCard = (props) => {
     }
   };
 
-  
+
 
   console.log(selectedContainer.all_data);
   console.log('TransportServicesDrawer selectedContainer: ', selectedContainer);

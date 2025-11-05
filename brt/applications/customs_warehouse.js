@@ -56,7 +56,7 @@ const СustomsWarehouse = (props) => {
   const { formatMessage } = useIntl();
   const [isCWDrawerVisible, setIsCWDrawerVisible] = useState(false);
 
-  
+
   const [uplFile, setUplFile] = useState(false);
   const [base64, setBase64] = useState();
   const [uplSigFile, setUplSigFile] = useState(false);
@@ -67,7 +67,7 @@ const СustomsWarehouse = (props) => {
   const [requestData, setRequestData] = useState([]);
   const [requestDataCount, setRequestDataCount] = useState(0);
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
-  
+
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
   const [spinShow, setSpinShow] = useState('none');
   const [clientShow, setClientShow] = useState(false);
@@ -131,7 +131,7 @@ const СustomsWarehouse = (props) => {
       );
   }, [showAll]);
 
-  
+
 
   const onisCWDrawerVisible = () => {
     setIsCWDrawerVisible(false);
@@ -398,7 +398,7 @@ const СustomsWarehouse = (props) => {
     },
   ];
 
-  
+
   const [filteredInfo] = useState({
     application_state: ['filter'],
     created: null,

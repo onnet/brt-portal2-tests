@@ -100,7 +100,7 @@ const ContainerDrawerDeliveryItems = (props) => {
     setAutoCompleteValue2,
     setAutoCompleteValue3,
     setAutoCompleteValue4,
-    
+
     setComment,
     setContactNamePoint1,
     setContactNamePoint2,
@@ -115,7 +115,7 @@ const ContainerDrawerDeliveryItems = (props) => {
     setDowntimePoint2,
     setDowntimePoint3,
     setDowntimePoint4,
-    
+
     setIsBRTCargoesDrawerDeliveryVisible,
     setIsBRTContainersDrawerDeliveryVisible,
     setIsPoint1TlcBR,
@@ -130,7 +130,7 @@ const ContainerDrawerDeliveryItems = (props) => {
     setPoint4,
     setRouteShow,
     setTimeStart,
-    
+
     terminalBRFull,
     terminalPoint,
     terminalPointM,
@@ -139,7 +139,7 @@ const ContainerDrawerDeliveryItems = (props) => {
     truckWeight,
     child_account,
     applicationState,
-    
+
     stateList,
   } = props;
 
@@ -218,9 +218,9 @@ const ContainerDrawerDeliveryItems = (props) => {
     }
   };
 
-  
 
-  
+
+
 
   const steps = [
     {
@@ -292,7 +292,7 @@ const ContainerDrawerDeliveryItems = (props) => {
     },
   ];
 
-  
+
 
   dayjs.extend(utc);
   dayjs.extend(timezone);

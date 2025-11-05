@@ -46,7 +46,7 @@ const TransportServices = (props) => {
   const [dataSourceAppAll, setDataSourceAppAll] = useState([]);
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
   const [selectedApplication, setSelectedApplication] = useState(false);
-  
+
   const [selectedContainerForApp, setSelectedContainerForApp] = useState(false);
   const [clientShow, setClientShow] = useState(false);
   const [drawerLoading, setDrawerLoading] = useState(true);
@@ -59,7 +59,7 @@ const TransportServices = (props) => {
   ] = useState(false);
   const [drawerContainerLoading, setDrawerContainerLoading] = useState(true);
   const [updateContainerData, setUpdateContainerData] = useState(false);
-  
+
   const [createdFrom, setCreatedFrom] = useState(
     dateToGregorian(dayjs().subtract(5, 'week').startOf('day').toDate()),
   );
@@ -71,7 +71,7 @@ const TransportServices = (props) => {
   const [selectedRecordApplicationHistory, setSelectedRecordApplicationHistory] = useState(false);
   const [isApplicationHistoryDrawerVisible, setIsApplicationHistoryDrawerVisible] = useState(false);
 
-  
+
   const [isDrawerVisibleChomboApplicationsList, setIsDrawerVisibleChomboApplicationsList] =
     useState(false);
 
