@@ -560,7 +560,7 @@ const MessageDrawerTree = (props) => {
               }}
             />
           );
-          /*        } else  
+          /*        } else
         return  (
           <Collapse activeKey={expandCollapseAll}
             items={items}

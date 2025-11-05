@@ -65,7 +65,7 @@ const fetchRoute = async (ymaps, location, setRoute, car_type = 'truck') => {
         return route;
       });
   }
-  
+
   // Check if a route was found
 };
 */

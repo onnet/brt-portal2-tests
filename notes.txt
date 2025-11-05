@@ -4,16 +4,16 @@ config.js:
   ],
   exportStatic: {},
 
-cd ~/Development/brtru/src/models 
+cd ~/Development/brtru/src/models
 ln -s /home/iam/Development/brtru4/node_modules/onnet-portal/core/core_models kazoo_models
 ln -s /home/iam/Development/brtru4/src/pages/brt-portal/brt_models brt_models
 
-cd ~/Development/brtru4/src/pages 
+cd ~/Development/brtru4/src/pages
 ln -s /home/iam/Development/brtru4/node_modules/onnet-portal/core/locales locales
 cp -r ext/priv/brtp ../../public/
 
 // If onnet reseller portal needed (manual accounts and users creation)
-// cd ~/Development/brtru4/src/pages 
+// cd ~/Development/brtru4/src/pages
 // git clone https://github.com/onnet/onnet-portal.git
 // ln -s /home/iam/Development/brtru4/node_modules/onnet-portal onnet-portal
 // ln -s /home/iam/Development/brtru4/node_modules/onnet-portal/reseller/portal/models reseller_models
