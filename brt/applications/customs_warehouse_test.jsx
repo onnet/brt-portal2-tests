@@ -17,7 +17,8 @@ import { connect, useIntl } from 'umi';
 import PageContainerExtra from '../components/PageContainerExtra';
 //import { columns } from './containers/columns_lookup';
 import { useMediaQuery } from 'react-responsive';
-import { zbrtCustomsWarehouseApplications, zbrtCustomsWarehouseCrypto } from '../../services/zbrt';
+import { gregorianToDate } from '@/pages/brt-portal/utils/subroutine';
+import { zbrtCustomsWarehouseApplications } from '../../services/zbrt';
 import styles from '../style.less';
 import FileSignatureCryptoPro from './cryptopro_sign';
 
@@ -28,19 +29,18 @@ const СustomsWarehouse = (props) => {
   const { formatMessage } = useIntl();
   const [isCWDrawerVisible, setIsCWDrawerVisible] = useState(false);
 
-  const [, forceUpdate] = useState();
+  
   const [uplFile, setUplFile] = useState(false);
-  const [uplSigFile, setUplSigFile] = useState(false);
   const [base64, setBase64] = useState();
   const [sigBase64, setSigBase64] = useState();
-  const [form_test] = Form.useForm();
+  const [formTest] = Form.useForm();
   const [dataSourceApp, setDataSourceApp] = useState([]);
   const [requestData, setRequestData] = useState([]);
   const isSmallDevice = useMediaQuery({ maxWidth: 991 });
-  const [isRequestDetailsDrawerVisible, setIsRequestDetailsDrawerVisible] = useState(false);
+  
   const [dataSourceLoading, setDataSourceLoading] = useState(false);
   const [browserPluginOn, setBrowserPluginOn] = useState(false);
-  const [isSigned, setIsSigned] = useState(false);
+  const [, setIsSigned] = useState(false);
 
   useEffect(() => {
     if (kz_account.data) SetAppListState();
@@ -83,53 +83,29 @@ const СustomsWarehouse = (props) => {
     }).then(() => {
       message.info(`Application with declaration XML I70 successfully sent.`);
     });
-    form_test.resetFields();
+    formTest.resetFields();
     setIsCWDrawerVisible(false);
     setUplFile(false);
     setBase64();
-    setUplSigFile(false);
+    
     setSigBase64();
   };
 
-  const cryptoRequests = async () => {
-    const DataBag = {
-      declaration_xml_file_name: uplFile?.name,
-      declaration_xml_file_type: uplFile?.type,
-      declaration_xml_file_base64: base64,
-      declaration_xml_sig_file_name: uplSigFile?.name,
-      declaration_xml_sig_file_type: uplSigFile?.type,
-      declaration_xml_sig_file_base64: sigBase64,
-    };
+  
 
-    zbrtCustomsWarehouseCrypto({
-      method: 'POST',
-      account_id: child_account?.data?.id || kz_account?.data?.id,
-      owner_id: kz_account?.data?.id,
-      data: DataBag,
-    }).then((response) => {
-      console.log(response);
-      message.info(`Sing with declaration XML I70 successfully check.`);
-    });
-  };
-
-  const inputStyle = { maxWidth: '11em' };
+  
 
   const onisCWDrawerVisible = () => {
     setRequestData([]);
-    setIsRequestDetailsDrawerVisible(false);
     setIsCWDrawerVisible(false);
     setUplFile(false);
     setBase64();
-    setUplSigFile(false);
     setSigBase64();
   };
 
-  const upload_props = {
-    listType: 'picture',
-    maxCount: '1',
-  };
+  
 
-  const ATW_Target_Options = [
+  const atwTargetOptions = [
     {
       value: 'marking',
       label: formatMessage({
@@ -156,7 +132,7 @@ const СustomsWarehouse = (props) => {
     },
   ];
 
-  const ATW_TLC_Options = [
+  const atwTlcOptions = [
     {
       value: 'tlc',
       label: formatMessage({
@@ -175,13 +151,15 @@ const СustomsWarehouse = (props) => {
     },
   ];
 
-  const DateNow = new Date();
-  const [filteredInfo, setFilteredInfo] = useState({
+  const [filteredInfo] = useState({
     application_state: ['filter'],
     created: null,
   });
 
-  const columns_applications = [
+  // simple pass-through filter predicate to avoid no-undef in table usage
+  const isFilter = () => () => true;
+
+  const columnsApplications = [
     {
       title: '',
       key: 'type',
@@ -209,9 +187,7 @@ const СustomsWarehouse = (props) => {
             : record.last_name + ' ' + record.first_name}
         </span>
       ),
-      className: (text, record) => {
-        record.delete_mark ? 'textRed' : 'textBlack';
-      },
+      className: (text, record) => (record.delete_mark ? 'textRed' : 'textBlack'),
     },
     {
       title: formatMessage({ id: 'core.CreatedDate', defaultMessage: 'Created' }),
@@ -254,33 +230,25 @@ const СustomsWarehouse = (props) => {
       }),
       key: 'purpose',
       align: 'center',
-      render: (text, record) => {
-        record.purpose;
-      },
+      render: (text, record) => record.purpose,
     },
     {
       title: formatMessage({ id: 'core.customs_warehouse.vehicle', defaultMessage: 'Vehicle' }),
       key: 'vehicle',
       align: 'center',
-      render: (text, record) => {
-        record.vehicle;
-      },
+      render: (text, record) => record.vehicle,
     },
     {
       title: formatMessage({ id: 'core.customs_warehouse.driver', defaultMessage: 'Driver' }),
       key: 'driver',
       align: 'center',
-      render: (text, record) => {
-        record.driver;
-      },
+      render: (text, record) => record.driver,
     },
     {
       title: formatMessage({ id: 'core.customs_warehouse.terminal', defaultMessage: 'Which CWS' }),
       key: 'terminal',
       align: 'center',
-      render: (text, record) => {
-        record.terminal;
-      },
+      render: (text, record) => record.terminal,
     },
     {
       title: formatMessage({ id: 'core.Application_state', defaultMessage: 'State' }),
@@ -352,7 +320,7 @@ const СustomsWarehouse = (props) => {
                   key="customs_warehouse_table"
                   rowKey={(record) => `request_${record.id}`}
                   dataSource={dataSourceApp?.data?.filter(isFilter())}
-                  columns={columns_applications}
+                  columns={columnsApplications}
                   loading={dataSourceLoading}
                   pagination={false}
                   showHeader
@@ -379,7 +347,7 @@ const СustomsWarehouse = (props) => {
             open={isCWDrawerVisible}
           >
             <Card hoverable className={styles.card} {...cardProps}>
-              <Form form={form_test} name="horizontal_login" onFinish={onFinish}>
+              <Form form={formTest} name="horizontal_login" onFinish={onFinish}>
                 <FileSignatureCryptoPro
                   base64={base64}
                   sigBase64={sigBase64}
@@ -420,7 +388,7 @@ const СustomsWarehouse = (props) => {
                 >
                   <Select
                     //          ref={refDatePicker}
-                    options={ATW_Target_Options}
+                    options={atwTargetOptions}
                     onChange={(e) => {
                       console.log('Purpose selected: ', e);
                       // Проверка, что время в будущем
@@ -450,7 +418,7 @@ const СustomsWarehouse = (props) => {
                 >
                   <Select
                     //          ref={refDatePicker}
-                    options={ATW_TLC_Options}
+                    options={atwTlcOptions}
                     onChange={(e) => {
                       console.log('TLC selected: ', e);
                       // Проверка, что время в будущем
@@ -463,11 +431,11 @@ const СustomsWarehouse = (props) => {
                       type="primary"
                       htmlType="submit"
                       disabled={
-                        !form_test.isFieldsTouched(true) ||
+                        !formTest.isFieldsTouched(true) ||
                         !sigBase64 === undefined ||
                         !base64 === undefined ||
                         !uplFile ||
-                        form_test.getFieldsError().filter(({ errors }) => errors.length).length
+                        formTest.getFieldsError().filter(({ errors }) => errors.length).length
                       }
                     >
                       {formatMessage({ id: 'core.Save', defaultMessage: 'Save' })}

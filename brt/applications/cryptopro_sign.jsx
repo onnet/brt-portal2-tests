@@ -31,7 +31,7 @@ const FileSignatureCryptoPro = (props) => {
 
   //  console.log('base64: ', base64);
   //  console.log('sigBase64: ', sigBase64);
-  const upload_props = {
+  const uploadProps = {
     listType: 'picture',
     maxCount: '1',
   };
@@ -50,7 +50,7 @@ const FileSignatureCryptoPro = (props) => {
   const aboutPlugin = async () => {
     try {
       const certsApi = await ccpa();
-      const certsList = await certsApi.about();
+      await certsApi.about();
       setBrowserPluginOn(true);
     } catch (e) {
       console.log(e);
@@ -177,13 +177,13 @@ const FileSignatureCryptoPro = (props) => {
                   return Upload.LIST_IGNORE;
                 }
               }}
-              onRemove={(file) => {
+              onRemove={(_file) => {
                 setUplFile(false);
                 setSaveShow('none');
                 return false;
               }}
               fileList={uplFile ? [uplFile] : []}
-              {...upload_props}
+              {...uploadProps}
             >
               <Button icon={<UploadOutlined />} style={style}>
                 {formatMessage({

@@ -60,7 +60,7 @@ const Items = (props) => {
     crgCardDisplay,
     crgSelectedData,
     crgTableDisplay,
-    deliveryMode,
+    
     downtimePoint1,
     downtimePoint2,
     downtimePoint3,
@@ -72,12 +72,10 @@ const Items = (props) => {
     income,
     onAutoCompleteSelect,
     onApplicationSave,
-    point1,
-    point2,
-    point3,
+    
     point2Visible,
     point3Visible,
-    point4,
+    
     selectedApplication,
     selectedCnt,
     selectedCrg,
@@ -89,7 +87,7 @@ const Items = (props) => {
     setAutoCompleteValue2,
     setAutoCompleteValue3,
     setAutoCompleteValue4,
-    setAvoidTolls,
+    
     setComment,
     setContactNamePoint1,
     setContactNamePoint2,
@@ -116,8 +114,7 @@ const Items = (props) => {
     setPoint3Visible,
     setPoint4,
     setTimeStart,
-    setTruckLength,
-    setTruckWeight,
+    
     terminalBRFull,
     terminalPoint,
     terminalPointM,
@@ -127,6 +124,7 @@ const Items = (props) => {
     child_account,
     applicationState,
     stateList,
+    defineCurrentStep,
   } = props;
 
   const { formatMessage } = useIntl();
@@ -221,7 +219,7 @@ const Items = (props) => {
   });
 
   console.log('timeStart: ', timeStart);
-  const date_now = dayjs();
+  const dateNow = dayjs();
 
   return (
     <Form form={formItems}>
@@ -495,7 +493,7 @@ const Items = (props) => {
                         console.log(this);
                       }
                     }}
-                    minDate={date_now.add(1, 'day')}
+                    minDate={dateNow.add(1, 'day')}
                     showTime={{ use12Hours: false }}
                     disabled={disabled}
                   />

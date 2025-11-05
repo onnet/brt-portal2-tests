@@ -1232,7 +1232,7 @@ const TransportServices = (props) => {
                 />
               );
             },
-            rowExpandable: (record) => true,
+            rowExpandable: (_record) => true,
             //    onExpand: (expanded, record) => {
             //      console.log(expanded);
             //      if (expanded) setSelectedContainerForApp(record);

@@ -764,7 +764,7 @@ const СustomsWarehouse = (props) => {
                               return Upload.LIST_IGNORE;
                             }
                           }}
-                          onRemove={(file) => {
+                          onRemove={(_file) => {
                             setUplFile(false);
                             setBase64();
                             setSigBase64();

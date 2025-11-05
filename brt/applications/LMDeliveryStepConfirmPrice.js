@@ -36,7 +36,7 @@ export default function LMDeliveryStepConfirmPrice(props) {
     income,
     setIncome,
     priceConfirm,
-    Container = DefaultContainer,
+    _Container = DefaultContainer,
     inputWidth = 200,
     formItemName = 'income',
     InputComponent = Input,

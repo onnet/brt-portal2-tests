@@ -12,13 +12,6 @@ const DefaultContainer = ({ children, style }) => (
   </Row>
 );
 
-/**
- * RateLabel - small presentational component
- */
-const RateLabel = ({ formatMessage }) => (
-  <div>{formatMessage({ id: 'core.Rate', defaultMessage: 'Rate' })}</div>
-);
-
 export default function LMDeliveryStepConfirmOrder(props) {
   const {
     orderConfirm,

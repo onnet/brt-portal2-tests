@@ -32,12 +32,7 @@ const ChomboDeliveryStatusDrawer = (props) => {
         }
         extra={
           child_account?.data === undefined ? (
-            <InfoCircleOutlined
-              style={{ color: settings.primaryColor, marginLeft: '1em' }}
-              onClick={() => {
-                sentRequestGetFromChombo();
-              }}
-            />
+            <InfoCircleOutlined style={{ color: settings.primaryColor, marginLeft: '1em' }} />
           ) : null
         }
         width={isSmallDevice ? '75%' : '50%'}

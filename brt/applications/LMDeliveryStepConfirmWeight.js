@@ -13,7 +13,6 @@ const LMDeliveryStepConfirmWeight = ({
   weightConfirm,
 }) => {
   const { formatMessage } = useIntl();
-  const { message } = App.useApp();
 
   const carLengthOptions = [
     {

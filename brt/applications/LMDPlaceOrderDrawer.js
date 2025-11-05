@@ -118,7 +118,6 @@ const LMDPlaceOrderData = (props) => {
   // Calculation & route
   const [comment, setComment] = useState('');
   const [allData, setAllData] = useState({});
-  const [calculateResultShow, setCalculateResultShow] = useState(false);
 
   // Drawer & modals
   const [isBRTContainersDrawerDeliveryVisible, setIsBRTContainersDrawerDeliveryVisible] =
@@ -159,7 +158,6 @@ const LMDPlaceOrderData = (props) => {
         lmdPlaceOrderFormItems.setFieldsValue({ truckLength: 40 });
       }
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isLMDPlaceOrderDrawerVisible, cntSelectedCount, crgSelectedCount]);
 
   const drawerOnClose = () => {
@@ -315,7 +313,7 @@ const LMDPlaceOrderData = (props) => {
       return;
     }
 
-    const query_string =
+    const queryString =
       'll=37.620941%2C55.753575&spn=0.1,0.1&attrs=uri&results=100&text=' +
       encodeURIComponent(searchText);
 
@@ -324,7 +322,7 @@ const LMDPlaceOrderData = (props) => {
       setAutoCompleteOptions2,
       setAutoCompleteOptions3,
       setAutoCompleteOptions4,
-      query_string,
+      query_string: queryString,
       num,
       options,
     });
@@ -332,8 +330,8 @@ const LMDPlaceOrderData = (props) => {
 
   const onAutoCompleteSelect = (value, option, num) => {
     if (!option?.key) return;
-    const query_string = 'format=json&uri=' + option.key;
-    ydx_geocode_maps({ query_string, num, option, setPoint1, setPoint2, setPoint3, setPoint4 });
+    const queryString = 'format=json&uri=' + option.key;
+    ydx_geocode_maps({ query_string: queryString, num, option, setPoint1, setPoint2, setPoint3, setPoint4 });
   };
 
   // Save / create application
