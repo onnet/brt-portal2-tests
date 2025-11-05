@@ -3,15 +3,15 @@ export default [
   {
     path: '/ext',
     layout: false,
-    component: '../pages/ext/layouts/BRTRULayout',
+    component: '../pages/ext/layouts/brtru-layout',
     routes: [
       {
         path: '/ext/login_key',
-        component: './ext/login_key',
+        component: './ext/login-key',
       },
       {
         path: '/ext/login_key_callback',
-        component: './ext/login_key/login_key_callback',
+        component: './ext/login-key/login-key-callback',
       },
       {
         path: '/ext/login',
@@ -51,7 +51,7 @@ export default [
       },
       {
         path: '/ext/logistic_with_description',
-        component: './ext/components/logistic_with_description',
+        component: './ext/components/logistic-with-description',
       },
     ],
   },
