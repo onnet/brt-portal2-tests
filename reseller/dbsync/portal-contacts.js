@@ -182,9 +182,11 @@ const PortalContacts = (props) => {
       })
         .then((resp) => {
           console.log('btn_delete_contact_clicked_clicked resp: ', resp);
-          resp.status === 'success'
-            ? message.success('deleted successfully.')
-            : message.error('something went wrong.');
+          if (resp.status === 'success') {
+            message.success('deleted successfully.');
+          } else {
+            message.error('something went wrong.');
+          }
         })
         .catch(() => {
           console.log('Oops zbrtUser errors!');

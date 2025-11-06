@@ -2,7 +2,7 @@ import { Collapse } from 'antd';
 import { connect, useIntl } from 'umi';
 import ResellerUploadUserMCHD from './ResellerUploadUserMCHD';
 
-import rs-update-user-password from '@/pages/brt-portal/reseller/components/rs-update-user-password';
+import RsUpdateUserPassword from '@/pages/brt-portal/reseller/components/rs-update-user-password';
 
 const { Panel } = Collapse;
 
@@ -19,7 +19,7 @@ const ResellerChildEditUser = (props) => {
       id: 'core.Change_password2',
       defaultMessage: 'Change password2',
     }),
-    children: <rs-update-user-password owner_id={selectedUser} />,
+    children: <RsUpdateUserPassword owner_id={selectedUser} />,
   };
 
   const collapseItem2 = {

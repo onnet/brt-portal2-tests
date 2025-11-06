@@ -1,6 +1,4 @@
-import { IApi } from 'umi';
-
-export default (api: IApi) => {
+export default (api) => {
   api.modifyHTML(($) => {
     return $;
   });

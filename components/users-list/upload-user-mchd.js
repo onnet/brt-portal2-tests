@@ -180,7 +180,7 @@ const UploadUserMCHD = (props) => {
               user.req_data.user_id === 'zuser-' + owner_id &&
               user.type.includes('power_of_attorney_mchd')
             );
-          else false;
+          else return false;
         }}
         owner_id={owner_id}
         load_type={'power_of_attorney'}

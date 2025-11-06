@@ -1,7 +1,4 @@
-import * as YMaps from '@yandex/ymaps3-types';
-import { YMapLocation } from '@yandex/ymaps3-types/imperative/YMap';
-
-export const features: YMaps.YMapFeatureProps[] = [
+export const features = [
   {
     id: '1',
     style: {
@@ -82,6 +79,6 @@ export const features: YMaps.YMapFeatureProps[] = [
   },
 ];
 
-export const location: YMapLocation = { center: [37.95, 55.65], zoom: 10 };
+export const location = { center: [37.95, 55.65], zoom: 10 };
 // apikey is only for codesandbox.io, xk3d74.csb.app and wxn9cy.csb.app
 export const apiKey = '30888d84-d5cc-4242-b612-e9119a293983';

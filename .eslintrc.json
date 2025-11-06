@@ -1,5 +1,5 @@
 {
-  "root": true,
+  "root": false,
   "env": { "browser": true, "node": true, "es2021": true, "jest": true },
   "parser": "@typescript-eslint/parser",
   "parserOptions": { "ecmaVersion": "latest", "sourceType": "module", "project": false },
@@ -14,10 +14,10 @@
     "@typescript-eslint/no-unused-vars": ["warn", { "argsIgnorePattern": "^_", "varsIgnorePattern": "^_" }],
     "@typescript-eslint/naming-convention": [
       "error",
-      { "selector": "variableLike", "format": ["camelCase", "PascalCase", "UPPER_CASE"], "filter": { "regex": "^(redux_.*|kz_.*|.*_id(s)?|.*_ref(s)?|.*_account|.*_children|.*_users|.*_devices|.*_state(s)?|.*_store|.*_action(s)?|.*_reducer(s)?|.*_slice|.*_selector(s)?|.*_dispatch|.*_thunk(s)?|.*_saga(s)?|.*_epic(s)?|.*_payload|.*_data|.*_history|.*_details)$", "match": false } },
-      { "selector": "function", "format": ["camelCase", "PascalCase"], "filter": { "regex": "^(redux_.*|kz_.*|.*_id(s)?|.*_ref(s)?|.*_account|.*_children|.*_users|.*_devices|.*_state(s)?|.*_store|.*_action(s)?|.*_reducer(s)?|.*_slice|.*_selector(s)?|.*_dispatch|.*_thunk(s)?|.*_saga(s)?|.*_epic(s)?|.*_payload|.*_data|.*_history|.*_details)$", "match": false } },
+      { "selector": "variableLike", "format": ["camelCase", "PascalCase", "UPPER_CASE"], "filter": { "regex": "^(redux_.*|kz_.*|brt_.*|.*_id(s)?|.*_ref(s)?|.*_account|.*_children|.*_users|.*_devices|.*_state(s)?|.*_store|.*_action(s)?|.*_reducer(s)?|.*_slice|.*_selector(s)?|.*_dispatch|.*_thunk(s)?|.*_saga(s)?|.*_epic(s)?|.*_payload|.*_data|.*_history|.*_details)$", "match": false } },
+      { "selector": "function", "format": ["camelCase", "PascalCase"], "filter": { "regex": "^(redux_.*|kz_.*|brt_.*|.*_id(s)?|.*_ref(s)?|.*_account|.*_children|.*_users|.*_devices|.*_state(s)?|.*_store|.*_action(s)?|.*_reducer(s)?|.*_slice|.*_selector(s)?|.*_dispatch|.*_thunk(s)?|.*_saga(s)?|.*_epic(s)?|.*_payload|.*_data|.*_history|.*_details)$", "match": false } },
       { "selector": "typeLike", "format": ["PascalCase"] },
-      { "selector": "parameter", "format": ["camelCase"], "leadingUnderscore": "allow", "filter": { "regex": "^(redux_.*|kz_.*|.*_id(s)?|.*_ref(s)?|.*_account|.*_children|.*_users|.*_devices|.*_state(s)?|.*_store|.*_action(s)?|.*_reducer(s)?|.*_slice|.*_selector(s)?|.*_dispatch|.*_thunk(s)?|.*_saga(s)?|.*_epic(s)?|.*_payload|.*_data|.*_history|.*_details)$", "match": false } },
+      { "selector": "parameter", "format": ["camelCase", "PascalCase"], "leadingUnderscore": "allow", "filter": { "regex": "^(redux_.*|kz_.*|brt_.*|.*_id(s)?|.*_ref(s)?|.*_account|.*_children|.*_users|.*_devices|.*_state(s)?|.*_store|.*_action(s)?|.*_reducer(s)?|.*_slice|.*_selector(s)?|.*_dispatch|.*_thunk(s)?|.*_saga(s)?|.*_epic(s)?|.*_payload|.*_data|.*_history|.*_details)$", "match": false } },
       { "selector": "variable", "modifiers": ["destructured"], "format": null },
       { "selector": "parameter", "modifiers": ["destructured"], "format": null },
       { "selector": "memberLike", "modifiers": ["private"], "format": ["camelCase", "PascalCase", "UPPER_CASE"], "leadingUnderscore": "allow" },
@@ -35,6 +35,15 @@
     ]
   },
   "overrides": [
-    { "files": ["*.js", "*.jsx"], "parser": null }
+    {
+      "files": ["**/*.js", "**/*.jsx"],
+      "parser": "espree",
+      "parserOptions": { "ecmaVersion": "latest", "sourceType": "module", "ecmaFeatures": { "jsx": true } },
+      "rules": {
+        "@typescript-eslint/naming-convention": "off",
+        "@typescript-eslint/no-unused-vars": "off",
+        "no-unused-vars": ["warn", { "argsIgnorePattern": "^_", "varsIgnorePattern": "^_" }]
+      }
+    }
   ]
 }

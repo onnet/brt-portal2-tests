@@ -1,8 +1,8 @@
 import info_details_fun from '@/pages/brt-portal/components/info-details';
 import ResellerChildEditUser from '@/pages/brt-portal/reseller/components/ResellerChildEditUser';
-import reseller-create-user from '@/pages/brt-portal/reseller/components/reseller-create-user';
-import rs-child-user-paragraph from '@/pages/brt-portal/reseller/components/rs-child-user-paragraph';
-import rs-child-user-priv-level from '@/pages/brt-portal/reseller/components/rs-child-user-priv-level';
+import ResellerCreateUser from '@/pages/brt-portal/reseller/components/reseller-create-user';
+import RsChildUserParagraph from '@/pages/brt-portal/reseller/components/rs-child-user-paragraph';
+import RsChildUserPrivLevel from '@/pages/brt-portal/reseller/components/rs-child-user-priv-level';
 import { kzUser } from '@/pages/brt-portal/services/kazoo';
 import styles from '@/pages/brt-portal/style.less';
 import { cardProps } from '@/pages/brt-portal/utils/props';
@@ -113,7 +113,7 @@ const UsersList = (props) => {
       key: 'first_name',
       align: 'center',
       render: (text, record) => (
-        <rs-child-user-paragraph
+        <RsChildUserParagraph
           fieldKey="first_name"
           owner_id={record.id}
           style={{ marginBottom: '0' }}
@@ -126,7 +126,7 @@ const UsersList = (props) => {
       key: 'last_name',
       align: 'center',
       render: (text, record) => (
-        <rs-child-user-paragraph
+        <RsChildUserParagraph
           fieldKey="last_name"
           owner_id={record.id}
           style={{ marginBottom: '0' }}
@@ -139,7 +139,7 @@ const UsersList = (props) => {
       key: 'priv_level',
       align: 'center',
       render: (text, record) => (
-        <rs-child-user-priv-level owner_id={record.id} style={{ marginBottom: '0' }} />
+        <RsChildUserPrivLevel owner_id={record.id} style={{ marginBottom: '0' }} />
       ),
     },
     {
@@ -203,7 +203,7 @@ const UsersList = (props) => {
                 id: 'reseller_portal.accounts_users',
                 defaultMessage: "Account's Users",
               })}
-              <reseller-create-user btnstyle={{ float: 'right' }} />
+              <ResellerCreateUser btnstyle={{ float: 'right' }} />
             </Fragment>
           }
           description={

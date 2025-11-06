@@ -42,7 +42,7 @@ const FetchNameByAccount = (account_id) => {
 
 const MaybeFetchByNumber = (number) => {
   const redux_state = getDvaApp()._store.getState();
-  const { account_id } = redux_state.kz_login?.data;
+  const account_id = redux_state.kz_login?.data?.account_id;
   const API_URL_V2 = redux_state.settings.crossbarUrlV2;
   const url = `${API_URL_V2}/accounts/${account_id}/phone_numbers/${number}/identify`;
   const response = useFetch(url, { method: 'GET', headers: JSON_HEADERS() });

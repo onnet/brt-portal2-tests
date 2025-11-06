@@ -152,7 +152,6 @@ const SingAndFilesUploadBtn = ({
                 setCertCheckShow('none');
                 setCertCheckResult(false);
                 setFileSelected('none');
-                setIm70Check(false);
                 return false;
               }}
               fileList={uplFile ? [uplFile] : []}

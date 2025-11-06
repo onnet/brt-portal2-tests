@@ -1,5 +1,4 @@
 import { getDvaApp } from 'umi';
-// eslint-disable-next-line import/no-cycle
 import PromiseRender from './promise-render';
 
 const checkPermissions = (authority, target, Exception) => {

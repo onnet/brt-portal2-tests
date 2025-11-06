@@ -55,7 +55,7 @@ function depthOf(object) {
   let level = 1;
   if (object === null) return level;
   for (const key in object) {
-    if (!object.hasOwnProperty(key)) continue;
+    if (!Object.prototype.hasOwnProperty.call(object, key)) continue;
 
     if (key === 'footnotes') continue;
     if (key === 'unit') continue;

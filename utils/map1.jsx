@@ -192,7 +192,7 @@ function Map(props) {
         });
       } else {
         //    console.log('window.ymaps3', window.ymaps3);
-        async function updateYmap() {
+        const updateYmap = async () => {
           //      console.log('useMemo', data?.ymaps, window.ymaps3);
           await window.ymaps3.ready;
           //      console.log('useMemo', data?.ymaps, window.ymaps3);
@@ -215,7 +215,7 @@ function Map(props) {
             reactify,
             ymaps,
           });
-        }
+        };
         updateYmap();
       }
     }

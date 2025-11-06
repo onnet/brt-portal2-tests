@@ -117,7 +117,7 @@ const AccountPowerOfAttorneysTable = (props) => {
         </span>
       ),
       className: (text, record) => {
-        record.delete_mark ? 'textRed' : 'textBlack';
+        return record.delete_mark ? 'textRed' : 'textBlack';
       },
     },
     {
