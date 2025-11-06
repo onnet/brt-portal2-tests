@@ -112,7 +112,7 @@ const AccountContracts = (props) => {
       title: formatMessage({ id: 'core.Balance', defaultMessage: 'Balance' }),
       dataIndex: 'balance',
       key: 'contract_balance',
-      render: (text, record, index) => (
+      render: (text, record, _index) => (
         <>
           <span
             style={

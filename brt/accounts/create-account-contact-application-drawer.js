@@ -264,7 +264,7 @@ const CreateAccountContactApplicationDrawerData = (props) => {
                       prefix="+"
                       placeholder={'79012345678'}
                       onChange={(e) => phoneCheck(e.target.value)}
-                      value="{addPhoneValue}"
+                      value={addPhoneValue}
                     />
                   </Form.Item>
                 </Form>
@@ -315,7 +315,7 @@ const CreateAccountContactApplicationDrawerData = (props) => {
       render: (text, record) => (
         <DeleteOutlined
           style={{ color: settings.primaryColor }}
-          onClick={(event) => {
+          onClick={() => {
             deletePhone(record.key);
           }}
         />

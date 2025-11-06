@@ -14,7 +14,7 @@ import PageContainerExtra from '../components/page-container-extra';
 import PageContainerSubTitle from '../components/PageContainerSubTitle';
 
 const BRTPortal = (props) => {
-  const { dispatch, kz_account, brt_children, brt_child_account, kz_user, kz_login } = props;
+  const { dispatch, kz_account, brt_children, brt_child_account } = props;
   const { formatMessage } = useIntl();
 
   useEffect(() => {
@@ -76,13 +76,9 @@ const BRTPortal = (props) => {
   );
 };
 
-export default connect(
-  ({ kz_login, kz_account, kz_children, brt_children, brt_child_account, kz_user }) => ({
-    kz_login,
-    kz_account,
-    kz_children,
-    brt_children,
-    brt_child_account,
-    kz_user,
-  }),
-)(BRTPortal);
+export default connect(({ kz_account, kz_children, brt_children, brt_child_account }) => ({
+  kz_account,
+  kz_children,
+  brt_children,
+  brt_child_account,
+}))(BRTPortal);

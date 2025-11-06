@@ -12,18 +12,16 @@ import styles from '../style.less';
 
 const AccountPowerOfAttorneysTable = (props) => {
   const [dataSourceApp, setDataSourceApp] = useState([]);
-  const [switchFinishedChecked, setSwitchFinishedChecked] = useState(false);
-  const [radioTypeCheck, setRadioTypeCheck] = useState('all');
-  const [isRequestDetailsDrawerVisible, setIsRequestDetailsDrawerVisible] = useState(false);
-  const { formatMessage } = useIntl();
   const [requestData, setRequestData] = useState([]);
   const [loading, setLoading] = useState(false);
   const DateNow = new Date();
+  const [isRequestDetailsDrawerVisible, setIsRequestDetailsDrawerVisible] = useState(false);
   const [filteredInfo, setFilteredInfo] = useState({
     application_state: ['filter'],
     created: null,
   });
 
+  const { formatMessage } = useIntl();
   const {
     isCreateDrawerVisible,
     isFilter,
@@ -47,7 +45,6 @@ const AccountPowerOfAttorneysTable = (props) => {
     } else {
       setFilteredInfo({ application_state: null, created: [dateToGregorian(DateNow) - 604800] });
     }
-    setSwitchFinishedChecked(checked);
   };
 
   useEffect(() => {
@@ -116,7 +113,7 @@ const AccountPowerOfAttorneysTable = (props) => {
         </span>
       ),
       className: (text, record) => {
-        record.delete_mark ? 'textRed' : 'textBlack';
+        return record.delete_mark ? 'textRed' : 'textBlack';
       },
     },
     {
