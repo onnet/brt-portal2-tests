@@ -230,7 +230,7 @@ const CWIssue = (props) => {
               type: 'brt_child_account/refresh',
               payload: { account_id: record.account_id },
             });
-            history.push('/int/brt/cw_ts/cw_issue');
+            history.push('/int/brt/cw-ts/cw-issue');
             window.scrollTo({
               top: 0,
               left: 0,

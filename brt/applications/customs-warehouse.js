@@ -470,7 +470,7 @@ const СustomsWarehouse = (props) => {
               type: 'brt_child_account/refresh',
               payload: { account_id: record.account_id },
             });
-            history.push('/int/brt/applications/customs_warehouse');
+            history.push('/int/brt/applications/customs-warehouse');
             window.scrollTo({
               top: 0,
               left: 0,
